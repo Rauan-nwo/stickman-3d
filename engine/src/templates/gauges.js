@@ -1,0 +1,141 @@
+// templates/gauges.js: весы, линия прибыли и листок календаря (стиль «Стикман Нуар», 1920x1080). Добавлено для L002.
+//   scaleShot(ctx, t, { left: { label, w, r }, right: { label, w, at }, dur })
+//     весы на стойке под лампой; на левой чаше груз-шар с надписью (r — радиус), правый груз падает в чашу в right.at —
+//     коромысло качается с перелётом к новому равновесию (наклон — по разнице весов w); без right.at правый груз стоит с начала
+//   profitChart(ctx, t, { at, dur, from, to })
+//     красная зона снизу, зелёная сверху, линия рисуется слева направо и пересекает ноль ровно в at — зелёная зона вспыхивает,
+//     линия становится зелёной; from/to — уровни начала и конца (доли высоты от нуля, по умолчанию −0.8 и +0.45)
+//   calendarPage(ctx, t, { pages: ['2014', '2015'], tearAt: [t1], dropAt, sub })
+//     отрывной календарь на стене: в tearAt[i] листок i отрывается и улетает, под ним — следующий; dropAt — первый листок
+//     падает на гвоздь в это время (до него — пустой гвоздь)
+import { clamp, lerp, E } from '../core/ease.js';
+import { NOIR, FONT, dims, camPush, kick, vignette, grain, motes, lampPool, coldShade, paperTexture, wrap, hashS } from './noir.js';
+
+function wall(ctx, W, H, t, dur, seed) {
+  ctx.save(); camPush(ctx, W, H, t, { dur, to: 1.03, drift: 3, seed });
+  ctx.fillStyle = '#1a1424'; ctx.fillRect(-80, -80, W + 160, H + 160);
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#1b1d2e'); g.addColorStop(.7, '#141626'); g.addColorStop(.71, '#2a1a14'); g.addColorStop(1, '#170d09');
+  ctx.fillStyle = g; ctx.fillRect(-80, -80, W + 160, H + 160); ctx.fillStyle = NOIR.ink; ctx.fillRect(-80, H * .705, W + 160, 8);
+  lampPool(ctx, W * .5, H * .1, H * 1.0, 1.15); coldShade(ctx, W, H, .75);
+  ctx.restore();
+  motes(ctx, W, H, t, { n: 28, x0: W * .2, x1: W * .8, y1: H * .7, k: .25, seed });
+}
+// подпись: кремовая надпись с контуром тушью, переносится по ширине maxW
+function label(ctx, text, x, y, size, maxW, fill = NOIR.cream) {
+  ctx.font = `800 ${size}px ${FONT.label}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const lines = wrap(ctx, text, maxW);
+  lines.forEach((l, i) => { const yy = y + (i - (lines.length - 1) / 2) * size * 1.15;
+    ctx.lineJoin = 'round'; ctx.lineWidth = size * .14; ctx.strokeStyle = NOIR.ink; ctx.strokeText(l, x, yy); ctx.fillStyle = fill; ctx.fillText(l, x, yy); });
+  return lines.length;
+}
+
+export function scaleShot(ctx, t, o = {}) {
+  const [W, H] = dims(ctx, o);
+  const { left = {}, right = {}, dur = 3, max = .3, seed = hashS((left.label || '') + (right.label || '')) } = o;
+  const wL = left.w ?? 1, wR = right.w ?? 1, tR = right.at ?? -1;
+  const ang = w2 => clamp((w2 - wL) / Math.max(1e-6, w2 + wL), -1, 1) * max;      // >0 — правая чаша ниже
+  const a0 = ang(0), a1 = ang(wR), u = t - tR;
+  const th = tR < 0 || u >= 0 ? (tR < 0 ? a1 : a1 + (a0 - a1) * Math.exp(-u * 3.2) * Math.cos(u * 9)) : a0;
+  ctx.save();
+  wall(ctx, W, H, t, dur, seed);
+  camPush(ctx, W, H, t, { dur, from: 1.0, to: 1.07, fx: W / 2, fy: H * .5, drift: 3, seed: 2 });
+  const sk = kick(t, tR, 8); ctx.translate(sk * .5, sk * .3);
+  const px = W / 2, py = H * .3, L = 440;
+  // стойка и основание
+  ctx.fillStyle = 'rgba(2,3,8,.5)'; ctx.fillRect(px - 12 + 16, py + 20, 24, H * .62 - py + 10);
+  ctx.fillStyle = '#b8892e'; ctx.strokeStyle = NOIR.ink; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.rect(px - 14, py, 28, H * .66 - py); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.roundRect(px - 200, H * .66, 400, 46, 12); ctx.fill(); ctx.stroke();
+  // коромысло
+  const ends = [-1, 1].map(sd => [px + Math.cos(th) * L * sd, py + Math.sin(th) * L * sd]);
+  ctx.save(); ctx.translate(px, py); ctx.rotate(th); ctx.fillStyle = '#d4a548'; ctx.beginPath(); ctx.roundRect(-L - 20, -14, 2 * L + 40, 28, 14); ctx.fill(); ctx.stroke(); ctx.restore();
+  ctx.fillStyle = '#e9c66a'; ctx.beginPath(); ctx.arc(px, py, 26, 0, 6.283); ctx.fill(); ctx.stroke();
+  // чаши: висят вертикально на трёх нитях; грузы
+  ends.forEach(([ex, ey], i) => {
+    const cy = ey + 230, side = i ? right : left;
+    ctx.strokeStyle = '#8a6a2a'; ctx.lineWidth = 4; for (const dx of [-140, 0, 140]) { ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex + dx, cy); ctx.stroke(); }
+    // груз (до чаши — чтобы чаша перекрывала низ)
+    const fall = i && tR >= 0 ? clamp((t - (tR - .3)) / .3) : 1;
+    if (fall > 0 && side.label) {
+      const r = Math.min(170, side.r ?? 120), gy = lerp(cy - r - 700, cy - r + 10, E.inCubic(fall));
+      ctx.save(); ctx.fillStyle = 'rgba(2,3,8,.45)'; ctx.beginPath(); ctx.arc(ex + 14, gy + 18, r, 0, 6.283); ctx.fill();
+      const g = ctx.createRadialGradient(ex - r * .35, gy - r * .4, 0, ex, gy, r); g.addColorStop(0, '#4a5878'); g.addColorStop(1, '#1d2438');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(ex, gy, r, 0, 6.283); ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = NOIR.ink; ctx.stroke();
+      label(ctx, side.label, ex, gy, side.size ?? Math.max(30, Math.min(72, r * .42)), Math.max(r * 1.7, 260));
+      ctx.restore();
+    }
+    ctx.fillStyle = '#c99a3c'; ctx.strokeStyle = NOIR.ink; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(ex, cy, 170, 34, 0, 0, Math.PI); ctx.lineTo(ex - 170, cy); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(ex, cy, 170, 16, 0, 0, 6.283); ctx.fillStyle = '#e9c66a'; ctx.fill(); ctx.stroke();
+  });
+  ctx.restore();
+  vignette(ctx, W, H, .62); grain(ctx, W, H, t, .07);
+}
+
+export function profitChart(ctx, t, o = {}) {
+  const [W, H] = dims(ctx, o);
+  const { at = 1.5, dur = 3, from = -.8, to = .45, seed = 17 } = o;
+  const x0 = W * .14, x1 = W * .86, y0 = H * .14, y1 = H * .86, zy = lerp(y0, y1, .45), cross = .74;
+  const yOf = v => (v >= 0 ? lerp(zy, y0, v) : lerp(zy, y1, -v));
+  // кривая: глубоко в красном, ползёт вверх рывками, ноль — на доле cross ширины
+  const N = 60, pts = [];
+  for (let i = 0; i <= N; i++) { const u = i / N, base = u < cross ? lerp(from, 0, Math.pow(u / cross, 1.6)) : lerp(0, to, (u - cross) / (1 - cross));
+    pts.push([lerp(x0, x1, u), yOf(base + .05 * Math.sin(u * 23 + 1) * (1 - u))]); }
+  const prog = t < at ? cross * clamp(t / Math.max(.05, at)) : cross + (1 - cross) * E.outCubic(clamp((t - at) / .6));
+  const won = t >= at, gk = E.outCubic(clamp((t - at) / .4));
+  ctx.save();
+  wall(ctx, W, H, t, dur, seed);
+  camPush(ctx, W, H, t, { dur, from: 1.0, to: 1.08, fx: lerp(x0, x1, cross), fy: zy, drift: 3, seed: 4 });
+  const sk = kick(t, at, 8); ctx.translate(sk * .5, sk * .3);
+  // доска графика
+  ctx.fillStyle = 'rgba(2,3,8,.55)'; ctx.fillRect(x0 - 60 + 18, y0 - 60 + 24, x1 - x0 + 120, y1 - y0 + 120);
+  ctx.fillStyle = '#0f1420'; ctx.fillRect(x0 - 60, y0 - 60, x1 - x0 + 120, y1 - y0 + 120); ctx.lineWidth = 5; ctx.strokeStyle = NOIR.ink; ctx.strokeRect(x0 - 60, y0 - 60, x1 - x0 + 120, y1 - y0 + 120);
+  ctx.fillStyle = `rgba(${NOIR.redRGB},.22)`; ctx.fillRect(x0, zy, x1 - x0, y1 - zy);
+  ctx.fillStyle = `rgba(80,200,110,${(.1 + .22 * gk).toFixed(3)})`; ctx.fillRect(x0, y0, x1 - x0, zy - y0);
+  ctx.strokeStyle = 'rgba(241,230,204,.12)'; ctx.lineWidth = 2; for (let i = 1; i < 8; i++) { const x = lerp(x0, x1, i / 8); ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y1); ctx.stroke(); }
+  ctx.strokeStyle = 'rgba(241,230,204,.7)'; ctx.lineWidth = 4; ctx.setLineDash([18, 12]); ctx.beginPath(); ctx.moveTo(x0, zy); ctx.lineTo(x1, zy); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = 'rgba(241,230,204,.8)'; ctx.font = `bold 44px ${FONT.type}`; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText('0', x0 - 18, zy);
+  // линия
+  const n = Math.max(2, Math.round(prog * N) + 1), pp = pts.slice(0, n);
+  const col = won ? '#6fcf7a' : NOIR.redHi;
+  ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  ctx.beginPath(); pp.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.strokeStyle = NOIR.ink; ctx.lineWidth = 18; ctx.stroke();
+  ctx.beginPath(); pp.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.strokeStyle = col; ctx.lineWidth = 10; ctx.stroke();
+  const hd = pp[pp.length - 1]; ctx.fillStyle = col; ctx.strokeStyle = NOIR.ink; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(hd[0], hd[1], 16, 0, 6.283); ctx.fill(); ctx.stroke();
+  if (won) { const u = clamp((t - at) / .5); ctx.strokeStyle = `rgba(111,207,122,${(1 - u).toFixed(3)})`; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(lerp(x0, x1, cross), zy, 30 + 160 * u, 0, 6.283); ctx.stroke(); }
+  ctx.restore();
+  vignette(ctx, W, H, .62); grain(ctx, W, H, t, .07);
+}
+
+export function calendarPage(ctx, t, o = {}) {
+  const [W, H] = dims(ctx, o);
+  const { pages = [''], tearAt = [], dropAt = null, sub = '', dur = 3, seed = hashS(pages.join()) } = o;
+  const pw = 640, ph = 720, cx = W / 2, cy = H * .53;
+  let cur = 0; tearAt.forEach(ta => { if (t >= ta + .4) cur++; });
+  cur = Math.min(cur, pages.length - 1);
+  const hit = Math.min(dropAt ?? 99, ...tearAt);
+  ctx.save();
+  wall(ctx, W, H, t, dur, seed);
+  camPush(ctx, W, H, t, { dur, from: 1.0, to: 1.07, fx: cx, fy: cy, drift: 3, seed: 3 });
+  const sk = kick(t, hit, 6); ctx.translate(sk * .5, sk * .3);
+  ctx.fillStyle = '#6a6f80'; ctx.beginPath(); ctx.arc(cx, cy - ph / 2 - 40, 10, 0, 6.283); ctx.fill();          // гвоздь
+  const page = (txt, x, y, rot, a) => {
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.rotate(rot);
+    ctx.fillStyle = 'rgba(2,3,8,.55)'; ctx.fillRect(-pw / 2 + 16, -ph / 2 + 22, pw, ph);
+    ctx.drawImage(paperTexture(pw, ph, seed % 97), -pw / 2, -ph / 2); ctx.lineWidth = 5; ctx.strokeStyle = NOIR.ink; ctx.strokeRect(-pw / 2, -ph / 2, pw, ph);
+    ctx.fillStyle = NOIR.red; ctx.fillRect(-pw / 2, -ph / 2, pw, 150); ctx.strokeRect(-pw / 2, -ph / 2, pw, 150);
+    for (const dx of [-200, -70, 70, 200]) { ctx.fillStyle = '#16121a'; ctx.beginPath(); ctx.arc(dx, -ph / 2 + 36, 13, 0, 6.283); ctx.fill(); }
+    if (sub) { ctx.fillStyle = NOIR.cream; ctx.font = `bold 46px ${FONT.type}`; ctx.letterSpacing = '8px'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(sub, 0, -ph / 2 + 100); ctx.letterSpacing = '0px'; }
+    ctx.font = `800 ${txt.length > 5 ? 150 : 230}px ${FONT.display}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(16,26,62,.25)'; ctx.fillText(txt, 8, 90, pw - 60); ctx.fillStyle = '#231a14'; ctx.fillText(txt, 0, 80, pw - 60);
+    ctx.restore();
+  };
+  const dk = dropAt == null ? 1 : E.outBack(clamp((t - dropAt) / .35), 1.4);
+  if (dk > 0) {
+    if (cur + 1 < pages.length) page(pages[cur + 1], cx, cy, 0, 1);                                              // следующий листок под текущим
+    const ta = tearAt[cur], u = ta == null ? 0 : clamp((t - ta) / .4);
+    const yy = lerp(cy - 600, cy, dk);
+    page(pages[cur], cx + u * u * 900, yy - u * 320 + u * u * 500, u * .9, 1 - u * u);
+  }
+  ctx.restore();
+  vignette(ctx, W, H, .62); grain(ctx, W, H, t, .07);
+}
