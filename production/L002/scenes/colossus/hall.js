@@ -208,6 +208,7 @@ export function buildHall(stage, o = {}) {
   for (const z of [-14, -28, -44, -62]) { const h = new THREE.Mesh(new THREE.PlaneGeometry(2 * W, 4), hazeM); h.position.set(0, 1.6, z); G.add(h); }
 
   // ---------- плейт в глубине (тип B): центр утверждённого плейта — уходящий в дымку проход — на торцевой стене главного прохода ----------
+  let plateMesh = null;                                // плейт в глубине: setPlate(k) — его яркость (ряды в глубине гаснут/загораются вместе с ним)
   if (o.plate) {
     const img = new Image(); img.src = o.plate; img.style.display = 'none'; document.body.appendChild(img);
     const t = new THREE.Texture(); img.onload = () => { const c = document.createElement('canvas'); c.width = 640; c.height = 480; const x = c.getContext('2d');
@@ -215,7 +216,7 @@ export function buildHall(stage, o = {}) {
       gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,1)'); x.globalCompositeOperation = 'destination-out'; x.fillStyle = gr; x.fillRect(0, 0, 640, 480);
       t.image = c; t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; };
     const pm = new THREE.Mesh(new THREE.PlaneGeometry(14, 10.5), new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: .55, fog: false, depthWrite: false }));
-    pm.position.set(0, 2.2, -(Z0 + LEN + 2.9)); pm.renderOrder = -1; G.add(pm);
+    pm.position.set(0, 2.2, -(Z0 + LEN + 2.9)); pm.renderOrder = -1; G.add(pm); plateMesh = pm;
   }
 
   // ---------- состояние света ----------
@@ -254,6 +255,7 @@ export function buildHall(stage, o = {}) {
   return {
     group: G, look, floor, hemi, key, racks, pillars, lamps, LINES,
     setLines(fn) { lineFn = fn; }, setLamps(fn) { lampFn = fn; }, setAmbient(a) { faceAmb = a; },
+    setPlate(k) { if (plateMesh) { plateMesh.material.opacity = .55 * clamp(k); plateMesh.visible = k > .003; } },
     apply,                                           // вызывать в update(t, f) после setLines/setLamps
   };
 }
@@ -286,8 +288,8 @@ export function signTex(text, { kind = 'card', ink = '#1b1a22', col = '#eadfc4',
 }
 // flat: true — табличка/табло ЛЕЖИТ на двери стойки (в её плоскости, верх двери), без кронштейна: в перспективе стойки, без пересечений
 //   соседних табличек; смена надписи — в самой текстуре (front — CanvasTexture, «перекидное табло»), angleFn не нужен
-export function buildSigns(hall, { front, back, display = false, filter = r => LINES[r.li].ai === MAIN, flat = false } = {}) {
-  if (flat) return flatSigns(hall, { front, display, filter });
+export function buildSigns(hall, { front, back, display = false, filter = r => LINES[r.li].ai === MAIN, flat = false, yaw = 0 } = {}) {
+  if (flat) return flatSigns(hall, { front, display, filter, yaw });
   const G = hall.group, list = hall.racks.filter(filter);
   const SW = .27, SH = .125, Y = RH - .13;
   // центр таблички: от лица стойки в проход на SW/2 + .04, у ближнего к входу края стойки
@@ -317,7 +319,8 @@ export function buildSigns(hall, { front, back, display = false, filter = r => L
   return { list, set, faceA: fA, faceB: fB };
 }
 
-function flatSigns(hall, { front, display, filter }) {
+// yaw — табло на двери развёрнуто к входу на угол yaw (крепится ближним к двери краем): читается из прохода, а не «в торец»
+function flatSigns(hall, { front, display, filter, yaw = 0 }) {
   const G = hall.group, list = hall.racks.filter(filter);
   const SW = .5, SH = .2, Y = RH - .3;
   const frameGeo = new THREE.BoxGeometry(SW + .03, SH + .03, .018), faceGeo = new THREE.PlaneGeometry(SW, SH);
@@ -327,10 +330,12 @@ function flatSigns(hall, { front, display, filter }) {
   const glowL = display ? mk(faceGeo, new THREE.MeshBasicMaterial({ map: display, fog: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }), 2) : null;
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = V(0, 0, 0), S = V(1, 1, 1), up = V(0, 1, 0);
   list.forEach((r, i) => {
-    Q.setFromAxisAngle(up, -r.s * PI / 2);                                  // как лицо стойки: смотрит в проход
-    M.compose(P.set(r.x - r.s * .02, Y, r.z), Q, S); frame.setMatrixAt(i, M); hull.setMatrixAt(i, M);
-    M.compose(P.set(r.x - r.s * .031, Y, r.z), Q, S); fA.setMatrixAt(i, M);
-    if (glowL) { M.compose(P.set(r.x - r.s * .034, Y, r.z), Q, S); glowL.setMatrixAt(i, M); glowL.setColorAt(i, new THREE.Color(0, 0, 0)); }
+    Q.setFromAxisAngle(up, -r.s * (PI / 2 - yaw));                          // как лицо стойки: смотрит в проход (yaw — доворот к входу)
+    const ox = -r.s * (SW / 2) * Math.sin(yaw), n = V(-r.s * Math.cos(yaw), 0, Math.sin(yaw));   // центр сдвинут: ближний край на двери; n — нормаль лица
+    const pt = d => P.set(r.x + ox + n.x * d, Y, r.z + n.z * d);
+    M.compose(pt(.02), Q, S); frame.setMatrixAt(i, M); hull.setMatrixAt(i, M);
+    M.compose(pt(.031), Q, S); fA.setMatrixAt(i, M);
+    if (glowL) { M.compose(pt(.034), Q, S); glowL.setMatrixAt(i, M); glowL.setColorAt(i, new THREE.Color(0, 0, 0)); }
   });
   for (const m of [frame, hull, fA, glowL]) if (m) m.instanceMatrix.needsUpdate = true;
   function set(_angleFn, glowFn) {

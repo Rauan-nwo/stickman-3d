@@ -217,6 +217,7 @@ export function docM(t, o) {
 }
 export function tdoc(ctx, t, d, o = {}) {
   const opt = { dur: Math.min(1.2, Math.max(.4, d * .35)), page: .8, redact: 'faint', size: 40, safe: true, title: '', org: '', fields: [], lines: [], highlight: [], stamp: null, slideIn: .01, hlAt: 99, hlStep: .2, ...o };
+  t = Math.max(t, opt.slideIn);   // ревью 2: на кадре 0 лист шаблона стоял в позиции «въезда» (снизу справа) — 1 кадр-вспышка; лист с первого кадра на месте
   TPL.document(ctx, t, opt);
   const M = docM(t, opt), lh = opt.size * 1.6, y0 = (opt.head ? 300 : 330) + opt.fields.length * lh;
   return { M, opt, pt: (x, y) => { const q = M.transformPoint({ x, y }); return [q.x, q.y]; }, lineY: i => y0 + i * lh, scale: Math.hypot(M.a, M.b),
@@ -238,7 +239,7 @@ export function toolHand(ctx, t, o) {
   if (a <= .001) return null;
   const hand = [lerp(off[0], H0[0], a), lerp(off[1], H0[1], a)];
   const tool = o.tool === 'pen' ? A_PROP.pen(o.col || '#141018', len) : o.tool === 'stamp' ? A_PROP.stamp() : o.tool === 'none' ? null : A_PROP.marker(o.col || '#f7be3c', len);
-  return A_insertArm(ctx, { C, sh: S, hand, k, side: o.side ?? 1, cuff: o.cuff, held: tool ? A_held(tool, { abs: o.tool === 'stamp' ? Math.PI / 2 : ang, id: o.id || o.tool || 'marker' }) : null, grip: o.grip });
+  return A_insertArm(ctx, { C, sh: S, hand, k, side: o.side ?? 1, elbow: o.elbow, cuff: o.cuff, held: tool ? A_held(tool, { abs: o.tool === 'stamp' ? Math.PI / 2 : ang, id: o.id || o.tool || 'marker' }) : null, grip: o.grip });
 }
 // стол вид сверху (вставки с листом): доски + зелёное сукно, как у документа ядра
 export function deskTop(ctx, W = 1920, H = 1080) { ctx.drawImage(deskTexture(W, H), -100, -100); ctx.fillStyle = 'rgba(4,6,16,.5)'; ctx.fillRect(W * .2 + 14, -20, W * .6, H + 60);

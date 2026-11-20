@@ -54,6 +54,19 @@ export function wordAt(re, t0, t1, sp = null) {
   for (const w of WORDS) { if (w.s < t0 - 1e-3) continue; if (w.s > t1) break; if (sp && w.sp !== sp) continue; if (k ? (norm(w.w) === k || norm(w.w).startsWith(k)) : re.test(w.w)) return w.s; }
   return null;
 }
+// как film/words.js wordAt (постановка W_): точное совпадение слова, окно [start, end] плана — у постановки и звука одно и то же слово
+// (префикс давал чужое слово: h.W('go') в «where all good receipts go» ловил «good»)
+const normF = w => w.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9$%]/g, '');
+export function wordAtX(re, t0, t1) {
+  const k = typeof re === 'string' ? normF(re) : null;
+  for (const w of WORDS) { if (w.s < t0 - 1e-3) continue; if (w.s > t1) break; if (k ? normF(w.w) === k : re.test(w.w)) return w.s; }
+  return null;
+}
+// шаги act.walk(t0, t1, n полушагов): фаза шага = пройденный путь, путь = inOutSine((t − t0)/(t1 − t0)); ступня встаёт на каждом k/n пути
+// -> времена касаний (секунды плана) внутри [0, dur)
+const stepTimes = (t0, t1, n, dur = 1e9) => { const out = []; for (let k = 1; k <= n; k++) { const t = t0 + (t1 - t0) * Math.acos(1 - 2 * k / n) / Math.PI; if (t >= 0 && t < dur - .02) out.push(+t.toFixed(4)); } return out; };
+// действия постановки, снятые с кадров фильма (sound/tools/act_scan.mjs -> sound/act_events.json): { n: [{ fn, site, info, off }] } — для сверки
+const ACT = (() => { try { const j = JSON.parse(readFileSync(join(HERE, 'act_events.json'), 'utf8')); const o = {}; for (const e of j.act) (o[e.n] ||= []).push(e); return o; } catch { return {}; } })();
 export function lineSpan(sp, t0, t1) { const a = WORDS.filter(w => w.sp === sp && w.s >= t0 - .05 && w.s <= t1); return a.length ? [a[0].s, a[a.length - 1].e] : null; }
 const evT = (s, p, fb) => { const e = (s.ev || []).find(e => e.p === p); return e ? e.t : fb; };
 const partTime = (s, q, fb) => { const parts = s.event.split(/;\s*/); const p = parts.findIndex(x => x.includes(q)); return p < 0 ? fb : evT(s, p, fb); };
@@ -266,7 +279,7 @@ export function bedOf(s) {
 const isPlace = loc => !/^T-/.test(loc);
 
 // ---------- генерация ----------
-const cues = [], beds = [], marks = [], manualHits = [], extraHits = new Set();
+const cues = [], beds = [], marks = [], manualHits = [], extraHits = new Set(), dropped = [];
 const shots = timing.shots;
 let prevBed = 'room';
 // vt — кадр события на картинке (по нему сверка), t — точка звука; они расходятся там, где звук намеренно сдвинут (пик свиста после склейки)
@@ -277,7 +290,7 @@ shots.forEach((s, i) => {
   const T = s.start, d = s.dur, kind = camKind(s), pv = shots[i - 1], tr = TRANS[s.n];
   const mm_ = MANUAL.filter(x => x.m(s));
   if (mm_.length > 1) console.warn(`план ${s.n}: ${mm_.length} ручных постановок совпало — беру первую`);
-  const man = mm_.length ? mm_[0].f(s, { T, d, wordAt, lineSpan, W: (re, fb) => { const a = wordAt(re, s.start - .02, s.end); return a == null ? fb : a - s.start; }, EV: (p, fb) => evT(s, p, fb) }) : null;
+  const man = mm_.length ? mm_[0].f(s, { T, d, wordAt, lineSpan, W: (re, fb) => { const a = wordAtX(re, s.start, s.end); return a == null ? fb : a - s.start; }, EV: (p, fb) => evT(s, p, fb), STEPS: stepTimes, ACT: ACT[s.n] || [] }) : null;
   if (man) manualHits.push(s.n);
   const drop = new Set(man?.replace || []);
 
@@ -441,7 +454,7 @@ shots.forEach((s, i) => {
   if (YEAR[s.n] && !drop.has('year')) { const a0 = partTime(s, YEAR[s.n], 0); add(s, { t: T + a0 + .02, snd: 'type.run', align: 'span', n: Math.min(14, YEAR[s.n].replace(/ /g, '').length), dur: .35, gain: -2, kind: 'caption', what: `подпись «${YEAR[s.n]}» печатается`, vis: 'formula' }); }
 
   // 6) ручная постановка (герои пилота): звуки по формулам film/shots/chNN.js
-  if (man) for (const c of man.cues) add(s, { kind: 'foley', vis: 'formula', ...c, t: T + c.t, vt: c.vt != null ? T + c.vt : undefined });
+  if (man) for (const c of man.cues) add(s, { kind: 'foley', vis: 'formula', manual: true, ...c, t: T + c.t, vt: c.vt != null ? T + c.vt : undefined });
   // добавочный звук (cues_extra.mjs): ключ 'глава|начало текста'
   for (const [key, list] of EXTRA) { const k = key.indexOf('|'), m2 = key.slice(k + 1).match(/^(.*?)#(\d+)$/), pre = m2 && m2[1] ? m2[1] : key.slice(k + 1);
     if (+key.slice(0, k) !== s.ch || (pre === '#title' ? s.loc !== 'T-title' : !s.text.startsWith(pre))) continue;
@@ -452,8 +465,13 @@ shots.forEach((s, i) => {
         t = a != null ? a + dt : fb != null ? T + fb * d : null; if (a == null) console.warn(`EXTRA ${key}: слова «${w}» нет${fb != null ? ' — доля ' + fb : ' — пропущено'}`); }
       else if (p != null) t = T + evT(s, p, fb != null ? fb * d : d * .5) + dt;
       else t = T + (f != null ? f * d : (c.t ?? 0)) + (f != null ? dt : 0);
-      if (t != null) add(s, { kind: 'foley', vis: 'formula', what: `доп.: ${o.snd}`, ...o, t: Math.min(Math.max(t, T), s.end - .02) }); } }
+      if (t != null) add(s, { kind: 'foley', vis: 'formula', what: `доп.: ${o.snd}`, extra: true, ...o, t: Math.min(Math.max(t, T), s.end - .02) }); } }
+  // drop — постановка заново поставила эти звуки по своим формулам: общие правила, шаблоны и добавки плана с этими классами убираются
+  // (строка — класс звука, RegExp — по классу, 'extra' — все добавки cues_extra этого плана); ручные звуки плана остаются
+  if (man?.drop?.length) { const hit = c => man.drop.some(r => r === 'extra' ? c.extra : typeof r === 'string' ? c.snd === r : r.test(c.snd));
+    for (let i = cues.length - 1; i >= 0; i--) { const c = cues[i]; if (c.shot === s.n && !c.manual && hit(c)) { cues.splice(i, 1); dropped.push({ shot: s.n, snd: c.snd, t: c.t, what: c.what }); } } }
 });
+if (dropped.length) writeFileSync(join(HERE, 'out', 'dropped_by_manual' + (OUT_JSON === 'cues.json' ? '' : '_' + OUT_JSON.replace(/[.]json$/, '')) + '.json'), JSON.stringify(dropped, null, 1));
 for (const [key] of EXTRA) if (!extraHits.has(key)) console.warn(`EXTRA: ключ «${key}» не нашёл план`);
 
 // ---------- прорежение: ближе 70 мс к более важному звуку — рывок/толчок тише; два одинаковых звука ближе 120 мс — второй выкидывается ----------
@@ -466,8 +484,8 @@ for (const c of cues) if (/^(snap|snap\.soft|beat|hit\.event|hit\.kick)$/.test(c
 // удар камеры по слову (beat) — тихий жест; рядом (±0.3 с) уже есть звук события или рывок (±0.4 с) — удар немой (плотность ≤ 120/мин)
 for (let i = cues.length - 1; i >= 0; i--) { const c = cues[i]; if (c.snd !== 'beat') continue;
   if (cues.some(o => o !== c && o.shot === c.shot && ((o.kind !== 'camera' && o.kind !== 'transition' && Math.abs(o.t - c.t) < .3) || (/^snap/.test(o.snd) && Math.abs(o.t - c.t) < .4)))) cues.splice(i, 1); }
-// один и тот же звук в плане: ближе 120 мс или длинные (span) внахлёст — оставляем первый
-const dedup = []; for (const c of cues) { const dup = dedup.find(o => o.snd === c.snd && o.shot === c.shot && (Math.abs(o.t - c.t) < .12 || (o.align === 'span' && c.align === 'span' && c.t < o.t + (o.dur || 0)))); if (!dup) dedup.push(c); }
+// один и тот же звук в плане: ближе 120 мс (шаги step — 50 мс: полушаги быстрой походки идут через 0.1 с) или длинные (span) внахлёст — оставляем первый
+const dedup = []; for (const c of cues) { const dup = dedup.find(o => o.snd === c.snd && o.shot === c.shot && (Math.abs(o.t - c.t) < (c.snd === 'step' ? .05 : .12) || (o.align === 'span' && c.align === 'span' && c.t < o.t + (o.dur || 0)))); if (!dup) dedup.push(c); }
 cues.length = 0; cues.push(...dedup);
 cues.forEach((c, i) => { c.id = `c${String(i + 1).padStart(4, '0')}`; c.frame = Math.round(c.t * FPS); });
 

@@ -127,6 +127,12 @@ function doorBack(x, w, h) {                                                    
   x.fillStyle = '#9aa0aa'; for (const yy of [h * .3, h * .7]) x.fillRect(w * .86, yy - 6, w * .14, 12);
 }
 // внутренность: задняя стенка, боковины, две полки и дно; золото справа на каждой полке; ключ и снимок слева; sheet — сложенный лист у ключа
+// сложенный лист PAID в сейфе (гл. 8): прислонён к задней стенке, низ — на дне, контактная тень. P — центр линии сгиба (экран), k — масштаб плейта
+export const SAFE_SHEET_W = 68;
+export function sheetInSafe(ctx, P, k) {
+  ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.beginPath(); ctx.ellipse(P[0], P[1] + 44 * k, 38 * k, 4 * k, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  printout(ctx, P[0], P[1], SAFE_SHEET_W * k, .03, { circle: 1, paid: 1, fold: 1, foldBack: true }); }
+// o.keyAt / o.sheetAt / o.photoAt — свои точки (гл. 8: дверца открыта на .85, ключ и лист правее, чтобы дверца их не закрывала); иначе SAFE
 function safeInterior(ctx, v, o = {}) {
   const S = (x, y) => toS(v, [x, y]), k = v.k, { hingeX: x0, x1, y0, y1 } = SAFE, inset = 22;
   const poly = (pts, fill) => { ctx.beginPath(); pts.forEach((q, i) => { const P = S(q[0], q[1]); i ? ctx.lineTo(P[0], P[1]) : ctx.moveTo(P[0], P[1]); }); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); };
@@ -141,9 +147,9 @@ function safeInterior(ctx, v, o = {}) {
     ctx.fillStyle = '#e8b830'; ctx.fill(); ctx.lineWidth = 1.6 * k; ctx.strokeStyle = '#6a4a10'; ctx.stroke(); ctx.fillStyle = 'rgba(255,240,180,.55)'; ctx.fillRect(P[0] - w * .3, P[1] - h * .9, w * .5, h * .22); };
   for (const fy of SAFE.shelves) { const b = fy - 6; for (const [dx, dy] of [[-17, 0], [17, 0], [0, -11]]) bar(1640 + dx, b + dy, 1); }   // золото — на двух полках (дно — ключ и лист)
   for (const fy of floors) { const L = S((x0 + x1) / 2, fy - 70); ctx.save(); ctx.globalCompositeOperation = 'screen'; const g = ctx.createRadialGradient(L[0], L[1], 0, L[0], L[1], 150 * k); g.addColorStop(0, 'rgba(255,200,110,.22)'); g.addColorStop(1, 'rgba(255,190,100,0)'); ctx.fillStyle = g; ctx.fillRect(L[0] - 150 * k, L[1] - 150 * k, 300 * k, 300 * k); ctx.restore(); }   // тёплый отсвет внутри (как на плейте)
-  if (o.photo !== false) { const P = S(...SAFE.photo); polaroid(ctx, P[0], P[1], 44 * k, -.06, dinnerPic, 1); }                                       // снимок у задней стенки, верхняя полка
-  const K = S(...SAFE.key); ctx.save(); ctx.translate(K[0], K[1]); ctx.scale(1, .5); brassKey(ctx, 0, 0, .1 * k, -.08, o.glint || 0); ctx.restore();    // ключ лежит на дне
-  if (o.sheet > 0) { const P = S(...SAFE.sheet); printout(ctx, P[0], P[1] - 4 * k, 68 * k, .04, { circle: 1, paid: 1, fold: 1, foldBack: true }); }   // сложенный лист стоит у стенки рядом с ключом, PAID к нам
+  if (o.photo !== false) { const P = S(...(o.photoAt || SAFE.photo)); polaroid(ctx, P[0], P[1], 44 * k, -.06, dinnerPic, 1); }                          // снимок у задней стенки, верхняя полка
+  const K = S(...(o.keyAt || SAFE.key)); ctx.save(); ctx.translate(K[0], K[1]); ctx.scale(1, .5); brassKey(ctx, 0, 0, .1 * k, -.08, o.glint || 0); ctx.restore();    // ключ лежит на дне
+  if (o.sheet > 0) { const P = S(...(o.sheetAt || SAFE.sheet)); sheetInSafe(ctx, P, k); }   // сложенный лист прислонён к задней стенке рядом с ключом, PAID к нам
   ctx.save(); ctx.globalCompositeOperation = 'screen'; const L = S(x0 + 40, y0 + 60), g = ctx.createRadialGradient(L[0], L[1], 0, L[0], L[1], 330 * k); g.addColorStop(0, 'rgba(255,214,140,.18)'); g.addColorStop(1, 'rgba(255,200,120,0)');
   ctx.fillStyle = g; ctx.fillRect(L[0] - 330 * k, L[1] - 330 * k, 660 * k, 660 * k); ctx.restore();
 }

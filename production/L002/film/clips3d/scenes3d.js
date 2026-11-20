@@ -18,17 +18,22 @@ export const byChapter = {
     '2|switched on in a hundred': colossus({ shot: 'dark', v: 'days', rev: 2 }),          // rev 2: камера над рядами прохода 4.6, табло на подвесах к балке; DAY 1 … DAY 122 на «days»
   },
   5: {
-    '5|Follow the money to Memphis': { scene: 'memphis', set: {}, dur: true, from: 0, setFn: tl },   // пролёт к заводу; MEMPHIS, TN — подпись ядра
-    '5|Inside: Nvidia chips': colossus({ shot: 'thousands', v: 'on', rev: 3 }),   // rev 3 (ревью 1): камера внутри зала, дальние ряды загораются видимой волной вглубь   // rev 2: плавная волна + мягкий рывок; смена rev сбрасывает кэш кадров                   // на «thousands» дальние ряды загораются
-    '5|Its co-founder Jensen Huang': colossus({ shot: 'jensen' }),                        // Дженсен с планшетом; на «stepped» снимает бейдж CEO; подпись — ядра
-    '5|So there it was. Musk': colossus({ shot: 'pullback', rev: 3 }),   // rev 3 (ревью 1): одна стойка горит ярче, зал загорается волной; отъезд вверх над рядами на весь зал   // rev — версия пути (2: плавный отъезд без «пилы»); смена rev сбрасывает кэш кадров                            // отъезд от стойки на весь зал; рывок на «machine»
+    '5|Follow the money to Memphis': { scene: 'memphis', set: { rev: 2 }, dur: true, from: 0, setFn: tl },   // rev 2 (ревью 2, R7): 3D-пролёт над сеткой улиц к заводу на краю города; MEMPHIS, TN — подпись ядра
+    '5|Inside: Nvidia chips': colossus({ shot: 'thousands', v: 'on', rev: 4 }),   // rev 4 (ревью 2): тёмная половина прохода с модуля 2, на «thousands» волна от камеры к горизонту + плейт
+      // rev 3 (ревью 1): камера внутри зала, дальние ряды загораются видимой волной вглубь   // rev 2: плавная волна + мягкий рывок; смена rev сбрасывает кэш кадров                   // на «thousands» дальние ряды загораются
+    '5|Its co-founder Jensen Huang': colossus({ shot: 'jensen', rev: 2 }),   // rev 2 (ревью 2): кисти обхватывают край планшета и бейджа (пальцы на лицевой стороне)
+                           // Дженсен с планшетом; на «stepped» снимает бейдж CEO; подпись — ядра
+    '5|So there it was. Musk': colossus({ shot: 'pullback', rev: 4 }),   // rev 4 (ревью 2): путь d по оси прохода (без колонны у края), в начале горит одна стойка; взгляд ниже — лампа над камерой не входит в кадр
+      // rev 3 (ревью 1): одна стойка горит ярче, зал загорается волной; отъезд вверх над рядами на весь зал   // rev — версия пути (2: плавный отъезд без «пилы»); смена rev сбрасывает кэш кадров                            // отъезд от стойки на весь зал; рывок на «machine»
   },
   6: {
     '6|Anthropic got all of Colossus 1': colossus({ shot: 'leased', v: 'all', rev: 2 }),  // rev 2: таблички на дверях стоек, на «all» все разом перекидываются LEASED -> ANTHROPIC
   },
   7: {
-    '7|The AI he called misanthropic': colossus({ shot: 'leased', v: 'claude', rev: 2 }), // rev 2: табло CLAUDE на дверях стоек; крупный счётчик у входа щёлкает на «rent»
-    '7|The other built the machine': colossus({ shot: 'thousands', v: 'off', rev: 2 }),   // rev 2: на «fill» дальняя половина зала гаснет волной (огни, бра, лампы)
+    '7|The AI he called misanthropic': colossus({ shot: 'leased', v: 'claude', rev: 3 }),   // rev 3 (ревью 2): ворота HALL 1 с турникетом, счётчик на стойке ворот, щелчок к «rent»; табло только за воротами
+    // rev 2: табло CLAUDE на дверях стоек; крупный счётчик у входа щёлкает на «rent»
+    '7|The other built the machine': colossus({ shot: 'thousands', v: 'off', rev: 3 }),   // rev 3 (ревью 2): камера над стойками, с ~f40 дальние ряды гаснут волной к камере
+      // rev 2: на «fill» дальняя половина зала гаснет волной (огни, бра, лампы)
   },
 };
 export default Object.assign({}, ...Object.values(byChapter));

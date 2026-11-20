@@ -1530,5 +1530,87 @@
    "path": "sound/lib/rec/foley/turbine_roar_03.wav",
    "gain_db": 0
   }
+ ],
+ "step": [
+  {
+   "path": "sound/lib/rec/foley/steps_01.wav",
+   "src": "rec",
+   "name": "step_1_0",
+   "trim": [
+    0.584,
+    0.984
+   ],
+   "note": "один шаг, вырезан из steps_01 (L002, 20.11: шаги по act.walk)"
+  },
+  {
+   "path": "sound/lib/rec/foley/steps_01.wav",
+   "src": "rec",
+   "name": "step_1_1",
+   "trim": [
+    1.184,
+    1.584
+   ],
+   "note": "один шаг, вырезан из steps_01 (L002, 20.11: шаги по act.walk)"
+  },
+  {
+   "path": "sound/lib/rec/foley/steps_01.wav",
+   "src": "rec",
+   "name": "step_1_2",
+   "trim": [
+    1.792,
+    2.192
+   ],
+   "note": "один шаг, вырезан из steps_01 (L002, 20.11: шаги по act.walk)"
+  },
+  {
+   "path": "sound/lib/rec/foley/steps_02.wav",
+   "src": "rec",
+   "name": "step_2_3",
+   "trim": [
+    0.62,
+    1.02
+   ],
+   "note": "один шаг, вырезан из steps_02 (L002, 20.11: шаги по act.walk)"
+  },
+  {
+   "path": "sound/lib/rec/foley/steps_02.wav",
+   "src": "rec",
+   "name": "step_2_4",
+   "trim": [
+    1.249,
+    1.649
+   ],
+   "note": "один шаг, вырезан из steps_02 (L002, 20.11: шаги по act.walk)"
+  },
+  {
+   "path": "sound/lib/rec/foley/steps_02.wav",
+   "src": "rec",
+   "name": "step_2_5",
+   "trim": [
+    1.886,
+    2.286
+   ],
+   "note": "один шаг, вырезан из steps_02 (L002, 20.11: шаги по act.walk)"
+  },
+  {
+   "path": "sound/lib/rec/foley/steps_03.wav",
+   "src": "rec",
+   "name": "step_3_6",
+   "trim": [
+    1.803,
+    2.203
+   ],
+   "note": "один шаг, вырезан из steps_03 (L002, 20.11: шаги по act.walk)"
+  },
+  {
+   "path": "sound/lib/rec/foley/steps_03.wav",
+   "src": "rec",
+   "name": "step_3_7",
+   "trim": [
+    2.771,
+    3.171
+   ],
+   "note": "один шаг, вырезан из steps_03 (L002, 20.11: шаги по act.walk)"
+  }
  ]
 }

@@ -67,7 +67,7 @@ const waistcoat = (col, shirt) => cloth((x, S, VW) => { const ink = S.colors.ink
 const pinstripe = (base) => cloth((x, S, VW) => { x.save(); x.strokeStyle = 'rgba(220,220,240,.13)'; x.lineWidth = 2; for (let k = -100; k <= 100; k += 18) { x.beginPath(); x.moveTo(k, -160); x.lineTo(k, 160); x.stroke(); } x.restore(); base(x, { cx: 0, cy: 0, rx: RX }, S, VW); });
 
 HATS.LA_student = hairHat({ style: 'pony', light: '#4a3a34', mid: '#2a1e1a', dark: '#100a08' });
-HATS.LA_reporter = hairHat({ style: 'afro', light: '#4a3426', mid: '#2a1c14', dark: '#100a06', gloss: .1 }, roundGlasses);   // ведущий (S14): репортёр ≠ Маск — тёмная пышная шевелюра и круглые очки (было: русый пробор, как у Маска)
+HATS.LA_reporter = hairHat({ style: 'buzz', light: '#4a3426', mid: '#2a1c14', dark: '#100a06', gloss: .1 }, roundGlasses);   // ревью 2 (гл. 2, #70–#71): «шапка-гриб» afro читалась шлемом — короткий тёмный ёжик по своду черепа + круглые очки (≠ Маск, Альтман, Дарио); репортёр только в гл. 2   // ведущий (S14): репортёр ≠ Маск — тёмная пышная шевелюра и круглые очки (было: русый пробор, как у Маска)
 HATS.LA_eng = hairHat({ style: 'messy', light: '#3a3640', mid: '#18161c', dark: '#08070a', gloss: .2 });
 HATS.LA_eng2 = hairHat({ style: 'bob', light: '#3a3440', mid: '#16121a', dark: '#060508', gloss: .4 });
 HATS.LA_user = hairHat({ style: 'messy', light: '#f0dc9a', mid: '#c8aa5c', dark: '#7a6230', gloss: .3 });

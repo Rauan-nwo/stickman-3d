@@ -257,4 +257,7 @@ GEN_L002 = {
     'sand.pour': lambda s, d=1.2: norm(lp(cloth(d or 1.2, s), 4000), .4),
     'leaves.roll': lambda s, d=1.4: cloth(d or 1.4, s),
     'wood.knock': lambda s, d=None: knock(s),
+    # 20.11 (звук под новую постановку act.js): скрип петель дверцы (сейф, двери) на всё время поворота; комок бумаги в кулаке
+    'hinge.creak': lambda s, d=.5: norm(creak(max(.25, d or .5), s, 38 + 6 * (s % 3))),
+    'paper.crumple': lambda s, d=.3: norm(_rep(lambda k: paper(.07, s + k, 'flick') * (.6 + .4 * ((k * 7 + s) % 5) / 4), max(4, int((d or .3) / .045)), .045)),
 }

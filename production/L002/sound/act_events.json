@@ -1,0 +1,3250 @@
+{
+ "note": "sound/tools/act_scan.mjs — действия act.js по кадрам фильма (не править руками). t — секунды плана; off — сдвиг времени, переданного в act, от времени плана",
+ "act": [
+  {
+   "n": 6,
+   "key": "0|TRADER 2: Who's buying? TRADER: Everyone",
+   "fn": "turn",
+   "site": "shots/ch00.js:103",
+   "info": {
+    "t0": 0.05,
+    "dur": 0.2,
+    "a": "threeQuarter",
+    "b": "threeQuarter"
+   },
+   "off": 0
+  },
+  {
+   "n": 17,
+   "key": "1|HOST: Evening.",
+   "fn": "lampK",
+   "site": "shots/ch01.js:27",
+   "info": {
+    "t0": 0.1,
+    "off": false,
+    "dur": 0.18
+   },
+   "off": 0
+  },
+  {
+   "n": 21,
+   "key": "1|Three months later, he hands it the keys",
+   "fn": "toss",
+   "site": "shots/ch01.js:69",
+   "info": {
+    "t0": 1.5599999999999952,
+    "dur": 0.2,
+    "bounce": 0.9,
+    "h": 4
+   },
+   "off": 0
+  },
+  {
+   "n": 23,
+   "key": "1|So what changed?",
+   "fn": "turn",
+   "site": "shots/ch01.js:92",
+   "info": {
+    "t0": 0,
+    "dur": 0.2,
+    "a": "threeQuarter",
+    "b": "back"
+   },
+   "off": 0
+  },
+  {
+   "n": 23,
+   "key": "1|So what changed?",
+   "fn": "turn",
+   "site": "shots/ch01.js:92",
+   "info": {
+    "t0": 0.7700000000000017,
+    "dur": 0.2,
+    "a": "back",
+    "b": "threeQuarter"
+   },
+   "off": 0
+  },
+  {
+   "n": 34,
+   "key": "2|In 2015 he co-founded a lab called OpenA",
+   "fn": "pen",
+   "site": "shots/ch02.js:153",
+   "info": {
+    "t0": 1.2300000000000098,
+    "dur": 1.2,
+    "text": "OpenAI — nonprofit"
+   },
+   "off": null
+  },
+  {
+   "n": 34,
+   "key": "2|In 2015 he co-founded a lab called OpenA",
+   "fn": "walk",
+   "site": "shots/ch02.js:154",
+   "info": {
+    "t0": 0,
+    "t1": 0.9300000000000097,
+    "steps": 5,
+    "who": "musk",
+    "view": "side",
+    "x0": 850,
+    "x1": 1185
+   },
+   "off": 0
+  },
+  {
+   "n": 34,
+   "key": "2|In 2015 he co-founded a lab called OpenA",
+   "fn": "writeHand",
+   "site": "shots/ch02.js:156",
+   "info": {
+    "t0": 1.2300000000000098,
+    "t1": 2.4300000000000095,
+    "ap": 0.3,
+    "re": 0.4
+   },
+   "off": 0
+  },
+  {
+   "n": 34,
+   "key": "2|In 2015 he co-founded a lab called OpenA",
+   "fn": "turn",
+   "site": "shots/ch02.js:157",
+   "info": {
+    "t0": 0.9300000000000097,
+    "dur": 0.2,
+    "a": "side",
+    "b": "side"
+   },
+   "off": 0
+  },
+  {
+   "n": 34,
+   "key": "2|In 2015 he co-founded a lab called OpenA",
+   "fn": "walk",
+   "site": "shots/ch02.js:155",
+   "info": {
+    "t0": 1.1300000000000097,
+    "t1": 2.4500000000000095,
+    "steps": 4,
+    "who": "musk",
+    "view": "side",
+    "x0": 1185,
+    "x1": 1505
+   },
+   "off": 0
+  },
+  {
+   "n": 34,
+   "key": "2|In 2015 he co-founded a lab called OpenA",
+   "fn": "turn",
+   "site": "shots/ch02.js:157",
+   "info": {
+    "t0": 2.3600000000000096,
+    "dur": 0.16666666666666666,
+    "a": "side",
+    "b": "threeQuarter"
+   },
+   "off": 0
+  },
+  {
+   "n": 35,
+   "key": "2|with Sam Altman.",
+   "fn": "walk",
+   "site": "shots/ch02.js:163",
+   "info": {
+    "t0": 0,
+    "t1": 0.8399999999999977,
+    "steps": 8,
+    "who": "altman",
+    "view": "threeQuarter",
+    "x0": 1760,
+    "x1": 1330
+   },
+   "off": 0
+  },
+  {
+   "n": 37,
+   "key": "2|Musk pledged up to a billion dollars.",
+   "fn": "handshake",
+   "site": "shots/ch02.js:170",
+   "info": {
+    "t0": 0,
+    "t1": 0.32,
+    "t2": 1.95,
+    "pumps": 3
+   },
+   "off": 0
+  },
+  {
+   "n": 43,
+   "key": "2|then suggested folding the lab into Tesl",
+   "fn": "penPath",
+   "site": "shots/ch02.js:210",
+   "info": {
+    "t0": 1.0599999999999925,
+    "dur": 0.45,
+    "npts": 5
+   },
+   "off": null
+  },
+  {
+   "n": 43,
+   "key": "2|then suggested folding the lab into Tesl",
+   "fn": "pen",
+   "site": "shots/ch02.js:210",
+   "info": {
+    "t0": 1.5799999999999925,
+    "dur": 0.55,
+    "text": "TESLA"
+   },
+   "off": null
+  },
+  {
+   "n": 46,
+   "key": "2|MUSK: Then your odds are zero.",
+   "fn": "penPath",
+   "site": "shots/ch02.js:229",
+   "info": {
+    "t0": 0.2,
+    "dur": 0.55,
+    "npts": 49
+   },
+   "off": null
+  },
+  {
+   "n": 46,
+   "key": "2|MUSK: Then your odds are zero.",
+   "fn": "writeHand",
+   "site": "shots/ch02.js:229",
+   "info": {
+    "t0": 0.2,
+    "t1": 0.75,
+    "ap": 0.25,
+    "re": 0.35
+   },
+   "off": 0
+  },
+  {
+   "n": 47,
+   "key": "2|ALTMAN: Zero? MUSK: Zero.",
+   "fn": "penPath",
+   "site": "shots/ch02.js:235",
+   "info": {
+    "t0": 0.938,
+    "dur": 0.45,
+    "npts": 49
+   },
+   "off": null
+  },
+  {
+   "n": 47,
+   "key": "2|ALTMAN: Zero? MUSK: Zero.",
+   "fn": "writeHand",
+   "site": "shots/ch02.js:235",
+   "info": {
+    "t0": 0.938,
+    "t1": 1.388,
+    "ap": 0.2,
+    "re": 0.3
+   },
+   "off": 0
+  },
+  {
+   "n": 49,
+   "key": "2|In 2018 he left the board.",
+   "fn": "toss",
+   "site": "shots/ch02.js:243",
+   "info": {
+    "t0": 1.1410000000000053,
+    "dur": 0.32,
+    "bounce": 0.05,
+    "h": 10
+   },
+   "off": 0
+  },
+  {
+   "n": 56,
+   "key": "2|DANIELA: To what? DARIO: We'll find out.",
+   "fn": "walk",
+   "site": "shots/ch02.js:299",
+   "info": {
+    "t0": 0,
+    "t1": 1.3,
+    "steps": 3,
+    "who": "daniela",
+    "view": "threeQuarter",
+    "x0": 700,
+    "x1": 520
+   },
+   "off": 0
+  },
+  {
+   "n": 61,
+   "key": "2|Both had left OpenAI. Both had stopped t",
+   "fn": "lampK",
+   "site": "shots/ch02.js:308",
+   "info": {
+    "t0": 0.4410000000000025,
+    "off": true,
+    "dur": 0.25
+   },
+   "off": 0
+  },
+  {
+   "n": 66,
+   "key": "2|In March 2023, Musk signed an open lette",
+   "fn": "pen",
+   "site": "shots/ch02.js:570",
+   "info": {
+    "t0": 2.3910000000000027,
+    "dur": 0.7,
+    "text": "Elon Musk"
+   },
+   "off": null
+  },
+  {
+   "n": 89,
+   "key": "2|FOREMAN: Make room.",
+   "fn": "walk",
+   "site": "shots/ch02.js:461",
+   "info": {
+    "t0": -0.09900000000000658,
+    "t1": 0.4509999999999934,
+    "steps": 1,
+    "who": "foreman",
+    "view": "side",
+    "x0": 1290,
+    "x1": 1365
+   },
+   "off": 0
+  },
+  {
+   "n": 92,
+   "key": "2|Meanwhile, Musk sued OpenAI and Altman, ",
+   "fn": "press",
+   "site": "shots/ch02.js:500",
+   "info": {
+    "t0": 0.8810000000000002,
+    "hold": 0.14,
+    "come": 0.45
+   },
+   "off": 0
+  },
+  {
+   "n": 94,
+   "key": "2|to buy OpenAI's nonprofit outright.",
+   "fn": "turn",
+   "site": "shots/ch02.js:481",
+   "info": {
+    "t0": 2.3110000000000013,
+    "dur": 0.2,
+    "a": "threeQuarter",
+    "b": "threeQuarter"
+   },
+   "off": 0
+  },
+  {
+   "n": 107,
+   "key": "3|ENGINEER: Claude, write me a function. E",
+   "fn": "turn",
+   "site": "shots/ch03.js:252",
+   "info": {
+    "t0": 1.983,
+    "dur": 0.16666666666666666,
+    "a": "back",
+    "b": "side"
+   },
+   "off": 0
+  },
+  {
+   "n": 108,
+   "key": "3|ENGINEER: Why? ENGINEER 2: Because it's ",
+   "fn": "turn",
+   "site": "shots/ch03.js:261",
+   "info": {
+    "t0": 0,
+    "dur": 0.16666666666666666,
+    "a": "back",
+    "b": "side"
+   },
+   "off": 0
+  },
+  {
+   "n": 108,
+   "key": "3|ENGINEER: Why? ENGINEER 2: Because it's ",
+   "fn": "turn",
+   "site": "shots/ch03.js:261",
+   "info": {
+    "t0": 0.5800000000000001,
+    "dur": 0.16666666666666666,
+    "a": "back",
+    "b": "side"
+   },
+   "off": 0
+  },
+  {
+   "n": 111,
+   "key": "3|ENGINEER: Hello? ENGINEER 2: It's gone.",
+   "fn": "turn",
+   "site": "shots/ch03.js:282",
+   "info": {
+    "t0": 0.8149999999999522,
+    "dur": 0.16666666666666666,
+    "a": "back",
+    "b": "side"
+   },
+   "off": 0
+  },
+  {
+   "n": 119,
+   "key": "3|with your opponent's coach.",
+   "fn": "turn",
+   "site": "shots/ch03.js:73",
+   "info": {
+    "t0": 0.9610000000000173,
+    "dur": 0.16666666666666666,
+    "a": "side",
+    "b": "threeQuarter"
+   },
+   "off": 0
+  },
+  {
+   "n": 122,
+   "key": "3|COACH: Then why is your shirt on backwar",
+   "fn": "toss",
+   "site": "shots/ch03.js:90",
+   "info": {
+    "t0": 0.25,
+    "dur": 0.4,
+    "bounce": 0.12,
+    "h": 40
+   },
+   "off": 0
+  },
+  {
+   "n": 122,
+   "key": "3|COACH: Then why is your shirt on backwar",
+   "fn": "toss",
+   "site": "shots/ch03.js:90",
+   "info": {
+    "t0": 0.33,
+    "dur": 0.38,
+    "bounce": 0.12,
+    "h": 30
+   },
+   "off": 0
+  },
+  {
+   "n": 122,
+   "key": "3|COACH: Then why is your shirt on backwar",
+   "fn": "walk",
+   "site": "shots/ch03.js:91",
+   "info": {
+    "t0": 0.62,
+    "t1": 2.3,
+    "steps": 8,
+    "who": "coach",
+    "view": "side",
+    "x0": 1092,
+    "x1": 1542
+   },
+   "off": 0
+  },
+  {
+   "n": 122,
+   "key": "3|COACH: Then why is your shirt on backwar",
+   "fn": "turn",
+   "site": "shots/ch03.js:91",
+   "info": {
+    "t0": 0.5,
+    "dur": 0.16666666666666666,
+    "a": "threeQuarter",
+    "b": "side"
+   },
+   "off": 0
+  },
+  {
+   "n": 137,
+   "key": "3|Either way, he wasn't done.",
+   "fn": "pick",
+   "site": "shots/ch03.js:119",
+   "info": {
+    "t0": 1.150999999999965,
+    "come": 0.35
+   },
+   "off": 0
+  },
+  {
+   "n": 141,
+   "key": "3|They were busy.",
+   "fn": "toss",
+   "site": "shots/ch03.js:218",
+   "info": {
+    "t0": 0.0010000000000218168,
+    "dur": 0.2,
+    "bounce": 0,
+    "h": 0
+   },
+   "off": 0
+  },
+  {
+   "n": 142,
+   "key": "3|Businesses kept signing up for Claude, a",
+   "fn": "turn",
+   "site": "shots/ch03.js:225",
+   "info": {
+    "t0": 3.071000000000015,
+    "dur": 0.16666666666666666,
+    "a": "side",
+    "b": "threeQuarter"
+   },
+   "off": 0
+  },
+  {
+   "n": 142,
+   "key": "3|Businesses kept signing up for Claude, a",
+   "fn": "turn",
+   "site": "shots/ch03.js:225",
+   "info": {
+    "t0": 3.171000000000015,
+    "dur": 0.16666666666666666,
+    "a": "side",
+    "b": "threeQuarter"
+   },
+   "off": 0
+  },
+  {
+   "n": 147,
+   "key": "3|Because first, meet the man who should h",
+   "fn": "turn",
+   "site": "shots/ch03.js:148",
+   "info": {
+    "t0": 2.490999999999997,
+    "dur": 0.26666666666666666,
+    "a": "threeQuarter",
+    "b": "side"
+   },
+   "off": 0
+  },
+  {
+   "n": 155,
+   "key": "4|SBF: Eventually.",
+   "fn": "turn",
+   "site": "shots/ch04.js:169",
+   "info": {
+    "t0": 0.3010000000000332,
+    "dur": 0.2,
+    "a": "threeQuarter",
+    "b": "side"
+   },
+   "off": 0
+  },
+  {
+   "n": 163,
+   "key": "4|CLERK: Please hold.",
+   "fn": "walk",
+   "site": "shots/ch04.js:184",
+   "info": {
+    "t0": 0.7310000000000059,
+    "t1": 1.881000000000006,
+    "steps": 5,
+    "who": "clerkFtx",
+    "view": "side",
+    "x0": 960,
+    "x1": 1960
+   },
+   "off": 0
+  },
+  {
+   "n": 163,
+   "key": "4|CLERK: Please hold.",
+   "fn": "turn",
+   "site": "shots/ch04.js:184",
+   "info": {
+    "t0": 0.6310000000000059,
+    "dur": 0.16666666666666666,
+    "a": "threeQuarter",
+    "b": "side"
+   },
+   "off": 0
+  },
+  {
+   "n": 176,
+   "key": "4|INMATE: What happened? SBF: Everything e",
+   "fn": "turn",
+   "site": "shots/ch04.js:236",
+   "info": {
+    "t0": 0.18099999999998317,
+    "dur": 0.16666666666666666,
+    "a": "side",
+    "b": "threeQuarter"
+   },
+   "off": 0
+  },
+  {
+   "n": 178,
+   "key": "4|He has asked for a presidential pardon.",
+   "fn": "pen",
+   "site": "shots/ch04.js:243",
+   "info": {
+    "t0": 0.15,
+    "dur": 1.1210000000000035,
+    "text": "for clemency... — S.B.F."
+   },
+   "off": null
+  },
+  {
+   "n": 178,
+   "key": "4|He has asked for a presidential pardon.",
+   "fn": "writeHand",
+   "site": "shots/ch04.js:244",
+   "info": {
+    "t0": 0.15,
+    "t1": 1.2710000000000035,
+    "ap": 0.15,
+    "re": 0.3
+   },
+   "off": 0
+  },
+  {
+   "n": 212,
+   "key": "5|ACCOUNTANT: Costs? ACCOUNTANT 2: Already",
+   "fn": "toss",
+   "site": "shots/ch05.js:326",
+   "info": {
+    "t0": 1.2279999999999245,
+    "dur": 0.28,
+    "bounce": 0,
+    "h": 0
+   },
+   "off": 0
+  },
+  {
+   "n": 224,
+   "key": "5|In February, Musk folded xAI into his ro",
+   "fn": "press",
+   "site": "shots/ch05.js:335",
+   "info": {
+    "t0": 3.36099999999999,
+    "hold": 0.14,
+    "come": 0.5
+   },
+   "off": 0
+  },
+  {
+   "n": 234,
+   "key": "5|Meanwhile, in San Francisco, the company",
+   "fn": "pen",
+   "site": "shots/ch05.js:421",
+   "info": {
+    "t0": 3.9009999999999763,
+    "dur": 1,
+    "text": "NEED: COMPUTE"
+   },
+   "off": null
+  },
+  {
+   "n": 234,
+   "key": "5|Meanwhile, in San Francisco, the company",
+   "fn": "walk",
+   "site": "shots/ch05.js:422",
+   "info": {
+    "t0": 0.3,
+    "t1": 4.900999999999977,
+    "steps": 6,
+    "who": "dario",
+    "view": "side",
+    "x0": 1250,
+    "x1": 1700
+   },
+   "off": 0
+  },
+  {
+   "n": 234,
+   "key": "5|Meanwhile, in San Francisco, the company",
+   "fn": "writeHand",
+   "site": "shots/ch05.js:423",
+   "info": {
+    "t0": 3.9009999999999763,
+    "t1": 4.900999999999977,
+    "ap": 0.35,
+    "re": 0.4
+   },
+   "off": 0
+  },
+  {
+   "n": 239,
+   "key": "6|— (без голоса, музыка)",
+   "fn": "penPath",
+   "site": "shots/ch06.js:128",
+   "info": {
+    "t0": 0.9342,
+    "dur": 0.7,
+    "npts": 61
+   },
+   "off": null
+  },
+  {
+   "n": 241,
+   "key": "6|Musk goes to meet Anthropic's team himse",
+   "fn": "walk",
+   "site": "shots/ch06.js:138",
+   "info": {
+    "t0": 0,
+    "t1": 1.6009999999999536,
+    "steps": 9,
+    "who": "musk",
+    "view": "side",
+    "x0": 1700,
+    "x1": 1170
+   },
+   "off": 0
+  },
+  {
+   "n": 241,
+   "key": "6|Musk goes to meet Anthropic's team himse",
+   "fn": "turn",
+   "site": "shots/ch06.js:139",
+   "info": {
+    "t0": 1.6009999999999536,
+    "dur": 0.16666666666666666,
+    "a": "side",
+    "b": "threeQuarter"
+   },
+   "off": 0
+  },
+  {
+   "n": 247,
+   "key": "6|On May 3, they signed.",
+   "fn": "penPath",
+   "site": "shots/ch06.js:208",
+   "info": {
+    "t0": 1.001,
+    "dur": 0.55,
+    "npts": 51
+   },
+   "off": null
+  },
+  {
+   "n": 251,
+   "key": "6|LAWYER: And here. And here. MUSK: And he",
+   "fn": "press",
+   "site": "shots/ch06.js:188",
+   "info": {
+    "t0": 0.10099999999999909,
+    "hold": 0.08,
+    "come": 0.22
+   },
+   "off": 0
+  },
+  {
+   "n": 251,
+   "key": "6|LAWYER: And here. And here. MUSK: And he",
+   "fn": "press",
+   "site": "shots/ch06.js:188",
+   "info": {
+    "t0": 0.8899999999999864,
+    "hold": 0.08,
+    "come": 0.22
+   },
+   "off": 0
+  },
+  {
+   "n": 251,
+   "key": "6|LAWYER: And here. And here. MUSK: And he",
+   "fn": "press",
+   "site": "shots/ch06.js:188",
+   "info": {
+    "t0": 1.8700000000000045,
+    "hold": 0.08,
+    "come": 0.22
+   },
+   "off": 0
+  },
+  {
+   "n": 251,
+   "key": "6|LAWYER: And here. And here. MUSK: And he",
+   "fn": "writeHand",
+   "site": "shots/ch06.js:198",
+   "info": {
+    "t0": 2.7189999999999372,
+    "t1": 3.1689999999999374,
+    "ap": 0.4,
+    "re": 0.35
+   },
+   "off": 0
+  },
+  {
+   "n": 253,
+   "key": "6|The machine built for Grok would now run",
+   "fn": "press",
+   "site": "shots/ch06.js:229",
+   "info": {
+    "t0": 2.201000000000022,
+    "hold": 0.12,
+    "come": 0.5
+   },
+   "off": 0
+  },
+  {
+   "n": 256,
+   "key": "6|For Anthropic, it was the fastest way to",
+   "fn": "turn",
+   "site": "shots/ch06.js:248",
+   "info": {
+    "t0": 3.6710000000000265,
+    "dur": 0.16666666666666666,
+    "a": "threeQuarter",
+    "b": "threeQuarter"
+   },
+   "off": 0
+  },
+  {
+   "n": 257,
+   "key": "6|Both sides got what they needed. Neither",
+   "fn": "toss",
+   "site": "shots/ch06.js:259",
+   "info": {
+    "t0": 2.538,
+    "dur": 0.38,
+    "bounce": 0,
+    "h": 70
+   },
+   "off": 0
+  },
+  {
+   "n": 258,
+   "key": "6|ACCOUNTANT: They pay monthly? MUSK: On t",
+   "fn": "pick",
+   "site": "shots/ch06.js:271",
+   "info": {
+    "t0": 0.12100000000004912,
+    "come": 0.3
+   },
+   "off": 0
+  },
+  {
+   "n": 261,
+   "key": "6|DARIO: And if you do? MUSK: Ninety days.",
+   "fn": "press",
+   "site": "shots/ch06.js:309",
+   "info": {
+    "t0": 0.9380000000001019,
+    "hold": 0.12,
+    "come": 0.35
+   },
+   "off": 0
+  },
+  {
+   "n": 270,
+   "key": "6|AIDE: Sir, you were wrong? MUSK: Clearly",
+   "fn": "toss",
+   "site": "shots/ch06.js:335",
+   "info": {
+    "t0": 1.4309999999999719,
+    "dur": 0.32,
+    "bounce": 0.08,
+    "h": 20
+   },
+   "off": 0
+  },
+  {
+   "n": 274,
+   "key": "6|It was called Cursor.",
+   "fn": "press",
+   "site": "shots/ch06.js:369",
+   "info": {
+    "t0": 0.5009999999999764,
+    "hold": 0.1,
+    "come": 0.35
+   },
+   "off": 0
+  },
+  {
+   "n": 275,
+   "key": "6|In August, SpaceX bought Cursor.",
+   "fn": "press",
+   "site": "shots/ch06.js:473",
+   "info": {
+    "t0": 1.201,
+    "hold": 0.12,
+    "come": 0.5
+   },
+   "off": 0
+  },
+  {
+   "n": 297,
+   "key": "7|But their shares come with no votes.",
+   "fn": "press",
+   "site": "shots/ch06.js:473",
+   "info": {
+    "t0": 1.26,
+    "hold": 0.12,
+    "come": 0.5
+   },
+   "off": 0
+  },
+  {
+   "n": 303,
+   "key": "7|He's the landlord.",
+   "fn": "toss",
+   "site": "shots/ch07.js:200",
+   "info": {
+    "t0": 0.48099999999999454,
+    "dur": 0.55,
+    "bounce": 0,
+    "h": 75
+   },
+   "off": 0
+  },
+  {
+   "n": 312,
+   "key": "7|And he expects them to want ten more gig",
+   "fn": "press",
+   "site": "shots/ch07.js:256",
+   "info": {
+    "t0": 3.763,
+    "hold": 0.12,
+    "come": 0.5
+   },
+   "off": 0
+  },
+  {
+   "n": 324,
+   "key": "7|ALTMAN: Either.",
+   "fn": "turn",
+   "site": "shots/ch07.js:312",
+   "info": {
+    "t0": 0.30099999999997634,
+    "dur": 0.2,
+    "a": "threeQuarter",
+    "b": "side"
+   },
+   "off": 0
+  },
+  {
+   "n": 333,
+   "key": "7|AMAZON BANKER: They owe us how much? GOO",
+   "fn": "pick",
+   "site": "shots/ch07.js:351",
+   "info": {
+    "t0": 0.5210000000000037,
+    "come": 0.35
+   },
+   "off": 0
+  },
+  {
+   "n": 334,
+   "key": "7|MUSK: Gentlemen. Get in line.",
+   "fn": "walk",
+   "site": "shots/ch07.js:359",
+   "info": {
+    "t0": 0,
+    "t1": 0.75,
+    "steps": 6,
+    "who": "musk",
+    "view": "side",
+    "x0": 1420,
+    "x1": 1110
+   },
+   "off": 0
+  },
+  {
+   "n": 334,
+   "key": "7|MUSK: Gentlemen. Get in line.",
+   "fn": "turn",
+   "site": "shots/ch07.js:360",
+   "info": {
+    "t0": 0.75,
+    "dur": 0.16666666666666666,
+    "a": "side",
+    "b": "threeQuarter"
+   },
+   "off": 0
+  },
+  {
+   "n": 334,
+   "key": "7|MUSK: Gentlemen. Get in line.",
+   "fn": "walk",
+   "site": "shots/ch07.js:361",
+   "info": {
+    "t0": 1.180999999999949,
+    "t1": 1.730999999999949,
+    "steps": 1,
+    "who": "googleBanker",
+    "view": "side",
+    "x0": 700,
+    "x1": 730
+   },
+   "off": 0
+  },
+  {
+   "n": 334,
+   "key": "7|MUSK: Gentlemen. Get in line.",
+   "fn": "walk",
+   "site": "shots/ch07.js:361",
+   "info": {
+    "t0": 1.3309999999999491,
+    "t1": 1.8809999999999492,
+    "steps": 3,
+    "who": "amazonBanker",
+    "view": "side",
+    "x0": 420,
+    "x1": 560
+   },
+   "off": 0
+  },
+  {
+   "n": 334,
+   "key": "7|MUSK: Gentlemen. Get in line.",
+   "fn": "turn",
+   "site": "shots/ch07.js:362",
+   "info": {
+    "t0": 1.030999999999949,
+    "dur": 0.16666666666666666,
+    "a": "threeQuarter",
+    "b": "side"
+   },
+   "off": 0
+  },
+  {
+   "n": 334,
+   "key": "7|MUSK: Gentlemen. Get in line.",
+   "fn": "turn",
+   "site": "shots/ch07.js:362",
+   "info": {
+    "t0": 1.180999999999949,
+    "dur": 0.16666666666666666,
+    "a": "threeQuarter",
+    "b": "side"
+   },
+   "off": 0
+  },
+  {
+   "n": 336,
+   "key": "7|The people renting out the shovels make ",
+   "fn": "pick",
+   "site": "shots/ch07.js:383",
+   "info": {
+    "t0": 0.35,
+    "come": 0.3
+   },
+   "off": 0
+  },
+  {
+   "n": 341,
+   "key": "7|What happens to one of the most valuable",
+   "fn": "lampK",
+   "site": "shots/ch07.js:230",
+   "info": {
+    "t0": 5,
+    "off": true,
+    "dur": 0.4
+   },
+   "off": 0
+  },
+  {
+   "n": 344,
+   "key": "8|HOST: And the receipt goes",
+   "fn": "walk",
+   "site": "shots/ch08.js:44",
+   "info": {
+    "t0": 0,
+    "t1": 1.29,
+    "steps": 9,
+    "who": "moneyman",
+    "view": "threeQuarter",
+    "x0": 880,
+    "x1": 1290
+   },
+   "off": 0
+  },
+  {
+   "n": 345,
+   "key": "8|where all good receipts go.",
+   "fn": "walk",
+   "site": "shots/ch08.js:53",
+   "info": {
+    "t0": -0.3,
+    "t1": 0.3,
+    "steps": 1,
+    "who": "moneyman",
+    "view": "threeQuarter",
+    "x0": 1290,
+    "x1": 1330
+   },
+   "off": 0
+  },
+  {
+   "n": 345,
+   "key": "8|where all good receipts go.",
+   "fn": "walk",
+   "site": "shots/ch08.js:54",
+   "info": {
+    "t0": 1.3999999999999728,
+    "t1": 1.9799999999999727,
+    "steps": 1,
+    "who": "moneyman",
+    "view": "side",
+    "x0": 1330,
+    "x1": 1415
+   },
+   "off": 0
+  },
+  {
+   "n": 345,
+   "key": "8|where all good receipts go.",
+   "fn": "turn",
+   "site": "shots/ch08.js:55",
+   "info": {
+    "t0": 1.2299999999999727,
+    "dur": 0.2,
+    "a": "threeQuarter",
+    "b": "side"
+   },
+   "off": 0
+  },
+  {
+   "n": 348,
+   "key": "8|— (без голоса, музыка)",
+   "fn": "lampK",
+   "site": "shots/ch08.js:81",
+   "info": {
+    "t0": 1.55,
+    "off": true,
+    "dur": 0.35
+   },
+   "off": 0
+  }
+ ],
+ "items": {
+  "1": [
+   {
+    "id": "mallet",
+    "state": "held",
+    "t": 0,
+    "F": 0
+   }
+  ],
+  "2": [
+   {
+    "id": "mallet",
+    "state": "held",
+    "t": 0.02,
+    "F": 66
+   }
+  ],
+  "3": [
+   {
+    "id": "invoice",
+    "state": "air",
+    "t": 0.012,
+    "F": 121
+   },
+   {
+    "id": "invoice",
+    "state": "held",
+    "t": 0.479,
+    "F": 135
+   }
+  ],
+  "4": [
+   {
+    "id": "phone",
+    "state": "held",
+    "t": 0.006,
+    "F": 179
+   }
+  ],
+  "9": [
+   {
+    "id": "marker",
+    "state": "held",
+    "t": 0.017,
+    "F": 563
+   }
+  ],
+  "10": [
+   {
+    "id": "phone",
+    "state": "held",
+    "t": 0.002,
+    "F": 751
+   },
+   {
+    "id": "tablet",
+    "state": "held",
+    "t": 1.436,
+    "F": 794
+   }
+  ],
+  "11": [
+   {
+    "id": "phone",
+    "state": "held",
+    "t": 0.022,
+    "F": 895
+   }
+  ],
+  "12": [
+   {
+    "id": "tablet",
+    "state": "held",
+    "t": 0.022,
+    "F": 940
+   },
+   {
+    "id": "phone",
+    "state": "held",
+    "t": 0.022,
+    "F": 940
+   }
+  ],
+  "17": [
+   {
+    "id": "safeDoor",
+    "state": "placed",
+    "t": 0.02,
+    "F": 1320
+   },
+   {
+    "id": "sheet",
+    "state": "lying",
+    "t": 0.02,
+    "F": 1320
+   }
+  ],
+  "18": [
+   {
+    "id": "sheet",
+    "state": "lying",
+    "t": 0.027,
+    "F": 1352
+   }
+  ],
+  "19": [
+   {
+    "id": "safeDoor",
+    "state": "placed",
+    "t": 0.027,
+    "F": 1403
+   },
+   {
+    "id": "sheet",
+    "state": "held",
+    "t": 0.027,
+    "F": 1403
+   }
+  ],
+  "20": [
+   {
+    "id": "sheet",
+    "state": "lying",
+    "t": 0.013,
+    "F": 1453
+   },
+   {
+    "id": "pen",
+    "state": "held",
+    "t": 0.68,
+    "F": 1473
+   }
+  ],
+  "21": [
+   {
+    "id": "safeDoor",
+    "state": "placed",
+    "t": 0.027,
+    "F": 1526
+   },
+   {
+    "id": "sheet",
+    "state": "lying",
+    "t": 0.027,
+    "F": 1526
+   },
+   {
+    "id": "keys",
+    "state": "held",
+    "t": 0.027,
+    "F": 1526
+   },
+   {
+    "id": "keys",
+    "state": "air",
+    "t": 1.593,
+    "F": 1573
+   },
+   {
+    "id": "keys",
+    "state": "lying",
+    "t": 1.76,
+    "F": 1578
+   }
+  ],
+  "22": [
+   {
+    "id": "keys",
+    "state": "lying",
+    "t": 0.007,
+    "F": 1580
+   }
+  ],
+  "23": [
+   {
+    "id": "safeDoor",
+    "state": "placed",
+    "t": 0.013,
+    "F": 1657
+   },
+   {
+    "id": "sheet",
+    "state": "held",
+    "t": 0.013,
+    "F": 1657
+   },
+   {
+    "id": "sheet",
+    "state": "placed",
+    "t": 0.447,
+    "F": 1670
+   }
+  ],
+  "27": [
+   {
+    "id": "safeDoor",
+    "state": "placed",
+    "t": 0.008,
+    "F": 1888
+   }
+  ],
+  "33": [
+   {
+    "id": "page2014",
+    "state": "held",
+    "t": 0.003,
+    "F": 2387
+   },
+   {
+    "id": "page2014",
+    "state": "gone",
+    "t": 2.203,
+    "F": 2453
+   }
+  ],
+  "34": [
+   {
+    "id": "marker",
+    "state": "held",
+    "t": 0.028,
+    "F": 2466
+   }
+  ],
+  "37": [
+   {
+    "id": "check",
+    "state": "held",
+    "t": 0.025,
+    "F": 2701
+   }
+  ],
+  "43": [
+   {
+    "id": "marker",
+    "state": "held",
+    "t": 0.015,
+    "F": 3237
+   }
+  ],
+  "46": [
+   {
+    "id": "marker",
+    "state": "held",
+    "t": 0.006,
+    "F": 3452
+   }
+  ],
+  "47": [
+   {
+    "id": "marker",
+    "state": "held",
+    "t": 0.006,
+    "F": 3497
+   }
+  ],
+  "49": [
+   {
+    "id": "plate",
+    "state": "held",
+    "t": 0.02,
+    "F": 3596
+   },
+   {
+    "id": "plate",
+    "state": "air",
+    "t": 1.153,
+    "F": 3630
+   },
+   {
+    "id": "plate",
+    "state": "placed",
+    "t": 1.486,
+    "F": 3640
+   }
+  ],
+  "51": [
+   {
+    "id": "pack0",
+    "state": "lying",
+    "t": 0.024,
+    "F": 3739
+   },
+   {
+    "id": "pack0",
+    "state": "held",
+    "t": 0.591,
+    "F": 3756
+   },
+   {
+    "id": "pack0",
+    "state": "lying",
+    "t": 1.358,
+    "F": 3779
+   },
+   {
+    "id": "pack1",
+    "state": "lying",
+    "t": 1.358,
+    "F": 3779
+   },
+   {
+    "id": "pack1",
+    "state": "held",
+    "t": 1.924,
+    "F": 3796
+   },
+   {
+    "id": "pack1",
+    "state": "lying",
+    "t": 2.724,
+    "F": 3820
+   },
+   {
+    "id": "pack2",
+    "state": "lying",
+    "t": 2.724,
+    "F": 3820
+   },
+   {
+    "id": "pack2",
+    "state": "held",
+    "t": 3.291,
+    "F": 3837
+   }
+  ],
+  "52": [
+   {
+    "id": "boxDA",
+    "state": "held",
+    "t": 0.011,
+    "F": 3876
+   }
+  ],
+  "55": [
+   {
+    "id": "tape",
+    "state": "held",
+    "t": 0.006,
+    "F": 4063
+   },
+   {
+    "id": "boxDA",
+    "state": "held",
+    "t": 0.006,
+    "F": 4063
+   }
+  ],
+  "56": [
+   {
+    "id": "boxDA",
+    "state": "held",
+    "t": 0.031,
+    "F": 4152
+   }
+  ],
+  "59": [
+   {
+    "id": "mug",
+    "state": "held",
+    "t": 0.004,
+    "F": 4342
+   },
+   {
+    "id": "tent",
+    "state": "held",
+    "t": 0.004,
+    "F": 4342
+   },
+   {
+    "id": "tent",
+    "state": "placed",
+    "t": 1.504,
+    "F": 4387
+   }
+  ],
+  "61": [
+   {
+    "id": "eraser",
+    "state": "held",
+    "t": 2.435,
+    "F": 4610
+   }
+  ],
+  "65": [
+   {
+    "id": "mug",
+    "state": "placed",
+    "t": 1.096,
+    "F": 4851
+   }
+  ],
+  "66": [
+   {
+    "id": "pen",
+    "state": "held",
+    "t": 1.922,
+    "F": 4932
+   }
+  ],
+  "70": [
+   {
+    "id": "mic",
+    "state": "held",
+    "t": 0.01,
+    "F": 5327
+   }
+  ],
+  "71": [
+   {
+    "id": "mic",
+    "state": "held",
+    "t": 0.006,
+    "F": 5409
+   }
+  ],
+  "78": [
+   {
+    "id": "phone",
+    "state": "held",
+    "t": 0.011,
+    "F": 6086
+   }
+  ],
+  "80": [
+   {
+    "id": "phone",
+    "state": "held",
+    "t": 0.014,
+    "F": 6180
+   }
+  ],
+  "87": [
+   {
+    "id": "server",
+    "state": "held",
+    "t": 0.012,
+    "F": 6672
+   },
+   {
+    "id": "server",
+    "state": "placed",
+    "t": 0.945,
+    "F": 6700
+   }
+  ],
+  "91": [
+   {
+    "id": "tag",
+    "state": "placed",
+    "t": 1.504,
+    "F": 6933
+   }
+  ],
+  "92": [
+   {
+    "id": "stamp",
+    "state": "held",
+    "t": 0.024,
+    "F": 6955
+   },
+   {
+    "id": "lawsuit",
+    "state": "held",
+    "t": 0.024,
+    "F": 6955
+   }
+  ],
+  "94": [
+   {
+    "id": "envelope",
+    "state": "placed",
+    "t": 1.82,
+    "F": 7316
+   }
+  ],
+  "96": [
+   {
+    "id": "phone",
+    "state": "held",
+    "t": 0.003,
+    "F": 7401
+   }
+  ],
+  "99": [
+   {
+    "id": "lawsuit",
+    "state": "air",
+    "t": 0.014,
+    "F": 7606
+   },
+   {
+    "id": "lawsuit",
+    "state": "lying",
+    "t": 1.848,
+    "F": 7661
+   }
+  ],
+  "101": [
+   {
+    "id": "folder",
+    "state": "held",
+    "t": 0.027,
+    "F": 7806
+   }
+  ],
+  "105": [
+   {
+    "id": "marker",
+    "state": "held",
+    "t": 3.283,
+    "F": 8269
+   }
+  ],
+  "113": [
+   {
+    "id": "marker",
+    "state": "held",
+    "t": 4.993,
+    "F": 8902
+   }
+  ],
+  "114": [
+   {
+    "id": "plug",
+    "state": "placed",
+    "t": 0.002,
+    "F": 8938
+   },
+   {
+    "id": "plug",
+    "state": "held",
+    "t": 2.402,
+    "F": 9010
+   }
+  ],
+  "115": [
+   {
+    "id": "phone",
+    "state": "held",
+    "t": 0.021,
+    "F": 9028
+   }
+  ],
+  "118": [
+   {
+    "id": "padL",
+    "state": "held",
+    "t": 0.022,
+    "F": 9262
+   },
+   {
+    "id": "padR",
+    "state": "held",
+    "t": 0.022,
+    "F": 9262
+   },
+   {
+    "id": "gloveL",
+    "state": "held",
+    "t": 0.022,
+    "F": 9262
+   },
+   {
+    "id": "gloveR",
+    "state": "held",
+    "t": 0.022,
+    "F": 9262
+   }
+  ],
+  "119": [
+   {
+    "id": "padL",
+    "state": "held",
+    "t": 0.022,
+    "F": 9358
+   },
+   {
+    "id": "padR",
+    "state": "held",
+    "t": 0.022,
+    "F": 9358
+   },
+   {
+    "id": "gloveL",
+    "state": "held",
+    "t": 0.022,
+    "F": 9358
+   },
+   {
+    "id": "gloveR",
+    "state": "held",
+    "t": 0.022,
+    "F": 9358
+   }
+  ],
+  "120": [
+   {
+    "id": "padL",
+    "state": "held",
+    "t": 0.01,
+    "F": 9411
+   },
+   {
+    "id": "padR",
+    "state": "held",
+    "t": 0.01,
+    "F": 9411
+   },
+   {
+    "id": "gloveL",
+    "state": "held",
+    "t": 0.01,
+    "F": 9411
+   },
+   {
+    "id": "gloveR",
+    "state": "held",
+    "t": 0.01,
+    "F": 9411
+   }
+  ],
+  "121": [
+   {
+    "id": "padL",
+    "state": "held",
+    "t": 0.013,
+    "F": 9477
+   },
+   {
+    "id": "padR",
+    "state": "held",
+    "t": 0.013,
+    "F": 9477
+   },
+   {
+    "id": "gloveL",
+    "state": "held",
+    "t": 0.013,
+    "F": 9477
+   },
+   {
+    "id": "gloveR",
+    "state": "held",
+    "t": 0.013,
+    "F": 9477
+   }
+  ],
+  "122": [
+   {
+    "id": "pad",
+    "state": "air",
+    "t": 0.265,
+    "F": 9556
+   },
+   {
+    "id": "pad",
+    "state": "lying",
+    "t": 0.665,
+    "F": 9568
+   },
+   {
+    "id": "pad",
+    "state": "air",
+    "t": 0.665,
+    "F": 9568
+   },
+   {
+    "id": "pad",
+    "state": "lying",
+    "t": 0.699,
+    "F": 9569
+   },
+   {
+    "id": "pad",
+    "state": "air",
+    "t": 0.699,
+    "F": 9569
+   },
+   {
+    "id": "pad",
+    "state": "lying",
+    "t": 0.732,
+    "F": 9570
+   }
+  ],
+  "123": [
+   {
+    "id": "plaque",
+    "state": "air",
+    "t": 1.907,
+    "F": 9670
+   },
+   {
+    "id": "plaque",
+    "state": "placed",
+    "t": 2.041,
+    "F": 9674
+   }
+  ],
+  "124": [
+   {
+    "id": "phone",
+    "state": "held",
+    "t": 0.03,
+    "F": 9711
+   },
+   {
+    "id": "phone",
+    "state": "lying",
+    "t": 0.897,
+    "F": 9737
+   }
+  ],
+  "128": [
+   {
+    "id": "phone",
+    "state": "held",
+    "t": 0.006,
+    "F": 9982
+   }
+  ],
+  "130": [
+   {
+    "id": "safeDoor",
+    "state": "placed",
+    "t": 0.012,
+    "F": 10068
+   },
+   {
+    "id": "printout",
+    "state": "held",
+    "t": 0.012,
+    "F": 10068
+   }
+  ],
+  "133": [
+   {
+    "id": "safeDoor",
+    "state": "placed",
+    "t": 0.026,
+    "F": 10423
+   },
+   {
+    "id": "printout",
+    "state": "air",
+    "t": 0.026,
+    "F": 10423
+   },
+   {
+    "id": "printout",
+    "state": "lying",
+    "t": 0.326,
+    "F": 10432
+   }
+  ],
+  "136": [
+   {
+    "id": "phone",
+    "state": "held",
+    "t": 0.007,
+    "F": 10758
+   }
+  ],
+  "137": [
+   {
+    "id": "phone",
+    "state": "lying",
+    "t": 0.026,
+    "F": 10825
+   },
+   {
+    "id": "phone",
+    "state": "held",
+    "t": 1.16,
+    "F": 10859
+   }
+  ],
+  "139": [
+   {
+    "id": "laptop",
+    "state": "held",
+    "t": 0.008,
+    "F": 10991
+   }
+  ],
+  "140": [
+   {
+    "id": "laptop",
+    "state": "held",
+    "t": 0.028,
+    "F": 11042
+   }
+  ],
+  "141": [
+   {
+    "id": "stack",
+    "state": "air",
+    "t": 0.031,
+    "F": 11093
+   },
+   {
+    "id": "stack",
+    "state": "lying",
+    "t": 0.231,
+    "F": 11099
+   }
+  ],
+  "149": [
+   {
+    "id": "laptop",
+    "state": "held",
+    "t": 0.031,
+    "F": 11685
+   }
+  ],
+  "150": [
+   {
+    "id": "laptop",
+    "state": "held",
+    "t": 0.033,
+    "F": 11751
+   }
+  ],
+  "153": [
+   {
+    "id": "folder",
+    "state": "held",
+    "t": 0.004,
+    "F": 12007
+   },
+   {
+    "id": "laptop",
+    "state": "held",
+    "t": 0.004,
+    "F": 12007
+   }
+  ],
+  "154": [
+   {
+    "id": "folder",
+    "state": "held",
+    "t": 0.026,
+    "F": 12123
+   },
+   {
+    "id": "laptop",
+    "state": "held",
+    "t": 0.026,
+    "F": 12123
+   }
+  ],
+  "155": [
+   {
+    "id": "folder",
+    "state": "held",
+    "t": 0.007,
+    "F": 12188
+   },
+   {
+    "id": "laptop",
+    "state": "held",
+    "t": 0.007,
+    "F": 12188
+   }
+  ],
+  "160": [
+   {
+    "id": "phone",
+    "state": "held",
+    "t": 0.007,
+    "F": 12584
+   }
+  ],
+  "162": [
+   {
+    "id": "phone",
+    "state": "held",
+    "t": 0.007,
+    "F": 12674
+   }
+  ],
+  "163": [
+   {
+    "id": "headset",
+    "state": "held",
+    "t": 0.407,
+    "F": 12731
+   }
+  ],
+  "164": [
+   {
+    "id": "gavel",
+    "state": "held",
+    "t": 0.007,
+    "F": 12764
+   }
+  ],
+  "166": [
+   {
+    "id": "marker",
+    "state": "held",
+    "t": 2.52,
+    "F": 12959
+   }
+  ],
+  "167": [
+   {
+    "id": "envelope",
+    "state": "held",
+    "t": 0.03,
+    "F": 13026
+   },
+   {
+    "id": "envelope",
+    "state": "lying",
+    "t": 1.163,
+    "F": 13060
+   }
+  ],
+  "169": [
+   {
+    "id": "folder",
+    "state": "held",
+    "t": 0.002,
+    "F": 13212
+   },
+   {
+    "id": "envelope",
+    "state": "held",
+    "t": 0.002,
+    "F": 13212
+   }
+  ],
+  "170": [
+   {
+    "id": "folder",
+    "state": "held",
+    "t": 0.025,
+    "F": 13289
+   }
+  ],
+  "178": [
+   {
+    "id": "letter",
+    "state": "lying",
+    "t": 0.006,
+    "F": 14017
+   },
+   {
+    "id": "marker",
+    "state": "held",
+    "t": 0.006,
+    "F": 14017
+   }
+  ],
+  "189": [
+   {
+    "id": "complaint",
+    "state": "held",
+    "t": 0.006,
+    "F": 14903
+   }
+  ],
+  "195": [
+   {
+    "id": "safeDoor",
+    "state": "placed",
+    "t": 0.019,
+    "F": 15416
+   }
+  ],
+  "196": [
+   {
+    "id": "badge",
+    "state": "held",
+    "t": 0.019,
+    "F": 15500
+   }
+  ],
+  "197": [
+   {
+    "id": "badge",
+    "state": "held",
+    "t": 0,
+    "F": 15558
+   },
+   {
+    "id": "badge",
+    "state": "gone",
+    "t": 0.667,
+    "F": 15578
+   }
+  ],
+  "201": [
+   {
+    "id": "bill",
+    "state": "lying",
+    "t": 0.004,
+    "F": 15999
+   }
+  ],
+  "207": [
+   {
+    "id": "mascot",
+    "state": "placed",
+    "t": 0.031,
+    "F": 16410
+   }
+  ],
+  "208": [
+   {
+    "id": "mascot",
+    "state": "placed",
+    "t": 0.006,
+    "F": 16491
+   },
+   {
+    "id": "mascot",
+    "state": "gone",
+    "t": 1.806,
+    "F": 16545
+   }
+  ],
+  "211": [
+   {
+    "id": "ledger",
+    "state": "lying",
+    "t": 0.032,
+    "F": 16881
+   }
+  ],
+  "212": [
+   {
+    "id": "ledger",
+    "state": "lying",
+    "t": 0.023,
+    "F": 16931
+   },
+   {
+    "id": "bills",
+    "state": "air",
+    "t": 1.256,
+    "F": 16968
+   },
+   {
+    "id": "bills",
+    "state": "lying",
+    "t": 1.523,
+    "F": 16976
+   }
+  ],
+  "213": [
+   {
+    "id": "piggy",
+    "state": "placed",
+    "t": 0.007,
+    "F": 16992
+   }
+  ],
+  "217": [
+   {
+    "id": "mug",
+    "state": "placed",
+    "t": 0.003,
+    "F": 17347
+   },
+   {
+    "id": "mug",
+    "state": "held",
+    "t": 1.437,
+    "F": 17390
+   },
+   {
+    "id": "mug",
+    "state": "placed",
+    "t": 1.537,
+    "F": 17393
+   }
+  ],
+  "218": [
+   {
+    "id": "crown",
+    "state": "placed",
+    "t": 0.013,
+    "F": 17407
+   },
+   {
+    "id": "plane",
+    "state": "air",
+    "t": 1.747,
+    "F": 17459
+   },
+   {
+    "id": "plane",
+    "state": "lying",
+    "t": 2.247,
+    "F": 17474
+   },
+   {
+    "id": "plane",
+    "state": "air",
+    "t": 2.247,
+    "F": 17474
+   },
+   {
+    "id": "plane",
+    "state": "lying",
+    "t": 2.28,
+    "F": 17475
+   },
+   {
+    "id": "plane",
+    "state": "air",
+    "t": 2.28,
+    "F": 17475
+   },
+   {
+    "id": "plane",
+    "state": "lying",
+    "t": 2.313,
+    "F": 17476
+   },
+   {
+    "id": "plane",
+    "state": "air",
+    "t": 2.313,
+    "F": 17476
+   },
+   {
+    "id": "plane",
+    "state": "lying",
+    "t": 2.347,
+    "F": 17477
+   },
+   {
+    "id": "plane",
+    "state": "air",
+    "t": 2.347,
+    "F": 17477
+   },
+   {
+    "id": "plane",
+    "state": "lying",
+    "t": 2.38,
+    "F": 17478
+   },
+   {
+    "id": "plane",
+    "state": "air",
+    "t": 2.38,
+    "F": 17478
+   },
+   {
+    "id": "plane",
+    "state": "lying",
+    "t": 2.413,
+    "F": 17479
+   },
+   {
+    "id": "plane",
+    "state": "air",
+    "t": 2.413,
+    "F": 17479
+   },
+   {
+    "id": "plane",
+    "state": "lying",
+    "t": 2.447,
+    "F": 17480
+   }
+  ],
+  "220": [
+   {
+    "id": "phone",
+    "state": "held",
+    "t": 0.029,
+    "F": 17674
+   }
+  ],
+  "221": [
+   {
+    "id": "crown",
+    "state": "placed",
+    "t": 0.003,
+    "F": 17861
+   },
+   {
+    "id": "plane",
+    "state": "lying",
+    "t": 0.003,
+    "F": 17861
+   },
+   {
+    "id": "plane",
+    "state": "air",
+    "t": 0.003,
+    "F": 17861
+   },
+   {
+    "id": "plane",
+    "state": "lying",
+    "t": 0.036,
+    "F": 17862
+   },
+   {
+    "id": "plane",
+    "state": "air",
+    "t": 0.036,
+    "F": 17862
+   },
+   {
+    "id": "plane",
+    "state": "lying",
+    "t": 0.069,
+    "F": 17863
+   },
+   {
+    "id": "plane",
+    "state": "air",
+    "t": 0.069,
+    "F": 17863
+   },
+   {
+    "id": "plane",
+    "state": "lying",
+    "t": 0.103,
+    "F": 17864
+   },
+   {
+    "id": "plane",
+    "state": "air",
+    "t": 0.869,
+    "F": 17887
+   },
+   {
+    "id": "plane",
+    "state": "lying",
+    "t": 0.903,
+    "F": 17888
+   },
+   {
+    "id": "plane",
+    "state": "air",
+    "t": 0.903,
+    "F": 17888
+   },
+   {
+    "id": "plane",
+    "state": "lying",
+    "t": 0.936,
+    "F": 17889
+   },
+   {
+    "id": "plane",
+    "state": "air",
+    "t": 0.936,
+    "F": 17889
+   },
+   {
+    "id": "plane",
+    "state": "lying",
+    "t": 0.969,
+    "F": 17890
+   },
+   {
+    "id": "plane",
+    "state": "air",
+    "t": 0.969,
+    "F": 17890
+   },
+   {
+    "id": "plane",
+    "state": "lying",
+    "t": 1.003,
+    "F": 17891
+   },
+   {
+    "id": "plane",
+    "state": "air",
+    "t": 1.003,
+    "F": 17891
+   },
+   {
+    "id": "plane",
+    "state": "lying",
+    "t": 1.036,
+    "F": 17892
+   },
+   {
+    "id": "plane",
+    "state": "air",
+    "t": 1.036,
+    "F": 17892
+   },
+   {
+    "id": "plane",
+    "state": "lying",
+    "t": 1.069,
+    "F": 17893
+   },
+   {
+    "id": "plane",
+    "state": "air",
+    "t": 1.069,
+    "F": 17893
+   },
+   {
+    "id": "plane",
+    "state": "lying",
+    "t": 1.103,
+    "F": 17894
+   },
+   {
+    "id": "plane",
+    "state": "air",
+    "t": 1.103,
+    "F": 17894
+   },
+   {
+    "id": "plane",
+    "state": "lying",
+    "t": 1.136,
+    "F": 17895
+   },
+   {
+    "id": "plane",
+    "state": "air",
+    "t": 1.136,
+    "F": 17895
+   },
+   {
+    "id": "plane",
+    "state": "lying",
+    "t": 1.169,
+    "F": 17896
+   },
+   {
+    "id": "plane",
+    "state": "air",
+    "t": 1.169,
+    "F": 17896
+   },
+   {
+    "id": "plane",
+    "state": "lying",
+    "t": 1.203,
+    "F": 17897
+   },
+   {
+    "id": "plane",
+    "state": "air",
+    "t": 1.203,
+    "F": 17897
+   },
+   {
+    "id": "plane",
+    "state": "lying",
+    "t": 1.236,
+    "F": 17898
+   },
+   {
+    "id": "plane",
+    "state": "air",
+    "t": 1.236,
+    "F": 17898
+   },
+   {
+    "id": "plane",
+    "state": "lying",
+    "t": 1.269,
+    "F": 17899
+   }
+  ],
+  "222": [
+   {
+    "id": "crown",
+    "state": "placed",
+    "t": 0.02,
+    "F": 17919
+   },
+   {
+    "id": "plane",
+    "state": "lying",
+    "t": 0.02,
+    "F": 17919
+   },
+   {
+    "id": "crown",
+    "state": "held",
+    "t": 1.52,
+    "F": 17964
+   }
+  ],
+  "224": [
+   {
+    "id": "stamp",
+    "state": "held",
+    "t": 0.006,
+    "F": 18024
+   },
+   {
+    "id": "merger",
+    "state": "lying",
+    "t": 0.006,
+    "F": 18024
+   }
+  ],
+  "227": [
+   {
+    "id": "phone",
+    "state": "held",
+    "t": 0.027,
+    "F": 18431
+   }
+  ],
+  "228": [
+   {
+    "id": "phone",
+    "state": "held",
+    "t": 0.003,
+    "F": 18517
+   }
+  ],
+  "233": [
+   {
+    "id": "bill0",
+    "state": "air",
+    "t": 1.708,
+    "F": 18996
+   },
+   {
+    "id": "bill1",
+    "state": "air",
+    "t": 1.841,
+    "F": 19000
+   },
+   {
+    "id": "bill2",
+    "state": "air",
+    "t": 2.008,
+    "F": 19005
+   },
+   {
+    "id": "bill3",
+    "state": "air",
+    "t": 2.141,
+    "F": 19009
+   },
+   {
+    "id": "bill0",
+    "state": "lying",
+    "t": 2.208,
+    "F": 19011
+   },
+   {
+    "id": "bill4",
+    "state": "air",
+    "t": 2.308,
+    "F": 19014
+   },
+   {
+    "id": "bill1",
+    "state": "lying",
+    "t": 2.341,
+    "F": 19015
+   },
+   {
+    "id": "bill5",
+    "state": "air",
+    "t": 2.441,
+    "F": 19018
+   },
+   {
+    "id": "bill2",
+    "state": "lying",
+    "t": 2.508,
+    "F": 19020
+   },
+   {
+    "id": "bill6",
+    "state": "air",
+    "t": 2.608,
+    "F": 19023
+   },
+   {
+    "id": "bill3",
+    "state": "lying",
+    "t": 2.641,
+    "F": 19024
+   },
+   {
+    "id": "bill7",
+    "state": "air",
+    "t": 2.741,
+    "F": 19027
+   },
+   {
+    "id": "bill4",
+    "state": "lying",
+    "t": 2.808,
+    "F": 19029
+   },
+   {
+    "id": "bill8",
+    "state": "air",
+    "t": 2.908,
+    "F": 19032
+   },
+   {
+    "id": "bill5",
+    "state": "lying",
+    "t": 2.941,
+    "F": 19033
+   },
+   {
+    "id": "bill6",
+    "state": "lying",
+    "t": 3.108,
+    "F": 19038
+   },
+   {
+    "id": "bill7",
+    "state": "lying",
+    "t": 3.241,
+    "F": 19042
+   },
+   {
+    "id": "bill8",
+    "state": "lying",
+    "t": 3.408,
+    "F": 19047
+   }
+  ],
+  "234": [
+   {
+    "id": "marker",
+    "state": "held",
+    "t": 0.026,
+    "F": 19054
+   }
+  ],
+  "235": [
+   {
+    "id": "box",
+    "state": "held",
+    "t": 0.027,
+    "F": 19207
+   }
+  ],
+  "236": [
+   {
+    "id": "laptop",
+    "state": "held",
+    "t": 0.026,
+    "F": 19284
+   },
+   {
+    "id": "box",
+    "state": "lying",
+    "t": 0.026,
+    "F": 19284
+   }
+  ],
+  "239": [
+   {
+    "id": "pen",
+    "state": "held",
+    "t": 0.632,
+    "F": 19603
+   }
+  ],
+  "241": [
+   {
+    "id": "lens",
+    "state": "held",
+    "t": 0.014,
+    "F": 19697
+   }
+  ],
+  "243": [
+   {
+    "id": "lens",
+    "state": "held",
+    "t": 0.016,
+    "F": 19963
+   }
+  ],
+  "244": [
+   {
+    "id": "lens",
+    "state": "held",
+    "t": 0.015,
+    "F": 20045
+   }
+  ],
+  "245": [
+   {
+    "id": "lens",
+    "state": "held",
+    "t": 0.012,
+    "F": 20092
+   }
+  ],
+  "247": [
+   {
+    "id": "pen",
+    "state": "held",
+    "t": 0.6,
+    "F": 20208
+   }
+  ],
+  "250": [
+   {
+    "id": "pen",
+    "state": "held",
+    "t": 0.739,
+    "F": 20423
+   },
+   {
+    "id": "contract",
+    "state": "lying",
+    "t": 0.739,
+    "F": 20423
+   },
+   {
+    "id": "sheet2",
+    "state": "lying",
+    "t": 0.739,
+    "F": 20423
+   }
+  ],
+  "251": [
+   {
+    "id": "tab",
+    "state": "held",
+    "t": 0.005,
+    "F": 20446
+   },
+   {
+    "id": "pen",
+    "state": "held",
+    "t": 0.672,
+    "F": 20466
+   },
+   {
+    "id": "contract",
+    "state": "lying",
+    "t": 0.672,
+    "F": 20466
+   },
+   {
+    "id": "sheet2",
+    "state": "lying",
+    "t": 0.672,
+    "F": 20466
+   }
+  ],
+  "253": [
+   {
+    "id": "stamp",
+    "state": "held",
+    "t": 1.664,
+    "F": 20633
+   }
+  ],
+  "255": [
+   {
+    "id": "bill",
+    "state": "held",
+    "t": 0.027,
+    "F": 20725
+   },
+   {
+    "id": "check",
+    "state": "held",
+    "t": 0.027,
+    "F": 20725
+   }
+  ],
+  "257": [
+   {
+    "id": "sorry",
+    "state": "held",
+    "t": 0.012,
+    "F": 20980
+   }
+  ],
+  "258": [
+   {
+    "id": "folder",
+    "state": "held",
+    "t": 0.012,
+    "F": 21082
+   },
+   {
+    "id": "calendar",
+    "state": "held",
+    "t": 0.146,
+    "F": 21086
+   }
+  ],
+  "259": [
+   {
+    "id": "bill",
+    "state": "lying",
+    "t": 1.86,
+    "F": 21200
+   },
+   {
+    "id": "bill",
+    "state": "air",
+    "t": 2.26,
+    "F": 21212
+   }
+  ],
+  "260": [
+   {
+    "id": "contract",
+    "state": "lying",
+    "t": 0.832,
+    "F": 21251
+   },
+   {
+    "id": "sheet2",
+    "state": "lying",
+    "t": 0.832,
+    "F": 21251
+   }
+  ],
+  "261": [
+   {
+    "id": "sticker",
+    "state": "held",
+    "t": 0.017,
+    "F": 21287
+   },
+   {
+    "id": "contract",
+    "state": "lying",
+    "t": 0.017,
+    "F": 21287
+   },
+   {
+    "id": "sheet2",
+    "state": "lying",
+    "t": 0.017,
+    "F": 21287
+   }
+  ],
+  "264": [
+   {
+    "id": "marker",
+    "state": "held",
+    "t": 2.635,
+    "F": 21518
+   }
+  ],
+  "266": [
+   {
+    "id": "marker",
+    "state": "held",
+    "t": 4.475,
+    "F": 21793
+   }
+  ],
+  "267": [
+   {
+    "id": "phone",
+    "state": "held",
+    "t": 0.014,
+    "F": 21833
+   }
+  ],
+  "270": [
+   {
+    "id": "tablet",
+    "state": "held",
+    "t": 0.03,
+    "F": 22171
+   },
+   {
+    "id": "phone",
+    "state": "held",
+    "t": 0.03,
+    "F": 22171
+   },
+   {
+    "id": "tablet",
+    "state": "air",
+    "t": 1.464,
+    "F": 22214
+   },
+   {
+    "id": "tablet",
+    "state": "lying",
+    "t": 1.764,
+    "F": 22223
+   }
+  ],
+  "271": [
+   {
+    "id": "phone",
+    "state": "held",
+    "t": 0.017,
+    "F": 22253
+   },
+   {
+    "id": "tablet",
+    "state": "lying",
+    "t": 0.017,
+    "F": 22253
+   }
+  ],
+  "275": [
+   {
+    "id": "stamp",
+    "state": "held",
+    "t": 0.68,
+    "F": 22546
+   }
+  ],
+  "280": [
+   {
+    "id": "marker",
+    "state": "held",
+    "t": 0.135,
+    "F": 23025
+   }
+  ],
+  "286": [
+   {
+    "id": "phone",
+    "state": "held",
+    "t": 1.142,
+    "F": 23816
+   }
+  ],
+  "297": [
+   {
+    "id": "stamp",
+    "state": "held",
+    "t": 0.727,
+    "F": 24569
+   }
+  ],
+  "298": [
+   {
+    "id": "key",
+    "state": "held",
+    "t": 0.018,
+    "F": 24613
+   }
+  ],
+  "299": [
+   {
+    "id": "checkbook",
+    "state": "held",
+    "t": 0.016,
+    "F": 24663
+   }
+  ],
+  "303": [
+   {
+    "id": "keys",
+    "state": "held",
+    "t": 0.007,
+    "F": 24950
+   },
+   {
+    "id": "keys",
+    "state": "air",
+    "t": 0.507,
+    "F": 24965
+   },
+   {
+    "id": "keys",
+    "state": "held",
+    "t": 1.04,
+    "F": 24981
+   }
+  ],
+  "304": [
+   {
+    "id": "lease",
+    "state": "held",
+    "t": 0.019,
+    "F": 24995
+   }
+  ],
+  "305": [
+   {
+    "id": "printout",
+    "state": "held",
+    "t": 0.028,
+    "F": 25053
+   },
+   {
+    "id": "check",
+    "state": "held",
+    "t": 1.561,
+    "F": 25099
+   },
+   {
+    "id": "check",
+    "state": "gone",
+    "t": 2.295,
+    "F": 25121
+   }
+  ],
+  "312": [
+   {
+    "id": "stamp",
+    "state": "held",
+    "t": 3.216,
+    "F": 25788
+   }
+  ],
+  "319": [
+   {
+    "id": "phone",
+    "state": "held",
+    "t": 0.024,
+    "F": 26328
+   }
+  ],
+  "320": [
+   {
+    "id": "phone",
+    "state": "held",
+    "t": 0.02,
+    "F": 26388
+   }
+  ],
+  "322": [
+   {
+    "id": "phone",
+    "state": "held",
+    "t": 0.033,
+    "F": 26613
+   }
+  ],
+  "323": [
+   {
+    "id": "phone",
+    "state": "held",
+    "t": 0.015,
+    "F": 26723
+   }
+  ],
+  "325": [
+   {
+    "id": "keys",
+    "state": "held",
+    "t": 0.016,
+    "F": 26835
+   },
+   {
+    "id": "check",
+    "state": "held",
+    "t": 0.016,
+    "F": 26835
+   },
+   {
+    "id": "keys",
+    "state": "air",
+    "t": 0.483,
+    "F": 26849
+   },
+   {
+    "id": "keys",
+    "state": "held",
+    "t": 0.783,
+    "F": 26858
+   }
+  ],
+  "327": [
+   {
+    "id": "phone",
+    "state": "held",
+    "t": 0.033,
+    "F": 26933
+   }
+  ],
+  "330": [
+   {
+    "id": "marker",
+    "state": "held",
+    "t": 1.029,
+    "F": 27201
+   }
+  ],
+  "333": [
+   {
+    "id": "calc",
+    "state": "held",
+    "t": 0.543,
+    "F": 27568
+   }
+  ],
+  "335": [
+   {
+    "id": "newspaper",
+    "state": "air",
+    "t": 1.342,
+    "F": 27739
+   },
+   {
+    "id": "newspaper",
+    "state": "gone",
+    "t": 2.509,
+    "F": 27774
+   }
+  ],
+  "336": [
+   {
+    "id": "shovel",
+    "state": "held",
+    "t": 0.354,
+    "F": 27791
+   },
+   {
+    "id": "coins",
+    "state": "held",
+    "t": 1.087,
+    "F": 27813
+   }
+  ],
+  "340": [
+   {
+    "id": "phone",
+    "state": "held",
+    "t": 0.007,
+    "F": 28088
+   }
+  ],
+  "342": [
+   {
+    "id": "safeDoor",
+    "state": "placed",
+    "t": 0.027,
+    "F": 28337
+   },
+   {
+    "id": "sheet",
+    "state": "held",
+    "t": 0.027,
+    "F": 28337
+   }
+  ],
+  "343": [
+   {
+    "id": "safeDoor",
+    "state": "placed",
+    "t": 0.014,
+    "F": 28381
+   }
+  ],
+  "344": [
+   {
+    "id": "safeDoor",
+    "state": "placed",
+    "t": 0.024,
+    "F": 28465
+   },
+   {
+    "id": "sheet",
+    "state": "held",
+    "t": 0.024,
+    "F": 28465
+   }
+  ],
+  "345": [
+   {
+    "id": "safeDoor",
+    "state": "placed",
+    "t": 0.018,
+    "F": 28490
+   },
+   {
+    "id": "sheet",
+    "state": "held",
+    "t": 0.018,
+    "F": 28490
+   }
+  ],
+  "346": [
+   {
+    "id": "safeDoor",
+    "state": "placed",
+    "t": 0.013,
+    "F": 28557
+   },
+   {
+    "id": "sheet",
+    "state": "held",
+    "t": 0.013,
+    "F": 28557
+   }
+  ],
+  "347": [
+   {
+    "id": "safeDoor",
+    "state": "placed",
+    "t": 0.026,
+    "F": 28618
+   },
+   {
+    "id": "sheet",
+    "state": "held",
+    "t": 0.026,
+    "F": 28618
+   },
+   {
+    "id": "sheet",
+    "state": "placed",
+    "t": 0.626,
+    "F": 28636
+   }
+  ],
+  "348": [
+   {
+    "id": "safeDoor",
+    "state": "placed",
+    "t": 0.03,
+    "F": 28676
+   }
+  ]
+ }
+}

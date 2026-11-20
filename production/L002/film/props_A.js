@@ -201,8 +201,13 @@ export function piggy(ctx, x, y, w, a = 'NONPROFIT', b = 'FOR PROFIT', k = 0) { 
 export function calendarPad(ctx, x, y, w, pages, k) { const h = w * 1.1; ctx.save(); ctx.translate(x, y);
   ctx.fillStyle = '#2a2a30'; ctx.fillRect(-w / 2, -h / 2, w, h * .16); const i0 = Math.min(pages.length - 1, Math.floor(k));
   for (let i = pages.length - 1; i >= i0; i--) { const fly = i === i0 ? k - i0 : 0; ctx.save(); if (fly > 0) { ctx.translate(fly * fly * w * 3.4, -fly * h * 1.2 + fly * fly * h * 2.6); ctx.rotate(fly * 2.2); }   // непрозрачный листок отрывается и улетает за кадр с поворотом (ревью #118)
-    ctx.fillStyle = '#f6f2e8'; ctx.fillRect(-w / 2, -h / 2 + h * .16, w, h * .84); ctx.strokeStyle = 'rgba(0,0,0,.4)'; ctx.lineWidth = 2; ctx.strokeRect(-w / 2, -h / 2 + h * .16, w, h * .84);
-    const [m, d] = pages[i].split('|'); txt(ctx, m, 0, -h * .14, h * .12, '#a01818', { wt: 900, font: TYPE, max: w * .9 }); txt(ctx, d, 0, h * .16, h * .34, '#1c1c24', { wt: 900, font: TYPE, max: w * .9 }); ctx.restore(); }
+    calendarLeaf(ctx, 0, 0, w, pages[i]); ctx.restore(); }
+  ctx.restore(); }
+// один листок календаря (как в calendarPad): (x, y) — центр всего блока календаря, w — его ширина; shade 0..1 — листок в тени (вышел из света лампы)
+export function calendarLeaf(ctx, x, y, w, page, shade = 0) { const h = w * 1.1; ctx.save(); ctx.translate(x, y);
+  ctx.fillStyle = '#f6f2e8'; ctx.fillRect(-w / 2, -h / 2 + h * .16, w, h * .84); ctx.strokeStyle = 'rgba(0,0,0,.4)'; ctx.lineWidth = 2; ctx.strokeRect(-w / 2, -h / 2 + h * .16, w, h * .84);
+  const [m, d] = page.split('|'); txt(ctx, m, 0, -h * .14, h * .12, '#a01818', { wt: 900, font: TYPE, max: w * .9 }); txt(ctx, d, 0, h * .16, h * .34, '#1c1c24', { wt: 900, font: TYPE, max: w * .9 });
+  if (shade > 0) { ctx.fillStyle = `rgba(22,14,10,${clamp(shade).toFixed(3)})`; ctx.fillRect(-w / 2 - 1, -h / 2 + h * .16 - 1, w + 2, h * .84 + 2); }
   ctx.restore(); }
 
 // ---------- бокс ----------
@@ -340,8 +345,17 @@ export function docShot(ctx, t, o = {}) { const size = o.size || 44, lh = size *
   ctx.save(); ctx.translate(cx, cy); ctx.scale(push, push); ctx.translate(-cx, -cy);
   TPLx.document(ctx, t, { dur: 1e6, slideIn: settle, page: pk, redact: 'faint', size, head, org: o.org || '', title: o.title || '', lines: o.lines || [], highlight: hl ? [hl.line] : [], hlAt: hl ? hl.at : 99, hlStep: .2,
     stamp: o.stamp || null, stampAt: o.stampAt ?? 99, stampX: o.stampX, stampY: o.stampY, stampScale: o.stampScale });
-  if (o.margin && t > o.margin.at) { const k = Math.min(1, (t - o.margin.at) / .5), P = S(pw - 50, 600); ctx.save(); ctx.translate(P[0], P[1]); ctx.rotate(r - .08); ctx.font = `700 ${Math.round(40 * pk)}px 'Segoe Print', cursive`; ctx.fillStyle = '#1c2a6a';
-    ctx.textAlign = 'right'; const s2 = o.margin.text, n = Math.ceil(s2.length * k); s2.split('\n').forEach((ln, i) => ctx.fillText(ln.slice(0, Math.max(0, n - i * 14)), 0, i * 40 * pk)); ctx.restore(); }
+  // пометка на полях (ревью 2, #166): пишет РУЧКА в кисти — буквы только из-под кончика, строка за строкой, дописана целиком; рука с локтем от правого нижнего края
+  if (o.margin) { const m = o.margin, lines = m.text.split('\n'), fz = 40, dur = m.dur ?? .8; ctx.save(); ctx.font = `700 ${fz}px 'Segoe Print', cursive`;
+    const wd = lines.map(l => ctx.measureText(l).width), tot = wd.reduce((a2, b2) => a2 + b2, 0), mw = Math.max(...wd), x0 = pw - 34 - mw, y0 = m.y ?? 600, gap = 50;
+    const pr = Math.max(0, Math.min(1, (t - m.at) / dur)) * tot; let acc = 0, tipD = [x0, y0];
+    const O = S(0, 0); ctx.translate(O[0], O[1]); ctx.rotate(r); ctx.scale(pk, pk); ctx.fillStyle = '#1c2a6a'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    lines.forEach((ln, i) => { const w = Math.max(0, Math.min(wd[i], pr - acc)); if (w > 0) { ctx.save(); ctx.beginPath(); ctx.rect(x0 - 6, y0 + i * gap - fz, w + 6, fz * 2); ctx.clip(); ctx.fillText(ln, x0, y0 + i * gap); ctx.restore(); }
+      if (pr >= acc && (pr <= acc + wd[i] || i === lines.length - 1)) tipD = [x0 + Math.min(w, wd[i]), y0 + i * gap + (pr < tot && t > m.at ? 9 * Math.sin(pr * .35) : 0)]; acc += wd[i]; });
+    ctx.restore();
+    const tip = S(tipD[0], tipD[1]), a = -2.25, L = 66 * 4.4, hand = [tip[0] - Math.cos(a) * L, tip[1] - Math.sin(a) * L], t1 = m.at + dur;
+    const hh = ACTx.hand(t, [[m.at - .4, [Wx + 160, Hx + 260]], [m.at, hand], [t1, hand], [t1 + .5, [Wx + 220, Hx + 300]]]), H2 = t >= m.at && t <= t1 ? hand : hh.to;
+    if (t > m.at - .4 && t < t1 + .5 && H2) ACTx.insertArm(ctx, { sh: [Wx - 120, Hx + 120], hand: H2, k: 4.4, elbow: -1, held: ACTx.held(ACTx.PROP.pen('#1c2a6a'), { abs: a, id: 'pen' }) }); }
   if (o.big && t > o.big.at - .05) { const k = Math.min(1, (t - o.big.at + .05) / .25), sc = .6 + .4 * (1 - Math.pow(1 - k, 3)) + .08 * Math.sin(Math.PI * k), P = S(pw / 2, lineY(o.big.line));
     ctx.save(); ctx.translate(P[0], P[1]); ctx.rotate(r); ctx.scale(sc, sc); ctx.globalAlpha = Math.min(1, k * 2); ctx.font = `900 ${Math.round(o.big.size || 96)}px Bahnschrift, 'Arial Black', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillStyle = o.big.col || '#c8231f'; ctx.fillText(o.big.text, 0, 0, pw * pk * .9); ctx.restore(); }
@@ -356,13 +370,23 @@ const E2 = x => 1 - Math.pow(1 - x, 3);
 
 // ---------- шаблон «телефон» в финале (ревью 1, S8): телефон в кисти (рука от нижнего края кадра), палец другой руки жмёт кнопку ----------
 // phoneShot(ctx, t, { screen(q, w, h), press: { at, u, v } — палец касается точки экрана (доли) в момент at, k — масштаб руки, bg — цвет фона })
-export function phoneShot(ctx, t, o = {}) { const k = o.k ?? 8.6, sway = Math.sin(t * 1.3) * 6, HP = [Wx / 2 - 30 + sway, Hx * .97];
-  const g = ctx.createRadialGradient(Wx * .5, Hx * .45, 50, Wx * .5, Hx * .5, Wx * .7); g.addColorStop(0, o.bg || '#2a2f3c'); g.addColorStop(1, '#0a0b10'); ctx.fillStyle = g; ctx.fillRect(0, 0, Wx, Hx);
-  const r = ACTx.insertArm(ctx, { sh: [Wx * .5 - 620, Hx + 760], hand: HP, k, held: ACTx.held((q, info) => { q.translate(32, 0); ACTx.PROP.phone(o.screen)(q, info); }, { abs: -Math.PI / 2, id: 'phone' }) });   // кисть держит нижний край телефона, экран открыт
-  const pw = 36 * k, ph = 74 * k, top = [HP[0], HP[1] - ph * 1.25];   // экран телефона: центр ≈ кисть − 0.32·h вверх; верх — ph·.82 над кистью
-  if (o.press) { const p = o.press, X = HP[0] - pw / 2 + pw * p.u, Y = HP[1] - 32 * k - ph * .32 - ph / 2 + ph * p.v, tap = ACTx.hand(t, [[p.at - .45, [Wx + 300, Y + 260]], [p.at - .06, [X + 18, Y - 70]], [p.at, [X + 6, Y - 6]], [p.at + .12, [X + 6, Y - 6]], [p.at + .4, [X + 60, Y - 80]], [p.at + .9, [Wx + 320, Y + 260]]]);
-    if (t > p.at - .45 && t < p.at + .9) ACTx.insertArm(ctx, { sh: [Wx + 380, Hx + 420], hand: tap.to, k: k * .92, grip: 'point', a: -2.3 }); }
-  return { hand: r.hand, top }; }
+// ревью 2 (#160 #162 #220 #228): телефон висел над кулаком — теперь кисть держит его сзади: предплечье из-под низа, ладонь за корпусом,
+//   кончики трёх пальцев загибаются через правый край, большой палец лежит на левом; экран открыт. press — палец другой руки жмёт кнопку (u, v — доли экрана).
+export function phoneShot(ctx, t, o = {}) { const k = 8.6, sway = Math.sin(t * 1.3) * 6, pw = 370, ph = 760, cx = Wx / 2 + sway, cy = Hx * .48, x0 = cx - pw / 2, y0 = cy - ph / 2, INKx = '#141014';
+  if (!o.noBg) { const g = ctx.createRadialGradient(Wx * .5, Hx * .45, 50, Wx * .5, Hx * .5, Wx * .7); g.addColorStop(0, o.bg || '#2a2f3c'); g.addColorStop(1, '#0a0b10'); ctx.fillStyle = g; ctx.fillRect(0, 0, Wx, Hx); }   // noBg — фон рисует постановка (вставка в локации)
+  const HP = [cx + 10, y0 + ph * .72];
+  const r = ACTx.insertArm(ctx, { sh: [cx + 330, Hx + 640], hand: HP, k, grip: 'fist', cuff: o.cuff });                 // кисть за телефоном (корпус перекроет ладонь)
+  ctx.save(); ctx.lineJoin = 'round'; ctx.beginPath(); ctx.roundRect(x0, y0, pw, ph, 38); ctx.fillStyle = '#16161c'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INKx; ctx.stroke();
+  const sx = x0 + 14, sy = y0 + 46, sw = pw - 28, sh = ph - 92; ctx.save(); ctx.beginPath(); ctx.roundRect(sx, sy, sw, sh, 14); ctx.clip(); ctx.translate(sx, sy);
+  if (o.screen) o.screen(ctx, sw, sh); else { ctx.fillStyle = '#3a5a8a'; ctx.fillRect(0, 0, sw, sh); } ctx.restore();
+  ctx.fillStyle = '#0a0a0e'; ctx.beginPath(); ctx.roundRect(cx - 34, y0 + 18, 68, 12, 6); ctx.fill(); ctx.restore();                   // динамик
+  ctx.save(); ctx.fillStyle = INKx; ctx.strokeStyle = 'rgba(255,214,150,.28)'; ctx.lineWidth = 3;                               // пальцы через правый край, большой палец — на левом
+  for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.ellipse(x0 + pw + 2, y0 + ph * (.6 + i * .085), 34, 27, -.25, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.arc(x0 + pw - 8, y0 + ph * (.6 + i * .085), 16, Math.PI * .6, Math.PI * 1.3); ctx.stroke(); }
+  ctx.beginPath(); ctx.ellipse(x0 + 4, y0 + ph * .66, 26, 66, .25, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  ACTx.track(ctx, 'phone', [cx, cy], 'held');
+  if (o.press) { const p = o.press, X = sx + sw * p.u, Y = sy + sh * p.v, tap = ACTx.hand(t, [[p.at - .45, [Wx + 300, Y + 360]], [p.at - .06, [X + 100, Y + 40]], [p.at, [X + 70, Y + 80]], [p.at + .12, [X + 70, Y + 80]], [p.at + .4, [X + 140, Y + 30]], [p.at + .9, [Wx + 320, Y + 360]]]);   // кончик пальца (2.1 r от кисти по a) — на кнопке
+    if (t > p.at - .45 && t < p.at + .9) ACTx.insertArm(ctx, { sh: [Wx + 40, Hx + 220], hand: tap.to, k: k * .6, grip: 'point', a: -2.3 }); }
+  return { hand: r.hand, top: [cx, y0] }; }
 
 // ---------- шаблон «карта» в финале (ревью 1, S8): карта ядра без собственного наезда + вещи на карте в той же проекции ----------
 // mapShot(ctx, t, { view, labels, pins, routes, push: [fx, fy, k] — наезд (lon/lat, кратность), draw(ctx, P) — вещи: P([lon, lat]) -> экран })

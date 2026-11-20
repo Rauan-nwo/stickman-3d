@@ -85,6 +85,8 @@ LEVEL = {
     'lamp.on': -20, 'lamp.swing': -16, 'tv.hum': -30, 'tv.blip': -16, 'phone.line': -24, 'page.tear': -14, 'paper.plane': -14,
     'laptop.open': -14, 'gate.open': -12, 'finger.snap': -10, 'stack.drop': -8, 'hit.red': -10, 'beep': -14, 'wood.knock': -12,
     'door.open': -14,
+    # 20.11 звук под постановку act.js: одиночный шаг (нарезка steps_0x, palette_rec.json), скрип петель, комок бумаги
+    'step': -21, 'hinge.creak': -18, 'paper.crumple': -17,
 }
 FEATURED = {'bell.strike', 'gavel', 'boxing.bell', 'cork.pop', 'safe.close', 'keys.drop', 'stack.drop', 'laugh.jensen', 'laugh.man', 'laugh.woman', 'laugh.group', 'pen.click', 'finger.tap', 'knock', 'stamp', 'sting.chapter', 'sting.title', 'riser.title', 'hit.reveal', 'glass.clink', 'water.splash', 'hit.punch',
             'door.slam', 'alarm.hit', 'hit.number', 'hit.card', 'shutter'}

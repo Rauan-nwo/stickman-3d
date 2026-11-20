@@ -135,7 +135,7 @@ function camOf(s, d) {
     const sz = s.snap != null && kind !== 'static' ? 1 + SNAP_Z * outExpo((t - s.snap) / SNAP_T) : 1;
     // второй и следующие рывки (s.snaps): перекадровка сдвигом 7 % ширины за 5 кадров и дожим 4 %, без изменения яркости
     let rz = 1; if (s.snaps && kind !== 'static') s.snaps.forEach((p, i) => { const k = outExpo((t - p.t) / SNAP_T); ox += (i % 2 ? 1 : -1) * dir * .07 * k; rz *= 1 + .04 * k; });
-    const sh = kick && t > ts && t < ts + .35 ? 14 * Math.sin((t - ts) * 60) * (1 - (t - ts) / .35) : 0;
+    const sh = kick && t > ts && t < ts + .35 ? (FIN.on ? 8 * Math.sin(Math.PI * (t - ts) / .35) : 14 * Math.sin((t - ts) * 60) * (1 - (t - ts) / .35)) : 0;   // финал: один плавный толчок (синус 60 рад/с на 30 к/с давал дрожь кадр-через-кадр)
     return { z: z * sz * rz, snapZ: sz * rz, dx: ox, dy: oy, rot: 0, sh, kind };
   };
 }
@@ -361,7 +361,7 @@ export function animatic(stage, opt, HK = {}) {
   function content(ctx, s, t) {
     CUR_S = s;
     const d = s.dur, sz = sizeOf(s.framing), cam = camOf(s, d)(t), sp = speakerOf(s);
-    if (!/^T-(card|title)$/.test(s.loc)) for (const t0 of eventTimes(s, d)) { const u = t - t0; if (u > 0 && u < .25) cam.sh += 9 * Math.sin(u * 55) * (1 - u / .25); }   // толчок камеры на появлении
+    if (!/^T-(card|title)$/.test(s.loc)) for (const t0 of eventTimes(s, d)) { const u = t - t0; if (u > 0 && u < .25) cam.sh += HK.final ? 5 * Math.sin(Math.PI * u / .25) : 9 * Math.sin(u * 55) * (1 - u / .25); }   // толчок камеры на появлении; финал — плавный (без кадров-сирот)
     const settleDur = Math.min(1.2, Math.max(.4, d * .35));
     const sZ = /^T-(map|board|doc|xpost|number)$/.test(s.loc) ? 1 + (cam.snapZ - 1) * .4 : cam.snapZ;   // на картах, документах, постах рывок мягче
     const tZ = sZ * (/^T-(doc|number|board|map|split|xpost|phone|scale|chart|year)$/.test(s.loc) && cam.kind !== 'static' ? Math.min(/^T-(board|map)$/.test(s.loc) ? 1.2 : 1.12, cam.z / cam.snapZ) : 1);

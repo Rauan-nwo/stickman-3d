@@ -87,3 +87,15 @@ cp sound/out/full_sound.mp4 film/out/full_sound.mp4
 C:/dev/tools/sound-venv/Scripts/python.exe -X utf8 sound/tools/full_check.py   # кадры, длина, LUFS/TP по mp4, сдвиг голоса к главам, тишина
 ```
 Экспорт гл. 5–7 кончается на 21 кадр раньше гл. 8 (последнее слово + 0.6 с) — сборщик закрывает это повтором последнего кадра (лампа уже погасла).
+
+## Звук под постановку раунда 1 (2026-11-20, после перерендера глав 21:00–21:22)
+
+Постановка (`film/shots/chNN.js`, `film/act.js`) теперь сама решает, когда рука ставит штамп, бросает, пишет, идёт. Звук — по тем же формулам:
+- `cues_manual.mjs` собирает части: `manual/ch00-03_08.mjs`, `manual/ch04-07.mjs` (по главам постановки), `manual/scenes3d.mjs` (3D Colossus:
+  волны огней рядов, табло, таблички, шаги Дженсена — формулы `scenes/colossus/film.js`). Общий `K()` — `manual/common.mjs`.
+- Новое в записи: `drop` — убрать звуки общих правил / шаблонов / `cues_extra` этого плана, которые постановка поставила заново
+  (что убрано — `out/dropped_by_manual.json`); `h.STEPS(t0, t1, n, dur)` — касания ступней `act.walk`; `h.W` — точное слово (как `W_` постановки,
+  префикс ловил чужое слово: «go» → «good»).
+- `tools/act_scan.mjs` — снимает с кадров фильма все вызовы `act.js` (press/toss/pick/handshake/walk/turn/pen/penPath/writeHand/lampK) и смены
+  состояния предметов -> `act_events.json` (для сверки формул; файлы фильма не меняет — act.js подменяется шпионом только в сборке `out/act_spy.html`).
+- Новые классы: `step` (один шаг — нарезка `steps_0x` в `palette_rec.json`, поле `trim`), `hinge.creak` (скрип петель, span), `paper.crumple`.

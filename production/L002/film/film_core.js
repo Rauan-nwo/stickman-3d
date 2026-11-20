@@ -84,6 +84,7 @@ export function filmDef(ST) {   // ST = { SHOTS, OVER, SKIP_PROPS, FLASH, HEROES
     }
     // ---------- подпись нижней трети: под своим героем (по рисунку в кадре этого плана) ----------
     function lowerAt(s, name) {
+      if (SKIP_PROPS[s.n] && SKIP_PROPS[s.n].test('lower:' + name)) return { x: -3 * W, point: null };   // глава рисует подпись сама (SKIP_PROPS /^lower:/): плашка ядра за кадром — не две подряд (ревью 2, #175)
       const want = LOWER_WHO[name]; if (!want) return null;
       const P = (G.__PEOPLE || []).filter(q => q.n === s.n && want.includes(q.name)); if (!P.length) return null;
       const q = P[P.length - 1], x = clamp(q.head[0] - 260, 60, W - 980);
