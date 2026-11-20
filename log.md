@@ -163,3 +163,6 @@ touched: production/L002/{voice_fish/,narration.txt,make_narration.py,prompts/,a
 
 ## [2026-11-20 06:00] video | L002 раскадровка: 345 планов, 16:02 по голосу Fish, 21.5 склеек/мин, 0 повторов крупности, 0 планов > 8 с; герои, голоса и 23 локации утверждены Рауаном
 touched: production/L002/{shotlist.md,animatic/make_shotlist.py,animatic/make_timing.mjs,animatic/shotlist_tool.mjs,animatic/summary.py,animatic/timing.json,script.md}
+
+## [2026-11-20 14:00] video | L002 аниматик: 348 планов, 15:58, энергия 1.20 против 1.00 у конкурента (8 из 9 глав выше; гл. 1 1.99 против 2.90, на уровне L001 2.03), мерцания нет (max 0.285)
+touched: production/L002/{animatic/,shotlist.md}, engine/src/templates/{social.js,gauges.js}

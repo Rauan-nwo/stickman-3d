@@ -95,6 +95,17 @@ const outExpo = k => (k >= 1 ? 1 : k <= 0 ? 0 : 1 - Math.pow(2, -10 * k)), outCu
 const inOutExpo = k => (k <= 0 ? 0 : k >= 1 ? 1 : k < .5 ? Math.pow(2, 20 * k - 10) / 2 : (2 - Math.pow(2, -20 * k + 10)) / 2);
 const outBack = k => { const c1 = 1.9, c3 = c1 + 1; k = clamp(k); return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); };
 const SNAP_Z = .13, SNAP_T = 5 / 30, WHIP_DUR = .18;
+const BEAT_T = 8 / 30, inOutCubic = k => (k <= 0 ? 0 : k >= 1 ? 1 : k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+// удар камеры на слове (s.beats из make_timing.mjs, колонка «камера»: «удары по словам» / «удары ×N») — перекадровка без изменения яркости;
+// ведущий (гл. 1, 8) — крупнее (замер энергии 2026-11-20: у конкурента камера в кабинете ~3× активнее)
+function beatXf(s, t) {
+  if (!s.beats || /^T-(card|title)$/.test(s.loc) || s.loc.startsWith('3D-')) return null;
+  const amp = /^T-/.test(s.loc) ? .5 : 1, dir = s.n % 2 ? 1 : -1, hard = /удары по словам/.test(s.camera), big = s.ch === 1 || s.ch === 8;
+  const st = i => (i < 0 ? [1, 0] : i % 2 ? (big ? [1.09, -.05 * dir] : hard ? [1.06, -.025 * dir] : [1.05, -.02 * dir]) : (big ? [1.2, .08 * dir] : hard ? [1.14, .05 * dir] : [1.10, .035 * dir]));
+  let z = 1, ox = 0;
+  s.beats.forEach((b, i) => { const k = inOutCubic((t - b.t) / BEAT_T); if (k <= 0) return; const [z0, o0] = st(i - 1), [z1, o1] = st(i); z = lerp(z0, z1, k); ox = lerp(o0, o1, k); });
+  return z === 1 && ox === 0 ? null : { z: 1 + (z - 1) * amp, ox: ox * amp };
+}
 function camOf(s, d) {
   const c = s.camera.toLowerCase();
   const kind = /вип-пан/.test(c) ? 'whip' : /статично/.test(c) ? 'static' : /панорам|проезд|пролёт|подъём|опускани|прокрутк|поворот|наклон|проход/.test(c) ? 'pan' : /рывок/.test(c) ? 'snap' : 'push';
@@ -106,11 +117,12 @@ function camOf(s, d) {
   }
   const ts = s.snap ?? d * .4;
   // хук (гл. 0), ведущий (гл. 1, 8) — пики энергии: камера ползёт быстрее
-  const hot = s.ch === 0 || s.ch === 1 || s.ch === 8, peak = s.ch === 0 || s.ch === 8;
-  const creep = kind === 'static' ? 0 : peak ? .13 : hot ? .085 : .06, drift = kind === 'static' ? 0 : peak ? .08 : hot ? .055 : .04, dir = s.n % 2 ? 1 : -1;
+  const hot = [0, 1, 4, 5, 8].includes(s.ch), peak = s.ch === 0 || s.ch === 1 || s.ch === 8;   // гл. 4, 5 — горячие, гл. 1 — пик (замер 2026-11-20)
+  const host = s.ch === 1 || s.ch === 8;   // кабинет ведущего: у конкурента камера там ~3× активнее
+  const creep = kind === 'static' ? 0 : host ? .2 : peak ? .13 : hot ? .1 : .06, drift = kind === 'static' ? 0 : host ? .15 : peak ? .08 : hot ? .07 : .04, dir = s.n % 2 ? 1 : -1;
   return t => {
     let z = 1, ox = 0, oy = 0;
-    if (kind === 'pan') { const k = ease(t / (d * .85)); z = (pull ? lerp(1.18, 1, k) : 1 + .06 * k); ox = dx * (k - .5) * (hot ? 2.6 : 2); oy = dy * (k - .5) * (hot ? 2.6 : 2); }
+    if (kind === 'pan') { const k = ease(t / (d * .85)); z = (pull ? lerp(1.18, 1, k) : 1 + .06 * k); ox = dx * (k - .5) * (host ? 3.4 : hot ? 2.6 : 2); oy = dy * (k - .5) * (host ? 3.4 : hot ? 2.6 : 2); }
     else if (kind !== 'static') { const k = outCubic(t / settle), u = Math.max(0, t - settle); z = (pull ? lerp(1.12, 1, k) : lerp(1, 1.1, k)) * (1 + creep * u); ox = dir * drift * u; oy = -.25 * drift * u; }
     const sz = s.snap != null && kind !== 'static' ? 1 + SNAP_Z * outExpo((t - s.snap) / SNAP_T) : 1;
     // второй и следующие рывки (s.snaps): перекадровка сдвигом 7 % ширины за 5 кадров и дожим 4 %, без изменения яркости
@@ -265,6 +277,7 @@ export function animatic(stage, opt, HK = {}) {
     const tZ = sZ * (/^T-(doc|number|board|map|split|xpost|phone|scale|chart|year)$/.test(s.loc) && cam.kind !== 'static' ? Math.min(/^T-(board|map)$/.test(s.loc) ? 1.2 : 1.12, cam.z / cam.snapZ) : 1);
     const snapWrap = f => { ctx.save(); if (tZ !== 1) { ctx.translate(W / 2, H / 2); ctx.scale(tZ, tZ); ctx.translate(-W / 2, -H / 2); } f(); ctx.restore(); };
     ctx.save();
+    const bx = beatXf(s, t); if (bx) { ctx.translate(W / 2 + bx.ox * W, H / 2); ctx.scale(bx.z, bx.z); ctx.translate(-W / 2, -H / 2); }   // удар камеры на слове
     if (/^T-(map|board|doc|split|number|xpost|phone|scale|chart|year)$/.test(s.loc) && cam.sh) ctx.translate(cam.sh, cam.sh * .5);
     const cust = HK.plate && HK.plate(s);
     if (cust) cust(ctx, s, t, d, sz, cam, sp, API);
