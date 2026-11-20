@@ -16,7 +16,7 @@
 import { THREE, V, clamp, lerp, E, Actor, jensen, noirShade, blobShadow, blinkAt, restHand, shoulder, arcHand, ell } from 'engine';
 import { rigOf } from 'engine/chars/gaits.js';
 import { camSpline } from 'engine/sets/noirInteriors.js';
-import { buildHall, buildSigns, signTex, dayBoard, meter, LINES, NM, MAIN, lineOf, rackZ, pillarZ, moduleMidZ, HALF, PER } from './hall.js';
+import { buildHall, buildSigns, signTex, flapTex, dayBoard, meter, LINES, NM, MAIN, lineOf, rackZ, pillarZ, moduleMidZ, HALF, PER, CEIL } from './hall.js';
 import { clipTimes } from './timing.js';
 import plateFar from './assets/plate_far.jpg';
 
@@ -30,8 +30,12 @@ const KEYS = {
 // варианты пути отъезда #231 (ключи [u, [x, y, z, tx, ty, tz, fov]]); 'b' — основной
 const PULLBACK = {
   b: zr => [[0, [-.55, 1.35, zr + .9, -1.25, 1.3, zr - 1.4, 40]], [.5, [-.15, 2.05, zr + 1.7, -.75, 1.2, zr - 9, 44]], [1, [.3, 3.1, zr + 2.4, 0, .95, zr - 34, 50]]],
+  // c (ревью 1, #231): проход 4.6 (короткие пилоны — ничего не заслоняет), стойка правого ряда (x 5.8) крупно -> назад и вверх над рядами
+  // (между лотками, ниже балок) — открывается весь зал: ряды проходов до дымки
+  c: zr => [[0, [5.12, 1.38, zr + .95, 5.86, 1.3, zr - 1.3, 40]], [.45, [4.95, 2.55, zr + 2.6, 5.7, 1.25, zr - 10, 46]], [1, [5.4, 3.35, zr + 4.6, 5.0, .5, zr - 40, 54]]],
 };
 const DEFV = { dark: 'first', leased: 'leased', thousands: 'on', jensen: '', pullback: '' };
+const LMAIN0 = lineOf(MAIN, -1);
 const sstep = (t, a, d) => { const k = clamp((t - a) / d); return k * k * (3 - 2 * k); };
 const decel = u => 1 - Math.pow(1 - clamp(u), 2.2);                      // едет с ходу, тормозит до полной остановки
 const fovZoom = (fov, z) => 2 * Math.atan(Math.tan(fov * PI / 360) / z) * 180 / PI;
@@ -55,7 +59,11 @@ export default {
     const DUR = o.dur ? +o.dur : T.dur;
     stage.renderer.toneMapping = THREE.NoToneMapping;
     stage.setVignette({ alpha: .5, color: '3,8,14', inner: .42, outer: 1.05, cy: .5 });
-    const hall = buildHall(stage, { plate: plateFar });
+    // #82 (ревью 1): пустой цех — стоит только первый ряд (левый ряд главного прохода), остальное — пол и колонны
+    // камера внутри зала (#82 #192 #248 #307 #328): бра первых пилонов главного прохода убраны — не влезают в угол кадра
+    const inside = (shot === 'dark' && v === 'first') || shot === 'thousands' || (shot === 'leased' && v !== 'leased');
+    const hall = buildHall(stage, { plate: plateFar, rackFilter: shot === 'dark' && v === 'first' ? (r => r.li === LMAIN0) : undefined,
+      hideSconce: inside ? (p => p.k === 0 && LINES[p.li].ai === MAIN) : undefined });
     const look = { ...hall.look };
     if (solo) Object.assign(look, { bg: solo === 'w' ? 0xffffff : 0x000000, fogDensity: 0, bloom: 0, grade: null, vignette: 0 });
     if (o.vig === '0') look.vignette = 0;
@@ -74,16 +82,18 @@ export default {
         const onAt = (k, j) => tOn + (k * PER + j) * .0034;
         lines = (t, li, k, j) => li === LMAIN ? sstep(t, onAt(k, j), .2) : 0;
         lamps = (t, li, k) => li === LMAIN ? sstep(t, onAt(k, 0) + .03, .24) : 0;
-        camera = grammar(path([[0, [.25, 1.62, 3.0, -.35, 1.35, -30, 42]], [1, [.2, 1.6, .9, -.4, 1.35, -30, 41]]]), { tStop: T.snap - .25, snap: T.snap, zoom: .14 });
+        // ревью 1: камера внутри зала (у входа по краям были чёрные провалы), пилоны первого модуля — за кадром
+        camera = grammar(path([[0, [.3, 1.62, .45, -.35, 1.35, -30, 42]], [1, [.25, 1.6, -.55, -.4, 1.35, -30, 41]]]), { tStop: T.snap - .25, snap: T.snap, zoom: .14 });
       } else {
         // ряды поперёк зала загораются по очереди от входа вглубь (во всех проходах сразу, лампы над ними — тоже), последний
         // видимый — на «days»; табло над проходом считает DAY 1 … DAY 122 и встаёт на 122 ровно на «days»
         const t0 = .1, t1 = T.snap, KV = 16, rowAt = k => t0 + (t1 - t0) * Math.pow(Math.min(k, KV) / KV, .8) + Math.max(0, k - KV) * .02;
         lines = (t, li, k, j) => sstep(t, rowAt(k) + j * .006, .22);
         lamps = (t, li, k) => sstep(t, rowAt(k) + .03, .26);
-        const board = dayBoard(hall.group, V(-.62, 3.18, -2.3), { w: 1.2, h: .4, ry: .1 });
+        // ревью 1 (#85): табло висит на подвесах до потолочной балки над проходом 4.6; камера выше и вдоль рядов (без коричневых колонн главного прохода)
+        const BY = 3.05, board = dayBoard(hall.group, V(4.6, BY, pillarZ(0)), { w: 1.2, h: .4, rod: CEIL - .34 - BY - .2 });
         extra = t => { const u2 = clamp((t - .05) / (T.snap - .05)); board.set(u2 >= 1 ? 122 : 1 + Math.floor(121 * E.inOutSine(u2)), 1); };
-        camera = grammar(path([[0, [.05, 3.62, 3.4, 0, 1.45, -36, 47]], [1, [.05, 3.58, 1.2, 0, 1.45, -36, 46]]]), { tStop: T.snap - .22, snap: T.snap, zoom: .13 });
+        camera = grammar(path([[0, [4.6, 3.3, 2.7, 4.6, 1.5, -36, 50]], [1, [4.6, 3.25, .9, 4.6, 1.5, -36, 49]]]), { tStop: T.snap - .22, snap: T.snap, zoom: .13 });
       }
     }
     // ===================== leased: таблички на стойках главного прохода =====================
@@ -97,29 +107,34 @@ export default {
         camera = grammar(path([[0, [-.3, 1.78, tg.sz + 4.6, tg.sx + .1, Y - .1, tg.sz - 1.6, 40]], [1, [-.38, 1.76, tg.sz + 1.75, tg.sx - .05, Y - .14, tg.sz - .7, 39]]]),
           { tStop: Math.max(.35, T.snap - .17), snap: T.snap, zoom: .17 });
       } else if (v === 'all') {
-        const S = buildSigns(hall, { front: signTex('LEASED', { red: true }), back: signTex('ANTHROPIC') });
+        // ревью 1 (#248): таблички лежат на дверях стоек (без кронштейнов — не пересекаются), на «all» все разом перекидываются LEASED -> ANTHROPIC
+        // как перекидное табло; камера внутри зала — пилон с бра у камеры за кадром (была «болванка» в углу)
+        const F = flapTex('LEASED', 'ANTHROPIC'); buildSigns(hall, { front: F.tex, flat: true });
         const tFlip = T.ev[0] ?? T.word('all');
-        extra = t => S.set(() => PI * E.inOutCubic(clamp((t - tFlip) / .32)));
-        camera = grammar(path([[0, [.18, 1.72, 2.1, -.05, 1.62, -30, 42]], [1, [.15, 1.7, .55, -.05, 1.62, -30, 41]]]), { tStop: Math.max(.4, T.snap - .2), snap: T.snap, zoom: .14 });
+        extra = t => F.set(E.inOutSine(clamp((t - tFlip) / .3)));
+        camera = grammar(path([[0, [.15, 1.72, .35, -.05, 1.62, -30, 42]], [1, [.12, 1.7, -.8, -.05, 1.62, -30, 41]]]), { tStop: Math.max(.4, T.snap - .2), snap: T.snap, zoom: .14 });
       } else {
         // табло на стойках: тёмное стекло, на «runs» загорается CLAUDE волной от входа вглубь; у входа счётчик, на «rent» щёлкает
-        const S = buildSigns(hall, { front: signTex('', { kind: 'display' }), display: signTex('CLAUDE', { kind: 'display' }) });
+        // ревью 1 (#307): табло CLAUDE — на дверях стоек (в их плоскости); счётчик крупно на пилоне модуля 1, на кронштейне, развёрнут к входу
+        const S = buildSigns(hall, { front: signTex('', { kind: 'display' }), display: signTex('CLAUDE', { kind: 'display' }), flat: true });
         const tRun = T.ev[0] ?? T.word('runs'), tRent = T.ev[1] ?? T.word('rent');
-        const m = meter(hall.group, V(HALF - .115, 1.32, pillarZ(1)), { ry: -PI / 2, w: .72, h: .32 });
+        const m = meter(hall.group, V(HALF - .25, 1.55, pillarZ(1)), { ry: -PI / 2 + .55, w: .86, h: .39 });
         extra = t => { S.set(null, r => sstep(t, tRun + (r.k * PER + r.j) * .0045, .12)); m.set(127449 + E.inOutCubic(clamp((t - tRent) / .22))); };
-        camera = grammar(path([[0, [-.3, 1.66, 2.6, .3, 1.7, -26, 42]], [1, [-.28, 1.64, 1.05, .32, 1.7, -26, 41]]]), { tStop: T.snap - .25, snap: T.snap, zoom: .13 });
+        camera = grammar(path([[0, [-.3, 1.66, .4, .3, 1.7, -26, 42]], [1, [-.28, 1.64, -.75, .32, 1.7, -26, 41]]]), { tStop: T.snap - .25, snap: T.snap, zoom: .13 });
       }
     }
     // ===================== thousands: дальние ряды загораются / гаснут =====================
     if (shot === 'thousands') {
-      const KN = v === 'on' ? 6 : 5, tE = v === 'on' ? (T.snap ?? T.word('thousands')) : (T.ev[0] ?? T.word('fill'));
-      const at = k => tE + (k - KN) * .026;
+      // ревью 1: on (#192) — дальние ряды (от модуля 4) тёмные, на «thousands» загораются ОДНОЙ видимой волной вглубь (~1 с, ряд за рядом);
+      // off (#328) — с модуля 3 ряды гаснут волной вглубь, вместе с бра и потолочными лампами: дальняя половина зала тёмная
+      const KN = v === 'on' ? 4 : 3, tE = v === 'on' ? (T.snap ?? T.word('thousands')) : (T.ev[0] ?? T.word('fill'));
+      const at = k => tE - .05 + (k - KN) * .035;
       // on: одна плавная волна вдаль — каждый ряд разгорается 0.4 с (огни и лампы вместе, лампы чуть позже), ряды перекрываются,
       // поэтому яркость кадра растёт монотонно, без ступенек; начинается чуть раньше слова, чтобы к «thousands» волна уже шла
-      const atOn = k => tE - .12 + (k - KN) * .035;
-      if (v === 'on') { lines = (t, li, k, j) => k < KN ? 1 : sstep(t, atOn(k), .4); lamps = (t, li, k) => k < KN ? 1 : sstep(t, atOn(k) + .05, .45); }
-      else { lines = (t, li, k, j) => k < KN ? 1 : 1 - sstep(t, at(k) + j * .004, .12); lamps = (t, li, k) => k < KN ? 1 : 1 - sstep(t, at(k) + .02, .16); }
-      const zs = v === 'on' ? [2.0, -.4] : [1.8, -.3];
+      const atOn = k => tE - .3 + (k - KN) * .042;
+      if (v === 'on') { lines = (t, li, k, j) => k < KN ? 1 : sstep(t, atOn(k) + j * .008, .35); lamps = (t, li, k) => k < KN ? 1 : sstep(t, atOn(k) + .05, .4); }
+      else { lines = (t, li, k, j) => k < KN ? 1 : 1 - sstep(t, at(k) + j * .006, .25); lamps = (t, li, k) => k < KN ? 1 : 1 - sstep(t, at(k) + .03, .3); }
+      const zs = v === 'on' ? [.35, -1.5] : [.3, -1.3];                        // внутри зала: по краям кадра — стойки, а не провалы
       // on: проезд мягче (короче ход, плавный разгон-торможение) и мягкий рывок, как в #231; off — как было
       camera = v === 'on'
         ? grammar(path([[0, [.08, 1.62, zs[0], 0, 1.42, -40, 41]], [1, [.06, 1.6, zs[1], 0, 1.42, -40, 40]]]), { tStop: tE - .15, snap: tE, zoom: .08, sd: .2, ease: u => { u = clamp(u); return 1 - (1 - u) * (1 - u); } })
@@ -130,7 +145,15 @@ export default {
       // отъезд от горящей стойки левого ряда назад-вправо-вверх: стойка с самого начала видна под углом вдоль прохода (камера почти не
       // поворачивается — ряды огней не «метут» поперёк кадра), ход — одной плавной кривой без пика скорости; над стойками (y 3.1)
       // открывается весь зал вглубь. Камера не проходит под лампой (лампа, влетая в кадр сверху, давала скачок яркости).
-      const zr = moduleMidZ(4) + .35, PB = PULLBACK[o.pbv || 'b'];
+      const zr = moduleMidZ(4) + .35, PB = PULLBACK[o.pbv || 'c'];
+      // ревью 1 (#231): одна стойка горит (ярко), соседи и зал приглушены; по ходу отъезда зал загорается волной от неё во все стороны —
+      // к «machine» горит весь зал (яркость кадра растёт монотонно, без ступенек)
+      if ((o.pbv || 'c') === 'c') {
+        const HL = lineOf(3, 1), HK = 4, HJ = 1, tw = T.snap - .15, dist = (li, k, j) => Math.hypot((LINES[li].x - LINES[HL].x) * .35, ((k - HK) * PER + (j - HJ)) * .62 * .35);
+        const onAt = (li, k, j) => .55 + (tw - .55) * clamp(dist(li, k, j) / 9);
+        lines = (t, li, k, j) => (li === HL && k === HK && j === HJ ? 1 : .22 + .78 * sstep(t, onAt(li, k, j), .45));
+        lamps = (t, li, k) => .3 + .7 * sstep(t, onAt(li, k, 0) + .05, .5);
+      }
       camera = grammar(path(PB(zr)), { tStop: T.snap - .1, snap: T.snap, zoom: .08, sd: .2, ease: u => { u = clamp(u); return u * u * (3 - 2 * u); } });
     }
     // ===================== jensen: идёт по проходу с планшетом, снимает бейдж CEO =====================
@@ -208,8 +231,10 @@ export default {
         if (kPull > 0) hand1 = [lerp(BADGE[0] + 6, HOLD[0], kPull), lerp(BADGE[1] - 26, HOLD[1], kPull) - 30 * Math.sin(PI * kPull)];
         P.arms = [{ to: handT, w: 11 }, { to: hand1, w: 11 }];
         const held = kPull > 0 || kReach >= 1;
-        const bc = held ? [hand1[0] - 4, hand1[1] + 30] : BADGE, bAng = held ? lerp(.04, -.18, kPull) : .04;
-        const drawAll = () => { A.draw(P, { only: 'base' }, xf); A.with(x => { tablet(x, [handT[0] - 30, handT[1] - 20], .12); badge(x, bc, bAng); }, xf); A.draw(P, { only: 'front' }, xf); };
+        const bc = held ? [hand1[0] + 2, hand1[1] + 26] : BADGE, bAng = held ? lerp(.04, -.18, kPull) : .04;
+        // ревью 1 (R9, #194): планшет и бейдж — в кистях (кисть на верхнем крае предмета), кисти поверх чёрной кожанки читаются по светлому ободку
+        const rim = (x, h) => { x.beginPath(); x.arc(h[0], h[1], 13, 0, 2 * PI); x.fillStyle = '#141014'; x.fill(); x.lineWidth = 3; x.strokeStyle = 'rgba(210,225,240,.75)'; x.stroke(); };
+        const drawAll = () => { A.draw(P, { only: 'base' }, xf); A.draw(P, { only: 'front' }, xf); A.with(x => { tablet(x, [handT[0] - 29, handT[1] + 2], .12); badge(x, bc, bAng); rim(x, handT); rim(x, hand1); }, xf); };
         if (!solo) reflect(drawAll, xf);
         drawAll();
       };

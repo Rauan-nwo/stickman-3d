@@ -38,3 +38,4 @@ __pycache__/
 # L002: кэш загрузок звука и производные плейты (пересоздаются)
 production/L002/sound/lib/_dl/
 production/L002/film/assets/*.png
+production/L002/assets/raw/

@@ -17,7 +17,7 @@ export const CFG = {
   fs: .42, light: [.35, -1], warm: '#dfe8ff',
   dario: [1078, 812], daniela: [672, 812],          // ступни
   bellRim: [1234, 622], bellC: [1290, 595], bellMouth: [1290, 642],
-  photogs: [{ at: [455, 1225], fs: .55, side: 1 }, { at: [1470, 1235], fs: .57, side: -1 }],   // ступни за нижним краем кадра (общий k 1.55): видны голова и плечи, спиной
+  photogs: [{ at: [430, 1150], fs: .52, side: 1 }, { at: [1500, 1160], fs: .54, side: -1 }],   // ступни за нижним краем кадра (общий k 1.55): видны голова, плечи и фотоаппарат у лица, спиной (ревью #1)
   views: { wide: { cx: 960, cy: 600, k: 1.55 },   // общий #1 — сцена кадрирована по героям: Дарио и Даниэла ~1/3 высоты кадра (замечание координатора)
     stage: { cx: 960, cy: 560, k: 1.0 }, bell: { cx: 1290, cy: 600, k: 3.0 }, mid: { cx: 880, cy: 600, k: 1.75 } },
 };
@@ -57,6 +57,7 @@ export function photogs(ctx, v, t, T, flash = () => 0) {
 export function stage(ctx, v, t, T, o = {}) {
   const a = A(); if (!a) return {};
   if (!o.solo) plate(ctx, o.blur ? a.plateB3 : a.plate, v);
+  if (!o.solo && o.bellA) bellSwing(ctx, v, o.bellA);
   if (!o.solo && o.confettiBack !== false) confetti(ctx, t, v, { dens: .5, size: .7 });
   const res = {};
   if (o.daniela) res.N = person(ctx, v, t, T, { C: CAST.N, at: CFG.daniela, fs: CFG.fs, sp: 'DANIELA', light: CFG.light, warm: CFG.warm, shadow: true, ...o.daniela });
@@ -65,6 +66,12 @@ export function stage(ctx, v, t, T, o = {}) {
   if (!o.solo && o.confetti !== false) confetti(ctx, t, v, { avoid, ...(o.confetti || {}) });
   if (!o.solo && o.photogs) photogs(ctx, v, t, T, o.photogs);
   return res;
+}
+// колокол качается после удара: тот же колокол с плейта, повёрнутый вокруг подвеса (между стойками рамы); ang — рад
+export function bellSwing(ctx, v, ang) {
+  const a = A(); if (!a || Math.abs(ang) < 1e-4) return; const piv = toS(v, [1290, 533]), box = [1225, 527, 130, 146], C0 = toS(v, [1225, 470]), C1 = toS(v, [1355, 690]);
+  ctx.save(); ctx.beginPath(); ctx.rect(C0[0], C0[1], C1[0] - C0[0], C1[1] - C0[1]); ctx.clip(); ctx.translate(piv[0], piv[1]); ctx.rotate(ang); ctx.scale(1.04, 1.02); ctx.translate(-piv[0], -piv[1]);
+  const Q0 = toS(v, [box[0], box[1]]), Q1 = toS(v, [box[0] + box[2], box[1] + box[3]]); ctx.drawImage(a.plate, box[0], box[1], box[2], box[3], Q0[0], Q0[1], Q1[0] - Q0[0], Q1[1] - Q0[1]); ctx.restore();
 }
 // звуковая волна от колокола: кольца расходятся (u — время от удара, с)
 export function bellWave(ctx, P, u, R0 = 80) {

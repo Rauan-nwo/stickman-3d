@@ -103,7 +103,7 @@ export function bigNumber(ctx, t, o = {}) {
   // tickHz — счётчик меняет цифры не каждый кадр, а N раз в секунду (как механический табло): крупные цифры, сменяясь каждый кадр,
   //   давали «пилу» яркости всего кадра (ворота мерцания L001). По умолчанию — как раньше (каждый кадр).
   const tq = o.tickHz && counting && t > at && t < tLand ? at + Math.floor((t - at) * o.tickHz) / o.tickHz : t;
-  const k = E.inOutCubic(clamp((tq - at) / countDur));
+  const k = (o.ease === 'out' ? E.outCubic : E.inOutCubic)(clamp((tq - at) / countDur));   // L002: ease 'out' — счёт сразу идёт (без долгого «$0»)
   let main, unit = '';
   if (counting) {
     const log = A.value > 0 && B.value > 0 && Math.max(A.value / B.value, B.value / A.value) > 20;
@@ -122,16 +122,17 @@ export function bigNumber(ctx, t, o = {}) {
   } else {                                                                     // текстом: до удара — from (если задан), после — to
     const fin = B.text ? String(to) : B.pre + fmt(B.num, B.dec, B.comma) + (B.mult > 1 ? '' : B.sep + B.unit);
     unit = !B.text && B.mult > 1 ? B.unit.toUpperCase() : '';
-    main = t < tLand ? (o.from != null ? String(from) : '') : fin;
-    if (t < tLand && o.from == null) unit = '';
+    const shown = o.showAt != null && t >= o.showAt;                          // L002: надпись видна с showAt, удар — в tLand (без пустого экрана)
+    main = t < tLand ? (o.from != null ? String(from) : shown ? fin : '') : fin;
+    if (t < tLand && o.from == null && !shown) unit = '';
   }
   ctx.save();
-  numberWall(ctx, W, H, t, dur, seed);
+  if (o.bg !== false) numberWall(ctx, W, H, t, dur, seed);                    // L002: bg: false — без стены (вторая стадия поверх первой)
   // передний план (надписи, маркер) — на программном холсте: крупный текст не зависит от истории GPU
   const out = ctx, [layer, lx] = scratchCPU('bignum', W, H); ctx = lx;
   const pop = spring(t, tLand, 7, 16) * .1, sh = kick(t, tLand, 9);
   camPush(ctx, W, H, t, { dur, from: 1, to: 1.06, drift: 3, seed: 3 }); ctx.translate(sh, sh * .5);
-  const cx = W / 2, cy = H * .5;
+  const cx = W / 2, cy = o.cy ?? H * .5;
   // метка сверху: пишмашинка, янтарь
   if (label) { ctx.font = `bold 40px ${FONT.type}`; ctx.letterSpacing = '8px'; ctx.textBaseline = 'middle'; writeLine(ctx, label.toUpperCase(), cx + 4, cy - size0 * .98, t * 34, { align: 'center', fill: NOIR.amber }); ctx.letterSpacing = '0px'; }
   let mw = 0, yU = cy + size0 * (unit ? .86 : .56);
@@ -165,6 +166,7 @@ export function bigNumber(ctx, t, o = {}) {
   const fl = Math.exp(-Math.max(0, t - tLand) * 9) * (t >= tLand ? 1 : 0);
   ctx = out; ctx.drawImage(layer, 0, 0);
   ctx.restore();
+  if (o.bg === false) return;
   if (fl > .01) { ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = `rgba(255,200,120,${(.18 * fl).toFixed(3)})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
   vignette(ctx, W, H, .65); grain(ctx, W, H, t, .08);
 }

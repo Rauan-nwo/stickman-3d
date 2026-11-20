@@ -18,7 +18,7 @@
 //   judge     — судья (без реплик): белый венчик, чёрная мантия с белым воротником
 //   staffA/B/C — сотрудники OpenAI 2020 с коробками (без реплик, в глубине)
 import { HATS, ell } from 'engine';
-import { make, suit, tee, knit, shirtTie, hairHat } from './chars_L2.js';
+import { make, suit, tee, knit, shirtTie, hairHat, roundGlasses, beard, both } from './chars_L2.js';
 
 const RX = 104;
 const cloth = fn => (x, B, S, VW) => { x.save(); x.translate(B.cx, B.cy); x.scale(B.rx / RX, 1); fn(x, S, VW); x.restore(); };
@@ -42,12 +42,13 @@ const vest = (col, under, plaid) => cloth((x, S, VW) => { const ink = S.colors.i
 // футболка с надписью на груди (тренер: RIVAL)
 const printTee = (word, ink2 = '#e8e4dc') => cloth((x, S, VW) => { if (isBack(VW)) { path(x, [[-50, -150], [0, -140], [50, -150]], 4, 'rgba(0,0,0,.35)'); return; }
   path(x, [[-38, -150], [0, -118], [38, -150]], 7, 'rgba(0,0,0,.4)');
+  if (VW && VW.view === 'side') return;   // в профиль надпись на груди не видна (ревью 1, #118–#119: RIVAL открывается разворотом на «coach»)
   x.save(); x.font = "900 64px Bahnschrift, 'Arial Black', sans-serif"; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = ink2; x.fillText(word, 0, -40, 180); x.restore();
   path(x, [[-80, -60], [-90, 0, -80, 60]], 9, 'rgba(255,255,255,.12)'); });
 // майка; tagOut — футболка задом наперёд: на спине у ворота торчит белая бирка (видна со спины)
 const tank = (col, tagOut) => cloth((x, S, VW) => { const ink = S.colors.ink;
   if (isBack(VW)) { path(x, [[-40, -150], [0, -112], [40, -150]], 7, 'rgba(0,0,0,.4)');   // задом наперёд: вырез ворота спереди оказался сзади
-    if (tagOut) { poly(x, [[-26, -112], [26, -112], [23, -40], [-23, -40]], '#f6f4ee', ink, 4); path(x, [[-14, -96], [14, -96]], 5, '#c0392b'); path(x, [[-14, -78], [10, -78]], 4, '#999'); path(x, [[-14, -62], [12, -62]], 4, '#999'); } return; }
+    if (tagOut) { poly(x, [[-17, -146], [17, -146], [15, -104], [-15, -104]], '#f6f4ee', ink, 3.5); path(x, [[-9, -134], [9, -134]], 4, '#c0392b'); path(x, [[-9, -122], [7, -122]], 3, '#999'); path(x, [[-9, -113], [8, -113]], 3, '#999'); } return; }   // ревью 1 (#122): маленькая бирка у ворота, не «записка» на спине
   if (!tagOut) path(x, [[-38, -150], [0, -112], [38, -150]], 7, 'rgba(0,0,0,.4)'); else path(x, [[-40, -150], [0, -140], [40, -150]], 4, 'rgba(0,0,0,.4)');
   path(x, [[-80, -60], [-90, 0, -80, 60]], 9, 'rgba(255,255,255,.16)'); });
 // тюремная рубашка (оранжевая) с номером на кармане
@@ -66,38 +67,41 @@ const waistcoat = (col, shirt) => cloth((x, S, VW) => { const ink = S.colors.ink
 const pinstripe = (base) => cloth((x, S, VW) => { x.save(); x.strokeStyle = 'rgba(220,220,240,.13)'; x.lineWidth = 2; for (let k = -100; k <= 100; k += 18) { x.beginPath(); x.moveTo(k, -160); x.lineTo(k, 160); x.stroke(); } x.restore(); base(x, { cx: 0, cy: 0, rx: RX }, S, VW); });
 
 HATS.LA_student = hairHat({ style: 'pony', light: '#4a3a34', mid: '#2a1e1a', dark: '#100a08' });
-HATS.LA_reporter = hairHat({ style: 'part', light: '#c88a5a', mid: '#9a5e34', dark: '#5a3418' });
+HATS.LA_reporter = hairHat({ style: 'afro', light: '#4a3426', mid: '#2a1c14', dark: '#100a06', gloss: .1 }, roundGlasses);   // ведущий (S14): репортёр ≠ Маск — тёмная пышная шевелюра и круглые очки (было: русый пробор, как у Маска)
 HATS.LA_eng = hairHat({ style: 'messy', light: '#3a3640', mid: '#18161c', dark: '#08070a', gloss: .2 });
 HATS.LA_eng2 = hairHat({ style: 'bob', light: '#3a3440', mid: '#16121a', dark: '#060508', gloss: .4 });
 HATS.LA_user = hairHat({ style: 'messy', light: '#f0dc9a', mid: '#c8aa5c', dark: '#7a6230', gloss: .3 });
 HATS.LA_worker = hairHat({ style: 'part', light: '#5a4636', mid: '#33261c', dark: '#140e0a', gloss: .1 });
 HATS.LA_foreman = hairHat({ style: 'fringeBald', light: '#c8c4bc', mid: '#8e8a84', dark: '#55524e' });
 HATS.LA_coach = hairHat({ style: 'fringeBald', light: '#4a3e36', mid: '#2a201a', dark: '#0e0a08' });
+HATS.LA_tcoach = hairHat({ style: 'messy', light: '#e07a3a', mid: '#b8521c', dark: '#6a2a0a', gloss: .2 });   // тренер команды Grok (гл. 5) ≠ тренер-соперник из бокса
 HATS.LA_boxer = hairHat({ style: 'messy', light: '#4a3a30', mid: '#241a14', dark: '#0a0806', gloss: .2 });
 HATS.LA_assist = hairHat({ style: 'bun', light: '#4a3630', mid: '#26181a', dark: '#0a0608', gloss: .35 });
 HATS.LA_inmate = hairHat({ style: 'part', light: '#3a3436', mid: '#1c181a', dark: '#080708', gloss: .05 });
 HATS.LA_buyer = hairHat({ style: 'part', light: '#d8d8dc', mid: '#9a9aa0', dark: '#55555c', gloss: .5 });
 HATS.LA_lawyer = hairHat({ style: 'bun', light: '#e4e2de', mid: '#b4b0aa', dark: '#76726c', gloss: .4 });
-HATS.LA_clerk = hairHat({ style: 'part', light: '#6a5a4a', mid: '#3e3226', dark: '#1a140e' });
+HATS.LA_clerk = hairHat({ style: 'bald', light: '#5a4a3a', mid: '#3e3226', dark: '#1a140e' }, beard);   // ведущий (S14): клерк ≠ Альтман — лысый с бородой (было: короткий пробор, как у Альтмана)
 HATS.LA_judge = hairHat({ style: 'fringeBald', light: '#f4f4f2', mid: '#ccccc8', dark: '#8e8e8a' });
 HATS.LA_staffA = hairHat({ style: 'curly', light: '#8a5a3a', mid: '#5a3620', dark: '#2a160a', gloss: .15 });
 HATS.LA_staffB = hairHat({ style: 'pony', light: '#e0c48a', mid: '#b09050', dark: '#6a5428' });
 HATS.LA_staffC = hairHat({ style: 'part', light: '#3a3a3e', mid: '#1a1a1e', dark: '#08080a' });
 
 export const student = () => make('student', 'LA_student', { hair: '#2a1e1a', eye: 'dot', mouth: 'smile', body: ['#a8343e', '#7c1e28', '#3e0c12'], inside: hoodie('#8c2630') });
-export const reporter = () => make('reporter', 'LA_reporter', { hair: '#9a5e34', eye: 'dot', mouth: 'smile', body: ['#d8c4a0', '#b09a74', '#6a5a40'], inside: suit({ lapel: '#a08a64', tie: '#2a4a8a', tieKnot: '#1e3a6e' }), shoe: '#3a2618' });
+export const reporter = () => make('reporter', 'LA_reporter', { hair: '#2a1c14', eye: 'dot', mouth: 'smile', body: ['#d8c4a0', '#b09a74', '#6a5a40'], inside: suit({ lapel: '#a08a64', tie: '#2a4a8a', tieKnot: '#1e3a6e' }), shoe: '#3a2618' });
 export const engineer = () => make('engineer', 'LA_eng', { hair: '#18161c', eye: 'dot', mouth: 'flat', body: ['#4a4e58', '#2c3038', '#121418'], inside: hoodie('#3a3e48') });
 export const engineer2 = () => make('engineer2', 'LA_eng2', { hair: '#16121a', eye: 'lid', mouth: 'flat', body: ['#5e9a7a', '#3a7056', '#1a3a2a'], inside: shirtTie('#3a7056') });
 export const user = () => make('user', 'LA_user', { hair: '#c8aa5c', eye: 'dot', mouth: 'smile', body: ['#7a8450', '#545c34', '#2a3018'], inside: hoodie('#646c40') });
 export const worker = () => make('worker', 'LA_worker', { hair: '#33261c', eye: 'dot', mouth: 'flat', body: ['#ff9a3a', '#e0701a', '#8a3a08'], inside: vest('#f07a1e', '#3a4a6a'), shoe: '#3a2a1a' });
 export const foreman = () => make('foreman', 'LA_foreman', { hair: '#8e8a84', stache: '#8e8a84', moustache: true, stacheK: 1, eye: 'lid', mouth: 'flat', body: ['#e8d84a', '#c8b82a', '#6a5e10'], inside: vest('#e0d030', '#8a3a30', 'rgba(120,30,30,.35)'), shoe: '#3a2a1a' });
 export const coach = () => make('coach', 'LA_coach', { hair: '#2a201a', stache: '#2a201a', moustache: true, stacheK: 1, eye: 'lid', mouth: 'flat', body: ['#3a3a40', '#1e1e24', '#0a0a0e'], inside: printTee('RIVAL', '#e8443a') });
+// ревью 1 (#207): тренер команды Grok на стадионе — свой герой (рыжеватый пробор, без усов, синяя футболка GROK), не тренер RIVAL из бокса
+export const teamCoach = () => make('teamCoach', 'LA_tcoach', { hair: '#b8521c', eye: 'dot', mouth: 'flat', body: ['#3a5a9a', '#24407a', '#0e1e44'], inside: printTee('GROK', '#cfe0ff') });
 export const boxer = (tagOut = false) => make('boxer' + (tagOut ? 'Tag' : ''), 'LA_boxer', { hair: '#241a14', eye: 'dot', mouth: 'flat', body: ['#d8463e', '#a82a24', '#4a0e0c'], inside: tank('#a82a24', tagOut), shoe: '#e8e4dc' });
 export const assistant = () => make('assistant', 'LA_assist', { hair: '#26181a', brow: '#26181a', eye: 'lid', mouth: 'flat', body: ['#3aa0a0', '#1e7474', '#0a3a3a'], inside: suit({ lapel: '#1a6464', tie: null, shirt: '#f4f2ee' }) });
 export const inmate = () => make('inmate', 'LA_inmate', { hair: '#1c181a', eye: 'lid', mouth: 'flat', body: ['#f08a3a', '#c8621a', '#6a2e08'], inside: jumpsuit('#e07a2a'), shoe: '#2a2620' });
 export const buyer = () => make('buyer', 'LA_buyer', { hair: '#9a9aa0', eye: 'lid', mouth: 'smirk', body: ['#3a4a6e', '#22304e', '#0e1426'], inside: pinstripe(suit({ lapel: '#1c2846', tie: '#d4a63a', tieKnot: '#b08420' })) });
 export const lawyer = () => make('lawyer', 'LA_lawyer', { hair: '#b4b0aa', brow: '#8a8680', eye: 'lid', mouth: 'flat', body: ['#3a3a40', '#1e1e24', '#0a0a0e'], inside: suit({ lapel: '#16161a', tie: null, shirt: '#f4f2ee' }) });
-export const clerk = () => make('clerk', 'LA_clerk', { hair: '#3e3226', eye: 'dot', mouth: 'flat', body: ['#cfe0f2', '#9fb8d6', '#5e7896'], inside: waistcoat('#5a5a62', '#dbe8f6') });
+export const clerk = () => make('clerk', 'LA_clerk', { hair: '#3e3226', moustache: false, eye: 'dot', mouth: 'flat', body: ['#cfe0f2', '#9fb8d6', '#5e7896'], inside: waistcoat('#5a5a62', '#dbe8f6') });
 export const judge = () => make('judge', 'LA_judge', { hair: '#ccccc8', eye: 'lid', mouth: 'flat', body: ['#2a2a30', '#16161a', '#060608'], inside: robe });
 export const staffA = () => make('staffA', 'LA_staffA', { hair: '#5a3620', eye: 'dot', mouth: 'flat', body: ['#8aa070', '#5e7448', '#2e3a20'], inside: knit('#6a8050') });
 export const staffB = () => make('staffB', 'LA_staffB', { hair: '#b09050', eye: 'lid', mouth: 'flat', body: ['#6a6aa8', '#44447a', '#20203e'], inside: tee('#55558a') });

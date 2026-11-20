@@ -1,94 +1,122 @@
-// film/shots/ch01.js — постановка гл. 1 (ведущий в кабинете; владелец: ведущий агент). Ключ плана — 'глава|начало текста' (film/keys.js).
+// film/shots/ch01.js — постановка гл. 1 (ведущий в кабинете). Ключ плана — 'глава|начало текста' (film/keys.js).
 // Рисовальщик плана: x => {...}, x = { ctx, s, t, d, T, cam, camAt, solo, API }. Время — только слова (W_/W0), s.snap, s.ev (EV).
-// Реквизит главы: распечатка поста «evil» (на столе под лампой -> к лампе -> обвод красной ручкой -> на пробковую доску), связка ключей
-// с биркой COLOSSUS / GROK (падает на стол). Шаблон #24 (доска три фото) — у аниматика.
-import { clamp, lerp, E, gesture } from 'engine';
-import { W, H, camView, toS, lerpView, cover, glowSpot } from '../staging/common.js';
+// Ревью раунда 1 (REVIEW_1_ch0-2_8.md #21–#34, S1–S4, S11, S15): распечатка и ключи ЛЕЖАТ на столешнице (host.js DESK — перспектива стола);
+// во вставках — стол сверху (deskInsert) и та же рука-линия ведущего с пальцами (hostArm); предмет в кисти — act.held (щепоть);
+// лампа загорается сама (абажур и пятно, без провала всего кадра — LAMP); лист к лампе — свет насквозь; прикалывает лист, повернувшись к доске.
+import { clamp, lerp, E } from 'engine';
+import { W, H, camView, toS, glowSpot } from '../staging/common.js';
 import * as HO from '../staging/host.js';
 import * as PZ from '../staging/prison.js';
 import * as CX from '../staging/colossus_ext.js';
 import * as PR from '../props.js';
-import { inOutExpo, gauss, env, W_, W0, EV, shake } from './common.js';
+import { gauss, W_, EV, shake } from './common.js';
+import * as A from '../act.js';
 
-const NEAR_LAMP = [930, 800], AT_BOARD = [1060, 800];          // ступни ведущего: у лампы (лист к свету), у доски (прикалывает лист)
-const SHEET_W = 74;                                              // лист в руке: ширина в пикселях плейта (A4 в масштабе ведущего)
-// лист в кисти: кисть держит нижний край (кисть-точка поверх кромки), лист вверх от кисти
-const sheetInHand = (o, w = SHEET_W) => (c, P, sc) => { const s = sc / HO.CFG.fs; PR.printout(c, P[0] + 6 * s, P[1] - w * .58 * s, w * s, (o.a ?? -.06), o); };
+const NEAR_LAMP = [880, 800], AT_BOARD = [1165, 800], FS = HO.CFG.fs;
+const SW = 168;                                                  // лист A4 в руке ведущего (ед. фигуры)
+const SHADE_C = [736, 392];
+export const PIN = [1212, 352, 56];                              // распечатка на пробковой доске: центр, ширина (плейт); кнопка — сверху
+const PIN_TOP = [PIN[0], PIN[1] - PIN[2] * .58];
+// лист в щепоти за правый край, лист слева от кисти (перед абажуром)
+const sheetAtLamp = o => A.held(x => PR.printout(x, -SW / 2 + 6, 4, SW, 0, o), { abs: 0, id: 'sheet' });
+// лист с карты printout (600×780, центр) -> экран через плоскость вставки: it — { x, y, w, h } (см), (lx, ly) — ед. листа
+const onSheet = (pl, it, lx, ly) => pl.pt(it.x + lx / 600 * it.w, it.y + ly / 780 * it.h);
 
 export const SHOTS = {
-  '1|HOST: Evening.': x => { const { ctx, t, T, cam, solo, s } = x, v = camView(HO.views.wide, cam, .6), t0 = EV(x, 0, W_(x, 'Evening', 0));   // ОБЩИЙ кабинет: на «Evening» лампа щёлкает и загорается; ведущий приподнимает котелок; распечатка лежит под лампой
-    const q = t - t0, lamp = q < .1 ? 0 : q < .16 ? 1 : q < .22 ? .2 : q < .28 ? 1 : q < .34 ? .35 : 1, tip = gesture(t, t0 + .45, { lead: .15, rise: .28, hold: .3, fall: .3, lagFrames: 3 });
+  '1|HOST: Evening.': x => { const { ctx, t, T, cam, solo, s } = x, v = camView(HO.views.wide, cam, .6), t0 = EV(x, 0, W_(x, 'Evening', 0));   // ОБЩИЙ кабинет: на «Evening» щёлкает и загорается сама лампа (абажур и пятно); ведущий приподнимает котелок; распечатка лежит на столе
+    const on = A.lampK(t, t0 + .1, { dur: .18 }), tip = E.inOutCubic(clamp((t - t0 - .35) / .25)) * (1 - E.inOutCubic(clamp((t - t0 - .8) / .25)));
     ctx.save(); shake(ctx, cam);
-    HO.office(ctx, v, t, T, { solo, lamp, sheet: {}, host: { keys: [[0, 'neutral']], tilt: -.05 * tip.body, hatTip: clamp(tip.hand) * 1.1, R: { k: tip.hand, to: [1108, 362] } } });
-    if (!solo) HO.lampFlare(ctx, v, q > .1 ? gauss(q, .16, .07) + .7 * gauss(q, .28, .07) : 0);
+    HO.office(ctx, v, t, T, { solo, lampOn: on, deskSheet: {}, host: { keys: [[0, 'neutral'], [t0 + .3, 'smile']], tilt: -.04 * tip, hatTip: tip * 1.1, R: { k: tip, to: [1108, 362] } } });
+    if (!solo) HO.lampFlare(ctx, v, .55 * gauss(t, t0 + .14, .06));
     ctx.restore(); },
-  '1|Careful with that page.': x => { const { ctx, t, T, cam, solo, s } = x, v = camView(HO.views.sheet, cam, .06), tp = W_(x, 'page', s.snap ?? EV(x, 0, .6));   // ВСТАВКА распечатка под лампой: лист сползает к краю стола; на «page» палец ведущего (зелёный рукав) придавливает его
-    if (solo) return; const u = E.inCubic(clamp(t / tp)), [x0, y0] = HO.CFG.sheet, at = [x0 - 6 * u, y0 - 12 + 22 * u], a = lerp(-.08, -.2, u);
+  '1|Careful with that page.': x => { const { ctx, t, T, cam, solo, s } = x, tp = W_(x, 'page', s.snap ?? EV(x, 0, .6));   // ВСТАВКА стол сверху: распечатка сползает к краю столешницы; на «page» указательный палец ведущего придавливает её
+    if (solo) return; const z = 1 + (cam.z - 1) * .4, Q = [[170 - 60 * z, 30], [W - 170 + 60 * z, 30], [W + 120, 870], [-120, 870]];
     ctx.save(); shake(ctx, cam);
-    HO.office(ctx, v, t, T, { sheet: { at, a }, host: false });
-    const hin = E.outCubic(clamp((t - tp + .32) / .32)), hx = at[0] + 28 + 70 * (1 - hin), hy = at[1] + 4 + 40 * (1 - hin), HP = toS(v, [hx, hy]);
-    HO.insertHand(ctx, v, [hx, hy], [HP[0] + 1200, HP[1] + 700]);
-    if (t > tp) { const P = toS(v, [hx, hy]); glowSpot(ctx, P[0], P[1], 60, '255,230,180', .25 * Math.exp(-(t - tp) * 6)); }
+    const pl = HO.deskInsert(ctx, { Q, w: 60, h: 50, watch: [330, 150, 70] });
+    const u = E.inCubic(clamp(t / tp)), it = { id: 'sheet', x: lerp(27, 31, u), y: lerp(17, 36, u), w: 21, h: 29.7, a: lerp(-.1, -.2, u), state: 'lying' };
+    pl.item(ctx, A.V1, it, (q, w, h) => PR.printout(q, w / 2, h / 2, w, 0, {}), { res: 40 });
+    const tipP = pl.pt(it.x + 7, it.y + 9), k = 6.4, a = -2.35, r = 12 * k, palm = [tipP[0] - Math.cos(a) * r * 2, tipP[1] - Math.sin(a) * r * 2];
+    const hk = A.hand(t, [[tp - .5, [palm[0] + 700, H + 400]], [tp, palm], [9, palm]]);
+    if (t > tp - .5) HO.hostArm(ctx, { sh: [hk.to[0] + 900, hk.to[1] + 1100], hand: hk.to, k, grip: 'point', a });
+    if (t > tp) glowSpot(ctx, tipP[0], tipP[1], 70, '255,230,180', .25 * Math.exp(-(t - tp) * 6));
     ctx.restore(); },
-  "1|It's worth more than it looks.": x => { const { ctx, t, T, cam, solo, s } = x, v = camView(HO.views.lampCu, cam, .3), tw = W_(x, 'worth', EV(x, 0, .12));   // КРУПНО ведущий у лампы: на «worth» поднимает лист к лампе — сквозь бумагу светится красное «evil»
-    const up = E.inOutCubic(clamp((t - tw + .05) / .45));
+  "1|It's worth more than it looks.": x => { const { ctx, t, T, cam, solo, s } = x, v = camView(HO.views.lampCu, cam, .3), tw = W_(x, 'worth', EV(x, 0, .12));   // КРУПНО ведущий у лампы: на «worth» поднимает лист к самому абажуру — бумага светится насквозь, «evil» проступает красным с обратной стороны
+    const up = E.inOutCubic(clamp((t - tw + .05) / .45)), from = [NEAR_LAMP[0] - 52, 600], to = [SHADE_C[0] + SW * FS / 2 - 2, SHADE_C[1] + 14];
     ctx.save(); shake(ctx, cam);
-    HO.office(ctx, v, t, T, { solo, blur: true, host: { feet: NEAR_LAMP, keys: [[0, 'talk']], look: [-.6, -.25 * up], L: { k: 1, to: [lerp(872, 772, up), lerp(590, 458, up)] }, heldL: sheetInHand({ glow: up, a: lerp(-.1, .04, up) }) } });   // лист перед абажуром: лампа светит сквозь него
-    if (!solo) glowSpot(ctx, ...toS(v, [760, 420]), 200 * v.k, '255,214,140', .35 * up);
+    HO.office(ctx, v, t, T, { solo, blur: true, host: { feet: NEAR_LAMP, keys: [[0, 'talk']], look: [-.7, -.3 * up], L: { k: 1, to: [lerp(from[0], to[0], up), lerp(from[1], to[1], up)] }, grip: { L: 'pinch' },
+      heldL: sheetAtLamp({ back: up > .55, glow: up }) } });
+    if (!solo) { glowSpot(ctx, ...toS(v, SHADE_C), 230 * v.k, '255,214,140', .3 * up); glowSpot(ctx, ...toS(v, [SHADE_C[0] + 4, SHADE_C[1] + 8]), 90 * v.k, '255,226,170', .45 * up); }
     ctx.restore(); },
-  '1|HOST: One man calls a company evil.': x => { const { ctx, t, T, cam, solo, s } = x, te = W_(x, 'evil', EV(x, 0, s.snap ?? 1.2));   // СВЕРХКРУПНО слово evil: лист на столе во весь кадр; на «evil» красная ручка в руке ведущего обводит слово кругом
-    if (solo) return; const ev = PR.evilAt(), sc = 4.2 * (1 + (cam.z - 1) * .5), C = [W * .5, H * .5], org = [C[0] - ev[0] * sc, C[1] - ev[1] * sc];
+  '1|HOST: One man calls a company evil.': x => { const { ctx, t, T, cam, solo, s } = x, te = W_(x, 'evil', EV(x, 0, s.snap ?? 1.2));   // СВЕРХКРУПНО лист на столе: на «evil» красная ручка в кисти ведущего обводит слово кругом; рука уходит — слово в круге видно целиком
+    if (solo) return; const ev = PR.evilAt(), z = 1 + (cam.z - 1) * .4;
+    const it = { id: 'sheet', x: 15, y: 13, w: 21, h: 29.7, a: 0, state: 'lying' };
+    // плоскость стола (30 × 22 см) так, чтобы слово evil было в центре кадра
+    const c = 64 * z, ex = it.x + ev[0] / 600 * it.w, ey = it.y + ev[1] / 780 * it.h, Q = [[W / 2 - ex * c * .94, H / 2 - ey * c * .92], [W / 2 + (30 - ex) * c * .94, H / 2 - ey * c * .92], [W / 2 + (30 - ex) * c * 1.06, H / 2 + (22 - ey) * c * 1.06], [W / 2 - ex * c * 1.06, H / 2 + (22 - ey) * c * 1.06]];
     ctx.save(); shake(ctx, cam);
-    ctx.fillStyle = '#2a1610'; ctx.fillRect(0, 0, W, H);
+    const pl = HO.deskInsert(ctx, { Q, w: 30, h: 22, edgeH: 0 });
     const k = clamp((t - te + .05) / .5);
-    PR.printout(ctx, org[0], org[1], 600 * sc, 0, { circle: k });
-    ctx.save(); ctx.globalCompositeOperation = 'multiply'; const g = ctx.createRadialGradient(W * .3, H * .3, 0, W * .3, H * .3, W); g.addColorStop(0, 'rgb(255,236,200)'); g.addColorStop(1, 'rgb(150,110,80)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();   // свет лампы слева сверху
-    const a = -2.4 + clamp(k) * Math.PI * 2 * 1.12, tip = [org[0] + (ev[0] + Math.cos(a) * ev[2] * .8) * sc, org[1] + (ev[1] + Math.sin(a) * 34) * sc];
-    const hin = E.outCubic(clamp((t - te + .5) / .4)), off = [(1 - hin) * 500, (1 - hin) * 300], grip = [tip[0] + 190 + off[0], tip[1] + 150 + off[1]];
-    HO.insertHand(ctx, { cx: W / 2, cy: H / 2, k: 1 }, grip, [grip[0] + 900, grip[1] + 700], 4.2, c => PR.redPen(c, tip[0] + off[0], tip[1] + off[1], 330, Math.atan2(150, 190)));
+    pl.item(ctx, A.V1, it, (q, w, h) => PR.printout(q, w / 2, h / 2, w, 0, { circle: k }), { res: 70 });
+    const a = -2.4 + k * Math.PI * 2 * 1.12, tip = onSheet(pl, it, ev[0] + Math.cos(a) * ev[2] * .8, ev[1] + Math.sin(a) * 34);
+    const ks = 9 * z, ang = -2.5, len = 68 * ks, grip = [tip[0] - Math.cos(ang) * len, tip[1] - Math.sin(ang) * len];
+    const off = A.hand(t, [[te - .55, [grip[0] + 900, grip[1] + 700]], [te - .08, grip], [te + .5, grip], [te + .95, [grip[0] + 900, grip[1] + 800]]]);
+    const hp = t > te - .08 && t < te + .5 ? grip : off.to;
+    if (t > te - .55 && t < te + .95) HO.hostArm(ctx, { sh: [hp[0] + 1500, hp[1] + 1700], hand: hp, k: ks, grip: 'fist', held: A.held(A.PROP.pen('#c8231f', 66), { abs: ang, id: 'pen' }) });
+    ctx.save(); ctx.globalCompositeOperation = 'multiply'; const g = ctx.createRadialGradient(W * .25, H * .2, 0, W * .25, H * .2, W * 1.1); g.addColorStop(0, 'rgb(255,240,214)'); g.addColorStop(1, 'rgb(150,112,84)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();   // свет лампы слева сверху
     ctx.restore(); },
-  '1|Three months later, he hands it the keys': x => { const { ctx, t, T, cam, solo, s } = x, v = camView(HO.views.mid, cam, .4), th = W_(x, 'hands', 1.0), tk = W_(x, 'keys', s.snap ?? EV(x, 0, 1.56));   // СРЕДНИЙ ведущий со связкой ключей: держит связку на весу, на «hands» протягивает; на «keys» отпускает — связка с биркой COLOSSUS падает на стол
-    const fw = E.inOutCubic(clamp((t - th + .1) / .35)), drop = t > tk, hand = [lerp(1150, 1206, fw), lerp(470, 452, fw)], K = HO.CFG.keys;
-    const fu = clamp((t - tk) / .2), fall = [lerp(hand[0], K[0], fu), lerp(hand[1] + 6, K[1], fu * fu)], bounce = t > tk + .2 ? Math.abs(Math.sin((t - tk - .2) * 18)) * Math.exp(-(t - tk - .2) * 9) * 6 : 0;
-    const back = E.inOutCubic(clamp((t - tk - .1) / .4));
+  '1|Three months later, he hands it the keys': x => { const { ctx, t, T, cam, solo, s } = x, v = camView(HO.views.mid, cam, .4), th = W_(x, 'hands', 1.0), tk = W_(x, 'keys', s.snap ?? EV(x, 0, 1.56));   // СРЕДНИЙ ведущий держит связку за кольцо; на «hands» протягивает её над столом; на «keys» пальцы разжимаются — связка падает на столешницу (звон, подскок) и лежит
+    const fw = E.inOutCubic(clamp((t - th + .1) / .4)), hand = [lerp(1135, 1196, fw), lerp(478, 470, fw)];
+    const ring = HO.KEYS_ON_DESK, ringAt = HO.deskPt(ring[0], ring[1]);
+    const ts = A.toss(t, { t0: tk, from: [hand[0], hand[1] + 6], to: ringAt, h: 4, dur: .2, spin: 0, bounce: .9 }), down = A.hand(t, [[tk + .05, hand], [tk + .55, null]]);
     ctx.save(); shake(ctx, cam);
-    HO.office(ctx, v, t, T, { solo, sheet: { circle: 1 }, keys: drop && fu >= 1 ? { at: [K[0], K[1] - bounce], a: .25 } : null,
-      host: { keys: [[0, 'talk']], look: [.45, drop ? .5 : -.1], R: { k: 1, to: drop ? [lerp(hand[0], 1160, back), lerp(hand[1], 520, back)] : hand },
-        heldR: drop ? null : (c, P, sc) => PR.keyring(c, P[0], P[1] + 4 * sc, .36 * v.k, Math.sin(t * 3) * .12, { lie: 0, swing: Math.sin(t * 4.2) * .15 }) } });
-    if (!solo && drop && fu < 1) { const P = toS(v, fall); PR.keyring(ctx, P[0], P[1], .36 * v.k, fu * .25, { lie: fu, swing: .3 * fu }); }
+    HO.office(ctx, v, t, T, { solo, deskSheet: { circle: 1 }, deskKeys: ts.state === 'landed' ? {} : null,
+      host: { keys: [[0, 'talk']], look: [.45, ts.state === 'held' ? -.1 : .5], R: t < tk ? { k: 1, to: hand } : down, grip: { R: t < tk ? 'pinch' : 'open' },
+        heldR: ts.state === 'held' ? A.held(q => PR.keyring(q, 0, 50, .5, 0, { lie: 0, swing: Math.sin(t * 4.2) * .12 }), { abs: Math.sin(t * 3) * .1, id: 'keys' }) : null } });
+    if (ts.state === 'held') A.track(ctx, 'keys', toS(v, hand), 'held');
+    if (!solo && ts.state === 'air') { const P = toS(v, ts.P); PR.keyring(ctx, P[0], P[1] + 50 * .5 * FS * v.k, .5 * FS * v.k, 0, { lie: .3, swing: .3 }); A.track(ctx, 'keys', P, 'air'); }
+    if (!solo && ts.state === 'landed' && t < tk + .5) HO.sparkle(ctx, toS(v, ringAt), 36 * v.k, .6 * Math.exp(-(t - tk - .2) * 8));
     ctx.restore(); },
-  '1|to the machine he built for his own AI.': x => { const { ctx, t, T, cam, solo, s } = x, v = camView(HO.views.keys, cam, .06), ta = W_(x, 'AI', s.snap ?? EV(x, 0, 1.76));   // ВСТАВКА бирка: связка лежит на столе; на «AI» бирка переворачивается — на обороте «GROK»
-    if (solo) return; const f = E.inOutCubic(clamp((t - ta) / .3));
+  '1|to the machine he built for his own AI.': x => { const { ctx, t, T, cam, solo, s } = x, ta = W_(x, 'AI', s.snap ?? EV(x, 0, 1.76));   // ВСТАВКА стол сверху: связка лежит; на «AI» пальцы ведущего переворачивают бирку — на обороте «GROK»
+    if (solo) return; const z = 1 + (cam.z - 1) * .4, Q = [[-260 * z, -60], [W + 260 * z, -60], [W + 40, 900], [-40, 900]];
     ctx.save(); shake(ctx, cam);
-    HO.office(ctx, v, t, T, { sheet: { circle: 1 }, keys: { a: -2.52, lie: .3, flip: f, s: .5 }, host: false });
-    if (t > ta + .25) HO.sparkle(ctx, toS(v, [HO.CFG.keys[0] + 6, HO.CFG.keys[1] - 2]), 40 * v.k, .6 * Math.exp(-(t - ta - .25) * 4));
+    const pl = HO.deskInsert(ctx, { Q, w: 56, h: 34 });
+    const f = E.inOutSine(clamp((t - ta + .05) / .42)), it = { id: 'keys', x: 37, y: 12, w: 50, h: 50, a: .5, state: 'lying' };
+    pl.item(ctx, A.V1, it, (q, w, h) => PR.keyring(q, w / 2, h / 2, .1, 0, { lie: 0, flip: f }), { res: 40 });
+    // бирка: от кольца — по повороту .95 рад, 194 ед. (рисунок keyring) -> см предмета -> экран
+    const ca = Math.cos(it.a), sa = Math.sin(it.a), lx = -194 * Math.sin(.95) * .1, ly = 194 * Math.cos(.95) * .1;
+    const tag = pl.pt(it.x + lx * ca - ly * sa, it.y + lx * sa + ly * ca), k = 4.2, P = [tag[0] + 26, tag[1] + 10];
+    const hk = A.hand(t, [[ta - .6, [P[0] + 600, H + 300]], [ta - .1, P], [ta + .4, [P[0] - 6, P[1] - 4]], [ta + .85, [P[0] + 700, H + 400]]]);
+    if (t > ta - .6 && t < ta + .85) HO.hostArm(ctx, { sh: [hk.to[0] + 420, hk.to[1] + 1050], hand: hk.to, k, grip: 'pinch', a: -2.6, elbow: 1 });
+    if (t > ta + .45) HO.sparkle(ctx, tag, 60, .5 * Math.exp(-(t - ta - .45) * 4));
     ctx.restore(); },
-  '1|So what changed?': x => { const { ctx, t, T, cam, solo, s } = x, v = camView(HO.views.board, cam, .3), tc = W_(x, 'changed', s.snap ?? EV(x, 0, .42));   // КРУПНО ведущий у доски: на «changed» прикалывает распечатку «evil» к пробковой доске за спиной
-    const reach = E.inOutCubic(clamp((t - tc + .35) / .35)), pinned = t >= tc, ret = E.inOutCubic(clamp((t - tc - .12) / .35)), P = HO.CFG.pin;
-    const hand = pinned ? [lerp(P[0], 1120, ret), lerp(P[1] + 10, 560, ret)] : [lerp(1130, P[0], reach), lerp(560, P[1] + 10, reach)];
+  '1|So what changed?': x => { const { ctx, t, T, cam, solo, s } = x, v = camView(HO.views.board, cam, .3), tc = W_(x, 'changed', s.snap ?? EV(x, 0, .42));   // КРУПНО ведущий поворачивается к пробковой доске, тянется и на «changed» прикалывает распечатку кнопкой; поворачивается к нам
+    const tv = t < tc + .35 ? A.turn(t, 0, { view: 'threeQuarter', facing: 1 }, { view: 'back', facing: 1 }, 6 / 30) : A.turn(t, tc + .35, { view: 'back', facing: 1 }, { view: 'threeQuarter', facing: 1 }, 6 / 30);
+    const pinned = t >= tc, R = A.hand(t, [[0, [AT_BOARD[0] + 40, 560]], [tc, PIN_TOP], [tc + .15, PIN_TOP], [tc + .55, null]]);
     ctx.save(); shake(ctx, cam);
-    HO.office(ctx, v, t, T, { solo, blur: true, pinned: pinned ? { circle: 1 } : null, sheet: null,
-      host: { feet: AT_BOARD, keys: [[0, 'talk']], look: [.6, -.5 * reach * (1 - ret)], R: { k: 1, to: hand }, heldR: pinned ? null : (c, Q, sc) => { const k = sc / HO.CFG.fs; PR.printout(c, Q[0], Q[1] - 10 * k, P[2] * k, .05, { circle: 1 }); } } });
-    if (!solo && pinned) HO.sparkle(ctx, toS(v, [P[0], P[1] - P[2] * .55]), 30 * v.k, .7 * Math.exp(-(t - tc) * 6));
+    HO.office(ctx, v, t, T, { solo, pinned: pinned ? { circle: 1 } : null, pinAt: PIN, host: { feet: AT_BOARD, ...tv, keys: [[0, 'talk']], look: [.6, -.4], R, grip: { R: t < tc + .15 ? 'pinch' : undefined },
+      heldR: pinned ? null : A.held(q => PR.printout(q, 0, PIN[2] * .58 / FS, PIN[2] / FS, .03, { circle: 1 }), { abs: 0, id: 'sheet' }) } });
+    if (!solo && pinned) HO.sparkle(ctx, toS(v, PIN_TOP), 30 * v.k, .7 * Math.exp(-(t - tc) * 6));
+    if (pinned) A.track(ctx, 'sheet', toS(v, PIN), 'placed');
     ctx.restore(); },
-  '1|a ghost in a prison cell,': x => { const { ctx, t, T, cam, solo, s } = x, v = camView(PZ.views.tv, cam, .3), tg = W_(x, 'ghost', EV(x, 0, .1));   // СРЕДНИЙ ТВ и тень (тюрьма): на «ghost» на стене у ТВ проступает тень человека в робе с копной кудрей — самого человека не видно
+  '1|a ghost in a prison cell,': x => { const { ctx, t, T, cam, solo, s } = x, v = camView({ cx: 1060, cy: 410, k: 1.42 }, cam, .3), tg = W_(x, 'ghost', EV(x, 0, .1));   // СРЕДНИЙ тюрьма: окно с решёткой, ТВ с биржей; на «ghost» на стене у ТВ проступает тень человека в тюремной рубахе с копной кудрей — самого человека не видно
     ctx.save(); shake(ctx, cam);
-    PZ.room(ctx, v, t, T, { solo, ghost: E.outCubic(clamp((t - tg) / .55)) });
+    PZ.room(ctx, v, t, T, { solo });
+    if (!solo) PZ.tvScreen(ctx, v, (q, w, h) => PZ.tvNews(q, w, h, t, 0));
+    // тень: SBF (копна кудрей) + воротник рубахи-робы — в силуэте
+    PZ.wallShadow(ctx, v, t, T, E.outCubic(clamp((t - tg) / .55)), { after: (c, out) => { const s = out.s, P = [out.head[0], out.head[1] + 150 * s]; c.fillStyle = '#000';
+      for (const sd of [-1, 1]) { c.beginPath(); c.moveTo(P[0] + sd * 14 * s, P[1] - 20 * s); c.lineTo(P[0] + sd * 120 * s, P[1] - 6 * s); c.lineTo(P[0] + sd * 40 * s, P[1] + 70 * s); c.closePath(); c.fill(); } } });
     ctx.restore(); },
-  '1|and a factory in Memphis.': x => { const { ctx, t, cam, solo, s } = x, v = camView(CX.views.wide, cam, .3), tm = W_(x, 'Memphis', EV(x, 0, .76));   // ОБЩИЙ завод ночью: турбины выдыхают пар (на «Memphis» — гуще); подпись MEMPHIS, TN — ядро
-    if (solo) return; ctx.save(); shake(ctx, cam); CX.factory(ctx, v, t, { puff: tm }); ctx.restore(); },
-  '1|But it starts with a warning.': x => { const { ctx, t, T, cam, solo, s } = x, v = camView({ cx: 920, cy: 400, k: 2.3 }, cam, .3), tw = W_(x, 'warning', EV(x, 0, 1.14));   // КРУПНО ведущий у лампы: на «warning» поднимает палец — тень пальца ложится на приколотую распечатку «evil» за ним
-    const up = E.outBack(clamp((t - tw + .12) / .3)), L = HO.CFG.lamp;
-    ctx.save(); shake(ctx, cam);
-    const Hh = [1030, 360], fk = clamp((up - .3) / .7);
-    const wall = c => { if (up < .05) return; const S = [L[0] + (Hh[0] - L[0]) * 1.42, L[1] + (Hh[1] - L[1]) * 1.42], P = toS(v, S), k = 2.4 * HO.CFG.fs * v.k;   // тень кисти с пальцем: от лампы через кисть — ложится на приколотый лист «evil» (на тёмной доске не читалась)
-      c.save(); c.globalAlpha = .62 * clamp(up); c.filter = `blur(${(1.5 * v.k).toFixed(1)}px)`; c.fillStyle = 'rgb(20,8,4)'; c.beginPath(); c.arc(P[0], P[1], 13 * k, 0, Math.PI * 2); c.fill();
-      c.lineCap = 'round'; c.strokeStyle = 'rgb(20,8,4)'; c.lineWidth = 8 * k; c.beginPath(); c.moveTo(P[0], P[1] - 6 * k); c.lineTo(P[0] + 2 * k, P[1] - (6 + 26 * fk) * k); c.stroke(); c.restore(); };
-    HO.office(ctx, v, t, T, { solo, pinned: { circle: 1 }, wall, host: { feet: NEAR_LAMP, keys: [[0, 'talk'], [tw, 'smug']], look: [.4, -.2], R: { k: up, to: Hh }, finger: up > .3 ? 'R' : null, fingerK: fk } });
+  '1|and a factory in Memphis.': x => { const { ctx, t, cam, solo, s } = x, v = camView(CX.views.wide, cam, .3), tm = W_(x, 'Memphis', EV(x, 0, .76));   // ОБЩИЙ завод ночью: турбины выдыхают пар (на «Memphis» — гуще); подпись MEMPHIS, TN — на тёмной подложке
+    if (solo) return; ctx.save(); shake(ctx, cam); CX.factory(ctx, v, t, { puff: tm }); ctx.restore(); A.caption(ctx, 'MEMPHIS, TN', t - tm); },
+  '1|But it starts with a warning.': x => { const { ctx, t, T, cam, solo, s } = x, v = camView({ cx: 960, cy: 400, k: 2.3 }, cam, .3), tw = W_(x, 'warning', EV(x, 0, 1.14));   // КРУПНО ведущий у лампы: на «warning» поднимает указательный палец у плеча — увеличенная тень пальца ложится на приколотую распечатку «evil»
+    const up = E.outBack(clamp((t - tw + .12) / .3)), L = HO.CFG.lamp, Hh = [1005, 369];
+    const wall = c => { if (up < .05) return; const S = [L[0] + (Hh[0] - L[0]) * 1.78, L[1] + (Hh[1] - L[1]) * 1.78], P = toS(v, S), r = 12 * FS * v.k * 2.7;   // тень кисти с пальцем от лампы через кисть
+      c.save(); c.globalAlpha = .7 * clamp(up); c.filter = `blur(${(.7 * v.k).toFixed(1)}px)`; A.handShape(c, P, r, -Math.PI / 2 - .08, 'point', 'rgb(24,10,6)'); c.restore(); };
+    HO.office(ctx, v, t, T, { solo, pinned: { circle: 1 }, pinAt: PIN, wall, host: { feet: NEAR_LAMP, keys: [[0, 'talk'], [tw, 'smug']], look: [.4, -.2], R: { k: up, to: Hh }, grip: { R: up > .3 ? 'point' : undefined } } });
     ctx.restore(); },
 };
-export const OVER = {
-};
-// связка с биркой COLOSSUS и бирка GROK нарисованы в кадре — таблички ядра не нужны
-export const SKIP_PROPS = { '1|Three months later, he hands it the keys': /COLOSSUS/, '1|to the machine he built for his own AI.': /GROK/ };
+export const OVER = {};
+// связка с биркой COLOSSUS и бирка GROK нарисованы в кадре — таблички ядра не нужны; MEMPHIS — подпись на подложке (act.caption)
+export const SKIP_PROPS = { '1|Three months later, he hands it the keys': /COLOSSUS/, '1|to the machine he built for his own AI.': /GROK/, '1|and a factory in Memphis.': /MEMPHIS/ };
 export const FLASH = {};
+// лампа загорается у постановки (#17): абажур и его пятно, без провала яркости всего кадра (S11)
+export const LAMP = { '1|HOST: Evening.': true };

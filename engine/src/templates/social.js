@@ -57,6 +57,18 @@ export function xPost(ctx, t, o = {}) {
   const hit = marks.length ? Math.min(...marks.map(m => m.at)) : 99;
   camPush(ctx, W, H, t, { dur, from: 1.0, to: 1.1, fx: W / 2, fy: Math.min(H * .7, Math.max(H * .3, fy)), drift: 3, seed: seed % 5 });
   const sk = kick(t, hit, 6); ctx.translate(sk * .4, sk * .3);
+  // push (L002): на ударном слове камера наезжает на строку с отметкой — [{ str, at }] или true (= marks); pushZ — крупность
+  if (o.push) {
+    const P = (o.push === true ? marks : o.push).map(m => { const i = text.indexOf(m.str); if (i < 0) return null;
+      const li = Math.max(0, L.findIndex((l, j) => i >= l.s && (j === L.length - 1 || i < L[j + 1].s))), l = L[li];
+      ctx.font = `600 ${size}px ${FONT.label}`; const e = Math.min(l.ln.length, i - l.s + m.str.length), xa = ctx.measureText(l.ln.slice(0, i - l.s)).width, xb = ctx.measureText(l.ln.slice(0, e)).width;
+      return { at: m.at, x: cx + pad + (xa + xb) / 2, y: cy + 230 + li * lh, z: m.z ?? o.pushZ ?? 1.12 }; }).filter(Boolean).sort((a, b) => a.at - b.at);
+    let q = [W / 2, H / 2], z = 1;
+    for (const p of P) { const k = E.inOutCubic(clamp((t - p.at) / .45)); if (k <= 0) break;
+      const px = lerp(W / 2, p.x, .3);                                   // по горизонтали — к центру карточки (строка целиком в кадре)
+      q = [lerp(q[0], px, k), lerp(q[1], p.y, k)]; z = lerp(z, p.z, k); }
+    if (z !== 1) { ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-q[0], -q[1]); }
+  }
   // карточка: тёмная плита с тонкой янтарной кромкой, жёсткая тень
   ctx.fillStyle = 'rgba(2,3,8,.6)'; ctx.beginPath(); ctx.roundRect(cx + 18, cy + 24, cw, ch, 34); ctx.fill();
   ctx.fillStyle = '#121624'; ctx.beginPath(); ctx.roundRect(cx, cy, cw, ch, 34); ctx.fill();
@@ -64,10 +76,13 @@ export function xPost(ctx, t, o = {}) {
   ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(242,169,78,.35)'; ctx.beginPath(); ctx.roundRect(cx + 8, cy + 8, cw - 16, ch - 16, 28); ctx.stroke();
   // шапка: кружок-аватар с инициалами, имя, дата
   const ini = author.split(/\s+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase();
-  ctx.fillStyle = '#2a3554'; ctx.beginPath(); ctx.arc(cx + pad + 54, cy + 110, 54, 0, 6.283); ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = NOIR.ink; ctx.stroke();
-  ctx.fillStyle = NOIR.cream; ctx.font = `700 40px ${FONT.label}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(ini, cx + pad + 54, cy + 112);
-  ctx.textAlign = 'left'; ctx.font = `700 46px ${FONT.label}`; ctx.letterSpacing = '3px'; ctx.fillText(author, cx + pad + 136, cy + 96); ctx.letterSpacing = '0px';
-  ctx.font = `bold 30px ${FONT.type}`; ctx.fillStyle = 'rgba(241,230,204,.6)'; ctx.fillText('POST', cx + pad + 136, cy + 142);
+  ctx.fillStyle = '#2a3554'; ctx.beginPath(); ctx.arc(cx + pad + 54, cy + 110, 54, 0, 6.283); ctx.fill();
+  if (o.avatar) { ctx.save(); ctx.beginPath(); ctx.arc(cx + pad + 54, cy + 110, 52, 0, 6.283); ctx.clip(); o.avatar(ctx, cx + pad + 54, cy + 110, 54, t); ctx.restore(); }   // L002: рисунок героя вместо инициалов
+  ctx.lineWidth = 4; ctx.strokeStyle = NOIR.ink; ctx.beginPath(); ctx.arc(cx + pad + 54, cy + 110, 54, 0, 6.283); ctx.stroke();
+  if (!o.avatar) { ctx.fillStyle = NOIR.cream; ctx.font = `700 40px ${FONT.label}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(ini, cx + pad + 54, cy + 112); }
+  const tag = o.tag ?? 'POST';                                         // L002: tag: '' — без служебной метки, имя по центру аватара
+  ctx.fillStyle = NOIR.cream; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.font = `700 46px ${FONT.label}`; ctx.letterSpacing = '3px'; ctx.fillText(author, cx + pad + 136, tag ? cy + 96 : cy + 112); ctx.letterSpacing = '0px';
+  if (tag) { ctx.font = `bold 30px ${FONT.type}`; ctx.fillStyle = 'rgba(241,230,204,.6)'; ctx.fillText(tag, cx + pad + 136, cy + 142); }
   if (date) { ctx.textAlign = 'right'; ctx.font = `bold 36px ${FONT.type}`; ctx.fillStyle = NOIR.amber; ctx.letterSpacing = '4px'; ctx.fillText(date, cx + cw - pad, cy + 100); ctx.letterSpacing = '0px'; ctx.textAlign = 'left'; }
   ctx.fillStyle = 'rgba(241,230,204,.15)'; ctx.fillRect(cx + pad, cy + 186, cw - pad * 2, 3);
   // текст: пословные пробеги с подсветкой; печатается по символам
@@ -85,8 +100,11 @@ export function xPost(ctx, t, o = {}) {
       const a = cs[k], b = cs[k + 1], seg = ln.slice(a, b), xa = x0 + ctx.measureText(ln.slice(0, a)).width, wseg = ctx.measureText(seg).width;
       const m = R.find(([ra, rb]) => s + a >= ra && s + a < rb), mk = m ? E.outCubic(clamp((t - m[2].at) / .3)) : 0;
       if (m && mk > 0 && m[2].kind === 'hi') {                       // янтарный маркер ведёт под словами
+        const hx = xa - 6 + (wseg + 12) * mk;
         ctx.save(); ctx.fillStyle = 'rgba(247,190,60,.85)'; ctx.fillRect(xa - 6, y - size * .86, (wseg + 12) * mk, size * 1.08); ctx.restore();
-        ctx.fillStyle = '#1a120a'; ctx.fillText(seg, xa, y);
+        // под маркером — тёмный текст, впереди маркера — прежний кремовый (не гаснет во время «вайпа», ревью L002 С14)
+        ctx.save(); ctx.beginPath(); ctx.rect(xa - 8, y - size * 1.2, hx - xa + 8, size * 1.8); ctx.clip(); ctx.fillStyle = '#1a120a'; ctx.fillText(seg, xa, y); ctx.restore();
+        if (mk < 1) { ctx.save(); ctx.beginPath(); ctx.rect(hx, y - size * 1.2, wseg + 20, size * 1.8); ctx.clip(); ctx.fillStyle = NOIR.cream; ctx.fillText(seg, xa, y); ctx.restore(); }
       } else if (m && mk > 0 && m[2].kind === 'red') {               // красный текст со свечением и подчёркиванием
         ctx.save(); ctx.shadowColor = `rgba(${NOIR.redRGB},${(.9 * mk).toFixed(3)})`; ctx.shadowBlur = 26 * mk;
         ctx.fillStyle = mk >= 1 ? NOIR.redHi : `rgb(${Math.round(lerp(241, 236, mk))},${Math.round(lerp(230, 88, mk))},${Math.round(lerp(204, 68, mk))})`; ctx.fillText(seg, xa, y); ctx.restore();

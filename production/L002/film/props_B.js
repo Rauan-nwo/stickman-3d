@@ -4,6 +4,9 @@
 import { NOIR_FONT, clamp, lerp } from 'engine';
 import { stampMark } from './props.js';
 import { toS } from './staging/common.js';
+import { templates as TPL } from 'engine';
+import { hashS, kick, deskTexture } from 'engine/templates/noir.js';
+import { insertArm as A_insertArm, held as A_held, PROP as A_PROP } from './act.js';
 const TAU = Math.PI * 2, INK = '#141014', TYPE = NOIR_FONT.type, LABEL = NOIR_FONT.label;
 const rr = (x, a, b, w, h, r) => { x.beginPath(); x.roundRect(a, b, w, h, r); };
 const txt = (x, s, a, b, size, col, font = LABEL, wt = 900, align = 'center', maxW) => { x.fillStyle = col; x.font = `${wt} ${Math.round(size)}px ${font}`; x.textAlign = align; x.textBaseline = 'middle'; x.fillText(s, a, b, maxW); };
@@ -99,8 +102,9 @@ export function detector(ctx, x, y, s, a = 0, needle = 0, lens = null) { ctx.sav
   ctx.save(); ctx.translate(0, -120); rr(ctx, -46, -40, 92, 80, 10); ctx.fillStyle = '#e8dcc0'; ctx.fill(); ctx.stroke();                       // шкала на ручке
   ctx.strokeStyle = '#c0322a'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(0, 26, 46, Math.PI * 1.15, Math.PI * 1.45); ctx.stroke(); ctx.strokeStyle = '#2a8a3a'; ctx.beginPath(); ctx.arc(0, 26, 46, Math.PI * 1.55, Math.PI * 1.85); ctx.stroke();
   txt(ctx, 'OK', 26, -26, 18, '#2a8a3a', LABEL, 900); const na = -Math.PI / 2 + needle * .85; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(0, 26); ctx.lineTo(Math.cos(na) * 50, 26 + Math.sin(na) * 50); ctx.stroke(); ctx.restore();
-  ctx.save(); ctx.translate(0, -330); ctx.beginPath(); ctx.arc(0, 0, 130, 0, TAU); ctx.fillStyle = '#c9a54a'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
-  ctx.beginPath(); ctx.arc(0, 0, 108, 0, TAU); ctx.fillStyle = 'rgba(190,220,240,.25)'; ctx.fill(); if (lens) { ctx.save(); ctx.clip(); lens(ctx, 108); ctx.restore(); } ctx.lineWidth = 4; ctx.stroke();
+  // оправа — кольцо (не диск): сквозь стекло видно, что за линзой (ревью: «сплошной золотой диск»)
+  ctx.save(); ctx.translate(0, -330); ctx.beginPath(); ctx.arc(0, 0, 130, 0, TAU); ctx.arc(0, 0, 108, 0, TAU, true); ctx.fillStyle = '#c9a54a'; ctx.fill('evenodd'); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.beginPath(); ctx.arc(0, 0, 130, 0, TAU); ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 0, 108, 0, TAU); ctx.fillStyle = 'rgba(190,220,240,.16)'; ctx.fill(); if (lens) { ctx.save(); ctx.clip(); lens(ctx, 108); ctx.restore(); } ctx.lineWidth = 4; ctx.stroke();
   ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(0, 0, 84, Math.PI * 1.1, Math.PI * 1.45); ctx.stroke(); ctx.restore();
   ctx.save(); ctx.translate(0, -175); rr(ctx, -100, -20, 200, 40, 6); ctx.fillStyle = '#1c1a20'; ctx.fill(); txt(ctx, 'EVIL DETECTOR', 0, 2, 26, '#f0d070', LABEL, 900, 'center', 190); ctx.restore();
   ctx.restore(); }
@@ -193,3 +197,85 @@ export function billSheet(ctx, x, y, w, a = 0, label = 'BILL') { const s = w / 1
   ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 8; ctx.fillStyle = '#f4eee0'; ctx.fillRect(-60, -78, 120, 156); ctx.shadowColor = 'transparent'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(60,40,30,.6)'; ctx.strokeRect(-60, -78, 120, 156);
   txt(ctx, label, 0, -52, 24, '#9a2a24', LABEL, 900, 'center', 110); ctx.fillStyle = 'rgba(40,30,20,.3)'; for (let i = 0; i < 4; i++) ctx.fillRect(-44, -24 + i * 22, 88, 6); txt(ctx, '$$$', 30, 60, 22, '#1c1a20', TYPE, 800, 'center'); ctx.restore(); }
 export { stampMark };
+
+// ============================================================================================================================
+// ДОКУМЕНТ ШАБЛОНА В ФИНАЛЕ (гл. 6–7): тот же лист, что рисует ядро (T.document: page .8, faint, size 40, safe), + геометрия листа,
+// чтобы рука с ручкой/маркером/штампом действовала на нём (ревью С4: «подпись, штамп, маркер делает сам предмет»).
+// tdoc(ctx, t, d, o) -> { M — DOMMatrix: лист 820×1060 -> координаты текущего ctx, pt(x, y) — точка листа -> экран, lineY(i), on(fn) — рисовать в координатах листа }
+// ============================================================================================================================
+const E_ = { inOutSine: x => -(Math.cos(Math.PI * x) - 1) / 2, outCubic: x => 1 - Math.pow(1 - x, 3), inOutCubic: x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2 };
+export const DOC_PW = 820, DOC_PH = 1060;
+export function docM(t, o) {
+  const W = 1920, H = 1080, pw = DOC_PW, ph = DOC_PH, pk = o.page ?? 1, px = W * .5, py = H * (o.page ? .52 : .56), size = o.size ?? 30, lh = size * 1.6;
+  const title = o.title ?? 'MEMORANDUM', lines = o.lines || [], seed = o.seed ?? hashS(title + lines.join()), stampAt = o.stampAt ?? 1.0, slideIn = o.slideIn ?? .7, dur = o.dur ?? 3;
+  const hl = o.highlight || [], l0y = py - ph / 2 + 330 + (o.fields || []).length * lh, hy = hl.length ? l0y + hl[0] * lh : py;
+  const k = lerp(1, o.safe ? 1.05 : 1.12, E_.inOutSine(clamp(t / dur))), fx = px, fy = o.safe ? py : Math.min(hy, H * .75);
+  const dx = Math.sin(t * .63 + seed) * 3, dy = Math.cos(t * .51 + seed * 2.1) * 3 * .6, sk = kick(t, stampAt, 6);
+  const kk = E_.outCubic(clamp(t / slideIn)), rot = lerp(.22, -.025, kk) + (t > stampAt ? -.006 * Math.exp(-(t - stampAt) * 8) * Math.sin((t - stampAt) * 40) : 0);
+  return new DOMMatrix().translate(W / 2 + dx, H / 2 + dy).scale(k).translate(-fx + (fx - W / 2) / k, -fy + (fy - H / 2) / k).translate(sk * .3, sk * .5)
+    .translate(px + lerp(W * .45, 0, kk), py + lerp(H * .7, 0, kk)).rotate(rot * 180 / Math.PI).scale(pk).translate(-pw / 2, -ph / 2);
+}
+export function tdoc(ctx, t, d, o = {}) {
+  const opt = { dur: Math.min(1.2, Math.max(.4, d * .35)), page: .8, redact: 'faint', size: 40, safe: true, title: '', org: '', fields: [], lines: [], highlight: [], stamp: null, slideIn: .01, hlAt: 99, hlStep: .2, ...o };
+  TPL.document(ctx, t, opt);
+  const M = docM(t, opt), lh = opt.size * 1.6, y0 = (opt.head ? 300 : 330) + opt.fields.length * lh;
+  return { M, opt, pt: (x, y) => { const q = M.transformPoint({ x, y }); return [q.x, q.y]; }, lineY: i => y0 + i * lh, scale: Math.hypot(M.a, M.b),
+    on: fn => { ctx.save(); ctx.transform(M.a, M.b, M.c, M.d, M.e, M.f); fn(ctx); ctx.restore(); } };
+}
+// ширина строки документа (как её меряет шаблон: [[…]] — по ширине внутреннего текста)
+const MEAS = (() => { let c = null; return () => (c ||= document.createElement('canvas').getContext('2d')); })();
+export function docLineW(s, size) { const m = MEAS(); m.font = `bold ${size}px ${TYPE}`; let w = 0; for (const part of s.split(/(\[\[.*?\]\])/)) if (part) w += m.measureText(part.startsWith('[[') ? part.slice(2, -2) : part).width; return w; }
+// кончик маркера шаблона на строке i (маркер идёт слева направо за .38 с, строки — через hlStep) -> [x, y] листа | null
+export function docMarkerTip(t, D, i) { const o = D.opt, hi = o.highlight.indexOf(i); if (hi < 0) return null; const hk = E_.inOutSine(clamp((t - o.hlAt - hi * o.hlStep) / .38));
+  return [62 + (docLineW(o.lines[i], o.size) + 18) * hk, D.lineY(i) - o.size * .3]; }
+// рука с инструментом (маркер, ручка, штамп) во вставке: кончик инструмента в точке tip(t) (экран); кисть ниже-правее кончика на g (ед. фигуры),
+//   k — пикселей экрана на ед. фигуры; come = [t0, t1] — рука входит в кадр от плеча, leave = [t0, t1] — уходит; sh — плечо за краем кадра
+export function toolHand(ctx, t, o) {
+  const { k = 5.2, g = [26, 44], come, leave, sh = [2140, 1500], C } = o, len = Math.hypot(g[0], g[1]), ang = Math.atan2(-g[1], -g[0]);
+  const tip = o.tip(t); if (!tip) return null;
+  const H0 = [tip[0] + g[0] * k, tip[1] + g[1] * k], L = 228 * k * .9, dd = Math.hypot(sh[0] - H0[0], sh[1] - H0[1]) || 1, S = [H0[0] + (sh[0] - H0[0]) / dd * L, H0[1] + (sh[1] - H0[1]) / dd * L], off = [lerp(H0[0], S[0], .75), lerp(H0[1], S[1], .75)];   // плечо — на 0.9 длины руки от кисти в сторону sh
+  const u = come ? clamp((t - come[0]) / (come[1] - come[0])) : 1, v = leave ? clamp((t - leave[0]) / (leave[1] - leave[0])) : 0, a = E_.inOutCubic(u) * (1 - E_.inOutCubic(v));
+  if (a <= .001) return null;
+  const hand = [lerp(off[0], H0[0], a), lerp(off[1], H0[1], a)];
+  const tool = o.tool === 'pen' ? A_PROP.pen(o.col || '#141018', len) : o.tool === 'stamp' ? A_PROP.stamp() : o.tool === 'none' ? null : A_PROP.marker(o.col || '#f7be3c', len);
+  return A_insertArm(ctx, { C, sh: S, hand, k, side: o.side ?? 1, cuff: o.cuff, held: tool ? A_held(tool, { abs: o.tool === 'stamp' ? Math.PI / 2 : ang, id: o.id || o.tool || 'marker' }) : null, grip: o.grip });
+}
+// стол вид сверху (вставки с листом): доски + зелёное сукно, как у документа ядра
+export function deskTop(ctx, W = 1920, H = 1080) { ctx.drawImage(deskTexture(W, H), -100, -100); ctx.fillStyle = 'rgba(4,6,16,.5)'; ctx.fillRect(W * .2 + 14, -20, W * .6, H + 60);
+  ctx.fillStyle = '#2c4a3a'; ctx.fillRect(W * .2, -40, W * .6, H + 80); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.strokeRect(W * .2, -40, W * .6, H + 80); }
+// круговая диаграмма выручки: (x, y) — центр, r; part 0..1 — закрашенная доля (от 12 часов по часовой)
+export function pie(ctx, x, y, r, part, col = '#e8b04a') { ctx.save(); ctx.translate(x, y);
+  ctx.fillStyle = 'rgba(4,6,16,.55)'; ctx.beginPath(); ctx.arc(14, 18, r, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#e8dbbb'; ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.fill();
+  if (part > 0) { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, r, -Math.PI / 2, -Math.PI / 2 + TAU * part); ctx.closePath(); ctx.fill(); }
+  ctx.strokeStyle = INK; ctx.lineWidth = Math.max(3, r * .03); ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -r); if (part > 0) { ctx.moveTo(0, 0); ctx.lineTo(Math.cos(-Math.PI / 2 + TAU * part) * r, Math.sin(-Math.PI / 2 + TAU * part) * r); } ctx.stroke(); ctx.restore(); }
+// ноутбук с клавиатурой (3/4 сверху, стоит на столе): (x, y) — середина передней кромки основания, w; open 0..1 — крышка; screen(x, w, h); tint — притемнение
+export function laptopKB(ctx, x, y, w, open = 1, screen = null) { const d = w * .42; ctx.save(); ctx.translate(x, y); ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(2, w * .012); ctx.strokeStyle = INK;
+  ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.beginPath(); ctx.ellipse(0, w * .015, w * .6, w * .045, 0, 0, TAU); ctx.fill();                                // тень на столе
+  ctx.beginPath(); ctx.moveTo(-w / 2, 0); ctx.lineTo(w / 2, 0); ctx.lineTo(w * .44, -d * .55); ctx.lineTo(-w * .44, -d * .55); ctx.closePath(); ctx.fillStyle = '#5a5e68'; ctx.fill(); ctx.stroke();   // основание
+  ctx.fillStyle = '#1c1e24'; for (let r = 0; r < 4; r++) for (let c = 0; c < 12; c++) { const yy = -d * (.1 + r * .1), sx = lerp(w * .44, w * .4, (r + .5) / 4), kw = sx * 2 / 12; ctx.fillRect(-sx + c * kw + kw * .12, yy - d * .06, kw * .76, d * .06); }
+  const hh = w * .62 * clamp(open); ctx.save(); ctx.translate(0, -d * .55);
+  if (hh > 1) { ctx.beginPath(); ctx.moveTo(-w * .44, 0); ctx.lineTo(w * .44, 0); ctx.lineTo(w * .45, -hh); ctx.lineTo(-w * .45, -hh); ctx.closePath(); ctx.fillStyle = open > .5 ? '#2a2e36' : '#6a6e78'; ctx.fill(); ctx.stroke();
+    if (open > .55) { const m = w * .03; ctx.save(); ctx.beginPath(); ctx.rect(-w * .44 + m, -hh + m, w * .88 - 2 * m, hh - 2 * m); ctx.clip(); ctx.translate(-w * .44 + m, -hh + m); ctx.fillStyle = '#0e1622'; ctx.fillRect(0, 0, w, hh); if (screen) screen(ctx, w * .88 - 2 * m, hh - 2 * m); ctx.restore(); } }
+  ctx.restore(); ctx.restore(); }
+// чек RENT (в руке, уходит в конверт и т.п.): (x, y) — центр, w
+export function rentCheck(c, x, y, w) { const h = w * .45; c.save(); c.translate(x, y); c.fillStyle = '#e8f0dc'; c.strokeStyle = INK; c.lineWidth = w * .02; c.fillRect(-w / 2, -h / 2, w, h); c.strokeRect(-w / 2, -h / 2, w, h);
+  c.fillStyle = '#2a5a3a'; c.font = `900 ${Math.round(h * .38)}px Bahnschrift, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('RENT', 0, -h * .08, w * .8); c.fillStyle = 'rgba(40,60,40,.5)'; c.fillRect(-w * .4, h * .22, w * .8, h * .06); c.restore(); }
+// ============================================================================================================================
+// ДОСКА ШАБЛОНА В ФИНАЛЕ (свои раскладки гл. 6–7): фото — с лицами героев (who: musk | dario | daniela | amodeis | office), новые предметы падают
+// и прикалываются (t0), как у ядра (film_core boardItem); метки — крупнее, кнопки — на нижней кромке, если нитка приходит снизу (pin)
+// ============================================================================================================================
+import { portrait as A_portrait, V1 as A_V1 } from './act.js';
+import { person as P_person, musk as P_musk, dario as P_dario, daniela as P_daniela } from './chars_L2.js';
+const HEROB = {}; const heroB = w => (HEROB[w] ||= ({ musk: P_musk, dario: P_dario, daniela: P_daniela })[w]());
+const officePic = (x, w, h, alt) => { x.fillStyle = alt ? '#2c3a52' : '#3a3046'; x.fillRect(0, 0, w, h); x.fillStyle = '#141a28'; x.fillRect(w * .16, h * .22, w * .68, h * .78);
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 4; c++) { x.fillStyle = (r * 3 + c * 7) % 5 ? 'rgba(255,214,140,.55)' : 'rgba(80,90,120,.6)'; x.fillRect(w * (.22 + c * .15), h * (.28 + r * .11), w * .09, h * .06); } };
+export function boardPhoto(it) { if (it.kind !== 'photo' || !it.who) return it;
+  if (it.who === 'office' || it.who === 'office2') return { ...it, draw: (x, w, h) => officePic(x, w, h, it.who === 'office2') };
+  const who = it.who === 'amodeis' ? ['dario', 'daniela'] : [it.who];
+  return { ...it, draw: (x, w, h) => who.forEach((nm, j) => { const C = heroB(nm), n = who.length, ww = w / n; x.save(); x.translate(j * ww, 0);
+    A_portrait(x, ww, h, (c, at, fs) => P_person(c, A_V1, 0, 0, { C, at, fs, view: n > 1 ? 'threeQuarter' : 'front', facing: j ? -1 : 1, mouth: 'flat', keys: [[0, 'neutral']], blinkOff: true, sp: '' }), { head: n > 1 ? .36 : .3 }); x.restore(); }) }; }
+export function boardShot(ctx, t, d, c) { const items = (c.items || []).filter(it => it.t0 == null || t >= it.t0).map(it => { let r = boardPhoto(it);
+    if (r.t0 != null) { const u = clamp((t - r.t0) / .3); if (u < 1) { const e = 1 - Math.pow(1 - u, 3); r = { ...r, y: r.y - (1 - e) * 300, rot: (r.rot || 0) + (1 - e) * .3 * (r.x > 960 ? 1 : -1) }; } } return r; });
+  TPL.board(ctx, t, { dur: d, ...c, items }); }

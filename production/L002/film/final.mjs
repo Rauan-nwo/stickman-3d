@@ -29,7 +29,7 @@ const FILM_END = shots.some(s => s.n === Math.max(...timing.shots.map(q => q.n))
 // FILM_F — кадров на странице фильма (core animatic: fEnd = round(total·FPS)); конец главы по ceil у последнего плана бывает на кадр дальше
 const FILM_F = Math.round(timing.total * 30), FCH1 = Math.min(FCH, FILM_F);
 const F1 = has('--full-chapter') || FILM_END ? FCH1 : Math.min(FCH1, Math.ceil(pilotEnd(shots, words.words) * 30 - 1e-6));
-const FADE = Math.round(.4 * 30);                          // спад картинки в чёрное на последних 0.4 с (в браузере, до кодирования)
+const FADE = Math.round(.4 * 30);                          // спад картинки в чёрное на последних 0.4 с — только в конце фильма (или --fade)
 // --entry <имя>: собранные только главы рабочего (entries/<имя>/out/film.html); иначе — весь фильм (out/film.html)
 const ENTRY = arg('--entry', null), HTML = ENTRY ? join(D, 'entries', ENTRY, 'out', 'film.html') : join(OUT, 'film.html');
 const C3D = join(TMP, 'c3d'), REF = join(TMP, `ref_${NAME}`), RENDER = join(ROOT, 'engine/tools/render.mjs'), BUILD = join(ROOT, 'engine/tools/build.mjs');
@@ -82,7 +82,7 @@ async function chunk(a, b, out) {
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', '-r', '30', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
   const closed = new Promise(r => ff.on('close', r)); ff.stdin.on('error', () => {});
   for (let i = 0; i < n; i++) {
-    const fade = Math.max(0, (a + i - (F1 - FADE) + 1) / FADE);
+    const fade = FILM_END || has('--fade') ? Math.max(0, (a + i - (F1 - FADE) + 1) / FADE) : 0;   // спад в чёрное — только в конце фильма (S11: 2 чёрных кадра на стыке глав перед титром)
     const b64 = await page.evaluate(async ([i, fade]) => { if (window.__prep3d) await window.__prep3d(i); window.draw(i); const c = document.querySelector('canvas');
       if (fade > 0) { const x = c.getContext('2d'); x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = Math.min(1, fade); x.fillStyle = '#000'; x.fillRect(0, 0, c.width, c.height); x.restore(); }
       return c.toDataURL('image/png').split(',')[1]; }, [i, fade]);

@@ -90,7 +90,8 @@ export function board(ctx, t, o = {}) {
   ctx.fillStyle = '#6a4026'; ctx.fillRect(bx - 26, by - 26, bw + 52, 10); ctx.fillRect(bx - 26, by - 26, 10, bh + 52);   // освещённые кромки рамы
   ctx.drawImage(corkTexture(Math.round(bw), Math.round(bh), seed), bx, by); ctx.lineWidth = 4; ctx.strokeRect(bx, by, bw, bh);
   ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(bx, by, bw, 14); ctx.fillRect(bx, by, 12, bh);                       // тень рамы на пробке
-  for (const it of items) drawItem(ctx, it, t);
+  // L002: stringsUnder — нитки под карточками (от кнопки уходят под бумагу и не перечёркивают текст)
+  if (!o.stringsUnder) for (const it of items) drawItem(ctx, it, t);
   // нитки
   for (const s of strings) {
     if (s.loose || s.to == null) {                                        // свободная нитка: привязана одним концом
@@ -108,6 +109,7 @@ export function board(ctx, t, o = {}) {
     drawString(ctx, pts);
     if (k < 1) { ctx.fillStyle = NOIR.red; ctx.beginPath(); ctx.arc(tip[0], tip[1], 5, 0, 6.283); ctx.fill(); }
   }
+  if (o.stringsUnder) for (const it of items) drawItem(ctx, it, t);
   for (const it of items) if (it.pinned !== false) pushPin(ctx, ...pinOf(it), { color: it.pinColor || NOIR.red });
   // событие: красная обводка маркером
   if (circle && byId[circle.id]) {

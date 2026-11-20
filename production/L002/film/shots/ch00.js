@@ -1,119 +1,183 @@
-// film/shots/ch00.js — постановка гл. 0 «The Bell» (владелец: ведущий агент). Ключ плана — 'глава|начало текста' (film/keys.js).
+// film/shots/ch00.js — постановка гл. 0 «The Bell». Ключ плана — 'глава|начало текста' (film/keys.js).
 // Рисовальщик плана: x => {...}, x = { ctx, s, t, d, T, cam, camAt, solo, API }. Время — только слова (W_/W0), s.snap, s.ev (EV), s.whip.
-// Шаблоны (#7 обложка S-1, #8 цифра, #9 строка проспекта, #13 пост X, #15 карточка, #16 название) — у аниматика без изменений.
-// #14 (3D ряд стоек) — пока прокси аниматика: нативную сцену Colossus делает 3D-агент (clips3d/ch00.js).
-import { clamp, lerp, E } from 'engine';
-import { W, H, camView, toS, lerpView, cover, sleeveIn, glowSpot, soft } from '../staging/common.js';
-import { person } from '../chars_L2.js';
+// Ревью раунда 1 (REVIEW_1_ch0-2_8.md #1–#20, S1–S8, S11): предмет — в кисти (act.held, пальцы во вставках), колокол качается после удара,
+// счёт падает в руки Даниэлы и читается на наезде, телефон и планшет — в кистях, вставка телефона «через плечо» (act.overShoulder),
+// мониторы зала зеленеют на «Everyone», шаблоны #7/#9 (лист S-1: подпись на обложке, маркер в руке ведёт подсветку), #8 (штамп на цифре),
+// #16 (название в 2 строки, печать EVIL на слове) — своей постановкой (шаблон ядра без вещей-плашек поверх кадра).
+import { clamp, lerp, E, templates as TT, NOIR_FONT } from 'engine';
+import { W, H, camView, toS, lerpView, glowSpot } from '../staging/common.js';
 import * as NQ from '../staging/nasdaq.js';
 import * as TR from '../staging/trading.js';
 import * as SB from '../staging/starbase.js';
+import * as HO from '../staging/host.js';
 import * as PR from '../props.js';
-import { inOutExpo, gauss, env, W_, W0, EV, shake, whipU, WHIP_DUR } from './common.js';
+import * as A from '../act.js';
+import { gauss, W_, EV, shake, whipU } from './common.js';
 
-// Дарио бьёт молотком в колокол: кисть — ручка молотка, головка у юбки колокола (CFG.bellRim) в момент удара ts.
-// Замах: до ts−.2 молоток поднят, удар за .2 с, отскок .35 с и рука держит молоток у колокола.
+const INK = '#141014';
+// Дарио бьёт молотком в колокол: кисть — рукоять, головка у юбки колокола в момент удара ts (замах — удар .2 с — отскок)
 function strike(t, ts) {
-  const up = [1146, 548, -1.25], hit = [1176, 632, -.12], hold = [1160, 605, -.6], R = NQ.CFG.bellRim;
+  const up = [1150, 548, -1.25], hit = [1187, 628, -.05], hold = [1166, 604, -.6];
   const u = t < ts - .2 ? 0 : t < ts ? E.inCubic((t - ts + .2) / .2) : 1, b = t > ts ? E.outCubic(clamp((t - ts) / .35)) : 0;
   const q = t <= ts ? up.map((v, i) => lerp(v, hit[i], u)) : hit.map((v, i) => lerp(v, hold[i], b));
-  return { hand: [q[0], q[1]], a: q[2], hit: t > ts ? t - ts : -1, R };
+  return { hand: [q[0], q[1]], a: q[2], hit: t > ts ? t - ts : -1 };
 }
-const darioWith = (v, st) => ({ R: { k: 1, to: st.hand }, look: [.7, .1], heldR: (c, P) => PR.mallet(c, P[0], P[1], .41 * v.k, st.a) });
+const mallet = st => A.held(x => PR.mallet(x, 0, 0, .41 / NQ.CFG.fs, 0), { abs: st.a, id: 'mallet' });
+const bellA = (t, hits) => hits.reduce((s, h) => s + (t > h ? .07 * Math.sin((t - h) * 10) * Math.exp(-(t - h) * 2.4) : 0), 0);   // колокол качается и затухает
 // Даниэла хлопает: кисти у груди сходятся и расходятся (ритм ~3 хлопка/с)
 const clapping = (t, k = 1) => { const sep = 10 + 16 * Math.abs(Math.sin(t * 9.5)) * k, [x, y] = NQ.CFG.daniela, cy = y - 205; return { L: { k: 1, to: [x - sep, cy] }, R: { k: 1, to: [x + sep, cy] } }; };
-// помощница рядом с Маском: кисти у груди держат планшет (точки плейта от её ступней)
-const AIDE = (o = {}) => { const [x, y] = SB.CFG.aideNear, f = SB.CFG.aideNearFs; return { at: [x, y], fs: f, view: 'threeQuarter', facing: 1, L: { k: 1, to: [x - 80 * f, y - 350 * f] }, R: { k: 1, to: [x + 80 * f, y - 350 * f] }, heldR: () => {}, ...o }; };
-const flashes = (times) => (i, t) => Math.max(0, ...times[i].map(q => gauss(t, q, .045)));
+// помощница: планшет в ОБЕИХ кистях (кисти по бокам планшета, у груди)
+const AIDE = (screen, o = {}) => { const [x, y] = SB.CFG.aideNear, f = SB.CFG.aideNearFs, cy = y - 330 * f, hw = 62 * f;
+  return { at: [x, y], fs: f, view: 'threeQuarter', facing: 1, L: { k: 1, to: [x + 22 * f - hw, cy] }, R: { k: 1, to: [x + 22 * f + hw, cy] },
+    after: (c, out) => { const P = [(out.hl[0] + out.hr[0]) / 2, (out.hl[1] + out.hr[1]) / 2 - 8 * out.s]; PR.tablet(c, P[0], P[1], 142 * out.s, .02, screen);
+      for (const q of [out.hl, out.hr]) { c.fillStyle = INK; c.beginPath(); c.arc(q[0], q[1], 12 * out.s, 0, Math.PI * 2); c.fill(); } A.track(c, 'tablet', P, 'held'); }, ...o }; };
+// телефон Маска в кисти, экраном к зрителю (реальный масштаб ×1.25 — читается экран)
+const phoneIn = (screen, a = -Math.PI / 2) => A.held(A.PROP.phone(screen, 44, 92), { abs: a, id: 'phone' });
+const flashes = (times) => (i, t) => Math.max(0, ...times[i].map(q => gauss(t, q, .04)));
+
+// ---------- лист проспекта S-1 (шаблон документа без въезда, наезд — свой) ----------
+const DOC = { pw: 820, ph: 1060, k: .8, rot: -.025 };
+const docPt = (x, y) => { const c = Math.cos(DOC.rot), s = Math.sin(DOC.rot), u = (x - DOC.pw / 2) * DOC.k, w = (y - DOC.ph / 2) * DOC.k; return [W / 2 + u * c - w * s, H * .52 + u * s + w * c]; };
+const docLineY = (i, size) => 300 + i * size * 1.6;
+function docShot(ctx, t, o) { TT.document(ctx, t, { dur: 1e6, slideIn: .001, stampAt: 1e6, stamp: null, page: DOC.k, redact: 'faint', safe: true, head: 'filing', title: 'FORM S-1', org: 'ANTHROPIC, PBC', hlAt: 1e6, ...o }); }
+// подсветка строки маркером (multiply), в координатах листа -> экран
+function hiLine(ctx, i, size, w, k, col = 'rgba(247,190,60,.85)') { if (k <= 0) return; const y = docLineY(i, size), x0 = 62, x1 = 62 + (w + 18) * k;
+  ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = col; ctx.beginPath(); [[x0, y - size * .85], [x1, y - size * .9], [x1, y + size * .25], [x0, y + size * .3]].forEach((q, j) => { const P = docPt(...q); j ? ctx.lineTo(...P) : ctx.moveTo(...P); }); ctx.closePath(); ctx.fill(); ctx.restore(); }
+const textW = (s, size) => { const c = document.createElement('canvas').getContext('2d'); c.font = `bold ${size}px ${NOIR_FONT.type}`; return c.measureText(s).width; };
+// штамп-оттиск (двойная рамка, разрядка): центр P, ширина w, k — удар (1.8 -> 1)
+function stampAt(ctx, P, w, text, k, a = -.12, col = '#c22a24') { if (k <= 0) return; const sc = lerp(1.8, 1, E.inCubic(clamp(k))), h = w * .3;
+  ctx.save(); ctx.translate(P[0], P[1]); ctx.rotate(a); ctx.scale(sc, sc); ctx.globalAlpha = clamp(k * 3) * .92; ctx.strokeStyle = col; ctx.lineWidth = w * .022; ctx.strokeRect(-w / 2, -h / 2, w, h);
+  ctx.lineWidth = w * .01; ctx.strokeRect(-w / 2 + w * .035, -h / 2 + w * .035, w - w * .07, h - w * .07); ctx.fillStyle = col; ctx.font = `900 ${Math.round(h * .5)}px Bahnschrift, 'Arial Black', sans-serif`;
+  ctx.letterSpacing = `${Math.round(w * .015)}px`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 0, h * .04, w * .86); ctx.restore(); }
 
 export const SHOTS = {
-  '0|On Thursday, a record-breaking IPO': x => { const { ctx, t, T, cam, solo, s } = x, v = camView(NQ.views.wide, cam, .3, .5), ts = EV(x, 2, W_(x, 'Thursday', .1));   // ОБЩИЙ студия биржи: Дарио у колокола бьёт молотком на «Thursday», Даниэла у трибуны хлопает, фотографы на переднем плане снимают со вспышками
+  '0|On Thursday, a record-breaking IPO': x => { const { ctx, t, T, cam, solo, s } = x, v = camView(NQ.views.wide, cam, .3, .5), ts = EV(x, 2, W_(x, 'Thursday', .1));   // ОБЩИЙ студия биржи: на «Thursday» Дарио бьёт молотком в колокол (колокол качается), Даниэла хлопает; фотографы (голова, плечи, фотоаппарат у лица) снимают со вспышками
     const st = strike(t, ts);
     ctx.save(); shake(ctx, cam);
-    NQ.stage(ctx, v, t, T, { solo, dario: { keys: [[0, 'smile']], ...darioWith(v, st) }, daniela: { keys: [[0, 'smile']], look: [.3, -.1], ...clapping(t) },
-      photogs: flashes([[.42, 1.3, 1.95], [.82, 1.62]]) });
-    if (!solo && st.hit >= 0) { const P = toS(v, NQ.CFG.bellMouth); NQ.bellWave(ctx, P, st.hit, 40 * v.k); glowSpot(ctx, ...toS(v, st.R), 90 * v.k, '255,236,170', .7 * Math.exp(-st.hit * 5)); }
+    NQ.stage(ctx, v, t, T, { solo, bellA: bellA(t, [ts]), dario: { keys: [[0, 'smile']], R: { k: 1, to: st.hand }, look: [.7, .1], heldR: mallet(st) }, daniela: { keys: [[0, 'smile']], look: [.3, -.1], ...clapping(t) },
+      photogs: flashes([[.42, 1.15, 1.9], [.78, 1.55, 2.05]]) });
+    if (!solo && st.hit >= 0) { const P = toS(v, NQ.CFG.bellMouth); NQ.bellWave(ctx, P, st.hit, 40 * v.k); glowSpot(ctx, ...toS(v, NQ.CFG.bellRim), 90 * v.k, '255,236,170', .7 * Math.exp(-st.hit * 5)); }
     ctx.restore(); },
-  '0|rang the bell in New York.': x => { const { ctx, t, T, cam, solo, s } = x, v = camView(NQ.views.bell, cam, .2, .5), ts = W_(x, 'bell', s.snap ?? EV(x, 0, .68));   // ВСТАВКА колокол: рука Дарио (синий свитер) входит слева с молотком; на «bell» второй удар — волна звука сдувает конфетти к камере
-    if (solo) return; const st = strike(t, ts), k = v.k * .42, P = toS(v, st.hand);
+  '0|rang the bell in New York.': x => { const { ctx, t, T, cam, solo, s } = x, v = camView(NQ.views.bell, cam, .2, .5), ts = W_(x, 'bell', s.snap ?? EV(x, 0, .68));   // ВСТАВКА колокол: Дарио у колокола (плечо и голова слева), кисть с пальцами на рукояти; на «bell» второй удар — колокол качается, волна сдувает конфетти к камере
+    const st = strike(t, ts);
     ctx.save(); shake(ctx, cam);
-    NQ.stage(ctx, v, t, T, { confetti: { blow: { t0: ts, at: toS(v, NQ.CFG.bellMouth) }, size: 1.2 }, confettiBack: false });
-    sleeveIn(ctx, P, [P[0] - 520, H + 140], 2.6 * k, ['#4c5e86', '#2c3a5c', '#141c30'], null, (c, Q) => PR.mallet(c, Q[0], Q[1], .41 * v.k, st.a));
-    if (st.hit >= 0) { NQ.bellWave(ctx, toS(v, NQ.CFG.bellMouth), st.hit, 80 * v.k); glowSpot(ctx, ...toS(v, st.R), 150 * v.k, '255,236,170', .8 * Math.exp(-st.hit * 5)); }
+    const r = NQ.stage(ctx, v, t, T, { solo, bellA: bellA(t, [ts, ts - 2.6]), dario: { keys: [[0, 'smile']], R: { k: 1, to: st.hand }, look: [.8, .2], heldR: mallet(st) }, confetti: { blow: { t0: ts, at: toS(v, NQ.CFG.bellMouth) }, size: 1.2 }, confettiBack: false });
+    if (r.D) A.handShape(ctx, r.D.hr, 12 * r.D.s, r.D.aR, 'fist', INK);
+    if (!solo && st.hit >= 0) { NQ.bellWave(ctx, toS(v, NQ.CFG.bellMouth), st.hit, 80 * v.k); glowSpot(ctx, ...toS(v, NQ.CFG.bellRim), 150 * v.k, '255,236,170', .8 * Math.exp(-st.hit * 5)); }
     ctx.restore(); },
-  '0|And some of that money is headed to a man': x => { const { ctx, t, T, cam, solo, s } = x, v = camView(NQ.views.mid, cam, .3, .5), tm = W_(x, 'money', EV(x, 1, .58));   // СРЕДНИЙ дождь конфетти: Дарио и Даниэла аплодируют; из конфетти выпадает листок — на «money» переворачивается: счёт $1,25 млрд в месяц, получатель закрыт полосой
+  '0|And some of that money is headed to a man': x => { const { ctx, t, T, cam, solo, s } = x, tm = W_(x, 'money', EV(x, 1, .58)), tc = Math.max(.3, tm - .12);   // СРЕДНИЙ Даниэла и Дарио под конфетти: листок, кружась, падает в руки Даниэлы; на «money» она переворачивает его — счёт $1,25 млрд в месяц; кадр наезжает на счёт
+    const push = E.inOutCubic(clamp((t - tm - .12) / .45)), [nx, ny] = NQ.CFG.daniela, hold = [nx, ny - 228];
+    const v = camView(lerpView(NQ.views.mid, { cx: nx + 10, cy: 575, k: 3.7 }, push), cam, .3, .5);
+    const u = clamp(t / tc), fall = [lerp(nx + 170, hold[0], Math.sin(u * Math.PI / 2)) + Math.sin(t * 7) * 18 * (1 - u), lerp(250, hold[1], (u * u))];
+    const caught = t >= tc, inv = caught ? hold : fall, flip = E.inOutCubic(clamp((t - tm) / .3)), IW = 82;
+    const reach = A.hand(t, [[tc - .3, null], [tc, [hold[0], hold[1] + 4]]]);
     ctx.save(); shake(ctx, cam);
-    NQ.stage(ctx, v, t, T, { solo, dario: { keys: [[0, 'smile']], look: [-.2, -.4], L: { k: 1, to: [1068, 600 + 8 * Math.sin(t * 9.5)] }, R: { k: 1, to: [1092, 600 - 8 * Math.sin(t * 9.5)] } },
-      daniela: { keys: [[0, 'smile']], look: [.4, -.5], ...clapping(t) }, confetti: { size: 1.3, dens: 1.2 } });
-    if (!solo) { const u = clamp(t / Math.max(.2, tm)), fx = lerp(W * .6, W * .48, E.outCubic(u)), fy = lerp(-120, H * .66, E.outCubic(u)) + Math.sin(t * 3) * 10 * (t > tm ? 1 : 0),
-        wv = lerp(160, 620, E.inOutCubic(u)), flip = E.inOutCubic(clamp((t - tm) / .28)), tumble = t < tm ? Math.sin(t * 8) * .5 + .5 : 1;
-      PR.invoice(ctx, fx, fy, wv, lerp(.6, -.05, E.outCubic(u)), flip, lerp(.35, 1, Math.max(flip, 1 - tumble * .6))); }
+    NQ.stage(ctx, v, t, T, { solo, dario: { keys: [[0, 'smile']], look: [-.6, -.2], L: { k: 1, to: [1068, 600 + 8 * Math.sin(t * 9.5)] }, R: { k: 1, to: [1092, 600 - 8 * Math.sin(t * 9.5)] } },
+      daniela: { keys: [[0, 'smile'], [tm + .2, 'wow']], look: caught ? [0, .5] : [.4, -.6], ...(caught ? { L: { k: 1, to: [hold[0] - IW / 2 + 3, hold[1] + 4] }, R: { k: 1, to: [hold[0] + IW / 2 - 3, hold[1] + 4] } } : clapping(t, 1 - reach.k)),
+        after: (c, out) => { if (!caught) return; const P = toS(v, inv); PR.invoice(c, P[0], P[1], IW * v.k, -.03, flip, 1); for (const q of [out.hl, out.hr]) { c.fillStyle = INK; c.beginPath(); c.arc(q[0], q[1], 12 * out.s, 0, Math.PI * 2); c.fill(); } } },
+      confetti: { size: 1.3, dens: 1.2 } });
+    if (!solo && !caught) { const P = toS(v, inv); PR.invoice(ctx, P[0], P[1], IW * v.k, Math.sin(t * 5) * .5, 0, .35 + .65 * Math.abs(Math.sin(t * 6))); }
+    A.track(ctx, 'invoice', toS(v, inv), caught ? 'held' : 'air');
     ctx.restore(); },
-  "0|who called this company's AI evil.": x => { const { ctx, t, T, cam, solo, s } = x, te = W_(x, 'evil', EV(x, 1, 1.76));   // ОБЩИЙ силуэт у окна: Маск спиной у окна с ракетой на закате (близко к камере, ~половина кадра), телефон у лица экраном к нам; на «evil» экран вспыхивает красным EVIL и кадр наезжает на телефон
-    const red = t > te ? Math.exp(-(t - te) * .6) : 0, push = E.inOutCubic(clamp((t - te - .02) / .35)), AT = SB.CFG.muskNear, FS = SB.CFG.muskNearFs, HP = [AT[0] + 78, AT[1] - 350];
-    const PH = [HP[0] - 2, HP[1] - 36 * FS], v = camView(lerpView({ cx: 700, cy: 585, k: 1.25 }, { cx: PH[0] - 20, cy: PH[1] + 10, k: 3.4 }, push), cam, .2, .25);   // голова-силуэт целиком в кадре
+  "0|who called this company's AI evil.": x => { const { ctx, t, T, cam, solo, s } = x, te = W_(x, 'evil', EV(x, 1, 1.76));   // ОБЩИЙ силуэт у окна: Маск спиной, предплечье поднято — телефон в кисти перед лицом справа, экран (к нам, через плечо) светится; на «evil» вспыхивает красным EVIL, кадр наезжает на телефон
+    const red = t > te ? Math.exp(-(t - te) * .6) : 0, push = E.inOutCubic(clamp((t - te - .02) / .35)), AT = SB.CFG.muskNear, FS = SB.CFG.muskNearFs, HP = [AT[0] + 150, AT[1] - 310];
+    const PH = [HP[0] + 2, HP[1] - 54 * FS], v = camView(lerpView({ cx: 700, cy: 585, k: 1.25 }, { cx: PH[0] - 30, cy: PH[1] + 10, k: 3.2 }, push), cam, .2, .25);
+    const scr = (q, w, h) => { q.fillStyle = red > .05 ? `rgb(${Math.round(70 + 170 * red)},18,22)` : '#1d3550'; q.fillRect(0, 0, w, h);
+      if (red > .05) { q.fillStyle = '#fff'; q.font = `900 ${Math.round(w * .34)}px Bahnschrift, sans-serif`; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText('EVIL', w / 2, h / 2, w * .9); }
+      else { q.fillStyle = 'rgba(160,190,230,.5)'; for (let k = 0; k < 5; k++) q.fillRect(w * .12, h * (.2 + k * .13), w * (k % 2 ? .5 : .76), h * .05); } };
     ctx.save(); shake(ctx, cam);
     const r = SB.office(ctx, v, t, T, { solo, muskSil: true, musk: { at: AT, fs: FS, view: 'back', facing: 1, keys: [[0, 'neutral']], R: { k: 1, to: HP }, mouth: 'flat' } });
-    if (r.M) { const sc = r.M.s, P = r.M.hr;   // телефон ПОСЛЕ силуэта (внутри силуэта он заливался тёмным); кисть-точка поверх нижнего края
-      PR.phone(ctx, P[0] - 2 * sc, P[1] - 36 * sc, 70 * sc, .08, (q, w, h) => { q.fillStyle = red > .05 ? `rgb(${Math.round(70 + 170 * red)},18,22)` : '#1d3550'; q.fillRect(0, 0, w, h);
-        if (red > .05) { q.fillStyle = '#fff'; q.font = `900 ${Math.round(w * .34)}px Bahnschrift, sans-serif`; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText('EVIL', w / 2, h / 2, w * .9); }
-        else { q.fillStyle = 'rgba(160,190,230,.5)'; for (let k = 0; k < 5; k++) q.fillRect(w * .12, h * (.2 + k * .13), w * (k % 2 ? .5 : .76), h * .05); } });
-      ctx.fillStyle = '#160d14'; ctx.beginPath(); ctx.arc(P[0], P[1], 12 * sc, 0, Math.PI * 2); ctx.fill();
-      if (!solo) glowSpot(ctx, P[0], P[1] - 36 * sc, 240 * sc, red > .05 ? '255,40,40' : '120,170,255', red > .05 ? .55 * red : .18); }
+    if (r.M) { const sc = r.M.s, P = r.M.hr, pw = 46 * sc;   // телефон ПОСЛЕ силуэта, над кистью (кисть — у нижнего края корпуса, экран открыт)
+      PR.phone(ctx, P[0], P[1] - pw * 1.02 - 4 * sc, pw, .06, scr); A.handShape(ctx, P, 12 * sc, -Math.PI / 2 + .06, 'fist', '#160d14'); A.track(ctx, 'phone', P, 'held');
+      if (!solo) glowSpot(ctx, P[0], P[1] - pw * 1.02, 240 * sc, red > .05 ? '255,40,40' : '120,170,255', red > .05 ? .55 * red : .2); }
     ctx.restore(); },
-  '0|TRADER: Look at it go.': x => { const { ctx, t, T, cam, solo, s } = x, v = camView(TR.views.mid2, cam, .2, .25), tg = W_(x, 'go', EV(x, 1, .42));   // СРЕДНИЙ два трейдера под тикер-лентой (по пояс): TRADER показывает вверх; на «go» лента прыгает зелёным «ANT $83.00 → $111.50», TRADER 2 вскидывает руки
-    const up = t >= tg, pt = E.outBack(clamp((t - .05) / .3)), hu = E.outBack(clamp((t - tg) / .3));
+  '0|TRADER: Look at it go.': x => { const { ctx, t, T, cam, solo, s } = x, v = camView({ cx: 985, cy: 500, k: 1.22 }, cam, .2, .25), tg = W_(x, 'go', EV(x, 1, .42));   // СРЕДНИЙ два трейдера под тикер-лентой (по колено, головы в середине кадра): TRADER показывает вверх; на «go» лента прыгает зелёным, TRADER 2 плавно вскидывает руки над головой
+    const up = t >= tg, pt = E.inOutCubic(clamp((t - .02) / .3)), hu = E.inOutCubic(clamp((t - tg) / .32)), P2 = [800, 1010], P1 = [1170, 1010], f = .6;
     ctx.save(); shake(ctx, cam);
     TR.floor(ctx, v, t, T, { solo, tick: { k: up ? 1 : 0, u: t - tg },
-      t2: { keys: [[0, 'neutral'], [tg, 'happy']], look: [.2, -.8], R: { k: hu, to: [850, 570] }, L: { k: hu, to: [730, 570] } },
-      t1: { keys: [[0, 'talk'], [tg + .1, 'happy']], look: [-.1, -.9], R: { k: pt, to: [1250, 560] } } });
+      t2: { at: P2, fs: f, keys: [[0, 'neutral'], [tg, 'happy']], look: [.2, -.8], R: { k: hu, to: [P2[0] + 140, P2[1] - 520] }, L: { k: hu, to: [P2[0] - 140, P2[1] - 520] } },
+      t1: { at: P1, fs: f, keys: [[0, 'talk'], [tg + .1, 'happy']], look: [-.1, -.9], R: { k: pt, to: [P1[0] + 100, P1[1] - 540] } } });
     ctx.restore(); },
-  "0|TRADER 2: Who's buying?": x => { const { ctx, t, T, cam, solo, s, d } = x, tw = s.whip?.t ?? d * .5, te = W_(x, 'Everyone', tw + .15), wu = whipU(t, tw);   // КРУПНО TRADER 2 оборачивается: «Who's buying?» -> вип-пан со смазом к TRADER: «Everyone.» — на «Everyone» все мониторы зала разом зелёные
-    const va = camView(TR.views.cu2, { ...cam, dx: 0 }, .3, .4), vb = camView(TR.views.cu1, { ...cam, dx: 0 }, .3, .4), v = lerpView(va, vb, clamp(wu)), g = E.outCubic(clamp((t - te) / .12));
+  "0|TRADER 2: Who's buying?": x => { const { ctx, t, T, cam, solo, s, d } = x, tw = s.whip?.t ?? d * .5, te = W_(x, 'Everyone', tw + .15), wu = whipU(t, tw);   // КРУПНО TRADER 2 оборачивается к нам: «Who's buying?» -> вип-пан к TRADER: «Everyone.» — мониторы зала за ним разом вспыхивают зелёным
+    const va = camView(TR.views.cu2, { ...cam, dx: 0 }, .3, .4), vb = camView(TR.views.cu1, { ...cam, dx: 0 }, .3, .4), v = lerpView(va, vb, clamp(wu)), g = E.outCubic(clamp((t - te) / .1));
+    const tv = A.turn(t, .05, { view: 'threeQuarter', facing: -1 }, { view: 'threeQuarter', facing: 1 }, 6 / 30);
     ctx.save(); shake(ctx, cam);
     TR.floor(ctx, v, t, T, { solo, blur: true, green: g, tick: { k: 1 },
-      t2: { keys: [[0, 'surprised'], [tw, 'neutral']], turn: lerp(0, .35, E.inOutCubic(clamp(t / .4))), look: [.8, -.1] },
+      t2: { keys: [[0, 'surprised'], [tw, 'neutral']], ...tv, look: [tv.facing * .7, -.1] },
       t1: { keys: [[0, 'neutral'], [te, 'happy']], look: t < te ? [-.6, 0] : [0, -.1], R: { k: E.outBack(clamp((t - te) / .25)), to: [1290, 560] } } });
+    if (!solo && t > te) { const k = Math.exp(-(t - te) * 3); for (const X of [380, 760, 1200, 1560]) glowSpot(ctx, X, 470, 260, '90,255,140', .28 * k + .06); }   // экраны за спиной вспыхнули зелёным
     ctx.restore(); },
-  '0|MUSK: Up thirty-four percent.': x => { const { ctx, t, T, cam, solo, s, d } = x, tw = s.whip?.t ?? 1.5, tj = W_(x, /^thirty/i, EV(x, 1, .22)), te = W_(x, 'evil', EV(x, 3, d * .85)), wu = whipU(t, tw);   // ВСТАВКА телефон в руке Маска: тикер ANT, на «thirty-four» прыжок +34% (подпись ELON MUSK — ядро) -> вип-пан к помощнице с планшетом; на «evil» на планшете пост с красным словом
+  '0|MUSK: Up thirty-four percent.': x => { const { ctx, t, T, cam, solo, s, d } = x, tw = s.whip?.t ?? 1.5, tj = W_(x, /^thirty/i, EV(x, 1, .22)), te = W_(x, 'evil', EV(x, 3, d * .85)), wu = whipU(t, tw);   // ВСТАВКА через плечо Маска: телефон в его кисти (пальцы держат корпус снизу, экран открыт), тикер ANT, на «thirty-four» +34% -> вип-пан к помощнице: она держит планшет двумя руками, Маск рядом смотрит в телефон; на «evil» — пост с красным словом на планшете
     const ev = E.outCubic(clamp((t - te) / .25)), push = E.inOutCubic(clamp((t - te + .1) / .5));
-    const vPhone = camView(SB.views.phone, { ...cam, dx: 0 }, .2, .4), vAide = camView(lerpView({ cx: SB.CFG.aideNear[0] + 120, cy: 700, k: 2.1 }, { cx: SB.CFG.aideNear[0], cy: SB.CFG.aideNear[1] - 152, k: 6 }, push), { ...cam, dx: 0 }, .2, .4);   // помощница у окна, справа в кадре Маск (двухплан); на «evil» — вставка: только планшет и кисти, голова целиком вне кадра
+    const vPhone = camView(SB.views.phone, { ...cam, dx: 0 }, .2, .4), vAide = camView(lerpView({ cx: SB.CFG.aideNear[0] + 120, cy: 700, k: 2.1 }, { cx: SB.CFG.aideNear[0] + 10, cy: SB.CFG.aideNear[1] - 160, k: 6 }, push), { ...cam, dx: 0 }, .2, .4);
     ctx.save(); shake(ctx, cam);
     if (wu < 1) { ctx.save(); ctx.translate(-W * clamp(wu), 0);
-      if (!solo) { SB.office(ctx, vPhone, t, T, { blur: 6 });   // ЧЕРЕЗ ПЛЕЧО: затылок, плечо и пиджак Маска в правом нижнем углу (размыты — передний план), его рука держит телефон
-        const OV = { cx: W / 2, cy: H / 2, k: 1 }, FS = 2.2, AT = [1860, 2186];
-        const HAND = [1330, 690];
-        soft(ctx, 2.5, c => { const r = person(c, OV, t, T, { C: SB.CAST.M, at: AT, fs: FS, view: 'back', facing: -1, keys: [[0, 'neutral']], light: SB.CFG.light, mouth: 'flat' }); x.__ots = r;
-          const sh = [r.head[0] - 150 * r.s, r.head[1] + 200 * r.s];   // ближнее плечо -> рукав пиджака к кисти с телефоном
-          sleeveIn(c, [HAND[0] + 20, HAND[1] + 14], sh, 4.6, ['#4a4a52', '#26262e', '#0c0c10'], '#f6f4f0'); }, 1, .55);
-        const r = x.__ots; if (r) { const P = HAND, sc = r.s; PR.phone(ctx, P[0] - 60 * sc, P[1] - 60 * sc, 110 * sc, -.06, PR.tickerScreen({ k: clamp((t - tj) / .12) })); ctx.fillStyle = '#141014'; ctx.beginPath(); ctx.arc(P[0], P[1], 12 * sc, 0, Math.PI * 2); ctx.fill(); } }
+      if (!solo) { SB.office(ctx, vPhone, t, T, { blur: 6 });
+        A.overShoulder(ctx, t, T, { C: SB.CAST.M, side: 'R', hand: [1180, 720], fs: 2.2, light: SB.CFG.light, grip: 'fist', held: A.held(A.PROP.phone(PR.tickerScreen({ k: clamp((t - tj) / .12) }), 44, 92), { abs: -Math.PI / 2 - .06, id: 'phone', scale: 2.4 }) }); }
       ctx.restore(); }
     if (wu > 0) { ctx.save(); ctx.translate(W * (1 - clamp(wu)), 0);
-      SB.office(ctx, vAide, t, T, { solo, aide: AIDE({ keys: [[0, 'neutral']], look: [.5, -.1],
-        heldL: (c, P, sc) => PR.tablet(c, P[0] + 80 * sc, P[1] - 50 * sc, 190 * sc, .02, PR.postScreen({ evilK: ev })) }),   // планшет в обеих руках: кисти-точки поверх его боковых краёв
-        musk: { at: SB.CFG.muskNear, fs: SB.CFG.muskNearFs, view: 'threeQuarter', facing: -1, keys: [[0, 'smug']], look: [-.4, .5], R: { k: 1, to: [SB.CFG.muskNear[0] - 30, SB.CFG.muskNear[1] - 262] },
-          heldR: (c, P, sc) => PR.phone(c, P[0], P[1] - 40 * sc, 70 * sc, .05, (q, w, h) => { q.fillStyle = '#152438'; q.fillRect(0, 0, w, h); }) } });
+      SB.office(ctx, vAide, t, T, { solo, aide: AIDE(PR.postScreen({ evilK: ev }), { keys: [[0, 'neutral']], look: [.4, .5] }),
+        musk: { at: SB.CFG.muskNear, fs: SB.CFG.muskNearFs, view: 'threeQuarter', facing: -1, keys: [[0, 'smug']], look: [-.1, .8], R: { k: 1, to: [SB.CFG.muskNear[0] - 40, SB.CFG.muskNear[1] - 255] },
+          heldR: phoneIn((q, w, h) => { q.fillStyle = '#152438'; q.fillRect(0, 0, w, h); q.fillStyle = 'rgba(120,255,160,.6)'; q.fillRect(w * .1, h * .3, w * .8, h * .1); }) } });
       ctx.restore(); }
     ctx.restore(); },
-  '0|MUSK: That was February.': x => { const { ctx, t, T, cam, solo, s } = x, v = camView(SB.views.muskCu, cam, .2, .5), tf = W_(x, 'February', EV(x, 1, .2)), sh = gauss(t, tf + .12, .12);   // КРУПНО Маск ухмыляется, не отрываясь от телефона; на «February» пожимает плечом
+  '0|MUSK: That was February.': x => { const { ctx, t, T, cam, solo, s } = x, v = camView({ cx: 345, cy: 610, k: 4.3 }, cam, .2, .5), tf = W_(x, 'February', EV(x, 1, .2)), sh = gauss(t, tf + .15, .14);   // КРУПНО Маск ухмыляется, не отрывая взгляда от телефона у груди; на «February» пожимает плечом (плечо и кисть с телефоном подскакивают)
+    const [mx, my] = SB.CFG.musk;
     ctx.save(); shake(ctx, cam);
-    SB.office(ctx, v, t, T, { solo, blur: 3, musk: { view: 'threeQuarter', facing: 1, keys: [[0, 'smug']], look: [.45, .85], tilt: .06 * sh, pose: { dy: -10 * sh }, R: { k: 1, to: [372, 700 - 14 * sh] },
-      heldR: (c, P, sc) => { c.save(); c.translate(P[0], P[1] - 34 * sc); c.rotate(-.25); c.fillStyle = '#0e0e12'; c.beginPath(); c.roundRect(-24 * sc, -48 * sc, 48 * sc, 96 * sc, 8 * sc); c.fill(); c.lineWidth = 2 * sc; c.strokeStyle = '#3a3a44'; c.stroke(); c.restore(); } } });
+    SB.office(ctx, v, t, T, { solo, blur: 3, musk: { view: 'threeQuarter', facing: 1, keys: [[0, 'smug']], look: [.4, .9], tilt: .08 * sh, lean: -.03 * sh, pose: { dy: -12 * sh }, R: { k: 1, to: [mx + 30, my - 185 - 14 * sh] },
+      heldR: phoneIn((q, w, h) => { q.fillStyle = '#152438'; q.fillRect(0, 0, w, h); q.fillStyle = 'rgba(120,255,160,.6)'; q.fillRect(w * .1, h * .3, w * .8, h * .1); }, -Math.PI / 2 + .3) } });
     ctx.restore(); },
-  '0|AIDE: And now?': x => { const { ctx, t, T, cam, solo, s, d } = x, tw = s.whip?.t ?? d * .45, tr = W_(x, 'rent', EV(x, 0, d * .8)), wu = whipU(t, tw);   // ОБЩИЙ окно с ракетой, вип-пан: помощница с планшетом рядом с Маском у окна ждёт -> вип к Маску (близко к камере); на «rent» на телефоне падает уведомление PAYMENT RECEIVED и кадр наезжает на экран
-    const AT = SB.CFG.muskNear, FS = SB.CFG.muskNearFs, HP = [AT[0] + 42, AT[1] - 180], PH = [HP[0] + 2, HP[1] - 40 * FS]   /* телефон у пояса: на наезде голова целиком вне кадра */, n = E.outCubic(clamp((t - tr) / .2)), push = E.inOutCubic(clamp((t - tr - .05) / .35));
-    const va = camView({ cx: SB.CFG.aideNear[0] + 40, cy: 700, k: 2.2 }, { ...cam, dx: 0 }, .2, .3), vb = camView(lerpView({ cx: SB.CFG.muskNear[0] - 40, cy: 660, k: 1.6 }, { cx: PH[0], cy: PH[1] + 22, k: 6.4 }, push), { ...cam, dx: 0 }, .2, .3), v = lerpView(va, vb, clamp(wu));
+  '0|AIDE: And now?': x => { const { ctx, t, T, cam, solo, s, d } = x, tw = s.whip?.t ?? d * .45, tr = W_(x, 'rent', EV(x, 0, d * .8)), wu = whipU(t, tw);   // ОБЩИЙ у окна: помощница с планшетом ждёт -> вип-пан к Маску крупно (голова и телефон у груди): на «rent» на экране падает уведомление PAYMENT RECEIVED, он ухмыляется
+    const AT = SB.CFG.muskNear, FS = SB.CFG.muskNearFs, HP = [AT[0] - 30, AT[1] - 265], n = E.outCubic(clamp((t - tr) / .2)), push = E.inOutCubic(clamp((t - tr - .05) / .4));
+    const va = camView({ cx: SB.CFG.aideNear[0] + 40, cy: 700, k: 2.2 }, { ...cam, dx: 0 }, .2, .3), vb = camView(lerpView({ cx: AT[0] - 30, cy: AT[1] - 330, k: 2.5 }, { cx: AT[0] - 30, cy: AT[1] - 310, k: 2.9 }, push), { ...cam, dx: 0 }, .2, .3), v = lerpView(va, vb, clamp(wu));
     ctx.save(); shake(ctx, cam);
-    const r = SB.office(ctx, v, t, T, { solo, aide: AIDE({ keys: [[0, 'neutral']], look: [.8, -.1], heldL: (c, P, sc) => PR.tablet(c, P[0] + 80 * sc, P[1] - 40 * sc, 150 * sc, .05, PR.postScreen({ evilK: 1 })) }),
-      musk: { at: AT, fs: FS, view: 'threeQuarter', facing: -1, keys: [[0, 'neutral'], [tw + .3, 'smug']], look: [.4, .55], R: { k: 1, to: HP },
-        heldR: (c, P, sc) => PR.phone(c, P[0] + 2 * sc, P[1] - 40 * sc, 70 * sc, .05, (q, w, h) => { q.fillStyle = '#152438'; q.fillRect(0, 0, w, h); q.fillStyle = 'rgba(160,190,230,.45)'; for (let k = 0; k < 6; k++) q.fillRect(w * .1, h * (.35 + k * .1), w * (k % 2 ? .55 : .8), h * .04); PR.notifyBanner(q, w, h, 'PAYMENT RECEIVED', n); }) } });
-    if (!solo && r.M && n > 0) glowSpot(ctx, r.M.hr[0], r.M.hr[1] - 40 * r.M.s, 200 * r.M.s, '120,255,170', .35 * n * Math.exp(-(t - tr) * 2));
+    const r = SB.office(ctx, v, t, T, { solo, aide: AIDE(PR.postScreen({ evilK: 1 }), { keys: [[0, 'neutral']], look: [.8, -.1] }),
+      musk: { at: AT, fs: FS, view: 'threeQuarter', facing: -1, keys: [[0, 'neutral'], [tr, 'smug']], look: [-.1, .85], R: { k: 1, to: HP },
+        heldR: phoneIn((q, w, h) => { q.fillStyle = '#152438'; q.fillRect(0, 0, w, h); q.fillStyle = 'rgba(160,190,230,.45)'; for (let k = 0; k < 6; k++) q.fillRect(w * .1, h * (.35 + k * .1), w * (k % 2 ? .55 : .8), h * .04); PR.notifyBanner(q, w, h, 'PAYMENT RECEIVED', n); }, -Math.PI / 2 - .25) } });
+    if (!solo && r.M && n > 0) glowSpot(ctx, r.M.hr[0], r.M.hr[1] - 50 * r.M.s, 200 * r.M.s, '120,255,170', .35 * n * Math.exp(-(t - tr) * 2));
+    ctx.restore(); },
+  // ---------- шаблоны своей постановкой ----------
+  '0|Anthropic, the maker of Claude,': x => { const { ctx, t, s } = x, tc = W_(x, 'Claude', EV(x, 1, 1.52));   // ШАБЛОН обложка S-1: на «Claude» под «ANTHROPIC, PBC» печатается «MAKER OF CLAUDE» тем же шрифтом, на самой обложке; строки проспекта
+    const sub = 'MAKER OF CLAUDE', n = Math.max(0, Math.min(sub.length, Math.floor((t - tc) / .03)));
+    docShot(ctx, t, { size: 40, lines: [sub.slice(0, n), '', 'PRELIMINARY PROSPECTUS', 'Class A Common Stock', 'Proposed Nasdaq symbol: [[ANT]]', '[[xxxxxxxx]] shares  ·  [[xxxxxxxxxxxx]]', '[[xxxxxxxxxxxxxxxxxxxxxxxxxxxx]]'] }); },
+  '0|And its own filing says it will spend up to a': x => { const { ctx, t, s, d } = x, th = W_(x, 'hundred', EV(x, 1, 2.24)), tm = W_(x, 'Musk', EV(x, 2, 5.42)), size = 46;   // ШАБЛОН строка S-1: рука ведущего ведёт маркер-хайлайтер по строке «up to $120.5 billion»; на «hundred» кадр ныряет в цифру; на «Musk» загорается строка PAYEE: SPACEX
+    const lines = ['SpaceX.AI LLC …', 'up to $120.5 billion', '', 'PAYEE: SPACEX'], w1 = textW(lines[1], size), w3 = textW(lines[3], size);
+    const h1 = E.inOutSine(clamp((t - .35) / 1.4)), h3 = E.inOutSine(clamp((t - tm) / .35)), dive = E.inOutCubic(clamp((t - th) / .5)), F = docPt(62 + w1 * .62, docLineY(1, size) - 14);
+    const z = lerp(1, 2.3, dive);
+    ctx.save(); ctx.translate(F[0], F[1]); ctx.scale(z, z); ctx.translate(-F[0] + (W / 2 - F[0]) * dive / z, -F[1] + (H / 2 - F[1]) * dive / z);
+    docShot(ctx, t, { size, lines });
+    hiLine(ctx, 1, size, w1, h1); hiLine(ctx, 3, size, w3, h3, 'rgba(255,120,90,.8)');
+    // кисть ведущего с маркером: кончик — на правом конце подсветки; после строки рука уходит вниз-вправо
+    const tip = docPt(62 + (w1 + 18) * h1, docLineY(1, size) - size * .3), ks = 5.4, ang = -2.35, len = 65 * ks, g = [tip[0] - Math.cos(ang) * len, tip[1] - Math.sin(ang) * len];
+    const hk = A.hand(t, [[0, [g[0] + 500, H + 300]], [.35, g], [1.75, g], [2.2, [g[0] + 700, H + 500]]]);
+    const hp = t > .35 && t < 1.75 ? g : hk.to;
+    if (t < 2.2) HO.hostArm(ctx, { sh: [hp[0] + 650, hp[1] + 1150], hand: hp, k: ks, grip: 'fist', held: A.held(A.PROP.marker('#f2b83a', 64), { abs: ang, id: 'marker' }) });
+    if (t > tm) glowSpot(ctx, ...docPt(200, docLineY(3, size) - 14), 260, '255,140,100', .35 * Math.exp(-(t - tm) * 2));
+    ctx.restore(); },
+  '0|— (без голоса, музыка)': x => { const { ctx, t, d } = x;   // НАЗВАНИЕ ролика в 2 строки крупно; на слове «Evil» — красная печать EVIL прямо на нём
+    const L1 = 'How Elon Musk Got Paid', L2 = 'by the Company He Called Evil', size = 86, font = `600 ${size}px 'Bodoni Moda', 'Bodoni MT', Georgia, serif`;
+    const g = ctx.createRadialGradient(W / 2, -H * .1, 0, W / 2, H * .3, W * .8); g.addColorStop(0, '#2a2418'); g.addColorStop(1, '#0a090d'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    const cone = ctx.createLinearGradient(0, 0, 0, H * .85); cone.addColorStop(0, 'rgba(255,214,140,.16)'); cone.addColorStop(1, 'rgba(255,214,140,0)'); ctx.fillStyle = cone; ctx.beginPath(); ctx.moveTo(W * .42, -10); ctx.lineTo(W * .58, -10); ctx.lineTo(W * .86, H * .9); ctx.lineTo(W * .14, H * .9); ctx.closePath(); ctx.fill();
+    const z = 1 + .03 * t / d; ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2);
+    ctx.font = font; ctx.letterSpacing = '3px'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    const lines = [[L1, H * .42], [L2, H * .58]]; let evilP = null;
+    lines.forEach(([L, y], li) => { const tw = ctx.measureText(L).width; let px = W / 2 - tw / 2;
+      for (let i = 0; i < L.length; i++) { const ch = L[i], cw = ctx.measureText(ch).width, k = E.outCubic(clamp((t - .12 - (li * L1.length + i) * .012) / .3));
+        if (k > 0) { ctx.globalAlpha = k; const yy = y + 26 * (1 - k); ctx.fillStyle = 'rgba(20,32,70,.9)'; ctx.fillText(ch, px + 5, yy + 6); ctx.fillStyle = '#f1e6cc'; ctx.fillText(ch, px, yy); ctx.globalAlpha = 1; }
+        px += cw; }
+      const ul = E.outCubic(clamp((t - .5 - li * .15) / .5)); ctx.fillStyle = '#f2a94e'; ctx.fillRect(W / 2 - tw / 2 * ul, y + size * .62, tw * ul, 3);
+      if (li === 1) { const pre = ctx.measureText(L.slice(0, L.indexOf('Evil'))).width, ew = ctx.measureText('Evil').width; evilP = [W / 2 - tw / 2 + pre + ew / 2, y, ew]; } });
+    ctx.letterSpacing = '0px';
+    if (evilP) stampAt(ctx, [evilP[0], evilP[1] + 4], evilP[2] * 1.7, 'EVIL', clamp((t - d * .5) / .12), -.14);
     ctx.restore(); },
 };
+// #8 цифра — у ядра; штамп RECORD IPO — своей постановкой: падает с ударом НА угол цифры (не плашка сбоку)
 export const OVER = {
+  '0|raised eighty-one billion dollars,': (ctx, s, t) => { const tr = (s.ev || []).find(e => e.p === 1)?.t ?? 2.38; stampAt(ctx, [1205, 468], 400, 'RECORD IPO', clamp((t - tr + .05) / .12), -.13); },
 };
-// вещи, которые уже нарисованы в кадре (табличка ядра не дублирует): счёт на листке, тикер на ленте, +34% на экране телефона
+// вещи, которые уже нарисованы в кадре (табличка ядра не дублирует)
 export const SKIP_PROPS = { '0|And some of that money is headed to a man': /INVOICE/, "0|who called this company's AI evil.": /EVIL/, '0|TRADER: Look at it go.': /ANT/,
-  '0|MUSK: Up thirty-four percent.': /\+34%/, '0|AIDE: And now?': /PAYMENT/, '0|Today, they rent his computers.': /LEASED/ };   // EVIL, PAYMENT RECEIVED — на экране телефона; LEASED — табличка в нативной 3D-сцене
+  '0|MUSK: Up thirty-four percent.': /\+34%/, '0|AIDE: And now?': /PAYMENT/, '0|Today, they rent his computers.': /LEASED/, '0|raised eighty-one billion dollars,': /RECORD/,
+  '0|Anthropic, the maker of Claude,': /MAKER/, '0|And its own filing says it will spend up to a': /SpaceX|PAYEE/ };
 // вспышки фотографов рисует постановка (у фотоаппаратов в кадре) — общая вспышка ядра выключена
 export const FLASH = { '0|On Thursday, a record-breaking IPO': false };

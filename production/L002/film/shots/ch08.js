@@ -1,69 +1,94 @@
-// film/shots/ch08.js — постановка гл. 8 (финал: ведущий в кабинете; владелец: ведущий агент). Ключ плана — 'глава|начало текста' (film/keys.js).
+// film/shots/ch08.js — постановка гл. 8 (финал: ведущий в кабинете). Ключ плана — 'глава|начало текста' (film/keys.js).
 // Рисовальщик плана: x => {...}, x = { ctx, s, t, d, T, cam, camAt, solo, API }. Время — только слова (W_/W0), s.snap, s.ev (EV).
-// Распечатка к финалу — с красным кругом вокруг evil и штампом PAID. Сейф — как в финале L001: закрыт, внутри латунный ключ и снимок.
-// Порядок: лист к лампе (#342) -> блик на штампе (#343) -> складывает лист, идёт к сейфу (#344) -> поворачивается к сейфу, лампа качается (#345)
-//   -> дверца открывается, внутри ключ (#346) -> лист ложится рядом с ключом (#347) -> дверца закрывается, ручка поворачивается, лампа гаснет — ядро (#348).
+// Ревью раунда 1 (REVIEW_1_ch0-2_8.md #120–#129, S1–S6, S10–S11): лист — в кисти (пальцы), в реальном масштабе и просвечивает у лампы (рифма с #19);
+// во вставках рука ведущего — та же рука-линия с кистью, что на общем; ведущий идёт шагами и поворачивается; ОДИН векторный сейф (host.js safe():
+// дверца на петлях слева, лимб и крестовина как на плейте, внутри полки с золотом, латунный ключ и снимок) — открывается и закрывается поворотом
+// дверцы рукой ведущего; лампа гаснет сама (абажур и его пятно; окно и бра остаются) — LAMP, ядро кадр не темнит.
 import { clamp, lerp, E } from 'engine';
-import { gait } from 'engine/chars/gaits.js';   // походка движка (не экспортируется из index — берём модуль напрямую, движок не меняется)
-import { W, H, camView, toS, lerpView, cover, glowSpot } from '../staging/common.js';
+import { W, H, camView, toS, lerpView, glowSpot } from '../staging/common.js';
 import * as HO from '../staging/host.js';
 import * as PR from '../props.js';
-import { inOutExpo, gauss, env, W_, W0, EV, shake } from './common.js';
+import * as A from '../act.js';
+import { gauss, W_, EV, shake } from './common.js';
 
-const NEAR_LAMP = [930, 800], AT_SAFE = [1330, 800], SHEET = { circle: 1, paid: 1 }, SHEET_W = 74;
-const sheetUp = (o, w = SHEET_W) => (c, P, sc) => { const s = sc / HO.CFG.fs; PR.printout(c, P[0] + 6 * s, P[1] - w * .58 * s, w * s, (o.a ?? -.06), { ...SHEET, ...o }); };
-// сложенный лист (сгиб назад: видна нижняя половина со штампом PAID) в кисти
-const folded = (fold, w = SHEET_W) => (c, P, sc) => { const s = sc / HO.CFG.fs; PR.printout(c, P[0] + 4 * s, P[1] - w * .4 * s, w * s, .04, { ...SHEET, fold, foldBack: true }); };
+const NEAR_LAMP = [880, 800], AT_SAFE = [1415, 800], FS = HO.CFG.fs;
+const SHEET = { circle: 1, paid: 1 };
+const SW = 168;                                         // лист A4 в руке ведущего: ширина в ед. фигуры (92 px плейта)
+// лист в щепоти за правый край (лист слева от кисти — перед абажуром); back — видна обратная сторона (свет насквозь)
+const sheetAtLamp = o => A.held(x => PR.printout(x, -SW / 2 + 6, 4, SW, 0, { ...SHEET, ...o }), { abs: 0, id: 'sheet' });
+// сложенный лист (видна нижняя половина со штампом PAID) за линию сгиба
+const foldedHeld = (w = SW * .74) => A.held(x => PR.printout(x, 0, 6, w, 0, { ...SHEET, fold: 1, foldBack: true }), { abs: 0, id: 'sheet' });
+const SHADE_C = [736, 392];                              // центр абажура (плейт)
 
 export const SHOTS = {
-  '8|HOST: Evil, in February.': x => { const { ctx, t, T, cam, solo, s } = x, v = camView({ cx: 900, cy: 470, k: 1.85 }, cam, .4), te = EV(x, 0, W_(x, 'Evil', 0));   // СРЕДНИЙ ведущий с распечаткой: на «Evil» поднимает её к лампе — свет насквозь, красный круг и штамп PAID
-    const up = E.inOutCubic(clamp((t - te + .02) / .4));
+  '8|HOST: Evil, in February.': x => { const { ctx, t, T, cam, solo, s } = x, v = camView({ cx: 860, cy: 470, k: 1.85 }, cam, .4), te = EV(x, 0, W_(x, 'Evil', 0));   // СРЕДНИЙ ведущий: на «Evil» поднимает распечатку к самой лампе — свет насквозь (рифма с #19): красный круг, штамп PAID, «evil» проступает
+    const up = E.inOutCubic(clamp((t - te - .02) / .45)), from = [NEAR_LAMP[0] - 52, 600], to = [SHADE_C[0] + SW * FS / 2 - 2, SHADE_C[1] + 14];
     ctx.save(); shake(ctx, cam);
-    HO.office(ctx, v, t, T, { solo, host: { feet: NEAR_LAMP, keys: [[0, 'talk']], look: [-.6, -.25 * up], L: { k: 1, to: [lerp(872, 772, up), lerp(590, 458, up)] }, heldL: sheetUp({ glow: up, a: lerp(-.1, .04, up) }) } });   // лист перед абажуром
-    if (!solo) glowSpot(ctx, ...toS(v, [760, 420]), 200 * v.k, '255,214,140', .35 * up);
+    HO.office(ctx, v, t, T, { solo, host: { feet: NEAR_LAMP, keys: [[0, 'talk']], look: [-.7, -.3 * up], L: { k: 1, to: [lerp(from[0], to[0], up), lerp(from[1], to[1], up)] }, grip: { L: 'pinch' },
+      heldL: sheetAtLamp({ back: up > .55, glow: up }) } });
+    if (!solo) { glowSpot(ctx, ...toS(v, SHADE_C), 230 * v.k, '255,214,140', .3 * up); glowSpot(ctx, ...toS(v, [SHADE_C[0] + 4, SHADE_C[1] + 8]), 90 * v.k, '255,226,170', .45 * up); }   // бумага светится
     ctx.restore(); },
-  '8|Paid, by May.': x => { const { ctx, t, T, cam, solo, s } = x, tp = EV(x, 0, W_(x, 'Paid', 0));   // ВСТАВКА штамп PAID: лист в руке ведущего у лампы во весь кадр; на «Paid» по красному штампу пробегает блик лампы
-    if (solo) return; const v = camView(HO.views.lampCu, cam, .2), sc = 1.15 * (1 + (cam.z - 1) * .5), C = [W * .5, H * .5 + 40];
+  '8|Paid, by May.': x => { const { ctx, t, T, cam, solo, s } = x, tp = EV(x, 0, W_(x, 'Paid', 0));   // ВСТАВКА штамп PAID: тот же лист в щепоти ведущего у лампы; на «Paid» по красному штампу проходит блик; наезд не срезает штамп
+    if (solo) return; const z = 1 + (cam.z - 1) * .35, v = camView(HO.views.lampCu, cam, .2), sc = 1.04 * z, C = [W * .47, H * .43];   // лист целиком; наезд мягкий — PAID и evil в кадре
     ctx.save(); shake(ctx, cam);
     HO.office(ctx, v, t, T, { blur: true, host: false });
-    ctx.fillStyle = 'rgba(10,6,4,.35)'; ctx.fillRect(0, 0, W, H);
-    PR.printout(ctx, C[0], C[1], 600 * sc, .03, { ...SHEET, glow: .45 });
-    HO.insertHand(ctx, { cx: W / 2, cy: H / 2, k: 1 }, [C[0] + 292 * sc, C[1] + 60 * sc], [W + 300, C[1] + 420 * sc], 3.2);   // кисть держит правый край листа (в кадре и при ударах камеры)
-    const g = clamp((t - tp) / .6), sp = [C[0] + (40 - 190 + 380 * g) * sc, C[1] + (200 - 30) * sc];   // блик идёт по штампу слева направо
-    if (t > tp && g < 1) { HO.sparkle(ctx, sp, 120 * sc, Math.sin(Math.PI * g)); glowSpot(ctx, sp[0], sp[1], 260 * sc, '255,220,170', .35 * Math.sin(Math.PI * g)); }
+    ctx.fillStyle = 'rgba(10,6,4,.4)'; ctx.fillRect(0, 0, W, H);
+    glowSpot(ctx, C[0] - 120, C[1] - 40, 900, '255,206,130', .35);                                 // абажур за листом
+    PR.printout(ctx, C[0], C[1], 600 * sc, .03, { ...SHEET, glow: .4 });
+    const k = 4.6 * sc, edge = [C[0] + 300 * sc, C[1] + 318 * sc];                                    // кисть ведущего держит правый край листа (щепоть)
+    HO.hostArm(ctx, { sh: [edge[0] + 330, H + 420], hand: [edge[0] + 6, edge[1]], k, grip: 'pinch', a: Math.PI });
+    const g = clamp((t - tp) / .7), sp = [C[0] + (40 - 190 + 380 * g) * sc, C[1] + (200 - 30) * sc];   // блик идёт по штампу слева направо
+    if (t > tp && g < 1) { HO.sparkle(ctx, sp, 110 * sc, Math.sin(Math.PI * g)); glowSpot(ctx, sp[0], sp[1], 240 * sc, '255,220,170', .3 * Math.sin(Math.PI * g)); }
     ctx.restore(); },
-  '8|HOST: And the receipt goes': x => { const { ctx, t, T, cam, solo, s, d } = x, v = camView(HO.views.wide, cam, .5), tr = W_(x, 'receipt', EV(x, 0, .2));   // ОБЩИЙ ведущий идёт к сейфу: шаг в сторону сейфа; на «receipt» складывает лист пополам
-    const fold = E.inOutCubic(clamp((t - tr) / .35)), wk = clamp(t / d), feet = [lerp(NEAR_LAMP[0], 1010, E.inOutCubic(wk)), 800];
-    const legs = gait(HO.CAST.M, 'walk', t * 1.4, { view: 'threeQuarter', facing: 1 }).legs;
+  '8|HOST: And the receipt goes': x => { const { ctx, t, T, cam, solo, s, d } = x, v = camView(HO.views.wide, cam, .5), tr = W_(x, 'receipt', EV(x, 0, .2));   // ОБЩИЙ ведущий идёт к сейфу (шаги); на «receipt» складывает лист пополам двумя руками (верхняя половина уходит назад, PAID к нам)
+    const fold = E.inOutCubic(clamp((t - tr) / .4)), wk = A.walk(t, { C: HO.CAST.M, path: [NEAR_LAMP, [1290, 800]], t0: 0, t1: d + .45, fs: FS, view: 'threeQuarter', facing: 1 });
+    const F = wk.at, cy = 552, w = SW * FS * lerp(1, .74, fold);
     ctx.save(); shake(ctx, cam);
-    HO.office(ctx, v, t, T, { solo, host: { feet, view: 'threeQuarter', facing: 1, keys: [[0, 'talk']], look: [.7, .3], legs, L: { k: 1, to: [feet[0] - 20, 560] }, heldL: folded(fold) } });
+    HO.office(ctx, v, t, T, { solo, host: { feet: F, view: 'threeQuarter', facing: 1, keys: [[0, 'talk']], look: [.6, .2], pose: wk.pose,
+      L: { k: 1, to: [F[0] - w / 2 + 4, cy] }, R: { k: 1, to: [F[0] + w / 2 - 4, cy] }, grip: { L: 'pinch', R: 'pinch' },
+      heldL: A.held(q => PR.printout(q, SW * lerp(1, .74, fold) / 2 - 6, 10, SW * lerp(1, .74, fold), 0, { ...SHEET, fold, foldBack: true }), { abs: 0, id: 'sheet' }) } });
     ctx.restore(); },
-  '8|where all good receipts go.': x => { const { ctx, t, T, cam, solo, s } = x, v = camView(HO.views.safeMid, cam, .2), tg = W_(x, 'go', s.snap ?? EV(x, 0, 1.28));   // СРЕДНИЙ сейф: ведущий у сейфа со сложенным листом; на «go» поворачивается к сейфу, свет лампы качается
-    const turn = E.inOutCubic(clamp((t - tg + .1) / .3)), sway = clamp((t - tg) / .3);
+  '8|where all good receipts go.': x => { const { ctx, t, T, cam, solo, s } = x, tg = W_(x, 'go', s.snap ?? EV(x, 0, 1.28));   // СРЕДНИЙ сейф (лампа в кадре): ведущий доходит до сейфа со сложенным листом; на «go» поворачивается к сейфу и шагает; абажур качается
+    const v = camView({ cx: 1170, cy: 450, k: 1.55 }, cam, .2);
+    const arr = A.walk(t, { C: HO.CAST.M, path: [[1290, 800], [1330, 800]], t0: -.3, t1: .3, fs: FS, view: 'threeQuarter', facing: 1 });
+    const st = A.walk(t, { C: HO.CAST.M, path: [[1330, 800], AT_SAFE], t0: tg + .12, t1: tg + .7, fs: FS, view: 'side', facing: 1 });
+    const F = t < tg ? arr.at : st.at, tv = A.turn(t, tg - .05, { view: 'threeQuarter', facing: 1 }, { view: 'side', facing: 1 }, 6 / 30);
+    const sw = .055 * Math.sin(t * 3.1) * Math.exp(-t * .45);                                        // абажур качается (затухает)
     ctx.save(); shake(ctx, cam);
-    HO.office(ctx, v, t, T, { solo, sway: 0, host: { feet: AT_SAFE, view: turn > .5 ? 'threeQuarter' : undefined, facing: 1, keys: [[0, 'talk']], look: [lerp(.2, .9, turn), .1], L: { k: 1, to: [AT_SAFE[0] - 30, 560] }, heldL: folded(1) } });
-    if (!solo && sway > 0) { const P = toS(v, [1360 + 180 * Math.sin((t - tg) * 2.4), 470]); glowSpot(ctx, P[0], P[1], 380 * v.k, '255,206,130', .16 * sway); }   // лампа качается: тёплое пятно ходит по кабинету (≤0.4 Гц), яркость кадра почти та же
+    HO.office(ctx, v, t, T, { solo, shadeA: sw, host: { feet: F, ...tv, keys: [[0, 'talk']], look: [lerp(.3, .9, clamp((t - tg) / .3)), .1], pose: (t < tg ? arr : st).pose,
+      L: { k: 1, to: [F[0] - 30, 590] }, grip: { L: 'pinch' }, heldL: foldedHeld() } });
     ctx.restore(); },
-  '8|HOST: Some words get deleted.': x => { const { ctx, t, cam, solo, s } = x, td = W_(x, 'deleted', s.snap ?? EV(x, 0, .74));   // ВСТАВКА сейф открывается: на «deleted» дверца уходит — внутри латунный ключ из прошлой серии (блик)
-    if (solo) return; const op = E.inOutCubic(clamp((t - td) / .4)), z = 1 + (cam.z - 1) * .5;
-    ctx.save(); shake(ctx, cam); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2);
-    HO.safeInside(ctx, t, { key: { glint: gauss(t, td + .55, .2) } });
-    HO.safeDoor(ctx, 1 - op, 0);
-    ctx.restore(); },
-  '8|These ones got invoiced.': x => { const { ctx, t, cam, solo, s } = x, ti = W_(x, 'invoiced', s.snap ?? EV(x, 0, .62));   // КРУПНО лист рядом с ключом: рука ведущего кладёт сложенный лист (виден штамп PAID) рядом с латунным ключом
-    if (solo) return; const z = 1.25 * (1 + (cam.z - 1) * .5), lay = E.inOutCubic(clamp((t - ti + .4) / .45)), out = E.inOutCubic(clamp((t - ti - .15) / .4));
-    const at = [lerp(1420, 1240, lay), lerp(520, 815, lay)], fl = lerp(0, 1, lay);
-    ctx.save(); shake(ctx, cam); ctx.translate(1120, 760); ctx.scale(z, z); ctx.translate(-1120, -760);
-    HO.safeInside(ctx, t, { key: { glint: gauss(t, ti + .1, .18) }, sheet: { ...SHEET, fold: 1, foldBack: true, at, w: 300, a: lerp(.3, .08, lay), flat: fl } });
-    if (out < 1) HO.insertHand(ctx, { cx: W / 2, cy: H / 2, k: 1 }, [at[0] + 150 + 500 * out, at[1] - 60 + 300 * out], [W + 400, -200], 3.0);
-    ctx.restore(); },
-  '8|— (без голоса': x => { const { ctx, t, T, cam, solo, s, d } = x, v = camView(HO.views.wide, cam, .3);   // ОБЩИЙ сейф закрывается: дверца захлопывается, ручка поворачивается; ведущий у сейфа; лампа гаснет — ядро
-    const cl = E.inCubic(clamp((t - .15) / .4)), turn = E.outBack(clamp((t - .8) / .4));
+  '8|HOST: Some words get deleted.': x => { const { ctx, t, T, cam, solo, s } = x, td = W_(x, 'deleted', s.snap ?? EV(x, 0, .74));   // ВСТАВКА сейф открывается: рука ведущего берётся за крестовину; на «deleted» тянет — дверца поворачивается на петлях; внутри полки с золотом, латунный ключ (блик)
+    const v = camView({ cx: 1505, cy: 385, k: 2.5 }, cam, .1), pull = E.inOutSine(clamp((t - td + .05) / .45)), rel = td + .4;
+    const open = t < rel ? .42 * pull : lerp(.42, 1, E.outCubic(clamp((t - rel) / .5)));
+    const grab = A.hand(t, [[0, null], [.4, HO.doorPt(0, .5, .64)]]), HP = t < .4 ? grab.to : t < rel ? HO.doorPt(open, .5, .64) : HO.doorPt(.42, .5, .64);
+    const R = t < rel ? { k: grab.k, to: HP } : A.hand(t, [[rel, HP], [rel + .45, null]]);
     ctx.save(); shake(ctx, cam);
-    HO.office(ctx, v, t, T, { solo, safe: { open: 1 - cl, turn }, host: { feet: [1250, 800], keys: [[0, 'neutral'], [.7, 'smug']], look: [.5, .1], R: { k: env(t, .1, .7, .2, .3), to: [1440, 470] } } });
+    HO.office(ctx, v, t, T, { solo, blur: true, safe: { open, glint: gauss(t, td + .6, .2) }, host: { feet: AT_SAFE, view: 'side', facing: 1, keys: [[0, 'neutral'], [td + .5, 'smug']], look: [.9, .1], R,
+      L: { k: 1, to: [AT_SAFE[0] - 30, 590] }, grip: { L: 'pinch', R: t < rel && t > .3 ? 'fist' : undefined }, heldL: foldedHeld() } });
+    ctx.restore(); },
+  '8|These ones got invoiced.': x => { const { ctx, t, T, cam, solo, s } = x, ti = W_(x, 'invoiced', s.snap ?? EV(x, 0, .62));   // КРУПНО внутри сейфа: рука ведущего ставит сложенный лист (PAID к нам) вплотную к латунному ключу, отпускает и уходит
+    const v = camView({ cx: 1580, cy: 490, k: 5.4 }, cam, .1), placed = t >= ti, P = toS(v, HO.SAFE.sheet), ks = FS * v.k;
+    const hold = [P[0], P[1] - 8 * ks], hk = A.hand(t, [[0, [hold[0] - 380, H + 260]], [ti - .12, hold], [ti + .06, hold], [ti + .55, [hold[0] - 420, H + 320]]]);
+    ctx.save(); shake(ctx, cam);
+    HO.office(ctx, v, t, T, { solo, safe: { open: 1, sheet: placed ? 1 : 0, glint: gauss(t, ti + .15, .18) }, host: false });
+    if (!solo && t < ti + .55) HO.hostArm(ctx, { sh: [hold[0] - 560, H + 560], hand: hk.to, k: ks, grip: 'pinch', a: -Math.PI / 2,
+      held: placed ? null : A.held(q => PR.printout(q, 0, 8 / FS, 68 / FS, .04, { ...SHEET, fold: 1, foldBack: true }), { abs: 0, id: 'sheet' }) });
+    A.track(ctx, 'sheet', placed ? P : hk.to, placed ? 'placed' : 'held');
+    ctx.restore(); },
+  '8|— (без голоса': x => { const { ctx, t, T, cam, solo, s, d } = x, v = camView(HO.views.wide, cam, .3);   // ОБЩИЙ сейф закрывается: ведущий у сейфа толкает дверцу — она поворачивается на петлях и захлопывается, он поворачивает крестовину; лампа гаснет (сама лампа)
+    const push = E.inOutSine(clamp((t - .12) / .45)), shut = t < .57 ? lerp(1, .55, push) : lerp(.55, 0, E.inCubic(clamp((t - .57) / .22))), slam = t > .79 ? Math.exp(-(t - .79) * 9) : 0;
+    const turn = E.inOutCubic(clamp((t - 1.0) / .4)), off = A.lampK(t, 1.55, { off: true, dur: .35 });
+    const edge = HO.doorPt(t < .57 ? shut : .55, .97, .55), HC = HO.doorPt(0, .5, .64), sp = [HC[0] + Math.cos(-2.4 + turn * Math.PI / 2) * 15, HC[1] + Math.sin(-2.4 + turn * Math.PI / 2) * 15];
+    const R = A.hand(t, [[0, null], [.12, edge], [.57, edge], [.8, null], [.85, null], [1.0, sp], [1.4, sp], [1.75, null]]);
+    const Rto = t > .12 && t < .57 ? edge : t > 1.0 && t < 1.4 ? sp : R.to;
+    ctx.save(); ctx.translate(0, 3 * slam * Math.sin((t - .79) * 70)); shake(ctx, cam);
+    HO.office(ctx, v, t, T, { solo, lampOn: off, safe: { open: shut, turn }, host: { feet: AT_SAFE, view: 'side', facing: 1, keys: [[0, 'neutral'], [.9, 'smug']], look: [.9, 0], R: { k: R.k, to: Rto || HC },
+      grip: { R: t > .1 && t < 1.45 ? (t < .6 ? 'open' : 'fist') : undefined } } });
     ctx.restore(); },
 };
-export const OVER = {
-};
+export const OVER = {};
 export const SKIP_PROPS = {};
 export const FLASH = {};
+// лампа гаснет — у постановки (#348: абажур и его пятно, окно и бра остаются); ядро кадр не темнит
+export const LAMP = { '8|— (без голоса': true };

@@ -134,7 +134,9 @@ export function bottle(ctx, x, y, s, a = 0, o = {}) {   // (x, y) — кисть
   ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.lineJoin = 'round';
   ctx.beginPath(); ctx.moveTo(-14 * s, -150 * s); ctx.lineTo(-14 * s, -100 * s); ctx.quadraticCurveTo(-40 * s, -80 * s, -40 * s, -40 * s); ctx.lineTo(-40 * s, 150 * s); ctx.lineTo(40 * s, 150 * s); ctx.lineTo(40 * s, -40 * s); ctx.quadraticCurveTo(40 * s, -80 * s, 14 * s, -100 * s); ctx.lineTo(14 * s, -150 * s); ctx.closePath();
   ctx.fillStyle = lg(ctx, -40 * s, 0, 40 * s, 0, [[0, '#2a4a2a'], [.4, '#1a3a1c'], [1, '#081408']]); ctx.fill(); ctx.lineWidth = 4 * s; ctx.strokeStyle = INK; ctx.stroke();
-  ctx.fillStyle = '#d4b24a'; ctx.fillRect(-15 * s, -150 * s, 30 * s, 50 * s); ctx.fillStyle = '#f2ead2'; ctx.fillRect(-36 * s, 20 * s, 72 * s, 70 * s); ctx.strokeRect(-36 * s, 20 * s, 72 * s, 70 * s);
+  if (o.champagne) { ctx.fillStyle = '#d4b24a'; ctx.beginPath(); ctx.moveTo(-15 * s, -152 * s); ctx.lineTo(15 * s, -152 * s); ctx.lineTo(15 * s, -100 * s); ctx.quadraticCurveTo(36 * s, -84 * s, 38 * s, -62 * s); ctx.lineTo(-38 * s, -62 * s); ctx.quadraticCurveTo(-36 * s, -84 * s, -15 * s, -100 * s); ctx.closePath(); ctx.fill(); ctx.stroke();   // фольга шампанского до плеч
+    ctx.fillStyle = '#f2ead2'; ctx.beginPath(); ctx.ellipse(0, 40 * s, 30 * s, 22 * s, 0, 0, TAU); ctx.fill(); ctx.stroke(); }
+  else { ctx.fillStyle = '#d4b24a'; ctx.fillRect(-15 * s, -150 * s, 30 * s, 50 * s); ctx.fillStyle = '#f2ead2'; ctx.fillRect(-36 * s, 20 * s, 72 * s, 70 * s); ctx.strokeRect(-36 * s, 20 * s, 72 * s, 70 * s); }
   ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 6 * s; ctx.beginPath(); ctx.moveTo(-26 * s, -30 * s); ctx.lineTo(-26 * s, 130 * s); ctx.stroke();
   if (o.cork !== false) { ctx.fillStyle = '#c8a070'; ctx.fillRect(-10 * s, -172 * s, 20 * s, 24 * s); }
   ctx.restore(); }
@@ -176,7 +178,7 @@ export function folder(ctx, x, y, w, label, a = 0, col = '#c8a050') { const h = 
   ctx.lineWidth = w * .01; ctx.strokeStyle = INK; ctx.stroke(); ctx.fillStyle = '#f4f0e2'; ctx.fillRect(-w * .36, -h * .12, w * .72, h * .3); ctx.strokeRect(-w * .36, -h * .12, w * .72, h * .3);
   if (label) txt(ctx, label, 0, h * .03, h * .2, '#a01818', { wt: 900, max: w * .66, font: "Bahnschrift, 'Arial Black', sans-serif" }); ctx.restore(); }
 // толстый иск: стопка, перетянутая резинкой, с титулом
-export function lawsuit(ctx, x, y, w, a = 0, title = 'COMPLAINT') { paperStack(ctx, x, y, w, { a, n: 16, label: title, sub: 'MUSK v. OPENAI' }); }
+export function lawsuit(ctx, x, y, w, a = 0, title = 'COMPLAINT') { paperStack(ctx, x, y, w, { a, n: 16, label: title, sub: 'MUSK v. ALTMAN' }); }   // как штамп в #92 (ревью #116)
 
 // ---------- суд ----------
 export function gavel(ctx, x, y, s, a = 0) {   // (x, y) — кисть на ручке; голова — на конце ручки (180 ед.)
@@ -198,7 +200,7 @@ export function piggy(ctx, x, y, w, a = 'NONPROFIT', b = 'FOR PROFIT', k = 0) { 
 // отрывной календарь: (x, y) — центр, w; pages — листки (строки), k — сколько оторвано (дробное — летит)
 export function calendarPad(ctx, x, y, w, pages, k) { const h = w * 1.1; ctx.save(); ctx.translate(x, y);
   ctx.fillStyle = '#2a2a30'; ctx.fillRect(-w / 2, -h / 2, w, h * .16); const i0 = Math.min(pages.length - 1, Math.floor(k));
-  for (let i = pages.length - 1; i >= i0; i--) { const fly = i === i0 ? k - i0 : 0; ctx.save(); if (fly > 0) { ctx.translate(fly * w * 1.6, -fly * h * .8); ctx.rotate(fly * 1.6); ctx.globalAlpha = 1 - fly; }
+  for (let i = pages.length - 1; i >= i0; i--) { const fly = i === i0 ? k - i0 : 0; ctx.save(); if (fly > 0) { ctx.translate(fly * fly * w * 3.4, -fly * h * 1.2 + fly * fly * h * 2.6); ctx.rotate(fly * 2.2); }   // непрозрачный листок отрывается и улетает за кадр с поворотом (ревью #118)
     ctx.fillStyle = '#f6f2e8'; ctx.fillRect(-w / 2, -h / 2 + h * .16, w, h * .84); ctx.strokeStyle = 'rgba(0,0,0,.4)'; ctx.lineWidth = 2; ctx.strokeRect(-w / 2, -h / 2 + h * .16, w, h * .84);
     const [m, d] = pages[i].split('|'); txt(ctx, m, 0, -h * .14, h * .12, '#a01818', { wt: 900, font: TYPE, max: w * .9 }); txt(ctx, d, 0, h * .16, h * .34, '#1c1c24', { wt: 900, font: TYPE, max: w * .9 }); ctx.restore(); }
   ctx.restore(); }
@@ -234,16 +236,12 @@ export function printer(ctx, x, y, w, o = {}) { const h = w * .42; ctx.save(); c
 // на боку, sq — сжатие/рост (масштаб), t }
 import { grokDraw } from './chars_L2.js';
 export function grokCube(ctx, x, y, s, o = {}) {
-  const { on = 1, face = 1, expr = 'grin', talk = 0, look = [0, 0], wink = 0, squint = 0, letters = 0, sq = 1, t = 0 } = o, S = s * sq;
+  const { on = 1, face = 1, expr = 'grin', talk, look = [0, 0], wink = 0, squint = 0, letters = 0, sq = 1, t = 0 } = o, S = s * sq;   // talk не задан — рот по словам GROK (ведущий, S13)
   ctx.save(); ctx.translate(x, y - S); ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.beginPath(); ctx.ellipse(S * .2, S * 1.02, S * 1.35, S * .16, 0, 0, TAU); ctx.fill();
   if (on > .01) { const g = ctx.createRadialGradient(0, 0, S * .5, 0, 0, S * 2.6); g.addColorStop(0, `rgba(170,200,255,${.16 * on})`); g.addColorStop(1, 'rgba(170,200,255,0)'); ctx.fillStyle = g; ctx.fillRect(-S * 3, -S * 3, S * 6, S * 6); }
-  grokDraw(ctx, S, { expr, t, talk, look });
+  grokDraw(ctx, S, { expr, t, talk: face < .5 ? 0 : talk, look, wink, squint });   // подмигивание и прищур — в grokDraw: оправа остаётся (ведущий, S13)
   const bob = Math.sin(t * 2.2) * S * .03;
   if (face < 1) { ctx.save(); ctx.translate(0, bob); ctx.globalAlpha = 1 - face; ctx.beginPath(); ctx.roundRect(-S * .92, -S * .92, S * 1.84, S * 1.84, S * .1); const g = ctx.createLinearGradient(-S, -S, S, S); g.addColorStop(0, '#2c2c34'); g.addColorStop(1, '#0e0e12'); ctx.fillStyle = g; ctx.fill(); ctx.restore(); }
-  if (wink > 0 || squint > 0) { ctx.save(); ctx.translate(0, bob); const lx = look[0] * S * .12, ly = look[1] * S * .08;
-    for (const sd of wink > 0 ? [1] : [-1, 1]) { const k = wink > 0 ? wink : squint * .6, cx = sd * S * .42 + lx, cy = -S * .22 + ly;
-      ctx.fillStyle = '#16161c'; ctx.fillRect(cx - S * .33, cy - S * .2, S * .66, S * .4 * k); ctx.strokeStyle = '#d9d2c0'; ctx.lineWidth = S * .06; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(cx - S * .26, cy - S * .2 + S * .36 * k); ctx.lineTo(cx + S * .26, cy - S * .2 + S * .36 * k); ctx.stroke(); }
-    ctx.restore(); }
   if (letters > 0) { ctx.save(); ctx.translate(0, bob); ctx.globalAlpha = clamp(letters * 3); ctx.font = `900 ${Math.round(S * .3)}px Bahnschrift, 'Arial Black', sans-serif`; ctx.fillStyle = '#e8f0ff';   // буквы печатаются по одной на нижней кромке лицевой грани
     ctx.shadowColor = '#9fc0ff'; ctx.shadowBlur = S * .15; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.letterSpacing = `${(S * .08).toFixed(1)}px`; ctx.fillText('GROK'.slice(0, Math.ceil(4 * clamp(letters))).padEnd(4, ' '), 0, S * .78, S * 1.7); ctx.restore(); }
   if (on < 1) { ctx.save(); ctx.globalAlpha = .55 * (1 - on); ctx.fillStyle = '#000'; ctx.beginPath(); ctx.moveTo(-S, -S); ctx.lineTo(-S * .62, -S * 1.32); ctx.lineTo(S * 1.38, -S * 1.32); ctx.lineTo(S * 1.38, S * .68); ctx.lineTo(S, S); ctx.lineTo(-S, S); ctx.closePath(); ctx.fill(); ctx.restore(); }
@@ -257,3 +255,118 @@ export function priceTag(ctx, x, y, w, text, a = .15) { ctx.save(); ctx.translat
 // нотки музыки ожидания (u — время от начала, x, y — источник, s — размер)
 export function notes(ctx, x, y, s, u) { if (u < 0) return; ctx.save(); for (let i = 0; i < 5; i++) { const q = (u * .9 + i / 5) % 1, px = x + s * (1.2 * q + .4 * Math.sin(q * 9 + i)), py = y - s * 2.4 * q; ctx.globalAlpha = Math.min(1, u * 3) * (1 - q);
   ctx.fillStyle = '#f2e6a0'; ctx.strokeStyle = '#f2e6a0'; ctx.lineWidth = s * .08; ctx.beginPath(); ctx.ellipse(px, py, s * .18, s * .13, -.4, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.moveTo(px + s * .16, py); ctx.lineTo(px + s * .16, py - s * .6); ctx.lineTo(px + s * .38, py - s * .45); ctx.stroke(); } ctx.restore(); }
+
+// ---------- бокс (ревью 1, R6): настоящая перчатка и лапа-макивара, рисуются ВОКРУГ кисти (кисть внутри) ----------
+// P — кисть (экран), a — угол предплечья (от локтя к кисти), s — пикселей экрана на ед. фигуры. Перчатка: манжета на запястье (к локтю),
+// объёмный кулак впереди, большой палец сверху, шов на костяшках. side: 1 | -1 — с какой стороны большой палец.
+export function boxGlove(ctx, P, a, s, o = {}) { const col = o.col || '#c8302a', dk = o.dark || '#7a1a16', side = o.side ?? -1;
+  ctx.save(); ctx.translate(P[0], P[1]); ctx.rotate(a); ctx.scale(s, s * side); ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.roundRect(-58, -27, 46, 54, 10); ctx.fillStyle = '#f2eee6'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();      // манжета
+  ctx.fillStyle = col; ctx.fillRect(-46, -27, 9, 54);
+  ctx.beginPath(); ctx.moveTo(-16, -30); ctx.bezierCurveTo(10, -50, 62, -44, 66, -6); ctx.bezierCurveTo(68, 30, 34, 46, 2, 40); ctx.bezierCurveTo(-18, 36, -22, 18, -18, 0); ctx.closePath();
+  ctx.fillStyle = lg(ctx, 0, -40, 0, 44, [[0, col], [1, dk]]); ctx.fill(); ctx.lineWidth = 4.5; ctx.stroke();                                          // кулак
+  ctx.beginPath(); ctx.moveTo(-10, -26); ctx.bezierCurveTo(-2, -48, 28, -50, 34, -34); ctx.bezierCurveTo(30, -24, 8, -20, -6, -18); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 3.5; ctx.stroke();   // большой палец
+  ctx.beginPath(); ctx.moveTo(48, -30); ctx.quadraticCurveTo(60, 4, 44, 34); ctx.lineWidth = 2.5; ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.stroke();       // шов костяшек
+  ctx.beginPath(); ctx.ellipse(24, -18, 18, 7, -.3, 0, TAU); ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.fill();                                        // блик
+  ctx.restore(); }
+// лапа: подушка на кисти, лицевая сторона (жёлтая, красная мишень) смотрит по +x (к боксёру); k — отдача после удара (0..1)
+export function focusPad(ctx, P, a, s, k = 0) { ctx.save(); ctx.translate(P[0], P[1]); ctx.rotate(a); ctx.scale(s, s); ctx.translate(-4 * k, 0); ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.ellipse(-4, 0, 26, 58, 0, 0, TAU); ctx.fillStyle = '#1e1e24'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();             // кожаная тыльная сторона
+  ctx.beginPath(); ctx.ellipse(14, 0, 17, 54, 0, 0, TAU); ctx.fillStyle = '#e8d24a'; ctx.fill(); ctx.stroke();                                                   // лицевая подушка
+  ctx.beginPath(); ctx.ellipse(18, 0, 9, 24, 0, 0, TAU); ctx.fillStyle = '#c83a2a'; ctx.fill(); ctx.lineWidth = 2.5; ctx.stroke();                                // мишень
+  ctx.beginPath(); ctx.moveTo(-26, -20); ctx.lineTo(-10, -20); ctx.moveTo(-26, 20); ctx.lineTo(-10, 20); ctx.lineWidth = 5; ctx.strokeStyle = '#3a3a44'; ctx.stroke();  // ремень на кисти
+  ctx.restore(); }
+// лапа лежит на полу (сплющена по перспективе): P — точка на полу (экран), w — ширина
+export function padLying(ctx, P, s, a = 0) { ctx.save(); ctx.translate(P[0], P[1]); ctx.rotate(a); ctx.scale(s, s * .42);
+  ctx.beginPath(); ctx.ellipse(0, 0, 58, 30, 0, 0, TAU); ctx.fillStyle = '#1e1e24'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(0, -10, 50, 22, 0, 0, TAU); ctx.fillStyle = '#e8d24a'; ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.ellipse(0, -10, 22, 9, 0, 0, TAU); ctx.fillStyle = '#c83a2a'; ctx.fill(); ctx.restore(); }
+
+// электросчётчик (ревью 1: #144, #200, #203 — один рисунок): короб со стеклом, барабан цифр kWh, вращающийся диск с меткой; Q — 4 угла на стене/колонне
+// (плейт, v) или экран (v = null); ph — угол диска, sp — скорость (свечение при разгоне), broke 0..1 — стекло выбито
+export function kwhMeterFace(x, w, h, ph, sp = 2, broke = 0) { x.fillStyle = '#d8d4c8'; x.beginPath(); x.roundRect(0, 0, w, h, w * .08); x.fill(); x.lineWidth = w * .04; x.strokeStyle = INK; x.stroke();
+  x.fillStyle = '#20242c'; x.beginPath(); x.roundRect(w * .1, h * .08, w * .8, h * .62, w * .06); x.fill();
+  x.fillStyle = '#0a0a0c'; x.fillRect(w * .18, h * .14, w * .64, h * .16); x.font = `700 ${Math.round(h * .12)}px 'Courier New', monospace`; x.fillStyle = '#e8e4da'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.fillText(String(Math.floor(48210 + ph * sp * 3) % 1e6).padStart(6, '0'), w / 2, h * .225, w * .6);
+  x.fillStyle = '#d8d4c8'; x.font = `800 ${Math.round(h * .07)}px Bahnschrift, sans-serif`; x.fillText('kWh', w / 2, h * .37);
+  const cy = h * .55, rx = w * .32, ry = h * .05; x.fillStyle = '#9aa0aa'; x.beginPath(); x.ellipse(w / 2, cy, rx, ry, 0, 0, TAU); x.fill(); x.lineWidth = w * .02; x.stroke();       // диск (видим с ребра)
+  const m = Math.sin(ph * sp * .6); x.fillStyle = '#c8302a'; x.fillRect(w / 2 + m * rx * .9 - w * .03, cy - ry, w * .06, ry * 2);
+  x.fillStyle = 'rgba(255,255,255,.14)'; x.beginPath(); x.moveTo(w * .14, h * .1); x.lineTo(w * .4, h * .1); x.lineTo(w * .2, h * .66); x.lineTo(w * .12, h * .66); x.closePath(); x.fill();   // блик стекла
+  x.fillStyle = INK; for (const [a, b] of [[.2, .84], [.8, .84]]) { x.beginPath(); x.arc(w * a, h * b, w * .05, 0, TAU); x.fill(); }
+  x.font = `800 ${Math.round(h * .055)}px Bahnschrift, sans-serif`; x.fillText('ELECTRIC METER', w / 2, h * .84, w * .5);
+  if (broke > 0) { x.strokeStyle = 'rgba(240,240,255,.8)'; x.lineWidth = w * .015; for (let i = 0; i < 6; i++) { const a = i * 1.1; x.beginPath(); x.moveTo(w * .5, h * .4); x.lineTo(w * .5 + Math.cos(a) * w * .35, h * .4 + Math.sin(a) * h * .3); x.stroke(); } } }
+export function kwhMeter(ctx, v, Q, ph, sp = 2) { quadDraw(ctx, v, Q, 120, 190, (x, w, h) => kwhMeterFace(x, w, h, ph, sp));
+  if (sp > 3) { const P = Q.reduce((a, q) => [a[0] + q[0] / 4, a[1] + q[1] / 4], [0, 0]), S = v ? toSc(v, P) : P; glow2(ctx, S, 60 * (v ? v.k : 1), Math.min(1, (sp - 3) / 10)); } }
+import { quad as quadDraw } from './act.js';
+import { toS as toSc } from './staging/common.js';
+function glow2(ctx, P, r, k) { ctx.save(); ctx.globalCompositeOperation = 'screen'; const g = ctx.createRadialGradient(P[0], P[1], 0, P[0], P[1], r * 2.5); g.addColorStop(0, `rgba(255,90,60,${.18 * k})`); g.addColorStop(1, 'rgba(255,90,60,0)'); ctx.fillStyle = g; ctx.fillRect(P[0] - r * 3, P[1] - r * 3, r * 6, r * 6); ctx.restore(); }
+
+// ---------- гл. 5 (ревью 1) ----------
+// бумажный самолётик-заголовок: dir 1 — летит вправо, -1 — влево (зеркалится только корпус; надпись на крыле всегда читается), a — наклон курса,
+// lie 0..1 — лежит на столе (сплющен по перспективе), w — размах; надпись — внутри контура крыла, по направлению полёта
+export function plane2(ctx, x, y, w, o = {}) { const { dir = 1, a = 0, lie = 0, text = '' } = o, s = w / 300; ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.scale(s, s * (1 - .55 * lie)); ctx.lineJoin = 'round'; ctx.lineWidth = 5; ctx.strokeStyle = INK;
+  if (lie > .5) { ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(0, 46, 150, 22, 0, 0, TAU); ctx.fill(); }
+  ctx.save(); ctx.scale(dir, 1); ctx.beginPath(); ctx.moveTo(150, 0); ctx.lineTo(-150, 40); ctx.lineTo(-100, 4); ctx.closePath(); ctx.fillStyle = '#cfc8b6'; ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(150, 0); ctx.lineTo(-150, -86); ctx.lineTo(-110, 0); ctx.closePath(); ctx.fillStyle = '#f4efe2'; ctx.fill(); ctx.stroke(); ctx.restore();
+  if (text) { ctx.save(); ctx.beginPath(); ctx.moveTo(150 * dir, 0); ctx.lineTo(-150 * dir, -86); ctx.lineTo(-110 * dir, 0); ctx.closePath(); ctx.clip(); ctx.translate(-40 * dir, -26); ctx.rotate(dir * .27);
+    const L = text.split('\n'); ctx.font = `900 ${L.length > 1 ? 24 : 30}px Bahnschrift, 'Arial Black', sans-serif`; ctx.fillStyle = '#1c1a20'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; L.forEach((l, i) => ctx.fillText(l, 0, (i - (L.length - 1) / 2) * 26, 190)); ctx.restore(); }
+  ctx.restore(); }
+// маскот: кубик Grok в костюме (поролоновые лапы, шарф), сидит в кресле трибуны; wave 0..1 — машет флажком на древке; s — полусторона кубика (экран)
+export function mascotCube(ctx, s, t, o = {}) { const wave = o.wave || 0; ctx.save(); ctx.lineJoin = 'round';
+  ctx.fillStyle = '#c8312b'; ctx.strokeStyle = INK; ctx.lineWidth = s * .06; ctx.beginPath(); ctx.roundRect(-s * .9, s * .8, s * 1.8, s * .9, s * .3); ctx.fill(); ctx.stroke();   // туловище-костюм
+  for (const sd of [-1, 1]) { ctx.fillStyle = '#e8d24a'; ctx.beginPath(); ctx.ellipse(sd * s * .55, s * 1.75, s * .32, s * .2, 0, 0, TAU); ctx.fill(); ctx.stroke(); }                   // поролоновые ступни
+  grokDraw(ctx, s, { expr: o.expr || 'grin', t, look: o.look || [0, 0] });
+  ctx.fillStyle = '#f4f0e6'; ctx.fillRect(-s * 1.0, s * .78, s * 2.0, s * .22); ctx.strokeRect(-s * 1.0, s * .78, s * 2.0, s * .22);                                                     // шарф
+  const aa = -1.2 + (wave ? .45 * Math.sin(t * 9) : 0), sh = [s * .9, s * 1.0], hp = [sh[0] + Math.cos(aa) * s * 1.1, sh[1] + Math.sin(aa) * s * 1.1];
+  ctx.strokeStyle = '#c8312b'; ctx.lineWidth = s * .3; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(...sh); ctx.lineTo(...hp); ctx.stroke();                                         // лапа
+  ctx.strokeStyle = '#5a3a20'; ctx.lineWidth = s * .07; ctx.beginPath(); ctx.moveTo(hp[0], hp[1] + s * .2); ctx.lineTo(hp[0] + s * .2, hp[1] - s * 1.3); ctx.stroke();                       // древко
+  const tp = [hp[0] + s * .2, hp[1] - s * 1.3], fl = Math.sin(t * 12) * s * .1; ctx.fillStyle = '#e8f0ff'; ctx.strokeStyle = INK; ctx.lineWidth = s * .04; ctx.beginPath(); ctx.moveTo(...tp); ctx.lineTo(tp[0] + s * .95, tp[1] + s * .2 + fl); ctx.lineTo(tp[0] + s * .05, tp[1] + s * .55); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#e8d24a'; ctx.beginPath(); ctx.arc(hp[0], hp[1], s * .22, 0, TAU); ctx.fill(); ctx.lineWidth = s * .05; ctx.stroke(); ctx.restore(); }
+// перекати-поле: шар из сухих веток (несколько петель-дуг), r — радиус, rot — поворот
+export function tumble2(ctx, x, y, r, rot) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.lineCap = 'round'; ctx.strokeStyle = '#a07a44'; ctx.lineWidth = Math.max(1.5, r * .06);
+  for (let i = 0; i < 14; i++) { const a = i * 2.39; ctx.beginPath(); ctx.ellipse(Math.cos(a) * r * .2, Math.sin(a) * r * .2, r * (.75 + .25 * Math.sin(i)), r * (.35 + .3 * Math.cos(i * 1.7)), a, 0, TAU * .8); ctx.stroke(); }
+  ctx.strokeStyle = '#6a4a20'; ctx.lineWidth = Math.max(1, r * .04); for (let i = 0; i < 8; i++) { const a = i * .8; ctx.beginPath(); ctx.moveTo(Math.cos(a) * r * .9, Math.sin(a) * r * .9); ctx.lineTo(Math.cos(a) * r * 1.1, Math.sin(a) * r * 1.1); ctx.stroke(); } ctx.restore(); }
+
+// ---------- шаблон «документ» в финале (ревью 1, S8): читаемый текст, штамп целиком на листе, маркер в руке ведёт подсветку ----------
+// docShot(ctx, t, o): o = { head, org, title, lines: [строки текста], size, hl: { line, at, dur } — маркер в кисти проводит по строке,
+//   stamp, stampAt, stampX, stampY, stampScale — штамп на листе (в его плоскости), big: { text, at, line, col } — крупная строка-цифра (вырастает),
+//   margin: { text, at } — пометка на полях от руки, push — наезд камеры (1 -> push) к центру листа; settle — лист въезжает }
+import { templates as TPLx, NOIR_FONT as NFx, mapProjection as mapProjX } from 'engine';
+import { W as Wx, H as Hx } from './staging/common.js';
+import * as ACTx from './act.js';
+export function docShot(ctx, t, o = {}) { const size = o.size || 44, lh = size * 1.6, pw = 820, ph = 1060, r = -.025, pk = .8, cx = Wx / 2, cy = Hx * .52, head = o.head || 'report';
+  const settle = o.settle ?? .7, push = 1 + ((o.push ?? 1.06) - 1) * E2(Math.min(1, Math.max(0, (t - settle) / 3)));
+  const S = (x, y) => { const dx = (x - pw / 2) * pk, dy = (y - ph / 2) * pk; return [cx + Math.cos(r) * dx - Math.sin(r) * dy, cy + Math.sin(r) * dx + Math.cos(r) * dy]; };
+  const hl = o.hl, lineY = i => 300 + i * lh;
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(push, push); ctx.translate(-cx, -cy);
+  TPLx.document(ctx, t, { dur: 1e6, slideIn: settle, page: pk, redact: 'faint', size, head, org: o.org || '', title: o.title || '', lines: o.lines || [], highlight: hl ? [hl.line] : [], hlAt: hl ? hl.at : 99, hlStep: .2,
+    stamp: o.stamp || null, stampAt: o.stampAt ?? 99, stampX: o.stampX, stampY: o.stampY, stampScale: o.stampScale });
+  if (o.margin && t > o.margin.at) { const k = Math.min(1, (t - o.margin.at) / .5), P = S(pw - 50, 600); ctx.save(); ctx.translate(P[0], P[1]); ctx.rotate(r - .08); ctx.font = `700 ${Math.round(40 * pk)}px 'Segoe Print', cursive`; ctx.fillStyle = '#1c2a6a';
+    ctx.textAlign = 'right'; const s2 = o.margin.text, n = Math.ceil(s2.length * k); s2.split('\n').forEach((ln, i) => ctx.fillText(ln.slice(0, Math.max(0, n - i * 14)), 0, i * 40 * pk)); ctx.restore(); }
+  if (o.big && t > o.big.at - .05) { const k = Math.min(1, (t - o.big.at + .05) / .25), sc = .6 + .4 * (1 - Math.pow(1 - k, 3)) + .08 * Math.sin(Math.PI * k), P = S(pw / 2, lineY(o.big.line));
+    ctx.save(); ctx.translate(P[0], P[1]); ctx.rotate(r); ctx.scale(sc, sc); ctx.globalAlpha = Math.min(1, k * 2); ctx.font = `900 ${Math.round(o.big.size || 96)}px Bahnschrift, 'Arial Black', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = o.big.col || '#c8231f'; ctx.fillText(o.big.text, 0, 0, pw * pk * .9); ctx.restore(); }
+  // маркер в кисти (рука от правого нижнего края кадра): кончик идёт по строке вместе с подсветкой; до и после — подход и уход руки
+  if (hl) { ctx.font = `bold ${size}px ${NFx.type}`; const w = ctx.measureText(o.lines[hl.line].replace(/\[\[|\]\]/g, '')).width + 18, y = lineY(hl.line) - size * .3;
+    const hk = Math.max(0, Math.min(1, (t - hl.at) / .38)), u = hk * hk * (3 - 2 * hk), tip = S(62 + w * u, y), a = -2.35, L = 64 * 5, hand = [tip[0] - Math.cos(a) * L, tip[1] - Math.sin(a) * L];
+    const keys = [[hl.at - .45, [Wx + 200, Hx + 200]], [hl.at, hand], [hl.at + .38, hand], [hl.at + .85, [Wx + 260, Hx + 260]]], hh = ACTx.hand(t, keys);
+    const H2 = t < hl.at ? hh.to : t <= hl.at + .38 ? hand : hh.to;
+    if (t > hl.at - .45 && t < hl.at + .85 && H2) ACTx.insertArm(ctx, { sh: [Wx - 420, Hx + 260], hand: H2, k: 5, held: ACTx.held(ACTx.PROP.marker('#d8a020'), { abs: a, id: 'marker' }) }); }
+  ctx.restore(); }
+const E2 = x => 1 - Math.pow(1 - x, 3);
+
+// ---------- шаблон «телефон» в финале (ревью 1, S8): телефон в кисти (рука от нижнего края кадра), палец другой руки жмёт кнопку ----------
+// phoneShot(ctx, t, { screen(q, w, h), press: { at, u, v } — палец касается точки экрана (доли) в момент at, k — масштаб руки, bg — цвет фона })
+export function phoneShot(ctx, t, o = {}) { const k = o.k ?? 8.6, sway = Math.sin(t * 1.3) * 6, HP = [Wx / 2 - 30 + sway, Hx * .97];
+  const g = ctx.createRadialGradient(Wx * .5, Hx * .45, 50, Wx * .5, Hx * .5, Wx * .7); g.addColorStop(0, o.bg || '#2a2f3c'); g.addColorStop(1, '#0a0b10'); ctx.fillStyle = g; ctx.fillRect(0, 0, Wx, Hx);
+  const r = ACTx.insertArm(ctx, { sh: [Wx * .5 - 620, Hx + 760], hand: HP, k, held: ACTx.held((q, info) => { q.translate(32, 0); ACTx.PROP.phone(o.screen)(q, info); }, { abs: -Math.PI / 2, id: 'phone' }) });   // кисть держит нижний край телефона, экран открыт
+  const pw = 36 * k, ph = 74 * k, top = [HP[0], HP[1] - ph * 1.25];   // экран телефона: центр ≈ кисть − 0.32·h вверх; верх — ph·.82 над кистью
+  if (o.press) { const p = o.press, X = HP[0] - pw / 2 + pw * p.u, Y = HP[1] - 32 * k - ph * .32 - ph / 2 + ph * p.v, tap = ACTx.hand(t, [[p.at - .45, [Wx + 300, Y + 260]], [p.at - .06, [X + 18, Y - 70]], [p.at, [X + 6, Y - 6]], [p.at + .12, [X + 6, Y - 6]], [p.at + .4, [X + 60, Y - 80]], [p.at + .9, [Wx + 320, Y + 260]]]);
+    if (t > p.at - .45 && t < p.at + .9) ACTx.insertArm(ctx, { sh: [Wx + 380, Hx + 420], hand: tap.to, k: k * .92, grip: 'point', a: -2.3 }); }
+  return { hand: r.hand, top }; }
+
+// ---------- шаблон «карта» в финале (ревью 1, S8): карта ядра без собственного наезда + вещи на карте в той же проекции ----------
+// mapShot(ctx, t, { view, labels, pins, routes, push: [fx, fy, k] — наезд (lon/lat, кратность), draw(ctx, P) — вещи: P([lon, lat]) -> экран })
+export function mapShot(ctx, t, o = {}) { const P = mapProjX(Wx, Hx, o.view); const pk = o.push || null;
+  ctx.save(); if (pk && P) { const F = P([pk[0], pk[1]]), k = 1 + (pk[2] - 1) * (1 - Math.pow(1 - Math.min(1, t / (pk[3] || 3)), 2)); ctx.translate(Wx / 2, Hx / 2); ctx.scale(k, k); ctx.translate(-Wx / 2 - (F[0] - Wx / 2) * (1 - 1 / k), -Hx / 2 - (F[1] - Hx / 2) * (1 - 1 / k)); }
+  TPLx.map(ctx, t, { dur: 1e6, zoom: 1, view: o.view, labels: o.labels || [], pins: o.pins || [], routes: o.routes || [] });
+  if (o.draw && P) o.draw(ctx, P); ctx.restore(); }

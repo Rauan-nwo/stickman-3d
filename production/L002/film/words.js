@@ -24,3 +24,8 @@ export function mouth(sp, T, rest, seed = 0) {
   if (!sp || !speaking(sp, T)) return rest;
   const m = talkMouth(T, TALK, seed).mouth; return m === 'teeth' || m === 'teethOpen' ? 'open' : m;
 }
+// текущее время фильма (секунды) — ставит film_core перед каждым планом: рисовальщики без своего T (кубик Grok, персонажи-предметы)
+// берут рот по словам сами (S13: Grok не двигал ртом на своих репликах)
+export const NOW = { T: 0 };
+// раскрытие рта 0..1 для персонажа-предмета (Grok и т.п.): липфлап на словах sp, иначе 0
+export function talkK(sp, T = NOW.T, seed = 0) { if (!speaking(sp, T)) return 0; const m = talkMouth(T, TALK, seed).mouth; return m === 'open' || m === 'O' ? 1 : m === 'smile' || m === 'smileS' ? .45 : .2; }

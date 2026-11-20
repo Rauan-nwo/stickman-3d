@@ -6,6 +6,7 @@
 // Масштаб: горизонт ≈ y 480; рост фигуры ≈ 1.09·(y ступней − 480) -> fs = рост / 860 (ступни y 930 -> fs .57: герой ≈ половина кадра на общем).
 // Свет: тёплые лампы слева (бра, лампа на комоде, свеча) — noirShade([-1, -.4]).
 import { makeLoc, scene, onQuad, toS, glowSpot, W, H, clamp, lerp } from './kitA.js';
+import { quad } from '../act.js';
 import src from '../../assets/bg_anthropic_office.png';
 
 export const fsAt = y => 1.09 * (y - 480) / 860;
@@ -26,11 +27,12 @@ export const CFG = {
 };
 export const L = makeLoc(src, CFG), views = CFG.views;
 // экран на стене: draw(x, w, h) на его плоскости (360 × 260)
-export const tv = (ctx, v, draw, alpha = 1) => onQuad(ctx, v, CFG.tv, 360, 260, draw, alpha);
+// ревью 1 (S7, #126/#142): картинка натягивается на 4 угла экрана по перспективе (act.quad), за рамку не выходит
+export const tv = (ctx, v, draw, alpha = 1) => quad(ctx, v, CFG.tv, 360, 260, draw, alpha < 1 ? { alpha } : {});
 export const office = (ctx, v, t, T, o) => scene(ctx, L, v, t, T, o);
 // звонок телефона за стеклом: мигающий огонёк и волны (u — время с начала звонка)
 // звонок телефона за стеклом (u — время с начала звонка): ровный огонёк и расходящиеся звуковые дуги (без мигания яркости — правило «никакого мерцания»)
-export function rings(ctx, v, u) { if (u < 0) return; CFG.ring.forEach(([x, y], i) => { const q = u - i * .08; if (q < 0) return; const P = toS(v, [x, y]), r = 16 * v.k, on = Math.min(1, q / .15);
+export function rings(ctx, v, u, pts = CFG.ring) { if (u < 0) return; pts.forEach(([x, y], i) => { const q = u - i * .08; if (q < 0) return; const P = toS(v, [x, y]), r = 16 * v.k, on = Math.min(1, q / .15);
   glowSpot(ctx, P[0], P[1], r * 4, '255,240,170', .45 * on); ctx.save(); ctx.lineWidth = 3.5 * v.k; ctx.lineCap = 'round';
   for (let k = 0; k < 3; k++) { const ph = (q * 1.6 + k / 3) % 1; ctx.strokeStyle = `rgba(255,244,200,${.8 * on * (1 - ph)})`;
     for (const sd of [-1, 1]) { ctx.beginPath(); ctx.arc(P[0], P[1], r * (1.2 + ph * 2.6), sd > 0 ? -.6 : Math.PI - .6, sd > 0 ? .6 : Math.PI + .6); ctx.stroke(); } } ctx.restore(); }); }

@@ -32,12 +32,23 @@ function hair(x, S, VW, p, st) {
     path(x, [[-60, -112], [-20, -122, 30, -118]], 7, 'rgba(255,255,255,.35)');   // блик лысины
     return;
   }
+  // массовка (ревью раунда 1, S14: статисты не должны быть похожи на главных — у Маска, Альтмана, Дарио пробор/зачёс/кудри):
+  // 'afro' — пышная круглая шапка кудрей выше головы; 'buzz' — короткий ёжик по своду черепа; 'bald' — лысый с бликом
+  if (st.style === 'bald') { path(x, [[-70, -108], [-24, -126, 34, -122]], 9, 'rgba(255,255,255,.4)'); for (const sd of [-1, 1]) poly(x, [[sd * 134, -6], [sd * 140, -48, sd * 122, -70], [sd * 112, -40], [sd * 118, 10]], g(), ink, S.lw * .7); return; }
+  if (st.style === 'buzz') { const cap2 = [[-132, -40], [-140, -120, -70, -150], [0, -160, 70, -150], [140, -120, 132, -40], [118, -70, 80, -98], [o, -112, -80, -98], [-118, -70, -132, -40]];
+    capPath(x, cap2); x.fillStyle = g(); x.fill(); x.lineWidth = S.lw * .8; x.strokeStyle = ink; x.stroke(); x.save(); capPath(x, cap2); x.clip();
+    for (let i = 0; i < 40; i++) { const a = (i * 37) % 260 - 130, b = -150 + ((i * 53) % 60); x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(a, b, 3, 3); } x.restore(); return; }
+  if (st.style === 'afro') { if (isBack(VW)) { x.beginPath(); x.ellipse(0, -120, 205, 150, 0, 0, TAU); x.fillStyle = g(); x.fill(); x.lineWidth = S.lw; x.strokeStyle = ink; x.stroke(); return; }
+    x.save(); x.beginPath(); x.rect(-320, -420, 640, 340); x.clip();   // шапка кудрей выше лба (лицо открыто)
+    x.beginPath(); x.ellipse(o * .3, -132, 205, 140, 0, 0, TAU); x.fillStyle = g(); x.fill(); x.lineWidth = S.lw; x.strokeStyle = ink; x.stroke(); x.restore();
+    for (const sd of [-1, 1]) poly(x, [[sd * 150, -90], [sd * 172, -40, sd * 140, 8], [sd * 124, -40]], g(), ink, S.lw * .8);
+    x.save(); x.beginPath(); x.ellipse(o * .3, -132, 205, 140, 0, 0, TAU); x.clip(); for (let i = 0; i < 14; i++) { x.beginPath(); x.arc(-170 + i * 26, -200 + ((i * 41) % 70), 18, 0, TAU); x.lineWidth = 3.5; x.strokeStyle = 'rgba(0,0,0,.3)'; x.stroke(); } x.restore(); return; }
   if (st.style === 'bun' || st.style === 'pony') {                            // пучок/хвост за головой (со стороны затылка)
     const bx = isBack(VW) ? 0 : -f * 120 - (f ? 0 : 0), by = st.style === 'bun' ? -150 : -110;
     if (st.style === 'bun') { x.beginPath(); x.ellipse(isBack(VW) ? 0 : -f * 110, isBack(VW) ? -150 : -160, 58, 50, 0, 0, TAU); x.fillStyle = g(); x.fill(); x.lineWidth = S.lw; x.strokeStyle = ink; x.stroke(); }
     else poly(x, [[bx, by], [bx - f * 60 - 20, by + 60, bx - f * 40, by + 190], [bx - f * 10 + 20, by + 120, bx + 20, by + 10]], g(), ink, S.lw);
   }
-  if (isBack(VW)) { poly(x, [[-134, 70], [-160, -112, -80, -168], [0, -190, 80, -168], [160, -112, 134, 70], [0, 118, -134, 70]], g(), ink, S.lw); return; }   // затылок: волосы до шеи (иначе белая полоса читалась улыбкой)
+  if (isBack(VW)) { poly(x, [[-136, 92], [-162, -112, -80, -168], [0, -190, 80, -168], [162, -112, 136, 92], [0, 158, -136, 92]], g(), ink, S.lw); return; }   // затылок: волосы до шеи, низ головы закрыт (белый серп снизу читался улыбкой — ведущий, демо xAI)
   let cap;
   if (st.style === 'messy' || st.style === 'curly') {
     const j = st.style === 'curly' ? 16 : 22;
@@ -75,10 +86,10 @@ HATS.LB_editor = H({ style: 'fringeBald', light: '#e8e6e2', mid: '#b8b5b0', dark
 HATS.LB_home = H({ style: 'messy', light: '#8a6a48', mid: '#5c4128', dark: '#2e2014', gloss: .2 });
 HATS.LB_guest = H({ style: 'part', light: '#3c3a44', mid: '#16141a', dark: '#060508', gloss: .45 });
 HATS.LB_spokes = H({ style: 'part', light: '#4a4038', mid: '#2a221c', dark: '#100c0a' });
-HATS.LB_an1 = H({ style: 'curly', light: '#4a3a30', mid: '#241a14', dark: '#0e0a08', gloss: .15 });
+HATS.LB_an1 = H({ style: 'buzz', light: '#e0a066', mid: '#b0642e', dark: '#5e3016', gloss: .15 });   // ведущий (S14): не кудри, как у Дарио/Бэнкман-Фрида — рыжий ёжик
 HATS.LB_an2 = H({ style: 'pony', light: '#3a3036', mid: '#1a1418', dark: '#08060a' }, headset);
 HATS.LB_board = H({ style: 'bob', light: '#f2f2f4', mid: '#c4c6cc', dark: '#8a8c94', gloss: .5 });
-HATS.LB_aide1 = H({ style: 'part', light: '#7a5a3a', mid: '#4a3220', dark: '#20140c' });
+HATS.LB_aide1 = H({ style: 'buzz', light: '#d8d8dc', mid: '#a8a8b0', dark: '#6a6a72' });   // ведущий (S14): не пробор, как у Маска/Альтмана — седой ёжик
 HATS.LB_aide2 = H({ style: 'bun', light: '#f1d9a0', mid: '#cfae6c', dark: '#8c6d36', gloss: .45 });
 
 // ---------- одежда ----------
@@ -151,9 +162,9 @@ export const aide2 = () => make('aide2', 'LB_aide2', { hair: '#cfae6c', brow: '#
 //       light:[dx,dy] (noirShade), L/R: { k 0..1, to:[x,y] плейта } — кисть уходит от покоя к точке по дуге, handset: 'L'|'R' (+ handsetK) — трубка у уха,
 //       heldL/heldR: (ctx, P экран, s) — предмет в кисти (рисуется ПЕРЕД кистью-точкой: кисть перекрывает его край), shadow: true — контактная тень,
 //       mouth: принудительный рот, blinkOff, only: 'base'|'front' }
-import { act, blinkAt, shoulder, restHand, arcHand, noirShade, clamp } from 'engine';
+import { act, blinkAt, shoulder, restHand, arcHand, noirShade, clamp, elbowIK } from 'engine';
 import { toS, fig, loc, toPlate, contact } from './staging/common.js';
-import { mouth as mouthOf } from './words.js';   // рот по словам L002 (animatic/words.json)
+import { mouth as mouthOf, talkK, NOW } from './words.js';   // рот по словам L002 (animatic/words.json)
 // трубка у уха (копия production/L001/film/staging/desk.js handsetAt — без импорта локации L001 с её плейтами)
 export function handsetAt(x, S, side, ink = '#141014') {
   const h = S.head, cx = side * (h.rx * .98), cy = h.y + 30;
@@ -168,6 +179,17 @@ export function bodyPt(S, p, q) { let [x, y] = q; const hy = S.rig.hipY, lean = 
 const shadeCache = new Map();
 // герой не оставляет за собой трансформ/состояние канваса (вид со спины сдвигал трансформ — всё, что рисовалось после, уезжало)
 export function person(ctx, v, t, T, o) { ctx.save(); try { return personRaw(ctx, v, t, T, o); } finally { ctx.restore(); } }
+// кто говорит голосом героя (words.json): sp по рисунку героя, если постановка не задала sp (sp: '' — немой). Ревью раунда 1, S5: у Даниэлы
+// рот не открывался ни на одной реплике — в постановке не было sp. Роли с двумя голосами (ENGINEER / ENGINEER 2) — по имени рисунка.
+export const SP_OF = { musk: 'MUSK', dario: 'DARIO', daniela: 'DANIELA', altman: 'ALTMAN', sbf: 'SBF', sbfPrison: 'SBF', jensen: 'JENSEN', trader: 'TRADER',
+  reporter: 'REPORTER', student: 'STUDENT', user: 'USER', worker: 'WORKER', foreman: 'FOREMAN', coach: 'COACH', boxer: 'BOXER', boxerTag: 'BOXER', assistant: 'ASSISTANT',
+  inmate: 'INMATE', buyer: 'BUYER', lawyer: 'LAWYER', suitLawyer: 'LAWYER', clerk: 'CLERK', clerkFtx: 'CLERK', clerkFtxB: 'CLERK', customer: 'CUSTOMER', neighbor: 'NEIGHBOR',
+  neighbor2: 'NEIGHBOR 2', guard: 'GUARD', usher: 'USHER', accountant: 'ACCOUNTANT', accountant2: 'ACCOUNTANT 2', staffer: 'STAFFER', staffer2: 'STAFFER 2',
+  amazonBanker: 'AMAZON BANKER', googleBanker: 'GOOGLE BANKER', interviewer: 'INTERVIEWER', boardMember: 'BOARD MEMBER', engineer: 'ENGINEER', engineer2: 'ENGINEER 2' };
+const TALKY = new Set(['talk']);             // эмоции, у которых рот «говорит» сам (липфлап движка) — без своих слов рот закрыт
+const G_ = typeof window !== 'undefined' ? window : globalThis;
+// точку экрана -> итоговый кадр (для телеметрии QA при transform ядра)
+const scrPt = (ctx, P) => { const m = ctx.getTransform(); return [m.a * P[0] + m.c * P[1] + m.e, m.b * P[0] + m.d * P[1] + m.f]; };
 function personRaw(ctx, v, t, T, o) {
   const C = o.C, S = C.spec, pin = o.pin || 'feet', seed = o.seed ?? 3;
   const key = (o.light || [-1, -.5]).join(','); if (!shadeCache.has(key)) shadeCache.set(key, noirShade(o.light || [-1, -.5], { warm: o.warm || '#ffc47a' })); S.shade = shadeCache.get(key);
@@ -176,30 +198,51 @@ function personRaw(ctx, v, t, T, o) {
   Object.assign(p, { blink: o.blinkOff ? 0 : blinkAt(t + seed * .7, seed), view: o.view || 'threeQuarter', facing: o.facing ?? 1, stance: o.stance || (pin === 'seat' ? 'sitR' : 'stand'), look: o.look || p.look || [0, 0] });
   p.bob = (p.bob || 0) * .3; p.sq = (p.sq || 0) * .3; p.lean = (p.lean || 0) * .35 + (o.lean || 0); p.tilt = (p.tilt || 0) * .5 + (o.tilt || 0);
   if (o.turn) p.turn = o.turn;
-  if (o.pose) Object.assign(p, o.pose);   // поправки позы (dy — сдвиг фигуры: садится и т.п.)
-  p.mouth = o.mouth || (o.laugh ? p.mouth : mouthOf(o.sp, T, o.rest || (p.mouth === 'O' ? 'O' : p.mouth), seed));
+  if (o.pose) Object.assign(p, o.pose);   // поправки позы (dy — сдвиг фигуры: садится и т.п.; legs — ноги ходьбы act.walk; legs: [] — ноги скрыты)
+  const sp = o.sp !== undefined ? o.sp : SP_OF[S.name] || '';
+  // рот: на своих словах — липфлап; без слов — рот покоя героя (а не «говорящий» рот эмоции talk: у слушающего рот был открыт, S5)
+  const restM = o.rest || (TALKY.has(p.name) ? S.face.restMouth || 'flat' : p.mouth === 'O' ? 'O' : p.mouth);
+  p.mouth = o.mouth || (o.laugh ? p.mouth : mouthOf(sp, T, restM, seed));
   if (o.eyes) p.eyes = o.eyes; if (o.brows) p.brows = o.brows;
+  // кисти: цель (фигура до корпуса) -> не дальше длины руки от плеча (иначе предмет в кисти отрывался от нарисованной кисти: R4 микрофон)
+  const L = S.rig.armL * .985, req = {};
+  const reach = (side, q) => { const sh = shoulder(S, side), d = Math.hypot(q[0] - sh[0], q[1] - sh[1]); return d > L ? [sh[0] + (q[0] - sh[0]) * L / d, sh[1] + (q[1] - sh[1]) * L / d] : q; };
   const hand = (side, m) => {
-    const rest = restHand(S, side), sh = shoulder(S, side);
+    const rest = restHand(S, side), sh = shoulder(S, side), sw = o.swing && o.swing[side < 0 ? 0 : 1];
     if (o.handset === (side < 0 ? 'L' : 'R')) { const k = clamp(o.handsetK ?? 1); return arcHand(sh, rest, [side * S.head.rx * .95 + side * 18, S.head.y + 70], k); }
-    if (!m || !(m.k > .001)) return m && m.rest ? m.rest : rest;
-    const to = m.fig || loc(S, p, o.at, o.fs, m.to, pin);
-    return arcHand(sh, m.rest || rest, to, m.k);
+    if (!m || !(m.k > .001)) return m && m.rest ? m.rest : sw || rest;
+    const to = m.fig || loc(S, p, o.at, o.fs, m.to, pin), r = arcHand(sh, m.rest || sw || rest, to, m.k); req[side] = r;   // QA: текущая цель на дуге
+    return r;
   };
-  const hl = hand(-1, o.L), hr = hand(1, o.R);
-  p.arms = [{ to: hl, w: 11 }, { to: hr, w: 11 }];
+  const hl = reach(-1, hand(-1, o.L)), hr = reach(1, hand(1, o.R));
+  const el = elbowIK(shoulder(S, -1), hl, S.rig.armL, -1).e, er = elbowIK(shoulder(S, 1), hr, S.rig.armL, 1).e;
+  p.arms = [o.hideArm === 'L' ? null : { to: hl, w: 11 }, o.hideArm === 'R' ? null : { to: hr, w: 11 }];
+  const sP = q => toS(v, toPlate(S, o.at, o.fs, bodyPt(S, p, q), pin));
+  const s0 = o.fs * v.k;
+  if (o.before) o.before(ctx, { s: s0, seatS: toS(v, o.at), p });
   if (o.shadow && o.only !== 'front') { const F = toS(v, pin === 'feet' ? o.at : [o.at[0] + (p.facing || 1) * 140 * o.fs, o.at[1] + 300 * o.fs]), s = o.fs * v.k; contact(ctx, F[0], F[1] + 3 * s, (o.shadowW || 150) * s, 22 * s, .55, -(o.light || [-1])[0] * .3); }
   if (o.only !== 'front') fig(ctx, C, p, v, o.at, o.fs, pin, { only: 'base' });
-  const sP = q => toS(v, toPlate(S, o.at, o.fs, bodyPt(S, p, q), pin));
-  const out = { p, hl: sP(hl), hr: sP(hr), s: o.fs * v.k, head: sP([S.head.x || 0, S.head.y]) };
+  const HL = sP(hl), HR = sP(hr), EL = sP(el), ER = sP(er);
+  const out = { p, hl: HL, hr: HR, el: EL, er: ER, s: s0, head: sP([S.head.x || 0, S.head.y]), seatS: toS(v, o.at),
+    sh: [sP(shoulder(S, -1)), sP(shoulder(S, 1))], aL: Math.atan2(HL[1] - EL[1], HL[0] - EL[0]), aR: Math.atan2(HR[1] - ER[1], HR[0] - ER[0]),
+    reachL: !req[-1] || Math.hypot(req[-1][0] - hl[0], req[-1][1] - hl[1]) < 2, reachR: !req[1] || Math.hypot(req[1][0] - hr[0], req[1][1] - hr[1]) < 2 };
+  const PEO = (G_.__PEOPLE ||= []); if (PEO.length > 64) PEO.splice(0, 32);
+  PEO.push({ n: G_.__CURN || 0, name: S.name, head: scrPt(ctx, out.head), r: 134 * out.s });   // кто где в кадре (подпись нижней трети — под своим героем)
+  if (G_.__TLON) { const s = out.s, hd = out.head, F = toS(v, pin === 'feet' ? o.at : [o.at[0], o.at[1] + 300 * o.fs]), H0 = scrPt(ctx, hd);
+    (G_.__TL ||= []).push({ k: 'p', n: G_.__CURN || 0, name: S.name, sp, view: p.view, facing: p.facing, head: H0, r: Math.abs(scrPt(ctx, [hd[0] + 134 * s, hd[1]])[0] - H0[0]),
+      feet: scrPt(ctx, F), hl: scrPt(ctx, HL), hr: scrPt(ctx, HR), reqL: req[-1] ? scrPt(ctx, sP(req[-1])) : null, reqR: req[1] ? scrPt(ctx, sP(req[1])) : null,
+      heldL: !!o.heldL, heldR: !!o.heldR, pin, walk: !!o.swing, mouth: p.mouth, speaking: !!sp && p.mouth !== restM }); }
   if (o.only === 'base') return out;
   if (o.under) o.under(ctx, out);
   fig(ctx, C, p, v, o.at, o.fs, pin, { only: 'front' });
   if (o.handset) { const side = o.handset === 'L' ? -1 : 1, P0 = toS(v, toPlate(S, o.at, o.fs, [0, 0], pin)), P1 = toS(v, toPlate(S, o.at, o.fs, [1, 0], pin)), sc = P1[0] - P0[0];
     if ((o.handsetK ?? 1) > .55) { ctx.save(); ctx.translate(P0[0], P0[1]); ctx.scale(sc, sc); const q = S.pins[pin]; ctx.translate(-q[0], -q[1]); ctx.translate(0, S.rig.hipY); ctx.rotate(p.lean || 0); ctx.translate(0, -S.rig.hipY); handsetAt(ctx, S, side, S.colors.ink); ctx.restore();
       const hp = side < 0 ? out.hl : out.hr; ctx.fillStyle = S.colors.ink; ctx.beginPath(); ctx.arc(hp[0], hp[1], 12 * out.s, 0, Math.PI * 2); ctx.fill(); } }
-  if (o.heldL) { o.heldL(ctx, out.hl, out.s); ctx.fillStyle = S.colors.ink; ctx.beginPath(); ctx.arc(out.hl[0], out.hl[1], 12 * out.s, 0, Math.PI * 2); ctx.fill(); }
-  if (o.heldR) { o.heldR(ctx, out.hr, out.s); ctx.fillStyle = S.colors.ink; ctx.beginPath(); ctx.arc(out.hr[0], out.hr[1], 12 * out.s, 0, Math.PI * 2); ctx.fill(); }
+  // предмет в кисти: рисуется в точке НАРИСОВАННОЙ кисти (после ограничения длиной руки), кисть-точка — поверх (перед предметом).
+  // 4-й аргумент — угол предплечья и т.п. (act.held() поворачивает предмет вместе с предплечьем; старые heldX его не читают)
+  if (o.heldL) { o.heldL(ctx, out.hl, out.s, { a: out.aL, e: out.el, side: -1, s: out.s, reach: out.reachL }); ctx.fillStyle = S.colors.ink; ctx.beginPath(); ctx.arc(out.hl[0], out.hl[1], 12 * out.s, 0, Math.PI * 2); ctx.fill(); }
+  if (o.heldR) { o.heldR(ctx, out.hr, out.s, { a: out.aR, e: out.er, side: 1, s: out.s, reach: out.reachR }); ctx.fillStyle = S.colors.ink; ctx.beginPath(); ctx.arc(out.hr[0], out.hr[1], 12 * out.s, 0, Math.PI * 2); ctx.fill(); }
+  if (o.after) o.after(ctx, out);
   return out;
 }
 // агенты у двери (гл. 9): те же люди, что в машине (agent1/agent2 из chars.js — стрижки инспектора и гида), но без наушников
@@ -228,6 +271,11 @@ function beard(x, S, VW, p) { if (isBack(VW)) return; const o = offOf(VW, p), h 
   x.beginPath(); x.moveTo(-34 + o, 40); x.quadraticCurveTo(-14 + o, 28, o, 34); x.quadraticCurveTo(14 + o, 28, 34 + o, 40); x.quadraticCurveTo(o, 44, -34 + o, 40); x.closePath();   // усы над ртом
   x.fillStyle = '#5e4128'; x.fill(); x.lineWidth = 2.5; x.strokeStyle = 'rgba(40,24,14,.6)'; x.stroke(); }
 const both = (...fns) => (x, S, VW, p) => fns.forEach(f => f(x, S, VW, p));
+// круглые очки (массовка: репортёр и т.п.)
+function roundGlasses(x, S, VW, p) { if (isBack(VW)) return; const ink = S.colors.ink, comp = VW ? (VW.view === 'side' ? .6 : .86) : 1, o = offOf(VW, p);
+  const ecx = (S.face.eyes[0].x + S.face.eyes[1].x) / 2, E2 = S.face.eyes.map(e => [(e.x - ecx) * comp + ecx + o, e.y + 2]);
+  for (const [ex, ey] of E2) { x.beginPath(); x.arc(ex, ey, 30, 0, TAU); x.fillStyle = 'rgba(175,205,225,.16)'; x.fill(); x.lineWidth = 5.5; x.strokeStyle = ink; x.stroke(); }
+  path(x, [[E2[0][0] + 30, E2[0][1] - 4], [(E2[0][0] + E2[1][0]) / 2, E2[0][1] - 12, E2[1][0] - 30, E2[1][1] - 4]], 4.5, ink); }
 HATS.LB_j93 = H({ style: 'part', light: '#3c3a44', mid: '#16141a', dark: '#060508', gloss: .4 }, rectGlasses);
 HATS.LB_teen = H({ style: 'messy', light: '#3a3640', mid: '#1a181e', dark: '#0a090c', gloss: .25 });
 HATS.LB_chris = H({ style: 'part', light: '#7a5434', mid: '#4a3220', dark: '#20140c' }, both(beard, rectGlasses));
@@ -340,25 +388,40 @@ export const sbfPrison = () => { const c = make('sbfPrison', 'L2_sbf', { hair: '
 export const altman = () => make('altman', 'L2_altman', { hair: '#6e5638', eye: 'dot', mouth: 'flat', body: ['#9a9aa2', '#6e6e76', '#3a3a42'], inside: knit('#8a8a92') });
 
 // Grok — персонаж-кубик (свои координаты: центр (0,0), сторона ≈ 2·s). expr: 'grin' | 'worried' | 'smug'; talk 0..1 — рот
-export function grokDraw(x, s = 100, { expr = 'grin', t = 0, talk = 0, look = [0, 0] } = {}) {
+// (не задан — сам по словам GROK из words.json: talkK, NOW.T — время фильма); wink 0..1 — подмигивает правой линзой: оправа остаётся,
+// линза прикрывается «веком» сверху (не чёрная заплатка, S13); squint 0..1 — щурится обеими
+// glassesDy (0..1): очки-«глаза» съезжают вниз по грани (1 — почти до рта) с лёгким перекосом; над ними открываются маленькие глаза кубика
+export function grokDraw(x, s = 100, { expr = 'grin', t = 0, talk, look = [0, 0], wink = 0, squint = 0, T, glassesDy = 0 } = {}) {
+  if (talk == null) talk = talkK('GROK', T ?? NOW.T, 7);
   const ink = '#0c0c10', bob = Math.sin(t * 2.2) * s * .03;
   x.save(); x.translate(0, bob); x.lineJoin = 'round';
   poly(x, [[-s, -s], [-s * .62, -s * 1.32], [s * 1.38, -s * 1.32], [s, -s]], '#3a3a44', ink, s * .06);
   poly(x, [[s, -s], [s * 1.38, -s * 1.32], [s * 1.38, s * .68], [s, s]], '#1a1a20', ink, s * .06);
   x.beginPath(); x.roundRect(-s, -s, s * 2, s * 2, s * .12); x.fillStyle = lgrad(x, -s, -s, s, s, [[0, '#2c2c34'], [1, '#0e0e12']]); x.fill(); x.lineWidth = s * .06; x.strokeStyle = ink; x.stroke();
   path(x, [[-s * .8, -s * .7], [-s * .3, -s * .9]], s * .07, 'rgba(255,255,255,.18)');
-  const lx = look[0] * s * .12, ly = look[1] * s * .08;
+  const lx = look[0] * s * .12, ly = look[1] * s * .08, gd = clamp(glassesDy);
+  if (gd > 0) {                                                                                         // глаза под очками (видны, когда очки съехали)
+    for (const sd of [-1, 1]) { x.beginPath(); x.ellipse(sd * s * .42 + lx, -s * .22 + ly, s * .07, s * .09, 0, 0, TAU); x.fillStyle = '#e8f0ff'; x.fill();
+      x.beginPath(); x.arc(sd * s * .42 + lx, -s * .2 + ly, s * .035, 0, TAU); x.fillStyle = '#060608'; x.fill(); }
+    x.save(); x.translate(0, gd * s * .42); x.rotate(gd * .07);
+  }
   for (const sd of [-1, 1]) {
-    x.beginPath(); x.roundRect(sd * s * .42 - s * .3 + lx, -s * .38 + ly, s * .6, s * .32, [s * .06, s * .06, s * .16, s * .16]); x.fillStyle = '#060608'; x.fill(); x.lineWidth = s * .05; x.strokeStyle = '#d9d2c0'; x.stroke();
-    path(x, [[sd * s * .42 - s * .18 + lx, -s * .3 + ly], [sd * s * .42 - s * .06 + lx, -s * .36 + ly]], s * .05, 'rgba(255,255,255,.55)');
+    const L0 = sd * s * .42 - s * .3 + lx, T0 = -s * .38 + ly, lw = s * .6, lh = s * .32, lid = clamp(Math.max(sd > 0 ? wink : 0, squint * .55));
+    x.beginPath(); x.roundRect(L0, T0, lw, lh, [s * .06, s * .06, s * .16, s * .16]); x.fillStyle = '#060608'; x.fill();
+    if (lid > 0) { x.save(); x.clip(); x.fillStyle = '#2a2a32'; x.fillRect(L0, T0, lw, lh * lid);                                     // веко за стеклом (цвет «кожи» кубика)
+      x.beginPath(); x.moveTo(L0 + lw * .12, T0 + lh * lid); x.quadraticCurveTo(L0 + lw / 2, T0 + lh * lid + lh * .22 * lid, L0 + lw * .88, T0 + lh * lid); x.lineWidth = s * .045; x.strokeStyle = '#d9d2c0'; x.stroke(); x.restore(); }
+    x.beginPath(); x.roundRect(L0, T0, lw, lh, [s * .06, s * .06, s * .16, s * .16]); x.lineWidth = s * .05; x.strokeStyle = '#d9d2c0'; x.stroke();   // оправа поверх — очки остаются очками
+    if (lid < .6) path(x, [[sd * s * .42 - s * .18 + lx, -s * .3 + ly], [sd * s * .42 - s * .06 + lx, -s * .36 + ly]], s * .05, 'rgba(255,255,255,.55)');
   }
   path(x, [[-s * .12 + lx, -s * .24 + ly], [s * .12 + lx, -s * .24 + ly]], s * .05, '#d9d2c0');
+  if (gd > 0) x.restore();
   const glow = '#e8f0ff', o = talk * s * .14; x.lineCap = 'round';
-  if (expr === 'worried') path(x, [[-s * .4, s * .5], [0, s * .36], [s * .4, s * .5]], s * .09, glow);
-  else if (expr === 'smug') path(x, [[-s * .36, s * .38], [s * .1, s * .46, s * .46, s * .26]], s * .09, glow);
-  else { x.beginPath(); x.moveTo(-s * .5, s * .3); x.quadraticCurveTo(-s * .05, s * .62 + o, s * .52, s * .22); x.quadraticCurveTo(s * .05, s * .44 + o * .5, -s * .5, s * .3); x.closePath(); x.fillStyle = glow; x.fill(); }
+  if (expr === 'worried') { path(x, [[-s * .4, s * .5], [0, s * .36], [s * .4, s * .5]], s * .09, glow); if (talk > .05) { x.beginPath(); x.ellipse(0, s * .5, s * .14, s * .1 * talk, 0, 0, TAU); x.fillStyle = glow; x.fill(); } }
+  else if (expr === 'smug') { path(x, [[-s * .36, s * .38], [s * .1, s * .46, s * .46, s * .26]], s * .09, glow); if (talk > .05) { x.beginPath(); x.ellipse(s * .05, s * .44, s * .16, s * .1 * talk, -.15, 0, TAU); x.fillStyle = glow; x.fill(); } }
+  else { x.beginPath(); x.moveTo(-s * .5, s * .3); x.quadraticCurveTo(-s * .05, s * .62 + o * 2.2, s * .52, s * .22); x.quadraticCurveTo(s * .05, s * .44 + o * .3, -s * .5, s * .3); x.closePath(); x.fillStyle = glow; x.fill();
+    if (talk > .05) { x.beginPath(); x.moveTo(-s * .38, s * .33); x.quadraticCurveTo(0, s * .46 + o * .9, s * .4, s * .27); x.lineWidth = s * .035; x.strokeStyle = '#3a4a6a'; x.stroke(); } }   // рот открыт: тёмная щель
   x.restore();
 }
 
 // для массовки L002 (film/chars.js): каркас и одежда — те же помощники, что у героев выше
-export { make, suit, tee, blazerTee, knit, shirtTie, polo, H as hairHat };
+export { make, suit, tee, blazerTee, knit, shirtTie, polo, H as hairHat, roundGlasses, beard, rectGlasses, both };

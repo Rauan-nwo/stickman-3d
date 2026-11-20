@@ -35,6 +35,11 @@ export function blackCard(ctx, t, o = {}) {
     const ly = y + (i - (lines.length - 1) / 2) * size * lh, k = n - used;
     const ink = writeLine(ctx, ln, x, ly + Math.sin(t * .9 + i) * 1.5, k, { align: 'center', fill: color, glow: 'rgba(255,214,150,.18)' });
     if (underline) { const j = ln.indexOf(underline); if (j >= 0) { const a = ctx.measureText(ln.slice(0, j)).width, b = ctx.measureText(ln.slice(0, j + underline.length)).width; uPos = [ink.x0 + a, ink.x0 + b, ly + size * .48]; } }
+    // red (L002): { word, at } — слово перекрашивается в красный на своём слове (поверх написанного, со свечением)
+    if (o.red && t >= o.red.at) { const j = ln.indexOf(o.red.word); if (j >= 0 && k >= j + o.red.word.length) {
+      const rk = E.outCubic(clamp((t - o.red.at) / .25)), a = ctx.measureText(ln.slice(0, j)).width;
+      ctx.save(); ctx.textAlign = 'left'; ctx.globalAlpha = rk; ctx.shadowColor = `rgba(${NOIR.redRGB},.9)`; ctx.shadowBlur = 24 * rk; ctx.fillStyle = NOIR.redHi;
+      ctx.fillText(o.red.word, ink.x0 + a, ly + Math.sin(t * .9 + i) * 1.5); ctx.restore(); } }
     used += ln.length + 1;
   });
   // событие: красный маркер под словом, когда фраза дописана
@@ -72,13 +77,18 @@ export function chapterTitle(ctx, t, o = {}) {
   const [c, x] = scratch('chapter', W, H);
   x.font = `600 ${size}px ${font}`; x.textBaseline = 'middle'; x.letterSpacing = '4px';
   const tw = x.measureText(title).width; let px = W / 2 - tw / 2;
+  // L002: ghost — доля непрозрачности букв (полупрозрачные, «призрак»: без тени, контур тоньше, медленно дышат и плывут);
+  //       redAt — буквы краснеют по очереди слева направо с этого времени
+  const ghost = o.ghost ?? 0;
   for (let i = 0; i < title.length; i++) {
     const ch = title[i], cw = x.measureText(ch).width, k = E.outCubic(clamp((tt - at - .45 - i * .045) / .5));
     if (k > 0) {
-      x.globalAlpha = k; const yy = cy + 34 * (1 - k);
-      x.fillStyle = 'rgba(20,32,70,.9)'; x.fillText(ch, px + 6, yy + 7);                          // cel-тень
-      x.lineJoin = 'round'; x.lineWidth = 8; x.strokeStyle = NOIR.ink; x.strokeText(ch, px, yy);
-      x.fillStyle = NOIR.cream; x.fillText(ch, px, yy);
+      x.globalAlpha = k; let yy = cy + 34 * (1 - k);
+      if (ghost) { yy += Math.sin(t * 1.6 + i * .7) * 6; x.globalAlpha = k * ghost * (.85 + .15 * Math.sin(t * 2.1 + i * 1.3)); }
+      if (!ghost) { x.fillStyle = 'rgba(20,32,70,.9)'; x.fillText(ch, px + 6, yy + 7); }       // cel-тень
+      x.lineJoin = 'round'; x.lineWidth = ghost ? 4 : 8; x.strokeStyle = NOIR.ink; x.strokeText(ch, px, yy);
+      const rk = o.redAt != null ? E.outCubic(clamp((t - o.redAt - i * .05) / .25)) : 0;
+      x.fillStyle = rk > 0 ? `rgb(${Math.round(lerp(241, 214, rk))},${Math.round(lerp(230, 48, rk))},${Math.round(lerp(204, 40, rk))})` : ghost ? '#dfe8f2' : NOIR.cream; x.fillText(ch, px, yy);
     }
     px += cw;                                                                    // measureText уже включает letterSpacing
   }
@@ -91,9 +101,33 @@ export function chapterTitle(ctx, t, o = {}) {
     x.globalCompositeOperation = 'source-atop'; x.fillStyle = g; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over';
   }
   ctx.drawImage(c, 0, 0);
+  if (o.doors) doorsShut(ctx, W, H, t, o.doors.at ?? dur * .6, cy, size, tw);   // L002: две двери по бокам титра захлопываются
   // тонкая линейка под названием дорисовывается после букв
   const uk = E.inOutCubic(clamp((tt - at - .45 - title.length * .045) / .6));
   if (uk > 0) { ctx.strokeStyle = 'rgba(242,169,78,.6)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(W / 2 - tw * .3 * uk, cy + size * .62); ctx.lineTo(W / 2 + tw * .3 * uk, cy + size * .62); ctx.stroke(); }
   ctx.restore();
   vignette(ctx, W, H, .7); grain(ctx, W, H, t, .09);
+}
+
+// L002: две двери по бокам названия: открыты наружу (видны ребром), в at захлопываются к проёму — удар с отскоком, щель света гаснет
+function doorsShut(ctx, W, H, t, at, cy, size, tw) {
+  const dw = 250, dh = 560, gap = tw / 2 + 70, y0 = cy - dh * .55;
+  for (const sd of [-1, 1]) {
+    const hx = W / 2 + sd * (gap + dw);                                   // петли — снаружи, створка закрывается к названию
+    const u = clamp((t - (at - .32)) / .32), k = u >= 1 ? 1 + .06 * Math.exp(-(t - at) * 18) * Math.cos((t - at) * 60) : E.inCubic(u);
+    const open = lerp(.12, 1, clamp(k));                                   // видимая ширина створки (косинус поворота)
+    ctx.save();
+    // проём: тёмная коробка с полосой тёплого света из-за двери
+    ctx.fillStyle = '#07060b'; ctx.fillRect(Math.min(hx, hx - sd * dw), y0, dw, dh);
+    const lit = 1 - clamp(k);
+    if (lit > 0) { ctx.fillStyle = `rgba(255,200,120,${(.35 * lit).toFixed(3)})`; ctx.fillRect(Math.min(hx, hx - sd * dw), y0, dw, dh); }
+    ctx.lineWidth = 8; ctx.strokeStyle = '#3a2416'; ctx.strokeRect(Math.min(hx, hx - sd * dw) - 6, y0 - 6, dw + 12, dh + 6);
+    // створка: доска с филёнками, ширина по повороту, тень на кромке
+    const w = dw * Math.min(1, open), x0 = sd > 0 ? hx - w : hx;
+    const g = ctx.createLinearGradient(x0, 0, x0 + w, 0); g.addColorStop(0, '#4a2e1c'); g.addColorStop(1, '#2e1b10'); ctx.fillStyle = g; ctx.fillRect(x0, y0, w, dh);
+    ctx.lineWidth = 4; ctx.strokeStyle = NOIR.ink; ctx.strokeRect(x0, y0, w, dh);
+    if (w > 40) { ctx.strokeStyle = 'rgba(0,0,0,.45)'; ctx.lineWidth = 3; ctx.strokeRect(x0 + w * .16, y0 + dh * .08, w * .68, dh * .36); ctx.strokeRect(x0 + w * .16, y0 + dh * .52, w * .68, dh * .4);
+      ctx.fillStyle = '#d4a548'; ctx.beginPath(); ctx.arc(sd > 0 ? x0 + w * .14 : x0 + w * .86, y0 + dh * .5, 9, 0, 6.283); ctx.fill(); }
+    ctx.restore();
+  }
 }

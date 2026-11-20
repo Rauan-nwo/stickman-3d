@@ -4,11 +4,19 @@
 // доски, сплиты, карты, посты X, телефон, весы, график, календарь, подписи) — настоящие, из engine/src/templates.
 // Убрано всё специфичное для L001 (путь коробки, ночь 1997, дождь Сингапура, PROP_AT, 3D-клипы и шутки L001).
 // Хуки HK (как в L001, по умолчанию пусто = аниматик): HK.final, HK.plate(s), HK.over(s), HK.noAmbient(s), HK.flash(s), HK.skipProp(s, q).
+// Финал (ревью раунда 1, ведущий 2026-11-20; без HK.final аниматик рисуется как раньше):
+//   HK.splitPane(ctx, s, pane, i, t, d) -> true — окно сплита нарисовано настоящим героем (иначе — заглушка, флаг 'split');
+//   HK.boardItem(s, item, t) -> item — фото доски с лицом героя (item.who); HK.lowerAt(s, name, t) -> { x, point } — подпись под своим героем;
+//   HK.lamp(s) -> true — лампу ставит постановка (иначе ядро темнит плавно и ставит флаг 'lamp').
+// Заглушки ядра в финале не рисуются (фигурки-таблички, 3D-метки) или помечаются: window.__TL (QA, film/probe.mjs) получает { k: 's', kind, text }.
 // Параметры (--set): debug=0 — без отладочной полосы; f0, f1 — диапазон кадров (рендер кусками); sheet=1 — подписи для листов.
 // Перед сборкой: pwsh prep_assets.ps1 (JPG-плейты в tmp/).
 import { templates as T } from 'engine';
 import timing from './timing.json';
-import { NUMBERS, MAPS, BOARDS, DOCS, LOWER, YEAR, SPLITS, TRANS, XPOSTS, PHONES, SCALES, CHARTS, YEARS, ev as evT } from './conf.js';
+import { NUMBERS, MAPS, BOARDS, DOCS, LOWER, YEAR, YEAR_AT, SPLITS, TRANS, XPOSTS, PHONES, SCALES, CHARTS, YEARS, FIN, ev as evT, wt as wtT } from './conf.js';
+// финал (ревью 1, шаблоны ядра): аватар поста X — нарисованная голова Маска (тот же рисунок, что у героя в кадре); в аниматике не вызывается
+import { person, musk as muskC } from '../film/chars_L2.js';
+import { portrait, V1 } from '../film/act.js';
 import p_bg_altman_window from './tmp/bg_altman_window.jpg';
 import p_bg_anthropic_2021_tiny from './tmp/bg_anthropic_2021_tiny.jpg';
 import p_bg_anthropic_office from './tmp/bg_anthropic_office.jpg';
@@ -138,6 +146,7 @@ export { FPS, W, H, timing, sizeOf, camOf, ZOOM, SPOTS, LOCP, speakerOf, nameOf,
 const partTime = (s, q, fb) => { const parts = s.event.split(/;\s*/); const p = parts.findIndex(x => x.includes(q)); return p < 0 ? fb : evT(s, p, fb); };
 
 export function animatic(stage, opt, HK = {}) {
+  FIN.on = !!HK.final;                                    // conf.js: данные шаблонов в финале (в аниматике — как были)
   const debug = opt.debug !== '0' && opt.debug !== 'false';
   const I = {}; for (const k in URLS) I[k] = img(URLS[k]);
   const blurred = {};
@@ -158,7 +167,12 @@ export function animatic(stage, opt, HK = {}) {
   }
   const toScreen = (v, p) => [(p[0] * W - v.l) * v.Z, (p[1] * H - v.tp) * v.Z];
   const LBL = [];
+  let CUR_S = null;
+  // заглушка ядра в финале: флаг для QA (film/probe.mjs -> qa.py motion), в кадре не рисуется (кроме вещей-событий prop — они рисуются)
+  function stub(kind, s, text = '') { if (!HK.final) return; const r = { k: 's', n: (s || CUR_S || {}).n || 0, kind, text: String(text).slice(0, 80) };
+    if (window.__TLON) (window.__TL ||= []).push(r); }
   function figure(ctx, x, y, h, label, speaking) {         // полупрозрачный силуэт с табличкой
+    if (HK.final) { stub('figure', null, label); return; }
     if (h <= 0) return; h = Math.min(h, 560); ctx.save();
     const r = h * .14; ctx.globalAlpha = .55; ctx.fillStyle = '#0a0c14'; ctx.strokeStyle = speaking ? '#ffd48a' : '#f1e6cc'; ctx.lineWidth = Math.max(2, h / 90);
     ctx.beginPath(); ctx.arc(x, y - h * .36, r, 0, 6.283); ctx.fill(); ctx.stroke();
@@ -172,7 +186,7 @@ export function animatic(stage, opt, HK = {}) {
     ctx.fillStyle = speaking ? '#ffd48a' : '#f1e6cc'; ctx.fillText(txt, lx, ly + 1); ctx.restore();
   }
   function tag3d(ctx, text) {
-    if (HK.final) return;
+    if (HK.final) { if (/^3D|REVERSE/.test(text)) stub('tag3d', null, text); return; }
     ctx.save(); ctx.font = `700 34px Bahnschrift, 'Segoe UI', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     const tw = Math.min(W - 80, ctx.measureText(text).width + 50); ctx.fillStyle = 'rgba(10,10,18,.8)'; ctx.beginPath(); ctx.roundRect(W / 2 - tw / 2, 40, tw, 62, 31); ctx.fill();
     ctx.strokeStyle = '#7fb8ff'; ctx.lineWidth = 2; ctx.stroke(); ctx.fillStyle = '#cfe4ff'; ctx.fillText(text, W / 2, 72, tw - 40); ctx.restore();
@@ -199,17 +213,49 @@ export function animatic(stage, opt, HK = {}) {
   function numOpts(o, d) {
     const land = Math.max(.1, Math.min(d - .1, o.land ?? d * .5)), cd = o.from != null ? Math.min(1.1, Math.max(.3, land - .1)) : .12;
     const at = Math.max(0, land - cd);
+    if (HK.final) {                                         // финал (С13/S8): счёт с первого кадра, без пустого экрана и без перечёркнутого «$0»
+      const a0 = o.from != null ? .03 : at;
+      return { maxW: W * .64, ...o, at: a0, countDur: Math.max(.08, land - a0), dur: Math.min(1.2, Math.max(.4, d * .35)), tickHz: 10, strike: false, showAt: o.from == null ? .03 : undefined, ease: 'out' };   // ease out: счёт идёт сразу, без долгого «$0»
+    }
     return { maxW: W * .64, ...o, at, countDur: Math.max(.08, land - at), dur: Math.min(1.2, Math.max(.4, d * .35)), tickHz: 10 };
   }
   function numberShot(ctx, s, t, d) {
     const c = NUMBERS[s.n] ? NUMBERS[s.n](d, s, t) : { to: '?' };
     if (c.custom) return customNumber(ctx, c, t, d);
+    if (c.stages && HK.final) return stagesFinal(ctx, c, t, d);
     if (c.stages) {                                        // два удара: второй этап начинается, когда пора считать к нему
       const st = c.stages.map(x => numOpts({ ...x, label: x.label ?? c.label, sub: x.sub ?? c.sub }, d));
       let i = 0; for (let k = 1; k < st.length; k++) if (t >= st[k].at) i = k;
+      if (HK.final && i > 0) {                              // вторая стадия встаёт ПОД первой, первая остаётся (С13 #282)
+        T.bigNumber(ctx, t, { ...st[0], size: 150, cy: H * .27, sub: '', strike: false });
+        return T.bigNumber(ctx, t, { ...st[i], size: 210, cy: H * .63, label: '', bg: false });
+      }
       return T.bigNumber(ctx, t, st[i]);
     }
     T.bigNumber(ctx, t, numOpts(c, d));
+  }
+  // финал (ревью 1, #173 #282): вторая стадия считает ОТ удара первой (а не с первого кадра), первая плавно уезжает вверх и остаётся;
+  // под каждой цифрой своя подпись (stage.tag), источник (c.sub) — внизу, крупно и весь план
+  function stagesFinal(ctx, c, t, d) {
+    const st = c.stages.map(x => numOpts({ ...x, label: x.label ?? c.label, sub: '' }, d)), land = x => x.at + x.countDur;
+    for (let k = 1; k < st.length; k++) if (c.stages[k].from != null) { const L = land(st[k]), a = Math.min(L - .3, land(st[k - 1]) + .25); st[k] = { ...st[k], at: a, countDur: L - a }; }
+    let i = 0; for (let k = 1; k < st.length; k++) if (t >= st[k].at) i = k;
+    const u = i > 0 ? outCubic((t - st[1].at) / .35) : 0, s0 = lerp(280, 140, u), y0 = lerp(H * .45, H * .23, u);
+    const tag = (txt, y, a0) => { if (!txt || t < a0) return; ctx.save(); ctx.globalAlpha = clamp((t - a0) / .25); ctx.font = "bold 44px 'Courier New', monospace"; ctx.letterSpacing = '6px';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; const w = ctx.measureText(txt).width + 44; ctx.fillStyle = 'rgba(8,6,12,.72)'; ctx.beginPath(); ctx.roundRect(W / 2 - w / 2, y - 32, w, 64, 8); ctx.fill();
+      ctx.fillStyle = '#f2a94e'; ctx.fillText(txt, W / 2, y + 2); ctx.restore(); };
+    T.bigNumber(ctx, t, { ...st[0], size: s0, cy: y0 });
+    tag(c.stages[0].tag, y0 + s0 * 1.05, land(st[0]) + .1);
+    if (i > 0) { T.bigNumber(ctx, t, { ...st[i], size: 200, cy: H * .55, label: '', bg: false }); tag(c.stages[i].tag, H * .55 + 200 * 1.05, land(st[i]) + .1); }
+    if (c.sub) { ctx.save(); ctx.globalAlpha = clamp((t - .1) / .3); ctx.font = "bold 38px 'Courier New', monospace"; ctx.letterSpacing = '4px'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(241,230,204,.85)'; ctx.fillText(c.sub, W / 2, H * .845); ctx.restore(); }
+  }
+  // финал: аватар поста X — голова Маска в круге (portrait — тот же рисунок героя, что в кадре)
+  let MUSK_C = null;
+  function muskAvatar(ctx, cx, cy, r) {
+    MUSK_C ||= muskC(); ctx.save(); ctx.translate(cx - r, cy - r);
+    portrait(ctx, 2 * r, 2 * r, (c, A, fs) => person(c, V1, 0, 0, { C: MUSK_C, at: A, fs, view: 'front', mouth: 'flat', keys: [[0, 'neutral']], blinkOff: true, sp: '' }), { head: .36, y: .5, bg0: '#4a5a7c', bg1: '#222a40' });
+    ctx.restore();
   }
   function wallBg(ctx, t) {                               // тёмная стена под лампой — для своих рисунков без текста
     ctx.fillStyle = '#0c1020'; ctx.fillRect(0, 0, W, H);
@@ -251,25 +297,69 @@ export function animatic(stage, opt, HK = {}) {
       ctx.save(); ctx.beginPath(); ctx.rect(i * pw + 4, 0, pw - 8, H); ctx.clip(); ctx.translate(i * pw + pw / 2 - W / 2, 0);
       if (p.plate) drawImg(ctx, I[p.plate], plateView(1.6 * cam.z, p.c || [.5, .55]));
       else { wallBg(ctx, t); }
+      const drawn = HK.final && HK.splitPane ? HK.splitPane(ctx, s, p, i, t, d, n) === true : false;
       ctx.restore();
+      p = { ...p, drawn };
       const cx = i * pw + pw / 2;
       if (p.paper) {                                     // лист бумаги с надписью
         const w = pw * .78, h = H * .56, y = H * .2;
         ctx.save(); ctx.fillStyle = 'rgba(2,3,8,.5)'; ctx.fillRect(cx - w / 2 + 14, y + 18, w, h);
         ctx.fillStyle = '#e8dbbb'; ctx.fillRect(cx - w / 2, y, w, h); ctx.strokeStyle = '#0b0910'; ctx.lineWidth = 5; ctx.strokeRect(cx - w / 2, y, w, h);
-        if (p.text) { ctx.fillStyle = '#231a14'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; let fs = p.text.length > 14 ? 54 : 110;
+        if (p.text && !p.pic) { ctx.fillStyle = '#231a14'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; let fs = p.text.length > 14 ? 54 : 110;
           ctx.font = `800 ${fs}px Bahnschrift, 'Segoe UI', sans-serif`; const words = p.text.split(' · '); words.forEach((ln, j) => ctx.fillText(ln, cx, y + h / 2 + (j - (words.length - 1) / 2) * fs * 1.2, w - 40)); }
+        if (p.pic) paneFinal(ctx, p, cx, y, w, h, t);    // финал: надпись сверху, рисунок под ней (кран над стойкой / работающая стойка)
         ctx.restore();
       }
+      if (HK.final && p.label) { ctx.save(); ctx.font = "800 64px Bahnschrift, 'Segoe UI', sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';   // табличка-надпись окна
+        const lw = Math.min(pw - 60, ctx.measureText(p.label).width + 70); ctx.fillStyle = 'rgba(2,3,8,.5)'; ctx.fillRect(cx - lw / 2 + 10, H * .1 + 12, lw, 100);
+        ctx.fillStyle = '#e8dbbb'; ctx.fillRect(cx - lw / 2, H * .1, lw, 100); ctx.strokeStyle = '#0b0910'; ctx.lineWidth = 5; ctx.strokeRect(cx - lw / 2, H * .1, lw, 100);
+        ctx.fillStyle = '#231a14'; ctx.fillText(p.label, cx, H * .1 + 53, lw - 30); ctx.restore(); }
+      if (HK.final && p.counter) paneCounter(ctx, cx, H * .7, t - p.counter.at);
+      if (HK.final && p.stamp && t >= p.stamp.at) { ctx.save(); ctx.beginPath(); ctx.rect(i * pw + 4, 0, pw - 8, H); ctx.clip();   // штамп — в своём окне, целиком
+        prop(ctx, p.stamp.text, 'stamp', cx, H * (p.stamp.y ?? .5), t - p.stamp.at, pw - 70); ctx.restore(); }
       if (p.lit != null && t >= p.lit) { const k = clamp((t - p.lit) / .3); ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = `rgba(255,214,140,${(.28 * k).toFixed(3)})`; ctx.fillRect(i * pw, 0, pw, H); ctx.restore(); }
-      if (p.who) figure(ctx, cx, H * .62, n > 2 ? 200 : 260, p.who, false);
+      if (p.who && !p.drawn) { if (HK.final) stub('split', s, p.who); else figure(ctx, cx, H * .62, n > 2 ? 200 : 260, p.who, false); }
     });
     ctx.fillStyle = '#000'; for (let i = 1; i < n; i++) ctx.fillRect(i * pw - 4, 0, 8, H);
     tag3d(ctx, 'T-SPLIT: ' + (P.tag || s.framing.replace(/^шаблон /, '')));
   }
 
+  // финал: рисунок на листе сплита (#199): crane — кран над недостроенной стойкой, rack — стойка с огнями
+  function paneFinal(ctx, p, cx, y, w, h, t) {
+    ctx.fillStyle = '#231a14'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = "800 96px Bahnschrift, 'Segoe UI', sans-serif"; ctx.fillText(p.text, cx, y + 80, w - 40);
+    const bx = cx - 90, by = y + h - 60, ink = '#231a14'; ctx.strokeStyle = ink; ctx.lineWidth = 6; ctx.lineJoin = 'round';
+    if (p.pic === 'crane') {
+      ctx.fillStyle = '#3a4250'; ctx.fillRect(bx, by - 200, 180, 200); ctx.strokeRect(bx, by - 200, 180, 200);           // стойка (каркас без блоков)
+      for (let k = 0; k < 3; k++) { ctx.fillStyle = '#1c2230'; ctx.fillRect(bx + 16, by - 186 + k * 44, 148, 30); }
+      ctx.beginPath(); ctx.moveTo(cx + 170, by); ctx.lineTo(cx + 170, by - 300); ctx.lineTo(cx - 140, by - 300); ctx.moveTo(cx + 170, by - 260); ctx.lineTo(cx + 120, by - 300); ctx.stroke();   // кран
+      ctx.beginPath(); ctx.moveTo(cx - 60, by - 300); ctx.lineTo(cx - 60, by - 240); ctx.stroke(); ctx.fillStyle = '#3a4250'; ctx.fillRect(cx - 100, by - 240, 80, 30); ctx.strokeRect(cx - 100, by - 240, 80, 30);
+    } else {
+      ctx.fillStyle = '#1b2230'; ctx.fillRect(bx, by - 290, 180, 290); ctx.strokeRect(bx, by - 290, 180, 290);
+      for (let k = 0; k < 6; k++) { ctx.fillStyle = '#2c3446'; ctx.fillRect(bx + 14, by - 276 + k * 46, 152, 34); ctx.fillStyle = (k + Math.floor(t * 2)) % 3 ? '#5dff9a' : '#c8ffd8'; ctx.fillRect(bx + 136, by - 266 + k * 46, 12, 12); }
+    }
+  }
+  // финал: счётчик-одометр под окном (#199 «на forever счётчик начинает крутиться без остановки»): до слова стоит, потом крутится всё быстрее
+  function paneCounter(ctx, cx, cy, u) {
+    const v = 1000 + (u > 0 ? Math.floor(u * 40 + u * u * 160) : 0), str = String(v).padStart(6, '0'), cw = 62, w = cw * 6 + 40;
+    ctx.save(); ctx.fillStyle = 'rgba(2,3,8,.5)'; ctx.fillRect(cx - w / 2 + 12, cy - 50 + 14, w, 100); ctx.fillStyle = '#121014'; ctx.fillRect(cx - w / 2, cy - 50, w, 100);
+    ctx.strokeStyle = '#d4a548'; ctx.lineWidth = 5; ctx.strokeRect(cx - w / 2, cy - 50, w, 100);
+    ctx.font = "800 72px 'Courier New', monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    str.split('').forEach((c, i) => { const x = cx - w / 2 + 20 + cw * (i + .5); ctx.fillStyle = i === 5 && u > 0 ? '#ff6a5a' : '#f1e6cc'; ctx.fillText(c, x, cy + 4); });
+    ctx.font = "bold 30px 'Courier New', monospace"; ctx.fillStyle = '#f2a94e'; ctx.fillText('$ $ $', cx, cy + 82); ctx.restore();
+  }
+  // доска: в финале фото — с лицами героев (HK.boardItem по item.who), новые предметы не возникают — падают и прикалываются (t0 — от on())
+  function boardConf(s, t, d) {
+    const c = BOARDS[s.n](d, s, t); if (!HK.final) return c;
+    const items = (c.items || []).map(it => {
+      let r = HK.boardItem ? HK.boardItem(s, it, t) || it : it;
+      if (r.kind === 'photo' && !r.draw && !r.who) stub('board-photo', s, r.title || r.id);
+      if (r.t0 != null) { const u = clamp((t - r.t0) / .3); if (u < 1) { const e = outCubic(u); r = { ...r, y: r.y - (1 - e) * 300, rot: (r.rot || 0) + (1 - e) * .3 * (r.x > W / 2 ? 1 : -1) }; } }
+      return r; });
+    return { ...c, items };
+  }
   // ---------- один план ----------
   function content(ctx, s, t) {
+    CUR_S = s;
     const d = s.dur, sz = sizeOf(s.framing), cam = camOf(s, d)(t), sp = speakerOf(s);
     if (!/^T-(card|title)$/.test(s.loc)) for (const t0 of eventTimes(s, d)) { const u = t - t0; if (u > 0 && u < .25) cam.sh += 9 * Math.sin(u * 55) * (1 - u / .25); }   // толчок камеры на появлении
     const settleDur = Math.min(1.2, Math.max(.4, d * .35));
@@ -286,7 +376,10 @@ export function animatic(stage, opt, HK = {}) {
         const [q, att] = cardText(s), len = q.length;
         const size = len > 60 ? 64 : len > 40 ? 76 : 96, cps = Math.max(15, len / Math.max(.3, d * .6 - .2));
         const last = (q.match(/([A-Za-z']+)[^A-Za-z']*$/) || [])[1];
-        T.blackCard(ctx, t, { text: q, dur: 1e6, doneBy: (d * .6) / 1e6, at: .2, cps, size, underline: last });
+        const dB = HK.final ? Math.max(d * .3, Math.min(d * .6, d - 1.3)) : d * .6;   // финал (С16): текст целиком на экране ≥ 1.3 с до склейки
+        const rw = HK.final ? s.event.match(/на «([^»]+)» слово краснеет/) : null;   // финал: «на «evil» слово краснеет» (#132)
+        const red = rw ? { word: rw[1], at: partTime(s, 'краснеет', d * .6) } : null;
+        T.blackCard(ctx, t, { text: q, dur: 1e6, doneBy: dB / 1e6, at: .2, cps: HK.final ? Math.max(15, len / Math.max(.3, dB - .2)) : cps, size, underline: last, red });
         if (att) { ctx.save(); ctx.globalAlpha = clamp((t - d * .45) / .3); ctx.font = "bold 36px 'Courier New', monospace"; ctx.letterSpacing = '6px'; ctx.textAlign = 'center';
           ctx.fillStyle = '#f2a94e'; ctx.fillText('— ' + att, W / 2, H * .82, W - 200); ctx.restore(); }
         break;
@@ -299,17 +392,21 @@ export function animatic(stage, opt, HK = {}) {
           const u = t - d * .5; if (u > 0) prop(ctx, 'EVIL', 'stamp', W * .82, H * .66, u, 400);
         } else {                                          // титр главы: кегль 132, длинное название ужимается по ширине
           ctx.save(); ctx.font = "600 132px 'Bodoni Moda', 'Bodoni MT', Georgia, serif"; ctx.letterSpacing = '4px'; const size = Math.min(132, 132 * (W * .72) / ctx.measureText(s.chTitle).width); ctx.restore();
-          T.chapterTitle(ctx, t, { label: `CHAPTER ${s.ch}`, title: s.chTitle, dur: d, at: .03, size, sweepAt: d * .55 });
+          // финал: события титра из шотлиста — «буквы полупрозрачные, как призрак» (#148), «буквы краснеют» (#102), «две двери захлопываются» (#28)
+          const fx = HK.final ? { ghost: /полупрозрачн|призрак/.test(s.event) ? .42 : 0, redAt: /буквы краснеют/.test(s.event) ? d * .5 : undefined,
+            doors: /двери.*захлопыва/.test(s.event) ? { at: d * .62 } : undefined } : {};
+          T.chapterTitle(ctx, t, { label: `CHAPTER ${s.ch}`, title: s.chTitle, dur: d, at: .03, size, sweepAt: fx.ghost ? 99 : d * .55, ...fx });
         }
         break;
       }
       case 'T-number': snapWrap(() => numberShot(ctx, s, t, d)); break;
       case 'T-map': snapWrap(() => T.map(ctx, t, { dur: d, ...MAPS[s.n](d, s, t) })); break;
-      case 'T-board': snapWrap(() => T.board(ctx, t, { dur: d, ...BOARDS[s.n](d, s, t) })); break;
-      case 'T-doc': snapWrap(() => T.document(ctx, t, { dur: settleDur, ...DOCS[s.n](d, s, t) })); break;
-      case 'T-xpost': snapWrap(() => T.xpost(ctx, t, { author: 'ELON MUSK', dur: d, ...XPOSTS[s.n](d, s, t) })); break;
+      case 'T-board': snapWrap(() => T.board(ctx, t, { dur: d, ...(HK.final ? { stringsUnder: true } : {}), ...boardConf(s, t, d) })); break;
+      case 'T-doc': snapWrap(() => T.document(ctx, t, { dur: settleDur, ...(HK.final ? { page: .8, redact: 'faint', size: 40, safe: true, stampFit: true } : {}), ...DOCS[s.n](d, s, t) })); break;
+      case 'T-xpost': snapWrap(() => { const c = XPOSTS[s.n](d, s, t);   // финал: аватар — рисунок Маска, без метки POST, наезд на строку на ударном слове
+        T.xpost(ctx, t, { author: 'ELON MUSK', dur: d, ...(HK.final ? { tag: '', avatar: muskAvatar, push: c.push ?? (c.marks?.length ? true : c.focus ? [{ str: c.focus, at: s.snap ?? d * .5 }] : null) } : {}), ...c }); }); break;
       case 'T-phone': snapWrap(() => T.phone(ctx, t, { dur: d, ...PHONES[s.n](d, s, t) })); break;
-      case 'T-scale': snapWrap(() => T.scale(ctx, t, { dur: d, ...SCALES[s.n](d, s, t) })); break;
+      case 'T-scale': snapWrap(() => T.scale(ctx, t, { dur: d, ...(HK.final ? { cradle: true } : {}), ...SCALES[s.n](d, s, t) })); break;   // финал: груз в чаше между стропами
       case 'T-chart': snapWrap(() => T.chart(ctx, t, { dur: d, ...CHARTS[s.n](d, s, t) })); break;
       case 'T-year': snapWrap(() => T.year(ctx, t, { dur: d, ...YEARS[s.n](d, s, t) })); break;
       case 'T-split': splitShot(ctx, s, t, d, cam); break;
@@ -322,8 +419,14 @@ export function animatic(stage, opt, HK = {}) {
     // подписи в нижней трети: на слове своей части события (или доля d)
     const lt = LOWER[s.n]; if (lt) lt.forEach(([name, role, at], i) => { const a0 = at == null ? partTime(s, name.toUpperCase(), d * .2) : at * d;
       const wl = s.whip && !lt[i + 1] && s.whip.t > a0, u = wl ? inOutExpo((t - s.whip.t + .1) / .22) : 0;   // подпись до вип-пана уезжает с героем
-      if (u < 1) T.lowerThird(ctx, t, { name, role, at: a0, x: 110 - u * W * 1.1, out: lt[i + 1] ? (lt[i + 1][2] ?? .6) * d - .1 : null }); });
-    if (YEAR[s.n]) { const a0 = partTime(s, YEAR[s.n], 0); ctx.save(); ctx.font = `bold 60px 'Courier New', monospace`; ctx.fillStyle = 'rgba(241,230,204,.92)';
+      let ax = 110, point = null;
+      if (HK.final && HK.lowerAt && t >= a0) { const A = HK.lowerAt(s, name, t); if (A) { ax = A.x; point = A.point; } else stub('lower-third', s, name); }   // якорь к герою (S14)
+      if (u < 1) T.lowerThird(ctx, t, { name, role, at: a0, x: ax - u * W * 1.1, point, out: lt[i + 1] ? (lt[i + 1][2] ?? .6) * d - .1 : null }); });
+    const yearAt = () => (HK.final && YEAR_AT[s.n] != null ? YEAR_AT[s.n] : partTime(s, YEAR[s.n], 0));   // финал: своё время подписи (держится >= 1.5 с)
+    if (YEAR[s.n] && HK.final) { const a0 = yearAt(); if (t >= a0) { ctx.save(); ctx.font = `bold 60px 'Courier New', monospace`;   // финал (S15): тёмная подложка — читается на светлом окне
+      const tw = Math.min(W - 180, ctx.measureText(YEAR[s.n]).width), a = clamp((t - a0) / .2); ctx.fillStyle = `rgba(8,6,12,${(.72 * a).toFixed(3)})`; ctx.beginPath(); ctx.roundRect(62, 140 - 57, tw + 56, 75, 10); ctx.fill();
+      ctx.fillStyle = `rgba(242,169,78,${(.9 * a).toFixed(3)})`; ctx.fillRect(62, 140 - 57, 8, 75); ctx.restore(); } }
+    if (YEAR[s.n]) { const a0 = yearAt(); ctx.save(); ctx.font = `bold 60px 'Courier New', monospace`; ctx.fillStyle = 'rgba(241,230,204,.92)';
       const n = Math.ceil(YEAR[s.n].length * clamp((t - a0) / .35)); ctx.shadowColor = '#000'; ctx.shadowBlur = 12; ctx.fillText(YEAR[s.n].slice(0, n), 90, 140, W - 180); ctx.restore(); }
   }
   // переходы (conf.js TRANS) + засвет перед титром главы
@@ -365,8 +468,8 @@ export function animatic(stage, opt, HK = {}) {
     } else if (wu != null && wu > 0 && wu < 1) { const [b, bx] = sbuf('whSrc'); content(bx, s, t); smearInto(ctx, b, whipLen(wu)); }
     else content(ctx, s, t);
     const nx = nextOf(s);
-    if (nx && TRANS[nx.n] === 'white' && t > d - .25) { ctx.fillStyle = `rgba(255,252,240,${clamp((t - (d - .25)) / .25)})`; ctx.fillRect(0, 0, W, H); }
-    if (tr === 'white' && t < .3) { ctx.fillStyle = `rgba(255,252,240,${1 - clamp(t / .3)})`; ctx.fillRect(0, 0, W, H); }
+    if (nx && TRANS[nx.n] === 'white' && t > d - .3) { ctx.fillStyle = `rgba(255,252,240,${HK.final ? clamp((t - (d - .3)) / .2) : clamp((t - (d - .25)) / .25)})`; ctx.fillRect(0, 0, W, H); }   // финал (S11): до чистого белого за 3 кадра до склейки
+    if (tr === 'white' && t < .3) { ctx.fillStyle = `rgba(255,252,240,${HK.final ? (t < 2 / 30 ? 1 : 1 - clamp((t - 2 / 30) / .28)) : 1 - clamp(t / .3)})`; ctx.fillRect(0, 0, W, H); }
     if (tr === 'flash' && t < .2) { ctx.fillStyle = `rgba(255,255,255,${.95 * (1 - t / .2)})`; ctx.fillRect(0, 0, W, H); }
     debugStrip(ctx, s);
     if (opt.sheet === '1') sheetLabel(ctx, s);
@@ -403,13 +506,13 @@ export function animatic(stage, opt, HK = {}) {
         const quotes = [...p.x.matchAll(CAPS)].map(m => m[1]).filter(q => !trig.has(q) && /[A-Z]{2,}|\$|\d%|\d{4}|^[A-Z][a-z]+\.? \d/.test(q) && !/^[a-z]/.test(q));
         const kind = /штамп|печать|трафарет/.test(p.x) ? 'stamp' : /мелом|маркером|маркер пишет|пишет|дописыва|печатается|впечатыва|пишется/.test(p.x) ? 'chalk' : 'plaque';
         const note = p.x.replace(/^на «[^»]+»\s*[—:-]?\s*/, '');
-        out.push({ t: p.t, note: note.charAt(0).toUpperCase() + note.slice(1), quotes, kind });
+        out.push({ t: p.t, note: note.charAt(0).toUpperCase() + note.slice(1), quotes, kind, timed: byP.has(p.i) });
       }
     }
     evCache.set(s, out); return out;
   }
   function eventTimes(s, d) {
-    const a = evList(s, d).map(e => e.t);
+    const a = evList(s, d).filter(e => !HK.final || e.timed).map(e => e.t);   // финал: толчок только на событии со своим словом (без дрожи на «слотах»)
     if (s.whip && s.whip.t + .35 < d - .15 && !a.some(x => Math.abs(x - s.whip.t - .35) < .4)) a.push(s.whip.t + .35);
     return a;
   }
@@ -426,15 +529,18 @@ export function animatic(stage, opt, HK = {}) {
     const inConf = q => [q, ...q.split(' — ')].some(x => ct.includes(x.toUpperCase()) || ct.includes(JSON.stringify(x).slice(1, -1).toUpperCase())) && q.split(' — ').every(x => ct.includes(JSON.stringify(x).slice(1, -1).toUpperCase()));
     for (const e of ev) for (const q of e.quotes.slice(0, 2)) if (!inConf(q)) props.push({ e, q });   // уже есть на шаблоне (целиком или частями через « — ») — не дублируем
     // вещи в кадре: стопкой сверху по центру (на шаблоне цифры и документа — справа), каждая со своего слова до конца плана
-    const shown = props.filter(p => t >= p.e.t && !(HK.skipProp && HK.skipProp(s, p.q)));
+    // финал: на 3D-планах вещи события рисует сама сцена (таблички, табло DAY, счётчик) — плашка ядра поверх 3D не нужна (ревью 1: #85 #248 #307)
+    const shown = HK.final && s.loc.startsWith('3D-') ? [] : props.filter(p => t >= p.e.t && !(HK.skipProp && HK.skipProp(s, p.q)));
     const side = /^T-(doc|number|xpost|phone)$/.test(s.loc), px = s.loc === 'T-doc' ? W * .835 : s.loc === 'T-number' ? W * .8 : side ? W * .84 : W / 2, py = s.loc === 'T-number' ? H * .4 : H * .2;
-    shown.forEach((p, k) => prop(ctx, p.q, p.e.kind, px, py + (k % 4) * 124, t - p.e.t, side ? 560 : W - 120));
+    shown.forEach((p, k) => { stub('prop', s, p.q); prop(ctx, p.q, p.e.kind, px, py + (k % 4) * 124, t - p.e.t, side ? 560 : W - 120); });   // вещь ядра поверх кадра — в финале флаг (С7)
     let cur = null; for (const e of ev) if (t >= e.t) cur = e;
     if (cur && !HK.final && opt.sheet !== '1') note(ctx, cur.note, t - cur.t);
-    for (const e of ev) if (/лампа (мигает|вздрагивает|щёлкает)|свет мигает/.test(e.note)) lampFlicker(ctx, t - e.t);
-    if (/лампа гаснет/.test(s.event)) {                 // на слове своей части; «одна лампа» — только притухание, не темнота
+    const lampOwn = HK.final && HK.lamp && HK.lamp(s);      // финал: лампу ставит постановка (её свет и ореол) — ядро не темнит кадр
+    for (const e of ev) if (/лампа (мигает|вздрагивает|щёлкает)|свет мигает/.test(e.note)) { if (HK.final) { if (!lampOwn) stub('lamp', s, e.note); } else lampFlicker(ctx, t - e.t); }
+    if (/лампа гаснет/.test(s.event) && !lampOwn) {         // на слове своей части; «одна лампа» — только притухание, не темнота
       const parts = s.event.split(/;\s*/), p = parts.findIndex(x => /лампа гаснет/.test(x)), one = /одна лампа/.test(s.event);
-      lampOff(ctx, t, evT(s, p, d * .6), one ? .3 : .93);
+      if (HK.final) { stub('lamp', s, 'лампа гаснет'); const u = t - evT(s, p, d * .6); if (u > 0) { ctx.save(); ctx.fillStyle = `rgba(4,3,8,${((one ? .3 : .8) * inOutCubic(clamp(u / .45))).toFixed(3)})`; ctx.fillRect(0, 0, W, H); ctx.restore(); } }   // плавно, без щелчка-провала (S11)
+      else lampOff(ctx, t, evT(s, p, d * .6), one ? .3 : .93);
     }
     const fl = /вспышк|затвор|flash|фотограф|селфи/i.test(s.event + s.framing) && !/фоторамк|без вспыш/.test(s.event);
     const flh = HK.flash ? HK.flash(s) : null;
@@ -504,6 +610,7 @@ export function animatic(stage, opt, HK = {}) {
     ctx.fillStyle = '#d4a548'; ctx.fillRect(-70, -12, 220, 24); ctx.strokeRect(-70, -12, 220, 24); ctx.fillRect(110, 12, 20, 34); ctx.fillRect(140, 12, 14, 24); ctx.restore();
   }
   function plate(ctx, s, t, d, sz, cam, sp) {
+    stub('plate', s, s.loc + ' — нет постановки');
     const P = LOCP[s.loc] || ['host_office'];
     let key = P[0], flip = false;
     if (sz === 'rev') { if (P[1]) key = P[1]; else flip = true; }
@@ -536,6 +643,7 @@ export function animatic(stage, opt, HK = {}) {
   }
   // 3D-сцены — заглушки: плейт L16 (зал Colossus) или L15 (завод снаружи) с проездом камеры и меткой «3D»
   function threeD(ctx, s, t, d, sz, cam, sp) {
+    stub('3d', s, s.loc + ' — прокси аниматика');
     const what = s.framing.replace(/^3D\s*/, '') || s.loc, mem = s.loc === '3D-memphis', key = mem ? 'bg_colossus_exterior' : 'bg_colossus_interior';
     const pull = /отъезд/.test(s.framing + s.camera), k = ease(t / d);
     const z = mem ? lerp(1.9, 1.25, k) : pull ? lerp(2.2, 1.1, k) : lerp(1.25, 1.75, k);
@@ -547,7 +655,7 @@ export function animatic(stage, opt, HK = {}) {
     tag3d(ctx, '3D (stub): ' + what);
   }
 
-  const API = { I, plateView, drawImg, toScreen, blurOf, flash, prop, evList, eventTimes, opt, stage };
+  const API = { I, plateView, drawImg, toScreen, blurOf, flash, prop, evList, eventTimes, opt, stage, stub };
 
   // ---------- сцены ----------
   const f0 = +opt.f0 || 0, total = timing.total, fEnd = opt.f1 ? Math.min(+opt.f1, Math.round(total * FPS)) : Math.round(total * FPS);

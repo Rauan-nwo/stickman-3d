@@ -4,23 +4,38 @@
 // Параметры (--set): f0, f1 — диапазон кадров; solo=k|w — только герои на чёрном/белом (проверка непрозрачности);
 //                    debug=1 — отладочная полоса аниматика; sheet=1 — подписи для листов;
 //                    c3d=<папка> — 3D-планы из clips3d.js рисуются нативными кадрами <папка>/<план>/f-NNNN.png 1:1 (final.mjs),
-//                    без c3d — прокси аниматика (для быстрых проверок).
+//                    без c3d — прокси аниматика (для быстрых проверок); tl=1 — телеметрия кадра для QA (film/probe.mjs ставит сама).
 // filmDef(таблицы) -> определение фильма. Точки входа: film.js (все главы), entries/<имя>/film.js (главы одного исполнителя).
-import { animatic, camOf, FPS, W, H } from '../animatic/core.js';
+// Хуки ядра в финале (ревью раунда 1): окна сплитов — настоящие герои (paneHero), фото на доске — лица героев (boardItem),
+// подпись нижней трети — под своим героем (lowerAt), лампа — у постановки (LAMP), заглушки ядра — флаг в телеметрии (QA).
+import { animatic, camOf, FPS, W, H, clamp } from '../animatic/core.js';
 
 import { clips3d, frame0, frames, pad4 } from './clips3d.js';
 import { byText } from './keys.js';
+import { NOW } from './words.js';
 import timing from '../animatic/timing.json';
+import { person, musk, dario, daniela, altman, sbf, grokDraw } from './chars_L2.js';
+import { portrait, V1, held, PROP } from './act.js';
+import { E } from 'engine';
 
-export function filmDef(ST) {   // ST = { SHOTS, OVER, SKIP_PROPS, FLASH } — таблицы постановки (shots/merge.js)
+// окна сплитов и фото на доске: рисунки героев. Главы добавляют своих (customer, clerkFtx …) таблицей HEROES { имя: () => рисунок }
+const BASE_HEROES = { musk, dario, daniela, altman, sbf };
+// подпись нижней трети (conf.js LOWER) -> рисунки героя (person().name)
+const LOWER_WHO = { 'Elon Musk': ['musk'], 'Sam Altman': ['altman'], 'Dario Amodei': ['dario'], 'Daniela Amodei': ['daniela'], 'Sam Bankman-Fried': ['sbf', 'sbfPrison'], 'Jensen Huang': ['jensen'] };
+const G = window;
+
+export function filmDef(ST) {   // ST = { SHOTS, OVER, SKIP_PROPS, FLASH, HEROES, LAMP } — таблицы постановки (shots/merge.js)
   return {
   fps: FPS, size: [W, H],
-  options: { debug: '0', f0: '0', f1: '', sheet: '0', solo: '', c3d: '' },
+  options: { debug: '0', f0: '0', f1: '', sheet: '0', solo: '', c3d: '', tl: '0' },
   setup(stage, opt) {
     const solo = opt.solo === 'k' || opt.solo === 'w' ? opt.solo : '';
+    if (opt.tl === '1') G.__TLON = true;
     // постановка по ключам 'глава|начало текста' -> по номерам планов текущего timing.json
     const SHOTS = byText(ST.SHOTS, timing.shots), SKIP_PROPS = byText(ST.SKIP_PROPS, timing.shots), OVER = byText(ST.OVER, timing.shots),
-      FLASH = byText(ST.FLASH || {}, timing.shots), CLIPS3D = clips3d(timing.shots);
+      FLASH = byText(ST.FLASH || {}, timing.shots), LAMP = byText(ST.LAMP || {}, timing.shots), CLIPS3D = clips3d(timing.shots);
+    const HER = { ...BASE_HEROES, ...(ST.HEROES || {}) }, heroC = new Map();
+    const heroOf = w => { if (!HER[w]) return null; if (!heroC.has(w)) heroC.set(w, HER[w]()); return heroC.get(w); };
     const cams = new Map();
     const camAt = s => { if (!cams.has(s.n)) cams.set(s.n, camOf(s, s.dur)); return cams.get(s.n); };
     // нативные 3D-кадры: путь, предзагрузка (final.mjs ждёт window.__prep3d(i) перед draw(i)), рисование 1:1 без масштаба
@@ -32,17 +47,63 @@ export function filmDef(ST) {   // ST = { SHOTS, OVER, SKIP_PROPS, FLASH } — �
     if (c3d) window.__prep3d = async i => { const F = f0 + i, s = shot3d(F); if (!s) return; const k = F - frame0(s); await load(url(s.n, k)).p; await (await load(url(s.n, k)).p).decode(); if (k + 1 < frames(s)) load(url(s.n, k + 1)); };
     const draw3d = (ctx, s, t) => { const k = Math.round((s.start + t) * 30) - frame0(s), e = load(url(s.n, Math.max(0, Math.min(frames(s) - 1, k))));
       if (e.im.complete && e.im.naturalWidth) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(e.im, 0, 0); } else { ctx.fillStyle = '#f0f'; ctx.fillRect(0, 0, W, H); } };   // пурпур = кадр не загрузился (видно на проверке)
+    const at = (s, t) => { G.__CURN = s.n; NOW.T = s.start + t; if (G.__PEOPLE_T !== NOW.T) { G.__PEOPLE = []; G.__PEOPLE_T = NOW.T; } };
+
+    // ---------- окно сплита: герой по пояс (pane.hero = { who, act, at, facing }) ----------
+    // координаты полного кадра, центр окна — x = W/2 (ядро уже сдвинуло ctx); видна полоса шириной W/n
+    function paneHero(ctx, s, p, i, t, d, n) {
+      const h = p.hero; if (!h) return false; at(s, t);
+      const T = s.start + t, f = h.facing ?? 1, ta = h.at ?? d * .5, u = t - ta;
+      if (h.who === 'grok') { ctx.save(); ctx.translate(W / 2, H * .55); grokDraw(ctx, 170, { t, expr: 'grin' }); ctx.restore(); return true; }
+      const C = heroOf(h.who); if (!C) return false;
+      const fs = n > 2 ? .95 : 1.25, hx = W / 2 + (h.dx ?? -f * 40), A = [hx, H * .36 + 712 * fs];
+      const o = { C, at: A, fs, view: 'threeQuarter', facing: f, keys: [[0, 'neutral']], light: [-1, -.5], look: [f * .3, 0] };
+      if (h.act === 'phone') Object.assign(o, { handset: f > 0 ? 'L' : 'R', handsetK: 1 });
+      if (h.act === 'headset') Object.assign(o, { handset: f > 0 ? 'R' : 'L', handsetK: 1, look: [-f * .2, .1] });
+      if (h.act === 'headsetOff') Object.assign(o, { handset: f > 0 ? 'R' : 'L', handsetK: 1 - E.inOutCubic(clamp(u / .4)), pose: { dx: u > .5 ? f * 900 * E.inCubic(clamp((u - .5) / .6)) : 0 } });   // снимает гарнитуру и уходит
+      if (h.act === 'nod') { const k = u > 0 && u < .9 ? Math.sin(u / .9 * Math.PI * 2) * Math.sin(u / .9 * Math.PI) : 0; Object.assign(o, { look: [f * .2, .6 * Math.max(0, k)], pose: { dy: 14 * Math.max(0, k) }, keys: [[0, 'neutral'], [ta + .9, 'smile']] }); }
+      if (h.act === 'look') Object.assign(o, { look: [-f * .7, 0] });
+      if (h.act === 'exit') { const k = E.inOutSine(clamp(u / .9)); Object.assign(o, { view: k > .15 ? 'back' : 'threeQuarter', at: [lerp(A[0], A[0] + f * 520, k), A[1]] }); }
+      if (h.act === 'keys') { const k = E.outBack(clamp(u / .35)); Object.assign(o, { R: { k: 1, to: [hx + 120 * fs, A[1] - 500 * fs - 50 * k] }, heldR: held(PROP.keys(), { a: -.4, id: 'keys' }) }); }
+      if (h.act === 'check') { const k = E.outBack(clamp(u / .35)); Object.assign(o, { L: { k: 1, to: [hx - 120 * fs, A[1] - 500 * fs - 50 * k] }, heldL: held(PROP.sheet((x, w, hh) => { x.fillStyle = '#231a14'; x.font = '800 22px Courier New'; x.textAlign = 'center'; x.fillText('CHECK', w / 2, hh * .4); x.fillRect(w * .15, hh * .55, w * .7, 3); }, 90, 60), { a: Math.PI / 2, id: 'check' }) }); }
+      person(ctx, { cx: W / 2, cy: H / 2, k: 1 }, t, T, o);
+      return true;
+    }
+    const lerp = (a, b, k) => a + (b - a) * k;
+    // ---------- фото на доске: лицо героя (item.who) ----------
+    const office = (x, w, h, alt) => { x.fillStyle = alt ? '#2c3a52' : '#3a3046'; x.fillRect(0, 0, w, h); x.fillStyle = '#141a28'; x.fillRect(w * .16, h * .22, w * .68, h * .78);
+      for (let r = 0; r < 6; r++) for (let c = 0; c < 4; c++) { x.fillStyle = (r * 3 + c * 7) % 5 ? 'rgba(255,214,140,.55)' : 'rgba(80,90,120,.6)'; x.fillRect(w * (.22 + c * .15), h * (.28 + r * .11), w * .09, h * .06); } };
+    function boardItem(s, it) {
+      if (it.kind !== 'photo' || !it.who || it.draw) return it;
+      if (it.who === 'office' || it.who === 'office2') return { ...it, draw: (x, w, h) => office(x, w, h, it.who === 'office2') };
+      if (it.who === 'grok') return { ...it, draw: (x, w, h, t) => { x.save(); x.translate(w / 2, h * .55); grokDraw(x, w * .26, { t, expr: 'smug', talk: 0 }); x.restore(); } };
+      const who = it.who === 'amodeis' ? ['dario', 'daniela'] : [it.who];
+      return { ...it, draw: (x, w, h) => {
+        who.forEach((nm, j) => { const C = heroOf(nm); if (!C) return; const n = who.length, ww = w / n;
+          x.save(); x.translate(j * ww, 0); portrait(x, ww, h, (c, A, fs) => person(c, V1, 0, 0, { C, at: A, fs, view: n > 1 ? 'threeQuarter' : 'front', facing: j ? -1 : 1, mouth: 'flat', keys: [[0, 'neutral']], blinkOff: true, sp: '' }), { head: n > 1 ? .36 : .3 }); x.restore(); }); } };
+    }
+    // ---------- подпись нижней трети: под своим героем (по рисунку в кадре этого плана) ----------
+    function lowerAt(s, name) {
+      const want = LOWER_WHO[name]; if (!want) return null;
+      const P = (G.__PEOPLE || []).filter(q => q.n === s.n && want.includes(q.name)); if (!P.length) return null;
+      const q = P[P.length - 1], x = clamp(q.head[0] - 260, 60, W - 980);
+      return { x, point: [q.head[0], q.head[1] + q.r * 1.6] };
+    }
     return animatic(stage, opt, {
       final: true,
       plate: s => (c3d && CLIPS3D[s.n]) ? (ctx, s, t) => draw3d(ctx, s, t) : SHOTS[s.n] ? (ctx, s, t, d, sz, cam, sp, API) => {
+        at(s, t);
         if (solo) { ctx.fillStyle = solo === 'w' ? '#ffffff' : '#000000'; ctx.fillRect(0, 0, W, H); }
         ctx.save(); SHOTS[s.n]({ ctx, s, t, d, T: s.start + t, cam, camAt: camAt(s), solo: !!solo, API }); ctx.restore();
       } : null,
-      over: s => (OVER[s.n] && !solo ? OVER[s.n] : null),
+      over: s => (OVER[s.n] && !solo ? (ctx, s, t, d, API) => { at(s, t); OVER[s.n](ctx, s, t, d, API); } : null),
       noAmbient: s => !!((c3d && CLIPS3D[s.n]) || solo),                    // у нативной 3D-сцены свой свет и пыль; на solo — только герои
       // вспышка ядра (одна на весь кадр по слову «вспышки» в событии): глава может выключить её (false), если вспышки — у фотоаппаратов в кадре
       flash: s => (solo ? false : FLASH[s.n] !== undefined ? FLASH[s.n] : null),
       skipProp: (s, q) => !!(SKIP_PROPS[s.n] && SKIP_PROPS[s.n].test(q)),
+      splitPane: solo ? null : paneHero,
+      boardItem, lowerAt,
+      lamp: s => !!LAMP[s.n],
     });
   },
   };

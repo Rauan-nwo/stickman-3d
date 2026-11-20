@@ -12,11 +12,12 @@
 //   accountant   — ACCOUNTANT (спокойный мужчина): лысеющий, прямоугольные очки, рубашка с жилетом
 //   accountant2  — ACCOUNTANT 2 (бодрая женщина): тёмное каре, горчичный жакет
 //   staffer      — STAFFER (молодой мужчина): рыжеватая стрижка, зелёный свитер
-//   staffer2     — STAFFER 2 (женщина): рыжее каре, сиреневый свитер
+//   staffer2     — STAFFER 2 (женщина): рыжевато-русые кудри, сиреневый свитер (не каре — каре у Даниэлы)
 //   amazonBanker — AMAZON BANKER (зрелый мужчина): седина с пробором, серый костюм, оранжевый галстук (без логотипа)
 //   googleBanker — GOOGLE BANKER (женщина): тёмный хвост, синий жакет
 //   interviewer  — INTERVIEWER (женщина, безымянная, не узнаваема): тёмное каре, серый жакет
-//   miner        — старатель (без реплик): шляпа с полями, клетчатая рубаха
+//   miner        — старатель (без реплик): шляпа с полями, клетчатая рубаха, усы
+//   miner2       — второй старатель (без реплик): светлые волосы, соломенная шляпа, синяя рубаха, без усов
 //   shovelMan    — человек в цилиндре, сдаёт лопаты (без реплик): цилиндр, жилет
 import { HATS, jensen } from 'engine';
 import { make, suit, tee, knit, shirtTie, polo, hairHat } from './chars_L2.js';
@@ -39,6 +40,9 @@ function brimHat(x, S, VW, p) { const ink = S.colors.ink, o = offOf(VW, p) * .3;
   poly(x, [[-110, -120], [-104, -230, -40, -244], [0, -226, 40, -244], [104, -230, 110, -120]], '#8a6a44', ink, S.lw);
   path(x, [[-108, -136], [108, -136]], 16, '#4a3420');
   x.beginPath(); x.ellipse(o * .3, -118, 196, 30, 0, 0, Math.PI * 2); x.fillStyle = '#7a5c38'; x.fill(); x.lineWidth = S.lw; x.strokeStyle = ink; x.stroke(); }
+function strawHat(x, S, VW, p) { const ink = S.colors.ink;                            // соломенная шляпа второго старателя (другое лицо, ревью #141)
+  poly(x, [[-104, -120], [-96, -200, 0, -212], [96, -200, 104, -120]], '#e0c070', ink, S.lw); path(x, [[-104, -134], [104, -134]], 14, '#a0402a');
+  x.beginPath(); x.ellipse(0, -118, 176, 24, 0, 0, Math.PI * 2); x.fillStyle = '#d8b460'; x.fill(); x.lineWidth = S.lw; x.strokeStyle = ink; x.stroke(); }
 function topHat(x, S, VW, p) { const ink = S.colors.ink;                              // цилиндр
   poly(x, [[-96, -120], [-104, -330], [104, -330], [96, -120]], '#18161c', ink, S.lw);
   path(x, [[-98, -150], [98, -150]], 22, '#7a1e24');
@@ -62,11 +66,12 @@ HATS.LBB_player = hairHat({ style: 'messy', light: '#4a3a30', mid: '#241a14', da
 HATS.LBB_acct = hairHat({ style: 'fringeBald', light: '#7a6a5a', mid: '#4a3c30', dark: '#201810' }, glassesRect);
 HATS.LBB_acct2 = hairHat({ style: 'bob', light: '#3a2c26', mid: '#1c1410', dark: '#080604', gloss: .35 });
 HATS.LBB_staffer = hairHat({ style: 'messy', light: '#d08a50', mid: '#a05a28', dark: '#50280c', gloss: .2 });
-HATS.LBB_staffer2 = hairHat({ style: 'bob', light: '#b0603a', mid: '#80381c', dark: '#401808', gloss: .35 });
+HATS.LBB_staffer2 = hairHat({ style: 'curly', light: '#d8a050', mid: '#a86a28', dark: '#5a3410', gloss: .2 });   // кудри, рыжевато-русые: каре — только у Даниэлы (ревью #3)
 HATS.LBB_amazon = hairHat({ style: 'part', light: '#d8d8d8', mid: '#a0a0a4', dark: '#606064', gloss: .45 });
-HATS.LBB_google = hairHat({ style: 'pony', light: '#4a3020', mid: '#24160e', dark: '#0a0604', gloss: .3 });
+HATS.LBB_google = hairHat({ style: 'bun', light: '#4a3020', mid: '#24160e', dark: '#0a0604', gloss: .3 });   // пучок (у хвоста за головой торчала прядь, ревью #94)
 HATS.LBB_interv = hairHat({ style: 'bob', light: '#3a3036', mid: '#1c161a', dark: '#080608', gloss: .3 });
 HATS.LBB_miner = (x, Hd, S, VW, p) => { hairHat({ style: 'messy', light: '#6a4a2a', mid: '#3e2a16', dark: '#1a1008' })(x, Hd, S, VW, p); brimHat(x, S, VW, p); };
+HATS.LBB_miner2 = (x, Hd, S, VW, p) => { hairHat({ style: 'part', light: '#c8a060', mid: '#9a7438', dark: '#4a3414' })(x, Hd, S, VW, p); strawHat(x, S, VW, p); };
 HATS.LBB_shovel = (x, Hd, S, VW, p) => { hairHat({ style: 'part', light: '#4a3a30', mid: '#241a14', dark: '#0e0a08' })(x, Hd, S, VW, p); topHat(x, S, VW, p); whiteStache(x, S, VW, p); };
 
 // ---------- одежда ----------
@@ -117,4 +122,5 @@ export const amazonBanker = () => make('amazonBanker', 'LBB_amazon', { hair: '#a
 export const googleBanker = () => make('googleBanker', 'LBB_google', { hair: '#24160e', eye: 'dot', mouth: 'smile', body: ['#4a7ac8', '#2a58a0', '#14305a'], inside: suit({ lapel: '#1e4a8a', tie: null, shirt: '#f4f2ee' }), shoe: '#1a1418' });
 export const interviewer = () => make('interviewer', 'LBB_interv', { hair: '#1c161a', eye: 'lid', mouth: 'smile', body: ['#8a8c94', '#5e6068', '#2e3036'], inside: suit({ lapel: '#4e5058', tie: null, shirt: '#2a2a30' }), shoe: '#1a1418' });
 export const miner = () => make('miner', 'LBB_miner', { hair: '#3e2a16', eye: 'dot', mouth: 'flat', body: ['#b0563a', '#8a3a24', '#4a1a0c'], inside: plaidShirt('rgba(30,10,4,.35)', '#8a3a24'), shoe: '#3a2414', moustache: true, stacheK: 1 });
+export const miner2 = () => make('miner2', 'LBB_miner2', { hair: '#9a7438', eye: 'dot', mouth: 'smile', body: ['#4a7ab0', '#2a5a90', '#143058'], inside: plaidShirt('rgba(10,20,40,.35)', '#2a5a90'), shoe: '#3a2414' });   // второй старатель: светлый, без усов, синяя рубаха, соломенная шляпа
 export const shovelMan = () => make('shovelMan', 'LBB_shovel', { hair: '#241a14', eye: 'lid', mouth: 'smirk', body: ['#f4f2ee', '#d8d4cc', '#9a968e'], inside: vest('#3a2a4a', '#f4f2ee', '#7a1e24'), shoe: '#1a1012' });

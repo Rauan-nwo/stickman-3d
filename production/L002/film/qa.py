@@ -7,8 +7,15 @@
   python production/L002/film/qa.py opacity <k_dir> <w_dir>           -> out/qa/opacity.jpg + таблица: герои на чёрном и белом
                                                                           (render.mjs --stills ... --set solo=k|w), разница внутри героя
   python production/L002/film/qa.py mouths <ch,ch>                     -> таблица: кто говорит на каком плане (рот только на своих словах)
+  ЛЕНТЫ ДВИЖЕНИЙ И АВТОПРОВЕРКИ (ревью раунда 1):
+  python production/L002/film/qa.py strips <видео|папка probe> <2,3 | #34,#37> [--out dir] -> out/qa/strips/s<N>_F<кадр>.jpg: на каждое событие
+                                                                          плана 10 кадров подряд (−4…+5) одним листом — смотреть движения
+  python production/L002/film/qa.py motion <папка probe>               -> кисть-предмет, не дотягивается, появление/исчезновение реквизита за кадр,
+                                                                          заглушки ядра, поворот за кадр, проход сквозь, выбитые кадры (код 1 — есть проблемы)
+  python production/L002/film/qa.py glitch <видео>                     -> выбитые кадры по всему видео (кадр-сирота, провал яркости на 1 кадр)
+  Телеметрию и кадры даёт: node production/L002/film/probe.mjs <film.html> <папка> --shots 34,37 [--around]
 """
-import json, os, sys, subprocess
+import json, os, sys, subprocess, math
 from PIL import Image, ImageDraw, ImageFont, ImageChops, ImageStat
 for _s in (sys.stdout, sys.stderr):
     try: _s.reconfigure(encoding='utf-8')
@@ -107,8 +114,158 @@ def mouths(chs):
         txt = '; '.join(f"{k}: {v[0][0]}–{v[-1][1]}" for k, v in sp.items()) or 'никто (закадр рассказчика) — рты закрыты'
         print(f"#{s['n']} | {s['framing'][:40]} | {txt}")
 
+# ===================== ленты движений и автопроверки (ведущий, ревью раунда 1) =====================
+def event_frames(s):
+    """кадры событий плана: s.ev (колонка «событие»), рывок, вип-пан; нет — середина плана"""
+    ev = [e['t'] for e in s.get('ev') or []] + ([s['snap']] if s.get('snap') is not None else []) + ([s['whip']['t']] if s.get('whip') else [])
+    if not ev: ev = [s['dur'] * .5]
+    f0, f1 = int(-(-s['start'] * FPS // 1)), int(-(-s['end'] * FPS // 1))
+    out = []
+    for t in sorted(set(round(x, 3) for x in ev)):
+        F = round((s['start'] + t) * FPS); fr = [F + k for k in range(-4, 6) if f0 <= F + k < f1]
+        if fr: out.append((t, F, fr))
+    return out
+
+def kick_frames():
+    """кадры законной встряски камеры ядра (событие со словом, рывок, удар по слову, вип-пан: +0…0.35 с) — не «выбитые»"""
+    K = set()
+    for s in SH:
+        ts = [e['t'] for e in s.get('ev') or []] + ([s['snap']] if s.get('snap') is not None else []) + [b['t'] for b in s.get('beats') or []] + [b['t'] for b in s.get('snaps') or []] + ([s['whip']['t'] - .15] if s.get('whip') else [])
+        for t in ts:
+            F = round((s['start'] + t) * FPS); K.update(range(F - 1, F + 12))
+    return K
+
+def strips(src, sel, outdir=None):
+    """лента движения: на каждое событие плана — 10 кадров подряд (−4…+5) одним листом 5×2 (640×360).
+    src — видео главы (mp4 + .frames.json) или папка probe.mjs (F-<кадр>.jpg). sel — главы '2,3' или планы '#34,#37'."""
+    outdir = outdir or os.path.join(QA, 'strips'); os.makedirs(outdir, exist_ok=True)
+    shots = [s for s in SH if (('#' in sel) and s['n'] in [int(x.strip('#')) for x in sel.split(',')]) or (('#' not in sel) and s['ch'] in [int(x) for x in sel.split(',')])]
+    isdir = os.path.isdir(src); T0 = 0.0
+    if not isdir:
+        fj = src[:-4] + '.frames.json'; T0 = json.load(open(fj, encoding='utf-8'))['F0'] / FPS if os.path.exists(fj) else 0.0
+    def grab(F):
+        if isdir:
+            for ext in ('jpg', 'png'):
+                p = os.path.join(src, f'F-{F:05d}.{ext}')
+                if os.path.exists(p): return Image.open(p).convert('RGB').resize((640, 360))
+            return None
+        tmp = os.path.join(QA, f'strip_{os.getpid()}.jpg')
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{F / FPS - T0 + .001:.3f}', '-i', src, '-frames:v', '1', '-vf', 'scale=640:360', tmp], check=True)
+        return Image.open(tmp).convert('RGB').copy()
+    made = []
+    for s in shots:
+        for t, Fe, fr in event_frames(s):
+            ims = [(F, grab(F)) for F in fr]; ims = [(F, im) for F, im in ims if im is not None]
+            if not ims: continue
+            c = Image.new('RGB', (5 * 640, 2 * 384 + 30), (14, 14, 18)); d = ImageDraw.Draw(c)
+            d.text((6, 6), f"#{s['n']} {fmt(s['start'])} · событие {t:.2f} с (F{Fe}) · {s['event'][:120]}", fill=(255, 212, 138), font=FB)
+            for i, (F, im) in enumerate(ims):
+                x, y = (i % 5) * 640, 30 + (i // 5) * 384
+                c.paste(im, (x, y + 22)); d.text((x + 4, y + 3), f"F{F} ({F - Fe:+d}) {word_at(F / FPS)}", fill=(255, 255, 255) if F != Fe else (255, 120, 90), font=FB)
+            p = os.path.join(outdir, f"s{s['n']:03d}_F{Fe}.jpg"); c.save(p, quality=88); made.append(p)
+    print('лент', len(made), '->', outdir); return made
+
+def motion(pdir, tol=1.0):
+    """автопроверки по телеметрии probe.mjs (tl.json) и кадрам (F-*.jpg):
+    1) кисть-предмет: предмет в кисти (act.held) дальше 0.5 r кисти от неё; цель кисти дальше длины руки (кисть не дотянулась — предмет не касается);
+    2) реквизит (act.track / plane.item): появился или исчез за 1 кадр внутри плана, скачок > 12 % ширины за кадр;
+    3) заглушки ядра в финале (фигурки-таблички, окна сплитов, вещи-события, лампа, 3D-прокси, фото без лица, подпись без героя);
+    4) герои: поворот лица в обратную сторону быстрее 4 кадров; два героя наложены (> 35 %) на одной глубине, один движется — проход сквозь;
+    5) выбитые кадры: кадр резко отличается от обоих соседей, соседи похожи."""
+    d = json.load(open(os.path.join(pdir, 'tl.json'), encoding='utf-8')); FR = {int(k): v for k, v in d['frames'].items()}; SHO = {int(k): v for k, v in d['shots'].items()}
+    Fs = sorted(FR); bad = []
+    def B(F, kind, msg): bad.append((F, SHO.get(F), kind, msg))
+    for F in Fs:
+        for r in FR[F]:
+            if r['k'] == 'h':
+                dist = math.dist(r['hand'], r['anchor'])
+                if dist > 6: B(F, 'кисть-предмет', f"{r['id']}: предмет в {dist:.0f} px от кисти")
+            elif r['k'] == 'p':
+                for sd, req in (('L', r.get('reqL')), ('R', r.get('reqR'))):
+                    if req:
+                        h = r['hl' if sd == 'L' else 'hr']; gap = math.dist(h, req)
+                        if gap > max(6, .09 * r['r']) and (r.get('held' + sd)): B(F, 'не дотягивается', f"{r['name']} {sd}: предмет в кисти, цель дальше руки на {gap:.0f} px")
+                        elif gap > max(10, .2 * r['r']): B(F, 'не дотягивается', f"{r['name']} {sd}: цель дальше руки на {gap:.0f} px")
+            elif r['k'] == 'arm' and not r.get('reach'): B(F, 'не дотягивается', f"рука вставки: кисть {math.dist(r['hand'], r['req']):.0f} px до цели")
+            elif r['k'] == 's': B(F, 'заглушка ядра', f"{r['kind']}: {r.get('text', '')}")
+    # реквизит: появление/исчезновение за кадр, скачки
+    for i in range(1, len(Fs)):
+        a, b = Fs[i - 1], Fs[i]
+        if b != a + 1 or SHO.get(a) != SHO.get(b): continue
+        A = {r['id']: r for r in FR[a] if r['k'] == 'i'}; Bm = {r['id']: r for r in FR[b] if r['k'] == 'i'}
+        # переход кисть <-> лежит: предмет, который в соседнем кадре в кисти (k 'h', тот же id), не «исчез» и не «появился»
+        HA = {r.get('id') for r in FR[a] if r['k'] == 'h'}; HB = {r.get('id') for r in FR[b] if r['k'] == 'h'}
+        for k in A.keys() - Bm.keys():
+            if A[k].get('state') not in ('gone',) and k not in HB: B(b, 'исчез за кадр', k)
+        for k in Bm.keys() - A.keys():
+            if Bm[k].get('state') not in ('enter',) and k not in HA: B(b, 'появился за кадр', k)
+        for k in A.keys() & Bm.keys():
+            if math.dist(A[k]['P'], Bm[k]['P']) > 1920 * .12: B(b, 'скачок предмета', f"{k}: {math.dist(A[k]['P'], Bm[k]['P']):.0f} px за кадр")
+        # герои: поворот лица и проход сквозь
+        PA = {r['name']: r for r in FR[a] if r['k'] == 'p'}; PB = {r['name']: r for r in FR[b] if r['k'] == 'p'}
+        for nm in PA.keys() & PB.keys():
+            p, q = PA[nm], PB[nm]
+            if p['view'] != 'front' and q['view'] != 'front' and p['view'] != 'back' and q['view'] != 'back' and p['facing'] != q['facing']: B(b, 'поворот за кадр', f"{nm}: {p['view']}{p['facing']:+d} -> {q['view']}{q['facing']:+d}")
+        names = list(PB)
+        for x in range(len(names)):
+            for y in range(x + 1, len(names)):
+                p, q = PB[names[x]], PB[names[y]]
+                if abs(p['feet'][1] - q['feet'][1]) > 40 or p.get('pin') == 'seat' or q.get('pin') == 'seat': continue
+                w = (p['r'] + q['r']) * .9
+                if abs(p['feet'][0] - q['feet'][0]) < w * .65:
+                    mv = any(nm in PA and math.dist(PA[nm]['feet'], PB[nm]['feet']) > 1.5 for nm in (names[x], names[y]))
+                    if mv: B(b, 'проход сквозь', f"{names[x]} и {names[y]} на одной глубине, наложены")
+    # выбитые кадры по картинкам
+    ims = {}
+    for F in Fs:
+        p = os.path.join(pdir, f'F-{F:05d}.jpg')
+        if os.path.exists(p): ims[F] = Image.open(p).convert('L').resize((192, 108))
+    def diff(a, b): return ImageStat.Stat(ImageChops.difference(ims[a], ims[b])).mean[0]
+    KF = kick_frames()
+    for F in Fs:
+        if F in KF: continue
+        if F - 1 in ims and F + 1 in ims and F in ims and SHO.get(F - 1) == SHO.get(F) == SHO.get(F + 1):
+            dn, dp, dpn = diff(F - 1, F), diff(F, F + 1), diff(F - 1, F + 1)
+            if min(dn, dp) > 6 and min(dn, dp) > 3 * max(dpn, 1.0): B(F, 'выбитый кадр', f"Δ {dn:.1f}/{dp:.1f} при соседях {dpn:.1f}")
+    # отчёт: по видам, без повтора одной строки на соседних кадрах
+    seen, rows = set(), []
+    for F, n, kind, msg in sorted(bad):
+        key = (n, kind, msg.split(':')[0])
+        if key in seen: continue
+        seen.add(key); rows.append((F, n, kind, msg))
+    print(f'кадров {len(Fs)}; проблем {len(rows)}')
+    for F, n, kind, msg in rows: print(f"  #{n} F{F} [{kind}] {msg}")
+    return rows
+
+def glitch(video, chs=None):
+    """выбитые кадры по всему видео главы: кадр резко отличается от обоих соседей (соседи похожи) — провал яркости, кадр-сирота"""
+    fj = video[:-4] + '.frames.json'; meta = json.load(open(fj, encoding='utf-8')) if os.path.exists(fj) else {'F0': 0, 'all': []}
+    cuts = set(); [cuts.update({s['F'], s['F'] - 1}) for s in meta.get('all', [])]; KF = kick_frames()
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', video, '-vf', 'scale=160:90,format=gray', '-f', 'rawvideo', '-'], stdout=subprocess.PIPE)
+    prev2 = prev = None; i = 0; out = []
+    import array
+    def md(a, b): return sum(abs(x - y) for x, y in zip(a, b)) / len(a)
+    while True:
+        buf = p.stdout.read(160 * 90)
+        if len(buf) < 160 * 90: break
+        cur = array.array('B', buf)
+        if prev2 is not None:
+            F = meta['F0'] + i - 1
+            if F not in cuts and F + 1 not in cuts and F not in KF:
+                dn, dp, dpn = md(prev2, prev), md(prev, cur), md(prev2, cur)
+                if min(dn, dp) > 6 and min(dn, dp) > 3 * max(dpn, 1.0): out.append((F, dn, dp, dpn))
+        prev2, prev = prev, cur; i += 1
+    print(f'кадров {i}; выбитых {len(out)}')
+    for F, dn, dp, dpn in out:
+        s = next((q for q in SH if q['start'] * FPS <= F < q['end'] * FPS), None)
+        print(f"  F{F} {fmt(F / FPS)} #{s['n'] if s else '?'}: Δ {dn:.1f}/{dp:.1f}, соседи {dpn:.1f}")
+    return out
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     if cmd == 'sheets': sheets(sys.argv[2], [int(x) for x in sys.argv[3].split(',')], int(sys.argv[sys.argv.index('--every') + 1]) if '--every' in sys.argv else 3)
     elif cmd == 'opacity': opacity(sys.argv[2], sys.argv[3])
     elif cmd == 'mouths': mouths([int(x) for x in sys.argv[2].split(',')])
+    elif cmd == 'strips': strips(sys.argv[2], sys.argv[3], sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else None)
+    elif cmd == 'motion': sys.exit(1 if motion(sys.argv[2]) else 0)
+    elif cmd == 'glitch': glitch(sys.argv[2])

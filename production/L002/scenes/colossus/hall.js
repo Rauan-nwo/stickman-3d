@@ -146,6 +146,8 @@ export function buildHall(stage, o = {}) {
   // стойки: корпус (рисованная заливка + контур), лицо (текстура, тон по свету), огоньки (3 варианта, аддитивно)
   const racks = [];                                    // { li, k, j, x, z, s, face(i), led(v, i) }
   for (let li = 0; li < LINES.length; li++) for (let k = 0; k < NM; k++) for (let j = 0; j < PER; j++) racks.push({ li, k, j, s: LINES[li].s, x: LINES[li].x, z: rackZ(k, j), v: (k * 7 + j * 3 + li * 5) % 3 });
+  // o.rackFilter(r) -> false: стойки нет (пустой цех #82: стоит только первый ряд); по умолчанию — все
+  if (o.rackFilter) racks.splice(0, racks.length, ...racks.filter(o.rackFilter));
   const bodyGeo = new THREE.BoxGeometry(RD, RH, RW - .03);
   inst(bodyGeo, paint(0x1d2a3e, { amp: .16, freq: 1.3 }), racks.map(r => mat(r.x + r.s * RD / 2, RH / 2, r.z)), { hull: 2.6 });
   // верх стойки: светлая кромка (на плейте корпус читается по светлым рёбрам)
@@ -171,6 +173,9 @@ export function buildHall(stage, o = {}) {
   const sconces = inst(sconceGeo, glowM(), pillars.map(p => mat(p.x - p.s * .16, 2.15, p.z)), { hull: 2.2 });
   const plinths = inst(new THREE.BoxGeometry(.06, .12, .4), glowM(), pillars.map(p => mat(p.x - p.s * .13, .075, p.z)));
   pillars.forEach((p, i) => { sconces.setColorAt(i, new THREE.Color(1, 1, 1)); plinths.setColorAt(i, new THREE.Color(1, 1, 1)); });   // цвет инстансов — до первой компиляции шейдера
+  // o.hideSconce(p) -> true: бра этого пилона нет (у камеры внутри зала бра первого пилона влезало в угол кадра «болванкой»)
+  if (o.hideSconce) { const Z = new THREE.Matrix4().makeScale(0, 0, 0); pillars.forEach((p, i) => { if (o.hideSconce(p)) { sconces.setMatrixAt(i, Z); sconces.userData.hull?.setMatrixAt(i, Z); } });
+    sconces.instanceMatrix.needsUpdate = true; if (sconces.userData.hull) sconces.userData.hull.instanceMatrix.needsUpdate = true; }
   // потолочные лампы: корпус + светящийся низ, подвесы
   const lamps = []; for (let ai = 0; ai < AISLES.length; ai++) for (let k = 0; k < NM; k++) lamps.push({ ai, k, x: AISLES[ai], z: moduleMidZ(k) });
   inst(new THREE.BoxGeometry(1.15, .14, .36), paint(0x232c3c, { amp: .1 }), lamps.map(l => mat(l.x, LAMPY + .07, l.z)), { hull: 2.2 });
@@ -196,7 +201,7 @@ export function buildHall(stage, o = {}) {
   // ---------- свечения (спрайты) у главного прохода: бра, лампы. Яркость гасится туманом вручную (спрайты без тумана) ----------
   const sprites = [];
   const spr = (pos, size, color, kind, ref) => { const sp = glow(G, pos, { size, color, opacity: 0 }); sprites.push({ sp, base: sp.material.opacity, kind, ref, size }); return sp; };
-  for (const p of pillars) if (Math.abs(LINES[p.li].a) < 4.7 && p.k <= NM) spr(V(p.x - p.s * .24, 2.15, p.z), .7, 0xffa850, 'sconce', p);
+  for (const p of pillars) if (Math.abs(LINES[p.li].a) < 4.7 && p.k <= NM && !(o.hideSconce && o.hideSconce(p))) spr(V(p.x - p.s * .24, 2.15, p.z), .7, 0xffa850, 'sconce', p);
   for (const l of lamps) if (Math.abs(l.x) < 4.7) spr(V(l.x, LAMPY - .08, l.z), 1.1, 0xffd08a, 'lamp', l);
   // дымка между планами (слабая, аддитивная)
   const hazeM = new THREE.MeshBasicMaterial({ map: softTex(), color: 0x2a6a72, transparent: true, opacity: .07, blending: THREE.AdditiveBlending, depthWrite: false, fog: false });
@@ -279,7 +284,10 @@ export function signTex(text, { kind = 'card', ink = '#1b1a22', col = '#eadfc4',
     }
   });
 }
-export function buildSigns(hall, { front, back, display = false, filter = r => LINES[r.li].ai === MAIN } = {}) {
+// flat: true — табличка/табло ЛЕЖИТ на двери стойки (в её плоскости, верх двери), без кронштейна: в перспективе стойки, без пересечений
+//   соседних табличек; смена надписи — в самой текстуре (front — CanvasTexture, «перекидное табло»), angleFn не нужен
+export function buildSigns(hall, { front, back, display = false, filter = r => LINES[r.li].ai === MAIN, flat = false } = {}) {
+  if (flat) return flatSigns(hall, { front, display, filter });
   const G = hall.group, list = hall.racks.filter(filter);
   const SW = .27, SH = .125, Y = RH - .13;
   // центр таблички: от лица стойки в проход на SW/2 + .04, у ближнего к входу края стойки
@@ -309,14 +317,60 @@ export function buildSigns(hall, { front, back, display = false, filter = r => L
   return { list, set, faceA: fA, faceB: fB };
 }
 
+function flatSigns(hall, { front, display, filter }) {
+  const G = hall.group, list = hall.racks.filter(filter);
+  const SW = .5, SH = .2, Y = RH - .3;
+  const frameGeo = new THREE.BoxGeometry(SW + .03, SH + .03, .018), faceGeo = new THREE.PlaneGeometry(SW, SH);
+  const mk = (geo, m, order = 0) => { const im = new THREE.InstancedMesh(geo, m, list.length); im.frustumCulled = false; im.renderOrder = order; G.add(im); return im; };
+  const frame = mk(frameGeo, paint(display ? 0x0d121c : 0x2a2e38, { amp: .08 })), hull = mk(hullGeo(frameGeo), inkHull(1.6, { wob: .2 }));
+  const fA = mk(faceGeo, new THREE.MeshBasicMaterial({ map: front, fog: true }), 1);
+  const glowL = display ? mk(faceGeo, new THREE.MeshBasicMaterial({ map: display, fog: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }), 2) : null;
+  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = V(0, 0, 0), S = V(1, 1, 1), up = V(0, 1, 0);
+  list.forEach((r, i) => {
+    Q.setFromAxisAngle(up, -r.s * PI / 2);                                  // как лицо стойки: смотрит в проход
+    M.compose(P.set(r.x - r.s * .02, Y, r.z), Q, S); frame.setMatrixAt(i, M); hull.setMatrixAt(i, M);
+    M.compose(P.set(r.x - r.s * .031, Y, r.z), Q, S); fA.setMatrixAt(i, M);
+    if (glowL) { M.compose(P.set(r.x - r.s * .034, Y, r.z), Q, S); glowL.setMatrixAt(i, M); glowL.setColorAt(i, new THREE.Color(0, 0, 0)); }
+  });
+  for (const m of [frame, hull, fA, glowL]) if (m) m.instanceMatrix.needsUpdate = true;
+  function set(_angleFn, glowFn) {
+    if (!glowL || !glowFn) return;
+    list.forEach((r, i) => glowL.setColorAt(i, new THREE.Color().setScalar(1.12 * clamp(glowFn(r)))));
+    glowL.instanceColor.needsUpdate = true;
+  }
+  return { list, set, faceA: fA, faceB: null };
+}
+// перекидное табло для flat-табличек (одна текстура на все таблички — переворачиваются разом): set(p) — 0 старая надпись, 1 новая;
+// верхняя половина старой падает вниз (сжатие по вертикали), затем раскрывается нижняя половина новой — как сплит-флап
+export function flapTex(oldText, newText, { oldRed = true } = {}) {
+  const w = 512, h = 205, c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const card = (text, red) => { const q = document.createElement('canvas'); q.width = w; q.height = h; const y = q.getContext('2d');
+    y.fillStyle = '#eadfc4'; y.fillRect(0, 0, w, h); y.strokeStyle = red ? '#a8231e' : '#1b1a22'; y.lineWidth = 12; y.strokeRect(12, 12, w - 24, h - 24);
+    let fs = 110; y.font = `bold ${fs}px ${NOIR_FONT.type}`; while (y.measureText(text).width > w - 60 && fs > 40) { fs -= 4; y.font = `bold ${fs}px ${NOIR_FONT.type}`; }
+    y.textAlign = 'center'; y.textBaseline = 'middle'; y.fillStyle = red ? '#b3261f' : '#1b1a22'; y.fillText(text, w / 2, h / 2 + 4); return q; };
+  const A = card(oldText, oldRed), B = card(newText, false); let last = -1;
+  const half = (src, top, k) => { const hh = h / 2, sy = top ? 0 : hh, dh = hh * Math.max(0, k);
+    x.drawImage(src, 0, sy, w, hh, 0, top ? hh - dh : hh, w, dh); };
+  return { tex: t, set(p) {
+    const q = Math.round(clamp(p) * 60) / 60; if (q === last) return; last = q;
+    x.clearRect(0, 0, w, h);
+    if (q <= 0) x.drawImage(A, 0, 0); else if (q >= 1) x.drawImage(B, 0, 0);
+    else { half(B, true, 1); half(A, false, 1);                                  // сзади: верх новой, низ старой
+      if (q < .5) { const k = Math.cos(q * PI); half(A, true, k); x.fillStyle = `rgba(0,0,0,${(.35 * (1 - k)).toFixed(3)})`; x.fillRect(0, h / 2 - h / 2 * k, w, h / 2 * k); }
+      else { const k = -Math.cos(q * PI); half(B, false, k); x.fillStyle = `rgba(0,0,0,${(.35 * (1 - k)).toFixed(3)})`; x.fillRect(0, h / 2, w, h / 2 * k); }
+      x.fillStyle = '#111'; x.fillRect(0, h / 2 - 2, w, 4); }
+    t.needsUpdate = true; } };
+}
+
 // ---------- табло «DAY N» (подвес над проходом): тёмная доска, тёплые цифры; текст перерисовывается только при смене числа ----------
-export function dayBoard(G, pos, { w = 1.5, h = .5, ry = 0 } = {}) {
+export function dayBoard(G, pos, { w = 1.5, h = .5, ry = 0, rod = 1.2 } = {}) {   // rod — длина подвесов (до потолка: CEIL - pos.y - h/2)
   const c = document.createElement('canvas'); c.width = 768; c.height = 256; const x = c.getContext('2d');
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   const grp = new THREE.Group(); grp.position.copy(pos); grp.rotation.y = ry; G.add(grp);
   rbox(grp, w + .08, h + .08, .08, paint(0x161c28, { amp: .1 }), 0, 0, -.045, { r: .02, px: 2.6 });
   const face = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, fog: true })); grp.add(face);
-  for (const dx of [-w * .35, w * .35]) rbox(grp, .025, 1.2, .025, paint(0x111722), dx, h / 2 + .6, -.045, { r: .005, px: 1.5 });
+  for (const dx of [-w * .35, w * .35]) rbox(grp, .025, rod, .025, paint(0x111722), dx, h / 2 + rod / 2, -.045, { r: .005, px: 1.5 });
   let last = null;
   return {
     group: grp,

@@ -35,7 +35,9 @@ export function scaleShot(ctx, t, o = {}) {
   const wL = left.w ?? 1, wR = right.w ?? 1, tR = right.at ?? -1;
   const ang = w2 => clamp((w2 - wL) / Math.max(1e-6, w2 + wL), -1, 1) * max;      // >0 — правая чаша ниже
   const a0 = ang(0), a1 = ang(wR), u = t - tR;
-  const th = tR < 0 || u >= 0 ? (tR < 0 ? a1 : a1 + (a0 - a1) * Math.exp(-u * 3.2) * Math.cos(u * 9)) : a0;
+  // L002 slam: тяжёлый груз роняет чашу до упора — удар и короткий отскок, коромысло не перелетает упор
+  const th = tR < 0 || u >= 0 ? (tR < 0 ? a1 : o.slam ? a1 - (a1 - a0) * (u < .12 ? 1 - E.inCubic(u / .12) : .12 * Math.exp(-(u - .12) * 7) * Math.abs(Math.sin((u - .12) * 14))) : a1 + (a0 - a1) * Math.exp(-u * 3.2) * Math.cos(u * 9)) : a0;
+  if (o.cradle) return scaleCradle(ctx, t, o, W, H, th, tR, dur, seed);
   ctx.save();
   wall(ctx, W, H, t, dur, seed);
   camPush(ctx, W, H, t, { dur, from: 1.0, to: 1.07, fx: W / 2, fy: H * .5, drift: 3, seed: 2 });
@@ -59,13 +61,55 @@ export function scaleShot(ctx, t, o = {}) {
     if (fall > 0 && side.label) {
       const r = Math.min(170, side.r ?? 120), gy = lerp(cy - r - 700, cy - r + 10, E.inCubic(fall));
       ctx.save(); ctx.fillStyle = 'rgba(2,3,8,.45)'; ctx.beginPath(); ctx.arc(ex + 14, gy + 18, r, 0, 6.283); ctx.fill();
-      const g = ctx.createRadialGradient(ex - r * .35, gy - r * .4, 0, ex, gy, r); g.addColorStop(0, '#4a5878'); g.addColorStop(1, '#1d2438');
+      const g = ctx.createRadialGradient(ex - r * .35, gy - r * .4, 0, ex, gy, r); g.addColorStop(0, side.col?.[0] ?? '#4a5878'); g.addColorStop(1, side.col?.[1] ?? '#1d2438');   // col: [свет, тень] шара (L002)
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(ex, gy, r, 0, 6.283); ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = NOIR.ink; ctx.stroke();
       label(ctx, side.label, ex, gy, side.size ?? Math.max(30, Math.min(72, r * .42)), Math.max(r * 1.7, 260));
       ctx.restore();
     }
     ctx.fillStyle = '#c99a3c'; ctx.strokeStyle = NOIR.ink; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(ex, cy, 170, 34, 0, 0, Math.PI); ctx.lineTo(ex - 170, cy); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.ellipse(ex, cy, 170, 16, 0, 0, 6.283); ctx.fillStyle = '#e9c66a'; ctx.fill(); ctx.stroke();
+  });
+  ctx.restore();
+  vignette(ctx, W, H, .62); grain(ctx, W, H, t, .07);
+}
+
+// L002 cradle: весы-«люлька» — длинные подвесы сходятся к крюку высоко над грузом, груз лежит В чаше между стропами
+// (стропы перед грузом), чаша ниже груза; основание на полу; подпись груза — в шаре одной строкой, кегль под ширину
+function scaleCradle(ctx, t, o, W, H, th, tR, dur, seed) {
+  const { left = {}, right = {} } = o, rL = Math.min(170, left.r ?? 120), rR = Math.min(170, right.r ?? 120);
+  const px = W / 2, py = H * .21, L = o.L ?? 360, hang = 2 * Math.max(rL, rR) + 70, PW = Math.max(rL, rR) + 40, fy = H * .8;
+  ctx.save();
+  wall(ctx, W, H, t, dur, seed);
+  camPush(ctx, W, H, t, { dur, from: 1.0, to: 1.05, fx: W / 2, fy: H * .5, drift: 3, seed: 2 });
+  const sk = kick(t, tR + .1, 10); ctx.translate(sk * .5, sk * .3);
+  ctx.fillStyle = 'rgba(2,3,8,.5)'; ctx.fillRect(px - 12 + 16, py + 20, 24, fy - py);
+  ctx.fillStyle = '#b8892e'; ctx.strokeStyle = NOIR.ink; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.rect(px - 14, py, 28, fy - py); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.roundRect(px - 220, fy, 440, 46, 12); ctx.fill(); ctx.stroke();
+  const ends = [-1, 1].map(sd => [px + Math.cos(th) * L * sd, py + Math.sin(th) * L * sd]);
+  ctx.save(); ctx.translate(px, py); ctx.rotate(th); ctx.fillStyle = '#d4a548'; ctx.beginPath(); ctx.roundRect(-L - 20, -14, 2 * L + 40, 28, 14); ctx.fill(); ctx.stroke(); ctx.restore();
+  ctx.fillStyle = '#e9c66a'; ctx.beginPath(); ctx.arc(px, py, 26, 0, 6.283); ctx.fill(); ctx.stroke();
+  ends.forEach(([ex, ey], i) => {
+    const side = i ? right : left, r = i ? rR : rL, cy = ey + hang;
+    // крюк на конце коромысла
+    ctx.strokeStyle = NOIR.ink; ctx.lineWidth = 5; ctx.fillStyle = '#e9c66a'; ctx.beginPath(); ctx.arc(ex, ey, 11, 0, 6.283); ctx.fill(); ctx.stroke();
+    // груз: падает сверху в чашу (до чаши и строп — стропы и кромка чаши перед ним)
+    const fall = i && tR >= 0 ? clamp((t - (tR - .3)) / .3) : 1;
+    if (fall > 0 && side.label) {
+      const gy = lerp(cy - r - 700, cy - r + 6, E.inCubic(fall));
+      ctx.save(); ctx.beginPath(); ctx.rect(ex - 400, cy - 900, 800, 900 + 6); ctx.clip();
+      ctx.fillStyle = 'rgba(2,3,8,.45)'; ctx.beginPath(); ctx.arc(ex + 14, gy + 18, r, 0, 6.283); ctx.fill();
+      const g = ctx.createRadialGradient(ex - r * .35, gy - r * .4, 0, ex, gy, r); g.addColorStop(0, side.col?.[0] ?? '#4a5878'); g.addColorStop(1, side.col?.[1] ?? '#1d2438');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(ex, gy, r, 0, 6.283); ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = NOIR.ink; ctx.stroke();
+      const lines = String(side.label).split(/\n/), fz0 = side.size ?? Math.max(30, Math.min(64, r * .42));
+      ctx.font = `800 ${fz0}px ${FONT.label}`; const mw = Math.max(...lines.map(l => ctx.measureText(l).width)), fz = Math.min(fz0, fz0 * r * 1.62 / mw);
+      lines.forEach((l, j) => label(ctx, l, ex, gy + (j - (lines.length - 1) / 2) * fz * 1.12, fz, 4000));
+      ctx.restore();
+    }
+    // стропы: от крюка к кромке чаши — перед грузом
+    ctx.strokeStyle = '#8a6a2a'; ctx.lineWidth = 4; for (const dx of [-PW, PW]) { ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex + dx, cy); ctx.stroke(); }
+    ctx.fillStyle = '#c99a3c'; ctx.strokeStyle = NOIR.ink; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(ex, cy, PW, 34, 0, 0, Math.PI); ctx.lineTo(ex - PW, cy); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(ex, cy, PW, 10, 0, 0, Math.PI); ctx.fillStyle = '#e9c66a'; ctx.fill(); ctx.stroke();
   });
   ctx.restore();
   vignette(ctx, W, H, .62); grain(ctx, W, H, t, .07);
@@ -99,8 +143,12 @@ export function profitChart(ctx, t, o = {}) {
   const col = won ? '#6fcf7a' : NOIR.redHi;
   ctx.lineJoin = 'round'; ctx.lineCap = 'round';
   ctx.beginPath(); pp.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.strokeStyle = NOIR.ink; ctx.lineWidth = 18; ctx.stroke();
-  ctx.beginPath(); pp.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.strokeStyle = col; ctx.lineWidth = 10; ctx.stroke();
-  const hd = pp[pp.length - 1]; ctx.fillStyle = col; ctx.strokeStyle = NOIR.ink; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(hd[0], hd[1], 16, 0, 6.283); ctx.fill(); ctx.stroke();
+  // цвет по участкам (ревью L002 С15): до перелома (ноль) — красный, после — зелёный; прошлый участок не перекрашивается
+  const ic = Math.round(cross * N), red = pp.slice(0, Math.min(pp.length, ic + 1)), grn = pp.length > ic ? pp.slice(ic) : [];
+  ctx.beginPath(); red.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.strokeStyle = NOIR.redHi; ctx.lineWidth = 10; ctx.stroke();
+  if (grn.length > 1) { ctx.beginPath(); grn.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.strokeStyle = '#6fcf7a'; ctx.lineWidth = 10; ctx.stroke(); }
+  if (o.title) { ctx.save(); ctx.font = `bold 46px ${FONT.type}`; ctx.letterSpacing = '6px'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = NOIR.amber; ctx.fillText(o.title, x0, y0 - 24, x1 - x0); ctx.restore(); }   // подпись: чей график
+  const hd = pp[pp.length - 1]; ctx.fillStyle = pp.length > Math.round(cross * N) + 1 ? '#6fcf7a' : NOIR.redHi; ctx.strokeStyle = NOIR.ink; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(hd[0], hd[1], 16, 0, 6.283); ctx.fill(); ctx.stroke();
   if (won) { const u = clamp((t - at) / .5); ctx.strokeStyle = `rgba(111,207,122,${(1 - u).toFixed(3)})`; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(lerp(x0, x1, cross), zy, 30 + 160 * u, 0, 6.283); ctx.stroke(); }
   ctx.restore();
   vignette(ctx, W, H, .62); grain(ctx, W, H, t, .07);
