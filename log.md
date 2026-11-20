@@ -166,3 +166,9 @@ touched: production/L002/{shotlist.md,animatic/make_shotlist.py,animatic/make_ti
 
 ## [2026-11-20 14:00] video | L002 аниматик: 348 планов, 15:58, энергия 1.20 против 1.00 у конкурента (8 из 9 глав выше; гл. 1 1.99 против 2.90, на уровне L001 2.03), мерцания нет (max 0.285)
 touched: production/L002/{animatic/,shotlist.md}, engine/src/templates/{social.js,gauges.js}
+
+## [2026-11-20 13:40] video | L002 звук: система L001 перенесена в production/L002/sound, разметка всех 348 планов (1533 звука, по главам 70–120/мин), фон только из записей CC0 без синтетического шума, сведены пилотные гл. 0–1 и 8 (−14.0 LUFS, TP −1.3/−3.4 dBTP, фон чист: Whisper пуст, earshot чисто, верх подложки ≤ −87 dBFS); +90 записей CC0, 8 треков CC BY
+touched: production/L002/sound/, wiki/craft/sound-design-longform.md (§9г)
+
+## [2026-11-20 17:00] video | L002 полный ролик со звуком: film/out/full_sound.mp4, 15:57.8, 28735 кадров, −14.0 LUFS / −1.3 dBTP, сдвиг звука к главам 0 мс; все главы сведены по финальным рендерам (хук: голос +16 дБ над остальным), фон чист (earshot, Whisper с VAD — пусто)
+touched: production/L002/sound/, production/L002/film/out/{full.mp4,full_sound.mp4}

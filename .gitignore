@@ -34,3 +34,7 @@ production/longform/**/*.png
 production/longform/**/*.jpg
 
 __pycache__/
+
+# L002: кэш загрузок звука и производные плейты (пересоздаются)
+production/L002/sound/lib/_dl/
+production/L002/film/assets/*.png

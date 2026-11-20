@@ -1,0 +1,1534 @@
+{
+ "hit.punch": [
+  {
+   "path": "sound/lib/cand/hit.punch/bank_impact_punch.wav",
+   "src": "bank",
+   "name": "impact/punch",
+   "z": 3.03
+  }
+ ],
+ "sting.title": [
+  {
+   "path": "sound/lib/cand/sting.title/layer_boom_chord_air.wav",
+   "src": "layer",
+   "name": "layer_boom_chord_air",
+   "z": 4.54
+  },
+  {
+   "path": "sound/lib/cand/sting.title/layer_boom_chord.wav",
+   "src": "layer",
+   "name": "layer_boom_chord",
+   "z": 4.06
+  }
+ ],
+ "sting.chapter": [
+  {
+   "path": "sound/lib/cand/sting.chapter/layer_swell_chord.wav",
+   "src": "layer",
+   "name": "layer_swell_chord",
+   "z": 2.76
+  },
+  {
+   "path": "sound/lib/cand/sting.chapter/bank_impact_swell.wav",
+   "src": "bank",
+   "name": "impact/swell",
+   "z": 2.2
+  }
+ ],
+ "riser.title": [
+  {
+   "path": "sound/lib/cand/riser.title/bank_riser_tension.wav",
+   "src": "bank",
+   "name": "riser/tension",
+   "z": 3.04
+  },
+  {
+   "path": "sound/lib/cand/riser.title/bank_riser_swell.wav",
+   "src": "bank",
+   "name": "riser/swell",
+   "z": 2.79
+  }
+ ],
+ "shutter": [
+  {
+   "path": "sound/lib/rec/foley/shutter_01.wav",
+   "src": "rec",
+   "name": "shutter_01",
+   "z": 5.3
+  },
+  {
+   "path": "sound/lib/rec/foley/shutter_03.wav",
+   "src": "rec",
+   "name": "shutter_03",
+   "z": 4.42
+  },
+  {
+   "path": "sound/lib/rec/foley/shutter_02.wav",
+   "src": "rec",
+   "name": "shutter_02",
+   "z": 4.4
+  }
+ ],
+ "box.tap": [
+  {
+   "path": "sound/lib/rec/foley/box_tap_01.wav",
+   "src": "rec",
+   "name": "box_tap_01",
+   "z": 3.51
+  },
+  {
+   "path": "sound/lib/rec/foley/box_tap_03.wav",
+   "src": "rec",
+   "name": "box_tap_03",
+   "z": 3.51
+  },
+  {
+   "path": "sound/lib/rec/foley/box_tap_02.wav",
+   "src": "rec",
+   "name": "box_tap_02",
+   "z": 3.23
+  }
+ ],
+ "switch.click": [
+  {
+   "path": "sound/lib/rec/foley/switch_click_01.wav",
+   "src": "rec",
+   "name": "switch_click_01",
+   "z": 3.76
+  },
+  {
+   "path": "sound/lib/rec/foley/switch_click_03.wav",
+   "src": "rec",
+   "name": "switch_click_03",
+   "z": 3.18
+  },
+  {
+   "path": "sound/lib/rec/foley/switch_click_02.wav",
+   "src": "rec",
+   "name": "switch_click_02",
+   "z": 3.17
+  }
+ ],
+ "stamp": [
+  {
+   "path": "sound/lib/rec/foley/stamp_01.wav",
+   "src": "rec",
+   "name": "stamp_01",
+   "z": 3.54
+  }
+ ],
+ "glass.clink": [
+  {
+   "path": "sound/lib/rec/foley/glass_clink_01.wav",
+   "src": "rec",
+   "name": "glass_clink_01",
+   "z": 5.03
+  },
+  {
+   "path": "sound/lib/rec/foley/glass_clink_02.wav",
+   "src": "rec",
+   "name": "glass_clink_02",
+   "z": 4.85
+  },
+  {
+   "path": "sound/lib/rec/foley/glass_clink_03.wav",
+   "src": "rec",
+   "name": "glass_clink_03",
+   "z": 4.8
+  }
+ ],
+ "photo.drop": [
+  {
+   "path": "sound/lib/rec/foley/photo_drop_01.wav",
+   "src": "rec",
+   "name": "photo_drop_01",
+   "z": 3.92
+  },
+  {
+   "path": "sound/lib/rec/foley/photo_drop_02.wav",
+   "src": "rec",
+   "name": "photo_drop_02",
+   "z": 3.84
+  },
+  {
+   "path": "sound/lib/rec/foley/photo_drop_03.wav",
+   "src": "rec",
+   "name": "photo_drop_03",
+   "z": 3.7
+  }
+ ],
+ "amb.rain_window": [
+  {
+   "path": "sound/lib/rec/amb/amb_rain_window_01.wav",
+   "gain_db": 0
+  }
+ ],
+ "amb.wet_tyres": [
+  {
+   "path": "sound/lib/rec/amb/amb_rain_traffic_02.wav",
+   "gain_db": 0
+  }
+ ],
+ "amb.office_tone": [
+  {
+   "path": "sound/lib/rec/amb/amb_office_tone_02.wav",
+   "gain_db": 0
+  }
+ ],
+ "amb.clock": [
+  {
+   "path": "sound/lib/rec/amb/amb_clock_02.wav",
+   "gain_db": 0
+  }
+ ],
+ "amb.birds": [
+  {
+   "path": "sound/lib/rec/amb/amb_birds_day_01.wav",
+   "gain_db": 0
+  }
+ ],
+ "amb.fluor": [
+  {
+   "path": "sound/lib/rec/amb/amb_fluor_02.wav",
+   "gain_db": 0
+  }
+ ],
+ "amb.hall": [
+  {
+   "path": "sound/lib/rec/amb/amb_hall_03.wav",
+   "src": "rec",
+   "name": "amb_hall_03",
+   "z": 4.36
+  }
+ ],
+ "amb.hvac": [
+  {
+   "path": "sound/lib/rec/amb/amb_hvac_02.wav",
+   "gain_db": 0
+  }
+ ],
+ "amb.servers": [
+  {
+   "path": "sound/lib/rec/amb/amb_servers_01.wav",
+   "gain_db": 0
+  }
+ ],
+ "amb.warehouse": [
+  {
+   "path": "sound/lib/rec/amb/amb_warehouse_01.wav",
+   "gain_db": 0
+  }
+ ],
+ "applause": [
+  {
+   "path": "sound/lib/rec/foley/applause_01.wav",
+   "src": "rec",
+   "name": "applause_01",
+   "z": 4.77
+  },
+  {
+   "path": "sound/lib/rec/foley/applause_02.wav",
+   "src": "rec",
+   "name": "applause_02",
+   "z": 4.31
+  }
+ ],
+ "beep": [
+  {
+   "path": "sound/lib/rec/foley/beep_03.wav",
+   "src": "rec",
+   "name": "beep_03",
+   "z": 4.56
+  },
+  {
+   "path": "sound/lib/rec/foley/beep_01.wav",
+   "src": "rec",
+   "name": "beep_01",
+   "z": 4.51
+  },
+  {
+   "path": "sound/lib/rec/foley/beep_02.wav",
+   "src": "rec",
+   "name": "beep_02",
+   "z": 4.46
+  }
+ ],
+ "box.lid": [
+  {
+   "path": "sound/lib/rec/foley/box_lid_01.wav",
+   "src": "rec",
+   "name": "box_lid_01",
+   "z": 5.54
+  },
+  {
+   "path": "sound/lib/rec/foley/box_lid_02.wav",
+   "src": "rec",
+   "name": "box_lid_02",
+   "z": 4.99
+  },
+  {
+   "path": "sound/lib/rec/foley/box_lid_03.wav",
+   "src": "rec",
+   "name": "box_lid_03",
+   "z": 4.32
+  }
+ ],
+ "car.door": [
+  {
+   "path": "sound/lib/rec/foley/car_door_01.wav",
+   "src": "rec",
+   "name": "car_door_01",
+   "z": 4.43
+  },
+  {
+   "path": "sound/lib/rec/foley/car_door_02.wav",
+   "src": "rec",
+   "name": "car_door_02",
+   "z": 4.32
+  },
+  {
+   "path": "sound/lib/rec/foley/car_door_03.wav",
+   "src": "rec",
+   "name": "car_door_03",
+   "z": 4.22
+  }
+ ],
+ "cash": [
+  {
+   "path": "sound/lib/rec/foley/cash_04.wav",
+   "src": "rec",
+   "name": "cash_04",
+   "z": 6.28
+  },
+  {
+   "path": "sound/lib/rec/foley/cash_01.wav",
+   "src": "rec",
+   "name": "cash_01",
+   "z": 4.4
+  },
+  {
+   "path": "sound/lib/rec/foley/cash_02.wav",
+   "src": "rec",
+   "name": "cash_02",
+   "z": 3.76
+  }
+ ],
+ "chair.creak": [
+  {
+   "path": "sound/lib/rec/foley/chair_creak_03.wav",
+   "src": "rec",
+   "name": "chair_creak_03",
+   "z": 4.63
+  },
+  {
+   "path": "sound/lib/rec/foley/chair_creak_01.wav",
+   "src": "rec",
+   "name": "chair_creak_01",
+   "z": 4.34
+  },
+  {
+   "path": "sound/lib/rec/foley/chair_creak_02.wav",
+   "src": "rec",
+   "name": "chair_creak_02",
+   "z": 4.07
+  }
+ ],
+ "chair.scrape": [
+  {
+   "path": "sound/lib/rec/foley/chair_scrape_01.wav",
+   "src": "rec",
+   "name": "chair_scrape_01",
+   "z": 4.13
+  },
+  {
+   "path": "sound/lib/rec/foley/chair_scrape_02.wav",
+   "src": "rec",
+   "name": "chair_scrape_02",
+   "z": 3.78
+  },
+  {
+   "path": "sound/lib/rec/foley/chair_scrape_03.wav",
+   "src": "rec",
+   "name": "chair_scrape_03",
+   "z": 3.64
+  }
+ ],
+ "cloth.rustle": [
+  {
+   "path": "sound/lib/rec/foley/cloth_rustle_01.wav",
+   "src": "rec",
+   "name": "cloth_rustle_01",
+   "z": 4.55
+  },
+  {
+   "path": "sound/lib/rec/foley/cloth_rustle_03.wav",
+   "src": "rec",
+   "name": "cloth_rustle_03",
+   "z": 4.34
+  },
+  {
+   "path": "sound/lib/rec/foley/cloth_rustle_02.wav",
+   "src": "rec",
+   "name": "cloth_rustle_02",
+   "z": 3.66
+  }
+ ],
+ "cloth.slide": [
+  {
+   "path": "sound/lib/rec/foley/cloth_rustle_01.wav",
+   "src": "rec",
+   "name": "cloth_rustle_01",
+   "z": 4.55
+  },
+  {
+   "path": "sound/lib/rec/foley/cloth_rustle_03.wav",
+   "src": "rec",
+   "name": "cloth_rustle_03",
+   "z": 4.34
+  },
+  {
+   "path": "sound/lib/rec/foley/cloth_rustle_02.wav",
+   "src": "rec",
+   "name": "cloth_rustle_02",
+   "z": 3.66
+  }
+ ],
+ "crate.set": [
+  {
+   "path": "sound/lib/rec/foley/crate_set_01.wav",
+   "src": "rec",
+   "name": "crate_set_01",
+   "z": 3.83
+  },
+  {
+   "path": "sound/lib/rec/foley/crate_set_02.wav",
+   "src": "rec",
+   "name": "crate_set_02",
+   "z": 3.83
+  },
+  {
+   "path": "sound/lib/rec/foley/crate_set_03.wav",
+   "src": "rec",
+   "name": "crate_set_03",
+   "z": 3.39
+  }
+ ],
+ "box.set": [
+  {
+   "path": "sound/lib/rec/foley/crate_set_01.wav",
+   "src": "rec",
+   "name": "crate_set_01",
+   "z": 3.83
+  },
+  {
+   "path": "sound/lib/rec/foley/crate_set_02.wav",
+   "src": "rec",
+   "name": "crate_set_02",
+   "z": 3.83
+  },
+  {
+   "path": "sound/lib/rec/foley/crate_set_03.wav",
+   "src": "rec",
+   "name": "crate_set_03",
+   "z": 3.39
+  }
+ ],
+ "crowd.react": [
+  {
+   "path": "sound/lib/rec/foley/crowd_react_02.wav",
+   "src": "rec",
+   "name": "crowd_react_02",
+   "z": 5.05
+  },
+  {
+   "path": "sound/lib/rec/foley/crowd_react_03.wav",
+   "src": "rec",
+   "name": "crowd_react_03",
+   "z": 4.48
+  },
+  {
+   "path": "sound/lib/rec/foley/crowd_react_01.wav",
+   "src": "rec",
+   "name": "crowd_react_01",
+   "z": 4.23
+  }
+ ],
+ "door.slam": [
+  {
+   "path": "sound/lib/rec/foley/door_slam_01.wav",
+   "src": "rec",
+   "name": "door_slam_01",
+   "z": 4.79
+  },
+  {
+   "path": "sound/lib/rec/foley/door_slam_02.wav",
+   "src": "rec",
+   "name": "door_slam_02",
+   "z": 4.73
+  },
+  {
+   "path": "sound/lib/rec/foley/door_slam_03.wav",
+   "src": "rec",
+   "name": "door_slam_03",
+   "z": 4.56
+  }
+ ],
+ "flash.pop": [
+  {
+   "path": "sound/lib/rec/foley/flash_pop_01.wav",
+   "src": "rec",
+   "name": "flash_pop_01",
+   "z": 2.96
+  },
+  {
+   "path": "sound/lib/rec/foley/flash_pop_02.wav",
+   "src": "rec",
+   "name": "flash_pop_02",
+   "z": 2.74
+  },
+  {
+   "path": "sound/lib/rec/foley/flash_pop_03.wav",
+   "src": "rec",
+   "name": "flash_pop_03",
+   "z": 2.07
+  }
+ ],
+ "folder.close": [
+  {
+   "path": "sound/lib/rec/foley/folder_close_02.wav",
+   "src": "rec",
+   "name": "folder_close_02",
+   "z": 2.75
+  },
+  {
+   "path": "sound/lib/rec/foley/folder_close_01.wav",
+   "src": "rec",
+   "name": "folder_close_01",
+   "z": 2.65
+  },
+  {
+   "path": "sound/lib/rec/foley/folder_close_03.wav",
+   "src": "rec",
+   "name": "folder_close_03",
+   "z": 2.07
+  }
+ ],
+ "headphone": [
+  {
+   "path": "sound/lib/rec/foley/headphone_01.wav",
+   "src": "rec",
+   "name": "headphone_01",
+   "z": 4.72
+  },
+  {
+   "path": "sound/lib/rec/foley/headphone_02.wav",
+   "src": "rec",
+   "name": "headphone_02",
+   "z": 3.76
+  }
+ ],
+ "key.jingle": [
+  {
+   "path": "sound/lib/rec/foley/key_jingle_03.wav",
+   "src": "rec",
+   "name": "key_jingle_03",
+   "z": 5.87
+  },
+  {
+   "path": "sound/lib/rec/foley/key_jingle_02.wav",
+   "src": "rec",
+   "name": "key_jingle_02",
+   "z": 4.78
+  },
+  {
+   "path": "sound/lib/rec/foley/key_jingle_01.wav",
+   "src": "rec",
+   "name": "key_jingle_01",
+   "z": 4.62
+  }
+ ],
+ "keyboard": [
+  {
+   "path": "sound/lib/rec/foley/keyboard_02.wav",
+   "src": "rec",
+   "name": "keyboard_02",
+   "z": 5.16
+  },
+  {
+   "path": "sound/lib/rec/foley/keyboard_01.wav",
+   "src": "rec",
+   "name": "keyboard_01",
+   "z": 5.15
+  },
+  {
+   "path": "sound/lib/rec/foley/keyboard_03.wav",
+   "src": "rec",
+   "name": "keyboard_03",
+   "z": 4.79
+  }
+ ],
+ "knock": [
+  {
+   "path": "sound/lib/rec/foley/knock_01.wav",
+   "src": "rec",
+   "name": "knock_01",
+   "z": 5.06
+  },
+  {
+   "path": "sound/lib/rec/foley/knock_02.wav",
+   "src": "rec",
+   "name": "knock_02",
+   "z": 4.86
+  },
+  {
+   "path": "sound/lib/rec/foley/knock_03.wav",
+   "src": "rec",
+   "name": "knock_03",
+   "z": 4.81
+  }
+ ],
+ "lamp.buzz": [
+  {
+   "path": "sound/lib/rec/tone/lamp_buzz_01.wav",
+   "src": "rec",
+   "name": "lamp_buzz_01",
+   "z": 3.75
+  },
+  {
+   "path": "sound/lib/rec/tone/lamp_buzz_02.wav",
+   "src": "rec",
+   "name": "lamp_buzz_02",
+   "z": 3.69
+  },
+  {
+   "path": "sound/lib/rec/tone/lamp_buzz_03.wav",
+   "src": "rec",
+   "name": "lamp_buzz_03",
+   "z": 3.32
+  }
+ ],
+ "map.route": [
+  {
+   "path": "sound/lib/rec/foley/map_route_03.wav",
+   "src": "rec",
+   "name": "map_route_03",
+   "z": 6.41
+  },
+  {
+   "path": "sound/lib/rec/foley/map_route_01.wav",
+   "src": "rec",
+   "name": "map_route_01",
+   "z": 5.93
+  },
+  {
+   "path": "sound/lib/rec/foley/map_route_02.wav",
+   "src": "rec",
+   "name": "map_route_02",
+   "z": 5.76
+  }
+ ],
+ "marker.write": [
+  {
+   "path": "sound/lib/rec/foley/marker_write_01.wav",
+   "src": "rec",
+   "name": "marker_write_01",
+   "z": 5.93
+  },
+  {
+   "path": "sound/lib/rec/foley/marker_write_03.wav",
+   "src": "rec",
+   "name": "marker_write_03",
+   "z": 5.83
+  },
+  {
+   "path": "sound/lib/rec/foley/marker_write_02.wav",
+   "src": "rec",
+   "name": "marker_write_02",
+   "z": 5.1
+  }
+ ],
+ "marker.line": [
+  {
+   "path": "sound/lib/rec/foley/marker_write_01.wav",
+   "src": "rec",
+   "name": "marker_write_01",
+   "z": 5.93
+  },
+  {
+   "path": "sound/lib/rec/foley/marker_write_03.wav",
+   "src": "rec",
+   "name": "marker_write_03",
+   "z": 5.83
+  },
+  {
+   "path": "sound/lib/rec/foley/marker_write_02.wav",
+   "src": "rec",
+   "name": "marker_write_02",
+   "z": 5.1
+  }
+ ],
+ "marker.hl": [
+  {
+   "path": "sound/lib/rec/foley/marker_write_01.wav",
+   "src": "rec",
+   "name": "marker_write_01",
+   "z": 5.93
+  },
+  {
+   "path": "sound/lib/rec/foley/marker_write_03.wav",
+   "src": "rec",
+   "name": "marker_write_03",
+   "z": 5.83
+  },
+  {
+   "path": "sound/lib/rec/foley/marker_write_02.wav",
+   "src": "rec",
+   "name": "marker_write_02",
+   "z": 5.1
+  }
+ ],
+ "marker.circle": [
+  {
+   "path": "sound/lib/rec/foley/marker_write_01.wav",
+   "src": "rec",
+   "name": "marker_write_01",
+   "z": 5.93
+  },
+  {
+   "path": "sound/lib/rec/foley/marker_write_03.wav",
+   "src": "rec",
+   "name": "marker_write_03",
+   "z": 5.83
+  },
+  {
+   "path": "sound/lib/rec/foley/marker_write_02.wav",
+   "src": "rec",
+   "name": "marker_write_02",
+   "z": 5.1
+  }
+ ],
+ "marker.cross": [
+  {
+   "path": "sound/lib/rec/foley/marker_write_01.wav",
+   "src": "rec",
+   "name": "marker_write_01",
+   "z": 5.93
+  },
+  {
+   "path": "sound/lib/rec/foley/marker_write_03.wav",
+   "src": "rec",
+   "name": "marker_write_03",
+   "z": 5.83
+  },
+  {
+   "path": "sound/lib/rec/foley/marker_write_02.wav",
+   "src": "rec",
+   "name": "marker_write_02",
+   "z": 5.1
+  }
+ ],
+ "paper.handle": [
+  {
+   "path": "sound/lib/rec/foley/paper_handle_01.wav",
+   "src": "rec",
+   "name": "paper_handle_01",
+   "z": 3.35
+  },
+  {
+   "path": "sound/lib/rec/foley/paper_handle_02.wav",
+   "src": "rec",
+   "name": "paper_handle_02",
+   "z": 2.55
+  },
+  {
+   "path": "sound/lib/rec/foley/paper_handle_03.wav",
+   "src": "rec",
+   "name": "paper_handle_03",
+   "z": 2.26
+  }
+ ],
+ "page.turn": [
+  {
+   "path": "sound/lib/rec/foley/paper_handle_01.wav",
+   "src": "rec",
+   "name": "paper_handle_01",
+   "z": 3.35
+  },
+  {
+   "path": "sound/lib/rec/foley/paper_handle_02.wav",
+   "src": "rec",
+   "name": "paper_handle_02",
+   "z": 2.55
+  },
+  {
+   "path": "sound/lib/rec/foley/paper_handle_03.wav",
+   "src": "rec",
+   "name": "paper_handle_03",
+   "z": 2.26
+  }
+ ],
+ "paper.slide": [
+  {
+   "path": "sound/lib/rec/foley/paper_slide_01.wav",
+   "src": "rec",
+   "name": "paper_slide_01",
+   "z": 4.38
+  },
+  {
+   "path": "sound/lib/rec/foley/paper_slide_02.wav",
+   "src": "rec",
+   "name": "paper_slide_02",
+   "z": 4.36
+  },
+  {
+   "path": "sound/lib/rec/foley/paper_slide_03.wav",
+   "src": "rec",
+   "name": "paper_slide_03",
+   "z": 3.43
+  }
+ ],
+ "phone.pickup": [
+  {
+   "path": "sound/lib/rec/foley/phone_pickup_01.wav",
+   "src": "rec",
+   "name": "phone_pickup_01",
+   "z": 3.94
+  },
+  {
+   "path": "sound/lib/rec/foley/phone_pickup_03.wav",
+   "src": "rec",
+   "name": "phone_pickup_03",
+   "z": 3.46
+  },
+  {
+   "path": "sound/lib/rec/foley/phone_pickup_02.wav",
+   "src": "rec",
+   "name": "phone_pickup_02",
+   "z": 3.29
+  }
+ ],
+ "photo.pat": [
+  {
+   "path": "sound/lib/rec/foley/photo_drop_01.wav",
+   "src": "rec",
+   "name": "photo_drop_01",
+   "z": 3.92
+  },
+  {
+   "path": "sound/lib/rec/foley/photo_drop_02.wav",
+   "src": "rec",
+   "name": "photo_drop_02",
+   "z": 3.84
+  },
+  {
+   "path": "sound/lib/rec/foley/photo_drop_03.wav",
+   "src": "rec",
+   "name": "photo_drop_03",
+   "z": 3.7
+  }
+ ],
+ "paper.place": [
+  {
+   "path": "sound/lib/rec/foley/photo_drop_01.wav",
+   "src": "rec",
+   "name": "photo_drop_01",
+   "z": 3.92
+  },
+  {
+   "path": "sound/lib/rec/foley/photo_drop_02.wav",
+   "src": "rec",
+   "name": "photo_drop_02",
+   "z": 3.84
+  },
+  {
+   "path": "sound/lib/rec/foley/photo_drop_03.wav",
+   "src": "rec",
+   "name": "photo_drop_03",
+   "z": 3.7
+  }
+ ],
+ "steps": [
+  {
+   "path": "sound/lib/rec/foley/steps_01.wav",
+   "src": "rec",
+   "name": "steps_01",
+   "z": 5.68
+  },
+  {
+   "path": "sound/lib/rec/foley/steps_02.wav",
+   "src": "rec",
+   "name": "steps_02",
+   "z": 4.72
+  },
+  {
+   "path": "sound/lib/rec/foley/steps_03.wav",
+   "src": "rec",
+   "name": "steps_03",
+   "z": 4.68
+  }
+ ],
+ "string.pull": [
+  {
+   "path": "sound/lib/rec/foley/string_pull_01.wav",
+   "src": "rec",
+   "name": "string_pull_01",
+   "z": 2.54
+  },
+  {
+   "path": "sound/lib/rec/foley/string_pull_02.wav",
+   "src": "rec",
+   "name": "string_pull_02",
+   "z": 2.51
+  }
+ ],
+ "tag.slap": [
+  {
+   "path": "sound/lib/rec/foley/tag_slap_01.wav",
+   "src": "rec",
+   "name": "tag_slap_01",
+   "z": 2.6
+  },
+  {
+   "path": "sound/lib/rec/foley/tag_slap_02.wav",
+   "src": "rec",
+   "name": "tag_slap_02",
+   "z": 2.59
+  }
+ ],
+ "tag.pop": [
+  {
+   "path": "sound/lib/rec/foley/tag_slap_01.wav",
+   "src": "rec",
+   "name": "tag_slap_01",
+   "z": 2.6
+  },
+  {
+   "path": "sound/lib/rec/foley/tag_slap_02.wav",
+   "src": "rec",
+   "name": "tag_slap_02",
+   "z": 2.59
+  }
+ ],
+ "type.bell": [
+  {
+   "path": "sound/lib/rec/foley/type_bell_01.wav",
+   "src": "rec",
+   "name": "type_bell_01",
+   "z": 4.59
+  },
+  {
+   "path": "sound/lib/rec/foley/type_bell_02.wav",
+   "src": "rec",
+   "name": "type_bell_02",
+   "z": 3.87
+  }
+ ],
+ "type.key": [
+  {
+   "path": "sound/lib/rec/foley/type_key_01.wav",
+   "src": "rec",
+   "name": "type_key_01",
+   "z": 4.58
+  },
+  {
+   "path": "sound/lib/rec/foley/type_key_02.wav",
+   "src": "rec",
+   "name": "type_key_02",
+   "z": 4.58
+  },
+  {
+   "path": "sound/lib/rec/foley/type_key_04.wav",
+   "src": "rec",
+   "name": "type_key_04",
+   "z": 4.58
+  }
+ ],
+ "water.splash": [
+  {
+   "path": "sound/lib/rec/foley/water_splash_01.wav",
+   "src": "rec",
+   "name": "water_splash_01",
+   "z": 5.35
+  },
+  {
+   "path": "sound/lib/rec/foley/water_splash_03.wav",
+   "src": "rec",
+   "name": "water_splash_03",
+   "z": 4.89
+  },
+  {
+   "path": "sound/lib/rec/foley/water_splash_02.wav",
+   "src": "rec",
+   "name": "water_splash_02",
+   "z": 4.55
+  }
+ ],
+ "laugh.man": [
+  {
+   "path": "sound/lib/rec/foley/laugh_man_04.wav",
+   "src": "rec",
+   "name": "laugh_man_04",
+   "gain_db": 0
+  }
+ ],
+ "laugh.woman": [
+  {
+   "path": "sound/lib/rec/foley/laugh_woman_02.wav",
+   "src": "rec",
+   "name": "laugh_woman_02",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/laugh_woman_03.wav",
+   "src": "rec",
+   "name": "laugh_woman_03",
+   "gain_db": 0
+  }
+ ],
+ "laugh.group": [
+  {
+   "path": "sound/lib/rec/foley/laugh_group_01.wav",
+   "gain_db": 0
+  }
+ ],
+ "pen.click": [
+  {
+   "path": "sound/lib/rec/foley/pen_click_01.wav",
+   "src": "rec",
+   "name": "pen_click_01",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/pen_click_02.wav",
+   "src": "rec",
+   "name": "pen_click_02",
+   "gain_db": 0
+  }
+ ],
+ "finger.tap": [
+  {
+   "path": "sound/lib/rec/foley/finger_tap_01.wav",
+   "src": "rec",
+   "name": "finger_tap_01",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/finger_tap_02.wav",
+   "src": "rec",
+   "name": "finger_tap_02",
+   "gain_db": 0
+  }
+ ],
+ "printer": [
+  {
+   "path": "sound/lib/rec/foley/printer_01.wav",
+   "src": "rec",
+   "name": "printer_01",
+   "gain_db": 0
+  }
+ ],
+ "amb.office_tone1": [
+  {
+   "path": "sound/lib/rec/amb/amb_office_tone_01.wav",
+   "gain_db": 0
+  }
+ ],
+ "amb.hvac1": [
+  {
+   "path": "sound/lib/rec/amb/amb_hvac_01.wav",
+   "gain_db": 0
+  }
+ ],
+ "amb.hvac3": [
+  {
+   "path": "sound/lib/rec/amb/amb_hvac_03.wav",
+   "gain_db": 0
+  }
+ ],
+ "amb.servers3": [
+  {
+   "path": "sound/lib/rec/amb/amb_servers_03.wav",
+   "gain_db": 0
+  }
+ ],
+ "amb.hall01": [
+  {
+   "path": "sound/lib/rec/amb/amb_hall_01.wav",
+   "gain_db": 0
+  }
+ ],
+ "coins.pour": [
+  {
+   "path": "sound/lib/rec/foley/coins_pour_01.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/coins_pour_02.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/coins_pour_03.wav",
+   "gain_db": 0
+  }
+ ],
+ "crowd.cheer": [
+  {
+   "path": "sound/lib/rec/foley/crowd_cheer_01.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/crowd_cheer_03.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/crowd_cheer_02.wav",
+   "gain_db": 0
+  }
+ ],
+ "stack.drop": [
+  {
+   "path": "sound/lib/rec/foley/folder_close_01.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/folder_close_03.wav",
+   "gain_db": 0
+  }
+ ],
+ "paper.flap": [
+  {
+   "path": "sound/lib/rec/foley/paper_flap_02.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/paper_flap_04.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/paper_flap_03.wav",
+   "gain_db": 0
+  }
+ ],
+ "paper.fold": [
+  {
+   "path": "sound/lib/rec/foley/paper_fold_01.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/paper_fold_02.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/paper_fold_03.wav",
+   "gain_db": 0
+  }
+ ],
+ "scroll.unroll": [
+  {
+   "path": "sound/lib/rec/foley/scroll_unroll_01.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/scroll_unroll_02.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/scroll_unroll_03.wav",
+   "gain_db": 0
+  }
+ ],
+ "keys.drop": [
+  {
+   "path": "sound/lib/rec/foley/keys_drop_01.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/keys_drop_03.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/keys_drop_02.wav",
+   "gain_db": 0
+  }
+ ],
+ "mug.set": [
+  {
+   "path": "sound/lib/rec/foley/mug_set_02.wav",
+   "gain_db": 0
+  }
+ ],
+ "laptop.open": [
+  {
+   "path": "sound/lib/rec/foley/box_lid_03.wav",
+   "gain_db": 0
+  }
+ ],
+ "wood.knock": [
+  {
+   "path": "sound/lib/rec/foley/box_tap_02.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/box_tap_03.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/box_tap_01.wav",
+   "gain_db": 0
+  }
+ ],
+ "typing.phone": [
+  {
+   "path": "sound/lib/rec/foley/finger_tap_01.wav",
+   "gain_db": -4
+  }
+ ],
+ "amb.city_night": [
+  {
+   "path": "sound/lib/rec/amb/amb_city_night_01.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/amb/amb_city_night_02.wav",
+   "gain_db": 0
+  }
+ ],
+ "amb.court": [
+  {
+   "path": "sound/lib/rec/amb/amb_court_01.wav",
+   "gain_db": 0
+  }
+ ],
+ "amb.exchange": [
+  {
+   "path": "sound/lib/rec/amb/amb_exchange_01.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/amb/amb_exchange_02.wav",
+   "gain_db": 0
+  }
+ ],
+ "amb.gym": [
+  {
+   "path": "sound/lib/rec/amb/amb_gym_01.wav",
+   "gain_db": 0
+  }
+ ],
+ "amb.lecture": [
+  {
+   "path": "sound/lib/rec/amb/amb_lecture_01.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/amb/amb_lecture_03.wav",
+   "gain_db": 0
+  }
+ ],
+ "amb.river": [
+  {
+   "path": "sound/lib/rec/amb/amb_river_02.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/amb/amb_river_01.wav",
+   "gain_db": 0
+  }
+ ],
+ "amb.sea": [
+  {
+   "path": "sound/lib/rec/amb/amb_sea_02.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/amb/amb_sea_03.wav",
+   "gain_db": 0
+  }
+ ],
+ "amb.stadium": [
+  {
+   "path": "sound/lib/rec/amb/amb_stadium_01.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/amb/amb_stadium_02.wav",
+   "gain_db": 0
+  }
+ ],
+ "amb.turbine": [
+  {
+   "path": "sound/lib/rec/amb/amb_turbine_01.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/amb/amb_turbine_02.wav",
+   "gain_db": 0
+  }
+ ],
+ "bell.strike": [
+  {
+   "path": "sound/lib/rec/foley/bell_strike_01.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/bell_strike_02.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/bell_strike_03.wav",
+   "gain_db": 0
+  }
+ ],
+ "cable.unplug": [
+  {
+   "path": "sound/lib/rec/foley/cable_unplug_01.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/cable_unplug_04.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/cable_unplug_02.wav",
+   "gain_db": 0
+  }
+ ],
+ "calculator": [
+  {
+   "path": "sound/lib/rec/foley/calculator_02.wav",
+   "gain_db": 0
+  }
+ ],
+ "confetti.fall": [
+  {
+   "path": "sound/lib/rec/foley/confetti_fall_03.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/confetti_fall_01.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/confetti_fall_02.wav",
+   "gain_db": 0
+  }
+ ],
+ "confetti.pop": [
+  {
+   "path": "sound/lib/rec/foley/confetti_pop_01.wav",
+   "gain_db": 0
+  }
+ ],
+ "cork.pop": [
+  {
+   "path": "sound/lib/rec/foley/cork_pop_01.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/cork_pop_03.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/cork_pop_04.wav",
+   "gain_db": 0
+  }
+ ],
+ "door.open": [
+  {
+   "path": "sound/lib/rec/foley/door_open_01.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/door_open_03.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/door_open_02.wav",
+   "gain_db": 0
+  }
+ ],
+ "fence.rattle": [
+  {
+   "path": "sound/lib/rec/foley/fence_rattle_01.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/fence_rattle_03.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/fence_rattle_02.wav",
+   "gain_db": 0
+  }
+ ],
+ "gavel": [
+  {
+   "path": "sound/lib/rec/foley/gavel_01.wav",
+   "gain_db": 0
+  }
+ ],
+ "leaves.roll": [
+  {
+   "path": "sound/lib/rec/foley/leaves_roll_01.wav",
+   "gain_db": 0
+  }
+ ],
+ "metal.clunk": [
+  {
+   "path": "sound/lib/rec/foley/metal_clunk_01.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/metal_clunk_03.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/metal_clunk_02.wav",
+   "gain_db": 0
+  }
+ ],
+ "phone.buzz": [
+  {
+   "path": "sound/lib/rec/foley/phone_buzz_01.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/phone_buzz_03.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/phone_buzz_02.wav",
+   "gain_db": 0
+  }
+ ],
+ "punch.pad": [
+  {
+   "path": "sound/lib/rec/foley/punch_pad_02.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/punch_pad_01.wav",
+   "gain_db": 0
+  }
+ ],
+ "safe.close": [
+  {
+   "path": "sound/lib/rec/foley/safe_close_01.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/safe_close_02.wav",
+   "gain_db": 0
+  }
+ ],
+ "safe.handle": [
+  {
+   "path": "sound/lib/rec/foley/safe_handle_01.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/safe_handle_03.wav",
+   "gain_db": 0
+  }
+ ],
+ "safe.open": [
+  {
+   "path": "sound/lib/rec/foley/safe_open_01.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/safe_open_02.wav",
+   "gain_db": 0
+  }
+ ],
+ "sand.pour": [
+  {
+   "path": "sound/lib/rec/foley/sand_pour_01.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/sand_pour_02.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/sand_pour_03.wav",
+   "gain_db": 0
+  }
+ ],
+ "shovel.dig": [
+  {
+   "path": "sound/lib/rec/foley/shovel_dig_01.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/shovel_dig_03.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/shovel_dig_04.wav",
+   "gain_db": 0
+  }
+ ],
+ "spark": [
+  {
+   "path": "sound/lib/rec/foley/spark_01.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/spark_04.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/spark_03.wav",
+   "gain_db": 0
+  }
+ ],
+ "steam.puff": [
+  {
+   "path": "sound/lib/rec/foley/steam_puff_01.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/steam_puff_03.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/steam_puff_02.wav",
+   "gain_db": 0
+  }
+ ],
+ "tape.rip": [
+  {
+   "path": "sound/lib/rec/foley/tape_rip_02.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/tape_rip_01.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/tape_rip_03.wav",
+   "gain_db": 0
+  }
+ ],
+ "truck.arrive": [
+  {
+   "path": "sound/lib/rec/foley/truck_arrive_01.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/truck_arrive_02.wav",
+   "gain_db": 0
+  }
+ ],
+ "turbine.roar": [
+  {
+   "path": "sound/lib/rec/foley/turbine_roar_02.wav",
+   "gain_db": 0
+  },
+  {
+   "path": "sound/lib/rec/foley/turbine_roar_03.wav",
+   "gain_db": 0
+  }
+ ]
+}

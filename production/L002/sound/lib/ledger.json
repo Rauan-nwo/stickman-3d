@@ -1,0 +1,4940 @@
+{
+ "generated": "2026-11-20",
+ "rules": "only CC0 / Public Domain Mark; licence confirmed on the landing page; see LICENSES_new.md (L002 new records)",
+ "files": [
+  {
+   "id": "amb_sea_02",
+   "class": "amb.sea",
+   "need": "amb_sea",
+   "category": "amb",
+   "desc": "calm ocean waves gently washing onto a beach, heard from a seaside window",
+   "z": 6.24,
+   "verdict": "strong",
+   "path": "lib/rec/amb/amb_sea_02.wav",
+   "duration_s": 60.0,
+   "channels": 2,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/amb_sea/4c6a3491.mp3",
+   "segment": [
+    35.0,
+    97.0
+   ],
+   "processing": {
+    "start_s": 35.0,
+    "loop_s": 60.0,
+    "crossfade_s": 2.0,
+    "dual_mono": false,
+    "lufs_in": -42.9,
+    "gain_db": 15.6,
+    "lufs_out": -27.4
+   },
+   "earshot": {
+    "rank_z": 6.24,
+    "rank_verdict": "strong",
+    "rank_query": "calm ocean waves gently washing onto a beach, heard from a seaside window",
+    "final_match": {
+     "z": 6.53,
+     "verdict": "strong",
+     "near": [
+      "ocean waves",
+      "water splashing",
+      "being underwater"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 6.53,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "4c6a3491-7ec0-43fa-85b5-da05bf7e25f0",
+   "page_url": "https://freesound.org/people/amholma/sounds/376795",
+   "author": "amholma",
+   "title": "Gentle Waves - Quiet Beach",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 48 kHz, 24 bit, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/376/376795_6128004-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "amb_sea_03",
+   "class": "amb.sea",
+   "need": "amb_sea",
+   "category": "amb",
+   "desc": "calm ocean waves gently washing onto a beach, heard from a seaside window",
+   "z": 5.91,
+   "verdict": "strong",
+   "path": "lib/rec/amb/amb_sea_03.wav",
+   "duration_s": 60.0,
+   "channels": 2,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/amb_sea/4062c213.mp3",
+   "segment": [
+    62.0,
+    124.0
+   ],
+   "processing": {
+    "start_s": 62.0,
+    "loop_s": 60.0,
+    "crossfade_s": 2.0,
+    "dual_mono": false,
+    "lufs_in": -41.0,
+    "gain_db": 15.0,
+    "lufs_out": -26.0
+   },
+   "earshot": {
+    "rank_z": 5.91,
+    "rank_verdict": "strong",
+    "rank_query": "calm ocean waves gently washing onto a beach, heard from a seaside window",
+    "final_match": {
+     "z": 6.03,
+     "verdict": "strong",
+     "near": [
+      "ocean waves",
+      "bubbles underwater",
+      "being underwater"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 6.03,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "4062c213-da87-49f5-97d5-389396a03b42",
+   "page_url": "https://freesound.org/people/richwise/sounds/482291",
+   "author": "richwise",
+   "title": "Weston Shore Calm Early Morning",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 48 kHz, 32 bit, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/482/482291_1481531-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "amb_river_01",
+   "class": "amb.river",
+   "need": "amb_river",
+   "category": "amb",
+   "desc": "a mountain stream flowing over rocks in daytime, light wind",
+   "z": 4.95,
+   "verdict": "strong",
+   "path": "lib/rec/amb/amb_river_01.wav",
+   "duration_s": 60.0,
+   "channels": 2,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/amb_river/01fbd559.mp3",
+   "segment": [
+    34.0,
+    96.0
+   ],
+   "processing": {
+    "start_s": 34.0,
+    "loop_s": 60.0,
+    "crossfade_s": 2.0,
+    "dual_mono": false,
+    "lufs_in": -32.5,
+    "gain_db": 6.5,
+    "lufs_out": -26.0
+   },
+   "earshot": {
+    "rank_z": 4.95,
+    "rank_verdict": "strong",
+    "rank_query": "a mountain stream flowing over rocks in daytime, light wind",
+    "final_match": {
+     "z": 4.75,
+     "verdict": "strong",
+     "near": [
+      "a stream flowing",
+      "a waterfall",
+      "bubbles underwater"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 4.75,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "01fbd559-b9ae-45db-8482-a99da542bffc",
+   "page_url": "https://freesound.org/people/GirlWithSoundRecorder/sounds/615552",
+   "author": "GirlWithSoundRecorder",
+   "title": "Mountain Stream",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 32 bit, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/615/615552_7834424-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "amb_river_02",
+   "class": "amb.river",
+   "need": "amb_river",
+   "category": "amb",
+   "desc": "a mountain stream flowing over rocks in daytime, light wind",
+   "z": 4.88,
+   "verdict": "strong",
+   "path": "lib/rec/amb/amb_river_02.wav",
+   "duration_s": 60.0,
+   "channels": 2,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/amb_river/c070873e.mp3",
+   "segment": [
+    8.0,
+    70.0
+   ],
+   "processing": {
+    "start_s": 8.0,
+    "loop_s": 60.0,
+    "crossfade_s": 2.0,
+    "dual_mono": false,
+    "lufs_in": -33.9,
+    "gain_db": 7.9,
+    "lufs_out": -26.0
+   },
+   "earshot": {
+    "rank_z": 4.88,
+    "rank_verdict": "strong",
+    "rank_query": "a mountain stream flowing over rocks in daytime, light wind",
+    "final_match": {
+     "z": 4.83,
+     "verdict": "strong",
+     "near": [
+      "a stream flowing",
+      "a waterfall",
+      "heavy rain"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 4.83,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "c070873e-59a9-42c2-829a-e4bcd4d45e71",
+   "page_url": "https://freesound.org/people/Hitrison/sounds/191360",
+   "author": "Hitrison",
+   "title": "Small Rocks in a Creek",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Flac (.flac), 96 kHz, 24 bit, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/191/191360_2549002-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "amb_stadium_01",
+   "class": "amb.stadium",
+   "need": "amb_stadium",
+   "category": "amb",
+   "desc": "an empty open air stadium at night, light wind and a faint electrical hum, no crowd",
+   "z": 2.72,
+   "verdict": "plausible",
+   "path": "lib/rec/amb/amb_stadium_01.wav",
+   "duration_s": 60.0,
+   "channels": 2,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/amb_stadium/f05b17b2.mp3",
+   "segment": [
+    39.0,
+    101.0
+   ],
+   "processing": {
+    "start_s": 39.0,
+    "loop_s": 60.0,
+    "crossfade_s": 2.0,
+    "dual_mono": false,
+    "lufs_in": -48.3,
+    "gain_db": 22.3,
+    "lufs_out": -26.0
+   },
+   "earshot": {
+    "rank_z": 2.72,
+    "rank_verdict": "plausible",
+    "rank_query": "an empty open air stadium at night, light wind and a faint electrical hum, no crowd",
+    "final_match": {
+     "z": 3.22,
+     "verdict": "strong",
+     "near": [
+      "a city street with traffic",
+      "crickets at night",
+      "a quiet room at night"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.22,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "f05b17b2-92ff-441f-929b-66840608df92",
+   "page_url": "https://freesound.org/people/softwalls/sounds/383414",
+   "author": "softwalls",
+   "title": "XY_Stadium_ambience.WAV",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 48 kHz, 24 bit, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/383/383414_6070740-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "amb_stadium_02",
+   "class": "amb.stadium",
+   "need": "amb_stadium",
+   "category": "amb",
+   "desc": "an empty open air stadium at night, light wind and a faint electrical hum, no crowd",
+   "z": 2.62,
+   "verdict": "plausible",
+   "path": "lib/rec/amb/amb_stadium_02.wav",
+   "duration_s": 60.0,
+   "channels": 2,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/amb_stadium/8ac8f669.mp3",
+   "segment": [
+    3.0,
+    65.0
+   ],
+   "processing": {
+    "start_s": 3.0,
+    "loop_s": 60.0,
+    "crossfade_s": 2.0,
+    "dual_mono": false,
+    "lufs_in": -34.6,
+    "gain_db": 8.6,
+    "lufs_out": -26.0
+   },
+   "earshot": {
+    "rank_z": 2.62,
+    "rank_verdict": "plausible",
+    "rank_query": "an empty open air stadium at night, light wind and a faint electrical hum, no crowd",
+    "final_match": {
+     "z": 2.55,
+     "verdict": "plausible",
+     "near": [
+      "a quiet room at night",
+      "a deep cinematic boom",
+      "a low rumble"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 2.55,
+   "verdict_final": "plausible",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "8ac8f669-b939-4767-9acf-4bce47eeef11",
+   "page_url": "https://freesound.org/people/secondbody/sounds/614471",
+   "author": "secondbody",
+   "title": "31. Night Fields (roomtone ambience)",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/614/614471_155898-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "amb_gym_01",
+   "class": "amb.gym",
+   "need": "amb_gym",
+   "category": "amb",
+   "desc": "a boxing gym ambience, punches on heavy bags in the distance, no clear speech",
+   "z": 5.12,
+   "verdict": "strong",
+   "path": "lib/rec/amb/amb_gym_01.wav",
+   "duration_s": 41.0,
+   "channels": 2,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/amb_gym/ffabae5d.mp3",
+   "segment": [
+    1.0,
+    44.0
+   ],
+   "processing": {
+    "start_s": 1.0,
+    "loop_s": 41.0,
+    "crossfade_s": 2.0,
+    "dual_mono": false,
+    "lufs_in": -27.0,
+    "gain_db": -0.1,
+    "lufs_out": -27.1
+   },
+   "earshot": {
+    "rank_z": 5.12,
+    "rank_verdict": "strong",
+    "rank_query": "a boxing gym ambience, punches on heavy bags in the distance, no clear speech",
+    "final_match": {
+     "z": 5.09,
+     "verdict": "strong",
+     "near": [
+      "a basketball bouncing",
+      "a snare roll",
+      "a stick swung fast through the air"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 5.09,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "ffabae5d-8948-444f-a0ab-53c478db6a28",
+   "page_url": "https://freesound.org/people/kyles/sounds/637247",
+   "author": "kyles",
+   "title": "boxers athletes training int small boxing gym hitting mitts or bags echo coach voices.flac",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Flac (.flac), 48 kHz, 24 bit, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/637/637247_612689-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "amb_turbine_01",
+   "class": "amb.turbine",
+   "need": "amb_turbine",
+   "category": "amb",
+   "desc": "the steady low rumble of an industrial gas turbine generator outdoors",
+   "z": 4.5,
+   "verdict": "strong",
+   "path": "lib/rec/amb/amb_turbine_01.wav",
+   "duration_s": 56.0,
+   "channels": 2,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/amb_turbine/792f0b49.mp3",
+   "segment": [
+    1.0,
+    59.0
+   ],
+   "processing": {
+    "start_s": 1.0,
+    "loop_s": 56.0,
+    "crossfade_s": 2.0,
+    "dual_mono": false,
+    "lufs_in": -26.2,
+    "gain_db": 0.2,
+    "lufs_out": -26.0
+   },
+   "earshot": {
+    "rank_z": 4.5,
+    "rank_verdict": "strong",
+    "rank_query": "the steady low rumble of an industrial gas turbine generator outdoors",
+    "final_match": {
+     "z": 4.42,
+     "verdict": "strong",
+     "near": [
+      "a computer fan hum",
+      "an electrical hum",
+      "a microwave beep"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 4.42,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "792f0b49-ca8e-47c5-bfd7-dd009af406c3",
+   "page_url": "https://freesound.org/people/Garuda1982/sounds/606933",
+   "author": "Garuda1982",
+   "title": "large diesel emergency generator is running",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 96 kHz, 24 bit, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/606/606933_2061858-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "amb_turbine_02",
+   "class": "amb.turbine",
+   "need": "amb_turbine",
+   "category": "amb",
+   "desc": "the steady low rumble of an industrial gas turbine generator outdoors",
+   "z": 3.9,
+   "verdict": "strong",
+   "path": "lib/rec/amb/amb_turbine_02.wav",
+   "duration_s": 33.0,
+   "channels": 2,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/amb_turbine/71f6d617.mp3",
+   "segment": [
+    1.0,
+    36.0
+   ],
+   "processing": {
+    "start_s": 1.0,
+    "loop_s": 33.0,
+    "crossfade_s": 2.0,
+    "dual_mono": false,
+    "lufs_in": -17.8,
+    "gain_db": -8.2,
+    "lufs_out": -26.0
+   },
+   "earshot": {
+    "rank_z": 3.9,
+    "rank_verdict": "strong",
+    "rank_query": "the steady low rumble of an industrial gas turbine generator outdoors",
+    "final_match": {
+     "z": 3.88,
+     "verdict": "strong",
+     "near": [
+      "a computer fan hum",
+      "an electrical hum",
+      "a microwave beep"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.88,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "71f6d617-376c-49ee-a6bf-9d62d957eb0e",
+   "page_url": "https://freesound.org/people/kyles/sounds/453474",
+   "author": "kyles",
+   "title": "motor industrial turbine hum metal vibrate1.flac",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Flac (.flac), 48 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/453/453474_612689-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "amb_city_night_01",
+   "class": "amb.city_night",
+   "need": "amb_city_night",
+   "category": "amb",
+   "desc": "distant city traffic at night heard from a high window, a steady low hum",
+   "z": 3.44,
+   "verdict": "strong",
+   "path": "lib/rec/amb/amb_city_night_01.wav",
+   "duration_s": 60.0,
+   "channels": 2,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/amb_city_night/2aae10a2.mp3",
+   "segment": [
+    43.0,
+    105.0
+   ],
+   "processing": {
+    "start_s": 43.0,
+    "loop_s": 60.0,
+    "crossfade_s": 2.0,
+    "dual_mono": false,
+    "lufs_in": -44.7,
+    "gain_db": 18.7,
+    "lufs_out": -26.0
+   },
+   "earshot": {
+    "rank_z": 3.44,
+    "rank_verdict": "strong",
+    "rank_query": "distant city traffic at night heard from a high window, a steady low hum",
+    "final_match": {
+     "z": 4.13,
+     "verdict": "strong",
+     "near": [
+      "a city street with traffic",
+      "a gust of wind rushing past",
+      "a quiet room at night"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 4.13,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "2aae10a2-dac1-4901-8c1f-cd8f28d4be16",
+   "page_url": "https://freesound.org/people/janbezouska/sounds/330427",
+   "author": "janbezouska",
+   "title": "Downtown LA, Little Tokyo, late night semi distant traffic.wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 48 kHz, 24 bit, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/330/330427_3287894-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "amb_city_night_02",
+   "class": "amb.city_night",
+   "need": "amb_city_night",
+   "category": "amb",
+   "desc": "distant city traffic at night heard from a high window, a steady low hum",
+   "z": 2.78,
+   "verdict": "plausible",
+   "path": "lib/rec/amb/amb_city_night_02.wav",
+   "duration_s": 60.0,
+   "channels": 2,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/amb_city_night/0194d4d0.mp3",
+   "segment": [
+    159.0,
+    221.0
+   ],
+   "processing": {
+    "start_s": 159.0,
+    "loop_s": 60.0,
+    "crossfade_s": 2.0,
+    "dual_mono": false,
+    "lufs_in": -52.6,
+    "gain_db": 26.6,
+    "lufs_out": -26.0
+   },
+   "earshot": {
+    "rank_z": 2.78,
+    "rank_verdict": "plausible",
+    "rank_query": "distant city traffic at night heard from a high window, a steady low hum",
+    "final_match": {
+     "z": 3.92,
+     "verdict": "strong",
+     "near": [
+      "a quiet room at night",
+      "a city street with traffic",
+      "crickets at night"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.92,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "0194d4d0-0d4f-465c-b01c-8ba8c9a99497",
+   "page_url": "https://freesound.org/people/Yuval/sounds/191451",
+   "author": "Yuval",
+   "title": "Amsterdam at night",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 48 kHz, 24 bit, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/191/191451_770707-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "amb_lecture_01",
+   "class": "amb.lecture",
+   "need": "amb_lecture",
+   "category": "amb",
+   "desc": "an audience in an auditorium murmuring quietly before a talk, no clear words",
+   "z": 5.17,
+   "verdict": "strong",
+   "path": "lib/rec/amb/amb_lecture_01.wav",
+   "duration_s": 60.0,
+   "channels": 2,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/amb_lecture/e4caea31.mp3",
+   "segment": [
+    140.0,
+    202.0
+   ],
+   "processing": {
+    "start_s": 140.0,
+    "loop_s": 60.0,
+    "crossfade_s": 2.0,
+    "dual_mono": false,
+    "lufs_in": -31.8,
+    "gain_db": 5.8,
+    "lufs_out": -26.0
+   },
+   "earshot": {
+    "rank_z": 5.17,
+    "rank_verdict": "strong",
+    "rank_query": "an audience in an auditorium murmuring quietly before a talk, no clear words",
+    "final_match": {
+     "z": 5.21,
+     "verdict": "strong",
+     "near": [
+      "a crowd talking",
+      "a busy cafe",
+      "an office ambience"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 5.21,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "e4caea31-247e-4edf-811d-e092683fef14",
+   "page_url": "https://freesound.org/people/kyles/sounds/452483",
+   "author": "kyles",
+   "title": "crowd int medium sophisticated french theater active audience settling down before show or cocktail reception vernissage2 more mellow almost murmur Montreal, Canada.flac",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Flac (.flac), 48 kHz, 24 bit, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/452/452483_612689-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "amb_lecture_03",
+   "class": "amb.lecture",
+   "need": "amb_lecture",
+   "category": "amb",
+   "desc": "an audience in an auditorium murmuring quietly before a talk, no clear words",
+   "z": 3.88,
+   "verdict": "strong",
+   "path": "lib/rec/amb/amb_lecture_03.wav",
+   "duration_s": 60.0,
+   "channels": 2,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/amb_lecture/d042ffd6.mp3",
+   "segment": [
+    169.0,
+    231.0
+   ],
+   "processing": {
+    "start_s": 169.0,
+    "loop_s": 60.0,
+    "crossfade_s": 2.0,
+    "dual_mono": false,
+    "lufs_in": -24.7,
+    "gain_db": -1.3,
+    "lufs_out": -26.0
+   },
+   "earshot": {
+    "rank_z": 3.88,
+    "rank_verdict": "strong",
+    "rank_query": "an audience in an auditorium murmuring quietly before a talk, no clear words",
+    "final_match": {
+     "z": 3.92,
+     "verdict": "strong",
+     "near": [
+      "a crowd talking",
+      "a busy cafe",
+      "a crowd cheering"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.92,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "d042ffd6-843b-41e7-88e3-d1ae79d24176",
+   "page_url": "https://freesound.org/people/cediez/sounds/219452",
+   "author": "cediez",
+   "title": "salle.spectacle.remplie.WAV",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 24 bit, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/219/219452_508680-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "amb_exchange_01",
+   "class": "amb.exchange",
+   "need": "amb_exchange",
+   "category": "amb",
+   "desc": "a large hall full of people murmuring at a formal event, indistinct crowd",
+   "z": 5.96,
+   "verdict": "strong",
+   "path": "lib/rec/amb/amb_exchange_01.wav",
+   "duration_s": 60.0,
+   "channels": 2,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/amb_exchange/1126f600.mp3",
+   "segment": [
+    50.0,
+    112.0
+   ],
+   "processing": {
+    "start_s": 50.0,
+    "loop_s": 60.0,
+    "crossfade_s": 2.0,
+    "dual_mono": false,
+    "lufs_in": -22.5,
+    "gain_db": -3.5,
+    "lufs_out": -26.0
+   },
+   "earshot": {
+    "rank_z": 5.96,
+    "rank_verdict": "strong",
+    "rank_query": "a large hall full of people murmuring at a formal event, indistinct crowd",
+    "final_match": {
+     "z": 6.09,
+     "verdict": "strong",
+     "near": [
+      "a crowd talking",
+      "a busy cafe",
+      "an office ambience"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 6.09,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "1126f600-2739-459e-aa45-a28908329739",
+   "page_url": "https://freesound.org/people/kyles/sounds/453905",
+   "author": "kyles",
+   "title": "crowd int large hall carpeted murmur1 Montreal, Canada.flac",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Flac (.flac), 48 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/453/453905_612689-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "amb_exchange_02",
+   "class": "amb.exchange",
+   "need": "amb_exchange",
+   "category": "amb",
+   "desc": "a large hall full of people murmuring at a formal event, indistinct crowd",
+   "z": 5.66,
+   "verdict": "strong",
+   "path": "lib/rec/amb/amb_exchange_02.wav",
+   "duration_s": 60.0,
+   "channels": 2,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/amb_exchange/22094b27.mp3",
+   "segment": [
+    3.0,
+    65.0
+   ],
+   "processing": {
+    "start_s": 3.0,
+    "loop_s": 60.0,
+    "crossfade_s": 2.0,
+    "dual_mono": false,
+    "lufs_in": -26.1,
+    "gain_db": 0.1,
+    "lufs_out": -26.0
+   },
+   "earshot": {
+    "rank_z": 5.66,
+    "rank_verdict": "strong",
+    "rank_query": "a large hall full of people murmuring at a formal event, indistinct crowd",
+    "final_match": {
+     "z": 5.62,
+     "verdict": "strong",
+     "near": [
+      "an office ambience",
+      "a busy cafe",
+      "a crowd talking"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 5.62,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "22094b27-88f9-4047-a06c-6b35433a2417",
+   "page_url": "https://freesound.org/people/hz37/sounds/393689",
+   "author": "hz37",
+   "title": "walla nike headquarters large hall dutch english.wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 48 kHz, 24 bit, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/393/393689_123355-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "amb_court_01",
+   "class": "amb.court",
+   "need": "amb_court",
+   "category": "amb",
+   "desc": "the quiet room tone of a large empty hall with faint reverberant rustles",
+   "z": 4.05,
+   "verdict": "strong",
+   "path": "lib/rec/amb/amb_court_01.wav",
+   "duration_s": 60.0,
+   "channels": 2,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/amb_court/64c1cd81.mp3",
+   "segment": [
+    213.0,
+    275.0
+   ],
+   "processing": {
+    "start_s": 213.0,
+    "loop_s": 60.0,
+    "crossfade_s": 2.0,
+    "dual_mono": false,
+    "lufs_in": -28.6,
+    "gain_db": 2.6,
+    "lufs_out": -26.0
+   },
+   "earshot": {
+    "rank_z": 4.05,
+    "rank_verdict": "strong",
+    "rank_query": "the quiet room tone of a large empty hall with faint reverberant rustles",
+    "final_match": {
+     "z": 3.91,
+     "verdict": "strong",
+     "near": [
+      "a quiet room at night",
+      "an office ambience",
+      "a computer fan hum"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.91,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "64c1cd81-0fa8-4878-a606-77c81748840c",
+   "page_url": "https://freesound.org/people/felix.blume/sounds/639332",
+   "author": "felix.blume",
+   "title": "Roomtone Elwood Museum 1st floor temporary exhibition gallery, AC very loud (Air Conditionner)",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 48 kHz, 24 bit, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/639/639332_1661766-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "bell_strike_01",
+   "class": "bell.strike",
+   "need": "fx_bell_strike",
+   "category": "foley",
+   "desc": "a large brass bell struck once with a hammer, long ringing decay",
+   "z": 4.7,
+   "verdict": "strong",
+   "path": "lib/rec/foley/bell_strike_01.wav",
+   "duration_s": 3.995,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_bell_strike/3ed8c39b.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 0.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 4.7,
+    "rank_verdict": "strong",
+    "rank_query": "a large brass bell struck once with a hammer, long ringing decay",
+    "final_match": {
+     "z": 4.62,
+     "verdict": "strong",
+     "near": [
+      "church bells",
+      "a doorbell",
+      "a singing bowl"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 4.62,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "3ed8c39b-db48-421d-9615-a43a8bc5d8cd",
+   "page_url": "https://freesound.org/people/daytripper/sounds/118840",
+   "author": "daytripper",
+   "title": "Tollbell - 4 second length.wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 24 bit, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/118/118840_796067-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "bell_strike_02",
+   "class": "bell.strike",
+   "need": "fx_bell_strike",
+   "category": "foley",
+   "desc": "a large brass bell struck once with a hammer, long ringing decay",
+   "z": 4.21,
+   "verdict": "strong",
+   "path": "lib/rec/foley/bell_strike_02.wav",
+   "duration_s": 2.956,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_bell_strike/9905ffd1.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 4.21,
+    "rank_verdict": "strong",
+    "rank_query": "a large brass bell struck once with a hammer, long ringing decay",
+    "final_match": {
+     "z": 4.16,
+     "verdict": "strong",
+     "near": [
+      "church bells",
+      "bells",
+      "a doorbell"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 4.16,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "9905ffd1-f5d2-446c-8a93-9f0fdb9c5020",
+   "page_url": "https://freesound.org/people/kgeshev/sounds/378799",
+   "author": "kgeshev",
+   "title": "BELL.wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 48 kHz, 24 bit, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/378/378799_7025952-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "bell_strike_03",
+   "class": "bell.strike",
+   "need": "fx_bell_strike",
+   "category": "foley",
+   "desc": "a large brass bell struck once with a hammer, long ringing decay",
+   "z": 3.85,
+   "verdict": "strong",
+   "path": "lib/rec/foley/bell_strike_03.wav",
+   "duration_s": 10.069,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_bell_strike/b210c533.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 2.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 3.85,
+    "rank_verdict": "strong",
+    "rank_query": "a large brass bell struck once with a hammer, long ringing decay",
+    "final_match": {
+     "z": 3.9,
+     "verdict": "strong",
+     "near": [
+      "a sustained glass harp tone",
+      "a wine glass ring",
+      "a singing bowl"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.9,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "b210c533-e033-4020-91e1-7bdae18c265b",
+   "page_url": "https://freesound.org/people/wuola/sounds/144497",
+   "author": "wuola",
+   "title": "Medieval Bell A3",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "AIFF (.aiff), 44.1 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/144/144497_2463026-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "confetti_pop_01",
+   "class": "confetti.pop",
+   "need": "fx_confetti_pop",
+   "category": "foley",
+   "desc": "a party popper going off with a pop",
+   "z": 3.53,
+   "verdict": "strong",
+   "path": "lib/rec/foley/confetti_pop_01.wav",
+   "duration_s": 0.34,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_confetti_pop/58dc81d4.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 3.53,
+    "rank_verdict": "strong",
+    "rank_query": "a party popper going off with a pop",
+    "final_match": {
+     "z": 3.56,
+     "verdict": "strong",
+     "near": [
+      "a punchy impact hit",
+      "a snare hit",
+      "a box lid closing"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.56,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "58dc81d4-b9b9-4cfb-a1ae-3b79282b534a",
+   "page_url": "https://freesound.org/people/Breviceps/sounds/458398",
+   "author": "Breviceps",
+   "title": "Balloon Pop / Christmas cracker / Confetti Cannon",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/458/458398_9159316-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "confetti_fall_01",
+   "class": "confetti.fall",
+   "need": "fx_confetti_fall",
+   "category": "foley",
+   "desc": "paper confetti falling and rustling",
+   "z": 3.61,
+   "verdict": "strong",
+   "path": "lib/rec/foley/confetti_fall_01.wav",
+   "duration_s": 4.836,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_confetti_fall/a0c230f8.mp3",
+   "segment": [
+    17.5,
+    22.5
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 3.19,
+    "rank_verdict": "strong",
+    "rank_query": "paper confetti falling and rustling",
+    "find_z": 3.61,
+    "find_segment": [
+     17.5,
+     22.5
+    ],
+    "final_match": {
+     "z": 3.14,
+     "verdict": "strong",
+     "near": [
+      "paper rustling",
+      "a page turning",
+      "walking through dry leaves"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.14,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "a0c230f8-28e7-4bff-9640-e71ad5ff1b38",
+   "page_url": "https://freesound.org/people/TRP/sounds/576951",
+   "author": "TRP",
+   "title": "Paper, rustling, flapping, throwing, 10.mp3",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Mp3 (.mp3), 48 kHz, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/576/576951_97550-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "confetti_fall_02",
+   "class": "confetti.fall",
+   "need": "fx_confetti_fall",
+   "category": "foley",
+   "desc": "paper confetti falling and rustling",
+   "z": 3.44,
+   "verdict": "strong",
+   "path": "lib/rec/foley/confetti_fall_02.wav",
+   "duration_s": 3.265,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_confetti_fall/7da73505.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 3.44,
+    "rank_verdict": "strong",
+    "rank_query": "paper confetti falling and rustling",
+    "final_match": {
+     "z": 2.96,
+     "verdict": "plausible",
+     "near": [
+      "paper rustling",
+      "cloth whipping through the air",
+      "a page turning"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 2.96,
+   "verdict_final": "plausible",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "7da73505-df7b-410a-9277-fb3c58106980",
+   "page_url": "https://freesound.org/people/RossBell/sounds/389437",
+   "author": "RossBell",
+   "title": "Papers Tossed into Air; falling 1.wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 24 bit, Mono (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/389/389437_5103176-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "confetti_fall_03",
+   "class": "confetti.fall",
+   "need": "fx_confetti_fall",
+   "category": "foley",
+   "desc": "paper confetti falling and rustling",
+   "z": 3.15,
+   "verdict": "strong",
+   "path": "lib/rec/foley/confetti_fall_03.wav",
+   "duration_s": 2.724,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_confetti_fall/5d066a46.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 3.15,
+    "rank_verdict": "strong",
+    "rank_query": "paper confetti falling and rustling",
+    "final_match": {
+     "z": 3.51,
+     "verdict": "strong",
+     "near": [
+      "walking through dry leaves",
+      "paper rustling",
+      "footsteps on gravel"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.51,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "5d066a46-bc71-4c25-adfe-219e2de6a989",
+   "page_url": "https://freesound.org/people/RossBell/sounds/389442",
+   "author": "RossBell",
+   "title": "Paper Throw Into Air(fuller) 2.wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 24 bit, Mono (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/389/389442_5103176-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "gavel_01",
+   "class": "gavel",
+   "need": "fx_gavel",
+   "category": "foley",
+   "desc": "a judge's wooden gavel striking a sound block",
+   "z": 2.75,
+   "verdict": "plausible",
+   "path": "lib/rec/foley/gavel_01.wav",
+   "duration_s": 2.17,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_gavel/04f06253.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 2.75,
+    "rank_verdict": "plausible",
+    "rank_query": "a judge's wooden gavel striking a sound block",
+    "final_match": {
+     "z": 2.59,
+     "verdict": "plausible",
+     "near": [
+      "a wooden block hit",
+      "a knife chopping on a board",
+      "a hammer hitting a nail"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 2.59,
+   "verdict_final": "plausible",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "04f06253-60dc-4cb7-bcd6-e522eb8601f9",
+   "page_url": "https://freesound.org/people/Aerny/sounds/618138",
+   "author": "Aerny",
+   "title": "Gavel on wooden desk",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 48 kHz, 24 bit, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/618/618138_1071564-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "punch_pad_01",
+   "class": "punch.pad",
+   "need": "fx_punch_pad",
+   "category": "foley",
+   "desc": "boxing gloves punching a trainer's focus mitts",
+   "z": 3.08,
+   "verdict": "strong",
+   "path": "lib/rec/foley/punch_pad_01.wav",
+   "duration_s": 0.595,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_punch_pad/72033178.mp3",
+   "segment": [
+    0.85,
+    1.59
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 4.38,
+    "rank_verdict": "strong",
+    "rank_query": "boxing gloves punching a trainer's focus mitts",
+    "find_z": 3.08,
+    "find_segment": [
+     0.847,
+     1.589
+    ],
+    "final_match": {
+     "z": 2.65,
+     "verdict": "plausible",
+     "near": [
+      "a punchy impact hit",
+      "a box lid closing",
+      "a knife chopping on a board"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 2.65,
+   "verdict_final": "plausible",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "72033178-a48c-4270-954f-07fa3bed7027",
+   "page_url": "https://freesound.org/people/kyles/sounds/637248",
+   "author": "kyles",
+   "title": "boxing hand double punches mitt.flac",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Flac (.flac), 48 kHz, 24 bit, Mono (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/637/637248_612689-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "punch_pad_02",
+   "class": "punch.pad",
+   "need": "fx_punch_pad",
+   "category": "foley",
+   "desc": "boxing gloves punching a trainer's focus mitts",
+   "z": 4.03,
+   "verdict": "strong",
+   "path": "lib/rec/foley/punch_pad_02.wav",
+   "duration_s": 5.104,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_punch_pad/519a1a24.mp3",
+   "segment": [
+    91.11,
+    96.17
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 4.19,
+    "rank_verdict": "strong",
+    "rank_query": "boxing gloves punching a trainer's focus mitts",
+    "find_z": 4.03,
+    "find_segment": [
+     91.115,
+     96.17
+    ],
+    "final_match": {
+     "z": 3.77,
+     "verdict": "strong",
+     "near": [
+      "a basketball bouncing",
+      "a heavy thud",
+      "a punchy impact hit"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.77,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "519a1a24-6029-4a58-95b8-8a4cfcefb767",
+   "page_url": "https://freesound.org/people/felix.blume/sounds/178831",
+   "author": "felix.blume",
+   "title": "Hit on a punching bag",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 96 kHz, 24 bit, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/178/178831_1661766-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "cork_pop_01",
+   "class": "cork.pop",
+   "need": "fx_cork_pop",
+   "category": "foley",
+   "desc": "a champagne cork popping out of a bottle",
+   "z": 4.36,
+   "verdict": "strong",
+   "path": "lib/rec/foley/cork_pop_01.wav",
+   "duration_s": 0.305,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_cork_pop/6cf0b7a6.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 4.36,
+    "rank_verdict": "strong",
+    "rank_query": "a champagne cork popping out of a bottle",
+    "final_match": {
+     "z": 3.34,
+     "verdict": "strong",
+     "near": [
+      "a cork pop",
+      "a box lid closing",
+      "a suction cup pop"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.34,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "6cf0b7a6-dfab-4dc2-8c05-a6c9b0067eb2",
+   "page_url": "https://freesound.org/people/Kate_is_yellow/sounds/708201",
+   "author": "Kate_is_yellow",
+   "title": "Popping the cork off a champagne bottle: Loud pop, light bubbles. Slight reverb tail. Recorded with ZoomH6, with Rifle Microphone, a compressor was used to ensure no clipping.",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 24 bit, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/708/708201_14710317-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "cork_pop_03",
+   "class": "cork.pop",
+   "need": "fx_cork_pop",
+   "category": "foley",
+   "desc": "a champagne cork popping out of a bottle",
+   "z": 3.2,
+   "verdict": "strong",
+   "path": "lib/rec/foley/cork_pop_03.wav",
+   "duration_s": 0.87,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_cork_pop/b3cd53c9.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 0.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 3.2,
+    "rank_verdict": "strong",
+    "rank_query": "a champagne cork popping out of a bottle",
+    "final_match": {
+     "z": 3.13,
+     "verdict": "strong",
+     "near": [
+      "a cork pop",
+      "a wooden block hit",
+      "a suction cup pop"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.13,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "b3cd53c9-7a43-4ba3-9e05-f21c909effbe",
+   "page_url": "https://freesound.org/people/Andre_Desartistes/sounds/335358",
+   "author": "Andre_Desartistes",
+   "title": "Cork pop 2",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/335/335358_4426514-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "cork_pop_04",
+   "class": "cork.pop",
+   "need": "fx_cork_pop",
+   "category": "foley",
+   "desc": "a champagne cork popping out of a bottle",
+   "z": 3.18,
+   "verdict": "strong",
+   "path": "lib/rec/foley/cork_pop_04.wav",
+   "duration_s": 3.03,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_cork_pop/d800a4a6.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 3.18,
+    "rank_verdict": "strong",
+    "rank_query": "a champagne cork popping out of a bottle",
+    "final_match": {
+     "z": 3.13,
+     "verdict": "strong",
+     "near": [
+      "a mouth pop",
+      "a bubble pop",
+      "a cork pop"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.13,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "d800a4a6-2b33-4c45-bed6-a9a5607db203",
+   "page_url": "https://freesound.org/people/oldedgar/sounds/97978",
+   "author": "oldedgar",
+   "title": "Pop!.aif",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "AIFF (.aiff), 48 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/97/97978_1490788-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "spark_01",
+   "class": "spark",
+   "need": "fx_spark",
+   "category": "foley",
+   "desc": "a short crackling electric spark",
+   "z": 4.74,
+   "verdict": "strong",
+   "path": "lib/rec/foley/spark_01.wav",
+   "duration_s": 0.205,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_spark/762b7d14.mp3",
+   "segment": [
+    5.13,
+    5.4
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 4.35,
+    "rank_verdict": "strong",
+    "rank_query": "a short crackling electric spark",
+    "find_z": 4.74,
+    "find_segment": [
+     5.131,
+     5.4
+    ],
+    "final_match": {
+     "z": 4.07,
+     "verdict": "strong",
+     "near": [
+      "coins dropping",
+      "dominoes falling",
+      "an old typewriter"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 4.07,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "762b7d14-fc51-48fa-a04f-a65da214efe1",
+   "page_url": "https://freesound.org/people/kev_durr/sounds/396470",
+   "author": "kev_durr",
+   "title": "Electric Sparks.wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/396/396470_5415774-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "spark_03",
+   "class": "spark",
+   "need": "fx_spark",
+   "category": "foley",
+   "desc": "a short crackling electric spark",
+   "z": 3.19,
+   "verdict": "strong",
+   "path": "lib/rec/foley/spark_03.wav",
+   "duration_s": 0.222,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_spark/0949f756.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 3.19,
+    "rank_verdict": "strong",
+    "rank_query": "a short crackling electric spark",
+    "final_match": {
+     "z": 3.26,
+     "verdict": "strong",
+     "near": [
+      "an error buzz",
+      "a digital glitch",
+      "a stutter glitch transition"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.26,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "0949f756-dd65-4294-9b62-239247c444f9",
+   "page_url": "https://freesound.org/people/michael_grinnell/sounds/512471",
+   "author": "michael_grinnell",
+   "title": "Electric zap.wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/512/512471_7372230-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "spark_04",
+   "class": "spark",
+   "need": "fx_spark",
+   "category": "foley",
+   "desc": "a short crackling electric spark",
+   "z": 2.86,
+   "verdict": "plausible",
+   "path": "lib/rec/foley/spark_04.wav",
+   "duration_s": 1.139,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_spark/b4d605a4.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 2.86,
+    "rank_verdict": "plausible",
+    "rank_query": "a short crackling electric spark",
+    "final_match": {
+     "z": 3.28,
+     "verdict": "strong",
+     "near": [
+      "an error buzz",
+      "a digital glitch",
+      "a phone vibration buzz"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.28,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "b4d605a4-2a07-4dd6-b2e9-20e7bce639d8",
+   "page_url": "https://freesound.org/people/ironcross32/sounds/582631",
+   "author": "ironcross32",
+   "title": "Long Crackle 04.wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 24 bit, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/582/582631_5965684-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "cable_unplug_01",
+   "class": "cable.unplug",
+   "need": "fx_cable_unplug",
+   "category": "foley",
+   "desc": "an electric plug pulled out of a wall socket",
+   "z": 3.56,
+   "verdict": "strong",
+   "path": "lib/rec/foley/cable_unplug_01.wav",
+   "duration_s": 3.594,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_cable_unplug/c432196e.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 3.56,
+    "rank_verdict": "strong",
+    "rank_query": "an electric plug pulled out of a wall socket",
+    "final_match": {
+     "z": 3.71,
+     "verdict": "strong",
+     "near": [
+      "a latch clicking shut",
+      "an enter key press",
+      "a soft key release click"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.71,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "c432196e-bd2b-44dc-bee2-2a6bbb8302c2",
+   "page_url": "https://freesound.org/people/OwlStorm/sounds/209016",
+   "author": "OwlStorm",
+   "title": "Pulling the Plug",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/209/209016_140737-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "cable_unplug_02",
+   "class": "cable.unplug",
+   "need": "fx_cable_unplug",
+   "category": "foley",
+   "desc": "an electric plug pulled out of a wall socket",
+   "z": 3.35,
+   "verdict": "strong",
+   "path": "lib/rec/foley/cable_unplug_02.wav",
+   "duration_s": 0.255,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_cable_unplug/2fa7004a.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 3.35,
+    "rank_verdict": "strong",
+    "rank_query": "an electric plug pulled out of a wall socket",
+    "final_match": {
+     "z": 2.81,
+     "verdict": "plausible",
+     "near": [
+      "a triangle hit",
+      "ice cubes in a glass",
+      "a soft key release click"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 2.81,
+   "verdict_final": "plausible",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "2fa7004a-c774-44bb-b393-43e66471c6a6",
+   "page_url": "https://freesound.org/people/_MC5_/sounds/594300",
+   "author": "_MC5_",
+   "title": "Pulling Out the Plug from Electrical Socket",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 32 bit, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/594/594300_332618-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "cable_unplug_04",
+   "class": "cable.unplug",
+   "need": "fx_cable_unplug",
+   "category": "foley",
+   "desc": "an electric plug pulled out of a wall socket",
+   "z": 3.24,
+   "verdict": "strong",
+   "path": "lib/rec/foley/cable_unplug_04.wav",
+   "duration_s": 2.409,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_cable_unplug/5f9e4b83.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 3.24,
+    "rank_verdict": "strong",
+    "rank_query": "an electric plug pulled out of a wall socket",
+    "final_match": {
+     "z": 3.53,
+     "verdict": "strong",
+     "near": [
+      "a can opening",
+      "a box lid closing",
+      "scissors cutting"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.53,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "5f9e4b83-8143-4c75-b3e1-d78a073c8f96",
+   "page_url": "https://freesound.org/people/Maajora/sounds/432906",
+   "author": "Maajora",
+   "title": "Unplug",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 16 bit, Mono (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/432/432906_2731617-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "tape_rip_01",
+   "class": "tape.rip",
+   "need": "fx_tape_rip",
+   "category": "foley",
+   "desc": "packing tape ripped off a roll and stuck onto a cardboard box",
+   "z": 4.51,
+   "verdict": "strong",
+   "path": "lib/rec/foley/tape_rip_01.wav",
+   "duration_s": 0.813,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_tape_rip/29932aa5.mp3",
+   "segment": [
+    1.02,
+    2.11
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 5.03,
+    "rank_verdict": "strong",
+    "rank_query": "packing tape ripped off a roll and stuck onto a cardboard box",
+    "find_z": 4.51,
+    "find_segment": [
+     1.02,
+     2.11
+    ],
+    "final_match": {
+     "z": 3.88,
+     "verdict": "strong",
+     "near": [
+      "a rubber stretch",
+      "a squishy wet squelch",
+      "a record scratch"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.88,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "29932aa5-97a6-44e2-af1c-02c2636936c7",
+   "page_url": "https://freesound.org/people/tgfcoder/sounds/151446",
+   "author": "elle-trudgett",
+   "title": "Ripping/unravelling packaging tape",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 16 bit, Mono (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/151/151446_197046-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "tape_rip_02",
+   "class": "tape.rip",
+   "need": "fx_tape_rip",
+   "category": "foley",
+   "desc": "packing tape ripped off a roll and stuck onto a cardboard box",
+   "z": 4.77,
+   "verdict": "strong",
+   "path": "lib/rec/foley/tape_rip_02.wav",
+   "duration_s": 3.13,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_tape_rip/3e5d3622.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 4.77,
+    "rank_verdict": "strong",
+    "rank_query": "packing tape ripped off a roll and stuck onto a cardboard box",
+    "final_match": {
+     "z": 5.09,
+     "verdict": "strong",
+     "near": [
+      "a rubber stretch",
+      "a squishy wet squelch",
+      "a zipper"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 5.09,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "3e5d3622-bd69-4929-a4ca-61094568f0ca",
+   "page_url": "https://freesound.org/people/Mrthenoronha/sounds/369915",
+   "author": "Mrthenoronha",
+   "title": "Scotch Tape.wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/369/369915_2402876-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "tape_rip_03",
+   "class": "tape.rip",
+   "need": "fx_tape_rip",
+   "category": "foley",
+   "desc": "packing tape ripped off a roll and stuck onto a cardboard box",
+   "z": 3.7,
+   "verdict": "strong",
+   "path": "lib/rec/foley/tape_rip_03.wav",
+   "duration_s": 0.308,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_tape_rip/a14b6385.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 1.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 3.7,
+    "rank_verdict": "strong",
+    "rank_query": "packing tape ripped off a roll and stuck onto a cardboard box",
+    "final_match": {
+     "z": 3.56,
+     "verdict": "strong",
+     "near": [
+      "a rubber stretch",
+      "a balloon squeak",
+      "a record scratch"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.56,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "a14b6385-de14-4425-951d-9cf6a5a72304",
+   "page_url": "https://freesound.org/people/AlaskaRobotics/sounds/245198",
+   "author": "AlaskaRobotics",
+   "title": "duct tape tear rip",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/245/245198_1282865-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "safe_open_01",
+   "class": "safe.open",
+   "need": "fx_safe_open",
+   "category": "foley",
+   "desc": "a heavy metal safe door creaking open",
+   "z": 4.35,
+   "verdict": "strong",
+   "path": "lib/rec/foley/safe_open_01.wav",
+   "duration_s": 2.223,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_safe_open/afa66cb2.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 4.35,
+    "rank_verdict": "strong",
+    "rank_query": "a heavy metal safe door creaking open",
+    "final_match": {
+     "z": 4.66,
+     "verdict": "strong",
+     "near": [
+      "a microwave beep",
+      "a printer printing",
+      "a creaking door"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 4.66,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "afa66cb2-26a0-4cab-8139-7ff46a4a00c8",
+   "page_url": "https://freesound.org/people/franzzle/sounds/184843",
+   "author": "franzzle",
+   "title": "vault.aiff",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "AIFF (.aiff), 48 kHz, 16 bit, Mono (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/184/184843_1823770-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "safe_open_02",
+   "class": "safe.open",
+   "need": "fx_safe_open",
+   "category": "foley",
+   "desc": "a heavy metal safe door creaking open",
+   "z": 4.02,
+   "verdict": "strong",
+   "path": "lib/rec/foley/safe_open_02.wav",
+   "duration_s": 1.297,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_safe_open/b86be7f2.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 4.02,
+    "rank_verdict": "strong",
+    "rank_query": "a heavy metal safe door creaking open",
+    "final_match": {
+     "z": 3.93,
+     "verdict": "strong",
+     "near": [
+      "a drawer closing",
+      "a sword being drawn",
+      "a metal scrape"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.93,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "b86be7f2-2f05-42a1-b64a-d51610acff16",
+   "page_url": "https://freesound.org/people/lezaarth/sounds/445100",
+   "author": "lezaarth",
+   "title": "vault",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 48 kHz, 24 bit, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/445/445100_2023214-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "safe_close_01",
+   "class": "safe.close",
+   "need": "fx_safe_close",
+   "category": "foley",
+   "desc": "a heavy metal safe door slammed shut with a lock click",
+   "z": 5.73,
+   "verdict": "strong",
+   "path": "lib/rec/foley/safe_close_01.wav",
+   "duration_s": 1.647,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_safe_close/c980f9b8.mp3",
+   "segment": [
+    5.02,
+    6.68
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 4.74,
+    "rank_verdict": "strong",
+    "rank_query": "a heavy metal safe door slammed shut with a lock click",
+    "find_z": 5.73,
+    "find_segment": [
+     5.024,
+     6.685
+    ],
+    "final_match": {
+     "z": 5.62,
+     "verdict": "strong",
+     "near": [
+      "a door slam",
+      "a creaking door",
+      "a metallic clang"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 5.62,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "c980f9b8-f596-4efd-8a22-0889f9305db3",
+   "page_url": "https://freesound.org/people/mrh4hn/sounds/426617",
+   "author": "mrh4hn",
+   "title": "Heavy Metal Door (Close).wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 48 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/426/426617_8238671-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "safe_close_02",
+   "class": "safe.close",
+   "need": "fx_safe_close",
+   "category": "foley",
+   "desc": "a heavy metal safe door slammed shut with a lock click",
+   "z": 4.75,
+   "verdict": "strong",
+   "path": "lib/rec/foley/safe_close_02.wav",
+   "duration_s": 2.078,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_safe_close/74e925d4.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 4.75,
+    "rank_verdict": "strong",
+    "rank_query": "a heavy metal safe door slammed shut with a lock click",
+    "final_match": {
+     "z": 4.06,
+     "verdict": "strong",
+     "near": [
+      "a door slam",
+      "a heavy thud",
+      "a big drum hit"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 4.06,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "74e925d4-57b2-4304-a89b-52796a038d40",
+   "page_url": "https://freesound.org/people/derneuere/sounds/614574",
+   "author": "derneuere",
+   "title": "Heavy Door Closing - 1",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 48 kHz, 32 bit, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/614/614574_12491724-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "safe_handle_01",
+   "class": "safe.handle",
+   "need": "fx_safe_handle",
+   "category": "foley",
+   "desc": "the handle of a safe turned, a metal lock mechanism clicking",
+   "z": 5.02,
+   "verdict": "strong",
+   "path": "lib/rec/foley/safe_handle_01.wav",
+   "duration_s": 0.646,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_safe_handle/eec6458c.mp3",
+   "segment": [
+    29.9,
+    30.56
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 4.22,
+    "rank_verdict": "strong",
+    "rank_query": "the handle of a safe turned, a metal lock mechanism clicking",
+    "find_z": 5.02,
+    "find_segment": [
+     29.896,
+     30.564
+    ],
+    "final_match": {
+     "z": 4.51,
+     "verdict": "strong",
+     "near": [
+      "a metal scrape",
+      "an old typewriter",
+      "a cymbal roll"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 4.51,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "eec6458c-dacd-4cd2-89e5-9c9221f1e963",
+   "page_url": "https://freesound.org/people/kyles/sounds/51814",
+   "author": "kyles",
+   "title": "safe deposit box lock +chain.aiff",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "AIFF (.aiff), 48 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/51/51814_612689-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "safe_handle_03",
+   "class": "safe.handle",
+   "need": "fx_safe_handle",
+   "category": "foley",
+   "desc": "the handle of a safe turned, a metal lock mechanism clicking",
+   "z": 2.73,
+   "verdict": "plausible",
+   "path": "lib/rec/foley/safe_handle_03.wav",
+   "duration_s": 2.195,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_safe_handle/4a893dc5.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 2.73,
+    "rank_verdict": "plausible",
+    "rank_query": "the handle of a safe turned, a metal lock mechanism clicking",
+    "final_match": {
+     "z": 2.75,
+     "verdict": "plausible",
+     "near": [
+      "keys jingling",
+      "ice cubes in a glass",
+      "a ratchet clicking"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 2.75,
+   "verdict_final": "plausible",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "4a893dc5-d539-48f1-91fb-376ffabcec31",
+   "page_url": "https://freesound.org/people/Pixeliota/sounds/678253",
+   "author": "Pixeliota",
+   "title": "Bank Vault Combination Lock Sound - V5",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/678/678253_7806746-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "truck_arrive_01",
+   "class": "truck.arrive",
+   "need": "fx_truck_arrive",
+   "category": "foley",
+   "desc": "a large truck pulling up and stopping with an air brake hiss",
+   "z": 6.67,
+   "verdict": "strong",
+   "path": "lib/rec/foley/truck_arrive_01.wav",
+   "duration_s": 3.509,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_truck_arrive/e7cdc073.mp3",
+   "segment": [
+    4.61,
+    9.22
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 7.45,
+    "rank_verdict": "strong",
+    "rank_query": "a large truck pulling up and stopping with an air brake hiss",
+    "find_z": 6.67,
+    "find_segment": [
+     4.609,
+     9.218
+    ],
+    "final_match": {
+     "z": 5.44,
+     "verdict": "strong",
+     "near": [
+      "a car engine starting",
+      "a power drill",
+      "a saw cutting wood"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 5.44,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "e7cdc073-f5af-4b72-abb1-5935122d857d",
+   "page_url": "https://freesound.org/people/KnapfordMaster98/sounds/192170",
+   "author": "KnapfordMaster98",
+   "title": "Truck Brakes.wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 48 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/192/192170_3396493-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "truck_arrive_02",
+   "class": "truck.arrive",
+   "need": "fx_truck_arrive",
+   "category": "foley",
+   "desc": "a large truck pulling up and stopping with an air brake hiss",
+   "z": 4.73,
+   "verdict": "strong",
+   "path": "lib/rec/foley/truck_arrive_02.wav",
+   "duration_s": 1.629,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_truck_arrive/923741d6.mp3",
+   "segment": [
+    0.01,
+    1.83
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 5.24,
+    "rank_verdict": "strong",
+    "rank_query": "a large truck pulling up and stopping with an air brake hiss",
+    "find_z": 4.73,
+    "find_segment": [
+     0.011,
+     1.832
+    ],
+    "final_match": {
+     "z": 4.21,
+     "verdict": "strong",
+     "near": [
+      "a car horn honking",
+      "a creaking door",
+      "a finger squeaking on glass"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 4.21,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "923741d6-d0fc-40cd-b78e-71e17aeb6bed",
+   "page_url": "https://freesound.org/people/chripei/sounds/393663",
+   "author": "chripei",
+   "title": "WaHi Airbrakes blast.mp3",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Mp3 (.mp3), 44.1 kHz, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/393/393663_1617412-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "coins_pour_01",
+   "class": "coins.pour",
+   "need": "fx_coins_pour",
+   "category": "foley",
+   "desc": "a pile of coins poured into a bag",
+   "z": 5.32,
+   "verdict": "strong",
+   "path": "lib/rec/foley/coins_pour_01.wav",
+   "duration_s": 1.5,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_coins_pour/40b9f284.mp3",
+   "segment": [
+    3.61,
+    5.06
+   ],
+   "processing": {
+    "lead_ms": 0.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 4.89,
+    "rank_verdict": "strong",
+    "rank_query": "a pile of coins poured into a bag",
+    "find_z": 5.32,
+    "find_segment": [
+     3.612,
+     5.057
+    ],
+    "final_match": {
+     "z": 5.33,
+     "verdict": "strong",
+     "near": [
+      "coins dropping",
+      "dominoes falling",
+      "ice cubes in a glass"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 5.33,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "40b9f284-cf0d-49b3-be11-0cee4614b94f",
+   "page_url": "https://freesound.org/people/TheWoodlandNomad/sounds/363089",
+   "author": "TheWoodlandNomad",
+   "title": "Coins Being Poured",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/363/363089_6612464-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "coins_pour_02",
+   "class": "coins.pour",
+   "need": "fx_coins_pour",
+   "category": "foley",
+   "desc": "a pile of coins poured into a bag",
+   "z": 4.55,
+   "verdict": "strong",
+   "path": "lib/rec/foley/coins_pour_02.wav",
+   "duration_s": 0.833,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_coins_pour/a4e7034b.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 4.55,
+    "rank_verdict": "strong",
+    "rank_query": "a pile of coins poured into a bag",
+    "final_match": {
+     "z": 4.51,
+     "verdict": "strong",
+     "near": [
+      "coins dropping",
+      "dominoes falling",
+      "crisp hi-hats"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 4.51,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "a4e7034b-4bc9-454a-936f-e5e310b737c4",
+   "page_url": "https://freesound.org/people/Anthousai/sounds/336570",
+   "author": "Anthousai",
+   "title": "coins 01.wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 96 kHz, 24 bit, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/336/336570_5923045-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "coins_pour_03",
+   "class": "coins.pour",
+   "need": "fx_coins_pour",
+   "category": "foley",
+   "desc": "a pile of coins poured into a bag",
+   "z": 4.46,
+   "verdict": "strong",
+   "path": "lib/rec/foley/coins_pour_03.wav",
+   "duration_s": 1.095,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_coins_pour/3a374eff.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 4.46,
+    "rank_verdict": "strong",
+    "rank_query": "a pile of coins poured into a bag",
+    "final_match": {
+     "z": 4.32,
+     "verdict": "strong",
+     "near": [
+      "coins dropping",
+      "dominoes falling",
+      "keys jingling"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 4.32,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "3a374eff-6a42-479e-9aac-5ae384c57908",
+   "page_url": "https://freesound.org/people/Anthousai/sounds/336567",
+   "author": "Anthousai",
+   "title": "coins 04.wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 96 kHz, 24 bit, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/336/336567_5923045-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "shovel_dig_01",
+   "class": "shovel.dig",
+   "need": "fx_shovel_dig",
+   "category": "foley",
+   "desc": "a shovel digging into gravel",
+   "z": 5.2,
+   "verdict": "strong",
+   "path": "lib/rec/foley/shovel_dig_01.wav",
+   "duration_s": 4.032,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_shovel_dig/38a27676.mp3",
+   "segment": [
+    0.0,
+    4.32
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 4.52,
+    "rank_verdict": "strong",
+    "rank_query": "a shovel digging into gravel",
+    "find_z": 5.2,
+    "find_segment": [
+     0.0,
+     4.324
+    ],
+    "final_match": {
+     "z": 5.58,
+     "verdict": "strong",
+     "near": [
+      "digging in soil",
+      "a match being struck",
+      "an apple falling on grass"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 5.58,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "38a27676-916f-4967-a88a-562488220e32",
+   "page_url": "https://freesound.org/people/Ali_6868/sounds/384361",
+   "author": "Ali_6868",
+   "title": "Digging a Hole and Shovelling Soil/Dirt",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 48 kHz, 24 bit, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/384/384361_984733-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "shovel_dig_03",
+   "class": "shovel.dig",
+   "need": "fx_shovel_dig",
+   "category": "foley",
+   "desc": "a shovel digging into gravel",
+   "z": 3.8,
+   "verdict": "strong",
+   "path": "lib/rec/foley/shovel_dig_03.wav",
+   "duration_s": 2.258,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_shovel_dig/1c859edc.mp3",
+   "segment": [
+    10.25,
+    12.53
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 3.84,
+    "rank_verdict": "strong",
+    "rank_query": "a shovel digging into gravel",
+    "find_z": 3.8,
+    "find_segment": [
+     10.248,
+     12.526
+    ],
+    "final_match": {
+     "z": 3.8,
+     "verdict": "strong",
+     "near": [
+      "digging in soil",
+      "footsteps on gravel",
+      "a squishy wet squelch"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.8,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "1c859edc-99e6-45b3-8344-ec4787892550",
+   "page_url": "https://freesound.org/people/Yin_Yang_Jake007/sounds/415303",
+   "author": "Yin_Yang_Jake007",
+   "title": "Shovelling Dirt.mp3",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Mp3 (.mp3), 22.05 kHz, Mono (we use the HQ preview: MP3, 22050 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/415/415303_7919598-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "shovel_dig_04",
+   "class": "shovel.dig",
+   "need": "fx_shovel_dig",
+   "category": "foley",
+   "desc": "a shovel digging into gravel",
+   "z": 3.17,
+   "verdict": "strong",
+   "path": "lib/rec/foley/shovel_dig_04.wav",
+   "duration_s": 0.698,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_shovel_dig/3f4501af.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 3.17,
+    "rank_verdict": "strong",
+    "rank_query": "a shovel digging into gravel",
+    "final_match": {
+     "z": 3.61,
+     "verdict": "strong",
+     "near": [
+      "a snare hit",
+      "digging in soil",
+      "a match being struck"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.61,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "3f4501af-f385-4668-b60a-51571332b6b0",
+   "page_url": "https://freesound.org/people/Bricklover/sounds/560957",
+   "author": "Bricklover",
+   "title": "Shovel - Sand/Gravel/Snow",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Mp3 (.mp3), 44.1 kHz, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/560/560957_8919922-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "paper_flap_02",
+   "class": "paper.flap",
+   "need": "fx_paper_flap",
+   "category": "foley",
+   "desc": "a newspaper flapping in the wind",
+   "z": 3.61,
+   "verdict": "strong",
+   "path": "lib/rec/foley/paper_flap_02.wav",
+   "duration_s": 3.538,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_paper_flap/066a17f8.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 3.61,
+    "rank_verdict": "strong",
+    "rank_query": "a newspaper flapping in the wind",
+    "final_match": {
+     "z": 3.57,
+     "verdict": "strong",
+     "near": [
+      "paper rustling",
+      "walking through dry leaves",
+      "cloth rustling"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.57,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "066a17f8-50ba-471d-a022-684df142fa48",
+   "page_url": "https://freesound.org/people/RossBell/sounds/389440",
+   "author": "RossBell",
+   "title": "Papers Flapping; Intense.wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 24 bit, Mono (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/389/389440_5103176-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "paper_flap_03",
+   "class": "paper.flap",
+   "need": "fx_paper_flap",
+   "category": "foley",
+   "desc": "a newspaper flapping in the wind",
+   "z": 3.36,
+   "verdict": "strong",
+   "path": "lib/rec/foley/paper_flap_03.wav",
+   "duration_s": 3.198,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_paper_flap/06998a0f.mp3",
+   "segment": [
+    6.44,
+    9.66
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 3.72,
+    "rank_verdict": "strong",
+    "rank_query": "a newspaper flapping in the wind",
+    "find_z": 3.36,
+    "find_segment": [
+     6.442,
+     9.663
+    ],
+    "final_match": {
+     "z": 3.22,
+     "verdict": "strong",
+     "near": [
+      "paper rustling",
+      "a page turning",
+      "an old typewriter"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.22,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "06998a0f-0d88-4dd9-b748-2fd71e6caa8a",
+   "page_url": "https://freesound.org/people/usamah/sounds/465053",
+   "author": "usamah",
+   "title": "Handling Paper and flapping it.wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/465/465053_3765329-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "paper_flap_04",
+   "class": "paper.flap",
+   "need": "fx_paper_flap",
+   "category": "foley",
+   "desc": "a newspaper flapping in the wind",
+   "z": 3.34,
+   "verdict": "strong",
+   "path": "lib/rec/foley/paper_flap_04.wav",
+   "duration_s": 1.044,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_paper_flap/c81847da.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 3.34,
+    "rank_verdict": "strong",
+    "rank_query": "a newspaper flapping in the wind",
+    "final_match": {
+     "z": 3.29,
+     "verdict": "strong",
+     "near": [
+      "paper rustling",
+      "a page turning",
+      "a record scratch"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.29,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "c81847da-d8cd-4fec-920e-a4e445702336",
+   "page_url": "https://freesound.org/people/kleinemaus_7788/sounds/606969",
+   "author": "kleinemaus_7788",
+   "title": "paper_wave.wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 16 bit, Mono (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/606/606969_6881362-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "steam_puff_01",
+   "class": "steam.puff",
+   "need": "fx_steam_puff",
+   "category": "foley",
+   "desc": "a short burst of steam released from a pipe",
+   "z": 6.1,
+   "verdict": "strong",
+   "path": "lib/rec/foley/steam_puff_01.wav",
+   "duration_s": 0.94,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_steam_puff/ed8fe0a7.mp3",
+   "segment": [
+    0.9,
+    2.01
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 6.01,
+    "rank_verdict": "strong",
+    "rank_query": "a short burst of steam released from a pipe",
+    "find_z": 6.1,
+    "find_segment": [
+     0.904,
+     2.007
+    ],
+    "final_match": {
+     "z": 6.01,
+     "verdict": "strong",
+     "near": [
+      "a spray can hissing",
+      "crisp hi-hats",
+      "ice cubes in a glass"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 6.01,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "ed8fe0a7-8331-4b8f-9f40-a3abdd5836e0",
+   "page_url": "https://freesound.org/people/SukritSen/sounds/398077",
+   "author": "SukritSen",
+   "title": "Steam.wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 48 kHz, 24 bit, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/398/398077_6996854-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "steam_puff_02",
+   "class": "steam.puff",
+   "need": "fx_steam_puff",
+   "category": "foley",
+   "desc": "a short burst of steam released from a pipe",
+   "z": 5.31,
+   "verdict": "strong",
+   "path": "lib/rec/foley/steam_puff_02.wav",
+   "duration_s": 1.363,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_steam_puff/e5b1ab93.mp3",
+   "segment": [
+    3.4,
+    5.63
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 5.42,
+    "rank_verdict": "strong",
+    "rank_query": "a short burst of steam released from a pipe",
+    "find_z": 5.31,
+    "find_segment": [
+     3.405,
+     5.63
+    ],
+    "final_match": {
+     "z": 4.38,
+     "verdict": "strong",
+     "near": [
+      "a spray can hissing",
+      "an error buzz",
+      "crisp hi-hats"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 4.38,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "e5b1ab93-1f19-4c74-ada8-db70078d5063",
+   "page_url": "https://freesound.org/people/jaimage/sounds/269667",
+   "author": "jaimage",
+   "title": "Steam,Hiss,Air,Hydraulic.wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 96 kHz, 24 bit, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/269/269667_3781640-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "steam_puff_03",
+   "class": "steam.puff",
+   "need": "fx_steam_puff",
+   "category": "foley",
+   "desc": "a short burst of steam released from a pipe",
+   "z": 4.63,
+   "verdict": "strong",
+   "path": "lib/rec/foley/steam_puff_03.wav",
+   "duration_s": 1.395,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_steam_puff/7f419fa8.mp3",
+   "segment": [
+    1.35,
+    2.8
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 5.28,
+    "rank_verdict": "strong",
+    "rank_query": "a short burst of steam released from a pipe",
+    "find_z": 4.63,
+    "find_segment": [
+     1.353,
+     2.796
+    ],
+    "final_match": {
+     "z": 4.4,
+     "verdict": "strong",
+     "near": [
+      "a spray can hissing",
+      "a gust of wind rushing past",
+      "a person breathing"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 4.4,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "7f419fa8-7d2d-4147-a1f5-749825780f32",
+   "page_url": "https://freesound.org/people/Engineer_815/sounds/493558",
+   "author": "Engineer_815",
+   "title": "steam_safety_valve.wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 48 kHz, 32 bit, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/493/493558_10345385-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "turbine_roar_02",
+   "class": "turbine.roar",
+   "need": "fx_turbine_roar",
+   "category": "foley",
+   "desc": "a turbine engine spinning up and roaring louder",
+   "z": 5.35,
+   "verdict": "strong",
+   "path": "lib/rec/foley/turbine_roar_02.wav",
+   "duration_s": 5.05,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_turbine_roar/1e96cc0a.mp3",
+   "segment": [
+    17.5,
+    22.5
+   ],
+   "processing": {
+    "lead_ms": 0.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 5.1,
+    "rank_verdict": "strong",
+    "rank_query": "a turbine engine spinning up and roaring louder",
+    "find_z": 5.35,
+    "find_segment": [
+     17.5,
+     22.5
+    ],
+    "final_match": {
+     "z": 4.67,
+     "verdict": "strong",
+     "near": [
+      "a power drill",
+      "a downlifter falling sweep",
+      "a vacuum cleaner"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 4.67,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "1e96cc0a-f324-4212-a565-5a1b8ad7e2ac",
+   "page_url": "https://freesound.org/people/minian89/sounds/152509",
+   "author": "minian89",
+   "title": "jet_engine.wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/152/152509_2467357-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "turbine_roar_03",
+   "class": "turbine.roar",
+   "need": "fx_turbine_roar",
+   "category": "foley",
+   "desc": "a turbine engine spinning up and roaring louder",
+   "z": 5.08,
+   "verdict": "strong",
+   "path": "lib/rec/foley/turbine_roar_03.wav",
+   "duration_s": 5.05,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_turbine_roar/9e1ec06e.mp3",
+   "segment": [
+    7.5,
+    12.5
+   ],
+   "processing": {
+    "lead_ms": 0.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 4.87,
+    "rank_verdict": "strong",
+    "rank_query": "a turbine engine spinning up and roaring louder",
+    "find_z": 5.08,
+    "find_segment": [
+     7.5,
+     12.5
+    ],
+    "final_match": {
+     "z": 3.88,
+     "verdict": "strong",
+     "near": [
+      "a power drill",
+      "a vacuum cleaner",
+      "a printer printing"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.88,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "9e1ec06e-cbcd-4709-b886-5b64da35f2dc",
+   "page_url": "https://freesound.org/people/kyles/sounds/637714",
+   "author": "kyles",
+   "title": "motor turbine loud mono.flac",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Flac (.flac), 48 kHz, 16 bit, Mono (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/637/637714_612689-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "fence_rattle_01",
+   "class": "fence.rattle",
+   "need": "fx_fence_rattle",
+   "category": "foley",
+   "desc": "a chain link fence rattling",
+   "z": 4.67,
+   "verdict": "strong",
+   "path": "lib/rec/foley/fence_rattle_01.wav",
+   "duration_s": 4.173,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_fence_rattle/294ac79c.mp3",
+   "segment": [
+    20.0,
+    25.0
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 4.6,
+    "rank_verdict": "strong",
+    "rank_query": "a chain link fence rattling",
+    "find_z": 4.67,
+    "find_segment": [
+     20.0,
+     25.0
+    ],
+    "final_match": {
+     "z": 4.52,
+     "verdict": "strong",
+     "near": [
+      "a bicycle bell",
+      "coins dropping",
+      "a tree shaking"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 4.52,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "294ac79c-11d7-4d90-9cde-fa805bf20a84",
+   "page_url": "https://freesound.org/people/MWsfx/sounds/575388",
+   "author": "MWsfx",
+   "title": "Chain Link Fence - Impacts.wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/575/575388_12956274-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "fence_rattle_02",
+   "class": "fence.rattle",
+   "need": "fx_fence_rattle",
+   "category": "foley",
+   "desc": "a chain link fence rattling",
+   "z": 4.58,
+   "verdict": "strong",
+   "path": "lib/rec/foley/fence_rattle_02.wav",
+   "duration_s": 1.303,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_fence_rattle/2d4ec4a0.mp3",
+   "segment": [
+    5.66,
+    7.54
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 4.61,
+    "rank_verdict": "strong",
+    "rank_query": "a chain link fence rattling",
+    "find_z": 4.58,
+    "find_segment": [
+     5.655,
+     7.54
+    ],
+    "final_match": {
+     "z": 4.3,
+     "verdict": "strong",
+     "near": [
+      "coins dropping",
+      "a tree shaking",
+      "a metal scrape"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 4.3,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "2d4ec4a0-6305-4486-a447-d3a6cced9e19",
+   "page_url": "https://freesound.org/people/Starvolt/sounds/189220",
+   "author": "Starvolt",
+   "title": "Fence Rattle 1 Front.wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/189/189220_3263431-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "fence_rattle_03",
+   "class": "fence.rattle",
+   "need": "fx_fence_rattle",
+   "category": "foley",
+   "desc": "a chain link fence rattling",
+   "z": 4.36,
+   "verdict": "strong",
+   "path": "lib/rec/foley/fence_rattle_03.wav",
+   "duration_s": 1.711,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_fence_rattle/6e1fbc10.mp3",
+   "segment": [
+    4.61,
+    6.45
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 4.35,
+    "rank_verdict": "strong",
+    "rank_query": "a chain link fence rattling",
+    "find_z": 4.36,
+    "find_segment": [
+     4.608,
+     6.451
+    ],
+    "final_match": {
+     "z": 4.46,
+     "verdict": "strong",
+     "near": [
+      "coins dropping",
+      "a tree shaking",
+      "a ratchet clicking"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 4.46,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "6e1fbc10-76ae-43aa-9269-66d1d7dd6f9f",
+   "page_url": "https://freesound.org/people/Starvolt/sounds/189224",
+   "author": "Starvolt",
+   "title": "Fence Rattle 2 Front.wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/189/189224_3263431-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "crowd_cheer_01",
+   "class": "crowd.cheer",
+   "need": "fx_crowd_cheer",
+   "category": "foley",
+   "desc": "a crowd cheering and applauding",
+   "z": 5.44,
+   "verdict": "strong",
+   "path": "lib/rec/foley/crowd_cheer_01.wav",
+   "duration_s": 7.152,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_crowd_cheer/c80ae9c9.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 5.44,
+    "rank_verdict": "strong",
+    "rank_query": "a crowd cheering and applauding",
+    "final_match": {
+     "z": 5.06,
+     "verdict": "strong",
+     "near": [
+      "applause",
+      "a crowd cheering",
+      "a man shouting"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 5.06,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "c80ae9c9-9f84-4b03-8bc1-27c87feef9dd",
+   "page_url": "https://freesound.org/people/misjoc/sounds/400586",
+   "author": "misjoc",
+   "title": "Medium crowd cheering 02",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 48 kHz, 24 bit, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/400/400586_3372256-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "crowd_cheer_02",
+   "class": "crowd.cheer",
+   "need": "fx_crowd_cheer",
+   "category": "foley",
+   "desc": "a crowd cheering and applauding",
+   "z": 4.35,
+   "verdict": "strong",
+   "path": "lib/rec/foley/crowd_cheer_02.wav",
+   "duration_s": 12.843,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_crowd_cheer/9f869849.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 4.35,
+    "rank_verdict": "strong",
+    "rank_query": "a crowd cheering and applauding",
+    "final_match": {
+     "z": 3.99,
+     "verdict": "strong",
+     "near": [
+      "applause",
+      "a crowd cheering",
+      "celebratory and joyful music"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.99,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "9f869849-90b0-4a74-8f12-d49a2f1ee658",
+   "page_url": "https://freesound.org/people/SoundsExciting/sounds/365132",
+   "author": "SoundsExciting",
+   "title": "Crowd Cheering",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/365/365132_3279490-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "crowd_cheer_03",
+   "class": "crowd.cheer",
+   "need": "fx_crowd_cheer",
+   "category": "foley",
+   "desc": "a crowd cheering and applauding",
+   "z": 4.84,
+   "verdict": "strong",
+   "path": "lib/rec/foley/crowd_cheer_03.wav",
+   "duration_s": 5.93,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_crowd_cheer/2bbf964c.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 4.84,
+    "rank_verdict": "strong",
+    "rank_query": "a crowd cheering and applauding",
+    "final_match": {
+     "z": 4.06,
+     "verdict": "strong",
+     "near": [
+      "a crowd cheering",
+      "applause",
+      "a man shouting"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 4.06,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "2bbf964c-0a51-4c87-b21b-98040186012b",
+   "page_url": "https://freesound.org/people/Ev-Dawg/sounds/360620",
+   "author": "Ev-Dawg",
+   "title": "Crowd Cheering and Applause",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/360/360620_1772601-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "calculator_02",
+   "class": "calculator",
+   "need": "fx_calculator",
+   "category": "foley",
+   "desc": "pressing the buttons of a pocket calculator",
+   "z": 2.34,
+   "verdict": "plausible",
+   "path": "lib/rec/foley/calculator_02.wav",
+   "duration_s": 1.84,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_calculator/90caa2d9.mp3",
+   "segment": [
+    0.01,
+    1.85
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 2.6,
+    "rank_verdict": "plausible",
+    "rank_query": "pressing the buttons of a pocket calculator",
+    "find_z": 2.34,
+    "find_segment": [
+     0.011,
+     1.855
+    ],
+    "final_match": {
+     "z": 2.43,
+     "verdict": "weak",
+     "near": [
+      "lego bricks clicking",
+      "a single mechanical keyboard key press",
+      "a clicky mechanical keyboard"
+     ]
+    }
+   },
+   "note": "weak: best of its class, final z < 2.5",
+   "z_final": 2.43,
+   "verdict_final": "weak",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "90caa2d9-3061-4419-9672-a69316438005",
+   "page_url": "https://freesound.org/people/horcasitas/sounds/445989",
+   "author": "horcasitas",
+   "title": "calculator fingertips",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/445/445989_8674133-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "scroll_unroll_01",
+   "class": "scroll.unroll",
+   "need": "fx_scroll_unroll",
+   "category": "foley",
+   "desc": "a long paper scroll being unrolled",
+   "z": 4.16,
+   "verdict": "strong",
+   "path": "lib/rec/foley/scroll_unroll_01.wav",
+   "duration_s": 4.24,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_scroll_unroll/17d0c11e.mp3",
+   "segment": [
+    2.33,
+    7.0
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 3.9,
+    "rank_verdict": "strong",
+    "rank_query": "a long paper scroll being unrolled",
+    "find_z": 4.16,
+    "find_segment": [
+     2.334,
+     7.001
+    ],
+    "final_match": {
+     "z": 3.85,
+     "verdict": "strong",
+     "near": [
+      "paper rustling",
+      "a page turning",
+      "cloth rustling"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.85,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "17d0c11e-c56c-4129-ae66-05064061770b",
+   "page_url": "https://freesound.org/people/Lewooz/sounds/580586",
+   "author": "Lewooz",
+   "title": "Unrolling a paper map.mp3",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Mp3 (.mp3), 44.1 kHz, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/580/580586_4984902-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "scroll_unroll_02",
+   "class": "scroll.unroll",
+   "need": "fx_scroll_unroll",
+   "category": "foley",
+   "desc": "a long paper scroll being unrolled",
+   "z": 4.13,
+   "verdict": "strong",
+   "path": "lib/rec/foley/scroll_unroll_02.wav",
+   "duration_s": 2.956,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_scroll_unroll/0a4fef7b.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 4.13,
+    "rank_verdict": "strong",
+    "rank_query": "a long paper scroll being unrolled",
+    "final_match": {
+     "z": 3.68,
+     "verdict": "strong",
+     "near": [
+      "paper rustling",
+      "walking through dry leaves",
+      "a squishy wet squelch"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.68,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "0a4fef7b-6501-4cf7-a6ac-adcd9a478e69",
+   "page_url": "https://freesound.org/people/spookymodem/sounds/202107",
+   "author": "spookymodem",
+   "title": "Unrolling Scroll.wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/202/202107_3756348-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "scroll_unroll_03",
+   "class": "scroll.unroll",
+   "need": "fx_scroll_unroll",
+   "category": "foley",
+   "desc": "a long paper scroll being unrolled",
+   "z": 3.4,
+   "verdict": "strong",
+   "path": "lib/rec/foley/scroll_unroll_03.wav",
+   "duration_s": 2.671,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_scroll_unroll/3a7fa5ad.mp3",
+   "segment": [
+    9.45,
+    12.15
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 3.25,
+    "rank_verdict": "strong",
+    "rank_query": "a long paper scroll being unrolled",
+    "find_z": 3.4,
+    "find_segment": [
+     9.451,
+     12.152
+    ],
+    "final_match": {
+     "z": 3.04,
+     "verdict": "strong",
+     "near": [
+      "paper rustling",
+      "a printer printing",
+      "a page turning"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.04,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "3a7fa5ad-b89c-41db-b13c-a1a1b314787d",
+   "page_url": "https://freesound.org/people/RavenWolfProds/sounds/503663",
+   "author": "RavenWolfProds",
+   "title": "Unrolling parchment paper in a garage",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/503/503663_9619518-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "paper_fold_01",
+   "class": "paper.fold",
+   "need": "fx_paper_fold",
+   "category": "foley",
+   "desc": "a sheet of paper folded in half",
+   "z": 4.93,
+   "verdict": "strong",
+   "path": "lib/rec/foley/paper_fold_01.wav",
+   "duration_s": 4.76,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_paper_fold/c0e63c29.mp3",
+   "segment": [
+    2.5,
+    7.5
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 4.81,
+    "rank_verdict": "strong",
+    "rank_query": "a sheet of paper folded in half",
+    "find_z": 4.93,
+    "find_segment": [
+     2.5,
+     7.5
+    ],
+    "final_match": {
+     "z": 4.93,
+     "verdict": "strong",
+     "near": [
+      "paper rustling",
+      "walking through dry leaves",
+      "a record scratch"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 4.93,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "c0e63c29-c96f-4a22-8798-8f664a6c1d79",
+   "page_url": "https://freesound.org/people/bojan_t95/sounds/507009",
+   "author": "bojan_t95",
+   "title": "Folding paper",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 96 kHz, 24 bit, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/507/507009_7577120-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "paper_fold_02",
+   "class": "paper.fold",
+   "need": "fx_paper_fold",
+   "category": "foley",
+   "desc": "a sheet of paper folded in half",
+   "z": 4.68,
+   "verdict": "strong",
+   "path": "lib/rec/foley/paper_fold_02.wav",
+   "duration_s": 4.753,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_paper_fold/48102964.mp3",
+   "segment": [
+    15.0,
+    20.0
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 4.36,
+    "rank_verdict": "strong",
+    "rank_query": "a sheet of paper folded in half",
+    "find_z": 4.68,
+    "find_segment": [
+     15.0,
+     20.0
+    ],
+    "final_match": {
+     "z": 4.59,
+     "verdict": "strong",
+     "near": [
+      "paper rustling",
+      "a page turning",
+      "dominoes falling"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 4.59,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "48102964-5831-432f-9b5c-d14fb5dd7834",
+   "page_url": "https://freesound.org/people/allcaps99/sounds/97974",
+   "author": "allcaps99",
+   "title": "folding paper.wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 48 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/97/97974_960784-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "paper_fold_03",
+   "class": "paper.fold",
+   "need": "fx_paper_fold",
+   "category": "foley",
+   "desc": "a sheet of paper folded in half",
+   "z": 4.02,
+   "verdict": "strong",
+   "path": "lib/rec/foley/paper_fold_03.wav",
+   "duration_s": 0.842,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_paper_fold/d6c805bc.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 4.02,
+    "rank_verdict": "strong",
+    "rank_query": "a sheet of paper folded in half",
+    "final_match": {
+     "z": 3.67,
+     "verdict": "strong",
+     "near": [
+      "paper rustling",
+      "a printer printing",
+      "a record scratch"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.67,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "d6c805bc-344e-453d-8a3c-a539b3a99aef",
+   "page_url": "https://freesound.org/people/XTYL33/sounds/68224",
+   "author": "XTYL33",
+   "title": "paper_double.wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/68/68224_970021-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "mug_set_02",
+   "class": "mug.set",
+   "need": "fx_mug_set",
+   "category": "foley",
+   "desc": "a ceramic mug set down on a wooden table",
+   "z": 5.12,
+   "verdict": "strong",
+   "path": "lib/rec/foley/mug_set_02.wav",
+   "duration_s": 3.73,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_mug_set/13ae7dbc.mp3",
+   "segment": [
+    9.7,
+    14.55
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 4.83,
+    "rank_verdict": "strong",
+    "rank_query": "a ceramic mug set down on a wooden table",
+    "find_z": 5.12,
+    "find_segment": [
+     9.7,
+     14.55
+    ],
+    "final_match": {
+     "z": 4.97,
+     "verdict": "strong",
+     "near": [
+      "ice cubes in a glass",
+      "glass clinking",
+      "a wine glass ring"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 4.97,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "13ae7dbc-4180-47d5-9b4a-0aeebddc0cc1",
+   "page_url": "https://freesound.org/people/LaurenCinerobota/sounds/609529",
+   "author": "LaurenCinerobota",
+   "title": "Tea cup placing down",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "M4a (.m4a), 44.1 kHz, Mono (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/609/609529_12496803-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "keys_drop_01",
+   "class": "keys.drop",
+   "need": "fx_keys_drop",
+   "category": "foley",
+   "desc": "a bunch of keys dropped onto a wooden table",
+   "z": 5.74,
+   "verdict": "strong",
+   "path": "lib/rec/foley/keys_drop_01.wav",
+   "duration_s": 1.08,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_keys_drop/69fe15ee.mp3",
+   "segment": [
+    0.18,
+    1.33
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 6.23,
+    "rank_verdict": "strong",
+    "rank_query": "a bunch of keys dropped onto a wooden table",
+    "find_z": 5.74,
+    "find_segment": [
+     0.18,
+     1.33
+    ],
+    "final_match": {
+     "z": 5.64,
+     "verdict": "strong",
+     "near": [
+      "keys jingling",
+      "coins dropping",
+      "dominoes falling"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 5.64,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "69fe15ee-ff95-4186-b04a-b0746d42ddb6",
+   "page_url": "https://freesound.org/people/kyles/sounds/450800",
+   "author": "kyles",
+   "title": "keys drop on wood table various.wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 48 kHz, 24 bit, Mono (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/450/450800_612689-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "keys_drop_02",
+   "class": "keys.drop",
+   "need": "fx_keys_drop",
+   "category": "foley",
+   "desc": "a bunch of keys dropped onto a wooden table",
+   "z": 5.19,
+   "verdict": "strong",
+   "path": "lib/rec/foley/keys_drop_02.wav",
+   "duration_s": 0.543,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_keys_drop/13d02f46.mp3",
+   "segment": [
+    3.3,
+    3.88
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 5.73,
+    "rank_verdict": "strong",
+    "rank_query": "a bunch of keys dropped onto a wooden table",
+    "find_z": 5.19,
+    "find_segment": [
+     3.297,
+     3.885
+    ],
+    "final_match": {
+     "z": 5.14,
+     "verdict": "strong",
+     "near": [
+      "keys jingling",
+      "a soft key release click",
+      "an enter key press"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 5.14,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "13d02f46-a998-4e83-bbd7-e11e24b05499",
+   "page_url": "https://freesound.org/people/MWsfx/sounds/574166",
+   "author": "MWsfx",
+   "title": "Keys Dropped on Table.wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/574/574166_12956274-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "keys_drop_03",
+   "class": "keys.drop",
+   "need": "fx_keys_drop",
+   "category": "foley",
+   "desc": "a bunch of keys dropped onto a wooden table",
+   "z": 5.58,
+   "verdict": "strong",
+   "path": "lib/rec/foley/keys_drop_03.wav",
+   "duration_s": 1.724,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_keys_drop/fd746e4e.mp3",
+   "segment": [
+    3.03,
+    4.88
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 5.46,
+    "rank_verdict": "strong",
+    "rank_query": "a bunch of keys dropped onto a wooden table",
+    "find_z": 5.58,
+    "find_segment": [
+     3.03,
+     4.875
+    ],
+    "final_match": {
+     "z": 5.57,
+     "verdict": "strong",
+     "near": [
+      "keys jingling",
+      "a soft key release click",
+      "coins dropping"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 5.57,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "fd746e4e-bbf4-420b-a5dd-f9c4055536df",
+   "page_url": "https://freesound.org/people/buzzatsea/sounds/468034",
+   "author": "buzzatsea",
+   "title": "keys dropping on counter.wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 32 bit, Mono (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/468/468034_3298379-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "metal_clunk_01",
+   "class": "metal.clunk",
+   "need": "fx_metal_clunk",
+   "category": "foley",
+   "desc": "a metal cabinet bumped, a dull metallic clunk",
+   "z": 4.49,
+   "verdict": "strong",
+   "path": "lib/rec/foley/metal_clunk_01.wav",
+   "duration_s": 1.016,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_metal_clunk/e4b4616b.mp3",
+   "segment": [
+    0.21,
+    1.25
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 4.75,
+    "rank_verdict": "strong",
+    "rank_query": "a metal cabinet bumped, a dull metallic clunk",
+    "find_z": 4.49,
+    "find_segment": [
+     0.207,
+     1.245
+    ],
+    "final_match": {
+     "z": 4.09,
+     "verdict": "strong",
+     "near": [
+      "a door slam",
+      "a metallic clang",
+      "a doorbell"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 4.09,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "e4b4616b-32df-4ff3-b243-f0e35e77c4a3",
+   "page_url": "https://freesound.org/people/MikaF/sounds/163362",
+   "author": "MikaF",
+   "title": "banging_metal_cabinet.wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/163/163362_170404-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "metal_clunk_02",
+   "class": "metal.clunk",
+   "need": "fx_metal_clunk",
+   "category": "foley",
+   "desc": "a metal cabinet bumped, a dull metallic clunk",
+   "z": 3.95,
+   "verdict": "strong",
+   "path": "lib/rec/foley/metal_clunk_02.wav",
+   "duration_s": 0.879,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_metal_clunk/75c8ba09.mp3",
+   "segment": [
+    0.36,
+    1.28
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 4.28,
+    "rank_verdict": "strong",
+    "rank_query": "a metal cabinet bumped, a dull metallic clunk",
+    "find_z": 3.95,
+    "find_segment": [
+     0.358,
+     1.285
+    ],
+    "final_match": {
+     "z": 3.55,
+     "verdict": "strong",
+     "near": [
+      "a door slam",
+      "a big drum hit",
+      "a metallic clang"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.55,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "75c8ba09-2e6f-4edb-b267-3d0da7c2974f",
+   "page_url": "https://freesound.org/people/kyles/sounds/450792",
+   "author": "kyles",
+   "title": "door metal locker or shed close hard slam rattle solid nice.wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 48 kHz, 24 bit, Mono (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/450/450792_612689-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "metal_clunk_03",
+   "class": "metal.clunk",
+   "need": "fx_metal_clunk",
+   "category": "foley",
+   "desc": "a metal cabinet bumped, a dull metallic clunk",
+   "z": 3.96,
+   "verdict": "strong",
+   "path": "lib/rec/foley/metal_clunk_03.wav",
+   "duration_s": 2.418,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_metal_clunk/6562eadb.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 3.96,
+    "rank_verdict": "strong",
+    "rank_query": "a metal cabinet bumped, a dull metallic clunk",
+    "final_match": {
+     "z": 3.87,
+     "verdict": "strong",
+     "near": [
+      "a door slam",
+      "a heavy thud",
+      "a big drum hit"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.87,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "6562eadb-d886-4022-97bd-495efad43b21",
+   "page_url": "https://freesound.org/people/LamaMakesMusic/sounds/403539",
+   "author": "LamaMakesMusic",
+   "title": "Cabinet_Door_Metal_Plastic_Open_Close.wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 96 kHz, 16 bit, Mono (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/403/403539_3012788-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "door_open_01",
+   "class": "door.open",
+   "need": "fx_door_open",
+   "category": "foley",
+   "desc": "an office door handle turned and the door opening on its hinges",
+   "z": 5.85,
+   "verdict": "strong",
+   "path": "lib/rec/foley/door_open_01.wav",
+   "duration_s": 1.782,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_door_open/280aa9ae.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 5.85,
+    "rank_verdict": "strong",
+    "rank_query": "an office door handle turned and the door opening on its hinges",
+    "final_match": {
+     "z": 5.72,
+     "verdict": "strong",
+     "near": [
+      "a latch clicking shut",
+      "an old typewriter",
+      "an enter key press"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 5.72,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "280aa9ae-6b05-42f2-b98c-e78b144bcad5",
+   "page_url": "https://freesound.org/people/amholma/sounds/344355",
+   "author": "amholma",
+   "title": "Opening Door Handle",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 24 bit, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/344/344355_6128004-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "door_open_02",
+   "class": "door.open",
+   "need": "fx_door_open",
+   "category": "foley",
+   "desc": "an office door handle turned and the door opening on its hinges",
+   "z": 4.89,
+   "verdict": "strong",
+   "path": "lib/rec/foley/door_open_02.wav",
+   "duration_s": 2.745,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_door_open/513265be.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 4.89,
+    "rank_verdict": "strong",
+    "rank_query": "an office door handle turned and the door opening on its hinges",
+    "final_match": {
+     "z": 4.79,
+     "verdict": "strong",
+     "near": [
+      "a latch clicking shut",
+      "a door slam",
+      "an old typewriter"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 4.79,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "513265be-f3f0-4084-8c22-4eeae6b1f019",
+   "page_url": "https://freesound.org/people/RutgerMuller/sounds/104020",
+   "author": "RutgerMuller",
+   "title": "Door Handle Open.aif",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "AIFF (.aiff), 44.1 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/104/104020_179538-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "door_open_03",
+   "class": "door.open",
+   "need": "fx_door_open",
+   "category": "foley",
+   "desc": "an office door handle turned and the door opening on its hinges",
+   "z": 5.2,
+   "verdict": "strong",
+   "path": "lib/rec/foley/door_open_03.wav",
+   "duration_s": 1.193,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_door_open/e7a0eda3.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 5.2,
+    "rank_verdict": "strong",
+    "rank_query": "an office door handle turned and the door opening on its hinges",
+    "final_match": {
+     "z": 5.23,
+     "verdict": "strong",
+     "near": [
+      "a soft key release click",
+      "a creaking door",
+      "a latch clicking shut"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 5.23,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "e7a0eda3-5392-4701-90b2-2c88e1f763ff",
+   "page_url": "https://freesound.org/people/Anthousai/sounds/398750",
+   "author": "Anthousai",
+   "title": "door - open 01.wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 96 kHz, 24 bit, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/398/398750_5923045-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "sand_pour_01",
+   "class": "sand.pour",
+   "need": "fx_sand_pour",
+   "category": "foley",
+   "desc": "fine sand pouring in a thin trickle",
+   "z": 3.95,
+   "verdict": "strong",
+   "path": "lib/rec/foley/sand_pour_01.wav",
+   "duration_s": 3.702,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_sand_pour/3d4a4c00.mp3",
+   "segment": [
+    10.98,
+    14.64
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 4.12,
+    "rank_verdict": "strong",
+    "rank_query": "fine sand pouring in a thin trickle",
+    "find_z": 3.95,
+    "find_segment": [
+     10.978,
+     14.637
+    ],
+    "final_match": {
+     "z": 4.38,
+     "verdict": "strong",
+     "near": [
+      "a crackling fire",
+      "rain on a window",
+      "rain on a roof"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 4.38,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "3d4a4c00-13e6-4506-8e59-7e3838b3c7c7",
+   "page_url": "https://freesound.org/people/martinimeniscus/sounds/199332",
+   "author": "martinimeniscus",
+   "title": "sand pour on sand FF662.aif",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "AIFF (.aiff), 48 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/199/199332_2320755-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "sand_pour_02",
+   "class": "sand.pour",
+   "need": "fx_sand_pour",
+   "category": "foley",
+   "desc": "fine sand pouring in a thin trickle",
+   "z": 3.64,
+   "verdict": "strong",
+   "path": "lib/rec/foley/sand_pour_02.wav",
+   "duration_s": 4.557,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_sand_pour/fc65f21e.mp3",
+   "segment": [
+    22.52,
+    27.03
+   ],
+   "processing": {
+    "lead_ms": 0.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 3.87,
+    "rank_verdict": "strong",
+    "rank_query": "fine sand pouring in a thin trickle",
+    "find_z": 3.64,
+    "find_segment": [
+     22.523,
+     27.027
+    ],
+    "final_match": {
+     "z": 3.9,
+     "verdict": "strong",
+     "near": [
+      "digging in soil",
+      "coins dropping",
+      "a branch snapping"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.9,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "fc65f21e-beb8-403a-800e-f8a22701d5d3",
+   "page_url": "https://freesound.org/people/martinimeniscus/sounds/199355",
+   "author": "martinimeniscus",
+   "title": "sand pour on glass FF673.aif",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "AIFF (.aiff), 48 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/199/199355_2320755-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "sand_pour_03",
+   "class": "sand.pour",
+   "need": "fx_sand_pour",
+   "category": "foley",
+   "desc": "fine sand pouring in a thin trickle",
+   "z": 3.1,
+   "verdict": "strong",
+   "path": "lib/rec/foley/sand_pour_03.wav",
+   "duration_s": 1.971,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_sand_pour/d97330e3.mp3",
+   "segment": [
+    5.21,
+    7.3
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 3.52,
+    "rank_verdict": "strong",
+    "rank_query": "fine sand pouring in a thin trickle",
+    "find_z": 3.1,
+    "find_segment": [
+     5.215,
+     7.301
+    ],
+    "final_match": {
+     "z": 3.21,
+     "verdict": "strong",
+     "near": [
+      "a spray can hissing",
+      "insects buzzing",
+      "a bee flying by"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.21,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "d97330e3-38ba-46c7-ac20-e164bafc17c7",
+   "page_url": "https://freesound.org/people/el_boss/sounds/625655",
+   "author": "el_boss",
+   "title": "Turning a Small Hour Glass.wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/625/625655_9129912-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "leaves_roll_01",
+   "class": "leaves.roll",
+   "need": "fx_leaves_roll",
+   "category": "foley",
+   "desc": "dry leaves and a dry bush rolling across the ground in the wind",
+   "z": 3.8,
+   "verdict": "strong",
+   "path": "lib/rec/foley/leaves_roll_01.wav",
+   "duration_s": 5.019,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_leaves_roll/c7443c32.mp3",
+   "segment": [
+    7.5,
+    12.5
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 3.46,
+    "rank_verdict": "strong",
+    "rank_query": "dry leaves and a dry bush rolling across the ground in the wind",
+    "find_z": 3.8,
+    "find_segment": [
+     7.5,
+     12.5
+    ],
+    "final_match": {
+     "z": 3.21,
+     "verdict": "strong",
+     "near": [
+      "walking through dry leaves",
+      "leaves rustling",
+      "footsteps on gravel"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 3.21,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "c7443c32-be29-4490-9993-2a6e3e38c395",
+   "page_url": "https://freesound.org/people/felix.blume/sounds/666247",
+   "author": "felix.blume",
+   "title": "Wind pushing a tumbleweed rolling on the road and gravel, close recording with slight wind and a pump motor far away recorded in Texas",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 96 kHz, 24 bit, Stereo (we use the HQ preview: MP3, 48000 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/666/666247_1661766-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "phone_buzz_01",
+   "class": "phone.buzz",
+   "need": "fx_phone_buzz",
+   "category": "foley",
+   "desc": "a mobile phone vibrating on a table",
+   "z": 5.21,
+   "verdict": "strong",
+   "path": "lib/rec/foley/phone_buzz_01.wav",
+   "duration_s": 1.653,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_phone_buzz/91dfe5e2.mp3",
+   "segment": [
+    4.51,
+    6.21
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 5.17,
+    "rank_verdict": "strong",
+    "rank_query": "a mobile phone vibrating on a table",
+    "find_z": 5.21,
+    "find_segment": [
+     4.514,
+     6.21
+    ],
+    "final_match": {
+     "z": 5.33,
+     "verdict": "strong",
+     "near": [
+      "a phone vibration buzz",
+      "a power drill",
+      "a vacuum cleaner"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 5.33,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "91dfe5e2-2300-4c1e-9ba6-47eb1a20929f",
+   "page_url": "https://freesound.org/people/Handfan/sounds/71234",
+   "author": "Handfan",
+   "title": "Phone vibrate-GAIN_02.wav",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 16 bit, Mono (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/71/71234_957741-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "phone_buzz_02",
+   "class": "phone.buzz",
+   "need": "fx_phone_buzz",
+   "category": "foley",
+   "desc": "a mobile phone vibrating on a table",
+   "z": 4.94,
+   "verdict": "strong",
+   "path": "lib/rec/foley/phone_buzz_02.wav",
+   "duration_s": 0.718,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_phone_buzz/ef80fe25.mp3",
+   "segment": [
+    0.08,
+    0.81
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 4.75,
+    "rank_verdict": "strong",
+    "rank_query": "a mobile phone vibrating on a table",
+    "find_z": 4.94,
+    "find_segment": [
+     0.076,
+     0.811
+    ],
+    "final_match": {
+     "z": 4.6,
+     "verdict": "strong",
+     "near": [
+      "a phone vibration buzz",
+      "an error buzz",
+      "an electrical hum"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 4.6,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "ef80fe25-00ac-4f7b-8a64-11315cface5d",
+   "page_url": "https://freesound.org/people/ThePacifist/sounds/349483",
+   "author": "ThePacifist",
+   "title": "Vibrating Mobile Phone 2 x 1500ms",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/349/349483_827719-hq.mp3",
+   "licence_checked_on_page": true
+  },
+  {
+   "id": "phone_buzz_03",
+   "class": "phone.buzz",
+   "need": "fx_phone_buzz",
+   "category": "foley",
+   "desc": "a mobile phone vibrating on a table",
+   "z": 4.91,
+   "verdict": "strong",
+   "path": "lib/rec/foley/phone_buzz_03.wav",
+   "duration_s": 1.019,
+   "channels": 1,
+   "sample_rate": 48000,
+   "source_file": "lib/_dl/openverse/fx_phone_buzz/b9eb1705.mp3",
+   "segment": [
+    null,
+    null
+   ],
+   "processing": {
+    "lead_ms": 3.0,
+    "fade_out_ms": 15,
+    "peak_dbfs": -1.0
+   },
+   "earshot": {
+    "rank_z": 4.91,
+    "rank_verdict": "strong",
+    "rank_query": "a mobile phone vibrating on a table",
+    "final_match": {
+     "z": 4.9,
+     "verdict": "strong",
+     "near": [
+      "a phone vibration buzz",
+      "a power drill",
+      "a printer printing"
+     ]
+    }
+   },
+   "note": "",
+   "z_final": 4.9,
+   "verdict_final": "strong",
+   "weak": false,
+   "source": "freesound.org (via Openverse)",
+   "openverse_id": "b9eb1705-3921-4989-b5b0-0521c10dac02",
+   "page_url": "https://freesound.org/people/Breviceps/sounds/515295",
+   "author": "Breviceps",
+   "title": "Phone vibration",
+   "licence_stated": "page: Creative Commons 0 | Openverse: CC0 1.0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "downloaded": "2026-11-20",
+   "original_format": "Wave (.wav), 44.1 kHz, 16 bit, Stereo (we use the HQ preview: MP3, 44100 Hz)",
+   "download_url": "https://cdn.freesound.org/previews/515/515295_9159316-hq.mp3",
+   "licence_checked_on_page": true
+  }
+ ]
+}
