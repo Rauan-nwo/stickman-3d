@@ -172,3 +172,6 @@ touched: production/L002/sound/, wiki/craft/sound-design-longform.md (§9г)
 
 ## [2026-11-20 17:00] video | L002 полный ролик со звуком: film/out/full_sound.mp4, 15:57.8, 28735 кадров, −14.0 LUFS / −1.3 dBTP, сдвиг звука к главам 0 мс; все главы сведены по финальным рендерам (хук: голос +16 дБ над остальным), фон чист (earshot, Whisper с VAD — пусто)
 touched: production/L002/sound/, production/L002/film/out/{full.mp4,full_sound.mp4}
+
+## [2026-11-21 02:10] video | L002 пауза: ревью 1–2 и два раунда правок (≈490 → ~357 → крит. в осн. закрыты), главы 0–1, 2–4, 8 отрендерены чисто, 5–7 дорендеривается; дальше звук → ревью 3 (HANDOFF.md)
+touched: production/L002/{HANDOFF.md,film/,sound/,scenes/}
