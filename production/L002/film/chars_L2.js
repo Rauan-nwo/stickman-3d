@@ -152,12 +152,23 @@ export const aide2 = () => make('aide2', 'LB_aide2', { hair: '#cfae6c', brow: '#
 //       heldL/heldR: (ctx, P экран, s) — предмет в кисти (рисуется ПЕРЕД кистью-точкой: кисть перекрывает его край), shadow: true — контактная тень,
 //       mouth: принудительный рот, blinkOff, only: 'base'|'front' }
 import { act, blinkAt, shoulder, restHand, arcHand, noirShade, clamp } from 'engine';
-import { toS, fig, loc, toPlate, contact } from '../../L001/film/staging/common.js';
-import { mouth as mouthOf } from '../../L001/film/words.js'  /* TODO L002: свои words */;
-import { handsetAt } from '../../L001/film/staging/desk.js';
+import { toS, fig, loc, toPlate, contact } from './staging/common.js';
+import { mouth as mouthOf } from './words.js';   // рот по словам L002 (animatic/words.json)
+// трубка у уха (копия production/L001/film/staging/desk.js handsetAt — без импорта локации L001 с её плейтами)
+export function handsetAt(x, S, side, ink = '#141014') {
+  const h = S.head, cx = side * (h.rx * .98), cy = h.y + 30;
+  x.save(); x.translate(cx, cy); x.rotate(side * .18); x.lineJoin = 'round';
+  x.beginPath(); x.roundRect(-30, -78, 60, 156, 14); x.fillStyle = '#16161c'; x.fill(); x.lineWidth = 8; x.strokeStyle = ink; x.stroke();
+  x.beginPath(); x.roundRect(-20, -66, 40, 132, 8); x.fillStyle = 'rgba(120,170,230,.28)'; x.fill();
+  x.beginPath(); x.moveTo(-side * 18, -60); x.lineTo(-side * 18, 40); x.lineWidth = 4; x.strokeStyle = 'rgba(255,255,255,.25)'; x.stroke();
+  x.restore();
+  return [cx, cy + 70];
+}
 export function bodyPt(S, p, q) { let [x, y] = q; const hy = S.rig.hipY, lean = p.lean || 0, hipDy = (p.bob || 0) + (p.sq || 0) * 60 * (S.u ?? 1); y -= hy; x *= 1 + (p.sq || 0) * .6; y *= 1 - (p.sq || 0); const c = Math.cos(lean), s = Math.sin(lean); return [x * c - y * s + (p.dx || 0), x * s + y * c + hy + hipDy + (p.dy || 0)]; }
 const shadeCache = new Map();
-export function person(ctx, v, t, T, o) {
+// герой не оставляет за собой трансформ/состояние канваса (вид со спины сдвигал трансформ — всё, что рисовалось после, уезжало)
+export function person(ctx, v, t, T, o) { ctx.save(); try { return personRaw(ctx, v, t, T, o); } finally { ctx.restore(); } }
+function personRaw(ctx, v, t, T, o) {
   const C = o.C, S = C.spec, pin = o.pin || 'feet', seed = o.seed ?? 3;
   const key = (o.light || [-1, -.5]).join(','); if (!shadeCache.has(key)) shadeCache.set(key, noirShade(o.light || [-1, -.5], { warm: o.warm || '#ffc47a' })); S.shade = shadeCache.get(key);
   const p = act(t, o.keys || [[0, 'neutral']]);
@@ -289,16 +300,28 @@ HATS.L2_musk = (x, Hd, S, VW, p) => {
   if (isBack(VW)) { poly(x, [[-136, 10], [-150, -120, -70, -190], [40, -206, 128, -150], [150, -60, 136, 10], [0, 30]], lgrad(x, -130, -200, 120, 0, [[0, '#8a6a4c'], [.5, '#5a4230'], [1, '#2e2016']]), ink, S.lw); return; }
   // масса волос: сверху и сзади, перед — высокая линия с углами залысин
   // передний край на лбу (y ≈ −96…−104, лоб открыт от бровей), углы залысин у висков подняты (y ≈ −120), объём сверху до −230
+  // v3 (Рауан 2026-11-20, «прическу подправь»): не «шлем» — макушка круглая и ниже, бока прижаты к черепу и короче,
+  // спереди приподнятый зачёс назад, пряди — дугами назад к макушке (как на фото), а не вертикальные полосы
   const fl = VW && VW.view !== 'back' ? (f > 0 ? [.9, 1] : [1, .9]) : [1, 1];   // 3/4: дальний бок у контура головы
-  const cap = [[-134 * fl[0], -40], [-146 * fl[0], -132, -92, -198], [-20, -234, 66, -224], [140 * fl[1], -198, 140 * fl[1], -104], [134 * fl[1], -40],
-    [130, -58], [124, -104, o + 94, -120],                   // правый угол залысины
-    [o + 62, -110, o + 34, -102], [o + 12, -94, o - 10, -100], // передний край, мягкий мысок
-    [o - 40, -104, o - 70, -114], [o - 100, -122, -120, -92],  // левый угол залысины
-    [-130, -58]];
-  poly(x, cap, lgrad(x, -120, -230, 120, -70, [[0, '#b08a62'], [.45, '#7a5a3a'], [1, '#43301f']]), ink, S.lw);
+  const L = -126 * fl[0], R = 126 * fl[1];
+  // 3/4 (Рауан: «сбоку причёска съезжает»): вся масса волос поворачивается вместе с головой — сдвиг на долю o,
+  // как черты лица; передний край считается от этого же сдвига, бок со стороны затылка закрывает ухо ниже
+  const sh = o * .2; x.translate(sh, 0); const oo = o - sh;
+  // волосы не выходят за контур головы по бокам (иначе в 3/4 масса «съезжает» за череп): клип = голова ∪ свод над ней
+  x.save(); x.beginPath(); x.ellipse(-sh, -MUSK_HAIR_DY, 137, 136, 0, 0, 7); x.ellipse(-sh, -56 - MUSK_HAIR_DY + 16, 136, 196, 0, 0, 7); x.clip('nonzero');
+  const cap = [[L, -56], [L * 1.1, -128, L * .7, -178], [L * .3, -214, oo - 6, -218],          // затылок и макушка — по своду черепа
+    [oo + 46, -232, oo + 92, -212], [R * 1.02, -184, R * 1.06, -132], [R, -60],             // зачёс спереди чуть выше макушки
+    [R * .88, -72], [R * .84, -106, oo + 92, -122],                                        // правый угол залысины
+    [oo + 62, -112, oo + 34, -104], [oo + 12, -96, oo - 10, -102],                            // передний край, мягкий мысок
+    [oo - 40, -106, oo - 70, -116], [oo - 100, -124, L * .86, -98],                          // левый угол залысины
+    [L * .9, -70]];
+  poly(x, cap, lgrad(x, -120, -230, 120, -70, [[0, '#a88560'], [.5, '#76583a'], [1, '#43301f']]), ink, S.lw);
   x.save(); capPath(x, cap); x.clip();
-  for (let k = -3; k <= 3; k++) path(x, [[o + k * 30, -100 - Math.abs(k) * 6], [o + k * 34 + 22, -170, o + k * 42 + 48, -226]], 4, 'rgba(40,26,16,.42)');
-  path(x, [[o - 76, -168], [o - 14, -216, o + 74, -206]], 11, 'rgba(255,236,210,.3)');
+  // пряди: от линии лба дугой назад к макушке (сторона зачёса — от лица)
+  const bk = f >= 0 ? -1 : 1;
+  for (let k = -3; k <= 3; k++) path(x, [[oo + k * 28, -104 - Math.abs(k) * 5], [oo + k * 26 + bk * 26, -172, oo + k * 22 + bk * 70, -214]], 3.5, 'rgba(40,26,16,.38)');
+  path(x, [[oo - 60, -176], [oo + 10, -214, oo + 84, -204]], 9, 'rgba(255,236,210,.26)');   // блик на зачёсе
+  x.restore();
   x.restore();
   x.restore();
 };
@@ -333,3 +356,6 @@ export function grokDraw(x, s = 100, { expr = 'grin', t = 0, talk = 0, look = [0
   else { x.beginPath(); x.moveTo(-s * .5, s * .3); x.quadraticCurveTo(-s * .05, s * .62 + o, s * .52, s * .22); x.quadraticCurveTo(s * .05, s * .44 + o * .5, -s * .5, s * .3); x.closePath(); x.fillStyle = glow; x.fill(); }
   x.restore();
 }
+
+// для массовки L002 (film/chars.js): каркас и одежда — те же помощники, что у героев выше
+export { make, suit, tee, blazerTee, knit, shirtTie, polo, H as hairHat };
