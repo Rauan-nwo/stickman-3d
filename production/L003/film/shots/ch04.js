@@ -212,12 +212,11 @@ export const SHOTS = {
   // ===== L16 бургерная =====
   // ОБЩИЙ бургерная (панорама вправо): повар у мойки, по грилю на переднем плане едут котлеты; на «spreadsheet» над поваром на шнурах опускается таблица EXCEL
   '4|A burger chain can run on a spreadsheet.': x => { const { ctx, t } = x, ts = W_(x, 'spreadsheet', 1.34), v = camView({ cx: 1150, cy: 560, k: 1.3 }, x.cam, .45, .5), at = [1150, 905];
-    // ревью 2 #150: повар ЗА мойкой (фасад мойки — маска поверх ног); таблица опускается слева от головы, не закрывая лицо; котлеты едут по грилю в кадре
-    const SINK = [[330, 612], [1450, 612], [1450, 930], [330, 930]];
+    // правка Рауана: мойка стоит вплотную к стене (стать «за» неё некуда), а маска фасада (верх 612 — середина фартука мойки) резала тело в воздухе.
+    //   Повар стоит ПЕРЕД мойкой на полу (ступни 905 ниже ножек мойки ~860), без маски; таблица слева от головы; котлеты едут по грилю в кадре
     const flip = gauss(t, .8, .15) + gauss(t, 1.9, .15);
     scene(x, BU.L, v, { cast: [{ C: C.BC, at, view: 'threeQuarter', facing: -1, sp: '', keys: [[0, 'neutral'], [ts + .2, 'smile']], look: [t > ts ? -.7 : .5, t > ts ? -.4 : .4],
         L: { k: 1, to: [at[0] - 60, at[1] - 220] }, R: { k: 1, to: [at[0] + 90, at[1] - 230 - 60 * flip] }, heldR: A.held(A.PROP.pen('#555', 90), { abs: -.2 }) }],
-      items: [{ y: 1000, draw: () => fgPlate(ctx, BU.L, v, SINK) }],
       over: () => { for (let i = 0; i < 6; i++) { const px = ((t * 260 + i * 140) % 840) + 1440, P = toS(v, [px, 900]); ctx.fillStyle = '#5a2e18'; ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(P[0], P[1], 46 * v.k * .6, 16 * v.k * .6, 0, 0, 7); ctx.fill(); ctx.stroke(); }
         const P = toS(v, [835, 470]), y = P[1] - (1 - E.outBack(clamp((t - ts + .1) / .45))) * 700, w = 560 * v.k * .62, h = 300 * v.k * .62;   // FIX_3 #150: таблица целиком в кадре и левее лица
         ctx.strokeStyle = '#2a2420'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(P[0] - w * .4, y - h / 2); ctx.lineTo(P[0] - w * .4, y - h / 2 - 900); ctx.moveTo(P[0] + w * .4, y - h / 2); ctx.lineTo(P[0] + w * .4, y - h / 2 - 900); ctx.stroke();
