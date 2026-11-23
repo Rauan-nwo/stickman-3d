@@ -1,0 +1,383 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Arial,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,4,2,2,120,120,60,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.07,Sub,,0,0,0,,This is Jensen.
+Dialogue: 0,0:00:01.43,0:00:02.78,Sub,,0,0,0,,For thirty-three years,
+Dialogue: 0,0:00:02.89,0:00:04.06,Sub,,0,0,0,,he ran one company.
+Dialogue: 0,0:00:04.29,0:00:05.90,Sub,,0,0,0,,He saved it from going broke.
+Dialogue: 0,0:00:06.12,0:00:07.86,Sub,,0,0,0,,He bet on software nobody wanted,
+Dialogue: 0,0:00:07.88,0:00:10.27,Sub,,0,0,0,,and waited ten years to be right.
+Dialogue: 0,0:00:10.42,0:00:12.52,Sub,,0,0,0,,He turned a gaming-chip maker into a
+Dialogue: 0,0:00:12.54,0:00:15.01,Sub,,0,0,0,,company worth five trillion dollars.
+Dialogue: 0,0:00:15.03,0:00:16.35,Sub,,0,0,0,,And on November twelfth,
+Dialogue: 0,0:00:16.37,0:00:17.62,Sub,,0,0,0,,he walked out of it.
+Dialogue: 0,0:00:17.65,0:00:18.76,Sub,,0,0,0,,We accept your resignation.
+Dialogue: 0,0:00:19.10,0:00:20.13,Sub,,0,0,0,,Can I keep the jacket?
+Dialogue: 0,0:00:20.32,0:00:20.82,Sub,,0,0,0,,No.
+Dialogue: 0,0:00:20.84,0:00:21.48,Sub,,0,0,0,,In one morning,
+Dialogue: 0,0:00:21.50,0:00:23.93,Sub,,0,0,0,,Nvidia's stock fell fourteen percent.
+Dialogue: 0,0:00:24.28,0:00:26.48,Sub,,0,0,0,,Over a month, more than a trillion dollars
+Dialogue: 0,0:00:26.50,0:00:27.35,Sub,,0,0,0,,was gone.
+Dialogue: 0,0:00:27.37,0:00:28.21,Sub,,0,0,0,,The reason?
+Dialogue: 0,0:00:28.23,0:00:29.08,Sub,,0,0,0,,An affair.
+Dialogue: 0,0:00:29.13,0:00:31.41,Sub,,0,0,0,,With a woman US intelligence suspects of
+Dialogue: 0,0:00:31.43,0:00:32.56,Sub,,0,0,0,,working for China.
+Dialogue: 0,0:00:32.80,0:00:34.61,Sub,,0,0,0,,So who runs Nvidia now?
+Dialogue: 0,0:00:34.77,0:00:36.12,Sub,,0,0,0,,Me. Temporarily.
+Dialogue: 0,0:00:36.47,0:00:37.72,Sub,,0,0,0,,Five days later,
+Dialogue: 0,0:00:37.93,0:00:39.93,Sub,,0,0,0,,Nvidia posted the best quarter in its
+Dialogue: 0,0:00:39.95,0:00:40.70,Sub,,0,0,0,,history.
+Dialogue: 0,0:00:40.72,0:00:42.68,Sub,,0,0,0,,And yesterday, the President of the United
+Dialogue: 0,0:00:42.70,0:00:45.19,Sub,,0,0,0,,States asked the board to take him back.
+Dialogue: 0,0:00:45.29,0:00:46.42,Sub,,0,0,0,,The board says no.
+Dialogue: 0,0:00:46.69,0:00:48.79,Sub,,0,0,0,,So how does the most valuable company on
+Dialogue: 0,0:00:48.81,0:00:51.38,Sub,,0,0,0,,Earth lose the one man it was built around
+Dialogue: 0,0:00:51.53,0:00:53.30,Sub,,0,0,0,,and can it survive without him
+Dialogue: 0,0:00:54.21,0:00:55.66,Sub,,0,0,0,,October twenty-ninth.
+Dialogue: 0,0:00:55.68,0:00:57.44,Sub,,0,0,0,,The New York Times reports that the US
+Dialogue: 0,0:00:57.46,0:00:59.40,Sub,,0,0,0,,government believes Jensen has a "close
+Dialogue: 0,0:00:59.42,0:01:01.60,Sub,,0,0,0,,relationship" with a woman named Alice
+Dialogue: 0,0:01:01.62,0:01:02.43,Sub,,0,0,0,,Huang.
+Dialogue: 0,0:01:02.45,0:01:03.30,Sub,,0,0,0,,No relation.
+Dialogue: 0,0:01:03.60,0:01:05.65,Sub,,0,0,0,,She was an executive at Megaspeed
+Dialogue: 0,0:01:05.90,0:01:08.34,Sub,,0,0,0,,a Singapore company US investigators were
+Dialogue: 0,0:01:08.36,0:01:10.44,Sub,,0,0,0,,already looking at for moving Nvidia chips
+Dialogue: 0,0:01:10.46,0:01:11.33,Sub,,0,0,0,,into China
+Dialogue: 0,0:01:11.59,0:01:12.58,Sub,,0,0,0,,November fifth.
+Dialogue: 0,0:01:12.60,0:01:14.05,Sub,,0,0,0,,Three chairmen in Congress
+Dialogue: 0,0:01:14.30,0:01:16.68,Sub,,0,0,0,,foreign affairs the China committee and
+Dialogue: 0,0:01:16.70,0:01:19.05,Sub,,0,0,0,,intelligence send Jensen a letter
+Dialogue: 0,0:01:19.27,0:01:22.03,Sub,,0,0,0,,They call her "a publicly reported PRC
+Dialogue: 0,0:01:22.05,0:01:23.24,Sub,,0,0,0,,intelligence asset."
+Dialogue: 0,0:01:23.47,0:01:24.46,Sub,,0,0,0,,Publicly reported.
+Dialogue: 0,0:01:24.85,0:01:26.68,Sub,,0,0,0,,That's the part that should worry you.
+Dialogue: 0,0:01:26.73,0:01:27.72,Sub,,0,0,0,,November eighth.
+Dialogue: 0,0:01:27.74,0:01:29.55,Sub,,0,0,0,,Jensen writes to every employee.
+Dialogue: 0,0:01:29.88,0:01:31.71,Sub,,0,0,0,,"I was unfaithful to my wife."
+Dialogue: 0,0:01:31.87,0:01:34.36,Sub,,0,0,0,,"An apology cannot undo what I have done."
+Dialogue: 0,0:01:34.55,0:01:35.87,Sub,,0,0,0,,The board opens an investigation,
+Dialogue: 0,0:01:35.89,0:01:38.77,Sub,,0,0,0,,and says it has "no reason to believe" any
+Dialogue: 0,0:01:38.79,0:01:40.10,Sub,,0,0,0,,secrets were compromised.
+Dialogue: 0,0:01:40.55,0:01:41.66,Sub,,0,0,0,,November ninth.
+Dialogue: 0,0:01:41.68,0:01:42.91,Sub,,0,0,0,,Shareholders sue.
+Dialogue: 0,0:01:43.13,0:01:44.44,Sub,,0,0,0,,November eleventh.
+Dialogue: 0,0:01:44.46,0:01:46.50,Sub,,0,0,0,,The Times reports a second relationship
+Dialogue: 0,0:01:46.52,0:01:48.98,Sub,,0,0,0,,with Kimberly Powell Nvidia's vice
+Dialogue: 0,0:01:49.00,0:01:50.45,Sub,,0,0,0,,president of healthcare
+Dialogue: 0,0:01:50.55,0:01:51.76,Sub,,0,0,0,,How many more are there?
+Dialogue: 0,0:01:51.87,0:01:53.00,Sub,,0,0,0,,November twelfth.
+Dialogue: 0,0:01:53.02,0:01:54.50,Sub,,0,0,0,,Reuters reports a third.
+Dialogue: 0,0:01:54.74,0:01:55.77,Sub,,0,0,0,,That same morning,
+Dialogue: 0,0:01:55.82,0:01:57.81,Sub,,0,0,0,,Jensen Huang resigns as president,
+Dialogue: 0,0:01:58.04,0:01:59.29,Sub,,0,0,0,,CEO and director.
+Dialogue: 0,0:01:59.60,0:02:00.65,Sub,,0,0,0,,Effective immediately.
+Dialogue: 0,0:02:01.02,0:02:02.96,Sub,,0,0,0,,The stock drops fourteen percent before
+Dialogue: 0,0:02:02.98,0:02:03.72,Sub,,0,0,0,,lunch.
+Dialogue: 0,0:02:03.74,0:02:04.98,Sub,,0,0,0,,Up to six hundred billion dollars,
+Dialogue: 0,0:02:05.00,0:02:06.57,Sub,,0,0,0,,in hours.
+Dialogue: 0,0:02:06.79,0:02:08.87,Sub,,0,0,0,,And the acting attorney general says there
+Dialogue: 0,0:02:08.89,0:02:10.36,Sub,,0,0,0,,is no finding of espionage.
+Dialogue: 0,0:02:10.93,0:02:11.78,Sub,,0,0,0,,No charges.
+Dialogue: 0,0:02:12.07,0:02:12.92,Sub,,0,0,0,,No proof.
+Dialogue: 0,0:02:13.03,0:02:14.82,Sub,,0,0,0,,Just a company with no boss.
+Dialogue: 0,0:02:15.91,0:02:17.47,Sub,,0,0,0,,To see why that matters,
+Dialogue: 0,0:02:17.49,0:02:19.38,Sub,,0,0,0,,go back to April nineteen ninety-three.
+Dialogue: 0,0:02:19.96,0:02:20.81,Sub,,0,0,0,,Three engineers,
+Dialogue: 0,0:02:21.22,0:02:22.24,Sub,,0,0,0,,a booth at Denny's,
+Dialogue: 0,0:02:22.26,0:02:24.43,Sub,,0,0,0,,and a graphics chip company called Nvidia.
+Dialogue: 0,0:02:24.85,0:02:26.73,Sub,,0,0,0,,Their first big chip was built the wrong
+Dialogue: 0,0:02:26.75,0:02:27.42,Sub,,0,0,0,,way.
+Dialogue: 0,0:02:27.44,0:02:29.78,Sub,,0,0,0,,Its biggest customer Sega was paying for
+Dialogue: 0,0:02:29.80,0:02:31.93,Sub,,0,0,0,,the next one built the same wrong way
+Dialogue: 0,0:02:32.09,0:02:33.76,Sub,,0,0,0,,So Jensen flew to Japan.
+Dialogue: 0,0:02:34.05,0:02:35.74,Sub,,0,0,0,,Our chip is a dead end.
+Dialogue: 0,0:02:35.79,0:02:37.02,Sub,,0,0,0,,Cancel our contract.
+Dialogue: 0,0:02:37.21,0:02:38.30,Sub,,0,0,0,,Hire someone else.
+Dialogue: 0,0:02:38.53,0:02:40.60,Sub,,0,0,0,,You flew here to fire yourself?
+Dialogue: 0,0:02:40.90,0:02:43.34,Sub,,0,0,0,,Yes. And turn your last payment into a
+Dialogue: 0,0:02:43.36,0:02:44.31,Sub,,0,0,0,,stake in Nvidia.
+Dialogue: 0,0:02:44.53,0:02:45.84,Sub,,0,0,0,,Sega said yes.
+Dialogue: 0,0:02:46.06,0:02:47.38,Sub,,0,0,0,,Five million dollars,
+Dialogue: 0,0:02:47.40,0:02:49.03,Sub,,0,0,0,,and it kept Nvidia alive.
+Dialogue: 0,0:02:49.22,0:02:50.27,Sub,,0,0,0,,How long have we got?
+Dialogue: 0,0:02:50.33,0:02:52.38,Sub,,0,0,0,,Thirty days. Same as always.
+Dialogue: 0,0:02:52.50,0:02:54.03,Sub,,0,0,0,,In two thousand six,
+Dialogue: 0,0:02:54.16,0:02:55.94,Sub,,0,0,0,,he spent a fortune on something gamers
+Dialogue: 0,0:02:55.96,0:02:57.13,Sub,,0,0,0,,would never see.
+Dialogue: 0,0:02:57.31,0:02:57.99,Sub,,0,0,0,,CUDA.
+Dialogue: 0,0:02:58.01,0:02:59.24,Sub,,0,0,0,,Three years.
+Dialogue: 0,0:02:59.67,0:03:00.52,Sub,,0,0,0,,Still flat.
+Dialogue: 0,0:03:00.89,0:03:02.00,Sub,,0,0,0,,It's eating our margins.
+Dialogue: 0,0:03:02.29,0:03:03.98,Sub,,0,0,0,,Then leave it out of the forecast.
+Dialogue: 0,0:03:04.21,0:03:05.46,Sub,,0,0,0,,Keep it in the company.
+Dialogue: 0,0:03:05.64,0:03:08.24,Sub,,0,0,0,,In twenty twelve a team in Toronto won an
+Dialogue: 0,0:03:08.26,0:03:10.80,Sub,,0,0,0,,image contest by a mile on two Nvidia
+Dialogue: 0,0:03:10.82,0:03:12.07,Sub,,0,0,0,,gaming cards
+Dialogue: 0,0:03:12.31,0:03:14.38,Sub,,0,0,0,,Every AI lab on Earth noticed.
+Dialogue: 0,0:03:14.72,0:03:15.56,Sub,,0,0,0,,Today,
+Dialogue: 0,0:03:15.66,0:03:18.29,Sub,,0,0,0,,analysts say roughly eight of every ten AI
+Dialogue: 0,0:03:18.31,0:03:19.75,Sub,,0,0,0,,chips are Nvidia's.
+Dialogue: 0,0:03:20.01,0:03:21.68,Sub,,0,0,0,,Every year CUDA lost money,
+Dialogue: 0,0:03:21.77,0:03:23.54,Sub,,0,0,0,,cutting it was the sensible call.
+Dialogue: 0,0:03:23.76,0:03:25.73,Sub,,0,0,0,,Only one man wouldn't make it.
+Dialogue: 0,0:03:26.60,0:03:28.34,Sub,,0,0,0,,Most big companies are built like an
+Dialogue: 0,0:03:28.37,0:03:29.22,Sub,,0,0,0,,office tower.
+Dialogue: 0,0:03:29.39,0:03:31.58,Sub,,0,0,0,,Nvidia was built like a bicycle wheel.
+Dialogue: 0,0:03:31.80,0:03:33.86,Sub,,0,0,0,,About sixty people reported straight to
+Dialogue: 0,0:03:33.88,0:03:34.67,Sub,,0,0,0,,Jensen.
+Dialogue: 0,0:03:34.69,0:03:36.36,Sub,,0,0,0,,No chief operating officer.
+Dialogue: 0,0:03:36.65,0:03:37.80,Sub,,0,0,0,,No number two.
+Dialogue: 0,0:03:37.94,0:03:38.78,Sub,,0,0,0,,Who needs a decision?
+Dialogue: 0,0:03:38.99,0:03:41.06,Sub,,0,0,0,,Me. Yes. Yes. No.
+Dialogue: 0,0:03:41.17,0:03:42.12,Sub,,0,0,0,,Yes. Next.
+Dialogue: 0,0:03:42.33,0:03:43.56,Sub,,0,0,0,,He didn't even hold one-on-ones.
+Dialogue: 0,0:03:44.24,0:03:45.09,Sub,,0,0,0,,In his words:
+Dialogue: 0,0:03:45.32,0:03:47.12,Sub,,0,0,0,,"I don't have one-on-ones with them
+Dialogue: 0,0:03:47.14,0:03:48.35,Sub,,0,0,0,,because it's impossible."
+Dialogue: 0,0:03:48.74,0:03:50.66,Sub,,0,0,0,,He personally reviewed the pay of every
+Dialogue: 0,0:03:50.68,0:03:51.53,Sub,,0,0,0,,employee.
+Dialogue: 0,0:03:51.60,0:03:52.91,Sub,,0,0,0,,It made Nvidia fast.
+Dialogue: 0,0:03:53.25,0:03:54.71,Sub,,0,0,0,,As Jensen told Bloomberg,
+Dialogue: 0,0:03:55.28,0:03:57.29,Sub,,0,0,0,,"My management style is what made it
+Dialogue: 0,0:03:57.31,0:03:59.12,Sub,,0,0,0,,possible for the company to grow."
+Dialogue: 0,0:03:59.30,0:04:01.45,Sub,,0,0,0,,It also meant there was no plan B.
+Dialogue: 0,0:04:01.61,0:04:02.56,Sub,,0,0,0,,So who's number two?
+Dialogue: 0,0:04:02.61,0:04:03.54,Sub,,0,0,0,,There isn't one.
+Dialogue: 0,0:04:03.66,0:04:05.29,Sub,,0,0,0,,And the hub held more than people.
+Dialogue: 0,0:04:05.57,0:04:06.60,Sub,,0,0,0,,It held the customers.
+Dialogue: 0,0:04:06.91,0:04:08.59,Sub,,0,0,0,,In the first half of this year,
+Dialogue: 0,0:04:08.69,0:04:10.41,Sub,,0,0,0,,just three direct buyers brought in
+Dialogue: 0,0:04:10.44,0:04:12.38,Sub,,0,0,0,,forty-four cents of every dollar Nvidia
+Dialogue: 0,0:04:12.40,0:04:13.25,Sub,,0,0,0,,made.
+Dialogue: 0,0:04:13.32,0:04:14.43,Sub,,0,0,0,,And who did they deal with?
+Dialogue: 0,0:04:14.47,0:04:15.15,Sub,,0,0,0,,Guess.
+Dialogue: 0,0:04:15.17,0:04:16.80,Sub,,0,0,0,,One investor put it this way:
+Dialogue: 0,0:04:17.35,0:04:19.01,Sub,,0,0,0,,"I don't know if there's ever been such a
+Dialogue: 0,0:04:19.03,0:04:21.33,Sub,,0,0,0,,key man holding so much of this industry
+Dialogue: 0,0:04:21.35,0:04:21.96,Sub,,0,0,0,,up."
+Dialogue: 0,0:04:21.98,0:04:23.35,Sub,,0,0,0,,For thirty-three years,
+Dialogue: 0,0:04:23.50,0:04:25.38,Sub,,0,0,0,,a company worth trillions had no board
+Dialogue: 0,0:04:25.40,0:04:26.16,Sub,,0,0,0,,chair.
+Dialogue: 0,0:04:26.18,0:04:28.13,Sub,,0,0,0,,And this wheel holds more than chips.
+Dialogue: 0,0:04:28.41,0:04:29.80,Sub,,0,0,0,,I don't own Nvidia.
+Dialogue: 0,0:04:29.93,0:04:31.84,Sub,,0,0,0,,Got an S&P 500 fund?
+Dialogue: 0,0:04:31.96,0:04:32.71,Sub,,0,0,0,,Yes.
+Dialogue: 0,0:04:32.73,0:04:33.84,Sub,,0,0,0,,Then you own Nvidia.
+Dialogue: 0,0:04:34.30,0:04:36.76,Sub,,0,0,0,,Put ten thousand dollars in an S&P 500
+Dialogue: 0,0:04:36.78,0:04:39.67,Sub,,0,0,0,,fund, and several hundred of it is Nvidia.
+Dialogue: 0,0:04:40.01,0:04:42.18,Sub,,0,0,0,,Your retirement rides on one company.
+Dialogue: 0,0:04:42.45,0:04:44.58,Sub,,0,0,0,,And that company rode on one man.
+Dialogue: 0,0:04:44.80,0:04:46.01,Sub,,0,0,0,,I never picked this guy.
+Dialogue: 0,0:04:46.33,0:04:47.30,Sub,,0,0,0,,You didn't have to.
+Dialogue: 0,0:04:47.39,0:04:49.12,Sub,,0,0,0,,You just had to save for retirement.
+Dialogue: 0,0:04:49.50,0:04:52.07,Sub,,0,0,0,,So my retirement rode on his private life.
+Dialogue: 0,0:04:52.46,0:04:53.77,Sub,,0,0,0,,And I didn't even get a vote.
+Dialogue: 0,0:04:54.72,0:04:56.62,Sub,,0,0,0,,Thursday, November twelfth.
+Dialogue: 0,0:04:56.64,0:04:59.11,Sub,,0,0,0,,Nvidia's new boss is Colette Kress.
+Dialogue: 0,0:04:59.31,0:05:01.08,Sub,,0,0,0,,Thirteen years running its money.
+Dialogue: 0,0:05:01.26,0:05:04.21,Sub,,0,0,0,,Now interim CEO and still CFO
+Dialogue: 0,0:05:04.48,0:05:06.43,Sub,,0,0,0,,The finance chief reports to herself.
+Dialogue: 0,0:05:06.65,0:05:08.24,Sub,,0,0,0,,I'd like money for something bold.
+Dialogue: 0,0:05:08.48,0:05:09.71,Sub,,0,0,0,,Show me the numbers.
+Dialogue: 0,0:05:09.96,0:05:11.03,Sub,,0,0,0,,There aren't any yet.
+Dialogue: 0,0:05:11.07,0:05:12.79,Sub,,0,0,0,,Then come back when there are.
+Dialogue: 0,0:05:12.95,0:05:14.42,Sub,,0,0,0,,We've seen this move before.
+Dialogue: 0,0:05:14.75,0:05:15.74,Sub,,0,0,0,,August twenty ten.
+Dialogue: 0,0:05:16.28,0:05:19.14,Sub,,0,0,0,,HP's CEO resigns over a "close personal
+Dialogue: 0,0:05:19.16,0:05:20.97,Sub,,0,0,0,,relationship" with a contractor.
+Dialogue: 0,0:05:21.33,0:05:22.92,Sub,,0,0,0,,So who runs HP now?
+Dialogue: 0,0:05:23.08,0:05:23.82,Sub,,0,0,0,,Me.
+Dialogue: 0,0:05:23.84,0:05:24.69,Sub,,0,0,0,,Temporarily.
+Dialogue: 0,0:05:25.16,0:05:27.82,Sub,,0,0,0,,In two weeks, HP was fifteen billion
+Dialogue: 0,0:05:27.84,0:05:28.69,Sub,,0,0,0,,dollars lighter.
+Dialogue: 0,0:05:29.01,0:05:30.18,Sub,,0,0,0,,Over the next year,
+Dialogue: 0,0:05:30.25,0:05:32.48,Sub,,0,0,0,,HP's stock lost almost a third.
+Dialogue: 0,0:05:32.73,0:05:33.45,Sub,,0,0,0,,The market, meanwhile,
+Dialogue: 0,0:05:33.47,0:05:34.48,Sub,,0,0,0,,went up.
+Dialogue: 0,0:05:34.61,0:05:35.46,Sub,,0,0,0,,Twenty eighteen.
+Dialogue: 0,0:05:35.88,0:05:38.18,Sub,,0,0,0,,Intel's CEO resigns over a past
+Dialogue: 0,0:05:38.20,0:05:39.85,Sub,,0,0,0,,relationship with an employee.
+Dialogue: 0,0:05:40.19,0:05:42.16,Sub,,0,0,0,,So who runs Intel now?
+Dialogue: 0,0:05:42.28,0:05:43.97,Sub,,0,0,0,,Me. Temporarily.
+Dialogue: 0,0:05:44.36,0:05:45.27,Sub,,0,0,0,,Want to make it permanent?
+Dialogue: 0,0:05:45.43,0:05:46.09,Sub,,0,0,0,,Sure.
+Dialogue: 0,0:05:46.11,0:05:47.94,Sub,,0,0,0,,Under its former finance chief,
+Dialogue: 0,0:05:48.15,0:05:50.21,Sub,,0,0,0,,Intel's next manufacturing step slipped,
+Dialogue: 0,0:05:50.23,0:05:51.60,Sub,,0,0,0,,and slipped again.
+Dialogue: 0,0:05:51.84,0:05:53.13,Sub,,0,0,0,,In twenty twenty-one,
+Dialogue: 0,0:05:53.32,0:05:55.39,Sub,,0,0,0,,it brought back an engineer to run it.
+Dialogue: 0,0:05:55.49,0:05:56.31,Sub,,0,0,0,,Too late.
+Dialogue: 0,0:05:56.33,0:05:57.84,Sub,,0,0,0,,Last year Nvidia
+Dialogue: 0,0:05:58.11,0:06:00.05,Sub,,0,0,0,,the company that passed it put five
+Dialogue: 0,0:06:00.07,0:06:01.62,Sub,,0,0,0,,billion dollars into Intel
+Dialogue: 0,0:06:01.82,0:06:03.69,Sub,,0,0,0,,A burger chain can run on a spreadsheet.
+Dialogue: 0,0:06:04.11,0:06:06.58,Sub,,0,0,0,,A kitchen with three Michelin stars can't.
+Dialogue: 0,0:06:06.60,0:06:08.33,Sub,,0,0,0,,Nvidia is that kitchen.
+Dialogue: 0,0:06:08.61,0:06:10.40,Sub,,0,0,0,,And the chef just walked out.
+Dialogue: 0,0:06:10.55,0:06:12.00,Sub,,0,0,0,,Rivals can smell it.
+Dialogue: 0,0:06:12.09,0:06:13.94,Sub,,0,0,0,,Three days before Jensen quit,
+Dialogue: 0,0:06:14.39,0:06:16.93,Sub,,0,0,0,,Google unveiled a new AI chip system built
+Dialogue: 0,0:06:16.95,0:06:19.10,Sub,,0,0,0,,for governments and regulated industries.
+Dialogue: 0,0:06:19.46,0:06:21.38,Sub,,0,0,0,,And every month Nvidia goes without a
+Dialogue: 0,0:06:21.40,0:06:22.39,Sub,,0,0,0,,permanent boss,
+Dialogue: 0,0:06:22.74,0:06:24.59,Sub,,0,0,0,,a rival's sales pitch gets easier.
+Dialogue: 0,0:06:24.86,0:06:26.94,Sub,,0,0,0,,Steadying the ship is the job.
+Dialogue: 0,0:06:27.15,0:06:28.70,Sub,,0,0,0,,Look at what calm costs.
+Dialogue: 0,0:06:28.98,0:06:29.83,Sub,,0,0,0,,Colette
+Dialogue: 0,0:06:29.92,0:06:31.48,Sub,,0,0,0,,would you bet our profits on something
+Dialogue: 0,0:06:31.50,0:06:33.19,Sub,,0,0,0,,with no customers for years
+Dialogue: 0,0:06:33.42,0:06:34.39,Sub,,0,0,0,,What's the return?
+Dialogue: 0,0:06:34.82,0:06:35.69,Sub,,0,0,0,,Nobody knows.
+Dialogue: 0,0:06:35.99,0:06:36.84,Sub,,0,0,0,,Then no.
+Dialogue: 0,0:06:36.94,0:06:37.79,Sub,,0,0,0,,Perfect answer.
+Dialogue: 0,0:06:38.09,0:06:39.51,Sub,,0,0,0,,It's also the answer that would have
+Dialogue: 0,0:06:39.53,0:06:40.56,Sub,,0,0,0,,killed CUDA.
+Dialogue: 0,0:06:41.51,0:06:42.70,Sub,,0,0,0,,Then came Tuesday,
+Dialogue: 0,0:06:42.87,0:06:44.08,Sub,,0,0,0,,November seventeenth.
+Dialogue: 0,0:06:44.10,0:06:45.97,Sub,,0,0,0,,The first report without Jensen.
+Dialogue: 0,0:06:46.34,0:06:48.22,Sub,,0,0,0,,One hundred fifteen point eight billion
+Dialogue: 0,0:06:48.24,0:06:50.01,Sub,,0,0,0,,dollars in sales for the quarter.
+Dialogue: 0,0:06:50.30,0:06:52.03,Sub,,0,0,0,,Up a hundred and three percent.
+Dialogue: 0,0:06:52.38,0:06:54.05,Sub,,0,0,0,,More than a billion dollars a day.
+Dialogue: 0,0:06:54.26,0:06:55.95,Sub,,0,0,0,,And a forecast of around one hundred
+Dialogue: 0,0:06:55.97,0:06:57.95,Sub,,0,0,0,,thirty billion for the next one.
+Dialogue: 0,0:06:58.01,0:06:59.12,Sub,,0,0,0,,So it's fine.
+Dialogue: 0,0:06:59.23,0:07:00.10,Sub,,0,0,0,,That's the trap.
+Dialogue: 0,0:07:00.33,0:07:01.70,Sub,,0,0,0,,Those chips were designed,
+Dialogue: 0,0:07:01.95,0:07:04.01,Sub,,0,0,0,,ordered and sold while Jensen was in
+Dialogue: 0,0:07:04.03,0:07:04.80,Sub,,0,0,0,,charge.
+Dialogue: 0,0:07:04.82,0:07:07.24,Sub,,0,0,0,,The first report after a founder leaves is
+Dialogue: 0,0:07:07.26,0:07:09.43,Sub,,0,0,0,,the founder's last bets paying out.
+Dialogue: 0,0:07:09.59,0:07:11.85,Sub,,0,0,0,,Intel kept making money for years while it
+Dialogue: 0,0:07:11.87,0:07:12.80,Sub,,0,0,0,,lost its lead.
+Dialogue: 0,0:07:13.01,0:07:14.06,Sub,,0,0,0,,Before the report,
+Dialogue: 0,0:07:14.31,0:07:16.22,Sub,,0,0,0,,Wall Street was split three ways.
+Dialogue: 0,0:07:16.49,0:07:18.39,Sub,,0,0,0,,One bear said Jensen built the company
+Dialogue: 0,0:07:18.41,0:07:19.52,Sub,,0,0,0,,around himself,
+Dialogue: 0,0:07:19.61,0:07:21.62,Sub,,0,0,0,,and no insider could run all of it.
+Dialogue: 0,0:07:21.64,0:07:23.19,Sub,,0,0,0,,One investor bought the dip,
+Dialogue: 0,0:07:23.26,0:07:25.44,Sub,,0,0,0,,pointing to how Apple's stock rose after
+Dialogue: 0,0:07:25.46,0:07:27.01,Sub,,0,0,0,,Steve Jobs stepped down.
+Dialogue: 0,0:07:27.18,0:07:29.18,Sub,,0,0,0,,And one said Nvidia was worth a quarter
+Dialogue: 0,0:07:29.20,0:07:30.43,Sub,,0,0,0,,less without Jensen.
+Dialogue: 0,0:07:30.78,0:07:31.63,Sub,,0,0,0,,And the stock?
+Dialogue: 0,0:07:31.69,0:07:32.76,Sub,,0,0,0,,Up after the bell.
+Dialogue: 0,0:07:32.97,0:07:34.14,Sub,,0,0,0,,Down the next day.
+Dialogue: 0,0:07:34.31,0:07:36.28,Sub,,0,0,0,,Wall Street wasn't pricing the quarter.
+Dialogue: 0,0:07:36.56,0:07:38.55,Sub,,0,0,0,,It was pricing the empty chair.
+Dialogue: 0,0:07:39.61,0:07:41.60,Sub,,0,0,0,,Apple lost Steve Jobs twice.
+Dialogue: 0,0:07:41.97,0:07:42.71,Sub,,0,0,0,,The first time,
+Dialogue: 0,0:07:42.73,0:07:44.22,Sub,,0,0,0,,it nearly went broke.
+Dialogue: 0,0:07:44.44,0:07:45.49,Sub,,0,0,0,,The second time,
+Dialogue: 0,0:07:45.60,0:07:47.52,Sub,,0,0,0,,it became one of the richest companies on
+Dialogue: 0,0:07:47.54,0:07:48.07,Sub,,0,0,0,,Earth.
+Dialogue: 0,0:07:48.09,0:07:50.27,Sub,,0,0,0,,The difference was who picked the next
+Dialogue: 0,0:07:50.29,0:07:51.11,Sub,,0,0,0,,boss.
+Dialogue: 0,0:07:51.13,0:07:51.98,Sub,,0,0,0,,Nineteen eighty-five.
+Dialogue: 0,0:07:52.77,0:07:55.04,Sub,,0,0,0,,Apple's board strips Jobs of his duties.
+Dialogue: 0,0:07:55.37,0:07:56.19,Sub,,0,0,0,,We're backing the professional,
+Dialogue: 0,0:07:56.21,0:07:57.06,Sub,,0,0,0,,Steve.
+Dialogue: 0,0:07:57.21,0:07:58.10,Sub,,0,0,0,,We'll take it from here.
+Dialogue: 0,0:07:58.15,0:07:59.00,Sub,,0,0,0,,Sure you will.
+Dialogue: 0,0:07:59.08,0:08:01.30,Sub,,0,0,0,,Apple goes through three CEOs in twelve
+Dialogue: 0,0:08:01.32,0:08:03.83,Sub,,0,0,0,,years, and nearly runs out of money.
+Dialogue: 0,0:08:04.05,0:08:05.48,Sub,,0,0,0,,Twenty eleven is the opposite.
+Dialogue: 0,0:08:05.69,0:08:07.70,Sub,,0,0,0,,Jobs picks his successor himself:
+Dialogue: 0,0:08:07.99,0:08:08.76,Sub,,0,0,0,,Tim Cook.
+Dialogue: 0,0:08:08.78,0:08:09.75,Sub,,0,0,0,,It's yours, Tim.
+Dialogue: 0,0:08:10.08,0:08:11.67,Sub,,0,0,0,,You already know where everything is.
+Dialogue: 0,0:08:11.78,0:08:13.69,Sub,,0,0,0,,Cook took over a company worth about three
+Dialogue: 0,0:08:13.71,0:08:15.75,Sub,,0,0,0,,hundred and fifty billion dollars.
+Dialogue: 0,0:08:15.77,0:08:17.36,Sub,,0,0,0,,It went on to be worth trillions.
+Dialogue: 0,0:08:17.74,0:08:18.98,Sub,,0,0,0,,Nvidia, this month,
+Dialogue: 0,0:08:19.00,0:08:20.49,Sub,,0,0,0,,is nineteen eighty-five.
+Dialogue: 0,0:08:21.07,0:08:22.51,Sub,,0,0,0,,In March, on a podcast,
+Dialogue: 0,0:08:22.53,0:08:25.46,Sub,,0,0,0,,Jensen waved off classic succession plans.
+Dialogue: 0,0:08:25.81,0:08:28.23,Sub,,0,0,0,,His idea was to pass on what he knew "as
+Dialogue: 0,0:08:28.25,0:08:30.32,Sub,,0,0,0,,often and continuously as you can."
+Dialogue: 0,0:08:30.52,0:08:32.32,Sub,,0,0,0,,And the real list of candidates didn't
+Dialogue: 0,0:08:32.34,0:08:33.15,Sub,,0,0,0,,exist.
+Dialogue: 0,0:08:33.17,0:08:35.21,Sub,,0,0,0,,The board had to hire an outside firm to
+Dialogue: 0,0:08:35.23,0:08:35.93,Sub,,0,0,0,,write it.
+Dialogue: 0,0:08:35.95,0:08:36.80,Sub,,0,0,0,,So who's on it?
+Dialogue: 0,0:08:36.82,0:08:37.67,Sub,,0,0,0,,Colette.
+Dialogue: 0,0:08:37.82,0:08:39.09,Sub,,0,0,0,,A few of Jensen's engineers.
+Dialogue: 0,0:08:39.64,0:08:40.79,Sub,,0,0,0,,Maybe Lisa Su.
+Dialogue: 0,0:08:40.92,0:08:42.19,Sub,,0,0,0,,Doesn't she run AMD?
+Dialogue: 0,0:08:42.48,0:08:43.26,Sub,,0,0,0,,The rival?
+Dialogue: 0,0:08:43.28,0:08:44.12,Sub,,0,0,0,,Yes.
+Dialogue: 0,0:08:44.14,0:08:46.43,Sub,,0,0,0,,She's also a distant relative of Jensen's.
+Dialogue: 0,0:08:46.45,0:08:48.25,Sub,,0,0,0,,Whoever gets the job also inherits
+Dialogue: 0,0:08:48.27,0:08:49.12,Sub,,0,0,0,,Washington
+Dialogue: 0,0:08:49.15,0:08:50.90,Sub,,0,0,0,,where Jensen did the talking himself
+Dialogue: 0,0:08:51.19,0:08:53.23,Sub,,0,0,0,,Last year, the President wanted twenty
+Dialogue: 0,0:08:53.25,0:08:55.71,Sub,,0,0,0,,percent of Nvidia's China chip sales for
+Dialogue: 0,0:08:55.73,0:08:56.58,Sub,,0,0,0,,the government.
+Dialogue: 0,0:08:56.60,0:08:58.45,Sub,,0,0,0,,Jensen talked him down to fifteen.
+Dialogue: 0,0:08:58.80,0:09:00.01,Sub,,0,0,0,,That deal was personal.
+Dialogue: 0,0:09:00.35,0:09:02.40,Sub,,0,0,0,,A new boss inherits the hearings,
+Dialogue: 0,0:09:02.99,0:09:03.84,Sub,,0,0,0,,not the friendship.
+Dialogue: 0,0:09:04.92,0:09:06.09,Sub,,0,0,0,,The board isn't waiting.
+Dialogue: 0,0:09:06.35,0:09:08.40,Sub,,0,0,0,,It named its first chairman ever:
+Dialogue: 0,0:09:08.65,0:09:09.50,Sub,,0,0,0,,Harvey Jones.
+Dialogue: 0,0:09:09.81,0:09:12.79,Sub,,0,0,0,,It hired headhunters Heidrick Struggles to
+Dialogue: 0,0:09:12.81,0:09:14.08,Sub,,0,0,0,,find a new CEO
+Dialogue: 0,0:09:14.39,0:09:16.40,Sub,,0,0,0,,We are not planning to bring Jensen back.
+Dialogue: 0,0:09:16.49,0:09:18.22,Sub,,0,0,0,,But Washington has other plans.
+Dialogue: 0,0:09:18.51,0:09:19.68,Sub,,0,0,0,,And they keep changing.
+Dialogue: 0,0:09:19.91,0:09:21.56,Sub,,0,0,0,,The same day Jensen resigned,
+Dialogue: 0,0:09:21.77,0:09:23.32,Sub,,0,0,0,,the President had his own pick:
+Dialogue: 0,0:09:23.81,0:09:25.06,Sub,,0,0,0,,"TIM COOK of Apple.
+Dialogue: 0,0:09:25.25,0:09:26.86,Sub,,0,0,0,,A Legend replaces a Legend!"
+Dialogue: 0,0:09:27.07,0:09:29.00,Sub,,0,0,0,,Doesn't Tim Cook already have a job?
+Dialogue: 0,0:09:29.19,0:09:31.21,Sub,,0,0,0,,He stepped down as Apple's CEO in
+Dialogue: 0,0:09:31.23,0:09:32.08,Sub,,0,0,0,,September.
+Dialogue: 0,0:09:32.31,0:09:33.32,Sub,,0,0,0,,He's chairman now.
+Dialogue: 0,0:09:33.40,0:09:35.47,Sub,,0,0,0,,So the pick to replace a CEO who just
+Dialogue: 0,0:09:35.49,0:09:38.08,Sub,,0,0,0,,left… is a CEO who just left.
+Dialogue: 0,0:09:38.27,0:09:39.59,Sub,,0,0,0,,November sixteenth.
+Dialogue: 0,0:09:39.61,0:09:40.46,Sub,,0,0,0,,The President:
+Dialogue: 0,0:09:41.39,0:09:43.32,Sub,,0,0,0,,"Nobody's proven that she's a spy."
+Dialogue: 0,0:09:43.57,0:09:45.10,Sub,,0,0,0,,November twenty-third,
+Dialogue: 0,0:09:45.19,0:09:46.20,Sub,,0,0,0,,a new idea:
+Dialogue: 0,0:09:46.79,0:09:49.13,Sub,,0,0,0,,"I hope the Board of Nvidia rehires Jensen
+Dialogue: 0,0:09:49.15,0:09:50.00,Sub,,0,0,0,,Huang."
+Dialogue: 0,0:09:50.06,0:09:51.19,Sub,,0,0,0,,In under two weeks,
+Dialogue: 0,0:09:51.32,0:09:53.12,Sub,,0,0,0,,the President's pick went from Tim Cook…
+Dialogue: 0,0:09:53.14,0:09:55.33,Sub,,0,0,0,,back to the man who just quit.
+Dialogue: 0,0:09:55.45,0:09:56.30,Sub,,0,0,0,,Can he do that?
+Dialogue: 0,0:09:56.32,0:09:59.02,Sub,,0,0,0,,No. But he can make it very hard to say
+Dialogue: 0,0:09:59.04,0:09:59.62,Sub,,0,0,0,,no.
+Dialogue: 0,0:09:59.64,0:10:01.66,Sub,,0,0,0,,Because the next boss doesn't just inherit
+Dialogue: 0,0:10:01.68,0:10:02.53,Sub,,0,0,0,,the chips.
+Dialogue: 0,0:10:02.70,0:10:03.97,Sub,,0,0,0,,They inherit China,
+Dialogue: 0,0:10:04.12,0:10:05.79,Sub,,0,0,0,,export rules, and Congress.
+Dialogue: 0,0:10:06.12,0:10:07.54,Sub,,0,0,0,,And on December first,
+Dialogue: 0,0:10:07.56,0:10:09.82,Sub,,0,0,0,,Jensen is due to sit down with three House
+Dialogue: 0,0:10:09.84,0:10:10.69,Sub,,0,0,0,,committees.
+Dialogue: 0,0:10:10.78,0:10:12.78,Sub,,0,0,0,,The man who left still has to answer the
+Dialogue: 0,0:10:12.80,0:10:13.65,Sub,,0,0,0,,questions.
+Dialogue: 0,0:10:14.50,0:10:15.53,Sub,,0,0,0,,In twenty thirteen
+Dialogue: 0,0:10:15.80,0:10:17.39,Sub,,0,0,0,,the founder of TSMC
+Dialogue: 0,0:10:17.72,0:10:19.79,Sub,,0,0,0,,the company that makes Nvidia's chips
+Dialogue: 0,0:10:19.90,0:10:21.75,Sub,,0,0,0,,offered Jensen the top job there
+Dialogue: 0,0:10:21.85,0:10:23.08,Sub,,0,0,0,,Jensen said no.
+Dialogue: 0,0:10:23.26,0:10:24.53,Sub,,0,0,0,,He already had a job.
+Dialogue: 0,0:10:24.72,0:10:25.59,Sub,,0,0,0,,He doesn't anymore.
+Dialogue: 0,0:10:25.93,0:10:28.20,Sub,,0,0,0,,Nvidia will keep making money for years.
+Dialogue: 0,0:10:28.48,0:10:30.10,Sub,,0,0,0,,The chips are mapped out through twenty
+Dialogue: 0,0:10:30.12,0:10:30.99,Sub,,0,0,0,,twenty-eight.
+Dialogue: 0,0:10:31.21,0:10:32.54,Sub,,0,0,0,,The danger isn't a crash.
+Dialogue: 0,0:10:32.83,0:10:35.15,Sub,,0,0,0,,It's that nobody left in charge is paid to
+Dialogue: 0,0:10:35.17,0:10:36.96,Sub,,0,0,0,,make the next bet like CUDA.
+Dialogue: 0,0:10:37.06,0:10:39.54,Sub,,0,0,0,,And right now, nobody knows who gets to
+Dialogue: 0,0:10:39.56,0:10:40.16,Sub,,0,0,0,,make it.
