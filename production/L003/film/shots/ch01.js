@@ -61,9 +61,11 @@ function congress(ctx, v, t, T, o) {
 const SEAT = { at: [1005, 690], fs: .5, pin: 'seat' };
 // газета на столе (лежит): масштаб плейта
 function paperOnDesk(ctx, v, P, k = 1) { if (k <= 0) return; const S = toS(v, P), s = v.k * .55; ctx.save(); ctx.translate(...S); ctx.scale(s, s * .55); ctx.rotate(-.08); ctx.globalAlpha = clamp(k * 3);
-  ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(-150, -96, 320, 210); ctx.fillStyle = '#eee6cf'; ctx.fillRect(-160, -110, 320, 210); ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.strokeRect(-160, -110, 320, 210);
+  ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(-150, -96, 320, 210); nytFace(ctx); ctx.restore(); }
+// лицо газеты 320×210 с центром в (0,0) (единицы paperOnDesk)
+function nytFace(ctx) { ctx.fillStyle = '#eee6cf'; ctx.fillRect(-160, -110, 320, 210); ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.strokeRect(-160, -110, 320, 210);
   txt(ctx, 'The New York Times', 0, -82, 30, '#1a1612', { font: SERIF }); ctx.fillStyle = '#1a1612'; ctx.fillRect(-140, -62, 280, 3); ctx.fillStyle = 'rgba(30,26,22,.4)'; ctx.fillRect(-140, -46, 280, 18);
-  for (let r = 0; r < 6; r++) ctx.fillRect(-140 + (r % 2) * 146, -14 + Math.floor(r / 2) * 30, 134, 9); ctx.restore(); }
+  for (let r = 0; r < 6; r++) ctx.fillRect(-140 + (r % 2) * 146, -14 + Math.floor(r / 2) * 30, 134, 9); }
 // жалюзи на окне кабинета: up 0..1 — подняты
 function blinds(ctx, v, up) { const top = 20, bot = 640, y1 = lerp(bot, top + 30, E.inOutCubic(up)); ctx.save(); const A0 = toS(v, [196, top]), B0 = toS(v, [1350, y1]);
   ctx.fillStyle = '#b8a88a'; for (let y = A0[1]; y < B0[1]; y += 16 * v.k) { ctx.fillRect(A0[0], y, B0[0] - A0[0], 11 * v.k); } ctx.fillStyle = '#6a5a40'; ctx.fillRect(A0[0], B0[1] - 6 * v.k, B0[0] - A0[0], 10 * v.k); ctx.restore(); }
@@ -155,7 +157,10 @@ export const SHOTS = {
             c.save(); c.translate(...P); c.scale(out.s, out.s); c.rotate(lerp(0, .35, low) * 0); c.translate(-95, -170 + 30 * low); paperFace(c, 190, 210, 'CONGRESS', { size: 26, ty: .1, lines: 7 }); c.restore(); A.track(c, 'letter', P, 'held');
             for (const q of [out.hl, out.hr]) { c.fillStyle = INK; c.beginPath(); c.arc(q[0], q[1], 13 * out.s, 0, Math.PI * 2); c.fill(); } } },
         { C: C.AIDE, at: AP, fs: fA, view: 'threeQuarter', facing: -1, keys: [[0, 'worried']], look: [-.6, .3], L: pr, y: 1010,
-          heldL: t < tm ? A.held(q => { q.rotate(Math.PI / 2); q.fillStyle = '#eee6cf'; q.fillRect(-60, -10, 120, 80); q.lineWidth = 2; q.strokeStyle = INK; q.strokeRect(-60, -10, 120, 80); txt(q, 'The New York Times', 0, 4, 11, '#1a1612', { font: SERIF, max: 112 }); q.fillStyle = 'rgba(30,26,22,.4)'; for (let r = 0; r < 4; r++) q.fillRect(-52, 18 + r * 12, 104, 5); }, { abs: 0, id: 'paper' }) : null }] });
+          // правка Рауана: газета в кисти лицом к нам (читается), кисть держит верхний правый угол; на опускании лист ложится (сжатие по высоте)
+          //   и в момент «worry» совпадает с газетой на столе (paperOnDesk) — без подмены и пропажи
+          heldL: t < tm ? (c, P) => { const u = E.inOutCubic(clamp((t - tm + .4) / .4)), s = v.k * .55; c.save(); c.translate(...P); c.scale(s, s);
+            c.translate(lerp(-150, -12 / .55, u), lerp(100, 6 / .55, u)); c.scale(1, lerp(1, .55, u)); c.rotate(-.08 * u); nytFace(c); c.restore(); A.track(c, 'paper', P, 'held'); } : null }] });
     ctx.restore(); },
 
   // #40 КРУПНО ночь, Дженсен за ноутбуком (через плечо): на «employee» в письме строка «TO: ALL NVIDIA EMPLOYEES»
@@ -170,9 +175,8 @@ export const SHOTS = {
       q.fillStyle = INK; q.font = `700 44px ${FONT}`; q.textAlign = 'left'; q.textBaseline = 'middle'; q.fillText(typed.slice(0, n) + (Math.floor(t * 3) % 2 && n < typed.length ? '|' : ''), 50, 130);
       q.fillText('FROM: JENSEN HUANG', 50, 200); q.fillStyle = '#c8ccd2'; q.fillRect(40, 240, w - 80, 3); q.fillStyle = 'rgba(40,50,60,.35)'; for (let i = 0; i < 6; i++) q.fillRect(50, 290 + i * 56, i % 3 === 2 ? 400 : 860, 16);
       if (t > te) { q.fillStyle = `rgba(255,214,80,${.5 * clamp((t - te) / .15)})`; q.fillRect(40, 100, 640, 60); } }, { glow: '180,210,255', glowA: .25 });
-    // кисти печатают (рукава кожанки), затылок и плечо — передний план
-    A.overShoulder(ctx, t, T, { C: C.J, side: 'L', hand: [600 + Math.sin(t * 22) * 12, 1000], fs: 2.4, grip: 'fist', dx: -60 });
-    A.insertArm(ctx, { C: C.J, sh: [1700, 1300], hand: [1360 + Math.cos(t * 19) * 12, 1010], k: 2.4, grip: 'fist' });
+    // затылок и плечо — передний план; правка Рауана: без рук у нижнего края (торчали «палка» и кулаки) — вставка чистая
+    A.overShoulder(ctx, t, T, { C: C.J, side: 'L', hand: [600, 1000], fs: 2.4, grip: 'fist', dx: -60, noArm: true });
     ctx.restore(); },
 
   // #43 ОБЩИЙ совет (ревью 1, S6: все сидят, кисти на столе): председательница держит папку «INVESTIGATION» над столом и на «investigation»

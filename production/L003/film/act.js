@@ -496,6 +496,7 @@ export function overShoulder(ctx, t, T, o) {
   const side = o.side === 'L' ? -1 : 1, fs = o.fs ?? 2.2, AT = [W / 2 + side * (900 + (o.dx ?? 0)), 2186 + (o.dy ?? 0)], V = { cx: W / 2, cy: H / 2, k: 1 };
   let R = null;
   soft(ctx, o.blur ?? 2.5, c => { R = person(c, V, t, T, { C: o.C, at: AT, fs, view: 'back', facing: -side, keys: o.keys || [[0, 'neutral']], light: o.light || [-1, -.5], mouth: 'flat', sp: '', hideArm: side > 0 ? 'L' : 'R' }); }, 1, o.dark ?? .5);
+  if (o.noArm) return { body: R };                                                   // только затылок и плечо, без руки (чистая вставка)
   const sh = R ? R.sh[side > 0 ? 0 : 1] : [W / 2 + side * 700, H];                   // плечо на стороне кадра (вид со спины: левое экранное — ближе к центру)
   const r = insertArm(ctx, { C: o.C, sh, hand: o.hand, k: fs, held: o.held, grip: o.grip, side: -side, a: o.a, noExt: true, sleeve: o.sleeve });
   return { ...r, body: R };
