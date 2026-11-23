@@ -31,6 +31,10 @@ python -X utf8 sound/tools/merge_snapped.py                      # -> sound/out/
 PYTHONIOENCODING=utf-8 C:/dev/tools/sound-venv/Scripts/python.exe sound/master_full.py --video film/out/full.mp4 --cues sound/out/cues_snapped.json
 cp sound/out/full_sound.mp4 film/out/full_sound.mp4
 C:/dev/tools/sound-venv/Scripts/python.exe -X utf8 sound/tools/full_check.py
+# музыка v2 по настроениям (music/MOOD_MAP.md): новая музыка + готовые стемы голоса/эффектов/подложек -> sound/out/master_v2.wav
+C:/dev/tools/sound-venv/Scripts/python.exe -X utf8 sound/tools/music_v2.py
+ffmpeg -i film/out/full_sound.mp4 -i sound/out/master_v2.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k sound/out/full_sound_v2.mp4
+C:/dev/tools/sound-venv/Scripts/python.exe -X utf8 sound/tools/full_check.py --video sound/out/full_sound_v2.mp4 --mix sound/out/master_v2.wav --out sound/out/full_v2/full_check.json
 ```
 
 Машина не тянет две тяжёлые задачи сразу (OOM): части сводить по одной и не во время рендера картинки.

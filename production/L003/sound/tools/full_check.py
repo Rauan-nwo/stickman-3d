@@ -24,7 +24,7 @@ def env(x, hop=48):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--video', default='film/out/full_sound.mp4'); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument('--video', default='film/out/full_sound.mp4'); ap.add_argument('--mix', default='sound/out/full/mix.wav', help='v2: sound/out/master_v2.wav'); ap.add_argument('--out', default='sound/out/full/full_check.json'); a = ap.parse_args()
     T = json.load(open(L / 'animatic/timing.json', encoding='utf-8')); total_f = round(T['total'] * 30)
     v = L / a.video
     nf = int(subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', str(v)], capture_output=True, text=True).stdout.strip())
@@ -45,7 +45,7 @@ def main():
         cc = [np.dot(e1[max(0, k):len(e1) + min(0, k)], e2[max(0, -k):len(e2) - max(0, k)]) for k in range(-K, K + 1)]
         shifts[d.name] = int(np.argmax(cc) - K)
     out['shift_ms_full_vs_chapters'] = shifts
-    mix, _ = sf.read(str(HERE / 'out/full/mix.wav'), dtype='float32'); mix = mix.mean(1)
+    mix, _ = sf.read(str(L / a.mix), dtype='float32'); mix = mix.mean(1)
     r = 20 * np.log10(env(mix, 2400) + 1e-9); low = r < -60; spans = []; i = 0
     while i < len(low):
         if low[i]:
@@ -58,7 +58,7 @@ def main():
     gaps = (HERE / 'out/SFX_GAPS.md').read_text(encoding='utf-8').split('## Тихие места')[-1].strip().splitlines() if (HERE / 'out/SFX_GAPS.md').exists() else []
     out['quiet_gt_1s'] = [ln for ln in gaps if ln.startswith('| ') and ':' in ln.split('|')[1]]
     print(json.dumps(out, ensure_ascii=False, indent=1))
-    json.dump(out, open(HERE / 'out/full/full_check.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump(out, open(L / a.out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 
 if __name__ == '__main__':

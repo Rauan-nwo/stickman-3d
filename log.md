@@ -184,3 +184,6 @@ touched: production/L003/script.md, production/L003/competitor/, raw/research/20
 
 ## [2026-11-23 16:00] video | L003 — факт-чек добавленных строк (18 пунктов), правка script.md, переозвучка EN 10:40
 touched: raw/research/2026-11-23-l003-factcheck.md, production/L003/script.md, production/L003/narration.txt, production/L003/voice_fish/{narration_directed.txt,cast.json,cast_candidates.json,README.md}
+
+## [2026-11-23 21:00] video | L003 — музыка v2 по настроениям сцен (35 участков, 17 треков, мотив гэгов), master_v2.wav
+touched: production/L003/sound/music/MOOD_MAP.md, music/music_v2_spec.json, music/MUSIC.md, music/music_ledger.json, tools/music_v2.py, tools/full_check.py, README.md

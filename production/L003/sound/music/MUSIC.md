@@ -1,4 +1,93 @@
-# L003 — музыка: треки, лицензии, раскладка по главам
+# L003 — музыка: треки, лицензии, раскладка
+
+## v2 (2026-11-23): по этапам повествования — ДЕЙСТВУЮЩАЯ
+
+Музыка сменяется по настроению сцены (интрига, расследование, изложение, вау-факты, гэги, напряжение, финал), а не по главам:
+карта — `MOOD_MAP.md`, данные — `music_v2_spec.json`, сборка — `../tools/music_v2.py` → `../out/master_v2.wav`.
+17 треков Kevin MacLeod (incompetech.com), CC BY 4.0; 8 новых скачаны 2026-11-23 (Sneaky Snitch, Thinking Music, Cipher,
+Mesmerizing Galaxy, Investigations, Funkorama, Sneaky Adventure) или взяты из L001 (Spy Glass); реестр — `music_ledger.json`.
+Скачаны, но не вошли: Hidden Agenda, Fluffing a Duck, Bumbly March, Local Forecast - Elevator (81 % энергии в полосе речи),
+Night on the Docks - Sax, Interloper. **Рауан на слух не проверял.**
+
+### Блок в описание ролика (v2)
+
+```
+Music (edited to fit the video):
+
+"Covert Affair" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+http://creativecommons.org/licenses/by/4.0/
+
+"Chase Pulse" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+http://creativecommons.org/licenses/by/4.0/
+
+"Sneaky Snitch" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+http://creativecommons.org/licenses/by/4.0/
+
+"Spy Glass" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+http://creativecommons.org/licenses/by/4.0/
+
+"Crypto" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+http://creativecommons.org/licenses/by/4.0/
+
+"Stay the Course" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+http://creativecommons.org/licenses/by/4.0/
+
+"Dreamer" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+http://creativecommons.org/licenses/by/4.0/
+
+"Thinking Music" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+http://creativecommons.org/licenses/by/4.0/
+
+"Cipher" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+http://creativecommons.org/licenses/by/4.0/
+
+"Mesmerizing Galaxy" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+http://creativecommons.org/licenses/by/4.0/
+
+"Bass Walker" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+http://creativecommons.org/licenses/by/4.0/
+
+"Investigations" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+http://creativecommons.org/licenses/by/4.0/
+
+"Funkorama" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+http://creativecommons.org/licenses/by/4.0/
+
+"Deadly Roulette" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+http://creativecommons.org/licenses/by/4.0/
+
+"Sneaky Adventure" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+http://creativecommons.org/licenses/by/4.0/
+
+"Acid Trumpet" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+http://creativecommons.org/licenses/by/4.0/
+
+"I Knew a Guy" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+http://creativecommons.org/licenses/by/4.0/
+```
+
+Перед публикацией блок стоит сверить на https://incompetech.com/music/royalty-free/licenses/.
+
+---
+
+## v1 (по главам) — заменён v2, оставлен для истории
 
 Выбор — из 29 кандидатов L001 (`production/L001/sound/music/MUSIC.md`, раздел 2: темп, тональность, энергия в полосе речи 1–4 кГц),
 по настроению глав L003 «Nvidia Without Jensen». **Рауан на слух не проверял**: нужно послушать и сказать «оставить / заменить» по главам.
