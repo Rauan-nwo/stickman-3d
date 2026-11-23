@@ -28,7 +28,8 @@ function stampLayer(text, seed, fitW = false) {
   const big = fitW && tw > 590, w = big ? Math.min(960, Math.ceil(tw + 90)) : 660, fz = big ? Math.min(92, Math.floor(92 * (w - 80) / tw)) : 92;
   const h = 170, [c, x] = scratch('stamp', w, h), col = '#c22a24';
   x.strokeStyle = col; x.lineWidth = 9; x.strokeRect(8, 8, w - 16, h - 16); x.lineWidth = 4; x.strokeRect(24, 24, w - 48, h - 48);
-  x.font = `900 ${fz}px ${FONT.label}`; x.letterSpacing = '10px'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = col; x.fillText(text, w / 2 + 5, h / 2 + 6);
+  let fz2 = fz; x.letterSpacing = '10px'; x.font = `900 ${fz2}px ${FONT.label}`; while (big && fz2 > 30 && x.measureText(text).width > w - 70) x.font = `900 ${--fz2}px ${FONT.label}`;   // L003: межбуквенный не масштабировался — текст вылезал
+  x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = col; x.fillText(text, w / 2 + 5, h / 2 + 6);
   const r = rng(seed); x.globalCompositeOperation = 'destination-out';
   for (let i = 0; i < 900; i++) { x.globalAlpha = .25 + r() * .75; x.beginPath(); x.arc(r() * w, r() * h, .8 + r() * 3.2, 0, 6.283); x.fill(); }
   x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
@@ -116,6 +117,9 @@ export function documentShot(ctx, t, o = {}) {
       }
     }
     ctx.fillStyle = '#231a14'; redactedLine(ctx, s, 70, y, size, faint);
+    const sx = (o.strike || []).find(q => q.i === i);   // L003 (аддитивно): strike [{ i, at }] — строка зачёркивается красным на своём слове
+    if (sx && t >= sx.at) { const w = ctx.measureText(s).width, k = E.outCubic(clamp((t - sx.at) / .25)); ctx.save(); ctx.strokeStyle = NOIR.redHi; ctx.lineWidth = size * .14; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(58, y - size * .3); ctx.lineTo(58 + (w + 24) * k, y - size * .36); ctx.stroke(); ctx.restore(); }
   });
   // подпись внизу
   if (sign) { ctx.font = `38px ${FONT.hand}`; ctx.fillStyle = '#1b2a5a'; ctx.fillText(sign, pw - 300, ph - 90); }

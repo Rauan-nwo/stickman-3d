@@ -1,0 +1,38 @@
+[
+ {
+  "out": "raw/nvidia90s.png",
+  "promptFile": "prompts/nvidia90s.txt",
+  "refs": [
+   "refs/bg_restaurant_v2.png",
+   "refs/bg_nvidia_ceo_office.png"
+  ],
+  "refMode": "material"
+ },
+ {
+  "out": "raw/intel.png",
+  "promptFile": "prompts/intel.txt",
+  "refs": [
+   "refs/bg_restaurant_v2.png",
+   "refs/bg_nvidia_ceo_office.png"
+  ],
+  "refMode": "material"
+ },
+ {
+  "out": "raw/press.png",
+  "promptFile": "prompts/press.txt",
+  "refs": [
+   "refs/bg_restaurant_v2.png",
+   "refs/bg_nvidia_ceo_office.png"
+  ],
+  "refMode": "material"
+ },
+ {
+  "out": "raw/tsmc.png",
+  "promptFile": "prompts/tsmc.txt",
+  "refs": [
+   "refs/bg_restaurant_v2.png",
+   "refs/bg_nvidia_ceo_office.png"
+  ],
+  "refMode": "material"
+ }
+]

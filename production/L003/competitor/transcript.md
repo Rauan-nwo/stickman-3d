@@ -1,0 +1,393 @@
+---
+type: analysis
+status: evergreen
+tags: [l003, competitor, transcript]
+created: 2026-11-23
+updated: 2026-11-23
+sources: [2026-11-23-paperbillions-nvidia-without-jensen/video.en.vtt]
+---
+
+# L003 — транскрипт конкурента: Paper Billions, «Why Nvidia Would Fail Without Jensen Huang»
+
+Ролик: https://www.youtube.com/watch?v=Vy1m4ZXNzpo · 14:20 (860 с) · загружен 2026-11-13 · 1080p 30 к/с.
+Текст — ручные субтитры YouTube (`video.en.vtt`), пословные тайминги — авто-субтитры (`video.en-orig.vtt`). Главы — из описания ролика.
+
+
+## 0:00.0 — Jensen has a huge problem
+
+- `0:00.3–0:01.4` This is Jensen.
+- `0:01.4–0:04.0` And Jensen has a huge problem.
+- `0:04.0–0:06.6` For thirty-three years, he built one company.
+- `0:06.6–0:09.0` It almost went broke, and he saved it.
+- `0:09.0–0:12.5` He bet a huge share of his profits on software nobody wanted,
+- `0:12.6–0:14.5` and waited ten years to be right.
+- `0:14.6–0:18.8` He turned a video game chip maker into the most valuable company on Earth.
+- `0:18.8–0:20.5` Thirty-three years.
+- `0:20.5–0:24.3` And this week he lost it, because he couldn't keep his pants zipped.
+- `0:24.3–0:26.1` We accept your resignation.
+- `0:26.1–0:27.5` Can I keep the jacket?
+- `0:27.6–0:28.1` No.
+- `0:28.1–0:30.0` But that's Jensen's problem.
+- `0:30.0–0:31.3` Here's Nvidia's.
+- `0:31.3–0:33.3` Nobody thought he would actually go.
+- `0:33.4–0:37.2` Two days before he quit, the betting markets gave it eighteen percent.
+- `0:37.2–0:40.0` Because nobody could picture Nvidia without him.
+- `0:40.0–0:42.1` Nvidia never had a number two.
+- `0:42.1–0:44.9` Sixty people reported straight to one man.
+- `0:44.9–0:45.7` No backup.
+- `0:45.7–0:46.5` No plan B.
+- `0:46.6–0:48.7` There has to be somebody else.
+- `0:48.7–0:50.0` The guy in the leather jacket.
+- `0:50.1–0:51.0` That's Jensen.
+- `0:51.0–0:53.7` The other guy in the leather jacket?
+- `0:53.7–0:56.0` Wall Street has even put a price on it.
+- `0:56.0–0:58.1` One analyst says Nvidia is worth three
+- `0:58.1–1:00.1` hundred dollars a share with Jensen in that
+- `1:00.1–1:00.7` jacket.
+- `1:00.7–1:02.8` And two hundred twenty-five with it empty.
+- `1:02.8–1:05.6` That gap is almost two trillion dollars.
+- `1:05.7–1:08.2` Right now, the finance chief is holding it.
+- `1:08.2–1:10.3` The President wants to hand it to Tim Cook.
+- `1:10.3–1:14.7` And on Tuesday, Nvidia reports its numbers without him for the first time ever.
+- `1:14.8–1:18.1` So how does a man throw away thirty-three years of work?
+- `1:18.2–1:19.7` We've told that story already.
+- `1:19.7–1:22.2` The big question is the one he left behind.
+- `1:22.2–1:25.1` Can Nvidia survive without him?
+
+## 1:26.0 — The Bets Only He Would Sign
+
+- `1:28.5–1:30.3` April nineteen ninety-three.
+- `1:30.3–1:34.3` Jensen Huang and two other engineers start a graphics chip company.
+- `1:34.4–1:35.6` They call it Nvidia.
+- `1:35.6–1:36.2` Jensen.
+- `1:36.3–1:39.5` Microsoft just set the rules for PC games.
+- `1:39.5–1:41.2` Everything's triangles.
+- `1:41.3–1:43.8` Our chip does curves.
+- `1:43.8–1:44.9` Only curves.
+- `1:44.9–1:49.3` Nvidia has cut a beautiful key for a lock that just got changed.
+- `1:49.3–1:53.4` Worse, its biggest customer, Sega, is paying for the next chip,
+- `1:53.4–1:55.2` built the same wrong way.
+- `1:55.2–1:57.2` So Jensen flies to Japan.
+- `1:57.2–1:58.9` Our chip is a dead end.
+- `1:58.9–2:00.2` Cancel our contract.
+- `2:00.2–2:01.4` Hire someone else.
+- `2:01.5–2:03.7` You flew here to fire yourself?
+- `2:03.8–2:04.4` Yes.
+- `2:04.4–2:07.3` And keep the money you still owe us inside Nvidia.
+- `2:07.3–2:08.2` As an investment.
+- `2:08.2–2:10.3` In the company whose chip doesn't work.
+- `2:10.4–2:11.8` You'll probably lose it.
+- `2:11.8–2:13.2` Sega said yes.
+- `2:13.3–2:16.7` Five million dollars, and it kept Nvidia alive.
+- `2:16.8–2:17.5` The reason?
+- `2:17.5–2:20.1` Sega's boss simply believed in him.
+- `2:20.1–2:21.6` How long have we got?
+- `2:21.6–2:22.5` Thirty days.
+- `2:22.5–2:23.4` Same as always.
+- `2:23.4–2:27.2` That was the company's motto: thirty days from going out of business.
+- `2:27.3–2:31.9` In nineteen ninety-seven, its next chip sold about a million in four months,
+- `2:32.0–2:35.7` and within a few years, Nvidia was the king of gaming chips.
+- `2:35.8–2:37.7` Then, in two thousand six,
+- `2:37.7–2:41.9` Jensen spent a big piece of the money on something gamers would never see.
+- `2:41.9–2:43.1` He called it CUDA.
+- `2:43.2–2:46.2` A graphics chip does thousands of tiny sums at once.
+- `2:46.3–2:48.5` Scientists could use that for anything.
+- `2:48.5–2:49.7` Who pays for it?
+- `2:49.7–2:50.4` Nobody.
+- `2:50.4–2:50.9` Yet.
+- `2:50.9–2:54.0` It cost Nvidia a huge share of its profits,
+- `2:54.1–2:56.6` and for years it earned almost nothing.
+- `2:56.6–2:57.9` Three years.
+- `2:57.9–2:59.0` Still flat.
+- `2:59.0–3:00.7` It's eating our margins.
+- `3:00.7–3:01.5` It's early.
+- `3:01.5–3:04.1` I can't put "early" in a forecast.
+- `3:04.1–3:05.9` Then leave it out of the forecast.
+- `3:05.9–3:06.8` Keep it in the company.
+- `3:06.8–3:11.9` In twenty twelve, a team in Toronto won an image-recognition contest by a mile,
+- `3:12.0–3:15.3` with a program trained on two Nvidia gaming cards.
+- `3:15.3–3:17.7` Every AI lab on Earth noticed.
+- `3:17.8–3:19.9` CUDA took a decade to pay off.
+- `3:19.9–3:24.4` Today, nine of every ten graphics chips that run AI are Nvidia's.
+- `3:24.4–3:25.8` And that finance chief?
+- `3:25.8–3:26.5` He was right.
+- `3:26.6–3:30.3` Every year CUDA lost money, cutting it was the sensible call.
+- `3:30.4–3:35.7` Even the investors who think Nvidia will be fine give Jensen's pipeline two years.
+- `3:35.7–3:37.5` So who signs year three?
+- `3:37.6–3:42.0` As of this week, Nvidia's boss is its finance chief.
+
+## 3:41.0 — Built Around One Man
+
+- `3:43.3–3:44.6` Back to that test.
+- `3:44.6–3:48.0` Name one Nvidia executive who isn't Jensen Huang.
+- `3:48.0–3:49.0` You can't.
+- `3:49.1–3:50.3` That was on purpose.
+- `3:50.3–3:54.9` For years, Jensen was Nvidia's only face, inside and out.
+- `3:54.9–3:57.8` Most big companies are built like an office tower.
+- `3:57.8–4:00.3` Nvidia was built like a bicycle wheel.
+- `4:00.3–4:02.9` Sixty people reported straight to Jensen.
+- `4:02.9–4:04.8` No chief operating officer.
+- `4:04.8–4:05.9` No one-on-ones.
+- `4:05.9–4:09.1` "I don't have one-on-ones with them because it's impossible."
+- `4:09.1–4:11.7` He even reviewed every employee's pay.
+- `4:11.7–4:12.9` Who needs a decision?
+- `4:13.0–4:13.5` Me.
+- `4:13.6–4:14.1` Yes.
+- `4:14.1–4:14.7` Yes.
+- `4:14.7–4:15.1` No.
+- `4:15.1–4:15.7` Yes.
+- `4:15.8–4:16.2` Next.
+- `4:16.2–4:18.0` It made Nvidia fast.
+- `4:18.1–4:19.6` In Jensen's own words,
+- `4:19.6–4:24.0` "My management style is what made it possible for the company to grow." It also
+- `4:24.0–4:25.0` meant this.
+- `4:25.1–4:26.8` So who's number two?
+- `4:26.9–4:27.9` There isn't one.
+- `4:27.9–4:29.5` No succession plan either.
+- `4:29.6–4:31.5` So what was the hub holding?
+- `4:31.5–4:32.9` First, the customers.
+- `4:32.9–4:34.8` Who buys all these chips?
+- `4:34.8–4:36.2` Three direct buyers.
+- `4:36.2–4:39.5` About forty-four cents of every dollar, this year so far.
+- `4:39.5–4:41.0` And who did they deal with?
+- `4:41.0–4:41.6` Guess.
+- `4:41.6–4:46.5` One investor, Thomas Ferguson, said this: "As a student of economic history,
+- `4:46.5–4:51.2` I don't know if there's ever been such a key man holding so much of this industry
+- `4:51.2–4:51.5` up."
+- `4:51.5–4:53.9` And that industry includes your money.
+- `4:53.9–4:55.8` I don't own Nvidia.
+- `4:55.8–4:58.7` Got an S&amp;P five hundred fund in there?
+- `4:58.7–4:59.2` Yes.
+- `4:59.2–5:00.6` Then you own Nvidia.
+- `5:00.6–5:04.0` Put ten thousand dollars in an S&amp;P five hundred fund,
+- `5:04.0–5:06.6` and six or seven hundred of it is Nvidia.
+- `5:06.6–5:11.1` One of the biggest bets in your whole retirement is riding on one company.
+- `5:11.1–5:13.8` And that company was riding on one man.
+- `5:13.8–5:15.6` I never picked this guy.
+- `5:15.6–5:16.7` You didn't have to.
+- `5:16.7–5:19.0` You just had to save for retirement.
+- `5:19.3–5:22.0` So my retirement rides on Tuesday.
+- `5:22.0–5:23.7` And I didn't even get a vote.
+- `5:23.7–5:25.9` Everybody has a call on Tuesday.
+- `5:25.9–5:27.7` Most people never act on it.
+- `5:27.7–5:30.7` Nvidia sits inside a fund they never picked.
+- `5:30.7–5:32.3` I do have a theory.
+- `5:32.3–5:34.7` I'm just not betting my retirement on it.
+- `5:34.7–5:35.7` You don't have to.
+- `5:35.7–5:38.5` trench.io gives you access to stocks,
+- `5:38.5–5:42.3` crypto and more with up to 1000x multiplier.
+- `5:42.3–5:46.8` Meaning a trade that would normally make twenty dollars in profit could make twenty
+- `5:46.8–5:49.8` thousand dollars with a thousand x multiplier,
+- `5:49.8–5:53.0` because your position size is a thousand times larger.
+- `5:53.1–5:59.0` You can also never lose more than you put into a trade, but your upside is uncapped.
+- `5:59.0–6:03.4` So if you think Nvidia is going down because their CEO just resigned,
+- `6:03.4–6:07.1` you can place that trade with up to 1000x, like this.
+- `6:07.1–6:11.9` Then the candles do what candles do, and you close the trade whenever you like.
+- `6:11.9–6:16.4` Thousands of people are already trading on trench.io every day,
+- `6:16.4–6:20.0` with over ten billion dollars in notional trading volume,
+- `6:20.0–6:22.6` and more than two million withdrawn so far.
+- `6:22.6–6:24.0` Signing up is free,
+- `6:24.0–6:28.6` and trench.io is giving five people five hundred dollars each.
+- `6:28.6–6:30.7` Sign up with the code PAPERB.
+- `6:30.8–6:33.8` It's on screen, and in the first link in the description.
+- `6:33.8–6:35.6` Now, back to Nvidia.
+- `6:35.6–6:39.3` For thirty-three years, one man made the big bets there.
+- `6:39.3–6:43.3` As of this week, someone very different makes them.
+
+## 6:42.0 — When the Accountant Takes the Wheel
+
+- `6:45.0–6:46.8` Thursday, November twelfth.
+- `6:46.9–6:49.4` Nvidia's new boss is Colette Kress.
+- `6:49.5–6:51.7` Thirteen years running Nvidia's money.
+- `6:51.8–6:55.3` Before that, Cisco, Microsoft and Texas Instruments.
+- `6:55.4–6:58.0` Her job in public was reading out the results.
+- `6:58.0–7:03.8` Now she's interim CEO and still CFO, so the finance chief reports to herself.
+- `7:03.8–7:06.8` I'd like money for something bold.
+- `7:06.9–7:08.1` Show me the numbers.
+- `7:08.1–7:09.6` There aren't any yet.
+- `7:09.6–7:11.5` Then come back when there are.
+- `7:11.5–7:12.8` Is she the new Jensen?
+- `7:12.8–7:16.4` She's "the one" to "steady the ship." For a year.
+- `7:16.4–7:18.1` Then they hire an outsider.
+- `7:18.1–7:20.1` That's what an interim boss is for.
+- `7:20.2–7:21.5` Keep customers calm.
+- `7:21.5–7:22.5` Hit the numbers.
+- `7:22.5–7:23.7` Break nothing.
+- `7:23.7–7:25.8` We've seen this exact move before.
+- `7:25.9–7:27.1` August twenty ten.
+- `7:27.1–7:29.5` HP's CEO, Mark Hurd,
+- `7:29.5–7:34.1` resigns after an investigation finds a "close personal relationship" with a
+- `7:34.1–7:36.9` contractor and inaccurate expense reports.
+- `7:36.9–7:39.1` So who runs HP now?
+- `7:39.1–7:39.7` Me.
+- `7:39.7–7:40.7` Temporarily.
+- `7:40.7–7:45.1` In two weeks, HP was fifteen billion dollars lighter.
+- `7:45.1–7:49.1` One study later looked at six big CEO scandal exits.
+- `7:49.1–7:50.2` Over the next year,
+- `7:50.2–7:54.7` HP did the worst of all six: nearly forty points behind the market.
+- `7:54.7–7:56.0` Intel tried it too.
+- `7:56.0–8:01.1` In twenty eighteen, its CEO resigned over a past relationship with an employee.
+- `8:01.1–8:03.2` So who runs Intel now?
+- `8:03.2–8:03.7` Me.
+- `8:03.7–8:04.7` Temporarily.
+- `8:04.7–8:06.7` Want to make it permanent?
+- `8:06.7–8:07.3` Sure.
+- `8:07.3–8:10.4` Under Swan, Intel's next manufacturing step
+- `8:10.4–8:12.6` slipped again, and in twenty twenty-one,
+- `8:12.7–8:14.4` it replaced him with an engineer.
+- `8:14.4–8:15.2` Too late.
+- `8:15.2–8:18.2` Last year, the company that had passed it, Nvidia,
+- `8:18.2–8:21.0` put five billion dollars into Intel.
+- `8:21.0–8:23.3` A burger chain can run on a spreadsheet.
+- `8:23.3–8:26.0` A kitchen with three Michelin stars can't.
+- `8:26.0–8:29.8` Its best dish exists because the chef tried something weird and said,
+- `8:29.8–8:33.7` "Again." Nvidia is that kitchen, and the chef just walked out.
+- `8:33.7–8:35.4` Rivals can smell it.
+- `8:35.4–8:37.6` The first morning after the scandal broke,
+- `8:37.7–8:42.5` Google unveiled a new AI chip built for governments and regulated industries.
+- `8:42.5–8:45.7` And every month Nvidia goes without a permanent boss,
+- `8:45.7–8:47.9` rivals' sales pitch gets easier.
+- `8:47.9–8:50.0` Steadying the ship is the job.
+- `8:50.0–8:51.7` Look at what calm costs.
+- `8:51.7–8:52.4` Colette.
+- `8:52.4–8:57.6` Would you bet a huge share of our profits on something with no customers for years?
+- `8:57.7–8:58.9` What's the return?
+- `8:58.9–9:00.2` Nobody knows.
+- `9:00.3–9:01.5` Then no.
+- `9:01.5–9:02.7` Perfect answer.
+- `9:02.8–9:03.5` It is.
+- `9:03.6–9:07.1` It's also the answer that would have killed CUDA.
+
+## 9:06.0 — Who Can Replace a Founder?
+
+- `9:08.4–9:10.8` Apple lost Steve Jobs twice.
+- `9:10.8–9:12.9` The first time, it nearly went broke.
+- `9:13.0–9:16.6` The second time, it became one of the richest companies on Earth.
+- `9:16.6–9:19.1` The difference was who picked the next boss.
+- `9:19.2–9:20.7` Nineteen eighty-five.
+- `9:20.7–9:23.3` Apple's board strips Jobs of his duties.
+- `9:23.3–9:25.1` We're backing the professional, Steve.
+- `9:25.1–9:26.0` We'll take it from here.
+- `9:26.0–9:26.9` Sure you will.
+- `9:27.0–9:28.9` In September he resigns.
+- `9:28.9–9:31.7` Apple goes through three CEOs in twelve
+- `9:31.7–9:34.8` years, and a pile of forgettable computers.
+- `9:34.8–9:38.4` In two years, it loses almost two billion dollars.
+- `9:38.4–9:42.5` When Jobs comes back, he takes a hundred fifty million from Bill Gates.
+- `9:42.6–9:44.8` Apple got rescued by Microsoft?
+- `9:44.8–9:46.1` That's how bad it got.
+- `9:46.1–9:48.0` Twenty eleven is the opposite.
+- `9:48.1–9:51.9` Jobs is dying, and he picks his successor himself: Tim Cook,
+- `9:52.0–9:54.9` who had run Apple's operations for years.
+- `9:54.9–9:55.9` It's yours, Tim.
+- `9:55.9–9:57.4` You already know where everything is.
+- `9:57.5–10:01.5` Cook took over at about three hundred forty-seven billion dollars.
+- `10:01.5–10:05.3` This September, Apple was worth four point seven trillion.
+- `10:05.3–10:08.5` Nvidia, this week, is nineteen eighty-five.
+- `10:08.5–10:10.0` There was no plan B.
+- `10:10.0–10:14.5` In March, on a podcast, Jensen waved off classic succession plans.
+- `10:14.6–10:16.9` His idea was to pass on what he knew "as
+- `10:16.9–10:19.6` often and continuously as you can." And for
+- `10:19.6–10:24.1` thirty-three years, a company now worth trillions had no board chair.
+- `10:24.1–10:26.3` It announced its first one on Thursday.
+- `10:26.3–10:27.9` We have a chair now.
+- `10:28.0–10:29.0` Since when?
+- `10:29.0–10:30.5` Since Wednesday night.
+- `10:30.5–10:32.0` So who's on the list?
+- `10:32.0–10:32.7` Colette.
+- `10:32.7–10:34.7` A few of Jensen's engineers.
+- `10:34.7–10:36.8` Lisa Su, who runs AMD.
+- `10:36.9–10:38.7` Isn't AMD the rival?
+- `10:38.7–10:39.4` Yes.
+- `10:39.5–10:40.7` She's also his cousin.
+- `10:40.7–10:42.9` The real list doesn't exist yet.
+- `10:42.9–10:45.5` The board hired an outside firm to write it.
+- `10:45.5–10:46.7` Nobody had one ready.
+- `10:46.7–10:51.4` Whoever gets it also inherits Washington, where Jensen did the talking himself.
+- `10:51.4–10:52.3` Last year,
+- `10:52.3–10:56.3` Trump wanted twenty percent of Nvidia's China chip sales for the government.
+- `10:56.3–10:58.3` Jensen talked him down to fifteen.
+- `10:58.4–11:00.6` "So we negotiated a little deal."
+- `11:00.7–11:02.3` That deal was personal.
+- `11:02.3–11:04.2` Now Congress wants answers,
+- `11:04.2–11:08.3` and Nvidia's forecast counts on nothing from China's data centers.
+- `11:08.3–11:11.4` A new boss inherits the hearings, not the friendship.
+- `11:11.5–11:13.4` Then the President joined the search.
+- `11:13.4–11:17.4` "There is only one man to take his place - TIM COOK of Apple."
+- `11:17.4–11:19.5` "A Legend replaces a Legend!"
+- `11:19.5–11:21.7` Doesn't Tim Cook already have a job?
+- `11:21.8–11:25.4` He stepped down as Apple's CEO on September first.
+- `11:25.4–11:28.7` So the pick to replace a CEO who just left...
+- `11:28.7–11:30.5` Is a CEO who just left.
+- `11:30.5–11:34.6` Elon Musk had already said hiring Jensen "would be an honor."
+- `11:34.7–11:36.5` Cook is a great operator.
+- `11:36.5–11:40.9` Under him, Apple got the Watch and AirPods, but never another iPhone.
+- `11:41.0–11:43.2` An operator keeps a machine running.
+- `11:43.2–11:47.5` Nvidia's machine was one man making bets.
+
+## 11:49.0 — Tuesday
+
+- `11:48.8–11:51.1` On Tuesday, Nvidia reports.
+- `11:51.1–11:52.6` What are they expecting?
+- `11:52.6–11:55.9` About a hundred and eight billion dollars of sales for the quarter.
+- `11:55.9–11:57.3` More than a billion a day.
+- `11:57.3–11:59.2` The numbers will be great.
+- `11:59.2–12:00.3` That's the trap.
+- `12:00.3–12:04.7` Those chips were designed, ordered and promised while Jensen was in charge.
+- `12:04.7–12:09.5` The first report after a founder leaves is the founder's last bets paying out.
+- `12:09.5–12:12.8` Intel kept making money for years while it lost its lead.
+- `12:12.9–12:14.9` Wall Street is split three ways.
+- `12:15.0–12:19.1` Analyst Jay Goldberg says the quarter will be good, and nobody will care.
+- `12:19.1–12:21.6` Investor Dan Niles bet his interviewer
+- `12:21.6–12:24.0` dinner that a strong report sends the stock
+- `12:24.0–12:25.6` up, whoever is CEO.
+- `12:25.6–12:28.7` And Ives says it's worth a quarter less without him.
+- `12:28.7–12:30.6` The bulls have a real case.
+- `12:30.6–12:34.2` Nvidia's next three chip generations are already mapped out,
+- `12:34.2–12:35.6` through twenty twenty-eight.
+- `12:35.6–12:36.3` In March,
+- `12:36.3–12:38.8` Jensen said he could see at least a trillion
+- `12:38.9–12:41.0` dollars of sales from his two newest
+- `12:41.0–12:42.5` chips, through next year.
+- `12:42.5–12:45.7` It has about forty thousand employees, not one.
+- `12:45.7–12:47.9` Fund manager Jeremiah Buckley says,
+- `12:47.9–12:52.5` "We think visibility is extremely high for twenty twenty-seven." And in twenty
+- `12:52.6–12:56.6` eleven, the year Jobs stepped down and died, Apple's stock went up.
+- `12:56.6–12:57.9` So it's fine.
+- `12:57.9–12:59.2` For two years.
+- `12:59.2–13:01.3` Then somebody has to make the next bet.
+- `13:01.3–13:01.9` Okay.
+- `13:02.0–13:02.6` Tuesday.
+- `13:02.7–13:03.8` What am I watching?
+- `13:03.8–13:05.0` Who answers the questions.
+- `13:05.0–13:07.7` For the first time, it won't be Jensen.
+- `13:07.7–13:08.3` And?
+- `13:08.3–13:11.1` Anything after twenty twenty-eight, where the map ends.
+- `13:11.1–13:14.0` And China, now that the man who cut the deals is gone.
+- `13:14.1–13:15.9` That's how Nvidia fails.
+- `13:15.9–13:17.5` Not with a crash on Tuesday.
+- `13:17.6–13:21.4` It keeps making money for years, and never makes the next CUDA,
+- `13:21.4–13:24.7` because nobody left in charge is paid to bet like that.
+- `13:24.7–13:28.9` In twenty thirteen, Morris Chang, the founder of TSMC,
+- `13:28.9–13:32.9` the company that makes Nvidia's chips, offered Jensen the top job there.
+- `13:32.9–13:35.4` Chang spent ten minutes making his pitch.
+- `13:35.4–13:37.1` Jensen listened, and said no.
+- `13:37.1–13:38.3` He already had a job.
+- `13:38.3–13:39.5` He doesn't anymore.
+- `13:39.5–13:43.9` His plan for this day was to pass on everything he knew, as often as he could,
+- `13:44.0–13:45.4` to everyone at Nvidia.
+- `13:45.4–13:49.0` That two-trillion-dollar gap is Wall Street betting that it didn't.
+- `13:49.1–13:50.6` Tuesday won't settle that.
+- `13:50.6–13:52.0` The next big bet will.
+- `13:52.0–13:55.9` And right now, nobody knows who gets to make it.
+- `13:56.3–13:59.0` And don't forget to go check out trench.io.
+- `13:59.0–14:03.5` They have multipliers of all the way to 1000x on stocks and crypto.
+- `14:03.6–14:05.2` They're also giving away five hundred
+- `14:05.2–14:07.7` dollars to five people who sign up for free
+- `14:07.7–14:09.4` and use code PAPERB.
+- `14:09.4–14:12.6` Link is in the description and pinned comment.
+
+## Sources
+
+- `raw/donors/2026-11-23-paperbillions-nvidia-without-jensen/video.en.vtt`
+- `raw/donors/2026-11-23-paperbillions-nvidia-without-jensen/video.en-orig.vtt`

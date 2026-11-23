@@ -1,0 +1,6876 @@
+{
+ "fps": 30,
+ "voiceDuration": 640.093,
+ "total": 642.493,
+ "inserts": [],
+ "frozen": true,
+ "linesFile": "out/lines_fish.json",
+ "audioFile": "out/voice_fish_en.mp3",
+ "note": "start/end — секунды фильма = секунды voice_fish_en.mp3 (шкала заморожена, вставок тишины нет)",
+ "shots": [
+  {
+   "n": 1,
+   "ch": 0,
+   "chTitle": "Hook",
+   "start": 0,
+   "end": 1.429,
+   "dur": 1.429,
+   "listDur": 0,
+   "loc": "L02-ceo-office",
+   "framing": "общий Дженсен у окна штаба",
+   "text": "This is Jensen.",
+   "spoken": "This is Jensen",
+   "event": "ночь, за панорамным окном светится кампус; Дженсен в кожанке разводит руки над городом; на «Jensen» подпись «JENSEN HUANG — NVIDIA CO-FOUNDER» (к#1)",
+   "camera": "отъезд → стоп → рывок на «Jensen»",
+   "snap": 0.56,
+   "snapWord": "Jensen",
+   "ev": [
+    {
+     "p": 2,
+     "t": 0.56
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "ch": 0,
+   "chTitle": "Hook",
+   "start": 1.429,
+   "end": 4.292,
+   "dur": 2.863,
+   "listDur": 0,
+   "loc": "T-number",
+   "framing": "шаблон цифра",
+   "text": "For thirty-three years, he ran one company.",
+   "spoken": "For thirty-three years he ran one company",
+   "event": "счётчик лет «1993 → 2026»; на «thirty-three» встаёт «33 YEARS»; на «company» под цифрой «ONE COMPANY» (к#3)",
+   "camera": "наезд → стоп → рывок на «thirty-three» и «company» + удары ×2",
+   "snap": 1.96,
+   "snapWord": "company",
+   "beats": [
+    {
+     "t": 0.5,
+     "w": "years"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 0.12
+    },
+    {
+     "p": 2,
+     "t": 1.96
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "ch": 0,
+   "chTitle": "Hook",
+   "start": 4.292,
+   "end": 6.123,
+   "dur": 1.831,
+   "listDur": 0,
+   "loc": "L09-nvidia-90s",
+   "framing": "вставка отрывной календарь",
+   "text": "He saved it from going broke.",
+   "spoken": "He saved it from going broke",
+   "event": "календарь «30 DAYS LEFT»: листки срываются сами; на «broke» ладонь Дженсена прихлопывает лист «30» (к#4–5)",
+   "camera": "наезд → стоп → рывок на «broke» + удары ×2",
+   "snap": 1.06,
+   "snapWord": "broke",
+   "ev": [
+    {
+     "p": 1,
+     "t": 1.06
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "ch": 0,
+   "chTitle": "Hook",
+   "start": 6.123,
+   "end": 7.883,
+   "dur": 1.76,
+   "listDur": 0,
+   "loc": "L09-nvidia-90s",
+   "framing": "общий склад с коробкой",
+   "text": "He bet on software nobody wanted,",
+   "spoken": "He bet on software nobody wanted",
+   "event": "в углу склада коробка; на «software» на ней проступает «CUDA»; на «nobody» с потолка спускается паук на нитке (к#7)",
+   "camera": "панорама вправо → стоп → рывок на «software» + удары ×2",
+   "snap": 0.86,
+   "snapWord": "nobody",
+   "beats": [
+    {
+     "t": 1.42,
+     "w": "wanted"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 0.48
+    },
+    {
+     "p": 2,
+     "t": 0.86
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "ch": 0,
+   "chTitle": "Hook",
+   "start": 7.883,
+   "end": 10.424,
+   "dur": 2.541,
+   "listDur": 0,
+   "loc": "L09-nvidia-90s",
+   "framing": "крупно коробка в паутине",
+   "text": "and waited ten years to be right.",
+   "spoken": "and waited ten years to be right",
+   "event": "часы над коробкой щёлкают «10 YEARS»; на «right» коробка вспыхивает зелёными лучами (к#8)",
+   "camera": "наезд → стоп → рывок на «right» + удары ×2",
+   "snap": 1.9,
+   "snapWord": "right",
+   "beats": [
+    {
+     "t": 0.5,
+     "w": "waited"
+    },
+    {
+     "t": 1.18,
+     "w": "years"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 1.9
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "ch": 0,
+   "chTitle": "Hook",
+   "start": 10.424,
+   "end": 11.924,
+   "dur": 1.5,
+   "listDur": 0,
+   "loc": "L09-nvidia-90s",
+   "framing": "вставка игровая видеокарта",
+   "text": "He turned a gaming-chip maker",
+   "spoken": "He turned a gaming-chip maker",
+   "event": "видеокарта в старом корпусе ПК; на «gaming-chip» вентилятор раскручивается, огоньки бегут (к#9)",
+   "camera": "наезд → стоп → рывок на «gaming-chip» + удары ×2",
+   "snap": 0.52,
+   "snapWord": "gaming-chip",
+   "beats": [
+    {
+     "t": 1.18,
+     "w": "maker"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 0.52
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "ch": 0,
+   "chTitle": "Hook",
+   "start": 11.924,
+   "end": 15.028,
+   "dur": 3.104,
+   "listDur": 0,
+   "loc": "T-number",
+   "framing": "шаблон цифра",
+   "text": "into a company worth five trillion dollars.",
+   "spoken": "into a company worth five trillion dollars",
+   "event": "цифра досчитывает к «$5 TRILLION» на «trillion»; на «company» корона падает на цифру (к#9)",
+   "camera": "наезд → стоп → рывок на «trillion» и «company» + удары ×2",
+   "snap": 1.82,
+   "snapWord": "trillion",
+   "beats": [
+    {
+     "t": 1.28,
+     "w": "five"
+    },
+    {
+     "t": 2.2,
+     "w": "dollars"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.82
+    },
+    {
+     "p": 1,
+     "t": 0.62
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "ch": 0,
+   "chTitle": "Hook",
+   "start": 15.028,
+   "end": 16.368,
+   "dur": 1.34,
+   "listDur": 0,
+   "loc": "T-year",
+   "framing": "шаблон календарь",
+   "text": "And on November twelfth,",
+   "spoken": "And on November twelfth",
+   "event": "на «November» на гвоздь падает листок «NOV 12, 2026»",
+   "camera": "статично (стоп)",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.2
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "ch": 0,
+   "chTitle": "Hook",
+   "start": 16.368,
+   "end": 17.65,
+   "dur": 1.282,
+   "listDur": 0,
+   "loc": "L02-ceo-office",
+   "framing": "общий кабинет, дверь",
+   "text": "he walked out of it.",
+   "spoken": "he walked out of it",
+   "event": "Дженсен идёт к двери; на «walked» кожанка слетает с его плеч и падает на кресло (к#11–12)",
+   "camera": "панорама влево → стоп → рывок на «walked» + удары ×2",
+   "snap": 0.25,
+   "snapWord": "walked",
+   "ev": [
+    {
+     "p": 1,
+     "t": 0.12
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "ch": 0,
+   "chTitle": "Hook",
+   "start": 17.65,
+   "end": 19.099,
+   "dur": 1.449,
+   "listDur": 0,
+   "loc": "L01-boardroom",
+   "framing": "общий совет за длинным столом",
+   "text": "BOARD: We accept your resignation.",
+   "spoken": "We accept your resignation",
+   "event": "шесть членов совета; на «resignation» председательствующая кладёт перед Дженсеном лист «RESIGNATION» (к#14)",
+   "camera": "наезд → стоп → рывок на «resignation» + удары ×2",
+   "snap": 0.58,
+   "snapWord": "resignation",
+   "ev": [
+    {
+     "p": 1,
+     "t": 0.58
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "ch": 0,
+   "chTitle": "Hook",
+   "start": 19.099,
+   "end": 20.835,
+   "dur": 1.736,
+   "listDur": 0,
+   "loc": "L01-boardroom",
+   "framing": "крупно Дженсен (вип-пан)",
+   "text": "JENSEN: Can I keep the jacket? BOARD: No.",
+   "spoken": "Can I keep the jacket No",
+   "event": "Дженсен прижимает кожанку к груди → вип-пан со смазом: на «No» рука совета забирает кожанку, она падает на пол (к#14)",
+   "camera": "стоп → вип-пан со смазом на BOARD",
+   "whip": {
+    "t": 1.217,
+    "from": "JENSEN",
+    "to": "BOARD"
+   },
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.217
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "ch": 0,
+   "chTitle": "Hook",
+   "start": 20.835,
+   "end": 22.555,
+   "dur": 1.72,
+   "listDur": 0,
+   "loc": "L11-trading",
+   "framing": "средний трейдеры у табло",
+   "text": "In one morning, Nvidia's stock",
+   "spoken": "In one morning Nvidia's stock",
+   "event": "на «morning» табло «NVDA» разом краснеет; на «stock» трейдер хватается за голову",
+   "camera": "наезд → стоп → рывок на «morning» и «stock» + удары ×2",
+   "snap": 0.28,
+   "snapWord": "morning",
+   "beats": [
+    {
+     "t": 0.66,
+     "w": "Nvidia's"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.28
+    },
+    {
+     "p": 1,
+     "t": 1.52
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "ch": 0,
+   "chTitle": "Hook",
+   "start": 22.555,
+   "end": 24.282,
+   "dur": 1.727,
+   "listDur": 0,
+   "loc": "T-number",
+   "framing": "шаблон цифра",
+   "text": "fell fourteen percent.",
+   "spoken": "fell fourteen percent",
+   "event": "цифра падает к «−14%» на «fourteen»; подпись «IN ONE MORNING»",
+   "camera": "наезд → стоп → рывок на «fourteen»",
+   "snap": 0.756,
+   "snapWord": "percent",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.34
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "ch": 0,
+   "chTitle": "Hook",
+   "start": 24.282,
+   "end": 27.374,
+   "dur": 3.092,
+   "listDur": 0,
+   "loc": "T-chart",
+   "framing": "шаблон график NVDA",
+   "text": "Over a month, more than a trillion dollars was gone.",
+   "spoken": "Over a month more than a trillion dollars was gone",
+   "event": "линия NVDA с пика; на «month» она обрывается вниз; на «trillion» в провал падает табличка «−$1 TRILLION»; подпись «SINCE LATE OCTOBER»",
+   "camera": "наезд → стоп → рывок на «month» и «trillion» + удары ×2",
+   "snap": 1.38,
+   "snapWord": "trillion",
+   "beats": [
+    {
+     "t": 1.74,
+     "w": "dollars"
+    },
+    {
+     "t": 2.36,
+     "w": "gone"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 0.32
+    },
+    {
+     "p": 2,
+     "t": 1.38
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "ch": 0,
+   "chTitle": "Hook",
+   "start": 27.374,
+   "end": 29.133,
+   "dur": 1.759,
+   "listDur": 0,
+   "loc": "T-card",
+   "framing": "шаблон карточка",
+   "text": "The reason? An affair.",
+   "spoken": "The reason An affair",
+   "event": "карточка «The reason? An affair.» (к#13)",
+   "camera": "статично (стоп)"
+  },
+  {
+   "n": 16,
+   "ch": 0,
+   "chTitle": "Hook",
+   "start": 29.133,
+   "end": 32.799,
+   "dur": 3.666,
+   "listDur": 0,
+   "loc": "T-doc",
+   "framing": "шаблон газетная вырезка",
+   "text": "With a woman US intelligence suspects of working …",
+   "spoken": "With a woman US intelligence suspects of working for China",
+   "event": "вырезка «THE NEW YORK TIMES»; на «intelligence» маркер ведёт по строке «US INTELLIGENCE SUSPECTS…»; на «China» штамп «AS REPORTED BY THE NYT»",
+   "camera": "наезд → стоп → рывок на «intelligence» и «China» + удары ×2",
+   "snap": 2.3,
+   "snapWord": "working",
+   "snaps": [
+    {
+     "t": 2.88,
+     "w": "China"
+    }
+   ],
+   "beats": [
+    {
+     "t": 1.34,
+     "w": "suspects"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 0.82
+    },
+    {
+     "p": 2,
+     "t": 2.88
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "ch": 0,
+   "chTitle": "Hook",
+   "start": 32.799,
+   "end": 36.468,
+   "dur": 3.669,
+   "listDur": 0,
+   "loc": "L03-two-desks",
+   "framing": "средний помощник в дверях (вип-пан)",
+   "text": "AIDE: So who runs Nvidia now? COLETTE: Me. …",
+   "spoken": "So who runs Nvidia now Me Temporarily",
+   "event": "на «now» помощник показывает на пустое кресло CEO → вип-пан со смазом к Колетт: на «Temporarily» она вешает кожанку на вешалку у калькулятора; подпись «COLETTE KRESS — NVIDIA CFO» (к#25)",
+   "camera": "стоп → вип-пан со смазом на COLETTE",
+   "whip": {
+    "t": 1.973,
+    "from": "AIDE",
+    "to": "COLETTE"
+   },
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.14
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "ch": 0,
+   "chTitle": "Hook",
+   "start": 36.468,
+   "end": 37.928,
+   "dur": 1.46,
+   "listDur": 0,
+   "loc": "T-year",
+   "framing": "шаблон календарь",
+   "text": "Five days later,",
+   "spoken": "Five days later",
+   "event": "листки «NOV 12 … NOV 17» срываются; на «later» встаёт «NOV 17»",
+   "camera": "статично (стоп)",
+   "ev": [
+    {
+     "p": 1,
+     "t": 0.54
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "ch": 0,
+   "chTitle": "Hook",
+   "start": 37.928,
+   "end": 40.716,
+   "dur": 2.788,
+   "listDur": 0,
+   "loc": "L11-trading",
+   "framing": "вставка табло",
+   "text": "Nvidia posted the best quarter in its history.",
+   "spoken": "Nvidia posted the best quarter in its history",
+   "event": "на «best» табло зеленеет «$115.8B»; на «history» штамп «RECORD»",
+   "camera": "наезд → стоп → рывок на «best» и «history» + удары ×2",
+   "snap": 0.96,
+   "snapWord": "best",
+   "snaps": [
+    {
+     "t": 2.02,
+     "w": "history"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.96
+    },
+    {
+     "p": 1,
+     "t": 2.02
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "ch": 0,
+   "chTitle": "Hook",
+   "start": 40.716,
+   "end": 44.136,
+   "dur": 3.42,
+   "listDur": 0,
+   "loc": "L25-oval",
+   "framing": "общий Овальный кабинет",
+   "text": "And yesterday, the President of the United States …",
+   "spoken": "And yesterday the President of the United States asked the board",
+   "event": "Трамп за столом с телефоном; на «President» подпись «DONALD TRUMP — US PRESIDENT»; на «board» большой палец жмёт «отправить»",
+   "camera": "наезд → стоп → рывок на «President» и «board» + удары ×2",
+   "snap": 1.04,
+   "snapWord": "President",
+   "snaps": [
+    {
+     "t": 3.22,
+     "w": "board"
+    }
+   ],
+   "beats": [
+    {
+     "t": 1.74,
+     "w": "United"
+    },
+    {
+     "t": 2.44,
+     "w": "asked"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 1.04
+    },
+    {
+     "p": 2,
+     "t": 3.22
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "ch": 0,
+   "chTitle": "Hook",
+   "start": 44.136,
+   "end": 45.294,
+   "dur": 1.158,
+   "listDur": 0,
+   "loc": "T-phone",
+   "framing": "шаблон телефон пост",
+   "text": "to take him back.",
+   "spoken": "to take him back",
+   "event": "пост Truth Social в телефоне; на «back» выпадает уведомление «\"…REHIRES JENSEN HUANG.\" — NOV 23»",
+   "camera": "наезд → стоп → рывок на «back» + удары ×2",
+   "snap": 0.62,
+   "snapWord": "back",
+   "beats": [
+    {
+     "t": 0.26,
+     "w": "take"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 0.62
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "ch": 0,
+   "chTitle": "Hook",
+   "start": 45.294,
+   "end": 46.692,
+   "dur": 1.398,
+   "listDur": 0,
+   "loc": "L01-boardroom",
+   "framing": "крупно председатель совета",
+   "text": "The board says no.",
+   "spoken": "The board says no",
+   "event": "на «no» молоток бьёт по столу, на телефон падает лист «NO»",
+   "camera": "наезд → стоп → рывок на «no» + удары ×2",
+   "snap": 0.58,
+   "snapWord": "no",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.58
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "ch": 0,
+   "chTitle": "Hook",
+   "start": 46.692,
+   "end": 51.212,
+   "dur": 4.52,
+   "listDur": 0,
+   "loc": "L02-ceo-office",
+   "framing": "общий пустое кресло в луче",
+   "text": "So how does the most valuable company on Earth …",
+   "spoken": "So how does the most valuable company on Earth lose the one man it was built around",
+   "event": "пустое кресло CEO, кожанка на спинке, ценник «MOST VALUABLE COMPANY ON EARTH»; на «one» кожанка медленно сползает (к#30)",
+   "camera": "отъезд → стоп → рывок на «one» + удары ×2",
+   "snap": 3.06,
+   "snapWord": "one",
+   "beats": [
+    {
+     "t": 0.86,
+     "w": "valuable"
+    },
+    {
+     "t": 2.12,
+     "w": "Earth"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 3.06
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "ch": 0,
+   "chTitle": "Hook",
+   "start": 51.212,
+   "end": 53.132,
+   "dur": 1.92,
+   "listDur": 0,
+   "loc": "T-title",
+   "framing": "шаблон название ролика",
+   "text": "and can it survive without him?",
+   "spoken": "and can it survive without him",
+   "event": "засвет в белое → название «Nvidia Without Jensen»; на «without» под названием гаснет лампа над пустым креслом (к#30)",
+   "camera": "статично (стоп)",
+   "ev": [
+    {
+     "p": 1,
+     "t": 1.1
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 53.132,
+   "end": 55.683,
+   "dur": 2.551,
+   "listDur": 0,
+   "loc": "T-title",
+   "framing": "шаблон титр",
+   "text": "October twenty-ninth.",
+   "spoken": "October twenty-ninth",
+   "event": "засвет в белое → титр «1. TWELVE DAYS»; под титром отрывной листок «OCT 29»",
+   "camera": "статично (стоп)"
+  },
+  {
+   "n": 26,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 55.683,
+   "end": 56.763,
+   "dur": 1.08,
+   "listDur": 0,
+   "loc": "L05-newsroom",
+   "framing": "общий редакция ночью",
+   "text": "The New York Times reports",
+   "spoken": "The New York Times reports",
+   "event": "на «Times» печатный станок запускается, полосы бегут; подпись «THE NEW YORK TIMES · OCT 29»",
+   "camera": "панорама вправо → стоп → рывок на «Times» + удары ×1",
+   "snap": 0.38,
+   "snapWord": "Times",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.38
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 56.763,
+   "end": 60.163,
+   "dur": 3.4,
+   "listDur": 0,
+   "loc": "T-doc",
+   "framing": "шаблон газетная полоса",
+   "text": "that the US government believes Jensen has a …",
+   "spoken": "that the US government believes Jensen has a close relationship",
+   "event": "полоса газеты; на «government» подсвечивается строка «US GOVERNMENT BELIEVES…»; на «relationship» маркер обводит «\"CLOSE RELATIONSHIP\"»",
+   "camera": "наезд → стоп → рывок на «government» и «relationship» + удары ×2",
+   "snap": 1.54,
+   "snapWord": "Jensen",
+   "snaps": [
+    {
+     "t": 2.66,
+     "w": "relationship"
+    }
+   ],
+   "beats": [
+    {
+     "t": 1.12,
+     "w": "believes"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 0.7
+    },
+    {
+     "p": 2,
+     "t": 2.66
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 60.163,
+   "end": 62.448,
+   "dur": 2.285,
+   "listDur": 0,
+   "loc": "T-board",
+   "framing": "шаблон доска фото",
+   "text": "with a woman named Alice Huang.",
+   "spoken": "with a woman named Alice Huang",
+   "event": "на «Alice» на доску прикалывается фото-силуэт с подписью «ALICE HUANG»; нить от фото Дженсена тянется к нему",
+   "camera": "наезд → стоп → рывок на «Alice» + удары ×1",
+   "snap": 1.16,
+   "snapWord": "Alice",
+   "beats": [
+    {
+     "t": 0.58,
+     "w": "woman"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.16
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 62.448,
+   "end": 63.602,
+   "dur": 1.154,
+   "listDur": 0,
+   "loc": "T-card",
+   "framing": "шаблон карточка",
+   "text": "No relation.",
+   "spoken": "No relation",
+   "event": "карточка «No relation.»",
+   "camera": "статично (стоп)"
+  },
+  {
+   "n": 30,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 63.602,
+   "end": 65.902,
+   "dur": 2.3,
+   "listDur": 0,
+   "loc": "L06-megaspeed",
+   "framing": "общий офис в Сингапуре",
+   "text": "She was an executive at Megaspeed",
+   "spoken": "She was an executive at Megaspeed",
+   "event": "дождь за окном; на «Megaspeed» на двери загорается табличка «MEGASPEED»; подпись «SINGAPORE»",
+   "camera": "наезд → стоп → рывок на «Megaspeed» + удары ×1",
+   "snap": 1.16,
+   "snapWord": "Megaspeed",
+   "beats": [
+    {
+     "t": 0.42,
+     "w": "executive"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 1.16
+    }
+   ]
+  },
+  {
+   "n": 31,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 65.902,
+   "end": 69.242,
+   "dur": 3.34,
+   "listDur": 0,
+   "loc": "T-map",
+   "framing": "шаблон карта Сингапур",
+   "text": "a Singapore company US investigators were already …",
+   "spoken": "a Singapore company US investigators were already looking at",
+   "event": "булавка «SINGAPORE»; на «investigators» над ней наводится лупа",
+   "camera": "наезд → стоп → рывок на «investigators» + удары ×2",
+   "snap": 1.28,
+   "snapWord": "investigators",
+   "beats": [
+    {
+     "t": 0.4,
+     "w": "company"
+    },
+    {
+     "t": 2.46,
+     "w": "already"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 1.28
+    }
+   ]
+  },
+  {
+   "n": 32,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 69.242,
+   "end": 71.586,
+   "dur": 2.344,
+   "listDur": 0,
+   "loc": "L06-megaspeed",
+   "framing": "вставка ящики с чипами",
+   "text": "for moving Nvidia chips into China.",
+   "spoken": "for moving Nvidia chips into China",
+   "event": "штабель ящиков «NVIDIA»; на «China» на ящик клеится бирка «→ CHINA?»; подпись «PROBE REPORTED BY BLOOMBERG»",
+   "camera": "наезд → стоп → рывок на «China» + удары ×1",
+   "snap": 1.52,
+   "snapWord": "China",
+   "beats": [
+    {
+     "t": 0.46,
+     "w": "Nvidia"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 1.52
+    }
+   ]
+  },
+  {
+   "n": 33,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 71.586,
+   "end": 72.604,
+   "dur": 1.018,
+   "listDur": 0,
+   "loc": "T-year",
+   "framing": "шаблон календарь",
+   "text": "November fifth.",
+   "spoken": "November fifth",
+   "event": "на «fifth» листок «NOV 5» падает на гвоздь",
+   "camera": "статично (стоп)",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.44
+    }
+   ]
+  },
+  {
+   "n": 34,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 72.604,
+   "end": 74.304,
+   "dur": 1.7,
+   "listDur": 0,
+   "loc": "L04-congress",
+   "framing": "общий зал комитета",
+   "text": "Three chairmen in Congress",
+   "spoken": "Three chairmen in Congress",
+   "event": "три высоких кресла председателей; на «Three» над ними загораются три лампы; подпись «U.S. CONGRESS»",
+   "camera": "отъезд → стоп → рывок на «Three»",
+   "snap": 0.82,
+   "snapWord": "Congress",
+   "ev": [
+    {
+     "p": 1,
+     "t": 0
+    }
+   ]
+  },
+  {
+   "n": 35,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 74.304,
+   "end": 77.224,
+   "dur": 2.92,
+   "listDur": 0,
+   "loc": "L04-congress",
+   "framing": "средний три таблички",
+   "text": "foreign affairs, the China committee, and …",
+   "spoken": "foreign affairs the China committee and intelligence",
+   "event": "на «foreign» табличка «FOREIGN AFFAIRS»; на «China» — «CHINA COMMITTEE»; на «intelligence» — «INTELLIGENCE»",
+   "camera": "панорама вправо → рывок на «foreign» и «China» + удары ×1",
+   "snap": 1.28,
+   "snapWord": "China",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0
+    },
+    {
+     "p": 1,
+     "t": 1.28
+    },
+    {
+     "p": 2,
+     "t": 2.4
+    }
+   ]
+  },
+  {
+   "n": 36,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 77.224,
+   "end": 79.271,
+   "dur": 2.047,
+   "listDur": 0,
+   "loc": "T-doc",
+   "framing": "шаблон письмо Конгресса",
+   "text": "send Jensen a letter.",
+   "spoken": "send Jensen a letter",
+   "event": "конверт «TO: JENSEN HUANG»; на «letter» печать «HOUSE OF REPRESENTATIVES»",
+   "camera": "наезд → стоп → рывок на «letter»",
+   "snap": 1.4,
+   "snapWord": "letter",
+   "ev": [
+    {
+     "p": 1,
+     "t": 1.4
+    }
+   ]
+  },
+  {
+   "n": 37,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 79.271,
+   "end": 83.467,
+   "dur": 4.196,
+   "listDur": 0,
+   "loc": "T-doc",
+   "framing": "шаблон строка письма",
+   "text": "They call her \"a publicly reported PRC …",
+   "spoken": "They call her a publicly reported PRC intelligence asset",
+   "event": "письмо «LETTER OF 3 HOUSE CHAIRMEN · NOV 5» с первого кадра; на «publicly» подсвечивается «\"A PUBLICLY REPORTED PRC INTELLIGENCE ASSET\"»; подпись «— LETTER OF 3 HOUSE CHAIRMEN, NOV 5»",
+   "camera": "наезд → стоп → рывок на «publicly» + удары ×2",
+   "snap": 2.78,
+   "snapWord": "intelligence",
+   "beats": [
+    {
+     "t": 3.26,
+     "w": "asset"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 1.02
+    }
+   ]
+  },
+  {
+   "n": 38,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 83.467,
+   "end": 86.735,
+   "dur": 3.268,
+   "listDur": 0,
+   "loc": "L02-ceo-office",
+   "framing": "средний Дженсен с письмом (вип-пан)",
+   "text": "JENSEN: Publicly reported. AIDE: That's the part …",
+   "spoken": "Publicly reported That's the part that should worry you",
+   "event": "на «reported» Дженсен опускает письмо → вип-пан со смазом к помощнику: на «worry» тот кладёт на стол свежую газету",
+   "camera": "стоп → вип-пан со смазом на AIDE",
+   "whip": {
+    "t": 1.387,
+    "from": "JENSEN",
+    "to": "AIDE"
+   },
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.5
+    }
+   ]
+  },
+  {
+   "n": 39,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 86.735,
+   "end": 87.739,
+   "dur": 1.004,
+   "listDur": 0,
+   "loc": "T-year",
+   "framing": "шаблон календарь",
+   "text": "November eighth.",
+   "spoken": "November eighth",
+   "event": "на «eighth» листок «NOV 8»",
+   "camera": "статично (стоп)",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.4
+    }
+   ]
+  },
+  {
+   "n": 40,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 87.739,
+   "end": 89.881,
+   "dur": 2.142,
+   "listDur": 0,
+   "loc": "L02-ceo-office",
+   "framing": "крупно Дженсен за ноутбуком",
+   "text": "Jensen writes to every employee.",
+   "spoken": "Jensen writes to every employee",
+   "event": "ночь, свет экрана на лице; на «employee» в письме строка «TO: ALL NVIDIA EMPLOYEES»",
+   "camera": "наезд → стоп → рывок на «employee» + удары ×1",
+   "snap": 1.22,
+   "snapWord": "employee",
+   "beats": [
+    {
+     "t": 0.32,
+     "w": "writes"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 1.22
+    }
+   ]
+  },
+  {
+   "n": 41,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 89.881,
+   "end": 91.873,
+   "dur": 1.992,
+   "listDur": 0,
+   "loc": "T-doc",
+   "framing": "шаблон письмо сотрудникам",
+   "text": "\"I was unfaithful to my wife.\"",
+   "spoken": "I was unfaithful to my wife",
+   "event": "письмо «FROM: JENSEN HUANG»; на «unfaithful» подсвечивается «\"I WAS UNFAITHFUL TO MY WIFE.\"»",
+   "camera": "наезд → стоп → рывок на «unfaithful» + удары ×1",
+   "snap": 1.36,
+   "snapWord": "wife",
+   "ev": [
+    {
+     "p": 1,
+     "t": 0.3
+    }
+   ]
+  },
+  {
+   "n": 42,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 91.873,
+   "end": 94.551,
+   "dur": 2.678,
+   "listDur": 0,
+   "loc": "T-card",
+   "framing": "шаблон карточка-цитата",
+   "text": "\"An apology cannot undo what I have done.\"",
+   "spoken": "An apology cannot undo what I have done",
+   "event": "карточка «\"An apology cannot undo what I have done.\" — JENSEN HUANG, NOV 8»",
+   "camera": "статично (стоп)"
+  },
+  {
+   "n": 43,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 94.551,
+   "end": 95.891,
+   "dur": 1.34,
+   "listDur": 0,
+   "loc": "L01-boardroom",
+   "framing": "общий совет",
+   "text": "The board opens an investigation,",
+   "spoken": "The board opens an investigation",
+   "event": "на «investigation» на стол шлёпается папка «INVESTIGATION»",
+   "camera": "панорама влево → стоп → рывок на «investigation» + удары ×1",
+   "snap": 0.76,
+   "snapWord": "investigation",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.76
+    }
+   ]
+  },
+  {
+   "n": 44,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 95.891,
+   "end": 100.546,
+   "dur": 4.655,
+   "listDur": 0,
+   "loc": "T-doc",
+   "framing": "шаблон заявление совета",
+   "text": "and says it has \"no reason to believe\" any secrets …",
+   "spoken": "and says it has no reason to believe any secrets were compromised",
+   "event": "заявление «NVIDIA BOARD — STATEMENT»; на «believe» подсвечивается «\"NO REASON TO BELIEVE\"»; на «compromised» штамп «BOARD: \"NO REASON TO BELIEVE…\"»",
+   "camera": "наезд → стоп → рывок на «believe» и «compromised» + удары ×2",
+   "snap": 2.2,
+   "snapWord": "believe",
+   "snaps": [
+    {
+     "t": 3.68,
+     "w": "compromised"
+    }
+   ],
+   "beats": [
+    {
+     "t": 1.6,
+     "w": "reason"
+    },
+    {
+     "t": 2.9,
+     "w": "secrets"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 2.2
+    },
+    {
+     "p": 2,
+     "t": 3.68
+    }
+   ]
+  },
+  {
+   "n": 45,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 100.546,
+   "end": 101.681,
+   "dur": 1.135,
+   "listDur": 0,
+   "loc": "T-year",
+   "framing": "шаблон календарь",
+   "text": "November ninth.",
+   "spoken": "November ninth",
+   "event": "на «ninth» листок «NOV 9»",
+   "camera": "статично (стоп)",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.42
+    }
+   ]
+  },
+  {
+   "n": 46,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 101.681,
+   "end": 103.132,
+   "dur": 1.451,
+   "listDur": 0,
+   "loc": "L13-court",
+   "framing": "вставка иск на столе клерка",
+   "text": "Shareholders sue.",
+   "spoken": "Shareholders sue",
+   "event": "на «sue» на иск падает штамп «SHAREHOLDER SUIT · SAN JOSE»",
+   "camera": "наезд → стоп → рывок на «sue»",
+   "snap": 0.56,
+   "snapWord": "sue",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.56
+    }
+   ]
+  },
+  {
+   "n": 47,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 103.132,
+   "end": 104.457,
+   "dur": 1.325,
+   "listDur": 0,
+   "loc": "T-year",
+   "framing": "шаблон календарь",
+   "text": "November eleventh.",
+   "spoken": "November eleventh",
+   "event": "на «eleventh» листок «NOV 11»",
+   "camera": "статично (стоп)",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.44
+    }
+   ]
+  },
+  {
+   "n": 48,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 104.457,
+   "end": 106.517,
+   "dur": 2.06,
+   "listDur": 0,
+   "loc": "L05-newsroom",
+   "framing": "крупно печатный станок",
+   "text": "The Times reports a second relationship",
+   "spoken": "The Times reports a second relationship",
+   "event": "на «second» на бегущей полосе всплывает цифра «2»",
+   "camera": "наезд → стоп → рывок на «second» + удары ×1",
+   "snap": 1.02,
+   "snapWord": "second",
+   "beats": [
+    {
+     "t": 0.34,
+     "w": "reports"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.02
+    }
+   ]
+  },
+  {
+   "n": 49,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 106.517,
+   "end": 110.552,
+   "dur": 4.035,
+   "listDur": 0,
+   "loc": "T-board",
+   "framing": "шаблон доска второе фото",
+   "text": "with Kimberly Powell, Nvidia's vice president of …",
+   "spoken": "with Kimberly Powell Nvidia's vice president of healthcare",
+   "event": "на «Powell» прикалывается второе фото «KIMBERLY POWELL — NVIDIA VP, HEALTHCARE»; на «healthcare» под ним карточка «NYT REPORT · NOT CONFIRMED OR DENIED»",
+   "camera": "наезд → стоп → рывок на «Powell» и «healthcare» + удары ×1",
+   "snap": 2.26,
+   "snapWord": "vice",
+   "snaps": [
+    {
+     "t": 3.24,
+     "w": "healthcare"
+    }
+   ],
+   "beats": [
+    {
+     "t": 1.24,
+     "w": "Nvidia's"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.76
+    },
+    {
+     "p": 1,
+     "t": 3.24
+    }
+   ]
+  },
+  {
+   "n": 50,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 110.552,
+   "end": 111.873,
+   "dur": 1.321,
+   "listDur": 0,
+   "loc": "L01-boardroom",
+   "framing": "крупно член совета",
+   "text": "BOARD MEMBER: How many more are there?",
+   "spoken": "How many more are there",
+   "event": "на «more» член совета снимает очки и трёт переносицу",
+   "camera": "наезд → стоп → рывок на «more» + удары ×1",
+   "snap": 0.76,
+   "snapWord": "there",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.22
+    }
+   ]
+  },
+  {
+   "n": 51,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 111.873,
+   "end": 113.015,
+   "dur": 1.142,
+   "listDur": 0,
+   "loc": "T-year",
+   "framing": "шаблон календарь",
+   "text": "November twelfth.",
+   "spoken": "November twelfth",
+   "event": "на «twelfth» листок «NOV 12»",
+   "camera": "статично (стоп)",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.48
+    }
+   ]
+  },
+  {
+   "n": 52,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 113.015,
+   "end": 114.744,
+   "dur": 1.729,
+   "listDur": 0,
+   "loc": "T-board",
+   "framing": "шаблон доска третье фото",
+   "text": "Reuters reports a third.",
+   "spoken": "Reuters reports a third",
+   "event": "на «third» прикалывается третье фото — силуэт с «?»; под ним «REPORTED BY REUTERS»",
+   "camera": "наезд → стоп → рывок на «third»",
+   "snap": 1.02,
+   "snapWord": "third",
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.02
+    }
+   ]
+  },
+  {
+   "n": 53,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 114.744,
+   "end": 115.824,
+   "dur": 1.08,
+   "listDur": 0,
+   "loc": "L02-ceo-office",
+   "framing": "общий кабинет утром",
+   "text": "That same morning,",
+   "spoken": "That same morning",
+   "event": "на «morning» жалюзи поднимаются, в кабинет падает холодный свет",
+   "camera": "панорама вправо → стоп → рывок на «morning»",
+   "snap": 0.38,
+   "snapWord": "morning",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.38
+    }
+   ]
+  },
+  {
+   "n": 54,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 115.824,
+   "end": 119.598,
+   "dur": 3.774,
+   "listDur": 0,
+   "loc": "T-doc",
+   "framing": "шаблон заявление об уходе",
+   "text": "Jensen Huang resigns as president, CEO and director.",
+   "spoken": "Jensen Huang resigns as president CEO and director",
+   "event": "лист «RESIGNATION — NOV 12»; на «president» вычёркивается «PRESIDENT»; на «CEO» вычёркивается «CEO»; на «director» вычёркивается «DIRECTOR»",
+   "camera": "наезд → стоп → рывок на «president» и «CEO» + удары ×1",
+   "snap": 1.36,
+   "snapWord": "president",
+   "snaps": [
+    {
+     "t": 2.22,
+     "w": "CEO"
+    }
+   ],
+   "beats": [
+    {
+     "t": 0.56,
+     "w": "resigns"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 1.36
+    },
+    {
+     "p": 2,
+     "t": 2.22
+    },
+    {
+     "p": 3,
+     "t": 3
+    }
+   ]
+  },
+  {
+   "n": 55,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 119.598,
+   "end": 121.016,
+   "dur": 1.418,
+   "listDur": 0,
+   "loc": "L02-ceo-office",
+   "framing": "вставка табличка на двери",
+   "text": "Effective immediately.",
+   "spoken": "Effective immediately",
+   "event": "на «immediately» рука снимает с двери табличку «JENSEN HUANG — CEO»",
+   "camera": "наезд → стоп → рывок на «immediately»",
+   "snap": 0.44,
+   "snapWord": "immediately",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.44
+    }
+   ]
+  },
+  {
+   "n": 56,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 121.016,
+   "end": 123.74,
+   "dur": 2.724,
+   "listDur": 0,
+   "loc": "L11-trading",
+   "framing": "средний трейдеры",
+   "text": "The stock drops fourteen percent before lunch.",
+   "spoken": "The stock drops fourteen percent before lunch",
+   "event": "на «fourteen» табло «NVDA −14%»; на «lunch» трейдер роняет сэндвич",
+   "camera": "наезд → стоп → рывок на «fourteen» и «lunch» + удары ×1",
+   "snap": 1.172,
+   "snapWord": "percent",
+   "snaps": [
+    {
+     "t": 1.96,
+     "w": "lunch"
+    }
+   ],
+   "beats": [
+    {
+     "t": 0.3,
+     "w": "drops"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.66
+    },
+    {
+     "p": 1,
+     "t": 1.96
+    }
+   ]
+  },
+  {
+   "n": 57,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 123.74,
+   "end": 126.788,
+   "dur": 3.048,
+   "listDur": 0,
+   "loc": "T-number",
+   "framing": "шаблон цифра",
+   "text": "Up to six hundred billion dollars, in hours.",
+   "spoken": "Up to six hundred billion dollars in hours",
+   "event": "цифра досчитывает к «UP TO $600 BILLION» на «billion»; на «hours» подпись «IN HOURS · PER BLOOMBERG»",
+   "camera": "наезд → стоп → рывок на «billion» и «hours» + удары ×1",
+   "snap": 1.26,
+   "snapWord": "dollars",
+   "snaps": [
+    {
+     "t": 2.22,
+     "w": "hours"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.64
+    },
+    {
+     "p": 1,
+     "t": 2.22
+    }
+   ]
+  },
+  {
+   "n": 58,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 126.788,
+   "end": 128.088,
+   "dur": 1.3,
+   "listDur": 0,
+   "loc": "L26-doj",
+   "framing": "общий трибуна Минюста",
+   "text": "And the acting attorney general",
+   "spoken": "And the acting attorney general",
+   "event": "вспышки фотографов; на «general» подпись «ACTING U.S. ATTORNEY GENERAL»",
+   "camera": "наезд → стоп → рывок на «general» + удары ×1",
+   "snap": 0.74,
+   "snapWord": "general",
+   "ev": [
+    {
+     "p": 1,
+     "t": 0.74
+    }
+   ]
+  },
+  {
+   "n": 59,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 128.088,
+   "end": 130.929,
+   "dur": 2.841,
+   "listDur": 0,
+   "loc": "T-doc",
+   "framing": "шаблон заявление Минюста",
+   "text": "says there is no finding of espionage.",
+   "spoken": "says there is no finding of espionage",
+   "event": "заявление «U.S. DEPARTMENT OF JUSTICE»; на «finding» подсвечивается «NO FINDING OF ESPIONAGE»",
+   "camera": "наезд → стоп → рывок на «finding» + удары ×1",
+   "snap": 1.16,
+   "snapWord": "finding",
+   "beats": [
+    {
+     "t": 1.82,
+     "w": "espionage"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 1.16
+    }
+   ]
+  },
+  {
+   "n": 60,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 130.929,
+   "end": 133.029,
+   "dur": 2.1,
+   "listDur": 0,
+   "loc": "T-split",
+   "framing": "шаблон сплит два штампа",
+   "text": "No charges. No proof.",
+   "spoken": "No charges No proof",
+   "event": "слева папка, справа папка; на «charges» слева штамп «NO CHARGES»; на «proof» справа штамп «NO PROOF»",
+   "camera": "наезд → стоп → рывок на «charges» и «proof»",
+   "snap": 1.346,
+   "snapWord": "proof",
+   "ev": [
+    {
+     "p": 1,
+     "t": 0.22
+    },
+    {
+     "p": 2,
+     "t": 1.346
+    }
+   ]
+  },
+  {
+   "n": 61,
+   "ch": 1,
+   "chTitle": "Twelve Days",
+   "start": 133.029,
+   "end": 134.649,
+   "dur": 1.62,
+   "listDur": 0,
+   "loc": "L02-ceo-office",
+   "framing": "общий пустой кабинет",
+   "text": "Just a company with no boss.",
+   "spoken": "Just a company with no boss",
+   "event": "кресло медленно разворачивается к нам — пустое, кожанка на спинке; на «boss» гаснет настольная лампа",
+   "camera": "отъезд → стоп → рывок на «boss» + удары ×1",
+   "snap": 1.26,
+   "snapWord": "boss",
+   "beats": [
+    {
+     "t": 0.4,
+     "w": "company"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 1.26
+    }
+   ]
+  },
+  {
+   "n": 62,
+   "ch": 2,
+   "chTitle": "The Bets Only He Would Sign",
+   "start": 134.649,
+   "end": 137.489,
+   "dur": 2.84,
+   "listDur": 0,
+   "loc": "T-title",
+   "framing": "шаблон титр",
+   "text": "To see why that matters,",
+   "spoken": "To see why that matters",
+   "event": "засвет в белое → титр «2. THE BETS ONLY HE WOULD SIGN»; ручка ставит подпись под титром (к#31)",
+   "camera": "статично (стоп)"
+  },
+  {
+   "n": 63,
+   "ch": 2,
+   "chTitle": "The Bets Only He Would Sign",
+   "start": 137.489,
+   "end": 139.962,
+   "dur": 2.473,
+   "listDur": 0,
+   "loc": "T-year",
+   "framing": "шаблон календарь перемотка",
+   "text": "go back to April nineteen ninety-three.",
+   "spoken": "go back to April nineteen ninety-three",
+   "event": "листки летят назад «2026 … 2000 …»; на «ninety-three» встаёт «APRIL 1993»",
+   "camera": "статично (стоп)",
+   "ev": [
+    {
+     "p": 1,
+     "t": 1.196
+    }
+   ]
+  },
+  {
+   "n": 64,
+   "ch": 2,
+   "chTitle": "The Bets Only He Would Sign",
+   "start": 139.962,
+   "end": 142.262,
+   "dur": 2.3,
+   "listDur": 0,
+   "loc": "L07-dennys",
+   "framing": "общий кабинка Denny's 1993",
+   "text": "Three engineers, a booth at Denny's,",
+   "spoken": "Three engineers a booth at Denny's",
+   "event": "тёплый день; трое за столиком; на «Denny's» загорается неон «DENNY'S»; подпись «SAN JOSE · 1993» (к#32)",
+   "camera": "панорама вправо → стоп → рывок на «Denny's» + удары ×1",
+   "snap": 1.82,
+   "snapWord": "Denny's",
+   "beats": [
+    {
+     "t": 1.4,
+     "w": "booth"
+    }
+   ],
+   "ev": [
+    {
+     "p": 2,
+     "t": 1.82
+    }
+   ]
+  },
+  {
+   "n": 65,
+   "ch": 2,
+   "chTitle": "The Bets Only He Would Sign",
+   "start": 142.262,
+   "end": 144.85,
+   "dur": 2.588,
+   "listDur": 0,
+   "loc": "L07-dennys",
+   "framing": "сверху салфетка у кофе",
+   "text": "and a graphics chip company called Nvidia.",
+   "spoken": "and a graphics chip company called Nvidia",
+   "event": "на «chip» ручка рисует квадрат чипа; на «Nvidia» пишет под ним «NVIDIA» (к#33)",
+   "camera": "наезд → стоп → рывок на «chip» и «Nvidia» + удары ×1",
+   "snap": 1.06,
+   "snapWord": "company",
+   "snaps": [
+    {
+     "t": 1.76,
+     "w": "Nvidia"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.64
+    },
+    {
+     "p": 1,
+     "t": 1.76
+    }
+   ]
+  },
+  {
+   "n": 66,
+   "ch": 2,
+   "chTitle": "The Bets Only He Would Sign",
+   "start": 144.85,
+   "end": 147.443,
+   "dur": 2.593,
+   "listDur": 0,
+   "loc": "T-split",
+   "framing": "шаблон сплит кривые / треугольники",
+   "text": "Their first big chip was built the wrong way.",
+   "spoken": "Their first big chip was built the wrong way",
+   "event": "слева чип «CURVES»; на «wrong» справа встаёт стандарт «TRIANGLES», на левом — красный крест (к#34–37)",
+   "camera": "наезд → стоп → рывок на «wrong» + удары ×2",
+   "snap": 1.72,
+   "snapWord": "wrong",
+   "beats": [
+    {
+     "t": 1.3,
+     "w": "built"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 1.72
+    }
+   ]
+  },
+  {
+   "n": 67,
+   "ch": 2,
+   "chTitle": "The Bets Only He Would Sign",
+   "start": 147.443,
+   "end": 149.163,
+   "dur": 1.72,
+   "listDur": 0,
+   "loc": "L08-sega",
+   "framing": "общий офис Sega 1993",
+   "text": "Its biggest customer, Sega,",
+   "spoken": "Its biggest customer Sega",
+   "event": "на «Sega» загорается вывеска «SEGA»; подпись «TOKYO · 1993» (к#38)",
+   "camera": "наезд → стоп → рывок на «Sega»",
+   "snap": 1.12,
+   "snapWord": "Sega",
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.12
+    }
+   ]
+  },
+  {
+   "n": 68,
+   "ch": 2,
+   "chTitle": "The Bets Only He Would Sign",
+   "start": 149.163,
+   "end": 152.088,
+   "dur": 2.925,
+   "listDur": 0,
+   "loc": "L08-sega",
+   "framing": "вставка контракт на столе",
+   "text": "was paying for the next one built the same wrong …",
+   "spoken": "was paying for the next one built the same wrong way",
+   "event": "на «paying» штамп «NEXT CHIP — PAID»; на «wrong» поверх — красный крест «SAME DESIGN»",
+   "camera": "наезд → стоп → рывок на «paying» и «wrong» + удары ×2",
+   "snap": 1.44,
+   "snapWord": "built",
+   "snaps": [
+    {
+     "t": 2,
+     "w": "wrong"
+    }
+   ],
+   "beats": [
+    {
+     "t": 0.74,
+     "w": "next"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.1
+    },
+    {
+     "p": 1,
+     "t": 2
+    }
+   ]
+  },
+  {
+   "n": 69,
+   "ch": 2,
+   "chTitle": "The Bets Only He Would Sign",
+   "start": 152.088,
+   "end": 154.047,
+   "dur": 1.959,
+   "listDur": 0,
+   "loc": "T-map",
+   "framing": "шаблон карта США → Япония",
+   "text": "So Jensen flew to Japan.",
+   "spoken": "So Jensen flew to Japan",
+   "event": "дуга перелёта от Калифорнии; на «Japan» булавка «TOKYO» (к#39)",
+   "camera": "наезд → стоп → рывок на «Japan» + удары ×1",
+   "snap": 1.18,
+   "snapWord": "Japan",
+   "beats": [
+    {
+     "t": 0.46,
+     "w": "flew"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 1.18
+    }
+   ]
+  },
+  {
+   "n": 70,
+   "ch": 2,
+   "chTitle": "The Bets Only He Would Sign",
+   "start": 154.047,
+   "end": 155.787,
+   "dur": 1.74,
+   "listDur": 0,
+   "loc": "L08-sega",
+   "framing": "средний Дженсен у стола босса",
+   "text": "JENSEN: Our chip is a dead end.",
+   "spoken": "Our chip is a dead end",
+   "event": "на «dead» Дженсен кладёт чип на стол и отодвигает (к#40)",
+   "camera": "наезд → стоп → рывок на «dead» + удары ×1",
+   "snap": 0.86,
+   "snapWord": "dead",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.86
+    }
+   ]
+  },
+  {
+   "n": 71,
+   "ch": 2,
+   "chTitle": "The Bets Only He Would Sign",
+   "start": 155.787,
+   "end": 158.527,
+   "dur": 2.74,
+   "listDur": 0,
+   "loc": "L08-sega",
+   "framing": "вставка контракт",
+   "text": "Cancel our contract. Hire someone else.",
+   "spoken": "Cancel our contract Hire someone else",
+   "event": "на «Cancel» Дженсен сам рвёт контракт пополам; на «else» пододвигает чужую визитку (к#40)",
+   "camera": "наезд → стоп → рывок на «Cancel» и «else» + удары ×1",
+   "snap": 1.42,
+   "snapWord": "Hire",
+   "snaps": [
+    {
+     "t": 2,
+     "w": "else"
+    }
+   ],
+   "beats": [
+    {
+     "t": 0.58,
+     "w": "contract"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0
+    },
+    {
+     "p": 1,
+     "t": 2
+    }
+   ]
+  },
+  {
+   "n": 72,
+   "ch": 2,
+   "chTitle": "The Bets Only He Would Sign",
+   "start": 158.527,
+   "end": 160.899,
+   "dur": 2.372,
+   "listDur": 0,
+   "loc": "L08-sega",
+   "framing": "крупно босс Sega",
+   "text": "SEGA: You flew here to fire yourself?",
+   "spoken": "You flew here to fire yourself",
+   "event": "на «yourself» босс снимает очки; подпись «SEGA EXECUTIVE» (к#40)",
+   "camera": "наезд → стоп → рывок на «yourself» + удары ×1",
+   "snap": 1.28,
+   "snapWord": "yourself",
+   "beats": [
+    {
+     "t": 0.4,
+     "w": "here"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.28
+    }
+   ]
+  },
+  {
+   "n": 73,
+   "ch": 2,
+   "chTitle": "The Bets Only He Would Sign",
+   "start": 160.899,
+   "end": 164.531,
+   "dur": 3.632,
+   "listDur": 0,
+   "loc": "L08-sega",
+   "framing": "средний оба над столом",
+   "text": "JENSEN: Yes. And turn your last payment into a …",
+   "spoken": "Yes And turn your last payment into a stake in Nvidia",
+   "event": "на «payment» расписка «OWED» на столе переворачивается — «SHARES IN NVIDIA» (к#40)",
+   "camera": "наезд → стоп → рывок на «payment» + удары ×2",
+   "snap": 1.52,
+   "snapWord": "payment",
+   "beats": [
+    {
+     "t": 0.86,
+     "w": "turn"
+    },
+    {
+     "t": 2.9,
+     "w": "Nvidia"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.52
+    }
+   ]
+  },
+  {
+   "n": 74,
+   "ch": 2,
+   "chTitle": "The Bets Only He Would Sign",
+   "start": 164.531,
+   "end": 166.055,
+   "dur": 1.524,
+   "listDur": 0,
+   "loc": "T-card",
+   "framing": "шаблон карточка",
+   "text": "Sega said yes.",
+   "spoken": "Sega said yes",
+   "event": "карточка «Sega said yes.» (к#41)",
+   "camera": "статично (стоп)"
+  },
+  {
+   "n": 75,
+   "ch": 2,
+   "chTitle": "The Bets Only He Would Sign",
+   "start": 166.055,
+   "end": 167.395,
+   "dur": 1.34,
+   "listDur": 0,
+   "loc": "T-number",
+   "framing": "шаблон цифра",
+   "text": "Five million dollars,",
+   "spoken": "Five million dollars",
+   "event": "цифра досчитывает к «$5 MILLION» на «million»; под ней спасательный круг (к#42–43)",
+   "camera": "наезд → стоп → рывок на «million»",
+   "snap": 0.6,
+   "snapWord": "dollars",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.34
+    }
+   ]
+  },
+  {
+   "n": 76,
+   "ch": 2,
+   "chTitle": "The Bets Only He Would Sign",
+   "start": 167.395,
+   "end": 169.219,
+   "dur": 1.824,
+   "listDur": 0,
+   "loc": "L09-nvidia-90s",
+   "framing": "общий офис 90-х ночью",
+   "text": "and it kept Nvidia alive.",
+   "spoken": "and it kept Nvidia alive",
+   "event": "на «alive» лампы в тёмном офисе загораются одна за другой (к#43)",
+   "camera": "панорама влево → стоп → рывок на «alive» + удары ×1",
+   "snap": 0.82,
+   "snapWord": "alive",
+   "beats": [
+    {
+     "t": 0.38,
+     "w": "kept"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.82
+    }
+   ]
+  },
+  {
+   "n": 77,
+   "ch": 2,
+   "chTitle": "The Bets Only He Would Sign",
+   "start": 169.219,
+   "end": 172.504,
+   "dur": 3.285,
+   "listDur": 0,
+   "loc": "L09-nvidia-90s",
+   "framing": "средний инженер у стола (вип-пан)",
+   "text": "ENGINEER: How long have we got? JENSEN: Thirty …",
+   "spoken": "How long have we got Thirty days Same as always",
+   "event": "инженер с кружкой → вип-пан со смазом: на «Thirty» Дженсен стучит по календарю «30 DAYS LEFT» (к#45–46)",
+   "camera": "стоп → вип-пан со смазом на JENSEN",
+   "whip": {
+    "t": 1.111,
+    "from": "ENGINEER",
+    "to": "JENSEN"
+   },
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.111
+    }
+   ]
+  },
+  {
+   "n": 78,
+   "ch": 2,
+   "chTitle": "The Bets Only He Would Sign",
+   "start": 172.504,
+   "end": 174.164,
+   "dur": 1.66,
+   "listDur": 0,
+   "loc": "T-year",
+   "framing": "шаблон календарь",
+   "text": "In two thousand six,",
+   "spoken": "In two thousand six",
+   "event": "на «six» листок «2006» падает на гвоздь",
+   "camera": "статично (стоп)",
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.027
+    }
+   ]
+  },
+  {
+   "n": 79,
+   "ch": 2,
+   "chTitle": "The Bets Only He Would Sign",
+   "start": 174.164,
+   "end": 178.013,
+   "dur": 3.849,
+   "listDur": 0,
+   "loc": "L09-nvidia-90s",
+   "framing": "общий лаборатория 2006",
+   "text": "he spent a fortune on something gamers would never …",
+   "spoken": "he spent a fortune on something gamers would never see CUDA",
+   "event": "на «fortune» в коробку «CUDA» сыплются деньги из тачки; на «never» за окном проходят геймеры, не глядя (к#49)",
+   "camera": "панорама вправо → стоп → рывок на «fortune» + удары ×2",
+   "snap": 1.8,
+   "snapWord": "would",
+   "beats": [
+    {
+     "t": 1.1,
+     "w": "something"
+    },
+    {
+     "t": 3.144,
+     "w": "CUDA"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.48
+    },
+    {
+     "p": 1,
+     "t": 2.12
+    }
+   ]
+  },
+  {
+   "n": 80,
+   "ch": 2,
+   "chTitle": "The Bets Only He Would Sign",
+   "start": 178.013,
+   "end": 180.893,
+   "dur": 2.88,
+   "listDur": 0,
+   "loc": "L09-nvidia-90s",
+   "framing": "средний финдиректор у графика",
+   "text": "CFO: Three years. Still flat.",
+   "spoken": "Three years Still flat",
+   "event": "на «flat» указка ведёт по плоской линии «CUDA REVENUE»; подпись «3 YEARS» (к#54)",
+   "camera": "наезд → стоп → рывок на «flat» + удары ×1",
+   "snap": 1.82,
+   "snapWord": "flat",
+   "beats": [
+    {
+     "t": 0.36,
+     "w": "years"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.82
+    }
+   ]
+  },
+  {
+   "n": 81,
+   "ch": 2,
+   "chTitle": "The Bets Only He Would Sign",
+   "start": 180.893,
+   "end": 182.286,
+   "dur": 1.393,
+   "listDur": 0,
+   "loc": "T-chart",
+   "framing": "шаблон стена прибыли",
+   "text": "It's eating our margins.",
+   "spoken": "It's eating our margins",
+   "event": "зелёная стена прибыли; на «eating» из неё выкусывается кусок с надписью «CUDA» (к#52)",
+   "camera": "наезд → стоп → рывок на «eating»",
+   "snap": 0.25,
+   "snapWord": "eating",
+   "ev": [
+    {
+     "p": 1,
+     "t": 0.1
+    }
+   ]
+  },
+  {
+   "n": 82,
+   "ch": 2,
+   "chTitle": "The Bets Only He Would Sign",
+   "start": 182.286,
+   "end": 184.206,
+   "dur": 1.92,
+   "listDur": 0,
+   "loc": "L09-nvidia-90s",
+   "framing": "крупно Дженсен",
+   "text": "JENSEN: Then leave it out of the forecast.",
+   "spoken": "Then leave it out of the forecast",
+   "event": "на «forecast» Дженсен вырывает лист «FORECAST» из папки финдиректора (к#56)",
+   "camera": "наезд → стоп → рывок на «forecast» + удары ×1",
+   "snap": 1,
+   "snapWord": "forecast",
+   "ev": [
+    {
+     "p": 0,
+     "t": 1
+    }
+   ]
+  },
+  {
+   "n": 83,
+   "ch": 2,
+   "chTitle": "The Bets Only He Would Sign",
+   "start": 184.206,
+   "end": 185.636,
+   "dur": 1.43,
+   "listDur": 0,
+   "loc": "L09-nvidia-90s",
+   "framing": "вставка коробка CUDA",
+   "text": "Keep it in the company.",
+   "spoken": "Keep it in the company",
+   "event": "на «company» Дженсен кладёт лист в коробку CUDA и закрывает крышку (к#56)",
+   "camera": "наезд → стоп → рывок на «company» + удары ×1",
+   "snap": 0.68,
+   "snapWord": "company",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.68
+    }
+   ]
+  },
+  {
+   "n": 84,
+   "ch": 2,
+   "chTitle": "The Bets Only He Would Sign",
+   "start": 185.636,
+   "end": 187.576,
+   "dur": 1.94,
+   "listDur": 0,
+   "loc": "L10-toronto",
+   "framing": "общий зал конкурса",
+   "text": "In twenty twelve, a team in Toronto",
+   "spoken": "In twenty twelve a team in Toronto",
+   "event": "на «Toronto» подпись «TORONTO · 2012»; на экране «CAT? DOG?» (к#57)",
+   "camera": "наезд → стоп → рывок на «Toronto» + удары ×1",
+   "snap": 1.72,
+   "snapWord": "Toronto",
+   "beats": [
+    {
+     "t": 0.44,
+     "w": "twelve"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.72
+    }
+   ]
+  },
+  {
+   "n": 85,
+   "ch": 2,
+   "chTitle": "The Bets Only He Would Sign",
+   "start": 187.576,
+   "end": 189.756,
+   "dur": 2.18,
+   "listDur": 0,
+   "loc": "T-chart",
+   "framing": "шаблон гонка столбиков",
+   "text": "won an image contest by a mile",
+   "spoken": "won an image contest by a mile",
+   "event": "столбики команд; на «mile» один столбик улетает вверх «WINNER» (к#57)",
+   "camera": "наезд → стоп → рывок на «mile» + удары ×1",
+   "snap": 1.88,
+   "snapWord": "mile",
+   "beats": [
+    {
+     "t": 0.94,
+     "w": "contest"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 1.88
+    }
+   ]
+  },
+  {
+   "n": 86,
+   "ch": 2,
+   "chTitle": "The Bets Only He Would Sign",
+   "start": 189.756,
+   "end": 192.31,
+   "dur": 2.554,
+   "listDur": 0,
+   "loc": "L10-toronto",
+   "framing": "вставка две видеокарты на подиуме",
+   "text": "on two Nvidia gaming cards.",
+   "spoken": "on two Nvidia gaming cards",
+   "event": "на «two» две игровые видеокарты на подиуме; на «cards» на них ложится медаль «1» (к#58)",
+   "camera": "наезд → стоп → рывок на «two» и «cards» + удары ×1",
+   "snap": 1.06,
+   "snapWord": "gaming",
+   "snaps": [
+    {
+     "t": 1.7,
+     "w": "cards"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.52
+    },
+    {
+     "p": 1,
+     "t": 1.7
+    }
+   ]
+  },
+  {
+   "n": 87,
+   "ch": 2,
+   "chTitle": "The Bets Only He Would Sign",
+   "start": 192.31,
+   "end": 194.715,
+   "dur": 2.405,
+   "listDur": 0,
+   "loc": "T-map",
+   "framing": "шаблон карта мира",
+   "text": "Every AI lab on Earth noticed.",
+   "spoken": "Every AI lab on Earth noticed",
+   "event": "на «Every» точки лабораторий загораются по всему миру; нити тянутся к Санта-Кларе (к#59)",
+   "camera": "наезд → стоп → рывок на «Every» + удары ×1",
+   "snap": 1.12,
+   "snapWord": "Earth",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0
+    }
+   ]
+  },
+  {
+   "n": 88,
+   "ch": 2,
+   "chTitle": "The Bets Only He Would Sign",
+   "start": 194.715,
+   "end": 197.115,
+   "dur": 2.4,
+   "listDur": 0,
+   "loc": "3D-dc",
+   "framing": "3D ряды стоек",
+   "text": "Today, analysts say roughly eight",
+   "spoken": "Today analysts say roughly eight",
+   "event": "проезд вдоль стоек; на «eight» загораются зелёным восемь рядов из десяти (к#61)",
+   "camera": "проезд → стоп → рывок на «eight»",
+   "snap": 2.04,
+   "snapWord": "eight",
+   "ev": [
+    {
+     "p": 1,
+     "t": 2.04
+    }
+   ]
+  },
+  {
+   "n": 89,
+   "ch": 2,
+   "chTitle": "The Bets Only He Would Sign",
+   "start": 197.115,
+   "end": 200.008,
+   "dur": 2.893,
+   "listDur": 0,
+   "loc": "T-number",
+   "framing": "шаблон доля",
+   "text": "of every ten AI chips are Nvidia's.",
+   "spoken": "of every ten AI chips are Nvidia's",
+   "event": "на «ten» встаёт «~8 IN 10»; подпись «AI CHIPS · ANALYST ESTIMATES» (к#61)",
+   "camera": "наезд → стоп → рывок на «ten» + удары ×1",
+   "snap": 1.2,
+   "snapWord": "chips",
+   "beats": [
+    {
+     "t": 1.96,
+     "w": "Nvidia's"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.62
+    }
+   ]
+  },
+  {
+   "n": 90,
+   "ch": 2,
+   "chTitle": "The Bets Only He Would Sign",
+   "start": 200.008,
+   "end": 201.768,
+   "dur": 1.76,
+   "listDur": 0,
+   "loc": "L09-nvidia-90s",
+   "framing": "вставка коробка в паутине",
+   "text": "Every year CUDA lost money,",
+   "spoken": "Every year CUDA lost money",
+   "event": "на «money» из щели коробки CUDA сыплются монеты (к#63)",
+   "camera": "наезд → стоп → рывок на «money» + удары ×1",
+   "snap": 1.06,
+   "snapWord": "money",
+   "beats": [
+    {
+     "t": 0.46,
+     "w": "CUDA"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.06
+    }
+   ]
+  },
+  {
+   "n": 91,
+   "ch": 2,
+   "chTitle": "The Bets Only He Would Sign",
+   "start": 201.768,
+   "end": 203.758,
+   "dur": 1.99,
+   "listDur": 0,
+   "loc": "L09-nvidia-90s",
+   "framing": "средний финдиректор с ножницами",
+   "text": "cutting it was the sensible call.",
+   "spoken": "cutting it was the sensible call",
+   "event": "на «sensible» финдиректор подносит ножницы к ленте «CUDA» (к#63)",
+   "camera": "наезд → стоп → рывок на «sensible» + удары ×1",
+   "snap": 0.76,
+   "snapWord": "sensible",
+   "beats": [
+    {
+     "t": 1.14,
+     "w": "call"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.76
+    }
+   ]
+  },
+  {
+   "n": 92,
+   "ch": 2,
+   "chTitle": "The Bets Only He Would Sign",
+   "start": 203.758,
+   "end": 205.558,
+   "dur": 1.8,
+   "listDur": 0,
+   "loc": "L09-nvidia-90s",
+   "framing": "крупно Дженсен",
+   "text": "Only one man wouldn't make it.",
+   "spoken": "Only one man wouldn't make it",
+   "event": "на «wouldn't» ладонь Дженсена накрывает ножницы и отводит их (к#63)",
+   "camera": "наезд → стоп → рывок на «wouldn't» + удары ×1",
+   "snap": 0.8,
+   "snapWord": "wouldn't",
+   "beats": [
+    {
+     "t": 1.32,
+     "w": "make"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.8
+    }
+   ]
+  },
+  {
+   "n": 93,
+   "ch": 3,
+   "chTitle": "Built Around One Man",
+   "start": 205.558,
+   "end": 207.825,
+   "dur": 2.267,
+   "listDur": 0,
+   "loc": "T-title",
+   "framing": "шаблон титр",
+   "text": "Most big companies are",
+   "spoken": "Most big companies are",
+   "event": "засвет в белое → титр «3. BUILT AROUND ONE MAN» (к#67)",
+   "camera": "статично (стоп)"
+  },
+  {
+   "n": 94,
+   "ch": 3,
+   "chTitle": "Built Around One Man",
+   "start": 207.825,
+   "end": 209.389,
+   "dur": 1.564,
+   "listDur": 0,
+   "loc": "T-split",
+   "framing": "шаблон сплит башня",
+   "text": "built like an office tower.",
+   "spoken": "built like an office tower",
+   "event": "слева на «tower» вырастает офисная башня — оргсхема этажами «CEO · COO · VP · …» (к#71)",
+   "camera": "наезд → стоп → рывок на «tower» + удары ×1",
+   "snap": 0.8,
+   "snapWord": "tower",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.8
+    }
+   ]
+  },
+  {
+   "n": 95,
+   "ch": 3,
+   "chTitle": "Built Around One Man",
+   "start": 209.389,
+   "end": 211.802,
+   "dur": 2.413,
+   "listDur": 0,
+   "loc": "T-wheel",
+   "framing": "шаблон колесо",
+   "text": "Nvidia was built like a bicycle wheel.",
+   "spoken": "Nvidia was built like a bicycle wheel",
+   "event": "на «wheel» вместо башни встаёт колесо: в центре «JENSEN», спицы к ободу (к#71)",
+   "camera": "наезд → стоп → рывок на «wheel» + удары ×1",
+   "snap": 1.6,
+   "snapWord": "wheel",
+   "beats": [
+    {
+     "t": 1.2,
+     "w": "bicycle"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.6
+    }
+   ]
+  },
+  {
+   "n": 96,
+   "ch": 3,
+   "chTitle": "Built Around One Man",
+   "start": 211.802,
+   "end": 214.694,
+   "dur": 2.892,
+   "listDur": 0,
+   "loc": "T-wheel",
+   "framing": "шаблон колесо сверху",
+   "text": "About sixty people reported straight to Jensen.",
+   "spoken": "About sixty people reported straight to Jensen",
+   "event": "на «sixty» по ободу загораются фигурки, счётчик «60»; на «straight» все спицы вспыхивают к центру (к#73)",
+   "camera": "панорама влево → рывок на «sixty» + удары ×1",
+   "snap": 1.36,
+   "snapWord": "straight",
+   "beats": [
+    {
+     "t": 2.08,
+     "w": "Jensen"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.2
+    },
+    {
+     "p": 1,
+     "t": 1.36
+    }
+   ]
+  },
+  {
+   "n": 97,
+   "ch": 3,
+   "chTitle": "Built Around One Man",
+   "start": 214.694,
+   "end": 217.935,
+   "dur": 3.241,
+   "listDur": 0,
+   "loc": "3D-hq",
+   "framing": "3D коридор штаба",
+   "text": "No chief operating officer. No number two.",
+   "spoken": "No chief operating officer No number two",
+   "event": "проезд мимо дверей; на «officer» табличка «COO» падает — кабинет пуст; на «two» дверь «No. 2» открывается в пустоту (к#71, к#80)",
+   "camera": "проезд → стоп → рывок на «officer» и «two»",
+   "snap": 1.02,
+   "snapWord": "officer",
+   "snaps": [
+    {
+     "t": 2.575,
+     "w": "two"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 1.02
+    },
+    {
+     "p": 2,
+     "t": 2.575
+    }
+   ]
+  },
+  {
+   "n": 98,
+   "ch": 3,
+   "chTitle": "Built Around One Man",
+   "start": 217.935,
+   "end": 222.329,
+   "dur": 4.394,
+   "listDur": 0,
+   "loc": "T-wheel",
+   "framing": "шаблон колесо — решения",
+   "text": "EXEC: Who needs a decision? JENSEN: Me. Yes. Yes. …",
+   "spoken": "Who needs a decision Me Yes Yes No Yes Next",
+   "event": "на «decision» с обода поднимаются руки; на «Yes» по спицам вылетают таблички «YES»; на «No» — «NO»; на «Next» колесо проворачивается (к#74–75)",
+   "camera": "наезд → стоп → рывок на «decision» и «Yes» + удары ×2",
+   "snap": 3.734,
+   "snapWord": "Next",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.46
+    },
+    {
+     "p": 1,
+     "t": 1.614
+    },
+    {
+     "p": 2,
+     "t": 2.374
+    },
+    {
+     "p": 3,
+     "t": 3.734
+    }
+   ]
+  },
+  {
+   "n": 99,
+   "ch": 3,
+   "chTitle": "Built Around One Man",
+   "start": 222.329,
+   "end": 224.239,
+   "dur": 1.91,
+   "listDur": 0,
+   "loc": "L02-ceo-office",
+   "framing": "вставка календарь встреч",
+   "text": "He didn't even hold one-on-ones.",
+   "spoken": "He didn't even hold one-on-ones",
+   "event": "на «one-on-ones» в пустом календаре зачёркивается «1:1» (к#71)",
+   "camera": "наезд → стоп → рывок на «one-on-ones» + удары ×1",
+   "snap": 0.68,
+   "snapWord": "one-on-ones",
+   "beats": [
+    {
+     "t": 0.28,
+     "w": "even"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.68
+    }
+   ]
+  },
+  {
+   "n": 100,
+   "ch": 3,
+   "chTitle": "Built Around One Man",
+   "start": 224.239,
+   "end": 228.744,
+   "dur": 4.505,
+   "listDur": 0,
+   "loc": "L23-podcast",
+   "framing": "общий подкаст-студия",
+   "text": "In his words: \"I don't have one-on-ones with them …",
+   "spoken": "In his words I don't have one-on-ones with them because it's impossible",
+   "event": "Дженсен у микрофона, горит «ON AIR»; на «impossible» над ним плашка «\"…BECAUSE IT'S IMPOSSIBLE.\"»; подпись «LEX FRIDMAN PODCAST · MARCH 2026» (к#72)",
+   "camera": "панорама вправо → стоп → рывок на «impossible» + удары ×2",
+   "snap": 3.6,
+   "snapWord": "impossible",
+   "beats": [
+    {
+     "t": 0.26,
+     "w": "words"
+    },
+    {
+     "t": 1.72,
+     "w": "one-on-ones"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 3.6
+    }
+   ]
+  },
+  {
+   "n": 101,
+   "ch": 3,
+   "chTitle": "Built Around One Man",
+   "start": 228.744,
+   "end": 231.605,
+   "dur": 2.861,
+   "listDur": 0,
+   "loc": "L02-ceo-office",
+   "framing": "сверху стол со стопками",
+   "text": "He personally reviewed the pay of every employee.",
+   "spoken": "He personally reviewed the pay of every employee",
+   "event": "на «pay» стопка листов «PAY REVIEW» растёт до края кадра; на «every» Дженсен ставит галочку (к#73)",
+   "camera": "наезд → стоп → рывок на «pay» и «every» + удары ×1",
+   "snap": 1.22,
+   "snapWord": "pay",
+   "beats": [
+    {
+     "t": 0.44,
+     "w": "reviewed"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.22
+    },
+    {
+     "p": 1,
+     "t": 1.62
+    }
+   ]
+  },
+  {
+   "n": 102,
+   "ch": 3,
+   "chTitle": "Built Around One Man",
+   "start": 231.605,
+   "end": 233.255,
+   "dur": 1.65,
+   "listDur": 0,
+   "loc": "T-wheel",
+   "framing": "шаблон колесо катится",
+   "text": "It made Nvidia fast.",
+   "spoken": "It made Nvidia fast",
+   "event": "на «fast» колесо срывается с места и катится, из-под обода искры (к#76–77)",
+   "camera": "наезд → стоп → рывок на «fast»",
+   "snap": 0.62,
+   "snapWord": "fast",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.62
+    }
+   ]
+  },
+  {
+   "n": 103,
+   "ch": 3,
+   "chTitle": "Built Around One Man",
+   "start": 233.255,
+   "end": 236.335,
+   "dur": 3.08,
+   "listDur": 0,
+   "loc": "T-doc",
+   "framing": "шаблон заметка Bloomberg",
+   "text": "As Jensen told Bloomberg, \"My management style",
+   "spoken": "As Jensen told Bloomberg My management style",
+   "event": "заметка «BLOOMBERG»; на «management» подсвечивается «\"MY MANAGEMENT STYLE…\"» (к#77)",
+   "camera": "наезд → стоп → рывок на «management» + удары ×1",
+   "snap": 2.16,
+   "snapWord": "management",
+   "beats": [
+    {
+     "t": 0.82,
+     "w": "Bloomberg"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 2.16
+    }
+   ]
+  },
+  {
+   "n": 104,
+   "ch": 3,
+   "chTitle": "Built Around One Man",
+   "start": 236.335,
+   "end": 239.302,
+   "dur": 2.967,
+   "listDur": 0,
+   "loc": "T-chart",
+   "framing": "шаблон линия роста",
+   "text": "is what made it possible for the company to grow.\"",
+   "spoken": "is what made it possible for the company to grow",
+   "event": "линия выручки Nvidia; на «grow» она взмывает вверх «MADE IT POSSIBLE…» (к#77)",
+   "camera": "наезд → стоп → рывок на «grow» + удары ×2",
+   "snap": 2.28,
+   "snapWord": "grow",
+   "beats": [
+    {
+     "t": 0.98,
+     "w": "possible"
+    },
+    {
+     "t": 1.72,
+     "w": "company"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 2.28
+    }
+   ]
+  },
+  {
+   "n": 105,
+   "ch": 3,
+   "chTitle": "Built Around One Man",
+   "start": 239.302,
+   "end": 241.607,
+   "dur": 2.305,
+   "listDur": 0,
+   "loc": "L02-ceo-office",
+   "framing": "вставка ящик стола",
+   "text": "It also meant there was no plan B.",
+   "spoken": "It also meant there was no plan B",
+   "event": "на «plan» ящик выдвигается — пусто, на дне табличка «PLAN B» (к#78, к#175)",
+   "camera": "наезд → стоп → рывок на «plan» + удары ×1",
+   "snap": 1.3,
+   "snapWord": "plan",
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.3
+    }
+   ]
+  },
+  {
+   "n": 106,
+   "ch": 3,
+   "chTitle": "Built Around One Man",
+   "start": 241.607,
+   "end": 243.657,
+   "dur": 2.05,
+   "listDur": 0,
+   "loc": "L01-boardroom",
+   "framing": "средний двое у стола (вип-пан)",
+   "text": "EXEC: So who's number two? AIDE: There isn't one.",
+   "spoken": "So who's number two There isn't one",
+   "event": "на «two» руководитель показывает на кресло «No. 2» → вип-пан со смазом: на «one» помощник поднимает табличку — под ней пусто (к#79–81)",
+   "camera": "стоп → вип-пан со смазом на AIDE",
+   "whip": {
+    "t": 1.002,
+    "from": "EXEC",
+    "to": "AIDE"
+   },
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.48
+    }
+   ]
+  },
+  {
+   "n": 107,
+   "ch": 3,
+   "chTitle": "Built Around One Man",
+   "start": 243.657,
+   "end": 246.915,
+   "dur": 3.258,
+   "listDur": 0,
+   "loc": "T-wheel",
+   "framing": "шаблон колесо — хаб",
+   "text": "And the hub held more than people. It held the …",
+   "spoken": "And the hub held more than people It held the customers",
+   "event": "на «hub» к центру колеса тянутся нити; на «customers» по нитям к центру едут ящики (к#82)",
+   "camera": "наезд → стоп → рывок на «hub» и «customers» + удары ×2",
+   "snap": 2.01,
+   "snapWord": "held",
+   "beats": [
+    {
+     "t": 1.14,
+     "w": "people"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.18
+    },
+    {
+     "p": 1,
+     "t": 2.37
+    }
+   ]
+  },
+  {
+   "n": 108,
+   "ch": 3,
+   "chTitle": "Built Around One Man",
+   "start": 246.915,
+   "end": 249.775,
+   "dur": 2.86,
+   "listDur": 0,
+   "loc": "T-board",
+   "framing": "шаблон доска три покупателя",
+   "text": "In the first half of this year, just three direct …",
+   "spoken": "In the first half of this year just three direct buyers",
+   "event": "на «three» прикалываются три силуэта «DIRECT BUYER A», «DIRECT BUYER B», «DIRECT BUYER C» (к#83)",
+   "camera": "наезд → стоп → рывок на «three» + удары ×2",
+   "snap": 1.94,
+   "snapWord": "three",
+   "beats": [
+    {
+     "t": 0.44,
+     "w": "half"
+    },
+    {
+     "t": 2.52,
+     "w": "buyers"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.94
+    }
+   ]
+  },
+  {
+   "n": 109,
+   "ch": 3,
+   "chTitle": "Built Around One Man",
+   "start": 249.775,
+   "end": 253.323,
+   "dur": 3.548,
+   "listDur": 0,
+   "loc": "T-number",
+   "framing": "шаблон монета",
+   "text": "brought in forty-four cents of every dollar Nvidia …",
+   "spoken": "brought in forty-four cents of every dollar Nvidia made",
+   "event": "монета досчитывает к «44¢ OF EVERY $1» на «forty-four»; подпись «H1 2026 · 10-Q» (к#84)",
+   "camera": "наезд → стоп → рывок на «forty-four» + удары ×2",
+   "snap": 1.94,
+   "snapWord": "every",
+   "beats": [
+    {
+     "t": 1.04,
+     "w": "cents"
+    },
+    {
+     "t": 2.42,
+     "w": "Nvidia"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.66
+    }
+   ]
+  },
+  {
+   "n": 110,
+   "ch": 3,
+   "chTitle": "Built Around One Man",
+   "start": 253.323,
+   "end": 255.167,
+   "dur": 1.844,
+   "listDur": 0,
+   "loc": "L01-boardroom",
+   "framing": "крупно руководитель (вип-пан)",
+   "text": "EXEC: And who did they deal with? AIDE: Guess.",
+   "spoken": "And who did they deal with Guess",
+   "event": "руководитель разводит руками → вип-пан со смазом: на «Guess» помощник кивает на портрет Дженсена на стене (к#85)",
+   "camera": "стоп → вип-пан со смазом на AIDE",
+   "whip": {
+    "t": 1.143,
+    "from": "EXEC",
+    "to": "AIDE"
+   },
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.143
+    }
+   ]
+  },
+  {
+   "n": 111,
+   "ch": 3,
+   "chTitle": "Built Around One Man",
+   "start": 255.167,
+   "end": 257.347,
+   "dur": 2.18,
+   "listDur": 0,
+   "loc": "L11-trading",
+   "framing": "средний инвестор у мониторов",
+   "text": "One investor put it this way:",
+   "spoken": "One investor put it this way",
+   "event": "на «investor» подпись «THOMAS FERGUSON — INVESTOR, BLUE BEAR (VIA BLOOMBERG)» (к#86)",
+   "camera": "наезд → стоп → рывок на «investor» + удары ×1",
+   "snap": 0.96,
+   "snapWord": "this",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.14
+    }
+   ]
+  },
+  {
+   "n": 112,
+   "ch": 3,
+   "chTitle": "Built Around One Man",
+   "start": 257.347,
+   "end": 261.98,
+   "dur": 4.633,
+   "listDur": 0,
+   "loc": "T-arch",
+   "framing": "шаблон арка",
+   "text": "\"I don't know if there's ever been such a key man …",
+   "spoken": "I don't know if there's ever been such a key man holding so much of this industry up",
+   "event": "каменная арка над городом; на «key» в замковом камне загорается фигурка «JENSEN»; на «up» арка вздрагивает, сыплется пыль (к#87)",
+   "camera": "наезд → стоп → рывок на «key» и «up» + удары ×2",
+   "snap": 1.68,
+   "snapWord": "key",
+   "snaps": [
+    {
+     "t": 4,
+     "w": "up"
+    }
+   ],
+   "beats": [
+    {
+     "t": 0.62,
+     "w": "there's"
+    },
+    {
+     "t": 3.52,
+     "w": "industry"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 1.68
+    },
+    {
+     "p": 2,
+     "t": 4
+    }
+   ]
+  },
+  {
+   "n": 113,
+   "ch": 3,
+   "chTitle": "Built Around One Man",
+   "start": 261.98,
+   "end": 266.18,
+   "dur": 4.2,
+   "listDur": 0,
+   "loc": "L01-boardroom",
+   "framing": "общий стол совета",
+   "text": "For thirty-three years, a company worth trillions …",
+   "spoken": "For thirty-three years a company worth trillions had no board chair",
+   "event": "во главе стола кресло в паутине, табличка «CHAIR OF THE BOARD: —»; на «thirty-three» подпись «33 YEARS»; на «chair» паук перебегает по табличке (к#177)",
+   "camera": "панорама вправо → стоп → рывок на «chair» + удары ×2",
+   "snap": 3.42,
+   "snapWord": "chair",
+   "beats": [
+    {
+     "t": 1.6,
+     "w": "company"
+    },
+    {
+     "t": 2.2,
+     "w": "trillions"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 0.1
+    },
+    {
+     "p": 2,
+     "t": 3.42
+    }
+   ]
+  },
+  {
+   "n": 114,
+   "ch": 3,
+   "chTitle": "Built Around One Man",
+   "start": 266.18,
+   "end": 268.408,
+   "dur": 2.228,
+   "listDur": 0,
+   "loc": "T-wheel",
+   "framing": "шаблон колесо — копилки",
+   "text": "And this wheel holds more than chips.",
+   "spoken": "And this wheel holds more than chips",
+   "event": "на «chips» на спицах повисают копилки «401(k)» (к#88)",
+   "camera": "наезд → стоп → рывок на «chips» + удары ×1",
+   "snap": 1.46,
+   "snapWord": "chips",
+   "beats": [
+    {
+     "t": 0.26,
+     "w": "wheel"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.46
+    }
+   ]
+  },
+  {
+   "n": 115,
+   "ch": 3,
+   "chTitle": "Built Around One Man",
+   "start": 268.408,
+   "end": 271.957,
+   "dur": 3.549,
+   "listDur": 0,
+   "loc": "L12-kitchen",
+   "framing": "средний зритель на кухне",
+   "text": "VIEWER: I don't own Nvidia. Got an S&P 500 fund?",
+   "spoken": "I don't own Nvidia Got an S&P 500 fund",
+   "event": "зритель с кружкой; на «own» машет рукой; на «fund» на холодильник магнитом прикалывается выписка «S&P 500 FUND» (к#89–91)",
+   "camera": "наезд → стоп → рывок на «own» и «fund» + удары ×2",
+   "snap": 2.879,
+   "snapWord": "fund",
+   "beats": [
+    {
+     "t": 2.279,
+     "w": "500"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 0.28
+    },
+    {
+     "p": 2,
+     "t": 2.879
+    }
+   ]
+  },
+  {
+   "n": 116,
+   "ch": 3,
+   "chTitle": "Built Around One Man",
+   "start": 271.957,
+   "end": 274.301,
+   "dur": 2.344,
+   "listDur": 0,
+   "loc": "L12-kitchen",
+   "framing": "крупно зритель",
+   "text": "VIEWER: Yes. Then you own Nvidia.",
+   "spoken": "Yes Then you own Nvidia",
+   "event": "на «Yes» кивает; на «own» в выписке на холодильнике загорается строка «NVIDIA» (к#92)",
+   "camera": "наезд → стоп → рывок на «Yes» и «own» + удары ×1",
+   "snap": 1.37,
+   "snapWord": "Nvidia",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0
+    },
+    {
+     "p": 1,
+     "t": 1.15
+    }
+   ]
+  },
+  {
+   "n": 117,
+   "ch": 3,
+   "chTitle": "Built Around One Man",
+   "start": 274.301,
+   "end": 277.341,
+   "dur": 3.04,
+   "listDur": 0,
+   "loc": "T-number",
+   "framing": "шаблон цифра",
+   "text": "Put ten thousand dollars in an S&P 500 fund,",
+   "spoken": "Put ten thousand dollars in an S&P 500 fund",
+   "event": "цифра досчитывает к «$10,000» на «thousand»; подпись «S&P 500 FUND» (к#94)",
+   "camera": "наезд → стоп → рывок на «thousand» + удары ×2",
+   "snap": 2.48,
+   "snapWord": "fund",
+   "beats": [
+    {
+     "t": 1.98,
+     "w": "500"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.237
+    }
+   ]
+  },
+  {
+   "n": 118,
+   "ch": 3,
+   "chTitle": "Built Around One Man",
+   "start": 277.341,
+   "end": 280.009,
+   "dur": 2.668,
+   "listDur": 0,
+   "loc": "T-scale",
+   "framing": "шаблон весы",
+   "text": "and several hundred of it is Nvidia.",
+   "spoken": "and several hundred of it is Nvidia",
+   "event": "на левой чаше «499 OTHERS»; на «Nvidia» на правую падает «NVIDIA: SEVERAL HUNDRED» (к#94–95)",
+   "camera": "наезд → стоп → рывок на «Nvidia» + удары ×1",
+   "snap": 1.84,
+   "snapWord": "Nvidia",
+   "beats": [
+    {
+     "t": 0.52,
+     "w": "several"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 1.84
+    }
+   ]
+  },
+  {
+   "n": 119,
+   "ch": 3,
+   "chTitle": "Built Around One Man",
+   "start": 280.009,
+   "end": 282.455,
+   "dur": 2.446,
+   "listDur": 0,
+   "loc": "L12-kitchen",
+   "framing": "вставка копилка на чипе",
+   "text": "Your retirement rides on one company.",
+   "spoken": "Your retirement rides on one company",
+   "event": "копилка «RETIREMENT» стоит на одной плате; на «one» на плате загорается «NVIDIA» (к#95)",
+   "camera": "наезд → стоп → рывок на «one» + удары ×1",
+   "snap": 1.3,
+   "snapWord": "one",
+   "beats": [
+    {
+     "t": 0.52,
+     "w": "rides"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 1.3
+    }
+   ]
+  },
+  {
+   "n": 120,
+   "ch": 3,
+   "chTitle": "Built Around One Man",
+   "start": 282.455,
+   "end": 284.801,
+   "dur": 2.346,
+   "listDur": 0,
+   "loc": "T-card",
+   "framing": "шаблон карточка",
+   "text": "And that company rode on one man.",
+   "spoken": "And that company rode on one man",
+   "event": "карточка «And that company rode on one man.» (к#96)",
+   "camera": "статично (стоп)"
+  },
+  {
+   "n": 121,
+   "ch": 3,
+   "chTitle": "Built Around One Man",
+   "start": 284.801,
+   "end": 286.33,
+   "dur": 1.529,
+   "listDur": 0,
+   "loc": "L12-kitchen",
+   "framing": "средний зритель с газетой",
+   "text": "VIEWER: I never picked this guy.",
+   "spoken": "I never picked this guy",
+   "event": "на «guy» тычет пальцем в фото Дженсена в газете (к#97)",
+   "camera": "наезд → стоп → рывок на «guy» + удары ×1",
+   "snap": 0.7,
+   "snapWord": "guy",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.7
+    }
+   ]
+  },
+  {
+   "n": 122,
+   "ch": 3,
+   "chTitle": "Built Around One Man",
+   "start": 286.33,
+   "end": 289.498,
+   "dur": 3.168,
+   "listDur": 0,
+   "loc": "L12-kitchen",
+   "framing": "вставка пенсионная выписка",
+   "text": "You didn't have to. You just had to save for …",
+   "spoken": "You didn't have to You just had to save for retirement",
+   "event": "на «retirement» на выписку падает штамп «AUTO-ENROLLED» (к#98)",
+   "camera": "наезд → стоп → рывок на «retirement» + удары ×2",
+   "snap": 2.3,
+   "snapWord": "retirement",
+   "beats": [
+    {
+     "t": 1.76,
+     "w": "save"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 2.3
+    }
+   ]
+  },
+  {
+   "n": 123,
+   "ch": 3,
+   "chTitle": "Built Around One Man",
+   "start": 289.498,
+   "end": 293.598,
+   "dur": 4.1,
+   "listDur": 0,
+   "loc": "L12-kitchen",
+   "framing": "крупно зритель",
+   "text": "VIEWER: So my retirement rode on his private life. …",
+   "spoken": "So my retirement rode on his private life And I didn't even get a vote",
+   "event": "на «private» на газете заголовок «NVIDIA CEO RESIGNS»; на «vote» бюллетень «SHAREHOLDER VOTE» сдувает со стола (к#98)",
+   "camera": "наезд → стоп → рывок на «private» и «vote» + удары ×2",
+   "snap": 1.7,
+   "snapWord": "private",
+   "snaps": [
+    {
+     "t": 3.84,
+     "w": "vote"
+    }
+   ],
+   "beats": [
+    {
+     "t": 0.3,
+     "w": "retirement"
+    },
+    {
+     "t": 3.24,
+     "w": "didn't"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.7
+    },
+    {
+     "p": 1,
+     "t": 3.84
+    }
+   ]
+  },
+  {
+   "n": 124,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 293.598,
+   "end": 296.639,
+   "dur": 3.041,
+   "listDur": 0,
+   "loc": "T-title",
+   "framing": "шаблон титр",
+   "text": "Thursday, November twelfth.",
+   "spoken": "Thursday November twelfth",
+   "event": "засвет в белое → титр «4. THE ACCOUNTANT TAKES THE WHEEL»; под ним листок «THU, NOV 12» (к#111–112)",
+   "camera": "статично (стоп)"
+  },
+  {
+   "n": 125,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 296.639,
+   "end": 299.314,
+   "dur": 2.675,
+   "listDur": 0,
+   "loc": "L03-two-desks",
+   "framing": "общий кабинет CEO",
+   "text": "Nvidia's new boss is Colette Kress.",
+   "spoken": "Nvidia's new boss is Colette Kress",
+   "event": "Колетт входит в пустой кабинет; на «Kress» подпись «COLETTE KRESS — NVIDIA CFO SINCE 2013» (к#112)",
+   "camera": "панорама влево → стоп → рывок на «Kress» + удары ×1",
+   "snap": 1.86,
+   "snapWord": "Kress",
+   "beats": [
+    {
+     "t": 0.72,
+     "w": "boss"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 1.86
+    }
+   ]
+  },
+  {
+   "n": 126,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 299.314,
+   "end": 301.262,
+   "dur": 1.948,
+   "listDur": 0,
+   "loc": "L03-two-desks",
+   "framing": "вставка шкаф с папками",
+   "text": "Thirteen years running its money.",
+   "spoken": "Thirteen years running its money",
+   "event": "на «Thirteen» папки «2013 … 2026» множатся на полках (к#113)",
+   "camera": "наезд → стоп → рывок на «Thirteen» + удары ×1",
+   "snap": 1.28,
+   "snapWord": "money",
+   "beats": [
+    {
+     "t": 0.72,
+     "w": "running"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0
+    }
+   ]
+  },
+  {
+   "n": 127,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 301.262,
+   "end": 304.475,
+   "dur": 3.213,
+   "listDur": 0,
+   "loc": "L03-two-desks",
+   "framing": "средний два стола",
+   "text": "Now interim CEO and still CFO.",
+   "spoken": "Now interim CEO and still CFO",
+   "event": "на «CEO» на левый стол табличка «CEO (INTERIM)»; на «CFO» на правый — «CFO» (к#116)",
+   "camera": "наезд → стоп → рывок на «CEO» и «CFO» + удары ×1",
+   "snap": 1.8,
+   "snapWord": "still",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.56
+    },
+    {
+     "p": 1,
+     "t": 2.08
+    }
+   ]
+  },
+  {
+   "n": 128,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 304.475,
+   "end": 306.648,
+   "dur": 2.173,
+   "listDur": 0,
+   "loc": "T-card",
+   "framing": "шаблон карточка",
+   "text": "The finance chief reports to herself.",
+   "spoken": "The finance chief reports to herself",
+   "event": "карточка «The finance chief reports to herself.» (к#117)",
+   "camera": "статично (стоп)"
+  },
+  {
+   "n": 129,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 306.648,
+   "end": 309.956,
+   "dur": 3.308,
+   "listDur": 0,
+   "loc": "L03-two-desks",
+   "framing": "средний инженер у стола CEO (вип-пан)",
+   "text": "ENGINEER: I'd like money for something bold. …",
+   "spoken": "I'd like money for something bold Show me the numbers",
+   "event": "на «bold» инженер кладёт на стол CEO конверт с ракетой → вип-пан со смазом: Колетт перебегает за стол CFO (к#118–120)",
+   "camera": "стоп → вип-пан со смазом на COLETTE",
+   "whip": {
+    "t": 1.83,
+    "from": "ENGINEER",
+    "to": "COLETTE"
+   },
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.98
+    }
+   ]
+  },
+  {
+   "n": 130,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 309.956,
+   "end": 312.951,
+   "dur": 2.995,
+   "listDur": 0,
+   "loc": "L03-two-desks",
+   "framing": "крупно Колетт за столом CFO (вип-пан)",
+   "text": "ENGINEER: There aren't any yet. COLETTE: Then come …",
+   "spoken": "There aren't any yet Then come back when there are",
+   "event": "инженер пожимает плечами → вип-пан со смазом: на «come» Колетт отправляет конверт-ракету обратно (к#121)",
+   "camera": "стоп → вип-пан со смазом на COLETTE",
+   "whip": {
+    "t": 1.119,
+    "from": "ENGINEER",
+    "to": "COLETTE"
+   },
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.359
+    }
+   ]
+  },
+  {
+   "n": 131,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 312.951,
+   "end": 314.745,
+   "dur": 1.794,
+   "listDur": 0,
+   "loc": "T-card",
+   "framing": "шаблон карточка",
+   "text": "We've seen this move before.",
+   "spoken": "We've seen this move before",
+   "event": "карточка «We've seen this move before.» (к#125)",
+   "camera": "статично (стоп)"
+  },
+  {
+   "n": 132,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 314.745,
+   "end": 316.283,
+   "dur": 1.538,
+   "listDur": 0,
+   "loc": "T-year",
+   "framing": "шаблон календарь",
+   "text": "August twenty ten.",
+   "spoken": "August twenty ten",
+   "event": "на «ten» листок «AUG 2010» (к#126)",
+   "camera": "статично (стоп)",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.627
+    }
+   ]
+  },
+  {
+   "n": 133,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 316.283,
+   "end": 318.003,
+   "dur": 1.72,
+   "listDur": 0,
+   "loc": "L14-hp",
+   "framing": "общий коридор HP",
+   "text": "HP's CEO resigns",
+   "spoken": "HP's CEO resigns",
+   "event": "CEO выходит с коробкой; на «resigns» с двери снимается табличка «CEO»; подпись «HP · 2010» (к#126–127)",
+   "camera": "панорама вправо → стоп → рывок на «resigns»",
+   "snap": 0.86,
+   "snapWord": "resigns",
+   "ev": [
+    {
+     "p": 1,
+     "t": 0.86
+    }
+   ]
+  },
+  {
+   "n": 134,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 318.003,
+   "end": 321.326,
+   "dur": 3.323,
+   "listDur": 0,
+   "loc": "T-doc",
+   "framing": "шаблон пресс-релиз HP",
+   "text": "over a \"close personal relationship\" with a …",
+   "spoken": "over a close personal relationship with a contractor",
+   "event": "пресс-релиз «HP — STATEMENT»; на «relationship» подсвечивается «\"CLOSE PERSONAL RELATIONSHIP\"»; на «contractor» штамп «RESIGNED» (к#127)",
+   "camera": "наезд → стоп → рывок на «relationship» и «contractor» + удары ×1",
+   "snap": 1.16,
+   "snapWord": "relationship",
+   "snaps": [
+    {
+     "t": 2.42,
+     "w": "contractor"
+    }
+   ],
+   "beats": [
+    {
+     "t": 0.72,
+     "w": "personal"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 1.16
+    },
+    {
+     "p": 2,
+     "t": 2.42
+    }
+   ]
+  },
+  {
+   "n": 135,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 321.326,
+   "end": 323.078,
+   "dur": 1.752,
+   "listDur": 0,
+   "loc": "L14-hp",
+   "framing": "общий совет HP — пустое кресло",
+   "text": "AIDE: So who runs HP now?",
+   "spoken": "So who runs HP now",
+   "event": "на «now» все за столом поворачиваются к пустому креслу CEO (к#128)",
+   "camera": "наезд → стоп → рывок на «now» + удары ×1",
+   "snap": 0.9,
+   "snapWord": "now",
+   "beats": [
+    {
+     "t": 0.36,
+     "w": "runs"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.9
+    }
+   ]
+  },
+  {
+   "n": 136,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 323.078,
+   "end": 325.156,
+   "dur": 2.078,
+   "listDur": 0,
+   "loc": "L14-hp",
+   "framing": "крупно финдиректор HP",
+   "text": "CFO: Me. Temporarily.",
+   "spoken": "Me Temporarily",
+   "event": "на «Temporarily» садится в кресло CEO; подпись «HP CFO · INTERIM CEO» (к#129)",
+   "camera": "наезд → стоп → рывок на «Temporarily»",
+   "snap": 0.26,
+   "snapWord": "Temporarily",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.26
+    }
+   ]
+  },
+  {
+   "n": 137,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 325.156,
+   "end": 329.007,
+   "dur": 3.851,
+   "listDur": 0,
+   "loc": "T-scale",
+   "framing": "шаблон весы",
+   "text": "In two weeks, HP was fifteen billion dollars …",
+   "spoken": "In two weeks HP was fifteen billion dollars lighter",
+   "event": "на левой чаше «HP»; на «weeks» рядом календарь «2 WEEKS»; на «fifteen» с чаши HP слетает гиря «−$15 BILLION» (к#130)",
+   "camera": "наезд → стоп → рывок на «weeks» и «fifteen» + удары ×2",
+   "snap": 1.7,
+   "snapWord": "fifteen",
+   "beats": [
+    {
+     "t": 2.2,
+     "w": "billion"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 0.34
+    },
+    {
+     "p": 2,
+     "t": 1.7
+    }
+   ]
+  },
+  {
+   "n": 138,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 329.007,
+   "end": 332.73,
+   "dur": 3.723,
+   "listDur": 0,
+   "loc": "T-chart",
+   "framing": "шаблон график HP и рынок",
+   "text": "Over the next year, HP's stock lost almost a third.",
+   "spoken": "Over the next year HP's stock lost almost a third",
+   "event": "на «third» линия HP падает «−29.5%» (к#132)",
+   "camera": "наезд → стоп → рывок на «third» + удары ×2",
+   "snap": 2.98,
+   "snapWord": "third",
+   "beats": [
+    {
+     "t": 1.24,
+     "w": "HP's"
+    },
+    {
+     "t": 2.38,
+     "w": "almost"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 2.98
+    }
+   ]
+  },
+  {
+   "n": 139,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 332.73,
+   "end": 334.606,
+   "dur": 1.876,
+   "listDur": 0,
+   "loc": "L11-trading",
+   "framing": "средний трейдеры у табло",
+   "text": "The market, meanwhile, went up.",
+   "spoken": "The market meanwhile went up",
+   "event": "на «up» табло рынка зеленеет «S&P 500 +6.8%», красная строка «HP» внизу (к#132)",
+   "camera": "наезд → стоп → рывок на «up» + удары ×1",
+   "snap": 1.22,
+   "snapWord": "up",
+   "beats": [
+    {
+     "t": 0.44,
+     "w": "meanwhile"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.22
+    }
+   ]
+  },
+  {
+   "n": 140,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 334.606,
+   "end": 335.879,
+   "dur": 1.273,
+   "listDur": 0,
+   "loc": "T-year",
+   "framing": "шаблон календарь",
+   "text": "Twenty eighteen.",
+   "spoken": "Twenty eighteen",
+   "event": "на «eighteen» листок «2018» (к#134)",
+   "camera": "статично (стоп)",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.103
+    }
+   ]
+  },
+  {
+   "n": 141,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 335.879,
+   "end": 340.193,
+   "dur": 4.314,
+   "listDur": 0,
+   "loc": "L15-intel",
+   "framing": "общий коридор Intel",
+   "text": "Intel's CEO resigns over a past relationship with …",
+   "spoken": "Intel's CEO resigns over a past relationship with an employee",
+   "event": "на «resigns» с двери снимается табличка «CEO»; подпись «INTEL · 2018» (к#134)",
+   "camera": "панорама влево → стоп → рывок на «resigns» + удары ×2",
+   "snap": 2.1,
+   "snapWord": "past",
+   "beats": [
+    {
+     "t": 3.42,
+     "w": "employee"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.86
+    }
+   ]
+  },
+  {
+   "n": 142,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 340.193,
+   "end": 344.359,
+   "dur": 4.166,
+   "listDur": 0,
+   "loc": "L15-intel",
+   "framing": "средний совет Intel (вип-пан)",
+   "text": "AIDE: So who runs Intel now? CFO: Me. Temporarily.",
+   "spoken": "So who runs Intel now Me Temporarily",
+   "event": "на «now» все смотрят на пустое кресло → вип-пан со смазом: на «Temporarily» финдиректор Intel поднимает руку (к#135–136)",
+   "camera": "стоп → вип-пан со смазом на CFO",
+   "whip": {
+    "t": 2.087,
+    "from": "AIDE",
+    "to": "CFO"
+   },
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.1
+    }
+   ]
+  },
+  {
+   "n": 143,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 344.359,
+   "end": 346.113,
+   "dur": 1.754,
+   "listDur": 0,
+   "loc": "L15-intel",
+   "framing": "крупно член совета (вип-пан)",
+   "text": "BOARD: Want to make it permanent? CFO: Sure.",
+   "spoken": "Want to make it permanent Sure",
+   "event": "на «permanent» протягивает табличку «CEO» → вип-пан со смазом: на «Sure» финдиректор её берёт (к#137)",
+   "camera": "стоп → вип-пан со смазом на CFO",
+   "whip": {
+    "t": 1.069,
+    "from": "BOARD",
+    "to": "CFO"
+   },
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.42
+    }
+   ]
+  },
+  {
+   "n": 144,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 346.113,
+   "end": 350.233,
+   "dur": 4.12,
+   "listDur": 0,
+   "loc": "L15-intel",
+   "framing": "вставка лестница техпроцессов",
+   "text": "Under its former finance chief, Intel's next …",
+   "spoken": "Under its former finance chief Intel's next manufacturing step slipped",
+   "event": "синие ступени на стене; на «step» ступень «NEXT NODE» сползает вниз (к#138)",
+   "camera": "наезд → стоп → рывок на «step» + удары ×2",
+   "snap": 3.04,
+   "snapWord": "step",
+   "beats": [
+    {
+     "t": 0.66,
+     "w": "finance"
+    },
+    {
+     "t": 2.64,
+     "w": "manufacturing"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 3.04
+    }
+   ]
+  },
+  {
+   "n": 145,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 350.233,
+   "end": 351.838,
+   "dur": 1.605,
+   "listDur": 0,
+   "loc": "L15-intel",
+   "framing": "сверхкрупно ступень",
+   "text": "and slipped again.",
+   "spoken": "and slipped again",
+   "event": "на «again» ступень соскальзывает ещё раз и трескается (к#138)",
+   "camera": "наезд → стоп → рывок на «again»",
+   "snap": 0.76,
+   "snapWord": "again",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.76
+    }
+   ]
+  },
+  {
+   "n": 146,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 351.838,
+   "end": 355.487,
+   "dur": 3.649,
+   "listDur": 0,
+   "loc": "L15-intel",
+   "framing": "общий цех Intel",
+   "text": "In twenty twenty-one, it brought back an engineer …",
+   "spoken": "In twenty twenty-one it brought back an engineer to run it",
+   "event": "на «engineer» в цех входит инженер в каске; подпись «2021» (к#138)",
+   "camera": "отъезд → стоп → рывок на «engineer» + удары ×2",
+   "snap": 2.22,
+   "snapWord": "engineer",
+   "beats": [
+    {
+     "t": 0.465,
+     "w": "twenty-one"
+    },
+    {
+     "t": 1.6,
+     "w": "brought"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 2.22
+    }
+   ]
+  },
+  {
+   "n": 147,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 355.487,
+   "end": 356.326,
+   "dur": 0.839,
+   "listDur": 0,
+   "loc": "T-card",
+   "framing": "шаблон карточка",
+   "text": "Too late.",
+   "spoken": "Too late",
+   "event": "карточка «Too late.» (к#139)",
+   "camera": "статично (стоп)"
+  },
+  {
+   "n": 148,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 356.326,
+   "end": 359.586,
+   "dur": 3.26,
+   "listDur": 0,
+   "loc": "T-split",
+   "framing": "шаблон сплит две лестницы",
+   "text": "Last year, Nvidia the company that passed it",
+   "spoken": "Last year Nvidia the company that passed it",
+   "event": "слева синяя лестница «INTEL» осыпается; на «passed» справа вырастает зелёная «NVIDIA» выше (к#140)",
+   "camera": "наезд → стоп → рывок на «passed» + удары ×1",
+   "snap": 2.42,
+   "snapWord": "passed",
+   "beats": [
+    {
+     "t": 0.96,
+     "w": "Nvidia"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 2.42
+    }
+   ]
+  },
+  {
+   "n": 149,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 359.586,
+   "end": 361.821,
+   "dur": 2.235,
+   "listDur": 0,
+   "loc": "T-number",
+   "framing": "шаблон цифра",
+   "text": "put five billion dollars into Intel.",
+   "spoken": "put five billion dollars into Intel",
+   "event": "цифра досчитывает к «$5 BILLION» на «billion»; подпись «NVIDIA → INTEL · 2025» (к#140)",
+   "camera": "наезд → стоп → рывок на «billion» + удары ×1",
+   "snap": 1.38,
+   "snapWord": "Intel",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.48
+    }
+   ]
+  },
+  {
+   "n": 150,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 361.821,
+   "end": 364.112,
+   "dur": 2.291,
+   "listDur": 0,
+   "loc": "L16-burger",
+   "framing": "общий бургерная",
+   "text": "A burger chain can run on a spreadsheet.",
+   "spoken": "A burger chain can run on a spreadsheet",
+   "event": "конвейер котлет; на «spreadsheet» над поваром опускается таблица «EXCEL» (к#141)",
+   "camera": "панорама вправо → стоп → рывок на «spreadsheet» + удары ×1",
+   "snap": 1.34,
+   "snapWord": "spreadsheet",
+   "beats": [
+    {
+     "t": 0.3,
+     "w": "chain"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 1.34
+    }
+   ]
+  },
+  {
+   "n": 151,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 364.112,
+   "end": 366.599,
+   "dur": 2.487,
+   "listDur": 0,
+   "loc": "L17-michelin",
+   "framing": "общий кухня Мишлен",
+   "text": "A kitchen with three Michelin stars can't.",
+   "spoken": "A kitchen with three Michelin stars can't",
+   "event": "на «three» над кухней загораются три звезды «★★★»; на «can't» пламя со сковороды до потолка (к#142)",
+   "camera": "наезд → стоп → рывок на «three» и «can't» + удары ×1",
+   "snap": 1.4,
+   "snapWord": "stars",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.64
+    },
+    {
+     "p": 1,
+     "t": 1.7
+    }
+   ]
+  },
+  {
+   "n": 152,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 366.599,
+   "end": 368.608,
+   "dur": 2.009,
+   "listDur": 0,
+   "loc": "L17-michelin",
+   "framing": "средний шеф у плиты",
+   "text": "Nvidia is that kitchen.",
+   "spoken": "Nvidia is that kitchen",
+   "event": "шеф в кожанке под фартуком пробует соус; на «kitchen» на фартуке проступает «NVIDIA» (к#143)",
+   "camera": "наезд → стоп → рывок на «kitchen»",
+   "snap": 1.14,
+   "snapWord": "kitchen",
+   "ev": [
+    {
+     "p": 1,
+     "t": 1.14
+    }
+   ]
+  },
+  {
+   "n": 153,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 368.608,
+   "end": 370.549,
+   "dur": 1.941,
+   "listDur": 0,
+   "loc": "L17-michelin",
+   "framing": "общий пустая кухня",
+   "text": "And the chef just walked out.",
+   "spoken": "And the chef just walked out",
+   "event": "на «walked» дверь кухни хлопает, колпак шефа падает на плиту (к#144–145)",
+   "camera": "отъезд → стоп → рывок на «walked» + удары ×1",
+   "snap": 0.98,
+   "snapWord": "walked",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.98
+    }
+   ]
+  },
+  {
+   "n": 154,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 370.549,
+   "end": 372.087,
+   "dur": 1.538,
+   "listDur": 0,
+   "loc": "L17-michelin",
+   "framing": "обратная окно кухни",
+   "text": "Rivals can smell it.",
+   "spoken": "Rivals can smell it",
+   "event": "за стеклом принюхиваются двое в фартуках; на «smell» на их бейджах «GOOGLE» и «AMD» (к#146)",
+   "camera": "наезд → стоп → рывок на «smell»",
+   "snap": 0.7,
+   "snapWord": "smell",
+   "ev": [
+    {
+     "p": 1,
+     "t": 0.7
+    }
+   ]
+  },
+  {
+   "n": 155,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 372.087,
+   "end": 374.387,
+   "dur": 2.3,
+   "listDur": 0,
+   "loc": "T-year",
+   "framing": "шаблон календарь",
+   "text": "Three days before Jensen quit,",
+   "spoken": "Three days before Jensen quit",
+   "event": "на «days» листки «NOV 12 → NOV 9» летят назад (к#147)",
+   "camera": "статично (стоп)",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.22
+    }
+   ]
+  },
+  {
+   "n": 156,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 374.387,
+   "end": 376.627,
+   "dur": 2.24,
+   "listDur": 0,
+   "loc": "L18-google",
+   "framing": "общий сцена Google",
+   "text": "Google unveiled a new AI chip system",
+   "spoken": "Google unveiled a new AI chip system",
+   "event": "на «unveiled» занавес слетает с чипа, вспышки (к#148)",
+   "camera": "наезд → стоп → рывок на «unveiled» + удары ×1",
+   "snap": 1.46,
+   "snapWord": "chip",
+   "beats": [
+    {
+     "t": 1.86,
+     "w": "system"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.16
+    }
+   ]
+  },
+  {
+   "n": 157,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 376.627,
+   "end": 379.456,
+   "dur": 2.829,
+   "listDur": 0,
+   "loc": "L18-google",
+   "framing": "вставка таблички покупателей",
+   "text": "built for governments and regulated industries.",
+   "spoken": "built for governments and regulated industries",
+   "event": "на «governments» над чипом табличка «GOVERNMENTS»; на «regulated» — «REGULATED INDUSTRIES» (к#148)",
+   "camera": "наезд → стоп → рывок на «governments» и «regulated» + удары ×1",
+   "snap": 1.24,
+   "snapWord": "regulated",
+   "beats": [
+    {
+     "t": 1.64,
+     "w": "industries"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.58
+    },
+    {
+     "p": 1,
+     "t": 1.24
+    }
+   ]
+  },
+  {
+   "n": 158,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 379.456,
+   "end": 382.736,
+   "dur": 3.28,
+   "listDur": 0,
+   "loc": "T-year",
+   "framing": "шаблон календарь листается",
+   "text": "And every month Nvidia goes without a permanent …",
+   "spoken": "And every month Nvidia goes without a permanent boss",
+   "event": "на «month» листки «DEC → JAN → FEB» срываются один за другим (к#149)",
+   "camera": "статично (стоп)",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.26
+    }
+   ]
+  },
+  {
+   "n": 159,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 382.736,
+   "end": 384.855,
+   "dur": 2.119,
+   "listDur": 0,
+   "loc": "L18-google",
+   "framing": "средний стенды выставки",
+   "text": "a rival's sales pitch gets easier.",
+   "spoken": "a rival's sales pitch gets easier",
+   "event": "на «easier» к стенду Google выстраивается очередь; стенд Nvidia пуст, на нём табличка «CEO: —» (к#149)",
+   "camera": "наезд → стоп → рывок на «easier» + удары ×1",
+   "snap": 1.32,
+   "snapWord": "easier",
+   "beats": [
+    {
+     "t": 0.5,
+     "w": "sales"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.32
+    }
+   ]
+  },
+  {
+   "n": 160,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 384.855,
+   "end": 387.155,
+   "dur": 2.3,
+   "listDur": 0,
+   "loc": "L19-ship",
+   "framing": "общий палуба в шторм",
+   "text": "Steadying the ship is the job.",
+   "spoken": "Steadying the ship is the job",
+   "event": "Колетт у штурвала, на штурвале висит кожанка; на «ship» волна бьёт в борт (к#150)",
+   "camera": "панорама влево → стоп → рывок на «ship» + удары ×1",
+   "snap": 0.7,
+   "snapWord": "ship",
+   "ev": [
+    {
+     "p": 1,
+     "t": 0.7
+    }
+   ]
+  },
+  {
+   "n": 161,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 387.155,
+   "end": 388.981,
+   "dur": 1.826,
+   "listDur": 0,
+   "loc": "T-card",
+   "framing": "шаблон карточка",
+   "text": "Look at what calm costs.",
+   "spoken": "Look at what calm costs",
+   "event": "карточка «Look at what calm costs.» (к#151)",
+   "camera": "статично (стоп)"
+  },
+  {
+   "n": 162,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 388.981,
+   "end": 393.422,
+   "dur": 4.441,
+   "listDur": 0,
+   "loc": "L01-boardroom",
+   "framing": "общий совет — инженер с коробкой",
+   "text": "ENGINEER: Colette would you bet our profits on …",
+   "spoken": "Colette would you bet our profits on something with no customers for years",
+   "event": "на «profits» инженер ставит на стол коробку «NEXT BIG BET»; на «years» на ней проступает «NO CUSTOMERS FOR YEARS» (к#152)",
+   "camera": "наезд → стоп → рывок на «profits» и «years» + удары ×2",
+   "snap": 1.56,
+   "snapWord": "profits",
+   "snaps": [
+    {
+     "t": 3.72,
+     "w": "years"
+    }
+   ],
+   "beats": [
+    {
+     "t": 2.18,
+     "w": "something"
+    },
+    {
+     "t": 2.96,
+     "w": "customers"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.56
+    },
+    {
+     "p": 1,
+     "t": 3.72
+    }
+   ]
+  },
+  {
+   "n": 163,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 393.422,
+   "end": 395.989,
+   "dur": 2.567,
+   "listDur": 0,
+   "loc": "L01-boardroom",
+   "framing": "крупно Колетт (вип-пан)",
+   "text": "COLETTE: What's the return? ENGINEER: Nobody knows.",
+   "spoken": "What's the return Nobody knows",
+   "event": "на «return» Колетт поднимает калькулятор → вип-пан со смазом: на «knows» инженер пожимает плечами (к#153–154)",
+   "camera": "стоп → вип-пан со смазом на ENGINEER",
+   "whip": {
+    "t": 1.403,
+    "from": "COLETTE",
+    "to": "ENGINEER"
+   },
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.52
+    }
+   ]
+  },
+  {
+   "n": 164,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 395.989,
+   "end": 398.089,
+   "dur": 2.1,
+   "listDur": 0,
+   "loc": "L01-boardroom",
+   "framing": "сверхкрупно Колетт",
+   "text": "COLETTE: Then no. Perfect answer.",
+   "spoken": "Then no Perfect answer",
+   "event": "на «no» на коробку падает штамп «DECLINED»; на «Perfect» члены совета одобрительно кивают (к#155–156)",
+   "camera": "наезд → стоп → рывок на «no» и «Perfect» + удары ×1",
+   "snap": 0.949,
+   "snapWord": "Perfect",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.28
+    },
+    {
+     "p": 1,
+     "t": 0.949
+    }
+   ]
+  },
+  {
+   "n": 165,
+   "ch": 4,
+   "chTitle": "The Accountant Takes the Wheel",
+   "start": 398.089,
+   "end": 400.389,
+   "dur": 2.3,
+   "listDur": 0,
+   "loc": "L01-boardroom",
+   "framing": "вставка шредер",
+   "text": "It's also the answer that would have killed CUDA.",
+   "spoken": "It's also the answer that would have killed CUDA",
+   "event": "на «killed» коробка «CUDA» уходит в шредер, из него лентами выходит «C-U-D-A» (к#156–157)",
+   "camera": "наезд → стоп → рывок на «killed» + удары ×2",
+   "snap": 1.44,
+   "snapWord": "killed",
+   "beats": [
+    {
+     "t": 0.72,
+     "w": "answer"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.44
+    }
+   ]
+  },
+  {
+   "n": 166,
+   "ch": 5,
+   "chTitle": "Tuesday Happened",
+   "start": 400.389,
+   "end": 404.103,
+   "dur": 3.714,
+   "listDur": 0,
+   "loc": "T-title",
+   "framing": "шаблон титр",
+   "text": "Then came Tuesday, November seventeenth.",
+   "spoken": "Then came Tuesday November seventeenth",
+   "event": "засвет в белое → титр «5. TUESDAY HAPPENED»; под ним листок «TUE, NOV 17» (к#198)",
+   "camera": "статично (стоп)"
+  },
+  {
+   "n": 167,
+   "ch": 5,
+   "chTitle": "Tuesday Happened",
+   "start": 404.103,
+   "end": 406.34,
+   "dur": 2.237,
+   "listDur": 0,
+   "loc": "L20-press",
+   "framing": "общий стол пресс-конференции",
+   "text": "The first report without Jensen.",
+   "spoken": "The first report without Jensen",
+   "event": "ряд микрофонов; на «without» в центре — пустое кресло, на спинке кожанка (к#26)",
+   "camera": "отъезд → стоп → рывок на «without» + удары ×1",
+   "snap": 0.76,
+   "snapWord": "without",
+   "beats": [
+    {
+     "t": 1.26,
+     "w": "Jensen"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 0.76
+    }
+   ]
+  },
+  {
+   "n": 168,
+   "ch": 5,
+   "chTitle": "Tuesday Happened",
+   "start": 406.34,
+   "end": 410.3,
+   "dur": 3.96,
+   "listDur": 0,
+   "loc": "T-number",
+   "framing": "шаблон цифра",
+   "text": "One hundred fifteen point eight billion dollars in …",
+   "spoken": "One hundred fifteen point eight billion dollars in sales for the quarter",
+   "event": "цифра досчитывает к «$115.8 BILLION» на «billion»; подпись «SALES · Q3 FY2027» (к#199)",
+   "camera": "наезд → стоп → рывок на «billion» + удары ×2",
+   "snap": 1.54,
+   "snapWord": "billion",
+   "beats": [
+    {
+     "t": 0.571,
+     "w": "fifteen"
+    },
+    {
+     "t": 1.9,
+     "w": "dollars"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.54
+    }
+   ]
+  },
+  {
+   "n": 169,
+   "ch": 5,
+   "chTitle": "Tuesday Happened",
+   "start": 410.3,
+   "end": 412.381,
+   "dur": 2.081,
+   "listDur": 0,
+   "loc": "T-chart",
+   "framing": "шаблон столбики",
+   "text": "Up a hundred and three percent.",
+   "spoken": "Up a hundred and three percent",
+   "event": "на «hundred» столбик квартала вырастает вдвое выше прошлогоднего «+103%» (к#199)",
+   "camera": "наезд → стоп → рывок на «hundred» + удары ×1",
+   "snap": 1.078,
+   "snapWord": "percent",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.217
+    }
+   ]
+  },
+  {
+   "n": 170,
+   "ch": 5,
+   "chTitle": "Tuesday Happened",
+   "start": 412.381,
+   "end": 414.265,
+   "dur": 1.884,
+   "listDur": 0,
+   "loc": "L11-trading",
+   "framing": "вставка табло",
+   "text": "More than a billion dollars a day.",
+   "spoken": "More than a billion dollars a day",
+   "event": "на «day» табло «$1B+ A DAY»; трейдеры аплодируют (к#199–200)",
+   "camera": "наезд → стоп → рывок на «day» + удары ×1",
+   "snap": 1.26,
+   "snapWord": "day",
+   "beats": [
+    {
+     "t": 0.4,
+     "w": "billion"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.26
+    }
+   ]
+  },
+  {
+   "n": 171,
+   "ch": 5,
+   "chTitle": "Tuesday Happened",
+   "start": 414.265,
+   "end": 418.012,
+   "dur": 3.747,
+   "listDur": 0,
+   "loc": "T-doc",
+   "framing": "шаблон прогноз",
+   "text": "And a forecast of around one hundred thirty …",
+   "spoken": "And a forecast of around one hundred thirty billion for the next one",
+   "event": "лист «NVIDIA — OUTLOOK»; на «thirty» подсвечивается «NEXT QUARTER: ~$130 BILLION» (к#200)",
+   "camera": "наезд → стоп → рывок на «thirty» + удары ×2",
+   "snap": 1.702,
+   "snapWord": "thirty",
+   "beats": [
+    {
+     "t": 1.239,
+     "w": "hundred"
+    },
+    {
+     "t": 2.1,
+     "w": "billion"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 1.702
+    }
+   ]
+  },
+  {
+   "n": 172,
+   "ch": 5,
+   "chTitle": "Tuesday Happened",
+   "start": 418.012,
+   "end": 419.229,
+   "dur": 1.217,
+   "listDur": 0,
+   "loc": "L12-kitchen",
+   "framing": "средний зритель у ТВ",
+   "text": "VIEWER: So it's fine.",
+   "spoken": "So it's fine",
+   "event": "на «fine» зритель показывает телевизору большой палец (к#211)",
+   "camera": "наезд → стоп → рывок на «fine»",
+   "snap": 0.66,
+   "snapWord": "fine",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.66
+    }
+   ]
+  },
+  {
+   "n": 173,
+   "ch": 5,
+   "chTitle": "Tuesday Happened",
+   "start": 419.229,
+   "end": 420.327,
+   "dur": 1.098,
+   "listDur": 0,
+   "loc": "T-card",
+   "framing": "шаблон карточка",
+   "text": "That's the trap.",
+   "spoken": "That's the trap",
+   "event": "карточка «That's the trap.» (к#201)",
+   "camera": "статично (стоп)"
+  },
+  {
+   "n": 174,
+   "ch": 5,
+   "chTitle": "Tuesday Happened",
+   "start": 420.327,
+   "end": 424.822,
+   "dur": 4.495,
+   "listDur": 0,
+   "loc": "3D-conveyor",
+   "framing": "3D конвейер чипов",
+   "text": "Those chips were designed, ordered and sold while …",
+   "spoken": "Those chips were designed ordered and sold while Jensen was in charge",
+   "event": "ящики едут по ленте; на «designed» на ящиках штамп «DESIGNED»; на «ordered» — «ORDERED»; на «sold» — «SOLD»; на «Jensen» на каждом ящике инициалы «J.H.» (к#202)",
+   "camera": "проезд → стоп → рывок на «designed» и «sold»",
+   "snap": 2.12,
+   "snapWord": "sold",
+   "ev": [
+    {
+     "p": 1,
+     "t": 0.8
+    },
+    {
+     "p": 2,
+     "t": 1.62
+    },
+    {
+     "p": 3,
+     "t": 2.12
+    },
+    {
+     "p": 4,
+     "t": 2.96
+    }
+   ]
+  },
+  {
+   "n": 175,
+   "ch": 5,
+   "chTitle": "Tuesday Happened",
+   "start": 424.822,
+   "end": 429.586,
+   "dur": 4.764,
+   "listDur": 0,
+   "loc": "L02-ceo-office",
+   "framing": "вставка стол с фишками",
+   "text": "The first report after a founder leaves is the …",
+   "spoken": "The first report after a founder leaves is the founder's last bets paying out",
+   "event": "стопка фишек «JENSEN'S LAST BETS»; на «bets» фишки превращаются в монеты и катятся по столу (к#110)",
+   "camera": "наезд → стоп → рывок на «bets» + удары ×2",
+   "snap": 3.3,
+   "snapWord": "bets",
+   "beats": [
+    {
+     "t": 1.22,
+     "w": "founder"
+    },
+    {
+     "t": 2.58,
+     "w": "founder's"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 3.3
+    }
+   ]
+  },
+  {
+   "n": 176,
+   "ch": 5,
+   "chTitle": "Tuesday Happened",
+   "start": 429.586,
+   "end": 433.011,
+   "dur": 3.425,
+   "listDur": 0,
+   "loc": "T-split",
+   "framing": "шаблон сплит деньги / лидерство",
+   "text": "Intel kept making money for years while it lost …",
+   "spoken": "Intel kept making money for years while it lost its lead",
+   "event": "слева на «money» мешок «PROFIT ↑» растёт; справа на «lead» падает корона «LEAD ↓» (к#202)",
+   "camera": "наезд → стоп → рывок на «money» и «lead» + удары ×2",
+   "snap": 1.56,
+   "snapWord": "years",
+   "snaps": [
+    {
+     "t": 2.7,
+     "w": "lead"
+    }
+   ],
+   "beats": [
+    {
+     "t": 0.56,
+     "w": "making"
+    },
+    {
+     "t": 2.28,
+     "w": "lost"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.92
+    },
+    {
+     "p": 1,
+     "t": 2.7
+    }
+   ]
+  },
+  {
+   "n": 177,
+   "ch": 5,
+   "chTitle": "Tuesday Happened",
+   "start": 433.011,
+   "end": 436.488,
+   "dur": 3.477,
+   "listDur": 0,
+   "loc": "L11-trading",
+   "framing": "общий зал делится на три",
+   "text": "Before the report, Wall Street was split three ways.",
+   "spoken": "Before the report Wall Street was split three ways",
+   "event": "на «three» мелом по полу проводятся две линии — трейдеры расходятся в три лагеря (к#203)",
+   "camera": "панорама вправо → стоп → рывок на «three» + удары ×2",
+   "snap": 2.28,
+   "snapWord": "three",
+   "beats": [
+    {
+     "t": 0.42,
+     "w": "report"
+    },
+    {
+     "t": 1.46,
+     "w": "Street"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 2.28
+    }
+   ]
+  },
+  {
+   "n": 178,
+   "ch": 5,
+   "chTitle": "Tuesday Happened",
+   "start": 436.488,
+   "end": 441.641,
+   "dur": 5.153,
+   "listDur": 0,
+   "loc": "T-split",
+   "framing": "шаблон сплит лагерь 1",
+   "text": "One bear said Jensen built the company around …",
+   "spoken": "One bear said Jensen built the company around himself and no insider could run all of it",
+   "event": "на «bear» встаёт табличка «BEAR»; на «insider» печатается «NO INSIDER CAN RUN IT ALL»; подпись «JAY GOLDBERG (PARAPHRASED)» (к#203)",
+   "camera": "наезд → стоп → рывок на «bear» и «insider» + удары ×2",
+   "snap": 2.26,
+   "snapWord": "himself",
+   "snaps": [
+    {
+     "t": 3.44,
+     "w": "insider"
+    }
+   ],
+   "beats": [
+    {
+     "t": 0.7,
+     "w": "Jensen"
+    },
+    {
+     "t": 1.6,
+     "w": "company"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.18
+    },
+    {
+     "p": 1,
+     "t": 3.44
+    }
+   ]
+  },
+  {
+   "n": 179,
+   "ch": 5,
+   "chTitle": "Tuesday Happened",
+   "start": 441.641,
+   "end": 447.183,
+   "dur": 5.542,
+   "listDur": 0,
+   "loc": "T-chart",
+   "framing": "шаблон график Apple 2011",
+   "text": "One investor bought the dip, pointing to how …",
+   "spoken": "One investor bought the dip pointing to how Apple's stock rose after Steve Jobs stepped down",
+   "event": "на «dip» рука ставит флажок «BUY» в провал; на «Jobs» линия «APPLE · 2011» уходит вверх; подпись «DAN NILES (VIA BENZINGA)» (к#203)",
+   "camera": "наезд → стоп → рывок на «dip» и «Jobs» + удары ×2",
+   "snap": 2.34,
+   "snapWord": "Apple's",
+   "snaps": [
+    {
+     "t": 4.1,
+     "w": "Jobs"
+    }
+   ],
+   "beats": [
+    {
+     "t": 0.48,
+     "w": "bought"
+    },
+    {
+     "t": 1.62,
+     "w": "pointing"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.1
+    },
+    {
+     "p": 1,
+     "t": 4.1
+    }
+   ]
+  },
+  {
+   "n": 180,
+   "ch": 5,
+   "chTitle": "Tuesday Happened",
+   "start": 447.183,
+   "end": 450.777,
+   "dur": 3.594,
+   "listDur": 0,
+   "loc": "T-number",
+   "framing": "шаблон ценник",
+   "text": "And one said Nvidia was worth a quarter less …",
+   "spoken": "And one said Nvidia was worth a quarter less without Jensen",
+   "event": "на «quarter» цифра встаёт «−25%»; на «without» ценник рвётся пополам; подпись «DAN IVES» (к#203)",
+   "camera": "наезд → стоп → рывок на «quarter» и «without» + удары ×2",
+   "snap": 1.7,
+   "snapWord": "quarter",
+   "snaps": [
+    {
+     "t": 2.32,
+     "w": "without"
+    }
+   ],
+   "beats": [
+    {
+     "t": 0.58,
+     "w": "Nvidia"
+    },
+    {
+     "t": 2.72,
+     "w": "Jensen"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.7
+    },
+    {
+     "p": 1,
+     "t": 2.32
+    }
+   ]
+  },
+  {
+   "n": 181,
+   "ch": 5,
+   "chTitle": "Tuesday Happened",
+   "start": 450.777,
+   "end": 454.312,
+   "dur": 3.535,
+   "listDur": 0,
+   "loc": "T-chart",
+   "framing": "шаблон график NVDA по часам",
+   "text": "And the stock? Up after the bell. Down the next day.",
+   "spoken": "And the stock Up after the bell Down the next day",
+   "event": "на «Up» линия прыгает вверх «AFTER HOURS ↑»; на «Down» падает «NEXT DAY ↓» (к#199)",
+   "camera": "наезд → стоп → рывок на «Up» и «Down» + удары ×2",
+   "snap": 1.575,
+   "snapWord": "bell",
+   "snaps": [
+    {
+     "t": 2.196,
+     "w": "Down"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.915
+    },
+    {
+     "p": 1,
+     "t": 2.196
+    }
+   ]
+  },
+  {
+   "n": 182,
+   "ch": 5,
+   "chTitle": "Tuesday Happened",
+   "start": 454.312,
+   "end": 456.564,
+   "dur": 2.252,
+   "listDur": 0,
+   "loc": "L11-trading",
+   "framing": "средний трейдеры спиной к табло",
+   "text": "Wall Street wasn't pricing the quarter.",
+   "spoken": "Wall Street wasn't pricing the quarter",
+   "event": "на «quarter» табло с «$115.8B» гаснет; все поворачиваются к пустому экрану (к#226)",
+   "camera": "наезд → стоп → рывок на «quarter» + удары ×1",
+   "snap": 1.5,
+   "snapWord": "quarter",
+   "beats": [
+    {
+     "t": 0.94,
+     "w": "pricing"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.5
+    }
+   ]
+  },
+  {
+   "n": 183,
+   "ch": 5,
+   "chTitle": "Tuesday Happened",
+   "start": 456.564,
+   "end": 458.384,
+   "dur": 1.82,
+   "listDur": 0,
+   "loc": "L20-press",
+   "framing": "общий пустое кресло в прожекторе",
+   "text": "It was pricing the empty chair.",
+   "spoken": "It was pricing the empty chair",
+   "event": "на «chair» на кожанку на кресле вешается ценник «?» (к#227)",
+   "camera": "отъезд → стоп → рывок на «chair» + удары ×1",
+   "snap": 1.34,
+   "snapWord": "chair",
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.34
+    }
+   ]
+  },
+  {
+   "n": 184,
+   "ch": 6,
+   "chTitle": "Who Can Replace a Founder?",
+   "start": 458.384,
+   "end": 461.972,
+   "dur": 3.588,
+   "listDur": 0,
+   "loc": "T-title",
+   "framing": "шаблон титр",
+   "text": "Apple lost Steve Jobs twice.",
+   "spoken": "Apple lost Steve Jobs twice",
+   "event": "засвет в белое → титр «6. WHO CAN REPLACE A FOUNDER?» (к#157)",
+   "camera": "статично (стоп)"
+  },
+  {
+   "n": 185,
+   "ch": 6,
+   "chTitle": "Who Can Replace a Founder?",
+   "start": 461.972,
+   "end": 464.444,
+   "dur": 2.472,
+   "listDur": 0,
+   "loc": "L21-apple85",
+   "framing": "вставка яблоко на столе",
+   "text": "The first time, it nearly went broke.",
+   "spoken": "The first time it nearly went broke",
+   "event": "на «broke» яблоко «1985» чернеет и сморщивается (к#158)",
+   "camera": "наезд → стоп → рывок на «broke» + удары ×1",
+   "snap": 1.74,
+   "snapWord": "broke",
+   "beats": [
+    {
+     "t": 1.22,
+     "w": "nearly"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.74
+    }
+   ]
+  },
+  {
+   "n": 186,
+   "ch": 6,
+   "chTitle": "Who Can Replace a Founder?",
+   "start": 464.444,
+   "end": 468.089,
+   "dur": 3.645,
+   "listDur": 0,
+   "loc": "L22-apple11",
+   "framing": "вставка яблоко под лампой",
+   "text": "The second time, it became one of the richest …",
+   "spoken": "The second time it became one of the richest companies on Earth",
+   "event": "на «richest» яблоко «2011» наливается золотом, вокруг сыплются монеты (к#158)",
+   "camera": "наезд → стоп → рывок на «richest» + удары ×2",
+   "snap": 1.98,
+   "snapWord": "richest",
+   "beats": [
+    {
+     "t": 1.3,
+     "w": "became"
+    },
+    {
+     "t": 3.1,
+     "w": "Earth"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.98
+    }
+   ]
+  },
+  {
+   "n": 187,
+   "ch": 6,
+   "chTitle": "Who Can Replace a Founder?",
+   "start": 468.089,
+   "end": 471.127,
+   "dur": 3.038,
+   "listDur": 0,
+   "loc": "T-card",
+   "framing": "шаблон карточка",
+   "text": "The difference was who picked the next boss.",
+   "spoken": "The difference was who picked the next boss",
+   "event": "карточка «The difference was who picked the next boss.» (к#158)",
+   "camera": "статично (стоп)"
+  },
+  {
+   "n": 188,
+   "ch": 6,
+   "chTitle": "Who Can Replace a Founder?",
+   "start": 471.127,
+   "end": 472.774,
+   "dur": 1.647,
+   "listDur": 0,
+   "loc": "T-year",
+   "framing": "шаблон календарь",
+   "text": "Nineteen eighty-five.",
+   "spoken": "Nineteen eighty-five",
+   "event": "на «eighty-five» листок «1985» (к#159)",
+   "camera": "статично (стоп)",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.118
+    }
+   ]
+  },
+  {
+   "n": 189,
+   "ch": 6,
+   "chTitle": "Who Can Replace a Founder?",
+   "start": 472.774,
+   "end": 475.37,
+   "dur": 2.596,
+   "listDur": 0,
+   "loc": "L21-apple85",
+   "framing": "общий совет Apple 1985",
+   "text": "Apple's board strips Jobs of his duties.",
+   "spoken": "Apple's board strips Jobs of his duties",
+   "event": "на «strips» табличку «STEVE JOBS» снимают со стола; подпись «CUPERTINO · 1985» (к#159)",
+   "camera": "панорама вправо → стоп → рывок на «strips» + удары ×1",
+   "snap": 1.72,
+   "snapWord": "duties",
+   "beats": [
+    {
+     "t": 0.94,
+     "w": "Jobs"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.58
+    }
+   ]
+  },
+  {
+   "n": 190,
+   "ch": 6,
+   "chTitle": "Who Can Replace a Founder?",
+   "start": 475.37,
+   "end": 479.079,
+   "dur": 3.709,
+   "listDur": 0,
+   "loc": "L21-apple85",
+   "framing": "средний член совета (вип-пан)",
+   "text": "BOARD: We're backing the professional, Steve. …",
+   "spoken": "We're backing the professional Steve We'll take it from here Sure you will",
+   "event": "на «professional» член совета протягивает картонную коробку → вип-пан со смазом: на «Sure» Джобс берёт коробку; подпись «STEVE JOBS — APPLE CO-FOUNDER» (к#160–161)",
+   "camera": "стоп → вип-пан со смазом на JOBS",
+   "whip": {
+    "t": 2.784,
+    "from": "BOARD",
+    "to": "JOBS"
+   },
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.62
+    }
+   ]
+  },
+  {
+   "n": 191,
+   "ch": 6,
+   "chTitle": "Who Can Replace a Founder?",
+   "start": 479.079,
+   "end": 481.799,
+   "dur": 2.72,
+   "listDur": 0,
+   "loc": "L21-apple85",
+   "framing": "общий кресло под яблоком",
+   "text": "Apple goes through three CEOs in twelve years,",
+   "spoken": "Apple goes through three CEOs in twelve years",
+   "event": "на «three» таблички на кресле меняются трижды «CEO · CEO · CEO»; на «twelve» подпись «1985 → 1997» (к#162)",
+   "camera": "наезд → стоп → рывок на «three» и «twelve» + удары ×1",
+   "snap": 1.1,
+   "snapWord": "CEOs",
+   "snaps": [
+    {
+     "t": 2.02,
+     "w": "twelve"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.8
+    },
+    {
+     "p": 1,
+     "t": 2.02
+    }
+   ]
+  },
+  {
+   "n": 192,
+   "ch": 6,
+   "chTitle": "Who Can Replace a Founder?",
+   "start": 481.799,
+   "end": 484.05,
+   "dur": 2.251,
+   "listDur": 0,
+   "loc": "L21-apple85",
+   "framing": "вставка касса",
+   "text": "and nearly runs out of money.",
+   "spoken": "and nearly runs out of money",
+   "event": "на «money» ящик кассы выезжает пустым, из него вылетает моль (к#164)",
+   "camera": "наезд → стоп → рывок на «money» + удары ×1",
+   "snap": 1.58,
+   "snapWord": "money",
+   "beats": [
+    {
+     "t": 0.6,
+     "w": "nearly"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.58
+    }
+   ]
+  },
+  {
+   "n": 193,
+   "ch": 6,
+   "chTitle": "Who Can Replace a Founder?",
+   "start": 484.05,
+   "end": 485.693,
+   "dur": 1.643,
+   "listDur": 0,
+   "loc": "T-year",
+   "framing": "шаблон календарь",
+   "text": "Twenty eleven is the opposite.",
+   "spoken": "Twenty eleven is the opposite",
+   "event": "на «eleven» листки летят вперёд, встаёт «2011» (к#167)",
+   "camera": "статично (стоп)",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.19
+    }
+   ]
+  },
+  {
+   "n": 194,
+   "ch": 6,
+   "chTitle": "Who Can Replace a Founder?",
+   "start": 485.693,
+   "end": 488.782,
+   "dur": 3.089,
+   "listDur": 0,
+   "loc": "L22-apple11",
+   "framing": "вставка лист на столе",
+   "text": "Jobs picks his successor himself: Tim Cook.",
+   "spoken": "Jobs picks his successor himself Tim Cook",
+   "event": "на «successor» рука пишет «TIM COOK»; рядом связка ключей (к#169)",
+   "camera": "наезд → стоп → рывок на «successor» + удары ×1",
+   "snap": 2.46,
+   "snapWord": "Cook",
+   "beats": [
+    {
+     "t": 1.08,
+     "w": "himself"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.72
+    }
+   ]
+  },
+  {
+   "n": 195,
+   "ch": 6,
+   "chTitle": "Who Can Replace a Founder?",
+   "start": 488.782,
+   "end": 491.784,
+   "dur": 3.002,
+   "listDur": 0,
+   "loc": "L22-apple11",
+   "framing": "средний Джобс и Кук",
+   "text": "JOBS: It's yours, Tim. You already know where …",
+   "spoken": "It's yours Tim You already know where everything is",
+   "event": "на «yours» Джобс протягивает Куку ключи; на «everything» Кук оглядывает кабинет; подпись «TIM COOK — APPLE COO» (к#171)",
+   "camera": "наезд → стоп → рывок на «yours» и «everything» + удары ×2",
+   "snap": 1.36,
+   "snapWord": "already",
+   "snaps": [
+    {
+     "t": 2.06,
+     "w": "everything"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.18
+    },
+    {
+     "p": 1,
+     "t": 2.06
+    }
+   ]
+  },
+  {
+   "n": 196,
+   "ch": 6,
+   "chTitle": "Who Can Replace a Founder?",
+   "start": 491.784,
+   "end": 495.771,
+   "dur": 3.987,
+   "listDur": 0,
+   "loc": "T-chart",
+   "framing": "шаблон график Apple",
+   "text": "Cook took over a company worth about three hundred …",
+   "spoken": "Cook took over a company worth about three hundred and fifty billion dollars",
+   "event": "на «fifty» точка «$350B · 2011» (к#172)",
+   "camera": "наезд → стоп → рывок на «fifty» + удары ×2",
+   "snap": 2.27,
+   "snapWord": "fifty",
+   "beats": [
+    {
+     "t": 0.8,
+     "w": "company"
+    },
+    {
+     "t": 3.12,
+     "w": "dollars"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 2.27
+    }
+   ]
+  },
+  {
+   "n": 197,
+   "ch": 6,
+   "chTitle": "Who Can Replace a Founder?",
+   "start": 495.771,
+   "end": 497.744,
+   "dur": 1.973,
+   "listDur": 0,
+   "loc": "T-number",
+   "framing": "шаблон цифра",
+   "text": "It went on to be worth trillions.",
+   "spoken": "It went on to be worth trillions",
+   "event": "на «trillions» встаёт «TRILLIONS»; подпись «APPLE UNDER TIM COOK» (к#173)",
+   "camera": "наезд → стоп → рывок на «trillions» + удары ×1",
+   "snap": 1,
+   "snapWord": "trillions",
+   "ev": [
+    {
+     "p": 0,
+     "t": 1
+    }
+   ]
+  },
+  {
+   "n": 198,
+   "ch": 6,
+   "chTitle": "Who Can Replace a Founder?",
+   "start": 497.744,
+   "end": 501.074,
+   "dur": 3.33,
+   "listDur": 0,
+   "loc": "T-card",
+   "framing": "шаблон карточка",
+   "text": "Nvidia, this month, is nineteen eighty-five.",
+   "spoken": "Nvidia this month is nineteen eighty-five",
+   "event": "карточка «Nvidia, this month, is 1985.» (к#174)",
+   "camera": "статично (стоп)"
+  },
+  {
+   "n": 199,
+   "ch": 6,
+   "chTitle": "Who Can Replace a Founder?",
+   "start": 501.074,
+   "end": 502.534,
+   "dur": 1.46,
+   "listDur": 0,
+   "loc": "L23-podcast",
+   "framing": "общий подкаст-студия",
+   "text": "In March, on a podcast,",
+   "spoken": "In March on a podcast",
+   "event": "Дженсен и ведущий у микрофонов; на «March» подпись «MARCH 2026»; на «podcast» загорается «ON AIR» (к#176)",
+   "camera": "панорама влево → стоп → рывок на «podcast» + удары ×1",
+   "snap": 1.06,
+   "snapWord": "podcast",
+   "ev": [
+    {
+     "p": 1,
+     "t": 0.1
+    },
+    {
+     "p": 2,
+     "t": 1.06
+    }
+   ]
+  },
+  {
+   "n": 200,
+   "ch": 6,
+   "chTitle": "Who Can Replace a Founder?",
+   "start": 502.534,
+   "end": 505.809,
+   "dur": 3.275,
+   "listDur": 0,
+   "loc": "L23-podcast",
+   "framing": "крупно Дженсен",
+   "text": "Jensen waved off classic succession plans.",
+   "spoken": "Jensen waved off classic succession plans",
+   "event": "на «waved» Дженсен отмахивается; на «plans» папка «SUCCESSION PLAN» соскальзывает со стола (к#176)",
+   "camera": "наезд → стоп → рывок на «waved» и «plans» + удары ×1",
+   "snap": 1.48,
+   "snapWord": "classic",
+   "snaps": [
+    {
+     "t": 2.36,
+     "w": "plans"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.78
+    },
+    {
+     "p": 1,
+     "t": 2.36
+    }
+   ]
+  },
+  {
+   "n": 201,
+   "ch": 6,
+   "chTitle": "Who Can Replace a Founder?",
+   "start": 505.809,
+   "end": 510.523,
+   "dur": 4.714,
+   "listDur": 0,
+   "loc": "T-doc",
+   "framing": "шаблон цитата из подкаста",
+   "text": "His idea was to pass on what he knew \"as often and …",
+   "spoken": "His idea was to pass on what he knew as often and continuously as you can",
+   "event": "расшифровка «LEX FRIDMAN PODCAST #494»; на «continuously» подсвечивается «\"AS OFTEN AND CONTINUOUSLY AS YOU CAN.\"» (к#176)",
+   "camera": "наезд → стоп → рывок на «continuously» + удары ×2",
+   "snap": 2.96,
+   "snapWord": "continuously",
+   "beats": [
+    {
+     "t": 0.84,
+     "w": "pass"
+    },
+    {
+     "t": 2.44,
+     "w": "often"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 2.96
+    }
+   ]
+  },
+  {
+   "n": 202,
+   "ch": 6,
+   "chTitle": "Who Can Replace a Founder?",
+   "start": 510.523,
+   "end": 513.172,
+   "dur": 2.649,
+   "listDur": 0,
+   "loc": "L01-boardroom",
+   "framing": "вставка папка кандидатов",
+   "text": "And the real list of candidates didn't exist.",
+   "spoken": "And the real list of candidates didn't exist",
+   "event": "на «exist» папка «CANDIDATES» открывается — пустая (к#185)",
+   "camera": "наезд → стоп → рывок на «exist» + удары ×1",
+   "snap": 1.82,
+   "snapWord": "exist",
+   "beats": [
+    {
+     "t": 0.88,
+     "w": "candidates"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.82
+    }
+   ]
+  },
+  {
+   "n": 203,
+   "ch": 6,
+   "chTitle": "Who Can Replace a Founder?",
+   "start": 513.172,
+   "end": 515.952,
+   "dur": 2.78,
+   "listDur": 0,
+   "loc": "L01-boardroom",
+   "framing": "средний человек с портфелем",
+   "text": "The board had to hire an outside firm to write it.",
+   "spoken": "The board had to hire an outside firm to write it",
+   "event": "на «firm» в зал входит человек с портфелем «SEARCH FIRM» (к#186)",
+   "camera": "наезд → стоп → рывок на «firm» + удары ×2",
+   "snap": 1.26,
+   "snapWord": "firm",
+   "beats": [
+    {
+     "t": 0.64,
+     "w": "hire"
+    },
+    {
+     "t": 2.06,
+     "w": "write"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.26
+    }
+   ]
+  },
+  {
+   "n": 204,
+   "ch": 6,
+   "chTitle": "Who Can Replace a Founder?",
+   "start": 515.952,
+   "end": 520.919,
+   "dur": 4.967,
+   "listDur": 0,
+   "loc": "L24-ring",
+   "framing": "общий ринг — афиша боя",
+   "text": "EXEC: So who's on it? AIDE: Colette. A few of …",
+   "spoken": "So who's on it Colette A few of Jensen's engineers Maybe Lisa Su",
+   "event": "на «Colette» на афише «TONIGHT'S CARD» встаёт «KRESS»; на «engineers» — «ENGINEERS»; на «Su» — «LISA SU» (к#181–182)",
+   "camera": "наезд → стоп → рывок на «Colette» и «engineers» + удары ×2",
+   "snap": 2.207,
+   "snapWord": "Jensen's",
+   "snaps": [
+    {
+     "t": 2.687,
+     "w": "engineers"
+    }
+   ],
+   "beats": [
+    {
+     "t": 3.687,
+     "w": "Maybe"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.867
+    },
+    {
+     "p": 1,
+     "t": 2.687
+    },
+    {
+     "p": 2,
+     "t": 4.347
+    }
+   ]
+  },
+  {
+   "n": 205,
+   "ch": 6,
+   "chTitle": "Who Can Replace a Founder?",
+   "start": 520.919,
+   "end": 523.284,
+   "dur": 2.365,
+   "listDur": 0,
+   "loc": "L24-ring",
+   "framing": "средний Лиза Су выходит на ринг",
+   "text": "EXEC: Doesn't she run AMD? The rival?",
+   "spoken": "Doesn't she run AMD The rival",
+   "event": "на «AMD» на халате надпись «AMD»; подпись «LISA SU — AMD CEO» (к#183)",
+   "camera": "наезд → стоп → рывок на «AMD» + удары ×1",
+   "snap": 1.66,
+   "snapWord": "rival",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.58
+    }
+   ]
+  },
+  {
+   "n": 206,
+   "ch": 6,
+   "chTitle": "Who Can Replace a Founder?",
+   "start": 523.284,
+   "end": 526.447,
+   "dur": 3.163,
+   "listDur": 0,
+   "loc": "L24-ring",
+   "framing": "крупно два портрета у ринга",
+   "text": "AIDE: Yes. She's also a distant relative of …",
+   "spoken": "Yes She's also a distant relative of Jensen's",
+   "event": "на «relative» между портретами Су и Дженсена натягивается нить «DISTANT RELATIVES» (к#184)",
+   "camera": "наезд → стоп → рывок на «relative» + удары ×2",
+   "snap": 1.7,
+   "snapWord": "relative",
+   "beats": [
+    {
+     "t": 0.86,
+     "w": "She's"
+    },
+    {
+     "t": 2.34,
+     "w": "Jensen's"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.7
+    }
+   ]
+  },
+  {
+   "n": 207,
+   "ch": 6,
+   "chTitle": "Who Can Replace a Founder?",
+   "start": 526.447,
+   "end": 529.147,
+   "dur": 2.7,
+   "listDur": 0,
+   "loc": "L04-congress",
+   "framing": "общий Капитолий",
+   "text": "Whoever gets the job also inherits Washington",
+   "spoken": "Whoever gets the job also inherits Washington",
+   "event": "на «Washington» на ступенях Капитолия лента-бант «TO WHOEVER»; подпись «WASHINGTON» (к#187)",
+   "camera": "подъём → стоп → рывок на «Washington» + удары ×1",
+   "snap": 1.82,
+   "snapWord": "Washington",
+   "beats": [
+    {
+     "t": 1.26,
+     "w": "inherits"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.82
+    }
+   ]
+  },
+  {
+   "n": 208,
+   "ch": 6,
+   "chTitle": "Who Can Replace a Founder?",
+   "start": 529.147,
+   "end": 531.192,
+   "dur": 2.045,
+   "listDur": 0,
+   "loc": "L04-congress",
+   "framing": "средний Дженсен жмёт руки",
+   "text": "where Jensen did the talking himself.",
+   "spoken": "where Jensen did the talking himself",
+   "event": "на «talking» Дженсен жмёт руку конгрессмену, вспышка фотографа (к#188)",
+   "camera": "наезд → стоп → рывок на «talking» + удары ×1",
+   "snap": 0.9,
+   "snapWord": "talking",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.9
+    }
+   ]
+  },
+  {
+   "n": 209,
+   "ch": 6,
+   "chTitle": "Who Can Replace a Founder?",
+   "start": 531.192,
+   "end": 536.596,
+   "dur": 5.404,
+   "listDur": 0,
+   "loc": "T-number",
+   "framing": "шаблон доля",
+   "text": "Last year, the President wanted twenty percent of …",
+   "spoken": "Last year the President wanted twenty percent of Nvidia's China chip sales for the government",
+   "event": "на «twenty» встаёт «20%»; подпись «OF NVIDIA'S CHINA CHIP SALES» (к#189)",
+   "camera": "наезд → стоп → рывок на «twenty» + удары ×2",
+   "snap": 2.78,
+   "snapWord": "Nvidia's",
+   "beats": [
+    {
+     "t": 1,
+     "w": "President"
+    },
+    {
+     "t": 4.62,
+     "w": "government"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.62
+    }
+   ]
+  },
+  {
+   "n": 210,
+   "ch": 6,
+   "chTitle": "Who Can Replace a Founder?",
+   "start": 536.596,
+   "end": 538.798,
+   "dur": 2.202,
+   "listDur": 0,
+   "loc": "L25-oval",
+   "framing": "средний Трамп и Дженсен",
+   "text": "Jensen talked him down to fifteen.",
+   "spoken": "Jensen talked him down to fifteen",
+   "event": "на «fifteen» Трамп зачёркивает на листе «20%» и пишет «15%» (к#189–190)",
+   "camera": "наезд → стоп → рывок на «fifteen» + удары ×1",
+   "snap": 1.28,
+   "snapWord": "fifteen",
+   "beats": [
+    {
+     "t": 0.86,
+     "w": "down"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.28
+    }
+   ]
+  },
+  {
+   "n": 211,
+   "ch": 6,
+   "chTitle": "Who Can Replace a Founder?",
+   "start": 538.798,
+   "end": 540.352,
+   "dur": 1.554,
+   "listDur": 0,
+   "loc": "L25-oval",
+   "framing": "вставка фото рукопожатия",
+   "text": "That deal was personal.",
+   "spoken": "That deal was personal",
+   "event": "на «personal» рукопожатие застывает фотографией в рамке (к#191)",
+   "camera": "наезд → стоп → рывок на «personal»",
+   "snap": 0.66,
+   "snapWord": "personal",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.66
+    }
+   ]
+  },
+  {
+   "n": 212,
+   "ch": 6,
+   "chTitle": "Who Can Replace a Founder?",
+   "start": 540.352,
+   "end": 543.652,
+   "dur": 3.3,
+   "listDur": 0,
+   "loc": "T-split",
+   "framing": "шаблон сплит слушания / дружба",
+   "text": "A new boss inherits the hearings, not the …",
+   "spoken": "A new boss inherits the hearings not the friendship",
+   "event": "слева на «hearings» на стол падает коробка «HEARINGS»; справа на «friendship» рамка с рукопожатием трескается (к#192)",
+   "camera": "наезд → стоп → рывок на «hearings» и «friendship» + удары ×2",
+   "snap": 1.56,
+   "snapWord": "hearings",
+   "snaps": [
+    {
+     "t": 2.92,
+     "w": "friendship"
+    }
+   ],
+   "beats": [
+    {
+     "t": 0.56,
+     "w": "inherits"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.56
+    },
+    {
+     "p": 1,
+     "t": 2.92
+    }
+   ]
+  },
+  {
+   "n": 213,
+   "ch": 7,
+   "chTitle": "The Man Who Wants Him Back",
+   "start": 543.652,
+   "end": 546.354,
+   "dur": 2.702,
+   "listDur": 0,
+   "loc": "T-title",
+   "framing": "шаблон титр",
+   "text": "The board isn't waiting.",
+   "spoken": "The board isn't waiting",
+   "event": "засвет в белое → титр «7. THE MAN WHO WANTS HIM BACK»",
+   "camera": "статично (стоп)"
+  },
+  {
+   "n": 214,
+   "ch": 7,
+   "chTitle": "The Man Who Wants Him Back",
+   "start": 546.354,
+   "end": 549.812,
+   "dur": 3.458,
+   "listDur": 0,
+   "loc": "L01-boardroom",
+   "framing": "общий совет",
+   "text": "It named its first chairman ever: Harvey Jones.",
+   "spoken": "It named its first chairman ever Harvey Jones",
+   "event": "на «chairman» на кресло председателя ставят табличку «CHAIRMAN»; на «Jones» подпись «HARVEY JONES — NVIDIA CHAIRMAN» (к#178)",
+   "camera": "панорама вправо → стоп → рывок на «chairman» + удары ×1",
+   "snap": 2.3,
+   "snapWord": "Harvey",
+   "beats": [
+    {
+     "t": 1.34,
+     "w": "ever"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.88
+    },
+    {
+     "p": 1,
+     "t": 2.54
+    }
+   ]
+  },
+  {
+   "n": 215,
+   "ch": 7,
+   "chTitle": "The Man Who Wants Him Back",
+   "start": 549.812,
+   "end": 552.432,
+   "dur": 2.62,
+   "listDur": 0,
+   "loc": "L01-boardroom",
+   "framing": "средний хедхантеры с биноклями",
+   "text": "It hired headhunters, Heidrick Struggles,",
+   "spoken": "It hired headhunters Heidrick Struggles",
+   "event": "на «headhunters» в двери двое с биноклями; на «Heidrick» подпись «HEIDRICK & STRUGGLES» (к#186)",
+   "camera": "наезд → стоп → рывок на «headhunters» и «Heidrick» + удары ×1",
+   "snap": 1.44,
+   "snapWord": "Heidrick",
+   "beats": [
+    {
+     "t": 2.08,
+     "w": "Struggles"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.3
+    },
+    {
+     "p": 1,
+     "t": 1.44
+    }
+   ]
+  },
+  {
+   "n": 216,
+   "ch": 7,
+   "chTitle": "The Man Who Wants Him Back",
+   "start": 552.432,
+   "end": 554.387,
+   "dur": 1.955,
+   "listDur": 0,
+   "loc": "L01-boardroom",
+   "framing": "вставка объявление на стене",
+   "text": "to find a new CEO.",
+   "spoken": "to find a new CEO",
+   "event": "на «CEO» на стену шлёпается объявление «WANTED: CEO»",
+   "camera": "наезд → стоп → рывок на «CEO» + удары ×1",
+   "snap": 0.98,
+   "snapWord": "CEO",
+   "beats": [
+    {
+     "t": 0.38,
+     "w": "find"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.98
+    }
+   ]
+  },
+  {
+   "n": 217,
+   "ch": 7,
+   "chTitle": "The Man Who Wants Him Back",
+   "start": 554.387,
+   "end": 556.486,
+   "dur": 2.099,
+   "listDur": 0,
+   "loc": "L01-boardroom",
+   "framing": "крупно Джонс",
+   "text": "JONES: We are not planning to bring Jensen back.",
+   "spoken": "We are not planning to bring Jensen back",
+   "event": "на «back» Джонс закрывает дверцу шкафа с кожанкой",
+   "camera": "наезд → стоп → рывок на «back» + удары ×2",
+   "snap": 1.4,
+   "snapWord": "back",
+   "beats": [
+    {
+     "t": 0.42,
+     "w": "planning"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.4
+    }
+   ]
+  },
+  {
+   "n": 218,
+   "ch": 7,
+   "chTitle": "The Man Who Wants Him Back",
+   "start": 556.486,
+   "end": 559.914,
+   "dur": 3.428,
+   "listDur": 0,
+   "loc": "L25-oval",
+   "framing": "общий Овальный кабинет",
+   "text": "But Washington has other plans. And they keep …",
+   "spoken": "But Washington has other plans And they keep changing",
+   "event": "на «Washington» Трамп берёт телефон; на «changing» флюгер на столе разворачивается (к#193)",
+   "camera": "наезд → стоп → рывок на «Washington» + удары ×2",
+   "snap": 2.123,
+   "snapWord": "they",
+   "beats": [
+    {
+     "t": 1.22,
+     "w": "plans"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.12
+    },
+    {
+     "p": 1,
+     "t": 2.503
+    }
+   ]
+  },
+  {
+   "n": 219,
+   "ch": 7,
+   "chTitle": "The Man Who Wants Him Back",
+   "start": 559.914,
+   "end": 563.814,
+   "dur": 3.9,
+   "listDur": 0,
+   "loc": "L25-oval",
+   "framing": "крупно Трамп печатает",
+   "text": "The same day Jensen resigned, the President had …",
+   "spoken": "The same day Jensen resigned the President had his own pick",
+   "event": "на «resigned» подпись «NOV 12»; на «pick» большой палец жмёт «отправить» (к#193)",
+   "camera": "наезд → стоп → рывок на «resigned» и «pick» + удары ×2",
+   "snap": 1.94,
+   "snapWord": "President",
+   "snaps": [
+    {
+     "t": 2.86,
+     "w": "pick"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.8
+    },
+    {
+     "p": 1,
+     "t": 2.86
+    }
+   ]
+  },
+  {
+   "n": 220,
+   "ch": 7,
+   "chTitle": "The Man Who Wants Him Back",
+   "start": 563.814,
+   "end": 567.074,
+   "dur": 3.26,
+   "listDur": 0,
+   "loc": "T-xpost",
+   "framing": "шаблон пост Truth Social",
+   "text": "\"TIM COOK of Apple. A Legend replaces a Legend!\"",
+   "spoken": "TIM COOK of Apple A Legend replaces a Legend",
+   "event": "пост «NOV 12, 2026» печатается сам; на «Legend» подсвечивается «A Legend replaces a Legend!» (к#194)",
+   "camera": "наезд → стоп → рывок на «Legend» + удары ×2",
+   "snap": 1.46,
+   "snapWord": "Legend",
+   "beats": [
+    {
+     "t": 0.74,
+     "w": "Apple"
+    },
+    {
+     "t": 2.56,
+     "w": "Legend"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 1.46
+    }
+   ]
+  },
+  {
+   "n": 221,
+   "ch": 7,
+   "chTitle": "The Man Who Wants Him Back",
+   "start": 567.074,
+   "end": 569.186,
+   "dur": 2.112,
+   "listDur": 0,
+   "loc": "L01-boardroom",
+   "framing": "крупно руководитель с телефоном",
+   "text": "EXEC: Doesn't Tim Cook already have a job?",
+   "spoken": "Doesn't Tim Cook already have a job",
+   "event": "на «job» руководитель разворачивает телефон с постом к камере (к#195)",
+   "camera": "наезд → стоп → рывок на «job» + удары ×1",
+   "snap": 1.46,
+   "snapWord": "job",
+   "beats": [
+    {
+     "t": 0.82,
+     "w": "already"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.46
+    }
+   ]
+  },
+  {
+   "n": 222,
+   "ch": 7,
+   "chTitle": "The Man Who Wants Him Back",
+   "start": 569.186,
+   "end": 573.405,
+   "dur": 4.219,
+   "listDur": 0,
+   "loc": "L22-apple11",
+   "framing": "общий кабинет Кука",
+   "text": "AIDE: He stepped down as Apple's CEO in September. …",
+   "spoken": "He stepped down as Apple's CEO in September He's chairman now",
+   "event": "на «September» табличка на двери «CEO» сменяется на «CHAIRMAN»; подпись «SEPTEMBER 2026» (к#195)",
+   "camera": "наезд → стоп → рывок на «September» и «CHAIRMAN» + удары ×2",
+   "snap": 2.04,
+   "snapWord": "September",
+   "snaps": [
+    {
+     "t": 3.26,
+     "w": "chairman"
+    }
+   ],
+   "beats": [
+    {
+     "t": 0.28,
+     "w": "down"
+    },
+    {
+     "t": 0.9,
+     "w": "Apple's"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 2.04
+    }
+   ]
+  },
+  {
+   "n": 223,
+   "ch": 7,
+   "chTitle": "The Man Who Wants Him Back",
+   "start": 573.405,
+   "end": 578.27,
+   "dur": 4.865,
+   "listDur": 0,
+   "loc": "T-split",
+   "framing": "шаблон сплит два пустых кресла",
+   "text": "So the pick to replace a CEO who just left… is a …",
+   "spoken": "So the pick to replace a CEO who just left is a CEO who just left",
+   "event": "слева на «replace» кресло «NVIDIA · JUST LEFT»; справа на «is» кресло «APPLE · JUST LEFT» (к#195)",
+   "camera": "наезд → стоп → рывок на «replace» и «is» + удары ×2",
+   "snap": 2.08,
+   "snapWord": "left",
+   "beats": [
+    {
+     "t": 4.14,
+     "w": "left"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.6
+    },
+    {
+     "p": 1,
+     "t": 2.46
+    }
+   ]
+  },
+  {
+   "n": 224,
+   "ch": 7,
+   "chTitle": "The Man Who Wants Him Back",
+   "start": 578.27,
+   "end": 579.606,
+   "dur": 1.336,
+   "listDur": 0,
+   "loc": "T-year",
+   "framing": "шаблон календарь",
+   "text": "November sixteenth.",
+   "spoken": "November sixteenth",
+   "event": "на «sixteenth» листок «NOV 16»",
+   "camera": "статично (стоп)",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.44
+    }
+   ]
+  },
+  {
+   "n": 225,
+   "ch": 7,
+   "chTitle": "The Man Who Wants Him Back",
+   "start": 579.606,
+   "end": 583.571,
+   "dur": 3.965,
+   "listDur": 0,
+   "loc": "T-card",
+   "framing": "шаблон карточка-цитата",
+   "text": "The President: \"Nobody's proven that she's a spy.\"",
+   "spoken": "The President Nobody's proven that she's a spy",
+   "event": "карточка «\"Nobody's proven that she's a spy.\" — DONALD TRUMP, NOV 16»",
+   "camera": "статично (стоп)"
+  },
+  {
+   "n": 226,
+   "ch": 7,
+   "chTitle": "The Man Who Wants Him Back",
+   "start": 583.571,
+   "end": 586.791,
+   "dur": 3.22,
+   "listDur": 0,
+   "loc": "T-year",
+   "framing": "шаблон календарь",
+   "text": "November twenty-third, a new idea:",
+   "spoken": "November twenty-third a new idea",
+   "event": "на «twenty-third» листок «NOV 23»",
+   "camera": "статично (стоп)",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.3
+    }
+   ]
+  },
+  {
+   "n": 227,
+   "ch": 7,
+   "chTitle": "The Man Who Wants Him Back",
+   "start": 586.791,
+   "end": 590.059,
+   "dur": 3.268,
+   "listDur": 0,
+   "loc": "T-xpost",
+   "framing": "шаблон пост Truth Social",
+   "text": "\"I hope the Board of Nvidia rehires Jensen Huang.\"",
+   "spoken": "I hope the Board of Nvidia rehires Jensen Huang",
+   "event": "пост «NOV 23, 2026»; на «rehires» подсвечивается «rehires Jensen Huang»",
+   "camera": "наезд → стоп → рывок на «rehires» + удары ×2",
+   "snap": 1.26,
+   "snapWord": "rehires",
+   "beats": [
+    {
+     "t": 0.58,
+     "w": "Board"
+    },
+    {
+     "t": 2.04,
+     "w": "Jensen"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 1.26
+    }
+   ]
+  },
+  {
+   "n": 228,
+   "ch": 7,
+   "chTitle": "The Man Who Wants Him Back",
+   "start": 590.059,
+   "end": 593.139,
+   "dur": 3.08,
+   "listDur": 0,
+   "loc": "L25-oval",
+   "framing": "общий Трамп с кожанкой",
+   "text": "In under two weeks, the President's pick went from …",
+   "spoken": "In under two weeks the President's pick went from Tim Cook",
+   "event": "Трамп держит кожанку; на «Cook» протягивает её к фото Кука (к#25, к#192)",
+   "camera": "панорама вправо → стоп → рывок на «Cook» + удары ×2",
+   "snap": 2.76,
+   "snapWord": "Cook",
+   "beats": [
+    {
+     "t": 0.54,
+     "w": "weeks"
+    },
+    {
+     "t": 1.34,
+     "w": "President's"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 2.76
+    }
+   ]
+  },
+  {
+   "n": 229,
+   "ch": 7,
+   "chTitle": "The Man Who Wants Him Back",
+   "start": 593.139,
+   "end": 595.453,
+   "dur": 2.314,
+   "listDur": 0,
+   "loc": "L25-oval",
+   "framing": "крупно Трамп с кожанкой",
+   "text": "back to the man who just quit.",
+   "spoken": "back to the man who just quit",
+   "event": "на «quit» Трамп разворачивается и протягивает кожанку к фото Дженсена",
+   "camera": "наезд → стоп → рывок на «quit» + удары ×1",
+   "snap": 1.62,
+   "snapWord": "quit",
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.62
+    }
+   ]
+  },
+  {
+   "n": 230,
+   "ch": 7,
+   "chTitle": "The Man Who Wants Him Back",
+   "start": 595.453,
+   "end": 599.645,
+   "dur": 4.192,
+   "listDur": 0,
+   "loc": "L01-boardroom",
+   "framing": "средний два члена совета (вип-пан)",
+   "text": "BOARD MEMBER: Can he do that? BOARD MEMBER 2: No. …",
+   "spoken": "Can he do that No But he can make it very hard to say no",
+   "event": "на «do» член совета показывает на телефон → вип-пан со смазом: на «hard» второй кладёт телефон экраном вниз — он тут же звонит",
+   "camera": "стоп → вип-пан со смазом на BOARD MEMBER 2",
+   "whip": {
+    "t": 0.866,
+    "from": "BOARD MEMBER",
+    "to": "BOARD MEMBER 2"
+   },
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.22
+    }
+   ]
+  },
+  {
+   "n": 231,
+   "ch": 7,
+   "chTitle": "The Man Who Wants Him Back",
+   "start": 599.645,
+   "end": 602.697,
+   "dur": 3.052,
+   "listDur": 0,
+   "loc": "L01-boardroom",
+   "framing": "вставка кресло CEO",
+   "text": "Because the next boss doesn't just inherit the …",
+   "spoken": "Because the next boss doesn't just inherit the chips",
+   "event": "на «chips» на пустое кресло CEO ставят коробку «CHIPS»",
+   "camera": "наезд → стоп → рывок на «chips» + удары ×2",
+   "snap": 2.32,
+   "snapWord": "chips",
+   "beats": [
+    {
+     "t": 0.86,
+     "w": "doesn't"
+    },
+    {
+     "t": 1.64,
+     "w": "inherit"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 2.32
+    }
+   ]
+  },
+  {
+   "n": 232,
+   "ch": 7,
+   "chTitle": "The Man Who Wants Him Back",
+   "start": 602.697,
+   "end": 606.117,
+   "dur": 3.42,
+   "listDur": 0,
+   "loc": "L01-boardroom",
+   "framing": "сверхкрупно стопка коробок на кресле",
+   "text": "They inherit China, export rules, and Congress.",
+   "spoken": "They inherit China export rules and Congress",
+   "event": "на «China» сверху падает коробка «CHINA»; на «export» — «EXPORT RULES»; на «Congress» — «CONGRESS», стопка шатается",
+   "camera": "наезд → стоп → рывок на «China» и «export» + удары ×1",
+   "snap": 1.42,
+   "snapWord": "export",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.42
+    },
+    {
+     "p": 1,
+     "t": 1.42
+    },
+    {
+     "p": 2,
+     "t": 2.52
+    }
+   ]
+  },
+  {
+   "n": 233,
+   "ch": 7,
+   "chTitle": "The Man Who Wants Him Back",
+   "start": 606.117,
+   "end": 608.377,
+   "dur": 2.26,
+   "listDur": 0,
+   "loc": "T-year",
+   "framing": "шаблон календарь",
+   "text": "And on December first, Jensen is due",
+   "spoken": "And on December first Jensen is due",
+   "event": "на «December» листок «DEC 1»",
+   "camera": "статично (стоп)",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.22
+    }
+   ]
+  },
+  {
+   "n": 234,
+   "ch": 7,
+   "chTitle": "The Man Who Wants Him Back",
+   "start": 608.377,
+   "end": 610.781,
+   "dur": 2.404,
+   "listDur": 0,
+   "loc": "L04-congress",
+   "framing": "общий зал слушаний",
+   "text": "to sit down with three House committees.",
+   "spoken": "to sit down with three House committees",
+   "event": "на «three» загораются три таблички комитетов; в центре стол свидетеля «MR. HUANG»; подпись «PER CNN»",
+   "camera": "отъезд → стоп → рывок на «three» + удары ×1",
+   "snap": 0.84,
+   "snapWord": "three",
+   "beats": [
+    {
+     "t": 1.46,
+     "w": "committees"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.84
+    }
+   ]
+  },
+  {
+   "n": 235,
+   "ch": 7,
+   "chTitle": "The Man Who Wants Him Back",
+   "start": 610.781,
+   "end": 614.499,
+   "dur": 3.718,
+   "listDur": 0,
+   "loc": "L04-congress",
+   "framing": "крупно стол свидетеля",
+   "text": "The man who left still has to answer the questions.",
+   "spoken": "The man who left still has to answer the questions",
+   "event": "на «questions» на микрофоне загорается красный огонёк",
+   "camera": "наезд → стоп → рывок на «questions» + удары ×2",
+   "snap": 2.02,
+   "snapWord": "questions",
+   "beats": [
+    {
+     "t": 0.8,
+     "w": "still"
+    },
+    {
+     "t": 1.6,
+     "w": "answer"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 2.02
+    }
+   ]
+  },
+  {
+   "n": 236,
+   "ch": 8,
+   "chTitle": "Finale",
+   "start": 614.499,
+   "end": 617.719,
+   "dur": 3.22,
+   "listDur": 0,
+   "loc": "L27-tsmc",
+   "framing": "общий кабинет TSMC 2013",
+   "text": "In twenty thirteen, the founder of TSMC",
+   "spoken": "In twenty thirteen the founder of TSMC",
+   "event": "на «thirteen» подпись «HSINCHU · 2013»; на «founder» подпись «MORRIS CHANG — TSMC FOUNDER» (к#219)",
+   "camera": "панорама вправо → стоп → рывок на «founder» + удары ×1",
+   "snap": 1.52,
+   "snapWord": "founder",
+   "beats": [
+    {
+     "t": 2.08,
+     "w": "TSMC"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.392
+    },
+    {
+     "p": 1,
+     "t": 1.52
+    }
+   ]
+  },
+  {
+   "n": 237,
+   "ch": 8,
+   "chTitle": "Finale",
+   "start": 617.719,
+   "end": 619.899,
+   "dur": 2.18,
+   "listDur": 0,
+   "loc": "L27-tsmc",
+   "framing": "вставка пластина на столе",
+   "text": "the company that makes Nvidia's chips",
+   "spoken": "the company that makes Nvidia's chips",
+   "event": "на «chips» на кремниевой пластине вспыхивают зелёные квадраты «NVIDIA»",
+   "camera": "наезд → стоп → рывок на «chips» + удары ×1",
+   "snap": 1.58,
+   "snapWord": "chips",
+   "beats": [
+    {
+     "t": 1.04,
+     "w": "Nvidia's"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.58
+    }
+   ]
+  },
+  {
+   "n": 238,
+   "ch": 8,
+   "chTitle": "Finale",
+   "start": 619.899,
+   "end": 621.846,
+   "dur": 1.947,
+   "listDur": 0,
+   "loc": "L27-tsmc",
+   "framing": "средний Чанг и Дженсен",
+   "text": "offered Jensen the top job there.",
+   "spoken": "offered Jensen the top job there",
+   "event": "на «job» Чанг пододвигает табличку «CEO — TSMC»; часы на столе «10 MIN» (к#220–221)",
+   "camera": "наезд → стоп → рывок на «job» + удары ×1",
+   "snap": 1.08,
+   "snapWord": "job",
+   "beats": [
+    {
+     "t": 0.28,
+     "w": "Jensen"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.08
+    }
+   ]
+  },
+  {
+   "n": 239,
+   "ch": 8,
+   "chTitle": "Finale",
+   "start": 621.846,
+   "end": 624.715,
+   "dur": 2.869,
+   "listDur": 0,
+   "loc": "L27-tsmc",
+   "framing": "крупно Дженсен",
+   "text": "Jensen said no. He already had a job.",
+   "spoken": "Jensen said no He already had a job",
+   "event": "на «no» Дженсен отодвигает табличку; на «job» поправляет воротник кожанки (к#222–223)",
+   "camera": "наезд → стоп → рывок на «no» и «job» + удары ×1",
+   "snap": 1.499,
+   "snapWord": "already",
+   "snaps": [
+    {
+     "t": 2.219,
+     "w": "job"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.7
+    },
+    {
+     "p": 1,
+     "t": 2.219
+    }
+   ]
+  },
+  {
+   "n": 240,
+   "ch": 8,
+   "chTitle": "Finale",
+   "start": 624.715,
+   "end": 625.931,
+   "dur": 1.216,
+   "listDur": 0,
+   "loc": "L02-ceo-office",
+   "framing": "общий пустое кресло с кожанкой",
+   "text": "He doesn't anymore.",
+   "spoken": "He doesn't anymore",
+   "event": "на «anymore» кожанка на пустом кресле рассыпается листками по столам (к#224–225)",
+   "camera": "отъезд → стоп → рывок на «anymore»",
+   "snap": 0.36,
+   "snapWord": "anymore",
+   "ev": [
+    {
+     "p": 0,
+     "t": 0.36
+    }
+   ]
+  },
+  {
+   "n": 241,
+   "ch": 8,
+   "chTitle": "Finale",
+   "start": 625.931,
+   "end": 628.483,
+   "dur": 2.552,
+   "listDur": 0,
+   "loc": "3D-conveyor",
+   "framing": "3D конвейер с тележками денег",
+   "text": "Nvidia will keep making money for years.",
+   "spoken": "Nvidia will keep making money for years",
+   "event": "тележки с деньгами едут по ленте; на «years» над лентой табло «2026 · 2027 · 2028» (к#217)",
+   "camera": "проезд → стоп → рывок на «years»",
+   "snap": 1.76,
+   "snapWord": "years",
+   "ev": [
+    {
+     "p": 1,
+     "t": 1.76
+    }
+   ]
+  },
+  {
+   "n": 242,
+   "ch": 8,
+   "chTitle": "Finale",
+   "start": 628.483,
+   "end": 631.208,
+   "dur": 2.725,
+   "listDur": 0,
+   "loc": "T-chart",
+   "framing": "шаблон дорога-график",
+   "text": "The chips are mapped out through twenty …",
+   "spoken": "The chips are mapped out through twenty twenty-eight",
+   "event": "дорога-линия поднимается вверх к флажку «2028»; на «twenty-eight» линия доходит до флажка и обрывается (к#214)",
+   "camera": "наезд → стоп → рывок на «twenty-eight» + удары ×1",
+   "snap": 1.634,
+   "snapWord": "twenty-eight",
+   "beats": [
+    {
+     "t": 1.06,
+     "w": "through"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 1.634
+    }
+   ]
+  },
+  {
+   "n": 243,
+   "ch": 8,
+   "chTitle": "Finale",
+   "start": 631.208,
+   "end": 632.832,
+   "dur": 1.624,
+   "listDur": 0,
+   "loc": "T-card",
+   "framing": "шаблон карточка",
+   "text": "The danger isn't a crash.",
+   "spoken": "The danger isn't a crash",
+   "event": "карточка «The danger isn't a crash.» (к#215–216)",
+   "camera": "статично (стоп)"
+  },
+  {
+   "n": 244,
+   "ch": 8,
+   "chTitle": "Finale",
+   "start": 632.832,
+   "end": 634.352,
+   "dur": 1.52,
+   "listDur": 0,
+   "loc": "L01-boardroom",
+   "framing": "общий пустая доска",
+   "text": "It's that nobody left in charge",
+   "spoken": "It's that nobody left in charge",
+   "event": "у доски «NEXT CUDA» люди с калькуляторами; на «charge» все поворачиваются друг к другу — никто не берёт маркер (к#218)",
+   "camera": "наезд → стоп → рывок на «charge» + удары ×1",
+   "snap": 1.14,
+   "snapWord": "charge",
+   "beats": [
+    {
+     "t": 0.26,
+     "w": "nobody"
+    }
+   ],
+   "ev": [
+    {
+     "p": 1,
+     "t": 1.14
+    }
+   ]
+  },
+  {
+   "n": 245,
+   "ch": 8,
+   "chTitle": "Finale",
+   "start": 634.352,
+   "end": 637.061,
+   "dur": 2.709,
+   "listDur": 0,
+   "loc": "L01-boardroom",
+   "framing": "сверхкрупно маркер у доски",
+   "text": "is paid to make the next bet like CUDA.",
+   "spoken": "is paid to make the next bet like CUDA",
+   "event": "на «CUDA» колпачок маркера щёлкает и закрывается; на калькуляторе «0» (к#218)",
+   "camera": "наезд → стоп → рывок на «CUDA» + удары ×2",
+   "snap": 1.96,
+   "snapWord": "CUDA",
+   "beats": [
+    {
+     "t": 0.32,
+     "w": "paid"
+    },
+    {
+     "t": 1.16,
+     "w": "next"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.96
+    }
+   ]
+  },
+  {
+   "n": 246,
+   "ch": 8,
+   "chTitle": "Finale",
+   "start": 637.061,
+   "end": 640.493,
+   "dur": 3.432,
+   "listDur": 0,
+   "loc": "L20-press",
+   "framing": "общий пустое кресло в прожекторе",
+   "text": "And right now, nobody knows who gets to make it.",
+   "spoken": "And right now nobody knows who gets to make it",
+   "event": "на «nobody» прожектор сужается до кожанки на пустом кресле; табличка «CEO: ?» (к#227–228)",
+   "camera": "отъезд → стоп → рывок на «nobody» + удары ×2",
+   "snap": 1.06,
+   "snapWord": "nobody",
+   "beats": [
+    {
+     "t": 2.1,
+     "w": "gets"
+    }
+   ],
+   "ev": [
+    {
+     "p": 0,
+     "t": 1.06
+    }
+   ]
+  },
+  {
+   "n": 247,
+   "ch": 8,
+   "chTitle": "Finale",
+   "start": 640.493,
+   "end": 642.493,
+   "dur": 2,
+   "listDur": 2,
+   "loc": "L20-press",
+   "framing": "сверхкрупно кожанка на кресле",
+   "text": "— (без голоса, музыка)",
+   "spoken": "",
+   "event": "кожанка в луче; прожектор гаснет (к#229)",
+   "camera": "медленный наезд"
+  }
+ ]
+}

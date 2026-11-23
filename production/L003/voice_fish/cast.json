@@ -1,0 +1,123 @@
+{
+ "_note": "Голоса L003 в Fish Audio. NARRATOR и JENSEN — как в L002/L001. AIDE, BOARD MEMBER, ENGINEER — голоса тех же ролей L002; VIEWER — голос USER из L002. Новые роли (COLETTE, JONES, SEGA, CFO, EXEC, BOARD) — публичная библиотека Fish, кандидаты из уже проверенного пула L001/L002 (без клонов знаменитостей/персонажей), по одной пробе (cast_probe.py). Цитаты Трампа читает NARRATOR как цитаты (решение о голосе — за Рауаном).",
+ "model": "s2.1-pro-free",
+ "NARRATOR": {
+  "id": "e686ae649ee44f219a108aacba206c1a",
+  "name": "Calm Storyteller",
+  "speed": 0.96,
+  "temperature": 0.75,
+  "top_p": 0.75,
+  "f0_track_hz": 90
+ },
+ "JENSEN": {
+  "id": "b7204d4e40ef4a548c7c8547b7f73492",
+  "name": "Alok",
+  "speed": 1.0,
+  "note": "как в L001 (Alok); камео Дженсена Хуанга",
+  "f0_track_hz": 110
+ },
+ "AIDE": {
+  "id": "05aff7ff557d45d2ace9a639452451ea",
+  "name": "News reporter",
+  "speed": 1.0,
+  "f0_hz": 130,
+  "note": "мужской, чёткий, деловой; в L001 — AIDE. Заменил Paula (женский, совпадал с COLETTE по высоте)",
+  "f0_track_hz": 127
+ },
+ "BOARD MEMBER": {
+  "id": "e5653035f4bd402da1762114d0587e29",
+  "name": "Woman (professional deep)",
+  "speed": 1.0,
+  "f0_hz": 198,
+  "note": "женский, зрелый, авторитетный; в L001 — BOARD",
+  "f0_track_hz": 202
+ },
+ "ENGINEER": {
+  "id": "b5f4515fd395410b9ed3aef6fa51d9a0",
+  "name": "Alex",
+  "speed": 1.0,
+  "f0_hz": 140,
+  "note": "мужской, молодой, энергичный; в L001 — FAN",
+  "f0_track_hz": 123
+ },
+ "VIEWER": {
+  "id": "d9ce1833c191476db346efb50aa20722",
+  "name": "boy",
+  "speed": 1.0,
+  "f0_hz": 205,
+  "note": "голос USER из L002 (boy), мужской, молодой",
+  "f0_track_hz": 139
+ },
+ "COLETTE": {
+  "id": "8906b5268cae414fb9b8d3da6e84413d",
+  "name": "Measured Storyteller",
+  "speed": 1.0,
+  "f0_hz": 180,
+  "note": "женский, зрелый, ровный, уверенный, сухой (Колетт Кресс); в L002 — LAWYER",
+  "f0_track_hz": 190
+ },
+ "JONES": {
+  "id": "4d801c05a9314e15996a2a8d00bac2b6",
+  "name": "old man (measured)",
+  "speed": 1.0,
+  "f0_hz": 116,
+  "note": "мужской, пожилой, спокойный, размеренный (председатель); в L001 — EDITOR",
+  "f0_track_hz": 94
+ },
+ "SEGA": {
+  "id": "1936333080804be19655c6749b2ae7b2",
+  "name": "Voice DL",
+  "speed": 1.0,
+  "f0_hz": 133,
+  "note": "мужской, зрелый, серьёзный, ровный (руководитель Sega; не клон); в L001 — CUSTOMS",
+  "f0_track_hz": 84
+ },
+ "CFO": {
+  "id": "7295a63f84f64fa29730719b83239ebd",
+  "name": "SK1",
+  "speed": 1.0,
+  "f0_hz": 112,
+  "note": "мужской, деловой, сухой (финдиректора Nvidia/Intel; HP — отдельная роль CFO_HP); в L001 — COMMERCE",
+  "f0_track_hz": 178
+ },
+ "CFO_HP": {
+  "id": "4c7e8d91253145b582ff36622ecf193c",
+  "name": "Bella",
+  "speed": 1.0,
+  "f0_hz": 246,
+  "note": "женский, ~40, сухой, уверенный (Кэти Лесьяк, врио CEO HP 2010; рисунок cfoHpF); в L001 — WAITRESS, в L002 — DANIELA",
+  "f0_track_hz": 246
+ },
+ "EXEC": {
+  "id": "a80cf1a25ee848c78d61ebcbe68be474",
+  "name": "American Tech Review Voice",
+  "speed": 1.0,
+  "f0_hz": 208,
+  "note": "мужской, молодой, бодрый; в L001 — ANALYST",
+  "f0_track_hz": 157
+ },
+ "BOARD": {
+  "id": "e3cd384158934cc9a01029cd7d278634",
+  "name": "Laura",
+  "speed": 1.0,
+  "f0_hz": 208,
+  "note": "женский, зрелый, ровный (голос совета в хуке); в L001 — AUNT; f0 — проба как COLETTE",
+  "f0_track_hz": 160
+ },
+ "JOBS": {
+  "id": "79d0bd3e4e5444b18f7b6d89b5927bf1",
+  "name": "Jordan",
+  "speed": 1.0,
+  "f0_hz": 117,
+  "note": "мужской, зрелый, тёплый, уверенный, американский; не двойник Джобса; в L001 — OFFICER 2",
+  "f0_track_hz": 110
+ },
+ "BOARD MEMBER 2": {
+  "id": "d6cc48df129d45b18d5fe1afb76c1a92",
+  "name": "Valentino",
+  "speed": 1.0,
+  "f0_hz": 107,
+  "note": "мужской, низкий, «дорогой» — контраст с BOARD MEMBER (ж, 202); в L001 — INVESTOR",
+  "f0_track_hz": 110
+ }
+}

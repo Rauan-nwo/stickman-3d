@@ -116,16 +116,19 @@ function scaleCradle(ctx, t, o, W, H, th, tR, dur, seed) {
 }
 
 export function profitChart(ctx, t, o = {}) {
+  if (o.seq || o.bars) return seqChart(ctx, t, o);   // L003 (FIX_2, опция): ряд от базовой линии, цвет каждого участка по его наклону; столбики
   const [W, H] = dims(ctx, o);
-  const { at = 1.5, dur = 3, from = -.8, to = .45, seed = 17 } = o;
+  const { at = 1.5, dur = 3, from = -.8, to = .45, mid = 0, seed = 17 } = o;   // L003 (аддитивно): mid — значение в точке перелома (по умолчанию 0, как было)
   const x0 = W * .14, x1 = W * .86, y0 = H * .14, y1 = H * .86, zy = lerp(y0, y1, .45), cross = .74;
   const yOf = v => (v >= 0 ? lerp(zy, y0, v) : lerp(zy, y1, -v));
   // кривая: глубоко в красном, ползёт вверх рывками, ноль — на доле cross ширины
   const N = 60, pts = [];
-  for (let i = 0; i <= N; i++) { const u = i / N, base = u < cross ? lerp(from, 0, Math.pow(u / cross, 1.6)) : lerp(0, to, (u - cross) / (1 - cross));
+  for (let i = 0; i <= N; i++) { const u = i / N, base = u < cross ? lerp(from, mid, Math.pow(u / cross, 1.6)) : lerp(mid, to, (u - cross) / (1 - cross));
     pts.push([lerp(x0, x1, u), yOf(base + .05 * Math.sin(u * 23 + 1) * (1 - u))]); }
   const prog = t < at ? cross * clamp(t / Math.max(.05, at)) : cross + (1 - cross) * E.outCubic(clamp((t - at) / .6));
-  const won = t >= at, gk = E.outCubic(clamp((t - at) / .4));
+  const down = to < mid, won = t >= at && !down, gk = down ? 0 : E.outCubic(clamp((t - at) / .4));
+  // L003: цвет участков по направлению — падение красным, рост зелёным; до перелома: падает/в минусе — красный, иначе кремовый
+  const cA = from > mid || from < 0 ? NOIR.redHi : NOIR.cream, cB = down ? NOIR.redHi : '#6fcf7a';
   ctx.save();
   wall(ctx, W, H, t, dur, seed);
   camPush(ctx, W, H, t, { dur, from: 1.0, to: 1.08, fx: lerp(x0, x1, cross), fy: zy, drift: 3, seed: 4 });
@@ -140,16 +143,78 @@ export function profitChart(ctx, t, o = {}) {
   ctx.fillStyle = 'rgba(241,230,204,.8)'; ctx.font = `bold 44px ${FONT.type}`; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText('0', x0 - 18, zy);
   // линия
   const n = Math.max(2, Math.round(prog * N) + 1), pp = pts.slice(0, n);
-  const col = won ? '#6fcf7a' : NOIR.redHi;
-  ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
   ctx.beginPath(); pp.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.strokeStyle = NOIR.ink; ctx.lineWidth = 18; ctx.stroke();
   // цвет по участкам (ревью L002 С15): до перелома (ноль) — красный, после — зелёный; прошлый участок не перекрашивается
   const ic = Math.round(cross * N), red = pp.slice(0, Math.min(pp.length, ic + 1)), grn = pp.length > ic ? pp.slice(ic) : [];
-  ctx.beginPath(); red.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.strokeStyle = NOIR.redHi; ctx.lineWidth = 10; ctx.stroke();
-  if (grn.length > 1) { ctx.beginPath(); grn.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.strokeStyle = '#6fcf7a'; ctx.lineWidth = 10; ctx.stroke(); }
-  if (o.title) { ctx.save(); ctx.font = `bold 46px ${FONT.type}`; ctx.letterSpacing = '6px'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = NOIR.amber; ctx.fillText(o.title, x0, y0 - 24, x1 - x0); ctx.restore(); }   // подпись: чей график
-  const hd = pp[pp.length - 1]; ctx.fillStyle = pp.length > Math.round(cross * N) + 1 ? '#6fcf7a' : NOIR.redHi; ctx.strokeStyle = NOIR.ink; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(hd[0], hd[1], 16, 0, 6.283); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); red.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.strokeStyle = cA; ctx.lineWidth = 10; ctx.stroke();
+  if (grn.length > 1) { ctx.beginPath(); grn.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.strokeStyle = cB; ctx.lineWidth = 10; ctx.stroke(); }
+  if (o.title) { ctx.save(); ctx.font = `bold 46px ${FONT.type}`; ctx.letterSpacing = '6px'; ctx.textAlign = o.titleIn ? 'right' : 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = NOIR.amber; ctx.fillText(o.title, o.titleIn ? x1 - 20 : x0, o.titleIn ? y0 + 40 : y0 - 24, x1 - x0); ctx.restore(); }   // L003: titleIn — внутри рамки   // подпись: чей график
+  const hd = pp[pp.length - 1]; ctx.fillStyle = pp.length > Math.round(cross * N) + 1 ? cB : cA; ctx.strokeStyle = NOIR.ink; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(hd[0], hd[1], 16, 0, 6.283); ctx.fill(); ctx.stroke();
+  // L003: флажок у конца линии (o.flag = { text, at }) — стоит с начала, линия доходит до него; tag — табличка у конца линии на своём слове
+  const end = pts[N];
+  if (o.flag) { const fx = end[0], fy = end[1]; ctx.strokeStyle = NOIR.cream; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx, fy - 190); ctx.stroke();
+    ctx.fillStyle = NOIR.redHi; ctx.strokeStyle = NOIR.ink; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(fx, fy - 190); ctx.lineTo(fx - 170, fy - 150); ctx.lineTo(fx, fy - 110); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.font = `bold 44px ${FONT.type}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = NOIR.cream; ctx.fillText(o.flag.text, fx - 70, fy - 150, 150); }
+  if (o.tag && t >= o.tag.at) { const u = E.outCubic(clamp((t - o.tag.at) / .3)), tx = Math.min(end[0] - 40, x1 - 40), ty = down ? lerp(zy, end[1], .5) - 80 * (1 - u) : end[1] + 90;
+    ctx.save(); ctx.globalAlpha = clamp((t - o.tag.at) / .1); ctx.font = `bold 56px ${FONT.type}`; const tw = ctx.measureText(o.tag.text).width + 50;
+    ctx.fillStyle = down ? '#3a0f0c' : '#0f2a16'; ctx.strokeStyle = down ? NOIR.redHi : '#6fcf7a'; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(tx - tw, ty - 40, tw, 80, 8); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = NOIR.cream; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(o.tag.text, tx - 25, ty + 2); ctx.restore(); }
   if (won) { const u = clamp((t - at) / .5); ctx.strokeStyle = `rgba(111,207,122,${(1 - u).toFixed(3)})`; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(lerp(x0, x1, cross), zy, 30 + 160 * u, 0, 6.283); ctx.stroke(); }
+  ctx.restore();
+  vignette(ctx, W, H, .62); grain(ctx, W, H, t, .07);
+}
+
+// L003 seqChart: значения ≥ 0 от базовой линии внизу (никакой красной «минусовой» зоны). o.seq = { pts: [[u, v]…], seg: [[t0, t1]…] } —
+//   участок i (от узла i к i+1) рисуется за [t0, t1]; рост — зелёный, падение — красный, ровно — кремовый. o.tags = [{ text, i, at }] — табличка
+//   у узла i на своём слове (над узлом при росте, под ним при падении); o.pin = { text, i, at } — флажок, воткнутый в узел.
+//   o.bars = { items: [{ v, v0, at }], tag: { text, i, at } } — столбики: столбик растёт от v0 к v в at (зелёный), остальные — кремовые.
+function seqChart(ctx, t, o) {
+  const [W, H] = dims(ctx, o);
+  const { dur = 3, seed = 17 } = o;
+  const x0 = W * .14, x1 = W * .86, y0 = H * .14, y1 = H * .86, GR = '#6fcf7a', RD = NOIR.redHi;
+  const P = ([u, v]) => [lerp(x0, x1, u), lerp(y1, y0, v)];
+  ctx.save();
+  wall(ctx, W, H, t, dur, seed);
+  camPush(ctx, W, H, t, { dur, from: 1.0, to: 1.05, fx: W / 2, fy: H / 2, drift: 3, seed: 4 });
+  ctx.fillStyle = 'rgba(2,3,8,.55)'; ctx.fillRect(x0 - 60 + 18, y0 - 60 + 24, x1 - x0 + 120, y1 - y0 + 120);
+  ctx.fillStyle = '#0f1420'; ctx.fillRect(x0 - 60, y0 - 60, x1 - x0 + 120, y1 - y0 + 120); ctx.lineWidth = 5; ctx.strokeStyle = NOIR.ink; ctx.strokeRect(x0 - 60, y0 - 60, x1 - x0 + 120, y1 - y0 + 120);
+  ctx.strokeStyle = 'rgba(241,230,204,.1)'; ctx.lineWidth = 2;
+  for (let i = 1; i < 8; i++) { const x = lerp(x0, x1, i / 8); ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y1); ctx.stroke(); }
+  for (let i = 1; i < 4; i++) { const y = lerp(y0, y1, i / 4); ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke(); }
+  ctx.strokeStyle = 'rgba(241,230,204,.7)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x0, y1); ctx.lineTo(x1, y1); ctx.stroke();   // базовая линия
+  if (o.title) { ctx.save(); ctx.font = `bold 46px ${FONT.type}`; ctx.letterSpacing = '6px'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillStyle = NOIR.amber; ctx.fillText(o.title, x1 - 20, y0 + 40); ctx.restore(); }
+  const box = (text, x, y, col, bg, a) => { ctx.save(); ctx.globalAlpha = a; ctx.font = `bold 56px ${FONT.type}`; const tw = ctx.measureText(text).width + 50;
+    const bx = clamp(x - tw / 2, x0 - 40, x1 + 40 - tw), by = clamp(y - 40, y0 - 40, y1 - 40);
+    ctx.fillStyle = bg; ctx.strokeStyle = col; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(bx, by, tw, 80, 8); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = NOIR.cream; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, bx + tw / 2, by + 42); ctx.restore(); };
+  const colOf = dv => (dv > .03 ? GR : dv < -.03 ? RD : NOIR.cream), bgOf = dv => (dv < -.03 ? '#3a0f0c' : '#0f2a16');
+  if (o.bars) {
+    const B = o.bars.items, n = B.length, bw = (x1 - x0) / (n * 1.6);
+    B.forEach((b, i) => { const k = b.at == null ? 1 : E.outBack(clamp((t - b.at) / .5), 1.2), v = b.at == null ? b.v : lerp(b.v0 ?? 0, b.v, k);
+      const cx = lerp(x0, x1, (i + .5) / n), yt = lerp(y1, y0, Math.max(0, v));
+      ctx.fillStyle = b.at != null && t >= b.at ? GR : 'rgba(241,230,204,.75)'; ctx.strokeStyle = NOIR.ink; ctx.lineWidth = 5; ctx.fillRect(cx - bw / 2, yt, bw, y1 - yt); ctx.strokeRect(cx - bw / 2, yt, bw, y1 - yt); });
+    const g = o.bars.tag; if (g && t >= g.at) { const b = B[g.i], cx = lerp(x0, x1, (g.i + .5) / n); box(g.text, cx, lerp(y1, y0, b.v) - 70, GR, '#0f2a16', clamp((t - g.at) / .15)); }
+  } else {
+    const { pts, seg } = o.seq, line = [], cols = [];
+    for (let i = 0; i < seg.length; i++) {
+      const [ta, tb] = seg[i], k = t <= ta ? 0 : t >= tb ? 1 : (i ? E.outCubic : (x => x))((t - ta) / Math.max(.05, tb - ta)); if (k <= 0) break;
+      const A = pts[i], Bp = pts[i + 1], m = Math.max(2, Math.ceil(24 * k)), sub = [];
+      for (let j = 0; j <= m; j++) { const q = k * j / m, ys = (1 - Math.cos(Math.PI * q)) / 2; sub.push(P([lerp(A[0], Bp[0], q), lerp(A[1], Bp[1], ys)])); }
+      line.push(sub); cols.push(colOf(Bp[1] - A[1]));
+    }
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    line.forEach(sub => { ctx.beginPath(); sub.forEach(([x, y], j) => (j ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.strokeStyle = NOIR.ink; ctx.lineWidth = 18; ctx.stroke(); });
+    line.forEach((sub, i) => { ctx.beginPath(); sub.forEach(([x, y], j) => (j ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.strokeStyle = cols[i]; ctx.lineWidth = 10; ctx.stroke(); });
+    if (line.length) { const sub = line[line.length - 1], hd = sub[sub.length - 1]; ctx.fillStyle = cols[cols.length - 1]; ctx.strokeStyle = NOIR.ink; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(hd[0], hd[1], 16, 0, 6.283); ctx.fill(); ctx.stroke(); }
+    const pin = o.pin; if (pin && t >= pin.at) { const u = E.outBack(clamp((t - pin.at) / .3), 1.4), [px, py] = P(pts[pin.i]), top = py - 200 + (1 - u) * -160;
+      ctx.globalAlpha = clamp((t - pin.at) / .1); ctx.strokeStyle = NOIR.cream; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(px, py - (1 - u) * 160); ctx.lineTo(px, top); ctx.stroke();
+      ctx.font = `bold 50px ${FONT.type}`; const fw = ctx.measureText(pin.text).width + 40; ctx.fillStyle = '#0f2a16'; ctx.strokeStyle = GR; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.rect(px, top, fw, 70); ctx.fill(); ctx.stroke(); ctx.fillStyle = NOIR.cream; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(pin.text, px + fw / 2, top + 37); ctx.globalAlpha = 1; }
+    for (const g of o.tags || []) { if (t < g.at) continue; const [px, py] = P(pts[g.i]), dv = pts[g.i][1] - pts[Math.max(0, g.i - 1)][1];
+      const u = clamp((t - g.at) / .5); ctx.strokeStyle = dv < -.03 ? `rgba(240,90,70,${(1 - u).toFixed(3)})` : `rgba(111,207,122,${(1 - u).toFixed(3)})`; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(px, py, 30 + 120 * u, 0, 6.283); ctx.stroke();
+      box(g.text, px - 120, dv < -.03 ? py + 90 : py - 90, colOf(dv) === NOIR.cream ? GR : colOf(dv), bgOf(dv), clamp((t - g.at) / .12)); }
+  }
   ctx.restore();
   vignette(ctx, W, H, .62); grain(ctx, W, H, t, .07);
 }

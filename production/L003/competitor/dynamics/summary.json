@@ -1,0 +1,47 @@
+{
+ "name": "comp",
+ "dur": 860.3,
+ "shots": 231,
+ "cuts_per_min": 16.0,
+ "asl": 3.72,
+ "asl_median": 2.67,
+ "share_cam_move": 0.804,
+ "base_mix": {
+  "push": 0.478,
+  "static": 0.27,
+  "pan": 0.135,
+  "tilt": 0.061,
+  "pull": 0.057
+ },
+ "zoom_med": 2.48,
+ "pan_med": 2.17,
+ "ease": {
+  "eased": 89,
+  "variable": 70,
+  "constant": 7
+ },
+ "cam_move_share_time": 0.622,
+ "shots_with_hold1s": 0.365,
+ "snaps_per_min": 12.28,
+ "snap_kinds": {
+  "zoom": 144,
+  "whip": 32
+ },
+ "shots_with_snap": 0.53,
+ "share_anim_shots": 0.739,
+ "anim_share_med": 0.463,
+ "still_max": 5.27,
+ "still_med": 0.7,
+ "shots_still_over_1s": 0.37,
+ "regions_med": 1.0,
+ "pops_per_min": 10.18,
+ "flashes_per_min": 1.6,
+ "shake_per_min": 1.26,
+ "flicker_per_min": 1.95,
+ "trans": {
+  "hard": 214,
+  "zoom": 4,
+  "whip": 9,
+  "flash": 3
+ }
+}

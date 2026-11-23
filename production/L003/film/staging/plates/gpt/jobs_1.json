@@ -1,0 +1,38 @@
+[
+ {
+  "out": "raw/congress.png",
+  "promptFile": "prompts/congress.txt",
+  "refs": [
+   "refs/bg_restaurant_v2.png",
+   "refs/bg_nvidia_ceo_office.png"
+  ],
+  "refMode": "material"
+ },
+ {
+  "out": "raw/hp.png",
+  "promptFile": "prompts/hp.txt",
+  "refs": [
+   "refs/bg_restaurant_v2.png",
+   "refs/bg_nvidia_ceo_office.png"
+  ],
+  "refMode": "material"
+ },
+ {
+  "out": "raw/michelin_rev.png",
+  "promptFile": "prompts/michelin_rev.txt",
+  "refs": [
+   "refs/bg_restaurant_v2.png",
+   "refs/bg_nvidia_ceo_office.png"
+  ],
+  "refMode": "material"
+ },
+ {
+  "out": "raw/apple11.png",
+  "promptFile": "prompts/apple11.txt",
+  "refs": [
+   "refs/bg_restaurant_v2.png",
+   "refs/bg_nvidia_ceo_office.png"
+  ],
+  "refMode": "material"
+ }
+]

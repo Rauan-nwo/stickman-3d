@@ -1,0 +1,222 @@
+This is Jensen.
+For thirty-three years, he ran one company.
+He saved it from going broke.
+He bet on software nobody wanted, and waited ten years to be right.
+He turned a gaming-chip maker into a company worth five trillion dollars.
+And on November twelfth, he walked out of it.
+[BOARD] We accept your resignation.
+[JENSEN] Can I keep the jacket?
+[BOARD] No.
+In one morning, Nvidia's stock fell fourteen percent.
+Over a month, more than a trillion dollars was gone.
+The reason?
+An affair.
+With a woman US intelligence suspects of working for China.
+[AIDE] So who runs Nvidia now?
+[COLETTE] Me. Temporarily.
+Five days later, Nvidia posted the best quarter in its history.
+And yesterday, the President of the United States asked the board to take him back.
+The board says no.
+So how does the most valuable company on Earth lose the one man it was built around — and can it survive without him?
+October twenty-ninth.
+The New York Times reports that the US government believes Jensen has a "close relationship" with a woman named Alice Huang.
+No relation.
+She was an executive at Megaspeed — a Singapore company US investigators were already looking at for moving Nvidia chips into China.
+November fifth.
+Three chairmen in Congress — foreign affairs, the China committee, and intelligence — send Jensen a letter.
+They call her "a publicly reported PRC intelligence asset."
+[JENSEN] Publicly reported.
+[AIDE] That's the part that should worry you.
+November eighth.
+Jensen writes to every employee.
+"I was unfaithful to my wife."
+"An apology cannot undo what I have done."
+The board opens an investigation, and says it has "no reason to believe" any secrets were compromised.
+November ninth.
+Shareholders sue.
+November eleventh.
+The Times reports a second relationship — with Kimberly Powell, Nvidia's vice president of healthcare.
+[BOARD MEMBER] How many more are there?
+November twelfth.
+Reuters reports a third.
+That same morning, Jensen Huang resigns as president, CEO and director.
+Effective immediately.
+The stock drops fourteen percent before lunch.
+Up to six hundred billion dollars, in hours.
+And the acting attorney general says there is no finding of espionage.
+No charges.
+No proof.
+Just a company with no boss.
+To see why that matters, go back to April nineteen ninety-three.
+Three engineers, a booth at Denny's, and a graphics chip company called Nvidia.
+Their first big chip was built the wrong way.
+Its biggest customer, Sega, was paying for the next one — built the same wrong way.
+So Jensen flew to Japan.
+[JENSEN] Our chip is a dead end. Cancel our contract. Hire someone else.
+[SEGA] You flew here to fire yourself?
+[JENSEN] Yes. And turn your last payment into a stake in Nvidia.
+Sega said yes.
+Five million dollars, and it kept Nvidia alive.
+[ENGINEER] How long have we got?
+[JENSEN] Thirty days. Same as always.
+In two thousand six, he spent a fortune on something gamers would never see.
+CUDA.
+[CFO] Three years. Still flat. It's eating our margins.
+[JENSEN] Then leave it out of the forecast. Keep it in the company.
+In twenty twelve, a team in Toronto won an image contest by a mile — on two Nvidia gaming cards.
+Every AI lab on Earth noticed.
+Today, analysts say roughly eight of every ten AI chips are Nvidia's.
+Every year CUDA lost money, cutting it was the sensible call.
+Only one man wouldn't make it.
+Most big companies are built like an office tower.
+Nvidia was built like a bicycle wheel.
+About sixty people reported straight to Jensen.
+No chief operating officer.
+No number two.
+[EXEC] Who needs a decision?
+[JENSEN] Me. Yes. Yes. No. Yes. Next.
+He didn't even hold one-on-ones.
+In his words: "I don't have one-on-ones with them because it's impossible."
+He personally reviewed the pay of every employee.
+It made Nvidia fast.
+As Jensen told Bloomberg, "My management style is what made it possible for the company to grow."
+It also meant there was no plan B.
+[EXEC] So who's number two?
+[AIDE] There isn't one.
+And the hub held more than people.
+It held the customers.
+In the first half of this year, just three direct buyers brought in forty-four cents of every dollar Nvidia made.
+[EXEC] And who did they deal with?
+[AIDE] Guess.
+One investor put it this way: "I don't know if there's ever been such a key man holding so much of this industry up."
+For thirty-three years, a company worth trillions had no board chair.
+And this wheel holds more than chips.
+[VIEWER] I don't own Nvidia.
+[NARRATOR] Got an S&P 500 fund?
+[VIEWER] Yes.
+[NARRATOR] Then you own Nvidia.
+Put ten thousand dollars in an S&P 500 fund, and several hundred of it is Nvidia.
+Your retirement rides on one company.
+And that company rode on one man.
+[VIEWER] I never picked this guy.
+[NARRATOR] You didn't have to. You just had to save for retirement.
+[VIEWER] So my retirement rode on his private life. And I didn't even get a vote.
+Thursday, November twelfth.
+Nvidia's new boss is Colette Kress.
+Thirteen years running its money.
+Now interim CEO — and still CFO.
+The finance chief reports to herself.
+[ENGINEER] I'd like money for something bold.
+[COLETTE] Show me the numbers.
+[ENGINEER] There aren't any yet.
+[COLETTE] Then come back when there are.
+We've seen this move before.
+August twenty ten.
+HP's CEO resigns over a "close personal relationship" with a contractor.
+[AIDE] So who runs HP now?
+[CFO_HP] Me. Temporarily.
+In two weeks, HP was fifteen billion dollars lighter.
+Over the next year, HP's stock lost almost a third.
+The market, meanwhile, went up.
+Twenty eighteen.
+Intel's CEO resigns over a past relationship with an employee.
+[AIDE] So who runs Intel now?
+[CFO] Me. Temporarily.
+[BOARD] Want to make it permanent?
+[CFO] Sure.
+Under its former finance chief, Intel's next manufacturing step slipped, and slipped again.
+In twenty twenty-one, it brought back an engineer to run it.
+Too late.
+Last year, Nvidia — the company that passed it — put five billion dollars into Intel.
+A burger chain can run on a spreadsheet.
+A kitchen with three Michelin stars can't.
+Nvidia is that kitchen.
+And the chef just walked out.
+Rivals can smell it.
+Three days before Jensen quit, Google unveiled a new AI chip system built for governments and regulated industries.
+And every month Nvidia goes without a permanent boss, a rival's sales pitch gets easier.
+Steadying the ship is the job.
+Look at what calm costs.
+[ENGINEER] Colette — would you bet our profits on something with no customers for years?
+[COLETTE] What's the return?
+[ENGINEER] Nobody knows.
+[COLETTE] Then no.
+Perfect answer.
+It's also the answer that would have killed CUDA.
+Then came Tuesday, November seventeenth.
+The first report without Jensen.
+One hundred fifteen point eight billion dollars in sales for the quarter.
+Up a hundred and three percent.
+More than a billion dollars a day.
+And a forecast of around one hundred thirty billion for the next one.
+[VIEWER] So it's fine.
+That's the trap.
+Those chips were designed, ordered and sold while Jensen was in charge.
+The first report after a founder leaves is the founder's last bets paying out.
+Intel kept making money for years while it lost its lead.
+Before the report, Wall Street was split three ways.
+One bear said Jensen built the company around himself, and no insider could run all of it.
+One investor bought the dip, pointing to how Apple's stock rose after Steve Jobs stepped down.
+And one said Nvidia was worth a quarter less without Jensen.
+And the stock?
+Up after the bell.
+Down the next day.
+Wall Street wasn't pricing the quarter.
+It was pricing the empty chair.
+Apple lost Steve Jobs twice.
+The first time, it nearly went broke.
+The second time, it became one of the richest companies on Earth.
+The difference was who picked the next boss.
+Nineteen eighty-five.
+Apple's board strips Jobs of his duties.
+[BOARD] We're backing the professional, Steve. We'll take it from here.
+[JOBS] Sure you will.
+Apple goes through three CEOs in twelve years, and nearly runs out of money.
+Twenty eleven is the opposite.
+Jobs picks his successor himself: Tim Cook.
+[JOBS] It's yours, Tim. You already know where everything is.
+Cook took over a company worth about three hundred and fifty billion dollars.
+It went on to be worth trillions.
+Nvidia, this month, is nineteen eighty-five.
+In March, on a podcast, Jensen waved off classic succession plans.
+His idea was to pass on what he knew "as often and continuously as you can."
+And the real list of candidates didn't exist.
+The board had to hire an outside firm to write it.
+[EXEC] So who's on it?
+[AIDE] Colette. A few of Jensen's engineers. Maybe Lisa Su.
+[EXEC] Doesn't she run AMD? The rival?
+[AIDE] Yes. She's also a distant relative of Jensen's.
+Whoever gets the job also inherits Washington — where Jensen did the talking himself.
+Last year, the President wanted twenty percent of Nvidia's China chip sales for the government.
+Jensen talked him down to fifteen.
+That deal was personal.
+A new boss inherits the hearings, not the friendship.
+The board isn't waiting.
+It named its first chairman ever: Harvey Jones.
+It hired headhunters, Heidrick & Struggles, to find a new CEO.
+[JONES] We are not planning to bring Jensen back.
+But Washington has other plans.
+And they keep changing.
+The same day Jensen resigned, the President had his own pick: "TIM COOK of Apple. A Legend replaces a Legend!"
+[EXEC] Doesn't Tim Cook already have a job?
+[AIDE] He stepped down as Apple's CEO in September. He's chairman now.
+So the pick to replace a CEO who just left… is a CEO who just left.
+November sixteenth.
+The President: "Nobody's proven that she's a spy."
+November twenty-third, a new idea: "I hope the Board of Nvidia rehires Jensen Huang."
+In under two weeks, the President's pick went from Tim Cook… back to the man who just quit.
+[BOARD MEMBER] Can he do that?
+[BOARD MEMBER 2] No. But he can make it very hard to say no.
+Because the next boss doesn't just inherit the chips.
+They inherit China, export rules, and Congress.
+And on December first, Jensen is due to sit down with three House committees.
+The man who left still has to answer the questions.
+In twenty thirteen, the founder of TSMC — the company that makes Nvidia's chips — offered Jensen the top job there.
+Jensen said no.
+He already had a job.
+He doesn't anymore.
+Nvidia will keep making money for years.
+The chips are mapped out through twenty twenty-eight.
+The danger isn't a crash.
+It's that nobody left in charge is paid to make the next bet like CUDA.
+And right now, nobody knows who gets to make it.

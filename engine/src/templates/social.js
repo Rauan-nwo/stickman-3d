@@ -65,8 +65,9 @@ export function xPost(ctx, t, o = {}) {
       return { at: m.at, x: cx + pad + (xa + xb) / 2, y: cy + 230 + li * lh, z: m.z ?? o.pushZ ?? 1.12 }; }).filter(Boolean).sort((a, b) => a.at - b.at);
     let q = [W / 2, H / 2], z = 1;
     for (const p of P) { const k = E.inOutCubic(clamp((t - p.at) / .45)); if (k <= 0) break;
-      const px = lerp(W / 2, p.x, .3);                                   // по горизонтали — к центру карточки (строка целиком в кадре)
+      const px = o.pushSafe != null ? W / 2 : lerp(W / 2, p.x, .3);        // по горизонтали — к центру карточки (строка целиком в кадре); L003 pushSafe — строго по центру
       q = [lerp(q[0], px, k), lerp(q[1], p.y, k)]; z = lerp(z, p.z, k); }
+    if (o.pushSafe != null) z = Math.min(z, (W - 2 * o.pushSafe) / (cw * 1.1));   // L003: карточка целиком в кадре с полем pushSafe (с учётом camPush 1.1)
     if (z !== 1) { ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-q[0], -q[1]); }
   }
   // карточка: тёмная плита с тонкой янтарной кромкой, жёсткая тень

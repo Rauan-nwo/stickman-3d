@@ -103,7 +103,7 @@ export function bigNumber(ctx, t, o = {}) {
   // tickHz — счётчик меняет цифры не каждый кадр, а N раз в секунду (как механический табло): крупные цифры, сменяясь каждый кадр,
   //   давали «пилу» яркости всего кадра (ворота мерцания L001). По умолчанию — как раньше (каждый кадр).
   const tq = o.tickHz && counting && t > at && t < tLand ? at + Math.floor((t - at) * o.tickHz) / o.tickHz : t;
-  const k = (o.ease === 'out' ? E.outCubic : E.inOutCubic)(clamp((tq - at) / countDur));   // L002: ease 'out' — счёт сразу идёт (без долгого «$0»)
+  const k = o.hold ? 1 : (o.ease === 'out' ? E.outCubic : E.inOutCubic)(clamp((tq - at) / countDur));   // L003 hold: итог с первого кадра, удар — в tLand   // L002: ease 'out' — счёт сразу идёт (без долгого «$0»)
   let main, unit = '';
   if (counting) {
     const log = A.value > 0 && B.value > 0 && Math.max(A.value / B.value, B.value / A.value) > 20;

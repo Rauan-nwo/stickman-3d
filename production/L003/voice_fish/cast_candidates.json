@@ -1,0 +1,132 @@
+{
+  "COLETTE": [
+    {
+      "label": "Laura",
+      "id": "e3cd384158934cc9a01029cd7d278634"
+    },
+    {
+      "label": "Woman_conversational_warm",
+      "id": "57d4a7fa3d944ca5b2407f916ce5f4d5"
+    },
+    {
+      "label": "Sarah",
+      "id": "933563129e564b19a115bedd57b7406a"
+    },
+    {
+      "label": "Measured_Storyteller",
+      "id": "8906b5268cae414fb9b8d3da6e84413d"
+    }
+  ],
+  "JONES": [
+    {
+      "label": "old_man_measured",
+      "id": "4d801c05a9314e15996a2a8d00bac2b6"
+    },
+    {
+      "label": "old_man_calm_friendly",
+      "id": "f4011527d52045bebe004aa874695276"
+    },
+    {
+      "label": "Stoic",
+      "id": "2947ec32c7e1479c8ec5628a1fc035f1"
+    }
+  ],
+  "SEGA": [
+    {
+      "label": "Adrian",
+      "id": "bf322df2096a46f18c579d0baa36f41d"
+    },
+    {
+      "label": "ton",
+      "id": "b97618c195814c9fb7558ea34093cd28"
+    },
+    {
+      "label": "Voice_DL",
+      "id": "1936333080804be19655c6749b2ae7b2"
+    }
+  ],
+  "CFO": [
+    {
+      "label": "SK1",
+      "id": "7295a63f84f64fa29730719b83239ebd"
+    },
+    {
+      "label": "James_FE",
+      "id": "3863442a6d7b46d0adc17c62829d9150"
+    },
+    {
+      "label": "w2w",
+      "id": "4746f1b456494387993af9041d0516c4"
+    }
+  ],
+  "EXEC": [
+    {
+      "label": "peter",
+      "id": "a84d19016bc34098b3c89d78f9299e33"
+    },
+    {
+      "label": "American_Tech_Review",
+      "id": "a80cf1a25ee848c78d61ebcbe68be474"
+    },
+    {
+      "label": "Nex_Watch_TV",
+      "id": "eebc395fe36b45a8b313fca358c34a92"
+    }
+  ],
+  "BOARD": [
+    {
+      "label": "Hi_there_sample",
+      "id": "24379298f58f4d3a9da1685030f50f68"
+    },
+    {
+      "label": "Woman_professional_deep",
+      "id": "e5653035f4bd402da1762114d0587e29"
+    },
+    {
+      "label": "Jordan",
+      "id": "79d0bd3e4e5444b18f7b6d89b5927bf1"
+    }
+  ],
+  "JOBS": [
+    {
+      "label": "Ethan",
+      "id": "536d3a5e000945adb7038665781a4aca"
+    },
+    {
+      "label": "Jordan",
+      "id": "79d0bd3e4e5444b18f7b6d89b5927bf1"
+    },
+    {
+      "label": "History_Voice",
+      "id": "fbac16744ffa49a9a51c29b1bf19242a"
+    }
+  ],
+  "BOARD MEMBER 2": [
+    {
+      "label": "Documentary",
+      "id": "c3958f083c2d407982263c77cfa831e3"
+    },
+    {
+      "label": "Valentino",
+      "id": "d6cc48df129d45b18d5fe1afb76c1a92"
+    },
+    {
+      "label": "old_man_calm_friendly",
+      "id": "f4011527d52045bebe004aa874695276"
+    }
+  ],
+  "AIDE": [
+    {
+      "label": "News_reporter",
+      "id": "05aff7ff557d45d2ace9a639452451ea"
+    },
+    {
+      "label": "James_FE",
+      "id": "3863442a6d7b46d0adc17c62829d9150"
+    },
+    {
+      "label": "Adrian",
+      "id": "bf322df2096a46f18c579d0baa36f41d"
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+[serious] This is Jensen.
+[calm] For thirty-three years, he ran one company.
+[confident] He saved it from going broke.
+[confident] He bet on software nobody wanted, and waited ten years to be right.
+[confident] He turned a gaming-chip maker into a company worth [emphasis] five trillion dollars.
+[mysterious] And on November twelfth, he [break] walked out of it.
+[BOARD] [serious] We accept your resignation.
+[JENSEN] [hopeful] Can I keep the jacket?
+[BOARD] [bored] No.
+[serious] In one morning, Nvidia's stock fell fourteen percent.
+[serious] Over a month, more than [emphasis] a trillion dollars was gone.
+[curious] The reason?
+[break] An affair.
+[mysterious] With a woman US intelligence suspects of working for [emphasis] China.
+[AIDE] [worried] So who runs Nvidia now?
+[COLETTE] [confident] Me. Temporarily.
+[confident] Five days later, Nvidia posted the best quarter in its history.
+[serious] And yesterday, the President of the United States asked the board to take him back.
+[calm] The board says no.
+[mysterious] So how does the most valuable company on Earth lose the one man it was built around — [break] and can it survive without him?
+[serious] October twenty-ninth.
+[calm] The New York Times reports that the US government believes Jensen has a "close relationship" with a woman named Alice Huang.
+[sarcastic] No relation.
+[calm] She was an executive at Megaspeed — a Singapore company US investigators were already looking at for moving Nvidia chips into China.
+[serious] November fifth.
+[confident] Three chairmen in Congress — foreign affairs, the China committee, and intelligence — send Jensen a letter.
+[serious] They call her "a publicly reported PRC intelligence asset."
+[JENSEN] [skeptical] Publicly reported.
+[AIDE] [worried] That's the part that should worry you.
+[serious] November eighth.
+[calm] Jensen writes to every employee.
+[sad] "I was unfaithful to my wife."
+[sad] "An apology cannot undo what I have done."
+[calm] The board opens an investigation, and says it has "no reason to believe" any secrets were compromised.
+[serious] November ninth.
+[calm] Shareholders sue.
+[serious] November eleventh.
+[calm] The Times reports a second relationship — with Kimberly Powell, Nvidia's vice president of healthcare.
+[BOARD MEMBER] [worried] How many more are there?
+[serious] November twelfth.
+[confident] Royters reports a third.
+[serious] That same morning, Jensen Huang resigns as president, CEO and director.
+[serious] Effective immediately.
+[confident] The stock drops fourteen percent before lunch.
+[serious] Up to six hundred billion dollars, in hours.
+[calm] And the acting attorney general says there is no finding of espionage.
+[calm] No charges.
+[calm] No proof.
+[mysterious] [break] Just a company with no boss.
+[confident] To see why that matters, go back to April nineteen ninety-three.
+[calm] Three engineers, a booth at Denny's, and a graphics chip company called Nvidia.
+[serious] Their first big chip was built the wrong way.
+[calm] Its biggest customer, Sega, was paying for the next one — built the same wrong way.
+[confident] So Jensen flew to Japan.
+[JENSEN] [serious] Our chip is a dead end. Cancel our contract. Hire someone else.
+[SEGA] [confused] You flew here to fire yourself?
+[JENSEN] [confident] Yes. And turn your last payment into a stake in Nvidia.
+[confident] Sega said yes.
+[calm] Five million dollars, and it kept Nvidia alive.
+[ENGINEER] [worried] How long have we got?
+[JENSEN] [calm] Thirty days. Same as always.
+[confident] In two thousand six, he spent a fortune on something gamers would never see.
+[break] [emphasis] CUDA.
+[CFO] [bored] Three years. Still flat. It's eating our margins.
+[JENSEN] [confident] Then leave it out of the forecast. Keep it in the company.
+[confident] In twenty twelve, a team in Toronto won an image contest by a mile — on two Nvidia gaming cards.
+[serious] Every AI lab on Earth noticed.
+[confident] Today, analysts say roughly eight of every ten AI chips are Nvidia's.
+[calm] Every year CUDA lost money, cutting it was the sensible call.
+[mysterious] [break] Only one man wouldn't make it.
+[calm] Most big companies are built like an office tower.
+[confident] Nvidia was built like a bicycle wheel.
+[confident] About sixty people reported straight to Jensen.
+[calm] No chief operating officer.
+[sarcastic] No number two.
+[EXEC] [curious] Who needs a decision?
+[JENSEN] [confident] Me. Yes. Yes. No. Yes. Next.
+[calm] He didn't even hold one-on-ones.
+[calm] In his words: "I don't have one-on-ones with them because it's impossible."
+[serious] He personally reviewed the pay of every employee.
+[confident] It made Nvidia fast.
+[calm] As Jensen told Bloomberg, "My management style is what made it possible for the company to grow."
+[serious] It also meant there was no plan B.
+[EXEC] [curious] So who's number two?
+[AIDE] [bored] There isn't one.
+[serious] And the hub held more than people.
+It held the customers.
+[confident] In the first half of this year, just three direct buyers brought in forty-four cents of every dollar Nvidia made.
+[EXEC] [curious] And who did they deal with?
+[AIDE] [sarcastic] Guess.
+[serious] One investor put it this way: "I don't know if there's ever been such a key man holding so much of this industry up."
+[serious] For thirty-three years, a company worth trillions had no board chair.
+[mysterious] And this wheel holds more than chips.
+[VIEWER] [skeptical] I don't own Nvidia.
+[NARRATOR] [curious] Got an S&P 500 fund?
+[VIEWER] [confused] Yes.
+[NARRATOR] [sarcastic] Then you own Nvidia.
+[calm] Put ten thousand dollars in an S&P 500 fund, and several hundred of it is Nvidia.
+[serious] Your retirement rides on one company.
+[mysterious] And that company rode on [break] one man.
+[VIEWER] [worried] I never picked this guy.
+[NARRATOR] [calm] You didn't have to. You just had to save for retirement.
+[VIEWER] [worried] So my retirement rode on his private life. And I didn't even get a vote.
+[serious] Thursday, November twelfth.
+[confident] Nvidia's new boss is Colette Kress.
+[calm] Thirteen years running its money.
+[confident] Now interim CEO — and still CFO.
+[sarcastic] The finance chief reports to herself.
+[ENGINEER] [hopeful] I'd like money for something bold.
+[COLETTE] [calm] Show me the numbers.
+[ENGINEER] [confused] There aren't any yet.
+[COLETTE] [bored] Then come back when there are.
+[serious] We've seen this move before.
+[calm] August twenty ten.
+[calm] HP's CEO resigns over a "close personal relationship" with a contractor.
+[AIDE] [curious] So who runs HP now?
+[CFO_HP] [confident] Me. Temporarily.
+[serious] In two weeks, HP was fifteen billion dollars lighter.
+[serious] Over the next year, HP's stock lost almost a third.
+[sarcastic] The market, meanwhile, went up.
+[calm] Twenty eighteen.
+[calm] Intel's CEO resigns over a past relationship with an employee.
+[AIDE] [curious] So who runs [emphasis] Intel now?
+[CFO] [confident] Me. Temporarily.
+[BOARD] Want to make it permanent?
+[CFO] [satisfied] Sure.
+[serious] Under its former finance chief, Intel's next manufacturing step slipped, and slipped again.
+[calm] In twenty twenty-one, it brought back an engineer to run it.
+[serious] Too late.
+[sarcastic] Last year, Nvidia — the company that passed it — put five billion dollars into Intel.
+[calm] A burger chain can run on a spreadsheet.
+[confident] A kitchen with three Michelin stars can't.
+[confident] Nvidia is that kitchen.
+[mysterious] And the chef [break] just walked out.
+[mysterious] Rivals can smell it.
+[serious] Three days before Jensen quit, Google unveiled a new AI chip system built for governments and regulated industries.
+[confident] And every month Nvidia goes without a permanent boss, a rival's sales pitch gets easier.
+[calm] Steadying the ship is the job.
+[serious] Look at what calm costs.
+[ENGINEER] [hopeful] Colette — would you bet our profits on something with no customers for years?
+[COLETTE] [calm] What's the return?
+[ENGINEER] [confused] Nobody knows.
+[COLETTE] [bored] Then no.
+[sarcastic] Perfect answer.
+[serious] It's also the answer that would have [emphasis] killed CUDA.
+[serious] Then came Tuesday, November seventeenth.
+[calm] The first report without Jensen.
+[confident] One hundred fifteen point eight billion dollars in sales for the quarter.
+[confident] Up a hundred and three percent.
+[confident] More than a billion dollars a day.
+[calm] And a forecast of around one hundred thirty billion for the next one.
+[VIEWER] [happy] So it's fine.
+[serious] That's the trap.
+[calm] Those chips were designed, ordered and sold while Jensen was in charge.
+[confident] The first report after a founder leaves is the founder's last bets paying out.
+[serious] Intel kept making money for years while it lost its lead.
+[calm] Before the report, Wall Street was split three ways.
+[serious] One bear said Jensen built the company around himself, and no insider could run all of it.
+[confident] One investor bought the dip, pointing to how Apple's stock rose after Steve Jobs stepped down.
+[serious] And one said Nvidia was worth a quarter less without Jensen.
+[curious] And the stock?
+[calm] Up after the bell.
+[sarcastic] Down the next day.
+[serious] Wall Street wasn't pricing the quarter.
+[mysterious] It was pricing [break] the empty chair.
+[mysterious] Apple lost Steve Jobs twice.
+[serious] The first time, it nearly went broke.
+[confident] The second time, it became one of the richest companies on Earth.
+[serious] The difference was [break] who picked the next boss.
+[serious] Nineteen eighty-five.
+[serious] Apple's board strips Jobs of his duties.
+[BOARD] [confident] We're backing the professional, Steve. We'll take it from here.
+[JOBS] [sarcastic] Sure you will.
+[serious] Apple goes through three CEOs in twelve years, and nearly runs out of money.
+[calm] Twenty eleven is the opposite.
+[confident] Jobs picks his successor himself: Tim Cook.
+[JOBS] [warm] It's yours, Tim. You already know where everything is.
+[calm] Cook took over a company worth about three hundred and fifty billion dollars.
+[confident] It went on to be worth trillions.
+[serious] Nvidia, this month, [break] is nineteen eighty-five.
+[calm] In March, on a podcast, Jensen waved off classic succession plans.
+[calm] His idea was to pass on what he knew "as often and continuously as you can."
+[serious] And the real list of candidates didn't exist.
+[calm] The board had to hire an outside firm to write it.
+[EXEC] [curious] So who's on it?
+[AIDE] [calm] Colette. A few of Jensen's engineers. Maybe Lisa Su.
+[EXEC] [surprised] Doesn't she run AMD? The rival?
+[AIDE] [bored] Yes. She's also a distant relative of Jensen's.
+[serious] Whoever gets the job also inherits Washington — where Jensen did the talking himself.
+[serious] Last year, the President wanted twenty percent of Nvidia's China chip sales for the government.
+[confident] Jensen talked him down to fifteen.
+[serious] That deal was personal.
+[serious] A new boss inherits the hearings, [break] not the friendship.
+[serious] The board isn't waiting.
+[confident] It named its first chairman ever: Harvey Jones.
+[confident] It hired headhunters, Heidrick & Struggles, to find a new CEO.
+[JONES] [calm] We are not planning to bring Jensen back.
+[mysterious] But Washington has other plans.
+[sarcastic] And they keep changing.
+[calm] The same day Jensen resigned, the President had his own pick: "TIM COOK of Apple. A Legend replaces a Legend!"
+[EXEC] [confused] Doesn't Tim Cook already have a job?
+[AIDE] [calm] He stepped down as Apple's CEO in September. He's chairman now.
+[sarcastic] So the pick to replace a CEO who just left… [break] is a CEO who just left.
+[serious] November sixteenth.
+[calm] The President: "Nobody's proven that she's a spy."
+[calm] November twenty-third, a new idea: "I hope the Board of Nvidia rehires Jensen Huang."
+[sarcastic] In under two weeks, the President's pick went from Tim Cook… [break] back to the man who just quit.
+[BOARD MEMBER] [worried] Can he do that?
+[BOARD MEMBER 2] [serious] No. But he can make it very hard to say no.
+[serious] Because the next boss doesn't just inherit the chips.
+[confident] They inherit China, export rules, and Congress.
+[serious] And on December first, Jensen is due to sit down with three House committees.
+[mysterious] The man who left still has to answer the questions.
+[calm] In twenty thirteen, the founder of TSMC — the company that makes Nvidia's chips — offered Jensen the top job there.
+[confident] Jensen said no.
+[sarcastic] He already had a job.
+[soft tone] [break] He doesn't anymore.
+[confident] Nvidia will keep making money for years.
+[calm] The chips are mapped out through twenty twenty-eight.
+[serious] The danger isn't a crash.
+[serious] It's that nobody left in charge is paid to make the next bet like CUDA.
+[mysterious] And right now, [break] nobody knows who gets to make it.

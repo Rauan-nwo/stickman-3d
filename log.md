@@ -175,3 +175,12 @@ touched: production/L002/sound/, production/L002/film/out/{full.mp4,full_sound.m
 
 ## [2026-11-21 02:10] video | L002 пауза: ревью 1–2 и два раунда правок (≈490 → ~357 → крит. в осн. закрыты), главы 0–1, 2–4, 8 отрендерены чисто, 5–7 дорендеривается; дальше звук → ревью 3 (HANDOFF.md)
 touched: production/L002/{HANDOFF.md,film/,sound/,scenes/}
+
+## [2026-11-23 14:00] ingest | L003: разбор конкурента Paper Billions «Why Nvidia Would Fail Without Jensen Huang» — транскрипт, план за планом (231 план), структура и сокращения, динамика
+touched: production/L003/competitor/{transcript,shot_for_shot,structure,dynamics}.md, production/L003/competitor/dynamics/, raw/donors/2026-11-23-paperbillions-nvidia-without-jensen/
+
+## [2026-11-23 20:00] video | L003 — сценарий v1 утверждён (~11:00, без спонсора), факт-чек и разбор конкурента готовы
+touched: production/L003/script.md, production/L003/competitor/, raw/research/2026-11-23-l003-factcheck.md
+
+## [2026-11-23 16:00] video | L003 — факт-чек добавленных строк (18 пунктов), правка script.md, переозвучка EN 10:40
+touched: raw/research/2026-11-23-l003-factcheck.md, production/L003/script.md, production/L003/narration.txt, production/L003/voice_fish/{narration_directed.txt,cast.json,cast_candidates.json,README.md}

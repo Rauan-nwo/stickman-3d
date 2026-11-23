@@ -1,0 +1,706 @@
+// animatic/core.js: ядро аниматика L003 «Nvidia without Jensen» (1920x1080, 30 к/с) — проверка ритма до дорогой анимации.
+// Производное от production/L002/animatic/core.js (патч: scratchpad l3anim/patch_core.py): план = плейт локации с кадрированием по
+// крупности + камера из шотлиста + события по словам (s.ev); герои — полупрозрачные таблички «JENSEN — speaks»; шаблоны — настоящие
+// (engine/src/templates). Плейтов L003 ещё нет: каждая локация стоит на ЗАГЛУШКЕ — ближайшем плейте L001/L002 (подпись «STAND-IN»
+// вверху), L19-ship — тёмная стена. Новые шаблоны: T-wheel (колесо-оргсхема), T-arch (арка на замковом камне) — рисунок здесь.
+// Параметры (--set): debug=0 — без отладочной полосы; f0, f1 — диапазон кадров (рендер кусками); sheet=1 — подписи для листов.
+// Перед сборкой: pwsh prep_assets.ps1 (JPG-плейты в tmp/).
+import { templates as T } from 'engine';
+import timing from './timing.json';
+import { NUMBERS, MAPS, BOARDS, DOCS, LOWER, YEAR, YEAR_AT, SPLITS, TRANS, XPOSTS, PHONES, SCALES, CHARTS, YEARS, WHEELS, ARCHES, FIN, ev as evT, wt as wtT } from './conf.js';
+import p_bg_spacex_boardroom from './tmp/bg_spacex_boardroom.jpg';
+import p_bg_nvidia_ceo_office from './tmp/bg_nvidia_ceo_office.jpg';
+import p_bg_nvidia_office_dry from './tmp/bg_nvidia_office_dry.jpg';
+import p_bg_washington_office from './tmp/bg_washington_office.jpg';
+import p_bg_newsroom from './tmp/bg_newsroom.jpg';
+import p_bg_megaspeed_office from './tmp/bg_megaspeed_office.jpg';
+import p_bg_diner_booth from './tmp/bg_diner_booth.jpg';
+import p_bg_desk_dennys_top from './tmp/bg_desk_dennys_top.jpg';
+import p_bg_meeting_room from './tmp/bg_meeting_room.jpg';
+import p_bg_openai_2015_office from './tmp/bg_openai_2015_office.jpg';
+import p_bg_event_hall from './tmp/bg_event_hall.jpg';
+import p_bg_trading_floor from './tmp/bg_trading_floor.jpg';
+import p_bg_relatives_porch from './tmp/bg_relatives_porch.jpg';
+import p_bg_courtroom from './tmp/bg_courtroom.jpg';
+import p_bg_washington_cold from './tmp/bg_washington_cold.jpg';
+import p_bg_dennys_dishpit from './tmp/bg_dennys_dishpit.jpg';
+import p_bg_restaurant_v2 from './tmp/bg_restaurant_v2.jpg';
+import p_bg_event_hall_reverse from './tmp/bg_event_hall_reverse.jpg';
+import p_bg_cnbc_set from './tmp/bg_cnbc_set.jpg';
+import p_bg_anthropic_2021_tiny from './tmp/bg_anthropic_2021_tiny.jpg';
+import p_bg_altman_window from './tmp/bg_altman_window.jpg';
+import p_bg_tv_studio_2023 from './tmp/bg_tv_studio_2023.jpg';
+import p_bg_boxing_gym from './tmp/bg_boxing_gym.jpg';
+import p_bg_dealbook_stage from './tmp/bg_dealbook_stage.jpg';
+import p_bg_huang_hall from './tmp/bg_huang_hall.jpg';
+import p_bg_nvidia_office_reverse from './tmp/bg_nvidia_office_reverse.jpg';
+import p_bg_colossus_interior from './tmp/bg_colossus_interior.jpg';
+import p_bg_blocked_warehouse from './tmp/bg_blocked_warehouse.jpg';
+
+const W = 1920, H = 1080, FPS = 30;
+const URLS = { bg_spacex_boardroom: p_bg_spacex_boardroom, bg_nvidia_ceo_office: p_bg_nvidia_ceo_office, bg_nvidia_office_dry: p_bg_nvidia_office_dry, bg_washington_office: p_bg_washington_office, bg_newsroom: p_bg_newsroom, bg_megaspeed_office: p_bg_megaspeed_office, bg_diner_booth: p_bg_diner_booth, bg_desk_dennys_top: p_bg_desk_dennys_top, bg_meeting_room: p_bg_meeting_room, bg_openai_2015_office: p_bg_openai_2015_office, bg_event_hall: p_bg_event_hall, bg_trading_floor: p_bg_trading_floor, bg_relatives_porch: p_bg_relatives_porch, bg_courtroom: p_bg_courtroom, bg_washington_cold: p_bg_washington_cold, bg_dennys_dishpit: p_bg_dennys_dishpit, bg_restaurant_v2: p_bg_restaurant_v2, bg_event_hall_reverse: p_bg_event_hall_reverse, bg_cnbc_set: p_bg_cnbc_set, bg_anthropic_2021_tiny: p_bg_anthropic_2021_tiny, bg_altman_window: p_bg_altman_window, bg_tv_studio_2023: p_bg_tv_studio_2023, bg_boxing_gym: p_bg_boxing_gym, bg_dealbook_stage: p_bg_dealbook_stage, bg_huang_hall: p_bg_huang_hall, bg_nvidia_office_reverse: p_bg_nvidia_office_reverse, bg_colossus_interior: p_bg_colossus_interior, bg_blocked_warehouse: p_bg_blocked_warehouse };
+
+// точки на плейтах (доли кадра): a, b — два места для людей, prop — предмет для вставок (сняты по сетке 10×10 с плейтов)
+const SPOTS = {
+  bg_spacex_boardroom: { a: [.3, .62], b: [.75, .62], prop: [.5, .74] }, bg_nvidia_ceo_office: { a: [.38, .6], b: [.66, .6], prop: [.52, .68] },
+  bg_nvidia_office_dry: { a: [.5, .52], b: [.25, .62], prop: [.52, .66] }, bg_washington_office: { a: [.4, .58], b: [.68, .6], prop: [.5, .7] },
+  bg_newsroom: { a: [.3, .66], b: [.66, .62], prop: [.9, .26] }, bg_megaspeed_office: { a: [.28, .62], b: [.62, .62], prop: [.82, .56] },
+  bg_diner_booth: { a: [.36, .6], b: [.64, .6], prop: [.5, .7] }, bg_desk_dennys_top: { a: [.5, .5], b: [.5, .5], prop: [.5, .5] },
+  bg_meeting_room: { a: [.3, .62], b: [.7, .62], prop: [.5, .82] }, bg_openai_2015_office: { a: [.42, .6], b: [.62, .6], prop: [.66, .3] },
+  bg_event_hall: { a: [.52, .55], b: [.3, .85], prop: [.55, .32] }, bg_trading_floor: { a: [.32, .64], b: [.68, .64], prop: [.5, .12] },
+  bg_relatives_porch: { a: [.32, .62], b: [.66, .62], prop: [.5, .6] }, bg_courtroom: { a: [.3, .68], b: [.72, .66], prop: [.5, .55] },
+  bg_washington_cold: { a: [.5, .55], b: [.22, .62], prop: [.37, .72] }, bg_dennys_dishpit: { a: [.4, .6], b: [.7, .6], prop: [.45, .62] },
+  bg_restaurant_v2: { a: [.36, .6], b: [.64, .6], prop: [.5, .66] }, bg_event_hall_reverse: { a: [.35, .78], b: [.78, .75], prop: [.5, .45] },
+  bg_cnbc_set: { a: [.27, .62], b: [.8, .62], prop: [.5, .6] }, bg_anthropic_2021_tiny: { a: [.3, .6], b: [.72, .62], prop: [.55, .62] },
+  bg_altman_window: { a: [.3, .62], b: [.62, .62], prop: [.38, .62] }, bg_tv_studio_2023: { a: [.25, .66], b: [.6, .62], prop: [.6, .56] },
+  bg_boxing_gym: { a: [.42, .62], b: [.64, .62], prop: [.5, .62] }, bg_dealbook_stage: { a: [.3, .66], b: [.7, .66], prop: [.5, .72] },
+  bg_huang_hall: { a: [.38, .6], b: [.64, .6], prop: [.5, .66] }, bg_nvidia_office_reverse: { a: [.25, .5], b: [.72, .52], prop: [.68, .84] },
+  bg_colossus_interior: { a: [.42, .68], b: [.6, .68], prop: [.27, .5] }, bg_blocked_warehouse: { a: [.3, .62], b: [.7, .62], prop: [.5, .6] },
+  none: { a: [.38, .62], b: [.64, .62], prop: [.5, .6] },
+};
+// вставки: фокус по слову в колонке «план» (иначе — prop плейта)
+const INS_AT = [[/табло/, [.5, .12]], [/календар/, [.5, .4]], [/ТВ|экран|монитор|ноутбук/, [.6, .3]]];
+// локация -> [плейт, плейт обратной точки]; null-ключ 'none' — тёмная стена. Все — ЗАГЛУШКИ до плейтов L003 (assets_needed.md)
+const LOCP = { 'L01-boardroom': ['bg_spacex_boardroom'], 'L02-ceo-office': ['bg_nvidia_ceo_office', 'bg_nvidia_office_reverse'], 'L03-two-desks': ['bg_nvidia_office_dry'],
+  'L04-congress': ['bg_washington_office'], 'L05-newsroom': ['bg_newsroom'], 'L06-megaspeed': ['bg_megaspeed_office'], 'L07-dennys': ['bg_diner_booth'],
+  'L08-sega': ['bg_meeting_room'], 'L09-nvidia-90s': ['bg_openai_2015_office'], 'L10-toronto': ['bg_event_hall'], 'L11-trading': ['bg_trading_floor'],
+  'L12-kitchen': ['bg_relatives_porch'], 'L13-court': ['bg_courtroom'], 'L14-hp': ['bg_meeting_room'], 'L15-intel': ['bg_washington_cold'],
+  'L16-burger': ['bg_dennys_dishpit'], 'L17-michelin': ['bg_restaurant_v2'], 'L18-google': ['bg_event_hall_reverse'], 'L19-ship': ['none'],
+  'L20-press': ['bg_cnbc_set'], 'L21-apple85': ['bg_anthropic_2021_tiny'], 'L22-apple11': ['bg_altman_window'], 'L23-podcast': ['bg_tv_studio_2023'],
+  'L24-ring': ['bg_boxing_gym'], 'L25-oval': ['bg_washington_cold'], 'L26-doj': ['bg_dealbook_stage'], 'L27-tsmc': ['bg_huang_hall'] };
+const REUSED = new Set(['L05-newsroom', 'L06-megaspeed', 'L07-dennys', 'L11-trading', 'L13-court', 'L24-ring', 'L02-ceo-office']);   // плейт уже есть (L001/L002)
+const TINT = { 'L14-hp': 'rgba(150,170,205,1)', 'L25-oval': 'rgba(230,200,160,1)', 'L08-sega': 'rgba(240,210,170,1)', 'L21-apple85': 'rgba(245,215,170,1)' };
+// таблички героев по колонке «план» (для плана без реплики); реплики — по «ИМЯ:» в тексте, вип-паны — по s.whip
+const NAMES = [[/пуст/, null], [/Колетт/, 'COLETTE'], [/Дженсен/, 'JENSEN'], [/помощник/, 'AIDE'], [/член совета/, 'BOARD MEMBER'], [/председател/, 'BOARD'],
+  [/совет/, 'BOARD'], [/финдиректор/, 'CFO'], [/инженер/, 'ENGINEER'], [/руководител/, 'EXEC'], [/зритель/, 'VIEWER'], [/трейдер/, 'TRADER · TRADER 2'],
+  [/инвестор/, 'INVESTOR'], [/босс Sega/, 'SEGA'], [/оба над столом/, 'JENSEN · SEGA'], [/трое/, 'JENSEN · CHRIS · CURTIS'], [/Джобс и Кук/, 'JOBS · COOK'],
+  [/Джобс/, 'JOBS'], [/Кук/, 'COOK'], [/Трамп и Дженсен/, 'TRUMP · JENSEN'], [/Трамп/, 'TRUMP'], [/Лиза Су/, 'LISA SU'], [/Джонс/, 'JONES'],
+  [/хедхантер|с портфелем/, 'HEADHUNTER'], [/Чанг и Дженсен/, 'CHANG · JENSEN'], [/шеф/, 'CHEF (JENSEN)'], [/повар|бургерн/, 'COOK (BURGER)'],
+  [/трибуна Минюста/, 'ACTING AG'], [/CEO выходит|коридор HP|коридор Intel/, 'CEO (EXITS)'], [/два члена совета/, 'BOARD MEMBER · BOARD MEMBER 2'],
+  [/двое у стола/, 'EXEC · AIDE'], [/двое у ринга/, 'EXEC · AIDE']];
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k;
+const ease = k => .5 - .5 * Math.cos(Math.PI * clamp(k));
+const img = url => { const i = new Image(); i.src = url; i.style.display = 'none'; document.body.appendChild(i); return i; };
+const ok = i => i && i.complete && i.naturalWidth > 0;
+
+const sizeOf = f => /^сверхкрупно/.test(f) ? 'xcu' : /^крупно/.test(f) ? 'cu' : /^средний/.test(f) ? 'ms' : /^вставка/.test(f) ? 'ins'
+  : /^обратная/.test(f) ? 'rev' : /^сверху/.test(f) ? 'top' : /^POV/.test(f) ? 'pov' : 'ws';
+const ZOOM = { ws: 1.12, rev: 1.12, ms: 1.6, cu: 1.95, xcu: 2.6, ins: 2.3, pov: 2.2, top: 1.04 };
+const FIG_H = { ws: 170, rev: 190, ms: 300, cu: 420, xcu: 520, ins: 0, pov: 200, top: 0 };
+const speakerOf = s => (s.text.match(/^([A-Z][A-Z0-9 ]{1,20}):/) || [])[1] || null;
+const nameOf = s => { const rest = s.framing.replace(/^(\S+)\s*/, ''); for (const [re, n] of NAMES) if (re.test(rest)) return n; return null; };
+
+// ---------- камера (грамматика L001): «статично» — настоящая остановка; «наезд → стоп → рывок на «слово»» — наезд с торможением,
+// ползучий дрейф и рывок-зум 13 % за 5 кадров на ударном слове (s.snap); «вип-пан» — смаз на втором говорящем (s.whip);
+// панорама/проезд/пролёт/отъезд — плавный проход с остановкой на последних 15 % ----------
+const outExpo = k => (k >= 1 ? 1 : k <= 0 ? 0 : 1 - Math.pow(2, -10 * k)), outCubic = k => 1 - Math.pow(1 - clamp(k), 3);
+const inOutExpo = k => (k <= 0 ? 0 : k >= 1 ? 1 : k < .5 ? Math.pow(2, 20 * k - 10) / 2 : (2 - Math.pow(2, -20 * k + 10)) / 2);
+const outBack = k => { const c1 = 1.9, c3 = c1 + 1; k = clamp(k); return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); };
+const SNAP_Z = .13, SNAP_T = 5 / 30, WHIP_DUR = .18;
+const BEAT_T = 8 / 30, inOutCubic = k => (k <= 0 ? 0 : k >= 1 ? 1 : k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+// удар камеры на слове (s.beats из make_timing.mjs, колонка «камера»: «удары по словам» / «удары ×N») — перекадровка без изменения яркости;
+// ведущий (гл. 1, 8) — крупнее (замер энергии 2026-11-20: у конкурента камера в кабинете ~3× активнее)
+function beatXf(s, t) {
+  if (!s.beats || /^T-(card|title)$/.test(s.loc) || s.loc.startsWith('3D-') || (FIN.on && /^T-(chart|xpost)$/.test(s.loc))) return null;   // FIX_1: график без ударов (подписи не уезжают за кадр)
+  const amp = /^T-/.test(s.loc) ? .5 : 1, dir = s.n % 2 ? 1 : -1, hard = /удары по словам/.test(s.camera), big = false;
+  const st = i => (i < 0 ? [1, 0] : i % 2 ? (big ? [1.09, -.05 * dir] : hard ? [1.06, -.025 * dir] : [1.05, -.02 * dir]) : (big ? [1.2, .08 * dir] : hard ? [1.14, .05 * dir] : [1.10, .035 * dir]));
+  let z = 1, ox = 0;
+  s.beats.forEach((b, i) => { const k = inOutCubic((t - b.t) / BEAT_T); if (k <= 0) return; const [z0, o0] = st(i - 1), [z1, o1] = st(i); z = lerp(z0, z1, k); ox = lerp(o0, o1, k); });
+  return z === 1 && ox === 0 ? null : { z: 1 + (z - 1) * amp, ox: ox * amp };
+}
+function camOf(s, d) {
+  const c = s.camera.toLowerCase();
+  const kind = /вип-пан/.test(c) ? 'whip' : /статично/.test(c) ? 'static' : /панорам|проезд|пролёт|подъём|опускани|прокрутк|поворот|наклон|проход/.test(c) ? 'pan' : /рывок/.test(c) ? 'snap' : 'push';
+  const settle = Math.min(1, Math.max(.4, d * .4)), pull = /отъезд/.test(c), kick = /толчок|встряска/.test(c);
+  let dx = 0, dy = 0;
+  if (kind === 'pan') {
+    dx = /влево/.test(c) ? -.08 : /подъём|опускани|прокрутк|наклон/.test(c) ? 0 : .08;
+    if (/подъём|прокрутка вверх/.test(c)) dy = -.06; if (/опускани|наклон вниз|прокрутка вниз/.test(c)) dy = .06;
+  }
+  const ts = s.snap ?? d * .4;
+  // хук (гл. 0), ведущий (гл. 1, 8) — пики энергии: камера ползёт быстрее
+  const hot = [0, 1, 2, 5, 8].includes(s.ch), peak = s.ch === 0 || s.ch === 8;   // гл. 4, 5 — горячие, гл. 1 — пик (замер 2026-11-20)
+  const host = false;   // L003: ведущего нет
+  const creep = kind === 'static' ? 0 : host ? .2 : peak ? .13 : hot ? .1 : .06, drift = kind === 'static' ? 0 : host ? .15 : peak ? .08 : hot ? .07 : .04, dir = s.n % 2 ? 1 : -1;
+  return t => {
+    let z = 1, ox = 0, oy = 0;
+    if (kind === 'pan') { const k = ease(t / (d * .85)); z = (pull ? lerp(1.18, 1, k) : 1 + .06 * k); ox = dx * (k - .5) * (host ? 3.4 : hot ? 2.6 : 2); oy = dy * (k - .5) * (host ? 3.4 : hot ? 2.6 : 2); }
+    else if (kind !== 'static') { const k = outCubic(t / settle), u = Math.max(0, t - settle); z = (pull ? lerp(1.12, 1, k) : lerp(1, 1.1, k)) * (1 + creep * u); ox = dir * drift * u; oy = -.25 * drift * u; }
+    const sz = s.snap != null && kind !== 'static' ? 1 + SNAP_Z * outExpo((t - s.snap) / SNAP_T) : 1;
+    // второй и следующие рывки (s.snaps): перекадровка сдвигом 7 % ширины за 5 кадров и дожим 4 %, без изменения яркости
+    let rz = 1; if (s.snaps && kind !== 'static') s.snaps.forEach((p, i) => { const k = outExpo((t - p.t) / SNAP_T); ox += (i % 2 ? 1 : -1) * dir * .07 * k; rz *= 1 + .04 * k; });
+    const sh = kick && t > ts && t < ts + .35 ? (FIN.on ? 8 * Math.sin(Math.PI * (t - ts) / .35) : 14 * Math.sin((t - ts) * 60) * (1 - (t - ts) / .35)) : 0;   // финал: один плавный толчок (синус 60 рад/с на 30 к/с давал дрожь кадр-через-кадр)
+    return { z: z * sz * rz, snapZ: sz * rz, dx: ox, dy: oy, rot: 0, sh, kind };
+  };
+}
+
+export const OPTIONS = { debug: '1', f0: '0', f1: '', sheet: '0' };
+export { FPS, W, H, timing, sizeOf, camOf, ZOOM, SPOTS, LOCP, speakerOf, nameOf, clamp, lerp, ease, outExpo, outCubic, inOutExpo, outBack, WHIP_DUR };
+// время слова части события, где встречается текст q (для подписей на слове)
+const partTime = (s, q, fb) => { const parts = s.event.split(/;\s*/); const p = parts.findIndex(x => x.includes(q)); return p < 0 ? fb : evT(s, p, fb); };
+
+export function animatic(stage, opt, HK = {}) {
+  FIN.on = !!HK.final;                                    // conf.js: данные шаблонов в финале (в аниматике — как были)
+  const debug = opt.debug !== '0' && opt.debug !== 'false';
+  const I = {}; for (const k in URLS) I[k] = img(URLS[k]);
+  const blurred = {};
+  const blurOf = k => { if (blurred[k]) return blurred[k]; const im = I[k]; if (!ok(im)) return im;
+    const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); x.filter = 'blur(3px)'; x.drawImage(im, -6, -6, W + 12, H + 12); return (blurred[k] = c); };
+  // кто где стоит: имя -> точка (a/b) в пределах плейта, по порядку первого появления
+  const seat = {};
+  const spotFor = (plate, name) => { const m = (seat[plate] ||= {}); if (!(name in m)) m[name] = Object.keys(m).length % 2 ? 'b' : 'a'; return SPOTS[plate]?.[m[name]] || [.5, .55]; };
+
+  // ---------- рисование ----------
+  function plateView(Z, c) { const vw = W / Z, vh = H / Z; return { Z, l: clamp(c[0] * W - vw / 2, 0, W - vw), tp: clamp(c[1] * H - vh / 2, 0, H - vh) }; }
+  function drawImg(ctx, im, v, flip = false, tint = null) {
+    if (!im || (im.tagName === 'IMG' && !ok(im))) { ctx.fillStyle = '#10141f'; ctx.fillRect(0, 0, W, H); return; }
+    const sx = (im.naturalWidth || im.width) / W;
+    ctx.save(); if (flip) { ctx.translate(W, 0); ctx.scale(-1, 1); }
+    ctx.drawImage(im, v.l * sx, v.tp * sx, W / v.Z * sx, H / v.Z * sx, 0, 0, W, H); ctx.restore();
+    if (tint) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = tint; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+  }
+  const toScreen = (v, p) => [(p[0] * W - v.l) * v.Z, (p[1] * H - v.tp) * v.Z];
+  const LBL = [];
+  let CUR_S = null;
+  // заглушка ядра в финале: флаг для QA (film/probe.mjs -> qa.py motion), в кадре не рисуется (кроме вещей-событий prop — они рисуются)
+  function stub(kind, s, text = '') { if (!HK.final) return; const r = { k: 's', n: (s || CUR_S || {}).n || 0, kind, text: String(text).slice(0, 80) };
+    if (window.__TLON) (window.__TL ||= []).push(r); }
+  function figure(ctx, x, y, h, label, speaking) {         // полупрозрачный силуэт с табличкой
+    if (HK.final) { stub('figure', null, label); return; }
+    if (h <= 0) return; h = Math.min(h, 560); ctx.save();
+    const r = h * .14; ctx.globalAlpha = .55; ctx.fillStyle = '#0a0c14'; ctx.strokeStyle = speaking ? '#ffd48a' : '#f1e6cc'; ctx.lineWidth = Math.max(2, h / 90);
+    ctx.beginPath(); ctx.arc(x, y - h * .36, r, 0, 6.283); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(x - h * .2, y - h * .2, h * .4, h * .55, h * .12); ctx.fill(); ctx.stroke();
+    ctx.globalAlpha = .85; ctx.font = `700 ${Math.round(clamp(h / 9, 22, 34))}px Bahnschrift, 'Segoe UI', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const txt = label + (speaking ? ' — speaks' : ''), tw = ctx.measureText(txt).width + 28; let ly = Math.min(H - 70, y + h * .45);
+    const lx = clamp(x, tw / 2 + 10, W - tw / 2 - 10), hit = yy => LBL.some(b => Math.abs(b[0] - lx) < (b[2] + tw) / 2 + 6 && Math.abs(b[1] - yy) < 48);
+    for (let k = 0; k < 6 && hit(ly); k++) ly += ly > H - 160 ? -50 : 50;
+    LBL.push([lx, ly, tw]);
+    ctx.fillStyle = 'rgba(8,8,14,.78)'; ctx.beginPath(); ctx.roundRect(lx - tw / 2, ly - 22, tw, 44, 8); ctx.fill();
+    ctx.fillStyle = speaking ? '#ffd48a' : '#f1e6cc'; ctx.fillText(txt, lx, ly + 1); ctx.restore();
+  }
+  function tag3d(ctx, text) {
+    if (HK.final) { if (/^3D|REVERSE/.test(text)) stub('tag3d', null, text); return; }
+    ctx.save(); ctx.font = `700 34px Bahnschrift, 'Segoe UI', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const tw = Math.min(W - 80, ctx.measureText(text).width + 50); ctx.fillStyle = 'rgba(10,10,18,.8)'; ctx.beginPath(); ctx.roundRect(W / 2 - tw / 2, 40, tw, 62, 31); ctx.fill();
+    ctx.strokeStyle = '#7fb8ff'; ctx.lineWidth = 2; ctx.stroke(); ctx.fillStyle = '#cfe4ff'; ctx.fillText(text, W / 2, 72, tw - 40); ctx.restore();
+  }
+  function sheetLabel(ctx, s) {          // для контактных листов: крупная подпись, читается в миниатюре
+    const mm = Math.floor(s.start / 60), ss = (s.start % 60).toFixed(1).padStart(4, '0');
+    ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.72)'; ctx.fillRect(0, 0, W, 190); ctx.textBaseline = 'middle';
+    ctx.font = "700 84px 'Segoe UI', sans-serif"; ctx.fillStyle = '#ffd48a'; ctx.fillText(`#${s.n}  ${mm}:${ss}  ${s.dur.toFixed(1)}s`, 30, 56);
+    ctx.font = "600 60px 'Segoe UI', sans-serif"; ctx.fillStyle = '#fff'; ctx.fillText(s.framing.slice(0, 44), 30, 140); ctx.restore();
+  }
+  function debugStrip(ctx, s) {
+    if (!debug) return;
+    const mm = Math.floor(s.start / 60), ss = (s.start % 60).toFixed(1).padStart(4, '0');
+    const l1 = `CH ${s.ch} · #${s.n} · ${s.framing}`, l2 = `${mm}:${ss} · ${s.dur.toFixed(1)} s · ${s.loc}`, l3 = s.event.length > 95 ? s.event.slice(0, 94) + '…' : s.event;
+    ctx.save(); ctx.font = `600 22px 'Segoe UI', sans-serif`; ctx.textBaseline = 'middle';
+    const w = Math.max(ctx.measureText(l1).width, ctx.measureText(l2).width, ctx.measureText(l3).width) + 30;
+    ctx.fillStyle = 'rgba(0,0,0,.62)'; ctx.fillRect(16, H - 112, w, 98);
+    ctx.fillStyle = '#ffd48a'; ctx.fillText(l1, 30, H - 90); ctx.fillStyle = '#ddd'; ctx.fillText(l2, 30, H - 62); ctx.fillStyle = '#9fb3c8'; ctx.fillText(l3, 30, H - 34);
+    ctx.restore();
+  }
+
+  // ---------- шаблоны ----------
+  // T-number: land — когда число встаёт; от него — начало счёта (не дольше 1.1 с) или впечатывание текста
+  function numOpts(o, d) {
+    const land = Math.max(.1, Math.min(d - .1, o.land ?? d * .5)), cd = o.from != null ? Math.min(1.1, Math.max(.3, land - .1)) : .12;
+    const at = Math.max(0, land - cd);
+    if (HK.final) {                                         // финал (С13/S8): счёт с первого кадра, без пустого экрана и без перечёркнутого «$0»
+      const a0 = o.from != null ? .03 : at;
+      if (o.from != null && String(o.from) === String(o.to)) return { maxW: W * .64, ...o, at: .03, countDur: Math.max(.08, land - .03), dur: Math.min(1.2, Math.max(.4, d * .35)), strike: false, hold: true };   // FIX_2: итог с первого кадра, удар на слове
+      if (o.from != null) { const L = Math.min(land, Math.max(.5, d * .45)); return { maxW: W * .64, ...o, at: a0, countDur: Math.max(.08, L - a0), dur: Math.min(1.2, Math.max(.4, d * .35)), tickHz: 10, strike: false, ease: 'out' }; }   // FIX_1: итог на экране большую часть плана
+      return { maxW: W * .64, ...o, at: a0, countDur: Math.max(.08, land - a0), dur: Math.min(1.2, Math.max(.4, d * .35)), tickHz: 10, strike: false, showAt: o.from == null ? 0 : undefined, ease: 'out' };   // FIX_2: с первого кадра   // ease out: счёт идёт сразу, без долгого «$0»
+    }
+    return { maxW: W * .64, ...o, at, countDur: Math.max(.08, land - at), dur: Math.min(1.2, Math.max(.4, d * .35)), tickHz: 10 };
+  }
+  function numberShot(ctx, s, t, d) {
+    const c = NUMBERS[s.n] ? NUMBERS[s.n](d, s, t) : { to: '?' };
+    if (c.custom) return customNumber(ctx, c, t, d);
+    if (c.stages && HK.final) return stagesFinal(ctx, c, t, d);
+    if (c.stages) {                                        // два удара: второй этап начинается, когда пора считать к нему
+      const st = c.stages.map(x => numOpts({ ...x, label: x.label ?? c.label, sub: x.sub ?? c.sub }, d));
+      let i = 0; for (let k = 1; k < st.length; k++) if (t >= st[k].at) i = k;
+      if (HK.final && i > 0) {                              // вторая стадия встаёт ПОД первой, первая остаётся (С13 #282)
+        T.bigNumber(ctx, t, { ...st[0], size: 150, cy: H * .27, sub: '', strike: false });
+        return T.bigNumber(ctx, t, { ...st[i], size: 210, cy: H * .63, label: '', bg: false });
+      }
+      return T.bigNumber(ctx, t, st[i]);
+    }
+    T.bigNumber(ctx, t, numOpts(c, d));
+  }
+  // финал (ревью 1, #173 #282): вторая стадия считает ОТ удара первой (а не с первого кадра), первая плавно уезжает вверх и остаётся;
+  // под каждой цифрой своя подпись (stage.tag), источник (c.sub) — внизу, крупно и весь план
+  function stagesFinal(ctx, c, t, d) {
+    const st = c.stages.map(x => numOpts({ ...x, label: x.label ?? c.label, sub: '' }, d)), land = x => x.at + x.countDur;
+    for (let k = 1; k < st.length; k++) if (c.stages[k].from != null) { const L = land(st[k]), a = Math.min(L - .3, land(st[k - 1]) + .25); st[k] = { ...st[k], at: a, countDur: L - a }; }
+    let i = 0; for (let k = 1; k < st.length; k++) if (t >= st[k].at) i = k;
+    const u = i > 0 ? outCubic((t - st[1].at) / .35) : 0, s0 = lerp(280, 140, u), y0 = lerp(H * .45, H * .23, u);
+    const tag = (txt, y, a0) => { if (!txt || t < a0) return; ctx.save(); ctx.globalAlpha = clamp((t - a0) / .25); ctx.font = "bold 44px 'Courier New', monospace"; ctx.letterSpacing = '6px';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; const w = ctx.measureText(txt).width + 44; ctx.fillStyle = 'rgba(8,6,12,.72)'; ctx.beginPath(); ctx.roundRect(W / 2 - w / 2, y - 32, w, 64, 8); ctx.fill();
+      ctx.fillStyle = '#f2a94e'; ctx.fillText(txt, W / 2, y + 2); ctx.restore(); };
+    T.bigNumber(ctx, t, { ...st[0], size: s0, cy: y0 });
+    tag(c.stages[0].tag, y0 + s0 * 1.05, land(st[0]) + .1);
+    if (i > 0) { T.bigNumber(ctx, t, { ...st[i], size: 200, cy: H * .55, label: '', bg: false }); tag(c.stages[i].tag, H * .55 + 200 * 1.05, land(st[i]) + .1); }
+    if (c.sub) { ctx.save(); ctx.globalAlpha = clamp((t - .1) / .3); ctx.font = "bold 38px 'Courier New', monospace"; ctx.letterSpacing = '4px'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(241,230,204,.85)'; ctx.fillText(c.sub, W / 2, H * .845); ctx.restore(); }
+  }
+  function trumpAvatar(ctx, cx, cy, r) {                 // аватар поста: круг с инициалами (рисунок героя — в финале)
+    ctx.save(); ctx.fillStyle = '#3a2f2a'; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 6.283); ctx.fill(); ctx.fillStyle = '#f1e6cc';
+    ctx.font = `800 ${Math.round(r * .8)}px Bahnschrift, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('DT', cx, cy + 2); ctx.restore();
+  }
+  function wallBg(ctx, t) {                               // тёмная стена под лампой — для своих рисунков без текста
+    ctx.fillStyle = '#0c1020'; ctx.fillRect(0, 0, W, H);
+    const g = ctx.createRadialGradient(W * .5, H * .2, 0, W * .5, H * .2, H); g.addColorStop(0, 'rgba(255,212,138,.22)'); g.addColorStop(1, 'rgba(255,212,138,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#170d09'; ctx.fillRect(0, H * .78, W, H * .22); ctx.fillStyle = '#0b0910'; ctx.fillRect(0, H * .78, W, 8);
+  }
+  function customNumber(ctx, c, t, d) {
+    wallBg(ctx, t);
+    ctx.save(); const z = 1 + .04 * clamp(t / d); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2);
+    if (c.custom === 'bill') {                             // счёт за электричество: лента вытягивается вниз на слове
+      const k = outCubic((t - c.land) / .45), len = 380 + 520 * clamp(k);
+      ctx.fillStyle = 'rgba(2,3,8,.5)'; ctx.fillRect(W / 2 - 200 + 16, 120 + 20, 400, len);
+      ctx.fillStyle = '#e8dbbb'; ctx.fillRect(W / 2 - 200, 120, 400, len); ctx.strokeStyle = '#0b0910'; ctx.lineWidth = 5; ctx.strokeRect(W / 2 - 200, 120, 400, len);
+      ctx.fillStyle = '#231a14'; ctx.font = "800 64px Georgia, serif"; ctx.textAlign = 'center'; ctx.fillText('$', W / 2, 210);
+      for (let y = 260; y < 120 + len - 40; y += 46) { ctx.fillStyle = 'rgba(35,26,20,.55)'; ctx.fillRect(W / 2 - 160, y, 220, 14); ctx.fillRect(W / 2 + 90, y, 70, 14); }
+    } else {                                               // счётчик крутится всё быстрее; на слове вылетает пружинка
+      const cx = W / 2, cy = H * .48, r = 260, a = -2.3 + t * (2 + t * 1.8);
+      ctx.fillStyle = 'rgba(2,3,8,.5)'; ctx.beginPath(); ctx.arc(cx + 16, cy + 20, r + 30, 0, 6.283); ctx.fill();
+      ctx.fillStyle = '#2a2f3a'; ctx.beginPath(); ctx.arc(cx, cy, r + 30, 0, 6.283); ctx.fill(); ctx.fillStyle = '#e8dbbb'; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 6.283); ctx.fill();
+      ctx.strokeStyle = '#0b0910'; ctx.lineWidth = 6; ctx.stroke();
+      for (let i = 0; i < 12; i++) { const b = i / 12 * 6.283; ctx.beginPath(); ctx.moveTo(cx + Math.cos(b) * r * .82, cy + Math.sin(b) * r * .82); ctx.lineTo(cx + Math.cos(b) * r * .95, cy + Math.sin(b) * r * .95); ctx.stroke(); }
+      ctx.strokeStyle = '#c8312b'; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a) * r * .78, cy + Math.sin(a) * r * .78); ctx.stroke();
+      const u = t - c.land; if (u > 0) { const sx = cx + 120 + u * 900, sy = cy - 200 - u * 700 + u * u * 1400; ctx.strokeStyle = '#c9c9d0'; ctx.lineWidth = 6; ctx.beginPath();
+        for (let i = 0; i <= 40; i++) { const q = i / 40 * 6.283 * 4; ctx.lineTo(sx + Math.cos(q) * 22, sy + i * 3 + Math.sin(q) * 10); } ctx.stroke(); }
+    }
+    ctx.restore();
+  }
+  // карточка: «цитата» + подпись после неё (— ИМЯ, ГОД); подпись — только КАПС (русский комментарий после » не показываем)
+  function cardText(s) {
+    const m = s.event.match(/«([^»]+)»(.*)$/), inner = m ? m[1] : s.spoken; let q = inner, att = '';
+    const k = inner.lastIndexOf(' — '); if (k > 0 && /^[A-Z0-9'’ ,.&]+$/.test(inner.slice(k + 3))) { q = inner.slice(0, k); att = inner.slice(k + 3); }
+    const tail = m ? m[2].replace(/^[»\s]*—\s*/, '').replace(/;.*$/, '').trim() : ''; if (!att && tail && /^[A-Z0-9'’ ,.&]+$/.test(tail)) att = tail;
+    return [q.replace(/»\s*$/, ''), att];
+  }
+  function splitShot(ctx, s, t, d, cam) {
+    const P = SPLITS[s.n] ? SPLITS[s.n](d, s, t) : { panes: [{}, {}], tag: '' };
+    const n = P.panes.length, pw = W / n;
+    P.panes.forEach((p, i) => {
+      ctx.save(); ctx.beginPath(); ctx.rect(i * pw + 4, 0, pw - 8, H); ctx.clip(); ctx.translate(i * pw + pw / 2 - W / 2, 0);
+      if (p.plate) drawImg(ctx, I[p.plate], plateView(1.6 * cam.z, p.c || [.5, .55]));
+      else { wallBg(ctx, t); }
+      const drawn = HK.final && HK.splitPane ? HK.splitPane(ctx, s, p, i, t, d, n) === true : false;
+      ctx.restore();
+      p = { ...p, drawn };
+      const cx = i * pw + pw / 2;
+      if (p.paper) {                                     // лист бумаги с надписью
+        const w = pw * .78, h = H * .56, y = H * .2;
+        ctx.save(); ctx.fillStyle = 'rgba(2,3,8,.5)'; ctx.fillRect(cx - w / 2 + 14, y + 18, w, h);
+        ctx.fillStyle = '#e8dbbb'; ctx.fillRect(cx - w / 2, y, w, h); ctx.strokeStyle = '#0b0910'; ctx.lineWidth = 5; ctx.strokeRect(cx - w / 2, y, w, h);
+        if (p.text && !p.pic) { ctx.fillStyle = '#231a14'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; let fs = p.text.length > 14 ? 54 : 110;
+          ctx.font = `800 ${fs}px Bahnschrift, 'Segoe UI', sans-serif`; const words = p.text.split(' · '); words.forEach((ln, j) => ctx.fillText(ln, cx, y + h / 2 + (j - (words.length - 1) / 2) * fs * 1.2, w - 40)); }
+        if (p.pic) paneFinal(ctx, p, cx, y, w, h, t);    // финал: надпись сверху, рисунок под ней (кран над стойкой / работающая стойка)
+        ctx.restore();
+      }
+      if (HK.final && p.label) { ctx.save(); ctx.font = "800 64px Bahnschrift, 'Segoe UI', sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';   // табличка-надпись окна
+        const lw = Math.min(pw - 60, ctx.measureText(p.label).width + 70); ctx.fillStyle = 'rgba(2,3,8,.5)'; ctx.fillRect(cx - lw / 2 + 10, H * .1 + 12, lw, 100);
+        ctx.fillStyle = '#e8dbbb'; ctx.fillRect(cx - lw / 2, H * .1, lw, 100); ctx.strokeStyle = '#0b0910'; ctx.lineWidth = 5; ctx.strokeRect(cx - lw / 2, H * .1, lw, 100);
+        ctx.fillStyle = '#231a14'; ctx.fillText(p.label, cx, H * .1 + 53, lw - 30); ctx.restore(); }
+      if (HK.final && p.counter) paneCounter(ctx, cx, H * .7, t - p.counter.at);
+      if (HK.final && p.stamp && t >= p.stamp.at) { ctx.save(); ctx.beginPath(); ctx.rect(i * pw + 4, 0, pw - 8, H); ctx.clip();   // штамп — в своём окне, целиком
+        prop(ctx, p.stamp.text, 'stamp', cx, H * (p.stamp.y ?? .5), t - p.stamp.at, pw - 70); ctx.restore(); }
+      if (p.lit != null && t >= p.lit) { const k = clamp((t - p.lit) / .3); ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = `rgba(255,214,140,${(.28 * k).toFixed(3)})`; ctx.fillRect(i * pw, 0, pw, H); ctx.restore(); }
+      if (p.who && !p.drawn) { if (HK.final) stub('split', s, p.who); else figure(ctx, cx, H * .62, n > 2 ? 200 : 260, p.who, false); }
+    });
+    ctx.fillStyle = '#000'; for (let i = 1; i < n; i++) ctx.fillRect(i * pw - 4, 0, 8, H);
+    tag3d(ctx, 'T-SPLIT: ' + (P.tag || s.framing.replace(/^шаблон /, '')));
+  }
+
+  // финал: рисунок на листе сплита (#199): crane — кран над недостроенной стойкой, rack — стойка с огнями
+  function paneFinal(ctx, p, cx, y, w, h, t) {
+    ctx.fillStyle = '#231a14'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = "800 96px Bahnschrift, 'Segoe UI', sans-serif"; ctx.fillText(p.text, cx, y + 80, w - 40);
+    const bx = cx - 90, by = y + h - 60, ink = '#231a14'; ctx.strokeStyle = ink; ctx.lineWidth = 6; ctx.lineJoin = 'round';
+    if (p.pic === 'crane') {
+      ctx.fillStyle = '#3a4250'; ctx.fillRect(bx, by - 200, 180, 200); ctx.strokeRect(bx, by - 200, 180, 200);           // стойка (каркас без блоков)
+      for (let k = 0; k < 3; k++) { ctx.fillStyle = '#1c2230'; ctx.fillRect(bx + 16, by - 186 + k * 44, 148, 30); }
+      ctx.beginPath(); ctx.moveTo(cx + 170, by); ctx.lineTo(cx + 170, by - 300); ctx.lineTo(cx - 140, by - 300); ctx.moveTo(cx + 170, by - 260); ctx.lineTo(cx + 120, by - 300); ctx.stroke();   // кран
+      ctx.beginPath(); ctx.moveTo(cx - 60, by - 300); ctx.lineTo(cx - 60, by - 240); ctx.stroke(); ctx.fillStyle = '#3a4250'; ctx.fillRect(cx - 100, by - 240, 80, 30); ctx.strokeRect(cx - 100, by - 240, 80, 30);
+    } else {
+      ctx.fillStyle = '#1b2230'; ctx.fillRect(bx, by - 290, 180, 290); ctx.strokeRect(bx, by - 290, 180, 290);
+      for (let k = 0; k < 6; k++) { ctx.fillStyle = '#2c3446'; ctx.fillRect(bx + 14, by - 276 + k * 46, 152, 34); ctx.fillStyle = (k + Math.floor(t * 2)) % 3 ? '#5dff9a' : '#c8ffd8'; ctx.fillRect(bx + 136, by - 266 + k * 46, 12, 12); }
+    }
+  }
+  // финал: счётчик-одометр под окном (#199 «на forever счётчик начинает крутиться без остановки»): до слова стоит, потом крутится всё быстрее
+  function paneCounter(ctx, cx, cy, u) {
+    const v = 1000 + (u > 0 ? Math.floor(u * 40 + u * u * 160) : 0), str = String(v).padStart(6, '0'), cw = 62, w = cw * 6 + 40;
+    ctx.save(); ctx.fillStyle = 'rgba(2,3,8,.5)'; ctx.fillRect(cx - w / 2 + 12, cy - 50 + 14, w, 100); ctx.fillStyle = '#121014'; ctx.fillRect(cx - w / 2, cy - 50, w, 100);
+    ctx.strokeStyle = '#d4a548'; ctx.lineWidth = 5; ctx.strokeRect(cx - w / 2, cy - 50, w, 100);
+    ctx.font = "800 72px 'Courier New', monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    str.split('').forEach((c, i) => { const x = cx - w / 2 + 20 + cw * (i + .5); ctx.fillStyle = i === 5 && u > 0 ? '#ff6a5a' : '#f1e6cc'; ctx.fillText(c, x, cy + 4); });
+    ctx.font = "bold 30px 'Courier New', monospace"; ctx.fillStyle = '#f2a94e'; ctx.fillText('$ $ $', cx, cy + 82); ctx.restore();
+  }
+  // доска: в финале фото — с лицами героев (HK.boardItem по item.who), новые предметы не возникают — падают и прикалываются (t0 — от on())
+  function boardConf(s, t, d) {
+    const c = BOARDS[s.n](d, s, t); if (!HK.final) return c;
+    const items = (c.items || []).map(it => {
+      let r = HK.boardItem ? HK.boardItem(s, it, t) || it : it;
+      if (r.kind === 'photo' && !r.draw && !r.who) stub('board-photo', s, r.title || r.id);
+      if (r.t0 != null) { const u = clamp((t - r.t0) / .3); if (u < 1) { const e = outCubic(u); r = { ...r, y: r.y - (1 - e) * 300, rot: (r.rot || 0) + (1 - e) * .3 * (r.x > W / 2 ? 1 : -1) }; } }
+      return r; });
+    return { ...c, items };
+  }
+  // ---------- один план ----------
+  function content(ctx, s, t) {
+    CUR_S = s;
+    const d = s.dur, sz = sizeOf(s.framing), cam = camOf(s, d)(t), sp = speakerOf(s);
+    if (!/^T-(card|title)$/.test(s.loc)) for (const t0 of eventTimes(s, d)) { const u = t - t0; if (u > 0 && u < .25) cam.sh += HK.final ? 5 * Math.sin(Math.PI * u / .25) : 9 * Math.sin(u * 55) * (1 - u / .25); }   // толчок камеры на появлении; финал — плавный (без кадров-сирот)
+    const settleDur = Math.min(1.2, Math.max(.4, d * .35));
+    const sZ = /^T-(map|board|doc|xpost|number|wheel|arch)$/.test(s.loc) ? 1 + (cam.snapZ - 1) * .4 : cam.snapZ;   // на картах, документах, постах рывок мягче
+    const tZ = sZ * (/^T-(doc|number|board|map|split|xpost|phone|scale|chart|year|wheel|arch)$/.test(s.loc) && cam.kind !== 'static' ? Math.min(/^T-(board|map)$/.test(s.loc) ? 1.2 : 1.12, cam.z / cam.snapZ) : 1);
+    const snapWrap = f => { ctx.save(); if (tZ !== 1) { ctx.translate(W / 2, H / 2); ctx.scale(tZ, tZ); ctx.translate(-W / 2, -H / 2); } f(); ctx.restore(); };
+    ctx.save();
+    const bx = beatXf(s, t); if (bx) { ctx.translate(W / 2 + bx.ox * W, H / 2); ctx.scale(bx.z, bx.z); ctx.translate(-W / 2, -H / 2); }   // удар камеры на слове
+    if (/^T-(map|board|doc|split|number|xpost|phone|scale|chart|year|wheel|arch)$/.test(s.loc) && cam.sh) ctx.translate(cam.sh, cam.sh * .5);
+    const cust = HK.plate && HK.plate(s);
+    if (cust) cust(ctx, s, t, d, sz, cam, sp, API);
+    else switch (s.loc) {
+      case 'T-card': {
+        const [q, att] = cardText(s), len = q.length;
+        const size = len > 60 ? 64 : len > 40 ? 76 : 96, cps = Math.max(15, len / Math.max(.3, d * .6 - .2));
+        const last = (q.match(/([A-Za-z']+)[^A-Za-z']*$/) || [])[1];
+        const dB = HK.final ? Math.min(Math.max(.5, len / 28), Math.max(d * .3, Math.min(d * .6, d - 1.3))) : d * .6;   // FIX_1: печать с 0.1 с, быстро — без пустой карточки   // финал (С16): текст целиком на экране ≥ 1.3 с до склейки
+        const rw = HK.final ? s.event.match(/на «([^»]+)» слово краснеет/) : null;   // финал: «на «evil» слово краснеет» (#132)
+        const red = rw ? { word: rw[1], at: partTime(s, 'краснеет', d * .6) } : null;
+        T.blackCard(ctx, t, { text: q, dur: 1e6, doneBy: dB / 1e6, at: HK.final ? .1 : .2, cps: HK.final ? Math.max(15, len / Math.max(.3, dB - .1)) : cps, size, underline: last, red });
+        if (att) { ctx.save(); ctx.globalAlpha = clamp((t - (HK.final ? Math.min(.3, d * .45) : d * .45)) / .2); ctx.font = "bold 36px 'Courier New', monospace"; ctx.letterSpacing = '6px'; ctx.textAlign = 'center';
+          ctx.fillStyle = '#f2a94e'; ctx.fillText('— ' + att, W / 2, H * .82, W - 200); ctx.restore(); }
+        break;
+      }
+      case 'T-title': {
+        const name = /название ролика/.test(s.framing) ? ((s.event.match(/название «([^»]+)»/) || [])[1] || '') : '';
+        if (name) {                                       // название ролика: одна строка, кегль под ширину; на «Evil» — красная печать
+          ctx.save(); ctx.font = "600 100px 'Bodoni Moda', 'Bodoni MT', Georgia, serif"; ctx.letterSpacing = '4px'; const size = Math.min(110, 100 * (W * .74) / ctx.measureText(name).width); ctx.restore();
+          T.chapterTitle(ctx, t, { label: '', title: name, dur: d, at: .03, size, sweepAt: d * .55, fast: true });
+        } else {                                          // титр главы: кегль 132, длинное название ужимается по ширине
+          ctx.save(); ctx.font = "600 132px 'Bodoni Moda', 'Bodoni MT', Georgia, serif"; ctx.letterSpacing = '4px'; const size = Math.min(132, 132 * (W * .72) / ctx.measureText(s.chTitle).width); ctx.restore();
+          // финал: события титра из шотлиста — «буквы полупрозрачные, как призрак» (#148), «буквы краснеют» (#102), «две двери захлопываются» (#28)
+          const fx = HK.final ? { ghost: /полупрозрачн|призрак/.test(s.event) ? .42 : 0, redAt: /буквы краснеют/.test(s.event) ? d * .5 : undefined,
+            doors: /двери.*захлопыва/.test(s.event) ? { at: d * .62 } : undefined } : {};
+          T.chapterTitle(ctx, t, { label: `CHAPTER ${s.ch}`, title: s.chTitle, dur: d, at: .03, size, sweepAt: fx.ghost ? 99 : d * .55, ...fx });
+        }
+        break;
+      }
+      case 'T-number': snapWrap(() => numberShot(ctx, s, t, d)); break;
+      case 'T-map': snapWrap(() => T.map(ctx, t, { dur: d, ...MAPS[s.n](d, s, t) })); break;
+      case 'T-board': snapWrap(() => T.board(ctx, t, { dur: d, ...(HK.final ? { stringsUnder: true } : {}), ...boardConf(s, t, d) })); break;
+      case 'T-doc': snapWrap(() => T.document(ctx, t, { dur: settleDur, ...(HK.final ? { page: .8, redact: 'faint', size: 40, safe: true, stampFit: true } : {}), ...DOCS[s.n](d, s, t) })); break;
+      case 'T-xpost': (HK.final ? f => f() : snapWrap)(() => { const c = XPOSTS[s.n](d, s, t);   // FIX_2 #227: без доп. наезда, карточка в безопасной зоне   // финал: аватар — рисунок Маска, без метки POST, наезд на строку на ударном слове
+        T.xpost(ctx, t, { author: 'DONALD J. TRUMP', tag: 'TRUTH SOCIAL', dur: d, ...(HK.final ? { tag: '', avatar: trumpAvatar, pushSafe: 70, push: c.push ?? (c.marks?.length ? true : c.focus ? [{ str: c.focus, at: s.snap ?? d * .5 }] : null) } : {}), ...c }); }); break;
+      case 'T-wheel': snapWrap(() => wheelShot(ctx, s, t, d, cam)); break;
+      case 'T-arch': snapWrap(() => archShot(ctx, s, t, d)); break;
+      case 'T-phone': snapWrap(() => T.phone(ctx, t, { dur: d, ...PHONES[s.n](d, s, t) })); break;
+      case 'T-scale': snapWrap(() => T.scale(ctx, t, { dur: d, ...(HK.final ? { cradle: true } : {}), ...SCALES[s.n](d, s, t) })); break;   // финал: груз в чаше между стропами
+      case 'T-chart': if (HK.final) T.chart(ctx, t, { dur: d, titleIn: true, ...CHARTS[s.n](d, s, t) }); else snapWrap(() => T.chart(ctx, t, { dur: d, ...CHARTS[s.n](d, s, t) })); break;   // FIX_1: без доп. наезда — подписи в кадре
+      case 'T-year': snapWrap(() => T.year(ctx, t, { dur: d, ...YEARS[s.n](d, s, t) })); break;
+      case 'T-split': splitShot(ctx, s, t, d, cam); break;
+      default: if (s.loc.startsWith('3D-')) threeD(ctx, s, t, d, sz, cam, sp); else plate(ctx, s, t, d, sz, cam, sp);
+    }
+    ctx.restore();
+    if (!/^T-/.test(s.loc) && !(HK.noAmbient && HK.noAmbient(s))) ambient(ctx, s, t);
+    events(ctx, s, t, d, cam);
+    const ovl = HK.over && HK.over(s); if (ovl) ovl(ctx, s, t, d, API);
+    // подписи в нижней трети: на слове своей части события (или доля d)
+    const lt = LOWER[s.n]; if (lt) lt.forEach(([name, role, at], i) => { const a0 = at == null ? partTime(s, name.toUpperCase(), d * .2) : at * d;
+      const wl = s.whip && !lt[i + 1] && s.whip.t > a0, u = wl ? inOutExpo((t - s.whip.t + .1) / .22) : 0;   // подпись до вип-пана уезжает с героем
+      let ax = 110, point = null;
+      if (HK.final && HK.lowerAt && t >= a0) { const A = HK.lowerAt(s, name, t); if (A) { ax = A.x; point = A.point; } else stub('lower-third', s, name); }   // якорь к герою (S14)
+      if (u < 1) T.lowerThird(ctx, t, { name, role, at: a0, x: ax - u * W * 1.1, point, out: lt[i + 1] ? (lt[i + 1][2] ?? .6) * d - .1 : null }); });
+    const yearAt = () => (HK.final && YEAR_AT[s.n] != null ? YEAR_AT[s.n] : partTime(s, YEAR[s.n], 0));   // финал: своё время подписи (держится >= 1.5 с)
+    if (YEAR[s.n] && HK.final) { const a0 = yearAt(); if (t >= a0) { ctx.save(); ctx.font = `bold 60px 'Courier New', monospace`;   // финал (S15): тёмная подложка — читается на светлом окне
+      const tw = Math.min(W - 180, ctx.measureText(YEAR[s.n]).width), a = clamp((t - a0) / .2); ctx.fillStyle = `rgba(8,6,12,${(.72 * a).toFixed(3)})`; ctx.beginPath(); ctx.roundRect(62, 140 - 57, tw + 56, 75, 10); ctx.fill();
+      ctx.fillStyle = `rgba(242,169,78,${(.9 * a).toFixed(3)})`; ctx.fillRect(62, 140 - 57, 8, 75); ctx.restore(); } }
+    if (YEAR[s.n]) { const a0 = yearAt(); ctx.save(); ctx.font = `bold 60px 'Courier New', monospace`; ctx.fillStyle = 'rgba(241,230,204,.92)';
+      const n = Math.ceil(YEAR[s.n].length * clamp((t - a0) / .35)); ctx.shadowColor = '#000'; ctx.shadowBlur = 12; ctx.fillText(YEAR[s.n].slice(0, n), 90, 140, W - 180); ctx.restore(); }
+  }
+  // переходы (conf.js TRANS) + засвет перед титром главы
+  const IDX = new Map(timing.shots.map((x, i) => [x.n, i]));
+  const prevOf = s => timing.shots[IDX.get(s.n) - 1], nextOf = s => timing.shots[IDX.get(s.n) + 1];
+  // ---------- смаз движения всего кадра (вип-пан, наезд-удар): среднее N сдвинутых копий ОДНОГО кадра, шаг ≤ 6 px ----------
+  const SMB = {};
+  function sbuf(k) { let c = SMB[k]; if (!c) { c = document.createElement('canvas'); c.width = W; c.height = H; SMB[k] = c; }
+    const x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.filter = 'none'; x.clearRect(0, 0, W, H); return [c, x]; }
+  function smearInto(ctx, src, len, zoom = 0) {
+    const N = Math.max(2, Math.min(48, Math.ceil(Math.max(len, zoom * W) / 6))), [a, ax] = sbuf('acc');
+    ax.fillStyle = '#000'; ax.fillRect(0, 0, W, H); ax.drawImage(src, 0, 0);
+    for (let i = 0; i < N; i++) { const k = i / (N - 1) - .5; ax.globalAlpha = 1 / (i + 2);
+      if (zoom) { const z = 1 + zoom * (k + .5); ax.setTransform(z, 0, 0, z, W / 2 * (1 - z), H / 2 * (1 - z)); ax.drawImage(src, 0, 0); ax.setTransform(1, 0, 0, 1, 0, 0); }
+      else { const o = Math.round(k * len); ax.drawImage(src, o, 0);
+        if (o > 0) ax.drawImage(src, 0, 0, 1, H, 0, 0, o, H); else if (o < 0) ax.drawImage(src, W - 1, 0, 1, H, W + o, 0, -o, H); } }
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.drawImage(a, 0, 0); ctx.restore();
+  }
+  const whipLen = u => W * (.06 + .1 * Math.sin(Math.PI * clamp(u)));
+  const whipU = (s, t) => (s.whip ? inOutExpo((t - s.whip.t + .1) / WHIP_DUR) : null);
+  function shot(ctx, s, t) {
+    LBL.length = 0;
+    const d = s.dur, tr = TRANS[s.n], pv = prevOf(s), wu = whipU(s, t);
+    if (tr === 'zoom' && t < .3) {
+      const u = outExpo(t / .3), z = lerp(1.4, 1, u), [b, bx] = sbuf('zoomSrc');
+      bx.save(); bx.translate(W / 2, H / 2); bx.scale(z, z); bx.translate(-W / 2, -H / 2); content(bx, s, t); bx.restore();
+      smearInto(ctx, b, 0, .18 * (1 - u));
+    } else if ((tr === 'wipe' || tr === 'whip') && pv && t < (tr === 'whip' ? .2 : .27)) {
+      const u = inOutExpo(t / (tr === 'whip' ? .2 : .27));
+      if (tr === 'wipe') {
+        ctx.save(); content(ctx, pv, pv.dur - .001); ctx.restore();
+        ctx.save(); ctx.beginPath(); ctx.rect(W * (1 - u), 0, W, H); ctx.clip(); ctx.translate(W * (1 - u), 0); content(ctx, s, t); ctx.restore();
+        ctx.fillStyle = '#f2a94e'; ctx.fillRect(W * (1 - u) - 6, 0, 12, H);
+      } else {
+        const [a, ax] = sbuf('whA'), [b, bx] = sbuf('whB'), [st, sx] = sbuf('whS');
+        content(ax, pv, pv.dur - .001); content(bx, s, t); sx.drawImage(a, -W * u, 0); sx.drawImage(b, W * (1 - u), 0);
+        smearInto(ctx, st, whipLen(u));
+      }
+    } else if (wu != null && wu > 0 && wu < 1) { const [b, bx] = sbuf('whSrc'); content(bx, s, t); smearInto(ctx, b, whipLen(wu)); }
+    else content(ctx, s, t);
+    const nx = nextOf(s);
+    if (nx && TRANS[nx.n] === 'white' && t > d - .3) { ctx.fillStyle = `rgba(255,252,240,${HK.final ? (t > d - 2 / 30 ? 1 : 0) : clamp((t - (d - .25)) / .25)})`; ctx.fillRect(0, 0, W, H); }   // финал (S11): до чистого белого за 3 кадра до склейки
+    if (tr === 'white' && t < .3) { ctx.fillStyle = `rgba(255,252,240,${HK.final ? (t < 1 / 30 ? 1 : 0) : 1 - clamp(t / .3)})`; ctx.fillRect(0, 0, W, H); }
+    if (tr === 'flash' && t < .2) { ctx.fillStyle = `rgba(255,255,255,${.95 * (1 - t / .2)})`; ctx.fillRect(0, 0, W, H); }
+    debugStrip(ctx, s);
+    if (opt.sheet === '1') sheetLabel(ctx, s);
+  }
+  // жизнь в кадре: пыль в свете (без модуляции яркости всего кадра — правило против мерцания, stickman-noir §7)
+  function ambient(ctx, s, t) {
+    ctx.save(); ctx.globalCompositeOperation = 'screen';
+    for (let i = 0; i < 46; i++) { const sp = .3 + ((i * 37) % 70) / 100, ph = i * 1.7;
+      const x = (((i * .6180339 + t * .012 * sp) % 1) * W + Math.sin(t * .7 * sp + ph) * 20), y = ((((i * .7548776) - t * .02 * sp) % 1 + 1) % 1) * H;
+      ctx.fillStyle = `rgba(255,214,150,${(.18 + .25 * Math.abs(Math.sin(t * 1.3 * sp + ph))).toFixed(3)})`; ctx.beginPath(); ctx.arc(x, y, 1.5 + (i % 4), 0, 6.283); ctx.fill(); }
+    ctx.restore();
+  }
+  // события плана (колонка «событие»): части через «;». Часть «на «слово» …» встаёт на время слова (s.ev), остальные — в свободные
+  // слоты. Текст в «КАПСЕ» — вещь в кадре: табличка, мел или штамп (до конца плана); прочее — заметка о действии внизу справа.
+  const TECH = /^(начало|конец)\s*—|перемотк|вип-пан со смазом$|^стоп\b/;
+  const CAPS = /«([^»]*[A-Z0-9$%·:][^»]*)»/g;
+  const evCache = new Map();
+  function evList(s, d) {
+    if (evCache.has(s)) return evCache.get(s);
+    const out = [];
+    if (!/^T-(card|title)$/.test(s.loc)) {
+      const parts = s.event.split(/;\s*/).map((x, i) => ({ x: x.trim(), i })).filter(p => p.x && !TECH.test(p.x));
+      const byP = new Map((s.ev || []).map(e => [e.p, e.t]));
+      const t1 = s.snap != null ? s.snap + .35 : Math.max(.45, d * .42), slots = [t1, d * .78];
+      const timed = parts.filter(p => byP.has(p.i)).map(p => ({ ...p, t: byP.get(p.i) }));
+      for (const p of parts.filter(p => !byP.has(p.i))) {
+        while (slots.length && timed.some(q => Math.abs(q.t - slots[0]) < .5)) slots.shift();
+        if (!slots.length) break; timed.push({ ...p, t: /^(с первого кадра|слева|справа|обе|четыре|на доске|надпись)/.test(p.x) ? 0 : slots.shift() });
+      }
+      const seen = new Set();
+      for (const p of timed.sort((a, b) => a.t - b.t)) {
+        if (p.t > d - .15 || seen.has(p.x)) continue; seen.add(p.x);
+        const trig = new Set([...p.x.matchAll(/на (?:каждое |втором |)«([^»]+)»/g)].map(m => m[1]));   // слово-триггер «на «X.AI»» — не вещь
+        const quotes = [...p.x.matchAll(CAPS)].map(m => m[1]).filter(q => !trig.has(q) && /[A-Z]{2,}|\$|\d%|\d{4}|^[A-Z][a-z]+\.? \d/.test(q) && !/^[a-z]/.test(q));
+        const kind = /штамп|печать|трафарет/.test(p.x) ? 'stamp' : /мелом|маркером|маркер пишет|пишет|дописыва|печатается|впечатыва|пишется/.test(p.x) ? 'chalk' : 'plaque';
+        const note = p.x.replace(/^на «[^»]+»\s*[—:-]?\s*/, '');
+        out.push({ t: p.t, note: note.charAt(0).toUpperCase() + note.slice(1), quotes, kind, timed: byP.has(p.i) });
+      }
+    }
+    evCache.set(s, out); return out;
+  }
+  function eventTimes(s, d) {
+    const a = evList(s, d).filter(e => !HK.final || e.timed).map(e => e.t);   // финал: толчок только на событии со своим словом (без дрожи на «слотах»)
+    if (s.whip && s.whip.t + .35 < d - .15 && !a.some(x => Math.abs(x - s.whip.t - .35) < .4)) a.push(s.whip.t + .35);
+    return a;
+  }
+  const CONF = { 'T-number': NUMBERS, 'T-doc': DOCS, 'T-map': MAPS, 'T-board': BOARDS, 'T-split': SPLITS, 'T-xpost': XPOSTS, 'T-phone': PHONES, 'T-scale': SCALES, 'T-chart': CHARTS, 'T-year': YEARS, 'T-wheel': WHEELS, 'T-arch': ARCHES };
+  const ctCache = new Map();
+  const confText = s => { if (ctCache.has(s.n)) return ctCache.get(s.n); let r = '';
+    try { const c = CONF[s.loc]?.[s.n]; if (c) r = JSON.stringify(c(s.dur, s, s.dur)).toUpperCase(); } catch { r = ''; }
+    for (const [nm, role] of LOWER[s.n] || []) r += ' ' + (role ? `${nm} — ${role}` : nm).toUpperCase();
+    if (YEAR[s.n]) r += ' ' + YEAR[s.n].toUpperCase();
+    ctCache.set(s.n, r); return r; };
+  function events(ctx, s, t, d, cam) {
+    const ev = evList(s, d); if (!ev.length) return;
+    const ct = confText(s), props = [];
+    const nz = x => String(x).toUpperCase().replace(/[^A-Z0-9$%]/g, ''), ctN = nz(ct);
+    if (HK.final && s.loc.startsWith('3D-') && /восемь рядов из десяти/.test(s.event)) { const e8 = ev.find(e => /восемь/.test(e.note)); if (e8 && t >= e8.t) {   // FIX_1 #88: доля поверх 3D
+      const k = outBack(clamp((t - e8.t) / .25)); ctx.save(); ctx.translate(W / 2, H * .17); ctx.scale(k, k); ctx.font = "800 96px Bahnschrift, 'Segoe UI', sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const w = ctx.measureText('8 / 10').width + 90; ctx.fillStyle = 'rgba(8,6,12,.82)'; ctx.beginPath(); ctx.roundRect(-w / 2, -70, w, 140, 14); ctx.fill(); ctx.strokeStyle = '#5dff9a'; ctx.lineWidth = 5; ctx.stroke();
+      ctx.fillStyle = '#5dff9a'; ctx.fillText('8 / 10', 0, 4); ctx.restore(); } }
+    const inConf = q => (HK.final && ctN.includes(nz(q))) || [q, ...q.split(' — ')].some(x => ct.includes(x.toUpperCase()) || ct.includes(JSON.stringify(x).slice(1, -1).toUpperCase())) && q.split(' — ').every(x => ct.includes(JSON.stringify(x).slice(1, -1).toUpperCase()));
+    for (const e of ev) for (const q of e.quotes.slice(0, 2)) if (!inConf(q)) props.push({ e, q });   // уже есть на шаблоне (целиком или частями через « — ») — не дублируем
+    // вещи в кадре: стопкой сверху по центру (на шаблоне цифры и документа — справа), каждая со своего слова до конца плана
+    // финал: на 3D-планах вещи события рисует сама сцена (таблички, табло DAY, счётчик) — плашка ядра поверх 3D не нужна (ревью 1: #85 #248 #307)
+    const shown = HK.final && s.loc.startsWith('3D-') ? [] : props.filter(p => t >= p.e.t && !(HK.skipProp && HK.skipProp(s, p.q)));
+    const side = /^T-(doc|number|xpost|phone)$/.test(s.loc), px = s.loc === 'T-doc' ? W * .835 : s.loc === 'T-number' ? W * .8 : side ? W * .84 : W / 2, py = s.loc === 'T-number' ? H * .4 : H * .2;
+    shown.forEach((p, k) => { stub('prop', s, p.q); prop(ctx, p.q, p.e.kind, px, py + (k % 4) * 124, t - p.e.t, side ? 560 : W - 120); });   // вещь ядра поверх кадра — в финале флаг (С7)
+    let cur = null; for (const e of ev) if (t >= e.t) cur = e;
+    if (cur && !HK.final && opt.sheet !== '1') note(ctx, cur.note, t - cur.t);
+    const lampOwn = HK.final && HK.lamp && HK.lamp(s);      // финал: лампу ставит постановка (её свет и ореол) — ядро не темнит кадр
+    for (const e of ev) if (/лампа (мигает|вздрагивает|щёлкает)|свет мигает/.test(e.note)) { if (HK.final) { if (!lampOwn) stub('lamp', s, e.note); } else lampFlicker(ctx, t - e.t); }
+    if (/лампа гаснет/.test(s.event) && !lampOwn) {         // на слове своей части; «одна лампа» — только притухание, не темнота
+      const parts = s.event.split(/;\s*/), p = parts.findIndex(x => /лампа гаснет/.test(x)), one = /одна лампа/.test(s.event);
+      if (HK.final) { stub('lamp', s, 'лампа гаснет'); const u = t - evT(s, p, d * .6); if (u > 0) { ctx.save(); ctx.fillStyle = `rgba(4,3,8,${((one ? .3 : .8) * inOutCubic(clamp(u / .45))).toFixed(3)})`; ctx.fillRect(0, 0, W, H); ctx.restore(); } }   // плавно, без щелчка-провала (S11)
+      else lampOff(ctx, t, evT(s, p, d * .6), one ? .3 : .93);
+    }
+    const fl = /вспышк|затвор|flash|фотограф|селфи/i.test(s.event + s.framing) && !/фоторамк|без вспыш/.test(s.event);
+    const flh = HK.flash ? HK.flash(s) : null;
+    if (flh ?? fl) flash(ctx, W * .62, H * .38, t, s.snap ?? d * .45);
+  }
+  function wrapT(ctx, text, maxW) { const w = text.split(' '), out = []; let line = '';
+    for (const x of w) { const tt = line ? line + ' ' + x : x; if (ctx.measureText(tt).width > maxW && line) { out.push(line); line = x; } else line = tt; }
+    if (line) out.push(line); return out; }
+  function note(ctx, text, u) {            // заметка о действии внизу справа (только аниматик)
+    const k = u >= .2 ? 1 : outBack(u / .2);
+    ctx.save(); ctx.font = "600 26px 'Segoe UI', sans-serif"; let lines = wrapT(ctx, text, 560);
+    if (lines.length > 2) { lines = lines.slice(0, 2); lines[1] = lines[1].replace(/\s*\S*$/, '') + '…'; }
+    const w = Math.max(...lines.map(l => ctx.measureText(l).width)) + 36, h = 18 + lines.length * 34, x = W - 36 - w, y = H - 46 - h;
+    ctx.translate(x + w, y + h); ctx.scale(k, k); ctx.translate(-w, -h);
+    ctx.fillStyle = 'rgba(14,10,8,.82)'; ctx.strokeStyle = '#f2a94e'; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(0, 0, w, h, 12); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#f6e7c8'; ctx.textBaseline = 'top'; lines.forEach((l, i) => ctx.fillText(l, 18, 10 + i * 34)); ctx.restore();
+  }
+  function prop(ctx, q, kind, x, y, u, maxW = W - 120) {     // вещь в кадре: штамп (красный, с ударом), мел/маркер, табличка
+    ctx.save(); ctx.translate(x, y);
+    if (kind === 'stamp') {
+      const k = u < .17 ? lerp(1.7, 1, outCubic(u / .17)) : 1; ctx.rotate(-.09); ctx.scale(k, k); ctx.globalAlpha = clamp(u / .08);
+      ctx.font = "900 64px Bahnschrift, 'Arial Black', sans-serif"; const w = Math.min(maxW, ctx.measureText(q).width + 50);
+      ctx.strokeStyle = '#d0302a'; ctx.lineWidth = 8; ctx.strokeRect(-w / 2, -48, w, 96); ctx.fillStyle = '#d0302a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(q, 0, 4, w - 30);
+    } else if (kind === 'chalk') {
+      const n = Math.ceil(q.length * clamp(u / .5)); ctx.rotate(-.03); ctx.font = "700 60px 'Segoe Print', 'Comic Sans MS', cursive"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(0,0,0,.45)'; const w = Math.min(maxW, ctx.measureText(q).width + 40); ctx.beginPath(); ctx.roundRect(-w / 2, -44, w, 88, 10); ctx.fill();
+      ctx.fillStyle = '#f7f3ea'; ctx.fillText(q.slice(0, n), 0, 2, w - 30);
+    } else {
+      const k = u >= .2 ? 1 : outBack(u / .2); ctx.scale(k, k); ctx.font = "700 40px 'Courier New', monospace"; const w = Math.min(maxW, ctx.measureText(q).width + 56);
+      ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 16; ctx.fillStyle = '#efe4c8'; ctx.beginPath(); ctx.roundRect(-w / 2, -40, w, 80, 6); ctx.fill(); ctx.shadowBlur = 0;
+      ctx.strokeStyle = '#3a2a18'; ctx.lineWidth = 3; ctx.stroke(); ctx.fillStyle = '#1c140c'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(q, 0, 3, w - 30);
+    }
+    ctx.restore();
+  }
+  function flash(ctx, x, y, t, t0, k = 1) {
+    const u = (t - t0) / (3 / 30); if (u < 0 || u > 1) return;
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    const g = ctx.createRadialGradient(x, y, 0, x, y, 900); g.addColorStop(0, `rgba(255,255,255,${.95 * k * (1 - u)})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.fillStyle = `rgba(255,255,255,${.35 * k * (1 - u)})`; ctx.fillRect(0, 0, W, H); ctx.restore();
+  }
+  function lampOff(ctx, t, t0, amax = .93) {          // лампа гаснет: щелчок-провал, затем темнота (до amax) за 0.35 с
+    const u = t - t0; if (u < 0) return; const a = (u < .06 ? .5 : u < .12 ? .15 : Math.min(.93, .15 + (u - .12) / .35 * .78)) * amax / .93;
+    ctx.save(); ctx.fillStyle = `rgba(4,3,8,${a})`; ctx.fillRect(0, 0, W, H); ctx.restore();
+  }
+  function lampFlicker(ctx, u) {          // одно плавное притухание света за 0.35 с (не «пила»)
+    if (u < 0 || u > .35) return; const a = .16 * Math.sin(Math.PI * u / .35);
+    ctx.save(); ctx.fillStyle = `rgba(0,0,0,${a})`; ctx.fillRect(0, 0, W, H); ctx.restore();
+  }
+  // ---------- вещи на плейтах (заглушки, без текста кроме цитат шотлиста) ----------
+  function screenFrame(ctx) {             // монитор/экран/ноутбук крупно: рамка
+    ctx.save(); ctx.fillStyle = '#0d0f14'; ctx.strokeStyle = '#2e3340'; ctx.lineWidth = 14; ctx.beginPath(); ctx.roundRect(W * .2, H * .1, W * .6, H * .62, 22); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(80,160,220,.16)'; ctx.fillRect(W * .2 + 20, H * .1 + 20, W * .6 - 40, H * .62 - 40); ctx.restore();
+  }
+  function printout(ctx, s, t, d, sz) {   // распечатка поста «evil» (ведущий): лист с серыми строками и красным словом evil
+    const near = sz === 'ins' || sz === 'xcu' || sz === 'cu', sc = sz === 'xcu' ? 2.2 : near ? 1.1 : .42, x = near ? W * .5 : W * .6, y = near ? H * .5 : H * .62;
+    ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.rotate(-.04);
+    ctx.fillStyle = 'rgba(2,3,8,.5)'; ctx.fillRect(-260 + 14, -330 + 18, 520, 660); ctx.fillStyle = '#efe7d6'; ctx.fillRect(-260, -330, 520, 660); ctx.strokeStyle = '#0b0910'; ctx.lineWidth = 4; ctx.strokeRect(-260, -330, 520, 660);
+    for (let i = 0; i < 7; i++) { ctx.fillStyle = 'rgba(35,26,20,.45)'; ctx.fillRect(-210, -250 + i * 56, i === 6 ? 200 : 420, 18); }
+    ctx.font = "800 64px Bahnschrift, sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#c8312b'; ctx.fillText('evil', 60, 190);
+    if (/обводит/.test(s.event)) { const k = clamp((t - (s.snap ?? d * .5)) / .5); if (k > 0) { ctx.strokeStyle = '#c8312b'; ctx.lineWidth = 9; ctx.beginPath(); ctx.ellipse(60, 190, 110, 60, 0, -1.6, -1.6 + 6.283 * k); ctx.stroke(); } }
+    ctx.restore();
+  }
+  function hostKey(ctx, t, big) {          // латунный ключ L001 в сейфе ведущего
+    const kx = big ? W * .52 : W * .78, ky = big ? H * .5 : H * .42, sc = big ? 1.6 : .7;
+    ctx.save(); ctx.translate(kx, ky); ctx.scale(sc, sc); ctx.rotate(-.5 + .08 * Math.sin(t * 2)); ctx.fillStyle = '#d4a548'; ctx.strokeStyle = '#7a5418'; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.arc(-120, 0, 52, 0, 6.283); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#2a1a0a'; ctx.beginPath(); ctx.arc(-120, 0, 20, 0, 6.283); ctx.fill();
+    ctx.fillStyle = '#d4a548'; ctx.fillRect(-70, -12, 220, 24); ctx.strokeRect(-70, -12, 220, 24); ctx.fillRect(110, 12, 20, 34); ctx.fillRect(140, 12, 14, 24); ctx.restore();
+  }
+  // T-wheel: колесо-оргсхема (к#71–77). conf WHEELS: { lit, spin, roll, hands, signs: [{ text, at }], threads, boxes, banks }
+  function wheelShot(ctx, s, t, d, cam) {
+    const c = WHEELS[s.n] ? WHEELS[s.n](d, s, t) : {};
+    wallBg(ctx, t);
+    const rollU = c.roll != null && t > c.roll ? t - c.roll : 0, cx = W / 2 + (rollU ? Math.min(W * .3, rollU * rollU * 500) : 0), cy = H * .52, R = H * .36;
+    const ang = (c.spin != null && t > c.spin ? (t - c.spin) * 2.2 : 0) + rollU * 6 + t * .05;
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang);
+    ctx.strokeStyle = '#8a7a5a'; ctx.lineWidth = 16; ctx.beginPath(); ctx.arc(0, 0, R, 0, 6.283); ctx.stroke();
+    const lit = c.lit != null && t >= c.lit, flashS = c.flash != null ? clamp((t - c.flash) / .4) : 0;
+    for (let i = 0; i < 60; i++) { const a = i / 60 * 6.283, x = Math.cos(a) * R, y = Math.sin(a) * R;
+      ctx.strokeStyle = flashS > 0 && flashS < 1 ? `rgba(120,255,160,${(.9 - .6 * flashS).toFixed(3)})` : 'rgba(190,175,140,.35)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(x * .94, y * .94); ctx.stroke();
+      const on = lit && (t - c.lit) * 60 > i; ctx.fillStyle = on ? '#5dff9a' : '#3a3428'; ctx.beginPath(); ctx.arc(x, y, 13, 0, 6.283); ctx.fill();
+      if (c.banks && t >= c.banks + i * .01 && i % 5 === 0) { ctx.fillStyle = '#e7a0b0'; ctx.beginPath(); ctx.ellipse(x * 1.12, y * 1.12, 26, 20, 0, 0, 6.283); ctx.fill(); } }
+    ctx.restore();
+    if (c.threads != null && t >= c.threads) { const k = clamp((t - c.threads) / .6); for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283;
+      ctx.strokeStyle = '#c8312b'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * W * .5, cy + Math.sin(a) * H * .6); ctx.lineTo(lerp(cx + Math.cos(a) * W * .5, cx, k), lerp(cy + Math.sin(a) * H * .6, cy, k)); ctx.stroke(); } }
+    if (c.boxes != null && t >= c.boxes) for (let i = 0; i < 6; i++) { const k = clamp((t - c.boxes - i * .12) / .8), a = i / 6 * 6.283;
+      const x = lerp(cx + Math.cos(a) * W * .45, cx + Math.cos(a) * 90, k), y = lerp(cy + Math.sin(a) * H * .5, cy + Math.sin(a) * 90, k); ctx.fillStyle = '#b88a4a'; ctx.fillRect(x - 30, y - 24, 60, 48); }
+    ctx.fillStyle = '#121014'; ctx.beginPath(); ctx.arc(cx, cy, 110, 0, 6.283); ctx.fill(); ctx.strokeStyle = '#d4a548'; ctx.lineWidth = 6; ctx.stroke();
+    ctx.font = "800 44px Bahnschrift, sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#f1e6cc'; ctx.fillText('JENSEN', cx, cy + 2);
+    if (c.count != null && t >= c.count) { ctx.font = "800 120px Bahnschrift, sans-serif"; ctx.fillStyle = '#5dff9a'; ctx.fillText(String(Math.min(60, Math.ceil((t - c.count) * 90))), W * .86, H * .2); }
+    if (c.hands != null && t >= c.hands) { ctx.font = "700 40px 'Segoe UI', sans-serif"; ctx.fillStyle = '#f1e6cc'; for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283; ctx.fillText('✋', cx + Math.cos(a) * (R + 50), cy + Math.sin(a) * (R + 50) - clamp((t - c.hands) / .3) * 20); } }
+    (c.signs || []).forEach((g, i) => { if (t < g.at) return; const u = clamp((t - g.at) / .45), a = -1.2 + i * 1.3, x = lerp(cx, cx + Math.cos(a) * R * .8, outCubic(u)), y = lerp(cy, cy + Math.sin(a) * R * .8, outCubic(u));
+      prop(ctx, g.text, 'plaque', x, y, t - g.at, 260); });
+    if (c.roll != null && rollU > 0) { ctx.fillStyle = 'rgba(255,190,90,.8)'; for (let i = 0; i < 14; i++) { const q = (i * 97 + Math.floor(t * 30) * 13) % 100 / 100; ctx.fillRect(cx - R * .8 - q * 140, cy + R - 10 - q * 40, 10, 4); } }
+    tag3d(ctx, 'T-WHEEL (new template)');
+  }
+  // T-arch: каменная арка над городом, замковый камень — Дженсен (к#87). conf ARCHES: { key, shake }
+  function archShot(ctx, s, t, d) {
+    const c = ARCHES[s.n] ? ARCHES[s.n](d, s, t) : {};
+    wallBg(ctx, t);
+    const sh = c.shake != null && t > c.shake && t < c.shake + .5 ? 6 * Math.sin((t - c.shake) * 50) * (1 - (t - c.shake) / .5) : 0;
+    ctx.save(); ctx.translate(sh, 0);
+    ctx.fillStyle = '#1a2030'; for (let i = 0; i < 14; i++) ctx.fillRect(i * 140, H * .78 - (60 + (i * 53) % 160), 110, 400);   // город
+    const cx = W / 2, cy = H * .78, R = H * .5;
+    for (let i = 0; i < 11; i++) { const a0 = Math.PI + i / 11 * Math.PI, a1 = Math.PI + (i + 1) / 11 * Math.PI, key = i === 5;
+      ctx.fillStyle = key ? (c.key != null && t >= c.key ? '#d4a548' : '#7a6e5c') : '#5c5446'; ctx.strokeStyle = '#0b0910'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.arc(cx, cy, R, a0, a1); ctx.arc(cx, cy, R - 120, a1, a0, true); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+    if (c.key != null && t >= c.key) { ctx.font = "800 30px Bahnschrift, sans-serif"; ctx.textAlign = 'center'; ctx.fillStyle = '#121014'; ctx.fillText('JENSEN', cx, cy - R + 66); }
+    if (c.shake != null && t > c.shake) { ctx.fillStyle = 'rgba(200,190,170,.6)'; for (let i = 0; i < 30; i++) { const q = ((i * 37) % 100) / 100; ctx.fillRect(cx - 300 + q * 600, cy - R + 120 + (t - c.shake) * 400 * (.5 + q), 5, 5); } }
+    ctx.restore(); tag3d(ctx, 'T-ARCH (new template)');
+  }
+  function plate(ctx, s, t, d, sz, cam, sp) {
+    stub('plate', s, s.loc + ' — нет постановки');
+    const P = LOCP[s.loc] || ['none'];
+    let key = P[0], flip = false;
+    if (sz === 'rev') { if (P[1]) key = P[1]; else flip = true; }
+    const name = sp || nameOf(s), sizeK = sz === 'rev' && nameOf(s) ? 'ms' : sz;
+    let focus = sz === 'ins' ? ((INS_AT.find(([re]) => re.test(s.framing)) || [])[1] || SPOTS[key].prop) : name ? spotFor(key, name.split(' · ')[0]) : [.5, .5];
+    let wu = null;
+    if (s.whip) { const WA = spotFor(key, s.whip.from), WB = spotFor(key, s.whip.to); wu = inOutExpo((t - s.whip.t + .1) / WHIP_DUR); focus = [lerp(WA[0], WB[0], wu), lerp(WA[1], WB[1], wu)]; }
+    const baseZ = ZOOM[sz] * (s.whip && sz === 'ws' ? 1.5 : 1);
+    const center = f => (sz === 'ws' || sz === 'rev' || sz === 'top') && !s.whip ? [.5 + cam.dx, .5 + cam.dy] : [clamp(f[0] + cam.dx), clamp(f[1] + cam.dy)];
+    const v = plateView(baseZ * cam.z, center(focus));
+    ctx.save(); ctx.translate(cam.sh, cam.sh * .5);
+    const blur = sz === 'cu' || sz === 'xcu' || sz === 'ms';
+    if (key === 'none') wallBg(ctx, t); else drawImg(ctx, blur && !flip ? blurOf(key) : I[key], v, flip, TINT[s.loc] || null);
+    ctx.restore();
+    // герои
+    const fh = FIG_H[sizeK], people = s.whip ? [s.whip.from, s.whip.to] : sz === 'ins' || sz === 'top' ? [] : name ? name.split(' · ') : [];
+    if (!/пуст/.test(s.framing)) people.forEach((nm, i) => {
+      const p = toScreen(v, s.whip ? spotFor(key, nm) : people.length > 1 ? SPOTS[key][i % 2 ? 'b' : 'a'] : (flip ? [1 - focus[0], focus[1]] : spotFor(key, nm)));
+      const isSp = s.whip ? nm === (t < s.whip.t ? s.whip.from : s.whip.to) : !!sp && sp === nm;
+      figure(ctx, p[0], p[1] + fh * .15, fh, nm, isSp || (people.length === 1 && !!sp && !nameOf(s)));
+    });
+    const fr = s.framing;
+    if (sz === 'ins' && /монитор|экран|ноутбук|ТВ/.test(fr)) screenFrame(ctx);
+    if (sz === 'ins' && /телефон/.test(fr)) T.phone(ctx, t, { bg: false, header: '', feed: 3, x: W / 2, y: H * .56, s: .82 });
+    if (flip) tag3d(ctx, 'REVERSE (mirrored plate — no reverse plate)');
+    else if (!REUSED.has(s.loc)) tag3d(ctx, `STAND-IN: ${s.loc} (${key === 'none' ? 'no plate' : key})`);
+  }
+  // 3D-сцены — заглушки: плейт L16 (зал Colossus) или L15 (завод снаружи) с проездом камеры и меткой «3D»
+  function threeD(ctx, s, t, d, sz, cam, sp) {
+    stub('3d', s, s.loc + ' — прокси аниматика');
+    const what = s.framing.replace(/^3D\s*/, '') || s.loc, mem = false, key = { '3D-hq': 'bg_nvidia_office_reverse', '3D-dc': 'bg_colossus_interior', '3D-conveyor': 'bg_blocked_warehouse' }[s.loc] || 'bg_colossus_interior';
+    const pull = /отъезд/.test(s.framing + s.camera), k = ease(t / d);
+    const z = mem ? lerp(1.9, 1.25, k) : pull ? lerp(2.2, 1.1, k) : lerp(1.25, 1.75, k);
+    const c = mem ? [lerp(.35, .55, k), lerp(.35, .5, k)] : [.5 + .03 * Math.sin(k * 3), lerp(.55, .5, k)];
+    const sz2 = s.snap != null ? 1 + SNAP_Z * outExpo((t - s.snap) / SNAP_T) : 1;
+    const v = plateView(z * sz2, c);
+    drawImg(ctx, I[key], v, false, /тёмный|пустой/.test(s.framing) ? 'rgba(90,100,130,1)' : null);
+    const name = sp || nameOf(s); if (name) figure(ctx, W * .5, H * .7, 360, name, !!sp);
+    tag3d(ctx, '3D (stub): ' + what);
+  }
+
+  const API = { I, plateView, drawImg, toScreen, blurOf, flash, prop, evList, eventTimes, opt, stage, stub };
+
+  // ---------- сцены ----------
+  const f0 = +opt.f0 || 0, total = timing.total, fEnd = opt.f1 ? Math.min(+opt.f1, Math.round(total * FPS)) : Math.round(total * FPS);
+  const T0 = f0 / FPS, T1 = fEnd / FPS;
+  const scenes = timing.shots.filter(s => s.end > T0 + 1e-6 && s.start < T1 - 1e-6 && (!HK.shotOk || HK.shotOk(s))).map(s => ({
+    id: 's' + s.n, from: s.start - T0, to: s.end - T0, look: { bloom: 0, dof: false, fogDensity: 0, vignette: 0, bg: 0x000000 },
+    over: (t, f) => { f.ctx.save(); shot(f.ctx, s, t - (s.start - T0)); f.ctx.restore(); },
+  }));
+  return { duration: T1 - T0, frames: fEnd - f0, scenes };
+}
