@@ -1,0 +1,36 @@
+{
+ "_note": "Музыка L003 (music_plan.py -> music_plan.json). Одна тема на главу, выбор — из 29 кандидатов L001 (замеры темпа, тональности, полосы речи 1–4 кГц: production/L001/sound/music/MUSIC.md, раздел 2). Все треки — Kevin MacLeod (incompetech.com), CC BY 4.0: строка автора в описании (music/MUSIC.md). Финал — тема канала «I Knew a Guy» (L001, L002), финальный аккорд на последний план без голоса. На слух Рауаном не проверено.",
+ "cues": [
+  {"id": "ch0_hook", "file": "music/candidates/inc-covert-affair.mp3", "from": "film:0", "to": "chapter:1-0.1",
+   "hit": {"film": "video_title", "src": 60.976}, "fade_in": 0.3, "fade_out": 1.2, "gain_db": 0,
+   "why": "шпионское напряжение (ля минор, 68 BPM) под хук «Дженсен ушёл — Трамп хочет его вернуть»; граница разделов B→C (60.98) — на кадр названия «Nvidia Without Jensen»"},
+  {"id": "ch1_twelve_days", "file": "music/candidates/inc-crypto.mp3", "from": "chapter:1", "to": "chapter:2", "fade_in": 0.03, "fade_out": "bar", "gain_db": 0,
+   "why": "тёмный таинственный фон (81 BPM) — 12 дней: статья NYT, Megaspeed, совет, отставка; громкость ровная, речи не мешает"},
+  {"id": "ch2_bets", "file": "music/candidates/inc-dreamer.mp3", "from": "chapter:2", "to": "chapter:3", "fade_in": 0.03, "fade_out": "bar", "gain_db": -2,
+   "why": "тёплое фортепиано (соль минор, 99 BPM) — история основателя: Denny's 1993, 30 дней до банкротства, Sega, CUDA, Торонто; −2 дБ: фортепиано в полосе речи"},
+  {"id": "ch3_one_man", "file": "music/candidates/inc-stay-the-course.mp3", "from": "chapter:3", "to": "chapter:4", "fade_in": 0.03, "fade_out": "bar", "gain_db": 0,
+   "why": "ровный холодный фон без мелодии с отсчётом секунд (60 BPM) — компания-колесо вокруг одного человека, 60 подчинённых, арка с замковым камнем"},
+  {"id": "ch4_accountant", "file": "music/candidates/inc-bass-walker.mp3", "from": "chapter:4", "to": "chapter:5", "src_in": 0.139, "fade_in": 0.03, "fade_out": "bar", "gain_db": 0,
+   "why": "один шагающий контрабас (112 BPM) — бухгалтер за штурвалом: Колетт, отчёт, совет; меньше всех мешает речи (−32.7 дБ в полосе речи), 161 с — без петли на 107 с главы"},
+  {"id": "ch5_tuesday", "file": "music/candidates/inc-chase-pulse.mp3", "from": "chapter:5", "to": "chapter:6", "fade_in": 0.03, "fade_out": "bar", "gain_db": -1,
+   "why": "низкий ровный пульс (144 BPM) — вторник, обвал акций, Google показывает чип; 120 с трека на 58 с главы"},
+  {"id": "ch6_replace", "file": "music/candidates/inc-deadly-roulette.mp3", "from": "chapter:6", "to": "chapter:7", "src_in": 0.627, "fade_in": 0.03, "fade_out": "bar", "gain_db": -1,
+   "why": "лаунж-джаз с вибрафоном (ля минор, 103 BPM) — кто заменит основателя: Apple 1985/2011, HP, Intel, афиша боя претендентов"},
+  {"id": "ch7_wants_back", "file": "music/candidates/inc-acid-trumpet.mp3", "from": "chapter:7", "to": "chapter:8-0.15", "fade_in": 0.05, "fade_out": "bar", "gain_db": -1,
+   "why": "приглушённая нуар-труба (ля минор) — Трамп в Овальном кабинете, пост «rehires Jensen Huang», совет ждёт; гаснет к кабинету TSMC"},
+  {"id": "ch8_finale", "file": "music/candidates/inc-i-knew-a-guy.mp3", "from": "chapter:8", "to": "end",
+   "hit": {"film": "end-2.0", "src": 154.92, "snap": false}, "bar_in": true, "fade_in": 0.1, "fade_out": 1.5, "gain_db": 0,
+   "why": "тема канала (ре минор, 76 BPM), как в финалах L001 и L002; финальный аккорд — на последний план без голоса (#247)"}
+ ],
+ "holds": [
+  {"at": "video_title", "pre": 0.25, "post": 1.6, "db": -8, "why": "название ролика: музыка не прижимается (голос идёт под названием — прижим по словам остаётся)"},
+  {"at": "chapter:1", "pre": 0.2, "post": 1.8, "db": -8},
+  {"at": "chapter:2", "pre": 0.2, "post": 1.8, "db": -8},
+  {"at": "chapter:3", "pre": 0.2, "post": 1.8, "db": -8},
+  {"at": "chapter:4", "pre": 0.2, "post": 1.8, "db": -8},
+  {"at": "chapter:5", "pre": 0.2, "post": 1.8, "db": -8},
+  {"at": "chapter:6", "pre": 0.2, "post": 1.8, "db": -8},
+  {"at": "chapter:7", "pre": 0.2, "post": 1.8, "db": -8},
+  {"at": "end-2.0", "pre": 0.2, "post": 2.0, "db": -8, "why": "финальный аккорд на последнем плане"}
+ ]
+}

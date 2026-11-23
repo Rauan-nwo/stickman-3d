@@ -1,0 +1,1149 @@
+[
+ {
+  "need": "amb_sea",
+  "cat": "amb",
+  "ov": "4c6a3491",
+  "class": "amb.sea",
+  "len": 60,
+  "id": "amb_sea_02"
+ },
+ {
+  "need": "amb_sea",
+  "cat": "amb",
+  "ov": "4062c213",
+  "class": "amb.sea",
+  "len": 60,
+  "id": "amb_sea_03"
+ },
+ {
+  "need": "amb_river",
+  "cat": "amb",
+  "ov": "01fbd559",
+  "class": "amb.river",
+  "len": 60,
+  "id": "amb_river_01"
+ },
+ {
+  "need": "amb_river",
+  "cat": "amb",
+  "ov": "c070873e",
+  "class": "amb.river",
+  "len": 60,
+  "id": "amb_river_02"
+ },
+ {
+  "need": "amb_stadium",
+  "cat": "amb",
+  "ov": "f05b17b2",
+  "class": "amb.stadium",
+  "len": 60,
+  "id": "amb_stadium_01"
+ },
+ {
+  "need": "amb_stadium",
+  "cat": "amb",
+  "ov": "8ac8f669",
+  "class": "amb.stadium",
+  "len": 60,
+  "id": "amb_stadium_02"
+ },
+ {
+  "need": "amb_gym",
+  "cat": "amb",
+  "ov": "ffabae5d",
+  "class": "amb.gym",
+  "len": 41,
+  "id": "amb_gym_01"
+ },
+ {
+  "need": "amb_turbine",
+  "cat": "amb",
+  "ov": "792f0b49",
+  "class": "amb.turbine",
+  "len": 56,
+  "id": "amb_turbine_01"
+ },
+ {
+  "need": "amb_turbine",
+  "cat": "amb",
+  "ov": "71f6d617",
+  "class": "amb.turbine",
+  "len": 33,
+  "id": "amb_turbine_02"
+ },
+ {
+  "need": "amb_city_night",
+  "cat": "amb",
+  "ov": "2aae10a2",
+  "class": "amb.city_night",
+  "len": 60,
+  "id": "amb_city_night_01"
+ },
+ {
+  "need": "amb_city_night",
+  "cat": "amb",
+  "ov": "0194d4d0",
+  "class": "amb.city_night",
+  "len": 60,
+  "id": "amb_city_night_02"
+ },
+ {
+  "need": "amb_lecture",
+  "cat": "amb",
+  "ov": "e4caea31",
+  "class": "amb.lecture",
+  "len": 60,
+  "id": "amb_lecture_01"
+ },
+ {
+  "need": "amb_lecture",
+  "cat": "amb",
+  "ov": "d042ffd6",
+  "class": "amb.lecture",
+  "len": 60,
+  "id": "amb_lecture_03"
+ },
+ {
+  "need": "amb_exchange",
+  "cat": "amb",
+  "ov": "1126f600",
+  "class": "amb.exchange",
+  "len": 60,
+  "id": "amb_exchange_01"
+ },
+ {
+  "need": "amb_exchange",
+  "cat": "amb",
+  "ov": "22094b27",
+  "class": "amb.exchange",
+  "len": 60,
+  "id": "amb_exchange_02"
+ },
+ {
+  "need": "amb_court",
+  "cat": "amb",
+  "ov": "64c1cd81",
+  "class": "amb.court",
+  "len": 60,
+  "id": "amb_court_01"
+ },
+ {
+  "need": "fx_bell_strike",
+  "cat": "foley",
+  "ov": "3ed8c39b",
+  "class": "bell.strike",
+  "id": "bell_strike_01"
+ },
+ {
+  "need": "fx_bell_strike",
+  "cat": "foley",
+  "ov": "9905ffd1",
+  "class": "bell.strike",
+  "id": "bell_strike_02"
+ },
+ {
+  "need": "fx_bell_strike",
+  "cat": "foley",
+  "ov": "b210c533",
+  "class": "bell.strike",
+  "id": "bell_strike_03"
+ },
+ {
+  "need": "fx_confetti_pop",
+  "cat": "foley",
+  "ov": "58dc81d4",
+  "class": "confetti.pop",
+  "id": "confetti_pop_01"
+ },
+ {
+  "need": "fx_confetti_fall",
+  "cat": "foley",
+  "ov": "a0c230f8",
+  "class": "confetti.fall",
+  "start": 17.5,
+  "end": 22.5,
+  "id": "confetti_fall_01"
+ },
+ {
+  "need": "fx_confetti_fall",
+  "cat": "foley",
+  "ov": "7da73505",
+  "class": "confetti.fall",
+  "id": "confetti_fall_02"
+ },
+ {
+  "need": "fx_confetti_fall",
+  "cat": "foley",
+  "ov": "5d066a46",
+  "class": "confetti.fall",
+  "id": "confetti_fall_03"
+ },
+ {
+  "need": "fx_gavel",
+  "cat": "foley",
+  "ov": "04f06253",
+  "class": "gavel",
+  "id": "gavel_01"
+ },
+ {
+  "need": "fx_punch_pad",
+  "cat": "foley",
+  "ov": "72033178",
+  "class": "punch.pad",
+  "start": 0.85,
+  "end": 1.59,
+  "id": "punch_pad_01"
+ },
+ {
+  "need": "fx_punch_pad",
+  "cat": "foley",
+  "ov": "519a1a24",
+  "class": "punch.pad",
+  "start": 91.11,
+  "end": 96.17,
+  "id": "punch_pad_02"
+ },
+ {
+  "need": "fx_cork_pop",
+  "cat": "foley",
+  "ov": "6cf0b7a6",
+  "class": "cork.pop",
+  "id": "cork_pop_01"
+ },
+ {
+  "need": "fx_cork_pop",
+  "cat": "foley",
+  "ov": "b3cd53c9",
+  "class": "cork.pop",
+  "id": "cork_pop_03"
+ },
+ {
+  "need": "fx_cork_pop",
+  "cat": "foley",
+  "ov": "d800a4a6",
+  "class": "cork.pop",
+  "id": "cork_pop_04"
+ },
+ {
+  "need": "fx_spark",
+  "cat": "foley",
+  "ov": "762b7d14",
+  "class": "spark",
+  "start": 5.13,
+  "end": 5.4,
+  "id": "spark_01"
+ },
+ {
+  "need": "fx_spark",
+  "cat": "foley",
+  "ov": "0949f756",
+  "class": "spark",
+  "id": "spark_03"
+ },
+ {
+  "need": "fx_spark",
+  "cat": "foley",
+  "ov": "b4d605a4",
+  "class": "spark",
+  "id": "spark_04"
+ },
+ {
+  "need": "fx_cable_unplug",
+  "cat": "foley",
+  "ov": "c432196e",
+  "class": "cable.unplug",
+  "id": "cable_unplug_01"
+ },
+ {
+  "need": "fx_cable_unplug",
+  "cat": "foley",
+  "ov": "2fa7004a",
+  "class": "cable.unplug",
+  "id": "cable_unplug_02"
+ },
+ {
+  "need": "fx_cable_unplug",
+  "cat": "foley",
+  "ov": "5f9e4b83",
+  "class": "cable.unplug",
+  "id": "cable_unplug_04"
+ },
+ {
+  "need": "fx_tape_rip",
+  "cat": "foley",
+  "ov": "29932aa5",
+  "class": "tape.rip",
+  "start": 1.02,
+  "end": 2.11,
+  "id": "tape_rip_01"
+ },
+ {
+  "need": "fx_tape_rip",
+  "cat": "foley",
+  "ov": "3e5d3622",
+  "class": "tape.rip",
+  "id": "tape_rip_02"
+ },
+ {
+  "need": "fx_tape_rip",
+  "cat": "foley",
+  "ov": "a14b6385",
+  "class": "tape.rip",
+  "id": "tape_rip_03"
+ },
+ {
+  "need": "fx_safe_open",
+  "cat": "foley",
+  "ov": "afa66cb2",
+  "class": "safe.open",
+  "id": "safe_open_01"
+ },
+ {
+  "need": "fx_safe_open",
+  "cat": "foley",
+  "ov": "b86be7f2",
+  "class": "safe.open",
+  "id": "safe_open_02"
+ },
+ {
+  "need": "fx_safe_close",
+  "cat": "foley",
+  "ov": "c980f9b8",
+  "class": "safe.close",
+  "start": 5.02,
+  "end": 6.68,
+  "id": "safe_close_01"
+ },
+ {
+  "need": "fx_safe_close",
+  "cat": "foley",
+  "ov": "74e925d4",
+  "class": "safe.close",
+  "id": "safe_close_02"
+ },
+ {
+  "need": "fx_safe_handle",
+  "cat": "foley",
+  "ov": "eec6458c",
+  "class": "safe.handle",
+  "start": 29.9,
+  "end": 30.56,
+  "id": "safe_handle_01"
+ },
+ {
+  "need": "fx_safe_handle",
+  "cat": "foley",
+  "ov": "4a893dc5",
+  "class": "safe.handle",
+  "id": "safe_handle_03"
+ },
+ {
+  "need": "fx_truck_arrive",
+  "cat": "foley",
+  "ov": "e7cdc073",
+  "class": "truck.arrive",
+  "start": 4.61,
+  "end": 9.22,
+  "id": "truck_arrive_01"
+ },
+ {
+  "need": "fx_truck_arrive",
+  "cat": "foley",
+  "ov": "923741d6",
+  "class": "truck.arrive",
+  "start": 0.01,
+  "end": 1.83,
+  "id": "truck_arrive_02"
+ },
+ {
+  "need": "fx_coins_pour",
+  "cat": "foley",
+  "ov": "40b9f284",
+  "class": "coins.pour",
+  "start": 3.61,
+  "end": 5.06,
+  "id": "coins_pour_01"
+ },
+ {
+  "need": "fx_coins_pour",
+  "cat": "foley",
+  "ov": "a4e7034b",
+  "class": "coins.pour",
+  "id": "coins_pour_02"
+ },
+ {
+  "need": "fx_coins_pour",
+  "cat": "foley",
+  "ov": "3a374eff",
+  "class": "coins.pour",
+  "id": "coins_pour_03"
+ },
+ {
+  "need": "fx_shovel_dig",
+  "cat": "foley",
+  "ov": "38a27676",
+  "class": "shovel.dig",
+  "start": 0.0,
+  "end": 4.32,
+  "id": "shovel_dig_01"
+ },
+ {
+  "need": "fx_shovel_dig",
+  "cat": "foley",
+  "ov": "1c859edc",
+  "class": "shovel.dig",
+  "start": 10.25,
+  "end": 12.53,
+  "id": "shovel_dig_03"
+ },
+ {
+  "need": "fx_shovel_dig",
+  "cat": "foley",
+  "ov": "3f4501af",
+  "class": "shovel.dig",
+  "id": "shovel_dig_04"
+ },
+ {
+  "need": "fx_paper_flap",
+  "cat": "foley",
+  "ov": "066a17f8",
+  "class": "paper.flap",
+  "id": "paper_flap_02"
+ },
+ {
+  "need": "fx_paper_flap",
+  "cat": "foley",
+  "ov": "06998a0f",
+  "class": "paper.flap",
+  "start": 6.44,
+  "end": 9.66,
+  "id": "paper_flap_03"
+ },
+ {
+  "need": "fx_paper_flap",
+  "cat": "foley",
+  "ov": "c81847da",
+  "class": "paper.flap",
+  "id": "paper_flap_04"
+ },
+ {
+  "need": "fx_steam_puff",
+  "cat": "foley",
+  "ov": "ed8fe0a7",
+  "class": "steam.puff",
+  "start": 0.9,
+  "end": 2.01,
+  "id": "steam_puff_01"
+ },
+ {
+  "need": "fx_steam_puff",
+  "cat": "foley",
+  "ov": "e5b1ab93",
+  "class": "steam.puff",
+  "start": 3.4,
+  "end": 5.63,
+  "id": "steam_puff_02"
+ },
+ {
+  "need": "fx_steam_puff",
+  "cat": "foley",
+  "ov": "7f419fa8",
+  "class": "steam.puff",
+  "start": 1.35,
+  "end": 2.8,
+  "id": "steam_puff_03"
+ },
+ {
+  "need": "fx_turbine_roar",
+  "cat": "foley",
+  "ov": "1e96cc0a",
+  "class": "turbine.roar",
+  "start": 17.5,
+  "end": 22.5,
+  "id": "turbine_roar_02"
+ },
+ {
+  "need": "fx_turbine_roar",
+  "cat": "foley",
+  "ov": "9e1ec06e",
+  "class": "turbine.roar",
+  "start": 7.5,
+  "end": 12.5,
+  "id": "turbine_roar_03"
+ },
+ {
+  "need": "fx_fence_rattle",
+  "cat": "foley",
+  "ov": "294ac79c",
+  "class": "fence.rattle",
+  "start": 20.0,
+  "end": 25.0,
+  "id": "fence_rattle_01"
+ },
+ {
+  "need": "fx_fence_rattle",
+  "cat": "foley",
+  "ov": "2d4ec4a0",
+  "class": "fence.rattle",
+  "start": 5.66,
+  "end": 7.54,
+  "id": "fence_rattle_02"
+ },
+ {
+  "need": "fx_fence_rattle",
+  "cat": "foley",
+  "ov": "6e1fbc10",
+  "class": "fence.rattle",
+  "start": 4.61,
+  "end": 6.45,
+  "id": "fence_rattle_03"
+ },
+ {
+  "need": "fx_crowd_cheer",
+  "cat": "foley",
+  "ov": "c80ae9c9",
+  "class": "crowd.cheer",
+  "id": "crowd_cheer_01"
+ },
+ {
+  "need": "fx_crowd_cheer",
+  "cat": "foley",
+  "ov": "9f869849",
+  "class": "crowd.cheer",
+  "id": "crowd_cheer_02"
+ },
+ {
+  "need": "fx_crowd_cheer",
+  "cat": "foley",
+  "ov": "2bbf964c",
+  "class": "crowd.cheer",
+  "id": "crowd_cheer_03"
+ },
+ {
+  "need": "fx_calculator",
+  "cat": "foley",
+  "ov": "90caa2d9",
+  "class": "calculator",
+  "start": 0.01,
+  "end": 1.85,
+  "id": "calculator_02",
+  "note": "weak: best of its class, final z < 2.5 weak: best of its class, final z < 2.5"
+ },
+ {
+  "need": "fx_scroll_unroll",
+  "cat": "foley",
+  "ov": "17d0c11e",
+  "class": "scroll.unroll",
+  "start": 2.33,
+  "end": 7.0,
+  "id": "scroll_unroll_01"
+ },
+ {
+  "need": "fx_scroll_unroll",
+  "cat": "foley",
+  "ov": "0a4fef7b",
+  "class": "scroll.unroll",
+  "id": "scroll_unroll_02"
+ },
+ {
+  "need": "fx_scroll_unroll",
+  "cat": "foley",
+  "ov": "3a7fa5ad",
+  "class": "scroll.unroll",
+  "start": 9.45,
+  "end": 12.15,
+  "id": "scroll_unroll_03"
+ },
+ {
+  "need": "fx_paper_fold",
+  "cat": "foley",
+  "ov": "c0e63c29",
+  "class": "paper.fold",
+  "start": 2.5,
+  "end": 7.5,
+  "id": "paper_fold_01"
+ },
+ {
+  "need": "fx_paper_fold",
+  "cat": "foley",
+  "ov": "48102964",
+  "class": "paper.fold",
+  "start": 15.0,
+  "end": 20.0,
+  "id": "paper_fold_02"
+ },
+ {
+  "need": "fx_paper_fold",
+  "cat": "foley",
+  "ov": "d6c805bc",
+  "class": "paper.fold",
+  "id": "paper_fold_03"
+ },
+ {
+  "need": "fx_mug_set",
+  "cat": "foley",
+  "ov": "13ae7dbc",
+  "class": "mug.set",
+  "start": 9.7,
+  "end": 14.55,
+  "id": "mug_set_02"
+ },
+ {
+  "need": "fx_keys_drop",
+  "cat": "foley",
+  "ov": "69fe15ee",
+  "class": "keys.drop",
+  "start": 0.18,
+  "end": 1.33,
+  "id": "keys_drop_01"
+ },
+ {
+  "need": "fx_keys_drop",
+  "cat": "foley",
+  "ov": "13d02f46",
+  "class": "keys.drop",
+  "start": 3.3,
+  "end": 3.88,
+  "id": "keys_drop_02"
+ },
+ {
+  "need": "fx_keys_drop",
+  "cat": "foley",
+  "ov": "fd746e4e",
+  "class": "keys.drop",
+  "start": 3.03,
+  "end": 4.88,
+  "id": "keys_drop_03"
+ },
+ {
+  "need": "fx_metal_clunk",
+  "cat": "foley",
+  "ov": "e4b4616b",
+  "class": "metal.clunk",
+  "start": 0.21,
+  "end": 1.25,
+  "id": "metal_clunk_01"
+ },
+ {
+  "need": "fx_metal_clunk",
+  "cat": "foley",
+  "ov": "75c8ba09",
+  "class": "metal.clunk",
+  "start": 0.36,
+  "end": 1.28,
+  "id": "metal_clunk_02"
+ },
+ {
+  "need": "fx_metal_clunk",
+  "cat": "foley",
+  "ov": "6562eadb",
+  "class": "metal.clunk",
+  "id": "metal_clunk_03"
+ },
+ {
+  "need": "fx_door_open",
+  "cat": "foley",
+  "ov": "280aa9ae",
+  "class": "door.open",
+  "id": "door_open_01"
+ },
+ {
+  "need": "fx_door_open",
+  "cat": "foley",
+  "ov": "513265be",
+  "class": "door.open",
+  "id": "door_open_02"
+ },
+ {
+  "need": "fx_door_open",
+  "cat": "foley",
+  "ov": "e7a0eda3",
+  "class": "door.open",
+  "id": "door_open_03"
+ },
+ {
+  "need": "fx_sand_pour",
+  "cat": "foley",
+  "ov": "3d4a4c00",
+  "class": "sand.pour",
+  "start": 10.98,
+  "end": 14.64,
+  "id": "sand_pour_01"
+ },
+ {
+  "need": "fx_sand_pour",
+  "cat": "foley",
+  "ov": "fc65f21e",
+  "class": "sand.pour",
+  "start": 22.52,
+  "end": 27.03,
+  "id": "sand_pour_02"
+ },
+ {
+  "need": "fx_sand_pour",
+  "cat": "foley",
+  "ov": "d97330e3",
+  "class": "sand.pour",
+  "start": 5.21,
+  "end": 7.3,
+  "id": "sand_pour_03"
+ },
+ {
+  "need": "fx_leaves_roll",
+  "cat": "foley",
+  "ov": "c7443c32",
+  "class": "leaves.roll",
+  "start": 7.5,
+  "end": 12.5,
+  "id": "leaves_roll_01"
+ },
+ {
+  "need": "fx_phone_buzz",
+  "cat": "foley",
+  "ov": "91dfe5e2",
+  "class": "phone.buzz",
+  "start": 4.51,
+  "end": 6.21,
+  "id": "phone_buzz_01"
+ },
+ {
+  "need": "fx_phone_buzz",
+  "cat": "foley",
+  "ov": "ef80fe25",
+  "class": "phone.buzz",
+  "start": 0.08,
+  "end": 0.81,
+  "id": "phone_buzz_02"
+ },
+ {
+  "need": "fx_phone_buzz",
+  "cat": "foley",
+  "ov": "b9eb1705",
+  "class": "phone.buzz",
+  "id": "phone_buzz_03"
+ },
+ {
+  "need": "fx_hinge_creak",
+  "cat": "foley",
+  "ov": "668b58ba",
+  "class": "hinge.creak",
+  "id": "hinge_creak_01"
+ },
+ {
+  "need": "fx_hinge_creak",
+  "cat": "foley",
+  "ov": "3ca9aeff",
+  "class": "hinge.creak",
+  "start": 2.5,
+  "end": 3.5,
+  "id": "hinge_creak_02"
+ },
+ {
+  "need": "fx_hinge_creak",
+  "cat": "foley",
+  "ov": "7497202e",
+  "class": "hinge.creak",
+  "id": "hinge_creak_04"
+ },
+ {
+  "need": "fx_page_tear",
+  "cat": "foley",
+  "ov": "1671ffcd",
+  "class": "page.tear",
+  "start": 4.82,
+  "end": 6.43,
+  "id": "page_tear_01"
+ },
+ {
+  "need": "fx_page_tear",
+  "cat": "foley",
+  "ov": "22a39342",
+  "class": "page.tear",
+  "start": 1.0,
+  "end": 2.0,
+  "id": "page_tear_02"
+ },
+ {
+  "need": "fx_page_tear",
+  "cat": "foley",
+  "ov": "8122fd5f",
+  "class": "page.tear",
+  "id": "page_tear_03"
+ },
+ {
+  "need": "fx_paper_crumple",
+  "cat": "foley",
+  "ov": "73c17f66",
+  "class": "paper.crumple",
+  "start": 3.39,
+  "end": 6.78,
+  "id": "paper_crumple_01"
+ },
+ {
+  "need": "fx_paper_crumple",
+  "cat": "foley",
+  "ov": "13c3b941",
+  "class": "paper.crumple",
+  "id": "paper_crumple_02"
+ },
+ {
+  "need": "fx_paper_crumple",
+  "cat": "foley",
+  "ov": "f8686c52",
+  "class": "paper.crumple",
+  "id": "paper_crumple_03"
+ },
+ {
+  "need": "fx_pin_push",
+  "cat": "foley",
+  "ov": "ca8ea7f9",
+  "class": "pin.push",
+  "start": 4.7,
+  "end": 6.67,
+  "id": "pin_push_02"
+ },
+ {
+  "need": "fx_pin_push",
+  "cat": "foley",
+  "ov": "3318c139",
+  "class": "pin.push",
+  "start": 9.56,
+  "end": 11.71,
+  "id": "pin_push_03"
+ },
+ {
+  "need": "fx_boxing_bell2",
+  "cat": "foley",
+  "ov": "252fc88e",
+  "class": "boxing.bell",
+  "id": "boxing_bell_01"
+ },
+ {
+  "need": "fx_boxing_bell2",
+  "cat": "foley",
+  "ov": "2ecb63c0",
+  "class": "boxing.bell",
+  "start": 0.2,
+  "end": 1.94,
+  "id": "boxing_bell_02"
+ },
+ {
+  "need": "fx_boxing_bell2",
+  "cat": "foley",
+  "ov": "76ebb7d9",
+  "class": "boxing.bell",
+  "start": 0.0,
+  "end": 1.0,
+  "id": "boxing_bell_03"
+ },
+ {
+  "need": "fx_phone_ring",
+  "cat": "foley",
+  "ov": "aac33631",
+  "class": "phone.ring",
+  "start": 0.03,
+  "end": 2.02,
+  "id": "phone_ring_05"
+ },
+ {
+  "need": "fx_phone_ring",
+  "cat": "foley",
+  "ov": "d2b0aac2",
+  "class": "phone.ring",
+  "start": 9.44,
+  "end": 11.33,
+  "id": "phone_ring_06"
+ },
+ {
+  "need": "fx_phone_ring",
+  "cat": "foley",
+  "ov": "e6d941c4",
+  "class": "phone.ring",
+  "id": "phone_ring_07"
+ },
+ {
+  "need": "fx_finger_snap",
+  "cat": "foley",
+  "ov": "4c307d8f",
+  "class": "finger.snap",
+  "id": "finger_snap_01"
+ },
+ {
+  "need": "fx_finger_snap",
+  "cat": "foley",
+  "ov": "6be5baf0",
+  "class": "finger.snap",
+  "id": "finger_snap_03"
+ },
+ {
+  "need": "fx_finger_snap",
+  "cat": "foley",
+  "ov": "74017af3",
+  "class": "finger.snap",
+  "id": "finger_snap_04"
+ },
+ {
+  "need": "fx_drip",
+  "cat": "foley",
+  "ov": "822b6410",
+  "class": "drip",
+  "id": "drip_01"
+ },
+ {
+  "need": "fx_drip",
+  "cat": "foley",
+  "ov": "1d0f248e",
+  "class": "drip",
+  "id": "drip_02"
+ },
+ {
+  "need": "fx_drip",
+  "cat": "foley",
+  "ov": "a92e991f",
+  "class": "drip",
+  "id": "drip_04"
+ },
+ {
+  "need": "fx_glass_set",
+  "cat": "foley",
+  "ov": "7ddb8071",
+  "class": "glass.lift",
+  "start": 5.29,
+  "end": 5.49,
+  "id": "glass_lift_01"
+ },
+ {
+  "need": "fx_glass_set",
+  "cat": "foley",
+  "ov": "536b123f",
+  "class": "glass.lift",
+  "start": 2.5,
+  "end": 3.51,
+  "id": "glass_lift_03"
+ },
+ {
+  "need": "fx_glass_set",
+  "cat": "foley",
+  "ov": "09b0b690",
+  "class": "glass.lift",
+  "id": "glass_lift_04"
+ },
+ {
+  "need": "fx_crack",
+  "cat": "foley",
+  "ov": "90a9a5c2",
+  "class": "crack",
+  "id": "crack_01"
+ },
+ {
+  "need": "fx_crack",
+  "cat": "foley",
+  "ov": "9db15ad1",
+  "class": "crack",
+  "id": "crack_02"
+ },
+ {
+  "need": "fx_crack",
+  "cat": "foley",
+  "ov": "c01c69a7",
+  "class": "crack",
+  "id": "crack_04"
+ },
+ {
+  "need": "fx_eraser",
+  "cat": "foley",
+  "ov": "e8c34a30",
+  "class": "eraser",
+  "start": 4.09,
+  "end": 8.18,
+  "id": "eraser_01"
+ },
+ {
+  "need": "fx_eraser",
+  "cat": "foley",
+  "ov": "cf053f90",
+  "class": "eraser",
+  "start": 2.5,
+  "end": 3.5,
+  "id": "eraser_02"
+ },
+ {
+  "need": "fx_eraser",
+  "cat": "foley",
+  "ov": "9d81a7f5",
+  "class": "eraser",
+  "id": "eraser_03"
+ },
+ {
+  "need": "fx_clip_snap",
+  "cat": "foley",
+  "ov": "7dfedaff",
+  "class": "clip.snap",
+  "id": "clip_snap_01"
+ },
+ {
+  "need": "fx_clip_snap",
+  "cat": "foley",
+  "ov": "5fb8c018",
+  "class": "clip.snap",
+  "id": "clip_snap_02"
+ },
+ {
+  "need": "fx_clip_snap",
+  "cat": "foley",
+  "ov": "f8801e37",
+  "class": "clip.snap",
+  "id": "clip_snap_03"
+ },
+ {
+  "need": "fx_gate_open",
+  "cat": "foley",
+  "ov": "ef3d967d",
+  "class": "gate.open",
+  "start": 15.01,
+  "end": 16.84,
+  "id": "gate_open_01"
+ },
+ {
+  "need": "fx_gate_open",
+  "cat": "foley",
+  "ov": "64b8600c",
+  "class": "gate.open",
+  "start": 7.71,
+  "end": 9.63,
+  "id": "gate_open_02"
+ },
+ {
+  "need": "fx_big_switch",
+  "cat": "foley",
+  "ov": "bf1db946",
+  "class": "rack.on",
+  "id": "rack_on_01"
+ },
+ {
+  "need": "fx_big_switch",
+  "cat": "foley",
+  "ov": "41a0b870",
+  "class": "rack.on",
+  "id": "rack_on_02"
+ },
+ {
+  "need": "fx_big_switch",
+  "cat": "foley",
+  "ov": "b591e048",
+  "class": "rack.on",
+  "id": "rack_on_04"
+ },
+ {
+  "need": "fx_flood_on",
+  "cat": "foley",
+  "ov": "7894c7a7",
+  "class": "flood.on",
+  "id": "flood_on_01"
+ },
+ {
+  "need": "fx_flood_on",
+  "cat": "foley",
+  "ov": "d56b9e71",
+  "class": "flood.on",
+  "start": 7.68,
+  "end": 7.87,
+  "id": "flood_on_02"
+ },
+ {
+  "need": "fx_needle",
+  "cat": "foley",
+  "ov": "f4d70427",
+  "class": "needle",
+  "id": "needle_01"
+ },
+ {
+  "need": "fx_needle",
+  "cat": "foley",
+  "ov": "d2067a44",
+  "class": "needle",
+  "id": "needle_02"
+ },
+ {
+  "need": "fx_needle",
+  "cat": "foley",
+  "ov": "4a313d5d",
+  "class": "needle",
+  "id": "needle_03"
+ },
+ {
+  "need": "fx_crumble",
+  "cat": "foley",
+  "ov": "544ae0a0",
+  "class": "crumble",
+  "start": 0.0,
+  "end": 2.31,
+  "id": "crumble_01"
+ },
+ {
+  "need": "fx_crumble",
+  "cat": "foley",
+  "ov": "b3650667",
+  "class": "crumble",
+  "start": 3.27,
+  "end": 4.36,
+  "id": "crumble_02"
+ },
+ {
+  "need": "fx_crumble",
+  "cat": "foley",
+  "ov": "d38d5825",
+  "class": "crumble",
+  "start": 5.56,
+  "end": 7.41,
+  "id": "crumble_03"
+ },
+ {
+  "need": "fx_power_down",
+  "cat": "foley",
+  "ov": "094b5ef8",
+  "class": "power.down",
+  "start": 0.01,
+  "end": 1.67,
+  "id": "power_down_01"
+ },
+ {
+  "need": "fx_power_down",
+  "cat": "foley",
+  "ov": "fd318766",
+  "class": "power.down",
+  "start": 0.1,
+  "end": 2.02,
+  "id": "power_down_02"
+ },
+ {
+  "need": "fx_power_down",
+  "cat": "foley",
+  "ov": "225cb7a6",
+  "class": "power.down",
+  "id": "power_down_03"
+ },
+ {
+  "need": "fx_card_flip",
+  "cat": "foley",
+  "ov": "fb3c2a8a",
+  "class": "tag.flip",
+  "id": "tag_flip_02"
+ },
+ {
+  "need": "fx_card_flip",
+  "cat": "foley",
+  "ov": "fd987d34",
+  "class": "tag.flip",
+  "start": 0.17,
+  "end": 1.19,
+  "id": "tag_flip_03"
+ },
+ {
+  "need": "fx_card_flip",
+  "cat": "foley",
+  "ov": "7f285455",
+  "class": "tag.flip",
+  "id": "tag_flip_04"
+ }
+]
