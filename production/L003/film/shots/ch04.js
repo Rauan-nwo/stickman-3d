@@ -12,6 +12,7 @@ import { NOPROP, INK, pop, ez, whipV, txt, plaque, tent, paper, lines, fgPlate, 
 import { member, brSeat, brFs, brTable, jacket as jacketL } from './lib0_2.js';
 import * as TD from '../staging/two_desks.js';
 import * as HP from '../staging/hp.js';
+const STAMP164 = A.held(q => { q.scale(2, 2); A.PROP.stamp()(q); }, { abs: Math.PI / 2, id: 'stamp' });   // #164: штамп в кисти Колетт
 import * as HB from '../staging/hp_board.js';
 import * as TR from '../staging/trading.js';
 import * as IN from '../staging/intel.js';
@@ -318,9 +319,9 @@ export const SHOTS = {
   // СРЕДНЕ-КРУПНО Колетт: на «no» её рука ставит на коробку штамп — оттиск DECLINED (рука приносит штамп, прижимает, уносит); на «Perfect» члены совета кивают
   '4|COLETTE: Then no. Perfect answer.': x => { const { ctx, t } = x, tn = W_(x, 'no', .28), tp = W_(x, 'Perfect', .95), v = camView({ cx: 640, cy: 500, k: 2.1 }, x.cam, .2, .45);
     const nod = t > tp ? gauss(t, tp + .15, .14) + gauss(t, tp + .5, .14) : 0, S = brSeat('L', 0), fs = brFs(S[1]);
-    const top = [BOXP[0] - 6, BOXP[1] - 190 * ENGFS * .62 - 6], rest = [S[0] + 90 * fs / .47, S[1] - 60 * fs / .47], lift = at2(top, 0, -40);
-    const R = A.hand(t, [[0, rest], [tn - .25, lift], [tn, top], [tn + .14, top], [tn + .42, lift], [tn + .75, rest]]);
-    scene(x, BR.L, v, { cast: [colette(t, { keys: [[0, 'stone'], [tn, 'smug']], look: [.5, .3], R, y: 840, heldR: A.held(q => { q.scale(2, 2); A.PROP.stamp()(q); }, { abs: Math.PI / 2, id: 'stamp' }) }), ...bgMembers(t, nod)],
+    const top = [BOXP[0] - 6, BOXP[1] - 190 * ENGFS * .62 - 6], rest = at2(top, -40, -30), lift = at2(top, 0, -40);
+    const R = A.hand(t, [[0, rest], [tn - .25, lift], [tn, top], [tn + .14, top], [tn + .42, lift], [tn + .75, rest]]);   // правка Рауана: покой — штамп в поднятой кисти над коробкой (был перед стенкой коробки, рука терялась)
+    scene(x, BR.L, v, { cast: [colette(t, { keys: [[0, 'stone'], [tn, 'smug']], look: [.5, .3], R, y: 840, heldR: (c, P, sc, info) => { STAMP164(c, P, sc, info); A.handShape(c, P, 22 * sc, Math.PI / 2, 'fist'); } }), ...bgMembers(t, nod)],   // правка Рауана: кулак Колетт на рукояти штампа — видно, что штамп в её руке
       items: [{ y: 830, draw: c => { const P = toS(v, BOXP); box(c, P[0], P[1], 190 * ENGFS * v.k, 'NEXT BIG BET', 'NO CUSTOMERS FOR YEARS', { stamp: t > tn ? 'DECLINED' : '' }); } }] }); },
   // ВСТАВКА шредер у стола: рука Колетт проталкивает коробку CUDA в щель; на «killed» коробка уходит внутрь, снизу лентами выходит C-U-D-A
   "4|It's also the answer that would have killed CUDA.": x => { const { ctx, t, T, cam, solo } = x, tk = W_(x, 'killed', 1.44), v = camView({ cx: 700, cy: 600, k: 2.6 }, cam, .15, .4);

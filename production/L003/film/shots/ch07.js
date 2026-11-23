@@ -90,9 +90,10 @@ export const SHOTS = {
     stage(x, OVL.L, v, { blur: 6, over: c => { c.fillStyle = 'rgba(20,12,4,.25)'; c.fillRect(0, 0, W, H); const P = [W * .5, H * .52], w = 380, h = 760;
       c.save(); c.translate(...P); c.rotate(-.05); c.fillStyle = '#1a1a20'; c.strokeStyle = INK; c.lineWidth = 6; c.beginPath(); c.roundRect(-w / 2, -h / 2, w, h, 40); c.fill(); c.stroke();
       c.save(); c.beginPath(); c.roundRect(-w * .45, -h * .46, w * .9, h * .92, 24); c.clip(); c.translate(-w * .45, -h * .46); postScreen(POST1, { n, btn: press ? 1 : 0, head: sent ? 'POSTED' : 'NEW POST' })(c, w * .9, h * .92); c.restore(); c.restore();
-      const btn = [P[0] + 86, P[1] + 276], thumb = press ? btn : [btn[0] + 90, btn[1] + 70];   // ревью 1 #219: центр кнопки POST с учётом поворота телефона
-      A.insertArm(c, { C: C.TR, sh: [W * .82, H + 380], hand: [P[0] + w * .45, P[1] + h * .25], k: 4.8, cuff: '#f4f4f0', grip: 'open' });
-      c.save(); c.strokeStyle = '#1a1418'; c.lineCap = 'round'; c.lineWidth = 40; c.beginPath(); c.moveTo(P[0] + w * .45, P[1] + h * .25); c.lineTo(...thumb); c.stroke(); c.restore();
+      const btn = [P[0] + 86, P[1] + 276], tip = press ? [btn[0] + 60, btn[1] + 8] : [btn[0] + 95, btn[1] + 60];   // ревью 1 #219: центр кнопки POST с учётом поворота телефона
+      // правка Рауана #219: один указательный палец (pointF) снизу-справа жмёт правый край POST — надпись открыта; рукав пиджака Трампа, манжета; кисть по размеру телефона
+      const ka = 3.6, fa = -2.35, rr0 = 13.5 * ka * 2.3, hp = [tip[0] - Math.cos(fa) * rr0, tip[1] - Math.sin(fa) * rr0];
+      A.insertArm(c, { C: C.TR, sh: [hp[0] + 330, hp[1] + 520], hand: hp, k: ka, cuff: '#f4f4f0', grip: 'pointF', a: fa });
       if (sent) glowSpot(c, btn[0], btn[1], 160, '120,170,255', .5 * Math.exp(-(t - tp) * 3)); A.track(c, 'phone', P, 'held'); } }); },
   "7|EXEC: Doesn't Tim Cook already have a job?": x => { const { ctx, t } = x, tj = W_(x, 'job', EV(x, 0, 1.46)), fl = E.inOutCubic(u01(t, tj - .25, .3));   // КРУПНО руководитель с телефоном: смотрит в экран; на «job» разворачивает телефон экраном к нам — пост «A Legend replaces a Legend!»
     const v = V(x, { cx: 1300, cy: 470, k: 1.9 }, .15, .2), EA = [1300, 960], f = BRD.fsAt(960), HP = [EA[0] + lerp(90, 150, fl) * f, EA[1] - lerp(430, 470, fl) * f];   // ревью 1 #221: телефон ниже подбородка и в сторону, голова в кадре

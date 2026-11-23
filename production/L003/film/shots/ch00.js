@@ -246,7 +246,7 @@ export const SHOTS = {
 
   // #20 ОБЩИЙ Овальный кабинет: Трамп за столом с телефоном; на «President» подпись (ядро); на «board» большой палец жмёт «отправить»
   '0|And yesterday, the President of the United States': x => { const { ctx, t, T, cam, solo } = x, tb = W_(x, 'board', 3.22);
-    const v = camView({ cx: 960, cy: 500, k: 1.7 }, cam, .35), seat = OV.L.seat('desk'), fs = seat.fs;
+    const v = camView({ cx: 960, cy: 500, k: 1.7 }, cam, .35), seat = { ...OV.L.seat('desk'), at: [960, 590] }, fs = seat.fs;   // правка Рауана: Трамп сидит В кресле (был выше сиденья — «висел»), как #218
     const ph = [seat.at[0] + 40 * fs * 0 + 20, seat.at[1] - 190 * fs], press = Math.sin(Math.PI * clamp((t - tb + .1) / .2)), sent = t >= tb;
     ctx.save(); shake(ctx, cam);
     OV.draw(ctx, v, t, T, { solo, cast: [{ C: C.TRUMP, ...seat, view: 'front', facing: 1, keys: [[0, 'neutral'], [tb + .1, 'smug']], look: [0, .55], pose: { legs: [] },
