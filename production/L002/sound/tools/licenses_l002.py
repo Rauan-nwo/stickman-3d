@@ -16,7 +16,7 @@ use = {}
 for cls, lst in pal.items():
     for p in lst: use.setdefault(Path(p['path']).stem, set()).add(cls)
 rows = {}
-for src, f in (('L001', L.parent / 'L001/sound/LICENSES.md'), ('L002', HERE / 'LICENSES_new.md')):
+for src, f in (('L001', L.parent / 'L001/sound/LICENSES.md'), ('L002', HERE / 'LICENSES_new.md'), ('VG', HERE / 'LICENSES_voicegen.md')):
     if not f.exists(): continue
     for ln in f.read_text(encoding='utf-8').splitlines():
         m = re.match(r'^\| (\w+) \|', ln)

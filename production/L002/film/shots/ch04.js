@@ -36,8 +36,11 @@ const sbfC = (o = {}, t = 0) => { const [x, y] = BH.CFG.sbf, typ = Math.sin(t * 
     after: (c, out) => { const a = out.hl, b = oneHand ? [out.hl[0] + 75 * out.s * .8, out.hl[1] - 4 * out.s] : out.hr, m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
       PA.laptop(c, m[0] + 6 * out.s, m[1] + 6 * out.s, 190 * out.s, -.06, null, true); c.fillStyle = '#141014'; for (const P of oneHand ? [a] : [a, b]) { c.beginPath(); c.arc(P[0], P[1], 12 * out.s, 0, Math.PI * 2); c.fill(); }
       A.track(c, 'laptop', m, 'held');
-      if (oneHand && thumb > .05) { const P = out.hr, s = out.s; c.save(); c.translate(P[0], P[1]); c.fillStyle = '#141014'; c.beginPath(); c.ellipse(0, 0, 15 * s, 13 * s, 0, 0, Math.PI * 2); c.fill();
-        c.lineCap = 'round'; c.strokeStyle = '#141014'; c.lineWidth = 9 * s; c.beginPath(); c.moveTo(-2 * s, -8 * s); c.lineTo(-3 * s, (-8 - 22 * thumb) * s); c.stroke(); c.restore(); } }, ...rest }; };
+      if (oneHand && thumb > .05) { const P = out.hr, s = out.s; c.save(); c.translate(P[0], P[1]); c.fillStyle = '#141014'; c.lineCap = 'round';   // ревью 3 (#153): кулак (4 согнутых пальца — костяшки) + толстый большой палец вверх
+        c.beginPath(); c.roundRect(-17 * s, -12 * s, 34 * s, 30 * s, 9 * s); c.fill();
+        for (let i = 0; i < 4; i++) { c.beginPath(); c.ellipse(17 * s, (-7 + i * 7.5) * s, 6 * s, 4.2 * s, 0, 0, Math.PI * 2); c.fill(); }
+        c.strokeStyle = 'rgba(255,214,150,.45)'; c.lineWidth = 1.6 * s; for (let i = 1; i < 4; i++) { c.beginPath(); c.moveTo(8 * s, (-10.5 + i * 7.5) * s); c.lineTo(20 * s, (-10.5 + i * 7.5) * s); c.stroke(); }
+        c.strokeStyle = '#141014'; c.lineWidth = 11 * s; c.beginPath(); c.moveTo(-8 * s, -8 * s); c.lineTo(-9 * s, (-10 - 26 * thumb) * s); c.stroke(); c.restore(); } }, ...rest }; };
 // ассистент стоит за столиком; hug 0..1 — прижимает папку FTX к груди (обе кисти на краях папки)
 const asC = (o = {}) => { const [x, y] = BH.CFG.assistant, f = BH.CFG.assistantFs, h = o.hug || 0; const { hug, ...rest } = o;
   return { C: C.AS, at: BH.CFG.assistant, fs: f, view: 'threeQuarter', facing: -1, sp: 'ASSISTANT', keys: [[0, 'neutral']], look: [-.6, .1], y: 1000,
@@ -79,13 +82,19 @@ function soundBlock(c, v, sq = 0) { const P = toS(v, BLOCK), s = v.k; c.save(); 
 //   без роста и переворота), в #169 покупатель и юрист стоят у этого стола, на «leave» ладонь юриста пододвигает конверт по столешнице к покупателю,
 //   в #170 покупатель берёт его со стола и держит. Конверт ~34 см: 40 × 7 px плейта лёжа на столешнице (верх стола y 590–600).
 const ENVW = 40, ENVH = 24, ENV0 = [1130, 596], ENV1 = [1098, 596];                 // где лёг (#167) и куда пододвинут (#169)
-const envLie = P => [[P[0] - ENVW / 2, P[1] - 4], [P[0] + ENVW / 2, P[1] - 4], [P[0] + ENVW / 2 + 2, P[1] + 4], [P[0] - ENVW / 2 - 2, P[1] + 4]];
+const envLie = P => [[P[0] - ENVW / 2 + 2, P[1] - 7], [P[0] + ENVW / 2 - 2, P[1] - 7], [P[0] + ENVW / 2 + 2, P[1] + 6], [P[0] - ENVW / 2 - 2, P[1] + 6]];   // ревью 3 (#167): глубже по столешнице — надпись читается
 const BUY_AT = [1042, 738], LAW_AT = [1188, 738], DESK_FS = CT.fsAt(738);       // стоят у стола секретаря (столешница на уровне пояса)
+// ревью 3 (#169): раскрытая папка A4 (манила, разворот: два листа с текстом), листы перелистываются через корешок; fl — время листания (0 — не листает)
+function openFolder(c, m, s, fl) { const w = 92 * s, h = 120 * s, y0 = m[1] - h * .62; c.save(); c.lineJoin = 'round'; c.strokeStyle = '#141014'; c.lineWidth = 2.4 * s;
+  c.fillStyle = '#c8a050'; c.beginPath(); c.roundRect(m[0] - w - 6 * s, y0 - 5 * s, 2 * w + 12 * s, h + 10 * s, 4 * s); c.fill(); c.stroke();   // обложка
+  const page = (x0, dir, k = 1) => { c.fillStyle = '#f4f0e6'; c.beginPath(); c.moveTo(m[0], y0); c.lineTo(m[0] + dir * w * k, y0 - 4 * s * (1 - k)); c.lineTo(m[0] + dir * w * k, y0 + h - 4 * s * (1 - k)); c.lineTo(m[0], y0 + h); c.closePath(); c.fill(); c.stroke();
+    if (Math.abs(k) > .35) { c.fillStyle = 'rgba(40,40,50,.45)'; for (let i = 0; i < 7; i++) { const a = m[0] + dir * w * k * .14, b = m[0] + dir * w * k * (i % 3 === 2 ? .6 : .86); c.fillRect(Math.min(a, b), y0 + h * (.14 + i * .11), Math.abs(b - a), 2.4 * s); } } };
+  page(0, -1); page(0, 1); if (fl) { const p = (fl * 1.6) % 1; page(0, 1, Math.cos(p * Math.PI)); }
+  c.strokeStyle = 'rgba(0,0,0,.35)'; c.beginPath(); c.moveTo(m[0], y0); c.lineTo(m[0], y0 + h); c.stroke(); c.restore(); }
 // покупатель листает папку A4 в двух кистях (flip — время: страницы перелистываются); env — без папки (держит конверт)
 const buyC = (o = {}) => { const [x, y] = BUY_AT, f = DESK_FS, fl = o.flip; const { flip, env, ...rest } = o;
-  return { C: C.BUY, at: BUY_AT, fs: f, view: 'threeQuarter', facing: 1, sp: 'BUYER', keys: [[0, 'smirk']], look: [.3, .7], L: { k: 1, to: [x - 4, y - 118] }, R: { k: 1, to: [x + 26, y - 120] }, y: 738,
-    after: (c, out) => { const m = [(out.hl[0] + out.hr[0]) / 2, (out.hl[1] + out.hr[1]) / 2], s = out.s; if (env) return; PA.folder(c, m[0], m[1] - 10 * s, 150 * s, '', .05, '#2a2a30');
-      if (fl) { const p = (fl * 1.6) % 1; c.save(); c.fillStyle = '#f4f0e6'; c.strokeStyle = '#141014'; c.lineWidth = 2 * s; c.beginPath(); c.moveTo(m[0], m[1] - 62 * s); c.lineTo(m[0] + 66 * s * Math.cos(p * Math.PI), m[1] - 62 * s - 10 * s * Math.sin(p * Math.PI)); c.lineTo(m[0] + 66 * s * Math.cos(p * Math.PI), m[1] + 34 * s); c.lineTo(m[0], m[1] + 40 * s); c.closePath(); c.fill(); c.stroke(); c.restore(); }
+  return { C: C.BUY, at: BUY_AT, fs: f, view: 'threeQuarter', facing: 1, sp: 'BUYER', keys: [[0, 'smirk']], look: [.3, .7], L: { k: 1, to: [x - 26, y - 118] }, R: { k: 1, to: [x + 46, y - 120] }, y: 738,
+    after: (c, out) => { const m = [(out.hl[0] + out.hr[0]) / 2, (out.hl[1] + out.hr[1]) / 2], s = out.s; if (env) return; openFolder(c, m, s, fl);
       c.fillStyle = '#141014'; for (const P of [out.hl, out.hr]) { c.beginPath(); c.arc(P[0], P[1], 12 * s, 0, Math.PI * 2); c.fill(); } A.track(c, 'folder', m, 'held'); }, ...rest }; };
 const lawC = (o = {}) => ({ C: C.LAW, at: LAW_AT, fs: DESK_FS, view: 'threeQuarter', facing: -1, sp: 'LAWYER', keys: [[0, 'stone']], look: [-.6, 0], y: 738, ...o });
 // конверт ANTHROPIC SHARES: лицевая сторона w×h (для act.quad / held)
@@ -135,24 +144,38 @@ function reflection(x, w, h) { x.save(); x.globalAlpha = .3; x.fillStyle = '#041
 function rackWake(ctx, v, u) { const R = [[392, 250], [560, 262], [560, 780], [392, 800]].map(q => toS(v, q));
   const k = clamp((u + .05) / .5); ctx.save(); ctx.beginPath(); R.forEach((p, i) => (i ? ctx.lineTo(...p) : ctx.moveTo(...p))); ctx.closePath(); ctx.clip();
   ctx.fillStyle = 'rgba(6,10,12,.78)'; ctx.fillRect(0, 0, W, H);
-  for (let i = 0; i < 12; i++) { const on = E.outCubic(clamp((u - i * .045) / .1)); if (on <= 0) continue; for (const dx of [0, 1]) { const P = toS(v, [430 + dx * 60, 300 + i * 40]); ctx.fillStyle = `rgba(120,255,160,${on})`; ctx.beginPath(); ctx.arc(P[0], P[1], 5 * v.k, 0, 7); ctx.fill(); glowSpot(ctx, P[0], P[1], 22 * v.k, '90,255,140', .5 * on); } }
+  ctx.restore(); }
+// ревью 3 (#181): свои огни — это диоды плейта: затемнение стойки снимается полосами сверху вниз (ряд за рядом), над рядом — короткий зелёный ореол
+function rackWake2(ctx, v, u) { const R = [[392, 250], [560, 262], [560, 780], [392, 800]].map(q => toS(v, q)); ctx.save(); ctx.beginPath(); R.forEach((p, i) => (i ? ctx.lineTo(...p) : ctx.moveTo(...p))); ctx.closePath(); ctx.clip();
+  for (let i = 0; i < 14; i++) { const on = E.outCubic(clamp((u - i * .04) / .1)), y0 = 250 + i * 39, A0 = toS(v, [392, y0]), A1 = toS(v, [560, y0 + 39]);
+    if (on < 1) { ctx.fillStyle = `rgba(6,10,12,${(.78 * (1 - on)).toFixed(3)})`; ctx.fillRect(A0[0], A0[1], A1[0] - A0[0], A1[1] - A0[1] + 1); }
+    const fl = on * (1 - clamp((u - i * .04 - .12) / .5)); if (fl > .01) { ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = `rgba(60,200,110,${(.12 * fl).toFixed(3)})`; ctx.fillRect(A0[0], A0[1], A1[0] - A0[0], A1[1] - A0[1]); ctx.restore(); } }
   ctx.restore(); }
 // ---------- карта Багам (ревью 1, S8 #157/#159): острова нарисованы, на Нассау — башня биржи FTX; точки-люди стекаются, на «gone» башня рассыпается ----------
 const BAHAMAS_IS = [[-78.4, 26.62, .55, .1, -.1], [-77.2, 26.45, .2, .35, .3], [-78.0, 24.6, .3, .5, .2], [-77.36, 24.98, .75, .4, 0], [-76.25, 25.0, .1, .45, -.5], [-75.6, 24.2, .07, .35, -.4], [-75.25, 23.3, .08, .35, -.6], [-76.0, 23.6, .1, .3, -.7], [-73.4, 21.1, .3, .2, 0], [-74.0, 22.5, .12, .15, .3]];
 function bahamas(c, P) { c.save(); for (const [lon, lat, rx, ry, a] of BAHAMAS_IS) { const Q = P([lon, lat]), R = P([lon + rx, lat]), S2 = P([lon, lat + ry]); c.save(); c.translate(Q[0], Q[1]); c.rotate(a); c.beginPath(); c.ellipse(0, 0, Math.max(5, R[0] - Q[0]), Math.max(4, Q[1] - S2[1]), 0, 0, Math.PI * 2);
   c.fillStyle = '#8c7448'; c.fill(); c.lineWidth = 3; c.strokeStyle = '#141014'; c.stroke(); c.restore(); } c.restore(); }
 function ftxTower(c, B, k = 1, crumble = 0) { if (k <= 0) return; c.save(); c.translate(B[0], B[1]); const h = 120 * k;
-  if (crumble > 0) { c.fillStyle = `rgba(200,190,170,${.7 * (1 - crumble)})`; for (let i = 0; i < 26; i++) { const a = i * 2.4, r = crumble * (30 + (i % 7) * 12); c.beginPath(); c.arc(Math.cos(a) * r, -h * .5 + Math.sin(a) * r * .6 + crumble * 40, 5 * (1 - crumble), 0, Math.PI * 2); c.fill(); } }
+  if (crumble > 0) {   // ревью 3 (#159): башня распадается на куски (падают с разлётом и вращением), облако пыли расползается и оседает
+    for (let i = 0; i < 22; i++) { const r = Math.sin(i * 91.7) * .5 + .5, hy = (i % 11) / 11, dx = (i % 2 ? 1 : -1) * (6 + 34 * r) * crumble, fall = Math.min(h * (1 - hy), (crumble * 1.6) ** 2 * 160);
+      const y = -h * (1 - hy) + fall, sz = 7 + 6 * r; c.save(); c.translate((i % 4 - 1.5) * 10 + dx, Math.min(0, y)); c.rotate(crumble * (3 + 4 * r) * (i % 2 ? 1 : -1)); c.globalAlpha = 1 - clamp((crumble - .75) / .25);
+      c.fillStyle = i % 3 ? '#2a3a5a' : '#ffd27a'; c.strokeStyle = '#141014'; c.lineWidth = 2; c.fillRect(-sz / 2, -sz / 2, sz, sz); c.strokeRect(-sz / 2, -sz / 2, sz, sz); c.restore(); }
+    for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2, R = 18 + 70 * E.outCubic(crumble) * (.6 + .4 * Math.sin(i * 3.1)), up = 60 * Math.sin(Math.PI * Math.min(1, crumble * 1.3)) * (.5 + .5 * Math.cos(i));
+      c.fillStyle = `rgba(206,196,176,${(.55 * Math.sin(Math.PI * Math.min(1, crumble * 1.15))).toFixed(3)})`; c.beginPath(); c.arc(Math.cos(a) * R, -10 - up * .6 + Math.sin(a) * R * .25, 16 + 18 * crumble, 0, Math.PI * 2); c.fill(); } }
   const hh = h * (1 - crumble); if (hh > 2) { c.fillStyle = '#2a3a5a'; c.strokeStyle = '#141014'; c.lineWidth = 3; c.beginPath(); c.rect(-22, -hh, 44, hh); c.fill(); c.stroke(); c.fillStyle = '#ffd27a'; for (let y = 10; y < hh - 8; y += 16) for (const x of [-14, 4]) c.fillRect(x, -hh + y, 8, 7);
     if (crumble < .3) { c.fillStyle = '#0e1626'; c.beginPath(); c.roundRect(-36, -hh - 34, 72, 30, 6); c.fill(); c.stroke(); c.fillStyle = '#5fb7ff'; c.font = "900 22px Bahnschrift, sans-serif"; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('FTX', 0, -hh - 19); } }
   c.restore(); }
-const FROM = [[-90, 38], [-80, 40], [-97, 31], [-84, 34], [-86, 41], [-74, 41]];
+const FROM = [[-90, 38], [-80, 40], [-97, 31.5], [-84, 34], [-86, 41], [-77, 39.5]];
+// ревью 3 (#157/#159): точки рождаются в городах на суше и идут по суше: город -> север Флориды -> Майами -> короткий прыжок на Нассау
+const VIA = [[-82.6, 30.2], [-81.3, 27.6], [-80.3, 25.9]];
+const polyAt = (pts, e) => { const L = []; let tot = 0; for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); L.push(l); tot += l; }
+  let d = e * tot, i = 0; while (i < L.length - 1 && d > L[i]) d -= L[i++]; const u = L[i] ? Math.min(1, d / L[i]) : 0; return [lerp(pts[i][0], pts[i + 1][0], u), lerp(pts[i][1], pts[i + 1][1], u)]; };
 // ревью 2 (#157): точки-люди не возникают разом по всей карте — каждая рождается в своём городе (по одной, с разбросом) и за ~1.2 с видимо
 //   течёт по дуге к башне, где гаснет («влилась»); у башни растёт ореол — сколько уже пришло. gone — #159: всё гаснет.
 function flowDots(c, P, u, gone = 0) { if (u <= 0) return; const B = P([-77.35, 25.05]); let arrived = 0;
   for (let n = 0; n < 90; n++) { const st = n * .045, q = (u - st) / 1.2; if (q < 0) break; if (q >= 1) { arrived++; continue; }
-    const f = FROM[(n * 5) % FROM.length], jx = Math.sin(n * 12.9898) * 1.6, jy = Math.cos(n * 7.233) * 1.2, A2 = P([f[0] + jx, f[1] + jy]), e = q * q * (3 - 2 * q);
-    const X = lerp(A2[0], B[0], e), Y = lerp(A2[1], B[1], e) - Math.sin(e * Math.PI) * 70, a = Math.min(1, q * 6) * (1 - gone) * (q > .9 ? (1 - q) * 10 : 1);
+    const f = FROM[(n * 5) % FROM.length], jx = Math.sin(n * 12.9898) * .8, jy = Math.cos(n * 7.233) * .6, e = q * q * (3 - 2 * q);
+    const [X, Y] = P(polyAt([[f[0] + jx, f[1] + jy], ...VIA, [-77.35, 25.05]], e)), a = Math.min(1, q * 6) * (1 - gone) * (q > .9 ? (1 - q) * 10 : 1);
     c.fillStyle = `rgba(240,226,180,${(.92 * a).toFixed(3)})`; c.beginPath(); c.arc(X, Y, 6, 0, Math.PI * 2); c.fill(); }
   const k = Math.min(1, arrived / 40) * (1 - gone); if (k > 0) { c.save(); const g = c.createRadialGradient(B[0], B[1] - 50, 4, B[0], B[1] - 50, 70 + 50 * k); g.addColorStop(0, `rgba(255,236,170,${(.55 * k).toFixed(3)})`); g.addColorStop(1, 'rgba(255,236,170,0)'); c.fillStyle = g; c.fillRect(B[0] - 130, B[1] - 180, 260, 260); c.restore(); } }
 export const SHOTS = {
@@ -163,7 +186,7 @@ export const SHOTS = {
 
   // ===== шаблоны «телефон» (ревью 1, S8): телефон в руке клиента, палец жмёт WITHDRAW =====
   '4|CUSTOMER: Can I withdraw?': x => { const { ctx, t } = x, tw = W_(x, 'withdraw', .6);   // ПРИЛОЖЕНИЕ БИРЖИ в руке клиента: на «withdraw» палец другой руки жмёт WITHDRAW — крутится колесо загрузки
-    phoneShot(ctx, t, { screen: ftxScreen(t, tw), press: { at: tw, u: .5, v: .86 } }); },
+    phoneShot(ctx, t, { screen: ftxScreen(t, tw), press: { at: tw, u: .5, v: .86, grip: 'pointF', hk: .62 } }); },   // ревью 3 (#160): кисть с вытянутым указательным
   '4|CUSTOMER: For how long?': x => { const { ctx, t } = x;   // ПРИЛОЖЕНИЕ БИРЖИ: колесо всё крутится; большой палец нетерпеливо постукивает по краю
     phoneShot(ctx, t, { screen: ftxScreen(t, -5) }); },
 
@@ -171,9 +194,9 @@ export const SHOTS = {
   '4|To pay customers back': x => { const { ctx, t } = x, ts = W_(x, 'sold', 2.94);   // ПОСТАНОВЛЕНИЕ СУДА О БАНКРОТСТВЕ: читаемый текст; на «sold» на полях от руки — опись (ANTHROPIC SHARES …)
     docShot(ctx, t, { head: 'court', org: 'U.S. BANKRUPTCY COURT', title: 'ORDER', size: 42, lines: ['IN RE: FTX TRADING LTD.', 'Debtors may sell', 'assets to repay', 'customers.'], hl: { line: 1, at: ts }, margin: { text: 'ANTHROPIC\nSHARES', at: ts + .95, dur: .72 } }); },
   '4|In 2024, it went for': x => { const { ctx, t } = x, t4 = W_(x, '2024', .12), tb = W_(x, 'billion', 3.02);   // ОПИСЬ: на «2024» штамп SOLD — 2024 целиком на листе; на «billion» крупно вырастает ~$1.3 BILLION
-    docShot(ctx, t, { head: 'contract', title: 'SCHEDULE OF ASSETS', size: 46, lines: ['ANTHROPIC SHARES', '', ''], stamp: 'SOLD — 2024', stampAt: Math.max(.75, t4), stampX: .6, stampY: .72, stampScale: .8, big: { text: '~$1.3 BILLION', at: tb, line: 2, col: '#1c1a20', size: 92 } }); },
+    docShot(ctx, t, { head: 'contract', title: 'SCHEDULE OF ASSETS', size: 46, lines: ['ANTHROPIC SHARES', '', ''], stamp: 'SOLD — 2024', stampAt: Math.max(.75, t4), stampX: .6, stampY: .72, stampScale: .8, stampArm: true, big: { text: '~$1.3 BILLION', at: tb, line: 2, col: '#1c1a20', size: 92 } }); },
   '4|An appeals court upheld': x => { const { ctx, t } = x, tu = W_(x, 'upheld', .78);   // РЕШЕНИЕ АПЕЛЛЯЦИИ: заголовок суда и строка дела; на «upheld» штамп AFFIRMED — JUNE 2026 целиком на листе
-    docShot(ctx, t, { head: 'court', org: 'U.S. COURT OF APPEALS', title: 'OPINION', size: 44, lines: ['UNITED STATES', 'v. BANKMAN-FRIED', '', 'Conviction:'], stamp: 'AFFIRMED', stampAt: Math.max(.75, tu), stampX: .55, stampY: .6, stampScale: .85, margin: { text: 'JUNE 2026', at: Math.max(.75, tu) + .35, dur: .5, y: 840 } }); },
+    docShot(ctx, t, { head: 'court', org: 'U.S. COURT OF APPEALS', title: 'OPINION', size: 44, lines: ['UNITED STATES', 'v. BANKMAN-FRIED', '', 'Conviction:'], stamp: 'AFFIRMED', stampAt: Math.max(.75, tu), stampX: .55, stampY: .6, stampScale: .85, stampArm: true, margin: { text: 'JUNE 2026', at: Math.max(.75, tu) + .35, dur: .5, y: 840 } }); },
 
   // ===== L13 Багамы 2022 (ревью 1: Бэнкман-Фрид утонул в мешке — ноги скрыты мешком, ноутбук на коленях в двух руках; ассистент в комнате до общего плана) =====
   '4|Go back to April 2022.': x => { const { ctx, t, T, cam, solo } = x, v = camView(BH.views.wide, cam, .25, .35);   // ОБЩИЙ офис: тёплый день, море за окном; Бэнкман-Фрид в мешке с ноутбуком на коленях (подпись BAHAMAS · APRIL 2022 — ядро)
@@ -192,7 +215,7 @@ export const SHOTS = {
     const v = whipV(x, { cx: 470, cy: 520, k: 2.2 }, { cx: 930, cy: 440, k: 2.3 }, tw), [sx, sy] = BH.CFG.sbf;   // ревью 2 (#153): после вип-пана запас над головой ассистента
     const th = A.hand(t, [[tc - .35, null], [tc, [sx + 110, sy - 250]]]), cl = E.inOutCubic(clamp((t - to + .3) / .35));
     ctx.save(); shake(ctx, cam);
-    BH.office(ctx, v, t, T, { solo, blur: 3, cast: [sbfC({ keys: [[0, 'talk'], [tc, 'smile']], look: [.6, -.1], oneHand: true, R: th.k > .01 ? th : null, thumb: th.k }, t), asC({ keys: [[0, 'neutral'], [tw, 'worried']], hug: cl })] });
+    BH.office(ctx, v, t, T, { solo, blur: 3, cast: [sbfC({ keys: [[0, 'talk'], [tc, 'smile']], look: [.6, -.1], oneHand: true, R: th.k > .01 ? th : null, thumb: th.k }, t), whipU(t, tw) > .25 && asC({ keys: [[0, 'neutral'], [tw, 'worried']], hug: cl })] });   // ревью 3 (#153): ассистент до вип-пана не торчит у правого края
     ctx.restore(); },
   '4|SBF: Everything pays off.': x => { const { ctx, t, T, cam, solo, s } = x, tw = s.whip?.t ?? 1.31;   // СРЕДНИЙ Бэнкман-Фрид -> вип-пан к ассистенту на «Everything?» (у левого края — плечо и ноутбук Бэнкман-Фрида)
     const v = whipV(x, { cx: 400, cy: 470, k: 2.7 }, { cx: 920, cy: 440, k: 2.1 }, tw);   // ревью 2 (#154): начало — крупно SBF (не тот же кадр, что конец #153), после вип-пана — чистый план ассистента (SBF целиком вне кадра)
@@ -214,10 +237,10 @@ export const SHOTS = {
   '4|CLERK: Please hold.#2': x => { const { ctx, t, T, cam, solo, s } = x, th = W_(x, 'hold', EV(x, 0, .28));   // СПЛИТ: на «hold» оператор снимает гарнитуру (рука по дуге к голове, гарнитура в кисти) и уходит из окна шагами
     const dsh = softSh(x) - (cam.sh || 0); ctx.save(); ctx.translate(dsh, dsh * .5);   // ядро уже сдвинуло сплит на cam.sh (дрожь толчка, пила 3.1/с) — заменяем плавным толчком
     split(ctx, [c => custPane(c, x), c => { if (!solo) BH.office(c, { cx: 1300, cy: 480, k: 1.6 }, t, T, { blur: 6 }); const fs = 1.4, Y = 420 + 712 * fs;
-      const wk = A.walk(t, { C: C.CLK, path: [[W / 2, Y], [W / 2 + 1000, Y]], t0: th + .45, t1: th + 1.6, fs, view: 'side', facing: 1 }), tv0 = A.turn(t, th + .35, { view: 'threeQuarter', facing: -1 }, { view: 'side', facing: 1 }), tv = tv0.view === 'front' ? { view: 'threeQuarter', facing: 1, turn: 0 } : tv0;   // поворот без фаса: фас этой причёски на 1 кадр клал прядь поперёк лица (мелькание) -> 3/4 влево, 3/4 вправо, профиль
-      const off = t >= th + .12, hk = A.hand(t, [[th - .35, null], [th - .02, [-.0, 0]], [th + .3, [0, 0]], [th + .55, null]]);
-      const HEAD = [-125, -760], DOWN = [60, -420], fig = hk.k > 0 && t < th + .3 ? (t < th - .02 ? HEAD : [lerp(HEAD[0], DOWN[0], E.inOutCubic(clamp((t - th) / .3))), lerp(HEAD[1], DOWN[1], E.inOutCubic(clamp((t - th) / .3)))]) : DOWN;
-      person(c, { cx: W / 2, cy: H / 2, k: 1 }, t, T, { C: off ? C.CLKB : C.CLK, at: wk.at, fs, sp: 'CLERK', ...tv, pose: wk.pose, swing: wk.swing, keys: [[0, 'calm'], [th, 'annoyed']], look: [-.3, .2], light: BH.CFG.light,
+      const wk = A.walk(t, { C: C.CLK, path: [[W / 2, Y], [W / 2 + 760, Y]], t0: th + .42, t1: Math.max(th + 1.0, x.d - .02), fs, view: 'side', facing: 1 }), tv0 = A.turn(t, th + .35, { view: 'threeQuarter', facing: -1 }, { view: 'side', facing: 1 }), tv = tv0.view === 'front' ? { view: 'threeQuarter', facing: 1, turn: 0 } : tv0;   // поворот без фаса: фас этой причёски на 1 кадр клал прядь поперёк лица (мелькание) -> 3/4 влево, 3/4 вправо, профиль
+      const off = t >= th, hk = A.hand(t, [[th - .35, null], [th - .02, [-.0, 0]], [th + .3, [0, 0]], [th + .55, null]]);
+      const HEAD = [-125, -760], DOWN = [60, -420], fig = hk.k > 0 && t < th + .3 ? (t < th - .02 ? HEAD : [lerp(HEAD[0], DOWN[0], E.inOutCubic(clamp((t - th) / .3))), lerp(HEAD[1], DOWN[1], E.inOutCubic(clamp((t - th) / .3)))].map((q, j) => q + (j ? 0 : -110 * Math.sin(Math.PI * clamp((t - th) / .3))))) : DOWN;   // ревью 3 (#163): гарнитура в кисти с первого кадра снятия, кисть идёт по дуге (вбок от лица) 9 кадров
+      person(c, { cx: W / 2, cy: H / 2, k: 1 }, t, T, { C: off ? C.CLKB : C.CLK, at: wk.at, fs, sp: 'CLERK', ...tv, pose: { ...wk.pose, dy: (wk.pose?.dy || 0) - (wk.moving ? 14 * Math.abs(Math.sin((t - th - .42) * Math.PI * 3.2)) : 0) },   /* ревью 3 (#163): ноги за низом окна — шаг читается покачиванием корпуса */ swing: wk.swing, keys: [[0, 'calm'], [th, 'annoyed']], look: [-.3, .2], light: BH.CFG.light,
         L: t < th - .35 ? null : { k: t > th + .3 ? 1 : hk.k, fig }, heldL: off ? A.held((q) => headsetProp(q, [0, 0], .5), { abs: Math.PI / 2, id: 'headset' }) : null }); }]); ctx.restore(); },
   // ===== L12 суд =====
   '4|He was convicted of fraud and': x => { const { ctx, t, T, cam, solo, s } = x, v = camView({ cx: 1110, cy: 430, k: 3.0 }, cam, .2, .4), tc = W_(x, 'convicted', EV(x, 0, .16)), st = gavelSwing(t, tc + .05);   // СРЕДНИЙ судья за скамьёй: молоток в кисти над скамьёй; на «convicted» замах и удар головой по подставке, отскок
@@ -230,7 +253,7 @@ export const SHOTS = {
     if (solo) return; const L0 = envLie(ENV0).map(q => toS(v, q)), mid = toS(v, ENV0), k = v.k, lay = E.inOutCubic(clamp((t - ta + .27) / .27));
     const up = [[mid[0] - ENVW * k / 2, mid[1] - ENVH * k - 10], [mid[0] + ENVW * k / 2, mid[1] - ENVH * k - 10], [mid[0] + ENVW * k / 2, mid[1] - 10], [mid[0] - ENVW * k / 2, mid[1] - 10]];   // стоймя над местом
     const Q = t < ta - .27 ? null : up.map((p, i) => [lerp(p[0], L0[i][0], lay), lerp(p[1], L0[i][1], lay)]);
-    const hk = A.hand(t, [[0, [mid[0] + 700, mid[1] - 60]], [ta - .3, [mid[0] + 10, mid[1] - 18]], [ta, [mid[0] + 6, mid[1] - 2]], [ta + .2, [mid[0] + 6, mid[1] - 2]], [ta + .65, [mid[0] + 460, mid[1] + 140]]]);
+    const hk = A.hand(t, [[0, [mid[0] + 700, mid[1] - 60]], [ta - .3, [mid[0] + 10, mid[1] - 18]], [ta, [mid[0] + 6, mid[1] - 2]], [ta + .2, [mid[0] + 6, mid[1] - 2]], [ta + .65, [mid[0] + 460, mid[1] + 140]], [ta + .95, [W + 420, H + 520]]]);   // ревью 3 (#167): рука уходит за правый нижний край
     ctx.save(); shake(ctx, cam);
     CT.court(ctx, v, t, T, {});
     if (Q) { if (lay < 1) A.quad(ctx, null, Q, 260, 156, (q, w, h) => envFace(q, w, h)); else envOnDesk(ctx, v, ENV0); }
@@ -244,13 +267,13 @@ export const SHOTS = {
       lawC({ keys: [[0, 'stone'], [tw, 'calm']], look: t > tl - .4 ? [-.6, .7] : [-.6, 0], L: hk })] });
     ctx.restore(); },
   '4|BUYER: Will he mind?': x => { const { ctx, t, T, cam, solo, s } = x, tw = s.whip?.t ?? 1.13, tp = W_(x, 'prison', EV(x, 0, 1.47));   // КРУПНО покупатель берёт конверт со стола (кисть приходит, конверт в кисти) «Will he mind?» -> вип-пан на общий: юрист на «prison» кивает и показывает на пустую скамью подсудимых слева
-    const v = whipV(x, { cx: 1050, cy: 560, k: 3.6 }, { cx: 700, cy: 620, k: 1.5 }, tw), [bx, by] = BUY_AT;
+    const v = whipV(x, { cx: 1050, cy: 560, k: 3.6 }, { cx: 760, cy: 610, k: 1.85 }, tw), [bx, by] = BUY_AT;   // ревью 3 (#170): средний — юрист и покупатель крупнее, пустая скамья подсудимых слева в кадре
     const pk = A.pick(t, { t0: .35, at: [ENV1[0] - 2, ENV1[1] - 3], come: .3, then: [[.75, [bx + 30, by - 150]]] });
-    const pt = A.hand(t, [[tp - .25, null], [tp + .05, [LAW_AT[0] - 64, LAW_AT[1] - 192]]]), nod = gauss(t, tp + .15, .15);
+    const pt = A.hand(t, [[tp - .3, null], [tp + .05, [LAW_AT[0] - 84, LAW_AT[1] - 180]]]), nod = gauss(t, tp + .15, .15) + gauss(t, tp + .5, .15);   // ревью 3 (#170): рука вытянута к скамье, два кивка
     ctx.save(); shake(ctx, cam);
     CT.court(ctx, v, t, T, { solo, items: [{ y: 735, draw: c => { if (!pk.inHand) envOnDesk(c, v, ENV1); } }],
       cast: [buyC({ keys: [[0, 'question']], look: t < .7 ? [.5, .8] : [.6, 0], env: true, L: { k: 0 }, R: pk, heldR: pk.inHand ? (c, P) => envHeld(c, P, v.k, -.15) : null }),
-        lawC({ keys: [[0, 'stone'], [tp, 'calm']], tilt: -.12 * nod, look: t > tp ? [-1, .1] : [-.6, 0], L: pt, heldL: pt.k > .3 ? (c, P, sc) => finger(c, P, sc, Math.PI * 1.08, 1) : null })] });
+        lawC({ keys: [[0, 'stone'], [tp, 'calm']], tilt: -.2 * nod, turn: t > tp ? -.25 : 0, look: t > tp ? [-1, .1] : [-.6, 0], L: pt, heldL: pt.k > .3 ? (c, P, sc) => finger(c, P, sc, Math.PI * 1.08, 1) : null })] });
     if (!solo && t > tp) { const P = toS(v, CT.CFG.defense); ctx.save(); ctx.globalAlpha = .5 * clamp((t - tp) / .3); glowSpot(ctx, P[0], P[1] - 40 * v.k, 160 * v.k, '255,240,210', .3); ctx.restore(); }
     ctx.restore(); },
   // ===== L01 биржа (локация ведущего) =====
@@ -258,7 +281,9 @@ export const SHOTS = {
     const k = E.outCubic(clamp((t - td) / .25));
     ctx.save(); shake(ctx, cam);
     NQ.stage(ctx, v, t, T, { solo, confetti: false });
-    if (!solo && k > 0) { const P = toS(v, [960, 345]); ctx.save(); ctx.globalAlpha = k;   /* ревью 2 (#172): ANT выше, с запасом над головой Дарио */ ctx.font = `900 ${Math.round(110 * v.k)}px Bahnschrift, 'Arial Black', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if (!solo && k > 0) { const P = toS(v, [960, 372]); ctx.save(); ctx.globalAlpha = k;   /* ревью 3 (#172): ANT на табло (тёмная плашка на видеостене), целиком в кадре, над головами */
+      ctx.fillStyle = 'rgba(6,14,30,.88)'; ctx.strokeStyle = '#9fd0ff'; ctx.lineWidth = 3 * v.k; ctx.beginPath(); ctx.roundRect(P[0] - 150 * v.k, P[1] - 40 * v.k, 300 * v.k, 80 * v.k, 8 * v.k); ctx.fill(); ctx.stroke();
+      ctx.font = `900 ${Math.round(64 * v.k)}px Bahnschrift, 'Arial Black', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.shadowColor = '#9fd0ff'; ctx.shadowBlur = 40 * v.k; ctx.fillStyle = '#f2f8ff'; ctx.fillText('ANT', P[0], P[1]); ctx.restore(); glowSpot(ctx, P[0], P[1], 500 * v.k, '160,210,255', .35 * k * (1 - .5 * clamp(t - td))); }
     const r = [person(ctx, v, t, T, { C: NQ.CAST.N, at: NQ.CFG.daniela, fs: NQ.CFG.fs, sp: 'DANIELA', light: NQ.CFG.light, warm: NQ.CFG.warm, shadow: true, keys: [[0, 'smile']], look: [.4, -.5] }),
       person(ctx, v, t, T, { C: NQ.CAST.D, at: NQ.CFG.dario, fs: NQ.CFG.fs, sp: 'DARIO', light: NQ.CFG.light, warm: NQ.CFG.warm, shadow: true, keys: [[0, 'smile']], look: [-.2, -.4] })];
@@ -289,7 +314,7 @@ export const SHOTS = {
       over: (c, r) => { tvGlow(c, v, 0); faceTint(c, r[0], 0); } });
     ctx.restore(); },
   '4|And on Thursday, he could only watch.': x => { const { ctx, t, T, cam, solo, s } = x, tw = W_(x, 'watch', s.snap ?? 1.54), g = E.inOutCubic(clamp((t - tw) / .35));   // СВЕРХКРУПНО лицо Бэнкман-Фрида в 3/4 вправо (ТВ за кадром справа-сверху, взгляд на него): на «watch» свет экрана на коже лица зеленеет (тон по коже, не по чертам)
-    const [sx, sy] = SBF_SEAT, head = [sx + 10, sy - 712 * PZ.CFG.fs * .62], v = camView({ cx: head[0] + 30, cy: head[1] + 10, k: 4.1 }, cam, .1, .25);
+    const [sx, sy] = SBF_SEAT, head = [sx + 10, sy - 712 * PZ.CFG.fs * .62], v = camView({ cx: head[0] + 30, cy: head[1] - 14, k: 3.7 }, cam, .1, .25);   // ревью 3 (#179): запас над волосами
     ctx.save(); shake(ctx, cam);
     hallS(ctx, v, t, T, { solo, blur: 6, cast: [sbfC2({ view: 'threeQuarter', turn: .05, keys: [[0, 'stone'], [tw + .2, 'calm']], look: [1, -.75], tilt: -.04 })], over: (c, r) => { faceTint(c, r[0], g); faceGlow(c, v, head, g * .5); } });
     ctx.restore(); },
@@ -297,7 +322,7 @@ export const SHOTS = {
   "4|Let's go back to the machine.": x => { const { ctx, t, T, cam, solo, s } = x, tm = W_(x, 'machine', s.snap ?? .94), v = camView({ cx: 470, cy: 520, k: 3.2 }, cam, .1, .4);   // ВСТАВКА стойка: огни одной стойки погашены; на «machine» загораются ряд за рядом
     if (solo) return; ctx.save(); shake(ctx, cam);
     CI.scene(ctx, v, t, T, {});
-    rackWake(ctx, v, t - tm);
+    rackWake2(ctx, v, t - tm);
     ctx.restore(); },
 };
 // экран приложения FTX: баланс, кнопка WITHDRAW; после нажатия (tp) — кнопка серая, колесо загрузки крутится без конца

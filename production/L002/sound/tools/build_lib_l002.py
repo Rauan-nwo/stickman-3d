@@ -55,6 +55,7 @@ CLASS = {
     "fx_metal_clunk": "metal.clunk", "fx_door_open": "door.open", "fx_sand_pour": "sand.pour",
     "fx_leaves_roll": "leaves.roll", "fx_phone_buzz": "phone.buzz", "fx_typing_phone": "typing.phone",
 }
+CLASS.update({"fx_hinge_creak": "hinge.creak", "fx_page_tear": "page.tear", "fx_paper_crumple": "paper.crumple", "fx_pin_push": "pin.push", "fx_boxing_bell2": "boxing.bell", "fx_phone_ring": "phone.ring", "fx_finger_snap": "finger.snap", "fx_drip": "drip", "fx_glass_set": "glass.lift", "fx_crack": "crack", "fx_eraser": "eraser", "fx_clip_snap": "clip.snap", "fx_gate_open": "gate.open", "fx_big_switch": "rack.on", "fx_flood_on": "flood.on", "fx_flip_board": "flip.board", "fx_counter": "meter.spin", "fx_needle": "needle", "fx_crumble": "crumble", "fx_paper_plane": "paper.plane", "fx_power_down": "power.down", "fx_card_flip": "tag.flip"})  # 2026-11-23
 CLASS.update({k + "_b": v for k, v in list(CLASS.items())})
 OK_LICENCE = ("creative commons 0", "cc0", "public domain")
 PDM_URL = "https://creativecommons.org/publicdomain/mark/1.0/"

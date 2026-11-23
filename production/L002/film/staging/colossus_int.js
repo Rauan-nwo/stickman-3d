@@ -93,7 +93,7 @@ export function endWall(ctx, v, open) { const P = q => toS(v, q), s = v.k, o = c
 // ревью 2 №140: «вдали загораются новые ряды» — без масок-пятен: тот же плейт с погашенными зелёными огнями стоек (LED off) лежит поверх
 //   всего, что дальше рамы глубины s (сечение прохода вокруг точки схода (958, 625): x ± s, верх −1.08 s, пол +0.41 s); k 0..1 — рамы
 //   по очереди уходят вглубь (ряды загораются по одному, от ближних к дальним), у только что загоревшегося ряда — короткое мигание LED.
-const VPX = 958, VPY = 625, ROWS = [216, 150, 106, 76, 54, 38, 26, 0];
+const VPX = 958, VPY = 625, ROWS = [300, 216, 150, 106, 76, 54, 38, 26, 0];
 let DARK = null;
 function darkPlate() { if (DARK) return DARK; const a = A(); if (!a) return null; const im = a.plate, w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
   const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.drawImage(im, 0, 0, w, h); const d = x.getImageData(0, 0, w, h), p = d.data;
@@ -106,4 +106,6 @@ export function farRowsOn(ctx, v, t, k) { const dk = darkPlate(); if (!dk) retur
   // ряд i+1 (между рамами i и i+1) загорается: мигание первые 40 % шага
   const flick = f < .4 && Math.sin(f * 60) > 0;
   const s0 = ROWS[i], s1 = ROWS[i + 1], R0 = rowRect(v, flick || f < .15 ? s0 : s1);
-  ctx.beginPath(); ctx.rect(...R0); ctx.clip(); plateAt(ctx, dk, v); ctx.restore(); }
+  ctx.beginPath(); ctx.rect(...R0); ctx.clip(); plateAt(ctx, dk, v); ctx.restore();
+  // ревью 3 #277: ещё не загоревшаяся глубина заметно темнее (не только LED) — граница волны читается без звука; край затемнения мягкий (размытие), без рамки
+  ctx.save(); ctx.filter = `blur(${Math.max(4, R0[2] * .06).toFixed(1)}px)`; ctx.fillStyle = 'rgba(2,10,12,.6)'; ctx.fillRect(R0[0] + R0[2] * .03, R0[1] + R0[3] * .03, R0[2] * .94, R0[3] * .94); ctx.restore(); }

@@ -90,6 +90,7 @@ function lensOnTable(c, P, s, needle, labels = false) { c.save(); c.translate(P[
   if (labels) { c.font = `900 ${Math.round(17 * s)}px Bahnschrift, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#ff5a4a'; c.fillText('EVIL', -26 * s, -44 * s); c.fillStyle = '#5df08a'; c.fillText('OK', 26 * s, -44 * s); }
   const na = -Math.PI / 2 + needle * .85; c.strokeStyle = '#141014'; c.lineWidth = 3.5 * s; c.beginPath(); c.moveTo(0, 10 * s); c.lineTo(Math.cos(na) * 30 * s, 10 * s + Math.sin(na) * 30 * s); c.stroke(); c.restore();
   c.restore(); }
+const MUSK_SEAT = { cx: 1260, cy: 545, k: 2.3 };   // ревью 3 #310, #313: средний Маска ниже — сиденье и подлокотник в кадре, посадка читается
 const LENS_DB = [990, 694];                                       // лупа на столике DealBook (видна и на общих #309, #314)
 // ---------- L20 студия ----------
 const stoolN = o => ({ C: C.N, at: CN.CFG.seatL, pin: 'seat', stance: 'sitR', fs: CN.CFG.fsSeat, view: 'threeQuarter', facing: 1, sp: 'DANIELA', shadow: false, ...o });
@@ -141,7 +142,7 @@ export const SHOTS = {
     T_.bigNumber(ctx, t, { maxW: W * .7, dur: 1.2, to: '~$26B EACH AT THE OPEN', at: tl - .12, countDur: .12, showAt: 99, size: 150, cy: H * .74, strike: false });
     const P = [W / 2, H * .32], w = 420, h = 300; ctx.save(); ctx.translate(P[0], P[1]); ctx.rotate(-.02); ctx.fillStyle = 'rgba(4,6,16,.55)'; ctx.fillRect(-w / 2 + 14, -h / 2 + 18, w, h);
     ctx.fillStyle = '#f2ead8'; ctx.fillRect(-w / 2, -h / 2, w, h); ctx.lineWidth = 4; ctx.strokeStyle = '#141014'; ctx.strokeRect(-w / 2, -h / 2, w, h);
-    ctx.save(); ctx.translate(-w / 2 + 20, -h / 2 + 20); ctx.beginPath(); ctx.rect(0, 0, w - 40, h - 80); ctx.clip(); PB.boardPhoto({ kind: 'photo', who: 'amodeis' }).draw(ctx, w - 40, h - 80); ctx.restore();
+    ctx.save(); ctx.translate(-w / 2 + 20, -h / 2 + 20); ctx.drawImage(photo293(w - 40, h - 80), 0, 0, w - 40, h - 80); ctx.restore();   // ревью 3 #293: снимок — один раз в буфер, лица не оживают
     ctx.fillStyle = '#2a1e18'; ctx.font = "bold 30px 'Segoe Print', cursive"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('DARIO · DANIELA', 0, h / 2 - 32); ctx.restore();
     PR.pushPin(ctx, P[0], P[1] - h / 2 + 12, 10); },
   // ---------- L01: Даниэла одна (табло-строка на стене за ней), щурится -> вип-пан на Дарио одного: поправляет очки за дужку ----------
@@ -173,7 +174,7 @@ export const SHOTS = {
     stampHand(ctx, t, D, tv, [410, 640], 'NO VOTE', ''); },
   // ---------- вставка через плечо Даниэлы: её кулак с латунным ключом и биркой CONTROL; на «control» кулак сжимается ----------
   '7|The founders keep control.': x => { const { ctx, t, T, cam, s } = x, tc = W_(x, 'control', s.snap ?? EV(x, 0, .78));
-    const sq = E.outBack(clamp((t - tc) / .2)) * (1 - .6 * clamp((t - tc - .4) / .4));
+    const sq = lerp(-1, 1.6, E.outBack(clamp((t - tc + .05) / .22))) - .6 * clamp((t - tc - .4) / .4);   // ревью 3 #298: до «control» пальцы разжаты (-1), на слове — сжатие
     ctx.save(); shake(ctx, cam); AN.office(ctx, { cx: 760, cy: 560, k: 3 }, t, T, { blur: 6 });
     // ревью 2 #298: крупно кулак Даниэлы (рукав её жакета) — головка ключа внутри кулака, стержень торчит над большим пальцем, бирка CONTROL на кольце;
     //   на «control» кулак сжимается (пальцы плотнее, дрожь), ключ вздрагивает
@@ -187,8 +188,8 @@ export const SHOTS = {
     NQ.stage(ctx, v, t, T, { solo, blur: 3, confetti: false, confettiBack: false });
     if (!solo) chairAt(ctx, v, CHAIR);
     person(ctx, v, t, T, onStage(C.AB, AX, { facing: 1, sp: 'AMAZON BANKER', keys: [[0, 'annoyed']], look: [.6, -.1], R: { k: 1, to: [AX + 60 + shk, YQ - 470 * FQ - shk] }, heldR: A.held(q => PB.checkbook(q, 0, 0, 1, -.2), { abs: 0, id: 'checkbook' }) }));
-    const g = person(ctx, v, t, T, onStage(C.GB, GX, { facing: 1, sp: 'GOOGLE BANKER', keys: [[0, 'neutral'], [ts, 'smirk']], look: t > ts - .1 ? [.9, -.05] : [-.5, 0], R: { k: pt, to: [GX + 252 * FQ, YQ - 585 * FQ] } }));   // рука вытянута к стулу RESERVED (локоть чуть согнут)
-    if (pt > .4 && g) A.handShape(ctx, g.hr, 12 * g.s, Math.atan2(0, 1), 'point');
+    const g = person(ctx, v, t, T, onStage(C.GB, GX, { facing: 1, sp: 'GOOGLE BANKER', keys: [[0, 'neutral'], [ts, 'smirk']], look: t > ts - .1 ? [.9, -.05] : [-.5, 0], R: { k: pt, to: [GX + 262 * FQ, YQ - 455 * FQ] } }));   // рука вытянута к стулу RESERVED (локоть чуть согнут); ревью 3 #299: ниже — на сиденье, не на микрофон
+    if (pt > .4 && g) { const Ch = toS(v, [CHAIR[0], CHAIR[1] - 300 * FQ]); A.handShape(ctx, g.hr, 12 * g.s, Math.atan2(Ch[1] - g.hr[1], Ch[0] - g.hr[0]), 'point'); }
     ctx.restore(); },
   '7|LAWYER: In the audience.': x => { const { ctx, t, T, cam, solo, s } = x, v = camView({ cx: 860, cy: 680, k: 1.75 }, cam, .3, .5), ta = W_(x, 'audience', s.snap ?? EV(x, 0, .22));   // ревью 2 #300: ближе — жест юриста читается   // ОБЩИЙ сцена: банкиры, юрист у стула RESERVED; на «audience» показывает через плечо вниз — на ряды зрителей перед сценой (затылки в кадре)
     const pt = ease(clamp((t - ta + .12) / .27)), LX = 1245;   // ревью 2 #300: юрист правее стула (перед колоколом) — рука на зал не проходит над стулом
@@ -197,8 +198,8 @@ export const SHOTS = {
     if (!solo) chairAt(ctx, v, CHAIR);
     person(ctx, v, t, T, onStage(C.AB, AX, { facing: 1, keys: [[0, 'annoyed'], [ta + .2, 'shock']], look: [.6, 0] }));
     person(ctx, v, t, T, onStage(C.GB, GX, { facing: 1, keys: [[0, 'smirk'], [ta + .2, 'shock']], look: [.6, 0] }));
-    const l = person(ctx, v, t, T, onStage(C.LW, LX, { facing: -1, sp: 'LAWYER', keys: [[0, 'stone']], look: [-.5 - .3 * pt, .2 + .7 * pt], lean: -.1 * pt, L: { k: pt, to: [LX - 215 * FQ, YQ - 340 * FQ] } }));   // ревью 2 #300: рука вытянута вниз-влево за край сцены — на ряды зала (затылки внизу), взгляд и корпус туда же
-    if (pt > .4 && l) A.handShape(ctx, l.hl, 15 * l.s, l.aL, 'point');
+    const l = person(ctx, v, t, T, onStage(C.LW, LX, { facing: -1, sp: 'LAWYER', keys: [[0, 'stone']], look: [-.5 - .3 * pt, .2 + .7 * pt], lean: -.1 * pt, L: { k: pt, to: [LX - 300 * FQ, YQ - 430 * FQ] } }));   // ревью 3 #300: рука вытянута вперёд-вниз почти прямо — к рядам зала   // ревью 2 #300: рука вытянута вниз-влево за край сцены — на ряды зала (затылки внизу), взгляд и корпус туда же
+    if (pt > .4 && l) A.handShape(ctx, l.hl, 17 * l.s, l.aL, 'point');
     if (!solo) rows(ctx, v, t);
     ctx.restore(); },
   '7|And Musk?': x => { const { ctx, t, s, d } = x, tm = EV(x, 0, .16);   // доска (та же, что в #296: нитки и обвод ~30% остаются): на «Musk» падает и прикалывается фото Маска (с лицом)
@@ -251,8 +252,10 @@ export const SHOTS = {
     if (u > 0 && u < 1) { ctx.save(); const WQ = [[1460, 60], [1920, 0], [1920, 740], [1460, 700]].map(q => toS(v, q)); ctx.beginPath(); WQ.forEach((q, i) => (i ? ctx.lineTo(...q) : ctx.moveTo(...q))); ctx.closePath(); ctx.clip();
       const F = toS(v, [lerp(1420, 1900, u), 720]), sc = .95 * v.k, sk = -.3;
       castShadow(ctx, c => person(c, { cx: W / 2, cy: H / 2, k: 1 }, t, T, { C: C.M, at: [960, 900], fs: .62, view: 'side', facing: 1, keys: [[0, 'neutral']], mouth: 'flat', sp: '', light: [-1, -.4] }),
-        [sc, 0, sk * sc, sc * 1.1, F[0] - sc * 960 - sk * sc * 900, F[1] - sc * 1.1 * 900], .9 * Math.min(1, 1.8 * Math.sin(Math.PI * u)), 4); ctx.restore(); }   // ревью 2 #341: тень контрастнее и дольше (≥1 с)
-    A.lamp(ctx, v, { P: [775, 505], r: 240, on, pool: [780, 600, 200], room: .14 });   // ревью 2 #341: гаснет одна лампа (её свет), комната почти не темнеет
+        [sc, 0, sk * 1.8 * sc, sc * 1.75, F[0] - sc * 960 - sk * 1.8 * sc * 900, F[1] - sc * 1.75 * 900], .6 * Math.min(1, 1.8 * Math.sin(Math.PI * u)), 10); ctx.restore(); }   // ревью 3 #341: тень длиннее и косая, мягче — отброшенная, не «человечек на телевизоре»   // ревью 2 #341: тень контрастнее и дольше (≥1 с)
+    A.lamp(ctx, v, { P: [775, 505], r: 240, on, pool: [780, 600, 200], room: .14 });
+    if (on < 1) { const Pl = toS(v, [775, 500]), rr = 95 * v.k; ctx.save(); ctx.globalCompositeOperation = 'multiply'; const g = ctx.createRadialGradient(Pl[0], Pl[1], 0, Pl[0], Pl[1], rr);   // ревью 3 #341: гаснет сам абажур (на плейте он светится)
+      g.addColorStop(0, `rgba(40,34,52,${(1 - on).toFixed(3)})`); g.addColorStop(.6, `rgba(70,60,80,${(.8 * (1 - on)).toFixed(3)})`); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(Pl[0] - rr, Pl[1] - rr, rr * 2, rr * 2); ctx.restore(); }   // ревью 2 #341: гаснет одна лампа (её свет), комната почти не темнеет
     ctx.restore(); },
   // ---------- L19 DealBook ----------
   '7|The night before the IPO, he explained himself on': x => { const { ctx, t, T, cam, solo, s } = x, v = camView({ cx: 960, cy: 600, k: 1.45 }, cam, .3, .4);   // ОБЩИЙ сцена DealBook: Маск в кресле напротив безымянной интервьюерши, между ними столик (на нём лупа); зал — затылки (подпись — ядро)
@@ -260,7 +263,7 @@ export const SHOTS = {
     DB.scene(ctx, v, t, T, { solo, under: c => { if (!solo) lensOnTable(c, toS(v, LENS_DB), .26 * v.k, -.6); }, over: c => { if (!solo) audience(c, v, t, 0); }, cast: [seatIV(v, { keys: [[0, 'smile']], look: [.6, 0] }),
       seatM(v, { keys: [[0, 'smug']], look: [-.6, 0] })] });
     ctx.restore(); },
-  '7|Before renting them anything, he said, he went and': x => { const { ctx, t, T, cam, solo, s } = x, v = camView(DB.views.musk, cam, .2, .5), tp = W_(x, 'people', s.snap ?? EV(x, 0, 3.6));   // КРУПНО Маск сидит в кресле (спинка за ним): рассказывает жестом; на «people» разводит руками в стороны на уровне пояса, ладони вверх
+  '7|Before renting them anything, he said, he went and': x => { const { ctx, t, T, cam, solo, s } = x, v = camView(MUSK_SEAT, cam, .2, .5), tp = W_(x, 'people', s.snap ?? EV(x, 0, 3.6));   // КРУПНО Маск сидит в кресле (спинка за ним): рассказывает жестом; на «people» разводит руками в стороны на уровне пояса, ладони вверх
     const sp = ease(clamp((t - tp + .2) / .3)) * (1 - ease(clamp((t - tp - .9) / .35))), ges = .5 + .5 * Math.sin(t * 3);
     ctx.save(); shake(ctx, cam);
     const r = DB.scene(ctx, v, t, T, { solo, blur: 3, cast: [seatM(v, { id: 'm', keys: [[0, 'smug']], look: [-.5, -.1], L: { k: Math.max(sp, .35 * ges), to: [mX - 150 * fD, mY - 150 * fD] }, R: { k: sp, to: [mX + 140 * fD, mY - 150 * fD] } })] });
@@ -282,13 +285,16 @@ export const SHOTS = {
     if (pr.k > .01) { const sh = [W + 420, H + 620], to = pr.to || P, L = 228 * 6 * .9, dx = sh[0] - to[0], dy = sh[1] - to[1], dd = Math.hypot(dx, dy), S = [to[0] + dx / dd * L, to[1] + dy / dd * L], k = pr.k;   // без двойного сглаживания (рывок 234 px/кадр)
       const up = pr.phase === 'down' ? 1 - clamp((t - tc + .12) / .12) : pr.phase === 'up' ? clamp((t - tc - .12) / .14) : pr.phase === 'press' ? 0 : 1, sc = 1 + .1 * up;
       A.insertArm(ctx, { C: C.LW, sh: S, hand: [lerp(lerp(to[0], S[0], .75), to[0], k), lerp(lerp(to[1], S[1], .75), to[1], k) - 40 * up], k: 6, cuff: '#e8e2d4', grip: 'fist', a: -2.2,
-        held: (c, Hp) => { c.save(); c.translate(Hp[0], Hp[1] + 40 * up); c.rotate(-.06); c.scale(sc, sc); c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(-270 + 16, -108 + 22, 540, 216);
+        held: (c, Hp, kk, info) => { c.save(); c.translate(Hp[0], Hp[1] + 40 * up); c.rotate(-.06); c.scale(sc, sc); c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(-270 + 16, -108 + 22, 540, 216);
           c.fillStyle = '#8a5a30'; c.strokeStyle = '#141014'; c.lineWidth = 6; c.beginPath(); c.roundRect(-270, -108, 540, 216, 18); c.fill(); c.stroke();
           c.fillStyle = 'rgba(255,220,160,.18)'; c.fillRect(-258, -96, 516, 30); c.fillStyle = '#5a3820'; c.beginPath(); c.roundRect(-70, -60, 140, 120, 30); c.fill(); c.stroke();
-          c.fillStyle = '#c0322a'; c.font = "900 30px Bahnschrift, sans-serif"; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('NOT CONFIRMED', 0, 84); c.restore(); A.track(c, 'stamp', Hp, 'held'); } }); } },
+          c.fillStyle = '#c0322a'; c.font = "900 30px Bahnschrift, sans-serif"; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('NOT CONFIRMED', 0, 84); c.restore(); A.track(c, 'stamp', Hp, 'held');
+          // ревью 3 #312: предплечье поверх корпуса штампа (вид сверху: рука лежит на штампе и держит ручку), а не торчит из-под него «ручкой»
+          if (info && info.e) { c.save(); c.lineCap = 'round'; c.strokeStyle = '#1b151a'; c.lineWidth = C.LW.spec.limbW * 6; c.beginPath(); c.moveTo(Hp[0], Hp[1]); c.lineTo(lerp(Hp[0], info.e[0], .9), lerp(Hp[1], info.e[1], .9)); c.stroke();
+            c.strokeStyle = '#e8e2d4'; c.lineWidth = C.LW.spec.limbW * 6 * 1.25; c.lineCap = 'butt'; c.beginPath(); c.moveTo(lerp(Hp[0], info.e[0], .2), lerp(Hp[1], info.e[1], .2)); c.lineTo(lerp(Hp[0], info.e[0], .28), lerp(Hp[1], info.e[1], .28)); c.stroke(); c.restore(); } } }); } },
   '7|INTERVIEWER: And if they turn evil?': x => { const { ctx, t, T, cam, solo, s, d } = x, tw = s.whip?.t ?? d * .42, te = W_(x, 'evil', EV(x, 1, .5)), tb = W_(x, 'back', d * .78), wu = whipU(t, tw);   // СРЕДНИЙ интервьюер в кресле: на «evil» наклоняется вперёд -> вип-пан на MUSK: на «back» — рука вперёд, кулак сжимается, тянет к себе («забираю»)
     const lean = E.outBack(clamp((t - te + .1) / .3)), g1 = ease(clamp((t - tb + .45) / .25)), g2 = ease(clamp((t - tb - .05) / .35));
-    const v = lerpView(camView(DB.views.interv, { ...cam, dx: 0 }, .15, .3), camView(DB.views.musk, { ...cam, dx: 0 }, .15, .3), clamp(wu));
+    const v = lerpView(camView(DB.views.interv, { ...cam, dx: 0 }, .15, .3), camView(MUSK_SEAT, { ...cam, dx: 0 }, .15, .3), clamp(wu));
     // ревью 2 #313: ближняя к интервьюеру рука (левая на экране), локоть согнут: вперёд к ней -> кулак -> к себе (к груди), поперёк тела не идёт
     const out = [mX - 220 * fD, mY - 235 * fD], back = [mX - 62 * fD, mY - 175 * fD], hand = g2 > 0 ? [lerp(out[0], back[0], g2), lerp(out[1], back[1], g2)] : out;
     ctx.save(); shake(ctx, cam);
@@ -355,7 +361,7 @@ export const SHOTS = {
     const front = { ...base, view: tv.view, facing: tv.facing, turn: tv.turn, heldR: A.held(PROP_PHONE(tickerSmall), { abs: -Math.PI / 2 + .2, id: 'phone' }) }, back = { ...base, view: 'back', facing: -1, hideArm: 'R', heldR: null };
     ctx.save(); shake(ctx, cam);
     AL.scene(ctx, v, t, T, { solo, blur: 3, under: c => { if (!solo) reflectFront(c, v, t, T, altO({ at: RA, fs: fR, view: 'front', facing: 1, keys: [[0, 'neutral']], mouth: 'flat', look: [0, .3], shadow: false, R: { k: 1, to: [RA[0] - 30, RA[1] - 470 * fR] }, heldR: A.held(PROP_PHONE(tickerSmall), { abs: -Math.PI / 2 + .2, id: 'phoneR' }) }), rk * .8); } });
-    if (u <= 0) person(ctx, v, t, T, front); else if (u >= 1) person(ctx, v, t, T, back); else { blendDraw(ctx, c => person(c, v, t, T, front), 1); blendDraw(ctx, c => person(c, v, t, T, back), u); }
+    person(ctx, v, t, T, u < .5 ? front : back);   // ревью 3 #324: профиль -> спина без двойной экспозиции (на середине бывшего растворения)
     ctx.restore(); },
   // ---------- сплит: слева Маск со связкой ключей, справа Дарио с чеком; на «trade» ключи и чек перелетают из окна в окно (обмен) ----------
   "7|So that's the trade.": x => { const { ctx, t, T, cam, s, d } = x, tt = EV(x, 2, W_(x, 'trade', d * .4)), u = ease(clamp((t - tt + .1) / .45));
@@ -401,14 +407,15 @@ export const SHOTS = {
     const va = camView({ cx: AX - 20, cy: 560, k: 3.0 }, { ...cam, dx: 0 }, .15, .3), vb = camView({ cx: GX + 30, cy: 560, k: 3.0 }, { ...cam, dx: 0 }, .15, .3), v = lerpView(va, vb, clamp(wu));
     ctx.save(); shake(ctx, { ...cam, sh: softSh(x) });   // толчок после вип-пана — плавный (qa.py glitch F27604)
     NQ.stage(ctx, v, t, T, { solo, blur: 3, confetti: false, confettiBack: false });
-    person(ctx, v, t, T, onStage(C.AB, AX, { facing: 1, sp: 'AMAZON BANKER', keys: [[0, 'question']], look: [.3, .7], R: pk.k > 0 || pk.inHand ? { k: pk.k, to: pk.to } : { k: 0 }, heldR: pk.inHand ? A.held(q => { const u = clamp((t - tm + .2) / .3); q.save(); if (u < 1) { q.beginPath(); q.rect(-400, -400 + 0, 800, 400 + 190 * u + 10); q.clip(); } PB.calculator(q, 0, 196, 1, 0, t > tm + .25 ? '9E+11' : ''); q.restore(); }, { abs: 0, id: 'calc' }) : null }));   // ревью 2 #333: кисть держит калькулятор за верхний край, он выходит из-за борта пиджака вниз (не поверх лица)
+    person(ctx, v, t, T, onStage(C.AB, AX, { facing: 1, sp: 'AMAZON BANKER', keys: [[0, 'question']], look: [.3, .7], R: pk.k > 0 || pk.inHand ? { k: pk.k, to: pk.to } : { k: 0 }, heldR: pk.inHand ? A.held(q => { const u = clamp((t - tm + .2) / .3); q.save(); if (u < 1) { q.beginPath(); q.rect(-400, -400 + 0, 800, 400 + 190 * u + 10); q.clip(); } PB.calculator(q, 0, 196, 1, 0, t > tm + .25 ? '900.9B' : ''); q.restore(); }, { abs: 0, id: 'calc' }) : null }));   // ревью 2 #333: кисть держит калькулятор за верхний край, он выходит из-за борта пиджака вниз (не поверх лица)
     person(ctx, v, t, T, onStage(C.GB, GX, { facing: -1, sp: 'GOOGLE BANKER', keys: [[0, 'neutral'], [tu, 'smug']], look: [-.6, 0] }));
     ctx.restore(); },
   '7|MUSK: Gentlemen.': x => { const { ctx, t, T, cam, solo, s, d } = x, tl = W_(x, 'line', s.snap ?? EV(x, 1, 1.28)), v = camView({ cx: 800, cy: 580, k: 1.8 }, cam, .2, .45);   // КРУПНО: Маск входит шагами с правого края (правее трибуны); на «line» банкиры шагами встают друг за другом лицом к нему (в профиль)
     const wm = A.walk(t, { C: C.M, path: [[1420, YQ], [1110, YQ]], t0: 0, t1: .75, fs: FQ, view: 'side', facing: -1 });
     const tvm = A.turn(t, .75, { view: 'side', facing: -1 }, { view: 'threeQuarter', facing: -1 });
     // ревью 2 #334: очередь — Google встаёт первой в профиль лицом к Маску, Amazon шагами подходит вплотную за её спину (частично перекрыт)
-    const wg = A.walk(t, { C: C.GB, path: [[GX, YQ], [690, YQ]], t0: tl - .1, t1: tl + .2, fs: FQ, view: 'side', facing: 1 }), wa = A.walk(t, { C: C.AB, path: [[AX, YQ], [612, YQ]], t0: tl - .05, t1: tl + .55, fs: FQ, view: 'side', facing: 1 });
+    const wg = A.walk(t, { C: C.GB, path: [[GX, YQ], [690, YQ]], t0: tl - .1, t1: tl + .2, fs: FQ, view: 'side', facing: 1 }), wa = A.walk(t, { C: C.AB, path: [[AX, YQ], [575, YQ]],   // ревью 3 #334: дальше за её спиной — тела не сливаются
+      t0: tl - .05, t1: tl + .55, fs: FQ, view: 'side', facing: 1 });
     const tg = A.turn(t, tl - .25, { view: 'threeQuarter', facing: -1 }, { view: 'side', facing: 1 }), ta = A.turn(t, tl - .1, { view: 'threeQuarter', facing: 1 }, { view: 'side', facing: 1 });
     ctx.save(); shake(ctx, cam);
     NQ.stage(ctx, v, t, T, { solo, blur: 3, confetti: false, confettiBack: false });
@@ -556,12 +563,14 @@ function fistKey(ctx, C, sc, sq, sw) { const [x, y] = C, ink = '#141014', k = sc
   ctx.strokeStyle = '#c8c8d0'; ctx.lineWidth = 7 * k; ctx.beginPath(); ctx.arc(x + 40 * k, y + 108 * k, 26 * k, 0, 7); ctx.stroke();                         // кольцо под кулаком
   controlTag(ctx, x + 40 * k, y + 128 * k, 2.6 * k, sw);
   ctx.fillStyle = ink; ctx.beginPath(); ctx.ellipse(x - 30 * k, y + 20 * k, 128 * k, 112 * k, -.3, 0, 7); ctx.fill();                                        // ладонь
-  for (let i = 0; i < 4; i++) { const fy = y - 66 * k + i * 46 * k * (1 - .08 * sq), fx = x + (58 - 8 * sq - Math.abs(i - 1.5) * 6) * k;                         // пальцы, обхватившие головку
+  for (let i = 0; i < 4; i++) { const fy = y - 66 * k + i * 46 * k * (1 - .1 * sq), fx = x + (58 - 22 * sq - Math.abs(i - 1.5) * 6) * k;   // ревью 3 #298: ход пальцев заметнее                         // пальцы, обхватившие головку
     ctx.beginPath(); ctx.ellipse(fx, fy, 66 * k, 27 * k, .08, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(255,214,150,.4)'; ctx.lineWidth = 5 * k; ctx.beginPath(); ctx.ellipse(fx, fy, 56 * k, 18 * k, .08, 3.5, 4.9); ctx.stroke();
     ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.lineWidth = 3 * k; ctx.beginPath(); ctx.moveTo(fx + 30 * k, fy - 12 * k); ctx.lineTo(fx + 44 * k, fy + 12 * k); ctx.stroke(); }
-  ctx.strokeStyle = ink; ctx.lineWidth = 52 * k; ctx.beginPath(); ctx.moveTo(x - 120 * k, y - 10 * k); ctx.quadraticCurveTo(x - 40 * k, y - 100 * k, x + 50 * k - 6 * sq * k, y - 92 * k); ctx.stroke();   // большой палец поверх
+  ctx.strokeStyle = ink; ctx.lineWidth = 52 * k; ctx.beginPath(); ctx.moveTo(x - 120 * k, y - 10 * k); ctx.quadraticCurveTo(x - 40 * k, y - 100 * k, x + 50 * k - 16 * sq * k, y - 92 * k); ctx.stroke();   // большой палец поверх
   ctx.strokeStyle = 'rgba(255,214,150,.4)'; ctx.lineWidth = 6 * k; ctx.beginPath(); ctx.moveTo(x - 110 * k, y - 30 * k); ctx.quadraticCurveTo(x - 40 * k, y - 112 * k, x + 40 * k, y - 106 * k); ctx.stroke();
   ctx.restore(); A.track(ctx, 'key', C, 'held'); }
+// снимок Дарио и Даниэлы (#293): рисуется один раз в буфер (x2) — статичен
+let P293 = null; function photo293(w, h) { if (P293) return P293; const c = document.createElement('canvas'); c.width = w * 2; c.height = h * 2; const q = c.getContext('2d'); q.scale(2, 2); q.beginPath(); q.rect(0, 0, w, h); q.clip(); PB.boardPhoto({ kind: 'photo', who: 'amodeis' }).draw(q, w, h); return (P293 = c); }
 // рисунок через буфер с прозрачностью (растворение вида героя, #324)
 let rX = null;
 function blendDraw(ctx, fn, a) { if (a <= .01) return; if (!rX) { rX = document.createElement('canvas'); rX.width = W; rX.height = H; } const x = rX.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H);

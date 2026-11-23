@@ -24,6 +24,13 @@
   `node engine/tools/build.mjs production/L002/film/entries/ch5_7 && node production/L002/film/final.mjs --ch 5,6,7 --entry ch5_7 --name ch5_7 --full-chapter --jobs 1`
 - Память машины: два final.mjs одновременно не тянет (OOM 2 раза) — главы рендерить строго по одной.
 
+## Возобновление 2026-11-23
+- ch5_7 готов и чист: 14066 кадров, выбитых 0, мерцания нет (#340 «~» — глазом).
+- act_scan прогнан (87 действий); сверка с cues.json (скрипт: действие → звук в плане в окне t0−0.2…t1+0.35, время cues абсолютное,
+  вычитать `shots[].start`): не хватало 1 — #251 три закладки SIGN HERE, звук был только на первую; исправлено в `sound/manual/ch04-07.mjs`.
+- Запущено: do_chapter ×4 → assemble_full → master_full → full_check (логи `sound/out/do_*.log`, `master_full.log`).
+- Запущено ревью раунд 3 (3 независимых проверяющих по готовым mp4): `film/REVIEW_3_ch0-3.md`, `REVIEW_3_ch4-5.md`, `REVIEW_3_ch6-8.md`.
+
 ## Что дальше (по порядку)
 1. Убедиться, что ch5_7 готов и чист.
 2. Звук: `sound/tools/act_scan.mjs` (сверка разметки с действиями в кадре), затем `do_chapter.py` для 4 глав,

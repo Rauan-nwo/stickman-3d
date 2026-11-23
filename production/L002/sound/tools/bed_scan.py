@@ -13,6 +13,7 @@ def load(p, sr=48000):
 
 def bands(x, sr=48000):
     n = 8192; hop = n // 2; w = np.hanning(n); P = []
+    if len(x) < n: x = np.r_[x, np.zeros(n - len(x) + 1)]   # короткий щелчок (< 0.17 с): дополнить тишиной до окна
     for i in range(0, max(1, len(x) - n), hop * 4):
         P.append(np.abs(np.fft.rfft(x[i:i + n] * w)) ** 2)
     P = np.array(P) if P else np.abs(np.fft.rfft(np.r_[x, np.zeros(n)][:n] * w))[None] ** 2

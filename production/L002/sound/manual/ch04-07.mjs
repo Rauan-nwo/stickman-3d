@@ -46,7 +46,8 @@ export const PART = [
   // #251 закладки: press t0 = каждое «here» (до випа видна только первая); подпись Маска: writeHand t0 = 4-е «here», .45 с
   { m: K('6|LAWYER: And here. And here.'), f: (s, h) => { const ws = WS(s, h, /^here[.,?!]*$/i), tw = s.whip?.t ?? .75, tab = ws[0] ?? .1, tSig = ws[3] ?? s.dur * .82;
     return { replace: ['foley', 'shake', 'props'], drop: ['extra'], cues: [
-      ...(tab < tw - .1 ? [F(tab, 'tag.slap', 'юрист прижимает закладку SIGN HERE к краю листа', { gain: -2 })] : []),
+      // три закладки — на каждое «here» юриста (как tabT в film/shots/ch06.js), act_scan: press ×3
+      ...[0, 1, 2].map(i => F(ws[i] ?? tab + i * .3, 'tag.slap', `юрист прижимает закладку SIGN HERE №${i + 1} к краю листа`, { gain: -2 - i })),
       F(tSig, 'marker.write', 'размашистая подпись Маска ручкой', { align: 'span', dur: .45 }),
     ] }; } },
   // #253 press t0 = tc («Claude»), hold .12
@@ -72,7 +73,7 @@ export const PART = [
       F(tn, 'cloth.rustle', 'Маск и Дарио кивают', { gain: -10 }),
       F(tso - .55, 'paper.crumple', 'Маск комкает записку SORRY', { align: 'span', dur: .3, gain: -2 }),
       F(tso - .12, 'paper.flap', 'бросок комка', { gain: -10 }),
-      F(tso - .12 + .38, 'paper.place', 'комок падает в корзину', { gain: -5 }),
+      F(tso + .38, 'paper.place', 'комок падает в корзину (FIX_3: tso+.38)', { gain: -5 }),
     ] }; } },
   // #258 pick t0 tm − .3 (календарь из папки, поднят к tm + .05); щелчок пальцами: snapLines с tt («time»)
   { m: K('6|ACCOUNTANT: They pay monthly?'), f: (s, h) => { const tm = h.W('monthly', h.EV(0, .42)), tt = h.W('time', s.dur * .8);
@@ -111,8 +112,8 @@ export const PART = [
     return { drop: ['marker.hl'], cues: [F(hl, 'marker.hl', 'маркер в руке ведёт подсветку по трём строкам (шаг .3, по .38)', { align: 'span', dur: Math.min(.98, s.dur - hl - .05), gain: -2 })] }; } },
   // #267 палец печатает до tw («wrote»), на tw — «Post», экран вспыхивает
   { m: K('6|Then in July, the man who had called their AI evil'), f: (s, h) => { const tw = h.W('wrote', s.snap ?? h.EV(1, 3.06));
-    return { replace: ['foley', 'shake'], cues: [F(.6, 'typing.phone', 'большой палец печатает пост', { align: 'span', dur: Math.max(.3, tw - .65), gain: -10 }),
-      F(tw, 'ui.click', 'Маск жмёт «Post»'), F(tw + .02, 'msg.send', 'пост отправлен — экран вспыхивает', { gain: -2 })] }; } },
+    return { replace: ['foley', 'shake'], cues: [F(.25, 'typing.phone', 'указательный палец печатает по экрану (FIX_3: .25…tw−.3)', { align: 'span', dur: Math.max(.3, tw - .55), gain: -10 }),
+      F(tw - .3, 'cloth.rustle', 'палец переходит на кнопку Post', { gain: -14 }), F(tw, 'ui.click', 'Маск жмёт «Post»'), F(tw + .25, 'cloth.rustle', 'кисть уходит', { gain: -14 }), F(tw + .02, 'msg.send', 'пост отправлен — экран вспыхивает', { gain: -2 })] }; } },
   // #270 toss t0 tr + .05, dur .32 → планшет на полу (отскок .08·20 — незаметный)
   { m: K('6|AIDE: Sir, you were wrong?'), f: (s, h) => { const tr = h.W('wrong', h.EV(0, 1.38));
     return { replace: ['foley', 'shake'], cues: [F(tr + .05, 'cloth.rustle', 'помощница вздрагивает и выпускает планшет', { gain: -8 }),
@@ -138,7 +139,7 @@ export const PART = [
   // #277 farDark(clamp((t − tg)/.9)): ряды вдали загораются волной от ближних к дальним
   { m: K('6|The deal kept growing.'), f: (s, h) => { const tg = h.W('growing', s.snap ?? h.EV(0, .64));
     return { replace: ['foley', 'shake'], cues: [F(tg, 'rack.on', 'вдали загораются новые ряды стоек', { gain: -2 }),
-      ...[.12, .3, .5, .75].map((x, i) => F(tg + x, 'switch.click', `огни рядов дальше (${i + 1}/4)`, { gain: -7 - 2 * i, pan: i % 2 ? .2 : -.2 }))] }; } },
+      ...[0, 1, 2, 3, 4, 5, 6, 7].map(i => F(tg - .05 + i * .1, 'switch.click', `ряд ${i + 1}/8 загорается (FIX_3: 8 рядов по .1 с)`, { gain: -6 - 1.5 * i, pan: i % 2 ? .2 : -.2 }))] }; } },
   // #278 coverFlip: рука щипком берёт угол (tp − .1), обложка листается .5 с
   { m: K('6|By the time Anthropic filed to go public, it said'), f: (s, h) => { const tp = h.EV(0, s.dur * .45);
     return { replace: ['foley', 'shake', 'props'], cues: [F(tp - .12, 'paper.handle', 'рука берёт обложку FORM S-1 за угол', { gain: -8 }), F(tp - .1, 'page.turn', 'обложка листается к разделу COMPUTE')] }; } },
@@ -196,13 +197,13 @@ export const PART = [
     return { replace: ['props', 'foley', 'shake'], cues: [F(ta - .02, 'paper.place', 'конверт ANTHROPIC SHARES ложится на стол')] }; } },
   // #168 docShot: штамп SOLD — 2024 бьёт в max(.75, t4) (документ ядра: удар в stampAt); ~$1.3 BILLION вырастает с tb − .05 за .25 (подсветки маркером нет)
   { m: K('4|In 2024, it went for'), f: (s, h) => { const ts = Math.max(.75, h.W('2024', .12)), tb = h.W('billion', 3.02);
-    return { replace: ['props', 'foley', 'shake'], drop: ['marker.hl', 'type.run'], cues: [F(ts, 'stamp', 'штамп SOLD — 2024 на описи'), F(tb + .2, 'hit.number', 'вырастает ~$1.3 BILLION', { gain: -3 })] }; } },
+    return { replace: ['props', 'foley', 'shake'], drop: ['marker.hl', 'type.run'], cues: [F(ts - .4, 'cloth.rustle', 'рука со штампом входит (FIX_3)', { gain: -12 }), F(ts, 'stamp', 'штамп SOLD — 2024 на описи'), F(ts + .14, 'cloth.rustle', 'рука уходит', { gain: -14 }), F(tb + .2, 'hit.number', 'вырастает ~$1.3 BILLION', { gain: -3 })] }; } },
   // #169 покупатель листает папку: страница (1.6·t) mod 1 — до t3; юрист протягивает конверт (tl − .25, .35)
   { m: K('4|BUYER: One point three?'), f: (s, h) => { const tw = s.whip?.t ?? 1.29, tl = h.W('leave', tw + .6);
     return { replace: ['foley', 'shake'], cues: [F(.02, 'page.turn', 'покупатель листает папку', { gain: -8 }), F(tl - .25, 'paper.slide', 'юрист протягивает конверт', { gain: -5 })] }; } },
   // #170 юрист показывает на скамью (tp − .25 … tp + .05)
   { m: K('4|BUYER: Will he mind?'), f: (s, h) => { const tp = h.W('prison', h.EV(0, 1.47));
-    return { replace: ['foley', 'shake'], cues: [F(tp - .25, 'cloth.rustle', 'юрист показывает на пустую скамью подсудимых', { gain: -8 })] }; } },
+    return { replace: ['foley', 'shake'], cues: [F(tp - .25, 'cloth.rustle', 'юрист показывает на пустую скамью подсудимых', { gain: -8 }), F(tp + .15, 'cloth.rustle', 'юрист кивает (1)', { gain: -14 }), F(tp + .5, 'cloth.rustle', 'юрист кивает (2)', { gain: -15 })] }; } },
   // #172 видеостена: ANT загорается с td за .25
   { m: K('4|So what are those same shares'), f: (s, h) => { const td = h.W('today', s.snap ?? 1.56);
     return { replace: ['props', 'foley'], cues: [F(td, 'screens.on', 'на видеостене загорается ANT', { gain: -3 })] }; } },
@@ -216,7 +217,7 @@ export const PART = [
       F(tw + .3, 'ticker.jump', 'цифра на ТВ снова прыгает вверх', { gain: -2 })] }; } },
   // #177 docShot: штамп AFFIRMED в max(.75, tu); JUNE 2026 пишется на полях с того же + .15 (.5 с)
   { m: K('4|An appeals court upheld'), f: (s, h) => { const ts = Math.max(.75, h.W('upheld', .78));
-    return { replace: ['props', 'foley', 'shake'], cues: [F(ts, 'stamp', 'штамп AFFIRMED на решении'), F(ts + .15, 'marker.write', 'на полях от руки JUNE 2026', { align: 'span', dur: .5, gain: -8 })] }; } },
+    return { replace: ['props', 'foley', 'shake'], cues: [F(ts - .4, 'cloth.rustle', 'рука со штампом входит (FIX_3)', { gain: -12 }), F(ts, 'stamp', 'штамп AFFIRMED на решении'), F(ts + .14, 'cloth.rustle', 'рука уходит', { gain: -14 }), F(ts + .15, 'marker.write', 'на полях от руки JUNE 2026', { align: 'span', dur: .5, gain: -8 })] }; } },
   // #178 pen t0 .15, dur max(.6, tp − .1) — ручка ведёт строку; шапка REQUEST FOR PARDON проступает с tp − .1
   { m: K('4|He has asked for a presidential pardon'), f: (s, h) => { const tp = h.W('pardon', s.snap ?? 1.22);
     return { replace: ['props', 'foley', 'shake'], cues: [F(.05, 'tv.hum', 'гудит ТВ', { align: 'span', dur: s.dur - .05, gain: -8 }),
@@ -265,7 +266,7 @@ PART.push(
     return { replace: ['props', 'foley'], cues: [F(tv, 'stamp', 'рука бьёт штампом NO VOTE по сертификату')] }; } },
   // #298 кулак сжимается на «control» (outBack .2), бирка качается
   { m: K('7|The founders keep control.'), f: (s, h) => { const tc = h.W('control', s.snap ?? h.EV(0, .78));
-    return { replace: ['props', 'foley'], cues: [F(tc, 'key.jingle', 'кулак Даниэлы сжимает ключ с биркой CONTROL', { gain: -2 })] }; } },
+    return { replace: ['props', 'foley'], cues: [F(tc - .05, 'key.jingle', 'кулак Даниэлы сжимает ключ с биркой CONTROL (FIX_3: tc−.05)', { gain: -2 })] }; } },
   // #299 чековая книжка трясётся с tb («billions», e^−3t); GOOGLE BANKER показывает на стул (ts − .1, .3)
   { m: K('7|AMAZON BANKER: We paid billions.'), f: (s, h) => { const tb = h.W('billions', h.EV(1, .34)), ts = h.W('seat', s.dur * .8);
     return { replace: ['foley', 'shake'], cues: [F(tb, 'paper.flap', 'банкир трясёт чековой книжкой', { gain: -3 }), F(ts - .1, 'cloth.rustle', 'банкир показывает на стул RESERVED', { gain: -8 })] }; } },
@@ -430,7 +431,7 @@ PART.push(
     return { replace: ['foley', 'shake'], cues: [F(th, 'stack.drop', 'толстая стопка счетов шлёпается на стол'), F(th + .05, 'chair.creak', 'бухгалтер отшатывается', { gain: -10 })] }; } },
   // #213 копилка опрокидывается на бок с ti (outBack .35)
   { m: K('5|So how much was Grok actually bringing in?'), f: (s, h) => { const ti = h.W('in', s.snap ?? h.EV(0, 1.84));
-    return { replace: ['foley', 'shake'], drop: ['extra'], cues: [F(ti + .3, 'box.tap', 'пустая копилка падает на бок', { gain: -2 })] }; } },
+    return { replace: ['foley', 'shake'], drop: ['extra'], cues: [F(ti, 'cloth.slide', 'копилка переворачивается (FIX_3: .3 с)', { gain: -10 }), F(ti + .3, 'box.tap', 'пустая копилка стукается о стол', { gain: -2 }), F(ti + .45, 'box.tap', 'отскок копилки', { gain: -10 })] }; } },
   // #216 очки съезжают на «bad» (outBack .25), капля пота; Маск отмахивается с te − .3
   { m: K('5|GROK: Is that bad?'), f: (s, h) => { const tb = h.W('bad', h.EV(1, .32)), te = h.W('early', s.dur * .75);
     return { replace: ['foley', 'shake'], cues: [F(tb, 'glasses.tick', 'очки Grok съезжают вниз'), F(tb + .2, 'drip', 'капля пота у кубика', { gain: -10 }), F(te - .3, 'cloth.rustle', 'Маск отмахивается рукой', { gain: -6 })] }; } },
@@ -456,7 +457,7 @@ PART.push(
     return { replace: ['foley', 'shake'], cues: [F(tb, 'steam.puff', 'из сопла модели ракеты тонкая струйка дыма', { gain: -8 })] }; } },
   // #227 пальцы печатают до tr («remarkable»), затем замирают
   { m: K('5|And this month, Musk admitted something remarkable.'), f: (s, h) => { const tr = h.W('remarkable', s.snap ?? h.EV(0, 1.82));
-    return { replace: ['foley', 'shake'], drop: ['extra'], cues: [F(.05, 'typing.phone', 'Маск печатает большими пальцами', { align: 'span', dur: tr - .1, gain: -8 })] }; } },
+    return { replace: ['foley', 'shake'], drop: ['extra'], cues: [F(.05, 'typing.phone', 'тапы по экрану попеременно двумя руками (~6/с)', { align: 'span', dur: tr - .1, gain: -6 })] }; } },
   // #232 бирка PROPERTY OF GROK раскачивается с tg
   { m: K('5|Built for Grok.'), f: (s, h) => { const tg = h.W('Grok', s.snap ?? h.EV(0, .52));
     return { replace: ['props', 'foley'], cues: [F(tg, 'tag.flip', 'бирка PROPERTY OF GROK раскачивается на ручке', { gain: -4 })] }; } },

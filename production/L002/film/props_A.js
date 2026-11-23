@@ -18,7 +18,12 @@ export function box(ctx, x, y, w, o = {}) {
   ctx.beginPath(); ctx.rect(-w / 2, -h, w, h); ctx.fillStyle = lg(ctx, 0, -h, 0, 0, [[0, '#d8aa6a'], [1, '#b8884a']]); ctx.fill(); ctx.stroke();
   if (open > .01) for (const sd of [-1, 1]) { const fx = sd * w / 2, a = (1 - open) * 1.5; ctx.save(); ctx.translate(fx * .98, -h); ctx.rotate(sd * (-.35 - a * 0) * open);
     ctx.beginPath(); ctx.rect(sd > 0 ? 0 : -w * .32, -h * .34 * open, w * .32, h * .34 * open); ctx.fillStyle = '#c8985a'; ctx.fill(); ctx.stroke(); ctx.restore(); }
-  if (o.stuff) { ctx.fillStyle = '#efe9dc'; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.arc(-w * .3 + i * w * .12, -h - d * .2, w * .06, 0, TAU); ctx.fill(); } }
+  if (o.stuff === 'items') {   // ревью 3 (новая опция): узнаваемые вещи торчат из проёма — книги, рамка с фото, кружка (вместо ряда шаров)
+    const y0 = -h - d * .15; ctx.lineWidth = w * .01; ctx.strokeStyle = INK;
+    [['#7a2a2a', -.34, .26], ['#2a4a7a', -.27, .3], ['#3a6a3a', -.2, .24]].forEach(([c, x, hh]) => { ctx.fillStyle = c; ctx.beginPath(); ctx.rect(w * x, y0 - w * hh * .5, w * .065, w * hh * .5 + d * .2); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#e8dcc0'; ctx.fillRect(w * x + w * .01, y0 - w * hh * .5 + w * .03, w * .045, w * .012); });
+    ctx.save(); ctx.translate(w * .02, y0); ctx.rotate(-.12); ctx.fillStyle = '#6a4a2a'; ctx.beginPath(); ctx.rect(-w * .1, -w * .2, w * .2, w * .2 + d * .2); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#9ab8d8'; ctx.fillRect(-w * .075, -w * .175, w * .15, w * .12); ctx.fillStyle = '#f2e6d0'; ctx.beginPath(); ctx.arc(0, -w * .13, w * .025, 0, TAU); ctx.fill(); ctx.restore();
+    ctx.fillStyle = '#c8d4e8'; ctx.beginPath(); ctx.rect(w * .2, y0 - w * .13, w * .1, w * .13 + d * .2); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(w * .315, y0 - w * .07, w * .03, -Math.PI / 2, Math.PI / 2); ctx.lineWidth = w * .014; ctx.stroke(); }
+  else if (o.stuff) { ctx.fillStyle = '#efe9dc'; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.arc(-w * .3 + i * w * .12, -h - d * .2, w * .06, 0, TAU); ctx.fill(); } }
   if (tape > 0) { ctx.fillStyle = 'rgba(214,190,130,.95)'; ctx.fillRect(-w * .06, -h - d * .7, w * .12, (h * .5 + d) * clamp(tape)); ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = 1.5; ctx.strokeRect(-w * .06, -h - d * .7, w * .12, (h * .5 + d) * clamp(tape)); }
   if (o.label) txt(ctx, o.label, 0, -h * .45, w * .13, '#2a1c10', { font: "'Segoe Print', 'Comic Sans MS', cursive", wt: 700, max: w * .85 });
   ctx.restore();
@@ -345,6 +350,9 @@ export function docShot(ctx, t, o = {}) { const size = o.size || 44, lh = size *
   ctx.save(); ctx.translate(cx, cy); ctx.scale(push, push); ctx.translate(-cx, -cy);
   TPLx.document(ctx, t, { dur: 1e6, slideIn: settle, page: pk, redact: 'faint', size, head, org: o.org || '', title: o.title || '', lines: o.lines || [], highlight: hl ? [hl.line] : [], hlAt: hl ? hl.at : 99, hlStep: .2,
     stamp: o.stamp || null, stampAt: o.stampAt ?? 99, stampX: o.stampX, stampY: o.stampY, stampScale: o.stampScale });
+  // ревью 3 (#168/#177, опция stampArm): штамп в кисти — рука от правого нижнего края приносит штамп, бьёт ровно в stampAt (оттиск шаблона появляется в момент касания), уносит
+  if (o.stampArm && o.stamp) { const P = S((o.stampX ?? .5) * pw, (o.stampY ?? .5) * ph), k = 5, pr = ACTx.press(t, { t0: o.stampAt, at: P, from: [Wx + 220, Hx + 300], to: [Wx + 260, Hx + 320], fs: k, tip: [0, 31], hold: .14, come: .4, away: .45, lift: 90 });
+    if (pr.k > .01 && pr.to && t > o.stampAt - .55 && t < o.stampAt + .8) ACTx.insertArm(ctx, { sh: [Wx - 100, Hx + 150], hand: pr.to, k, held: ACTx.held(ACTx.PROP.stamp(), { abs: Math.PI / 2, id: 'stamp' }) }); }
   // пометка на полях (ревью 2, #166): пишет РУЧКА в кисти — буквы только из-под кончика, строка за строкой, дописана целиком; рука с локтем от правого нижнего края
   if (o.margin) { const m = o.margin, lines = m.text.split('\n'), fz = 40, dur = m.dur ?? .8; ctx.save(); ctx.font = `700 ${fz}px 'Segoe Print', cursive`;
     const wd = lines.map(l => ctx.measureText(l).width), tot = wd.reduce((a2, b2) => a2 + b2, 0), mw = Math.max(...wd), x0 = pw - 34 - mw, y0 = m.y ?? 600, gap = 50;
@@ -375,7 +383,7 @@ const E2 = x => 1 - Math.pow(1 - x, 3);
 export function phoneShot(ctx, t, o = {}) { const k = 8.6, sway = Math.sin(t * 1.3) * 6, pw = 370, ph = 760, cx = Wx / 2 + sway, cy = Hx * .48, x0 = cx - pw / 2, y0 = cy - ph / 2, INKx = '#141014';
   if (!o.noBg) { const g = ctx.createRadialGradient(Wx * .5, Hx * .45, 50, Wx * .5, Hx * .5, Wx * .7); g.addColorStop(0, o.bg || '#2a2f3c'); g.addColorStop(1, '#0a0b10'); ctx.fillStyle = g; ctx.fillRect(0, 0, Wx, Hx); }   // noBg — фон рисует постановка (вставка в локации)
   const HP = [cx + 10, y0 + ph * .72];
-  const r = ACTx.insertArm(ctx, { sh: [cx + 330, Hx + 640], hand: HP, k, grip: 'fist', cuff: o.cuff });                 // кисть за телефоном (корпус перекроет ладонь)
+  const r = ACTx.insertArm(ctx, { sh: o.armSh ? [cx + o.armSh[0], Hx + o.armSh[1]] : [cx + 330, Hx + 640], hand: HP, k, grip: 'fist', cuff: o.cuff });   // armSh (новая опция): плечо относительно (центр телефона, низ кадра)                 // кисть за телефоном (корпус перекроет ладонь)
   ctx.save(); ctx.lineJoin = 'round'; ctx.beginPath(); ctx.roundRect(x0, y0, pw, ph, 38); ctx.fillStyle = '#16161c'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INKx; ctx.stroke();
   const sx = x0 + 14, sy = y0 + 46, sw = pw - 28, sh = ph - 92; ctx.save(); ctx.beginPath(); ctx.roundRect(sx, sy, sw, sh, 14); ctx.clip(); ctx.translate(sx, sy);
   if (o.screen) o.screen(ctx, sw, sh); else { ctx.fillStyle = '#3a5a8a'; ctx.fillRect(0, 0, sw, sh); } ctx.restore();
@@ -385,7 +393,7 @@ export function phoneShot(ctx, t, o = {}) { const k = 8.6, sway = Math.sin(t * 1
   ctx.beginPath(); ctx.ellipse(x0 + 4, y0 + ph * .66, 26, 66, .25, 0, Math.PI * 2); ctx.fill(); ctx.restore();
   ACTx.track(ctx, 'phone', [cx, cy], 'held');
   if (o.press) { const p = o.press, X = sx + sw * p.u, Y = sy + sh * p.v, tap = ACTx.hand(t, [[p.at - .45, [Wx + 300, Y + 360]], [p.at - .06, [X + 100, Y + 40]], [p.at, [X + 70, Y + 80]], [p.at + .12, [X + 70, Y + 80]], [p.at + .4, [X + 140, Y + 30]], [p.at + .9, [Wx + 320, Y + 360]]]);   // кончик пальца (2.1 r от кисти по a) — на кнопке
-    if (t > p.at - .45 && t < p.at + .9) ACTx.insertArm(ctx, { sh: [Wx + 40, Hx + 220], hand: tap.to, k: k * .6, grip: 'point', a: -2.3 }); }
+    if (t > p.at - .45 && t < p.at + .9) ACTx.insertArm(ctx, { sh: [Wx + 40, Hx + 220], hand: tap.to, k: k * (p.hk ?? .6), grip: p.grip || 'point', a: -2.3 }); }   // p.grip / p.hk — новые опции (ревью 3 #160), по умолчанию как было
   return { hand: r.hand, top: [cx, y0] }; }
 
 // ---------- шаблон «карта» в финале (ревью 1, S8): карта ядра без собственного наезда + вещи на карте в той же проекции ----------

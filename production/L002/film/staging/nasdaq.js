@@ -43,14 +43,16 @@ export function confetti(ctx, t, v, o = {}) {
   }
 }
 // фотографы на переднем плане спиной, силуэтами; flash(i, t) -> 0..1 вспышка камеры i
-export function photogs(ctx, v, t, T, flash = () => 0) {
+// o.camUp (новая опция, ревью 3 #1): кисти держат фотоаппарат у лица, сам фотоаппарат рисуется поверх силуэта всегда (объектив и вспышка читаются)
+export function photogs(ctx, v, t, T, flash = () => 0, o = {}) {
   CFG.photogs.forEach((g, i) => {
     const C = i ? CAST.P2 : CAST.P1, f = flash(i, t);
     let head = null;
+    const hy = o.camUp ? -760 : -640, hx = o.camUp ? 50 : 70;
     silhouette(ctx, x => { const r = person(x, v, t, T, { C, at: g.at, fs: g.fs, view: 'back', facing: g.side, light: CFG.light, keys: [[0, 'neutral']],
-      L: { k: 1, fig: [g.side * 150 - 70, -640] }, R: { k: 1, fig: [g.side * 150 + 70, -640] } }); head = r.head;
+      L: { k: 1, fig: [g.side * (o.camUp ? 105 : 150) - hx, hy] }, R: { k: 1, fig: [g.side * (o.camUp ? 105 : 150) + hx, hy] } }); head = r.head;
       pressCamera(x, r.head[0] + g.side * 150 * g.fs * v.k, r.head[1] - 40 * g.fs * v.k, 1.25 * g.fs * v.k, 0, g.side); }, '#0e0c18', { dx: -4 * g.side, dy: 5, col: 'rgba(170,190,255,.6)' });
-    if (head && f > .02) pressCamera(ctx, head[0] + g.side * 150 * g.fs * v.k, head[1] - 40 * g.fs * v.k, 1.25 * g.fs * v.k, f, g.side);   // вспышка поверх силуэта
+    if (head && (f > .02 || o.camUp)) pressCamera(ctx, head[0] + g.side * 150 * g.fs * v.k, head[1] - 40 * g.fs * v.k, 1.25 * g.fs * v.k, f, g.side);   // вспышка поверх силуэта
   });
 }
 // сцена биржи: o = { blur, solo, dario: {...person}, daniela: {...person}, photogs: flash fn | false, confetti: {…} | false }
@@ -64,7 +66,7 @@ export function stage(ctx, v, t, T, o = {}) {
   if (o.dario) res.D = person(ctx, v, t, T, { C: CAST.D, at: CFG.dario, fs: CFG.fs, sp: 'DARIO', light: CFG.light, warm: CFG.warm, shadow: true, ...o.dario });
   const avoid = [res.N, res.D].filter(Boolean).map(r => [r.head[0], r.head[1], 190 * r.s]);
   if (!o.solo && o.confetti !== false) confetti(ctx, t, v, { avoid, ...(o.confetti || {}) });
-  if (!o.solo && o.photogs) photogs(ctx, v, t, T, o.photogs);
+  if (!o.solo && o.photogs) photogs(ctx, v, t, T, o.photogs, { camUp: o.photogCam });
   return res;
 }
 // колокол качается после удара: тот же колокол с плейта, повёрнутый вокруг подвеса (между стойками рамы); ang — рад

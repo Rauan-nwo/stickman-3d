@@ -135,7 +135,7 @@ export const PART = [
     return { replace: ['foley', 'shake', 'props'], cues: [
       { t: t1, snd: 'photo.pat', gain: -2, what: 'ладони сцепляются — хлопок рукопожатия', vis: 'formula' },
       ...[0, 1, 2].map(k => ({ t: t1 + (k + .25) * hp, snd: 'cloth.rustle', gain: -10, what: `качание рукопожатия ${k + 1}`, vis: 'formula' })),
-      { t: tb, snd: 'scroll.unroll', gain: -2, what: 'разворачивается гигантский чек «$1,000,000,000»', vis: 'formula' },
+      { t: tb - .08, snd: 'scroll.unroll', align: 'span', dur: .55, gain: -2, what: 'разворачивается гигантский чек «$1,000,000,000» (FIX_3: tb−.08, .55 с)', vis: 'formula' },
     ] }; } },
   { m: K('2|ALTMAN: A billion?'), f: (s, h) => { const tw = s.whip?.t ?? 1.0, te = h.W('Eventually', tw + .05);   // подмигивание — keys [te + .1, 'wink']
     return { replace: ['foley', 'shake'], cues: [{ t: te + .1, snd: 'wink', what: 'Маск подмигивает', vis: 'formula' }] }; } },
@@ -174,7 +174,7 @@ export const PART = [
   { m: K('2|left with his sister Daniela'), f: (s, h) => { const tc = h.W('colleagues', h.EV(1, 2.32));   // трое встают: rise(i) с tc − .1 + i·.15 за .45; берут коробки lift с tc + .35 + i·.15
     return { replace: ['foley', 'shake'], cues: [
       { t: tc - .1, snd: 'chair.scrape', gain: -10, what: 'в глубине трое поднимаются из-за столов', vis: 'formula' },
-      ...[0, 1, 2].map(i => ({ t: tc + .35 + i * .15, snd: 'box.tap', gain: -8 - 2 * i, what: `коллега ${i + 1} берёт коробку со стола`, vis: 'formula' })),
+      ...[0, 1, 2].map(i => ({ t: tc - .1 + i * .15, snd: 'box.tap', gain: -12 - 2 * i, what: `коллега ${i + 1} встаёт с коробкой в руках (FIX_3: коробки в руках с начала)`, vis: 'formula' })),
     ] }; } },
   { m: K('2|Why?'), f: (s, h) => { const tw = h.W('Why', h.EV(0, 0));   // голова поднимается с tw + .12 за .35
     return { replace: ['foley', 'shake'], cues: [{ t: tw + .12, snd: 'cloth.rustle', gain: -10, what: 'Дарио поднимает голову от коробки', vis: 'formula' }] }; } },
@@ -272,7 +272,8 @@ export const PART = [
   { m: K('2|MUSK: Ninety-seven point four billion.'), f: (s, h) => { const tb = h.W('billion', h.EV(1, .96));   // ценник поднимается outBack с tb − .1 за .3
     return { replace: ['foley', 'shake'], drop: ['extra'], cues: [
       { t: .03, snd: 'phone.line', align: 'span', dur: .9, gain: -6, what: 'телефонная линия между окнами' },
-      { t: tb - .1, snd: 'paper.handle', gain: -2, what: 'Маск поднимает ценник $97.4B', vis: 'formula' },
+      { t: tb - .1, snd: 'cloth.rustle', gain: -10, what: 'Маск поднимает палец (FIX_3 #95: ценника нет)', vis: 'formula' },
+      { t: tb, snd: 'type.run', align: 'span', dur: .3, gain: -6, what: 'плашка-титр $97.4B печатается', vis: 'formula' },
     ] }; } },
   { m: K('2|ALTMAN: No thank you.'), f: (s, h) => { const tt = h.W('Twitter', s.snap ?? 1.72);   // большой палец стучит до tt; на tt плашка $9.74 BILLION outBack за .25
     return { replace: ['foley', 'shake', 'props'], cues: [
@@ -384,7 +385,7 @@ export const PART = [
     ] }; } },
   { m: K('3|Their AI, he said'), f: (s, h) => { const th = h.W('hates', h.EV(1, 1.78)), t1 = th - .3;   // лист: .12 до t1, потом выезжает до конца плана (inOutSine)
     return { replace: ['foley', 'shake'], cues: [
-      { t: .05, snd: 'printer', align: 'span', dur: Math.max(.3, t1 - .1), gain: -4, what: 'принтер ведущего печатает пост', vis: 'formula' },
+      { t: 0, snd: 'printer', align: 'span', dur: Math.max(.3, t1), gain: -4, what: 'принтер печатает, лист выходит с первого кадра (FIX_3 #130)', vis: 'formula' },
       { t: t1, snd: 'printer', align: 'span', dur: s.dur - t1 - .05, gain: -2, what: 'лист ползёт наружу из щели', vis: 'formula' },
     ] }; } },
   { m: K('3|Fix it."'), f: (s, h) => { const tf = h.W('Fix', h.EV(0, 0));   // лист падает плашмя с tf за .3 (на столе в tf + .3); последняя строка краснеет с tf + .2
@@ -435,7 +436,6 @@ export const PART = [
   { m: K('3|Businesses kept signing up'), f: (s, h) => { const tc = h.W('climbing', s.snap ?? 3.02);   // линия к tc на .8, дальше уходит за верх за .4; герои оборачиваются tc + .05 / tc + .15
     return { replace: ['foley', 'shake', 'props'], drop: ['extra'], cues: [
       { t: tc - .1, snd: 'map.route', align: 'span', dur: .5, gain: -2, what: 'линия графика уходит за верх экрана', vis: 'formula' },
-      { t: tc + .05, snd: 'cloth.rustle', gain: -8, what: 'Дарио и Даниэла оборачиваются друг к другу', vis: 'formula' },
     ] }; } },
   { m: K('3|Now jump to January 2026.'), f: (s, h) => ({ replace: ['foley', 'shake'], cues: [   // инженеры печатают весь план (typeL/typeR)
     { t: .05, snd: 'keyboard', align: 'span', dur: s.dur - .1, gain: -12, what: 'инженеры печатают', vis: 'formula' },
@@ -472,7 +472,8 @@ export const PART = [
   { m: K('3|ENGINEER: Hello?'), f: (s, h) => { const tg = h.W('gone', h.EV(1, .86));   // костяшки по монитору: kt = .12, .27, .42; оборачивается A.turn(tg − .05)
     return { replace: ['foley', 'shake'], cues: [
       ...[.12, .27, .42].map((t, k) => ({ t, snd: 'knock', gain: -2 - 2 * k, what: `инженер стучит костяшками по монитору (${k + 1})`, vis: 'formula' })),
-      { t: tg - .05, snd: 'chair.creak', gain: -10, what: 'оборачивается к соседке — растерян', vis: 'formula' },
+      { t: tg - .1, snd: 'chair.creak', gain: -10, what: 'оборачивается к соседке — растерян', vis: 'formula' },
+      { t: tg - .05, snd: 'cloth.rustle', align: 'span', dur: .4, gain: -12, what: 'поворот через профиль (FIX_3: до tg+.33)', vis: 'formula' },
     ] }; } },
   { m: K('3|Being cut off, he wrote'), f: (s, h) => ({ replace: ['foley'], cues: [] }) },   // пост печатает шаблон (typing.post); фоли «пост печатается» на 3.6 — дубль
   { m: K('3|Musk had written one.'), f: (s, h) => ({ replace: ['foley'], cues: [] }) },   // пост печатает шаблон; «keyboard» под курсор — лишний
@@ -509,10 +510,11 @@ export const PART = [
       { t: ti, snd: 'paper.place', what: 'сложенный лист встаёт вплотную к ключу', vis: 'formula' },
       { t: ti + .15, snd: 'glint', gain: -6, what: 'блик ключа', vis: 'formula' },
     ] }; } },
-  { m: K('8|— (без голоса'), f: (s, h) => ({ replace: ['foley', 'shake'], drop: ['safe.close', 'safe.handle', 'switch.click'], cues: [   // ладонь на кромке .12; толкает .12→.57, захлопывается .57→.79; крестовина 1.0→1.4; lampK(1.55, off, .35)
-    { t: .12, snd: 'hinge.creak', align: 'span', dur: .67, gain: -2, what: 'дверца поворачивается на петлях', vis: 'formula' },
-    { t: .79, snd: 'safe.close', what: 'дверца сейфа захлопывается', vis: 'formula' },
-    { t: 1.0, snd: 'safe.handle', what: 'кисть поворачивает крестовину на 90°', vis: 'formula' },
-    { t: 1.55, snd: 'switch.click', what: 'лампа гаснет', vis: 'formula' },
+  { m: K('8|— (без голоса'), f: (s, h) => ({ replace: ['foley', 'shake'], drop: ['safe.close', 'safe.handle', 'switch.click'], cues: [   // как film/shots/ch08.js: ладонь на дверце tc0=.3, ведёт до щелчка tc1=.9 (шаг .3→.95); крестовина 1.0→1.3; lampK(1.27, off, .12)
+    { t: .3, snd: 'hinge.creak', align: 'span', dur: .6, gain: -2, what: 'дверца поворачивается на петлях', vis: 'formula' },
+    ...h.STEPS(.3, .95, 1, s.dur).map(t => ({ t, snd: 'step', gain: -8, what: 'ведущий шагает за дверцей', vis: 'formula' })),
+    { t: .9, snd: 'safe.close', what: 'дверца сейфа захлопывается', vis: 'formula' },
+    { t: 1.0, snd: 'safe.handle', align: 'span', dur: .3, what: 'кисть поворачивает крестовину на 90°', vis: 'formula' },
+    { t: 1.27, snd: 'switch.click', what: 'лампа гаснет', vis: 'formula' },
   ] }) },
 ];

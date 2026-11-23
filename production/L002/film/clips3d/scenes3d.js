@@ -18,7 +18,7 @@ export const byChapter = {
     '2|switched on in a hundred': colossus({ shot: 'dark', v: 'days', rev: 2 }),          // rev 2: камера над рядами прохода 4.6, табло на подвесах к балке; DAY 1 … DAY 122 на «days»
   },
   5: {
-    '5|Follow the money to Memphis': { scene: 'memphis', set: { rev: 2 }, dur: true, from: 0, setFn: tl },   // rev 2 (ревью 2, R7): 3D-пролёт над сеткой улиц к заводу на краю города; MEMPHIS, TN — подпись ядра
+    '5|Follow the money to Memphis': { scene: 'memphis', set: { rev: 3 }, dur: true, from: 0, setFn: tl },   // rev 3 (ревью 3: даунтаун с пирамидой и мост за рекой — одна панорама с L15); rev 2 (ревью 2, R7): 3D-пролёт над сеткой улиц к заводу на краю города; MEMPHIS, TN — подпись ядра
     '5|Inside: Nvidia chips': colossus({ shot: 'thousands', v: 'on', rev: 4 }),   // rev 4 (ревью 2): тёмная половина прохода с модуля 2, на «thousands» волна от камеры к горизонту + плейт
       // rev 3 (ревью 1): камера внутри зала, дальние ряды загораются видимой волной вглубь   // rev 2: плавная волна + мягкий рывок; смена rev сбрасывает кэш кадров                   // на «thousands» дальние ряды загораются
     '5|Its co-founder Jensen Huang': colossus({ shot: 'jensen', rev: 2 }),   // rev 2 (ревью 2): кисти обхватывают край планшета и бейджа (пальцы на лицевой стороне)

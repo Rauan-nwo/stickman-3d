@@ -52,6 +52,28 @@ def main():
         tight.append((c['id'], c['shot'], c['snd'], round(c['t'], 3), round(c['t'] + d, 3), round(d, 3), c.get('what', '')[:60]))
         c['t'] = round(c['t'] + d, 4); c['vt'] = round(vt + d, 4); c['frame'] = round(c['t'] * 30); c['snapped'] = round(d, 3)
     moves += tight
+    # третий проход (2026-11-23, sound/tools/vis_audit.mjs): звуки ручной разметки по формулам постановки (manual, vis formula).
+    # Формулы правились в раундах ревью, звук мог остаться на старом времени (#348 лампа 1.55 вместо 1.27, #164 молоток −13 кадров).
+    # Точечный фоли (не шаги, не камера) переезжает на уверенное начало движения в ±12 кадров, если отстоит на ≥ 3 кадра.
+    moved = {m[0] for m in moves}; drift = []
+    camf = {round(c['t'] * 30) - F0 + d for c in C['cues'] if c['snd'].startswith(('whoosh', 'snap', 'beat', 'hit.soft', 'hit.card', 'hit.punch', 'riser', 'air.move')) for d in range(-2, 3)}   # начала движения камеры/склейки — не событие предмета
+    for c in C['cues']:
+        if not (a.t0 <= c['t'] < a.t1) or c['id'] in moved or not c.get('manual'): continue
+        if (c.get('align') or 'onset') != 'onset' or c['snd'] in ('step', 'steps') or c['snd'].startswith(('whoosh', 'snap', 'beat', 'hit.')): continue
+        f = round(c.get('vt', c['t']) * 30) - F0; lo, hi = max(12, f - 12), min(len(mad) - 1, f + 12)
+        best = None
+        for k in range(lo, hi + 1):
+            if k in taken or k in camf: continue
+            base = float(np.median(mad[k - 12:k - 1])); thr = max(3 * base, base + 3)
+            if mad[k] > thr and mad[k - 1] <= thr:
+                sc = (mad[k] - base) / max(base, .5) - .08 * abs(k - f)
+                if best is None or sc > best[0]: best = (sc, k)
+        if not best or best[0] <= 3 or abs(best[1] - f) < 3: continue
+        k = best[1]; taken.add(k); d = (k - f) / 30
+        drift.append((c['id'], c['shot'], c['snd'], round(c['t'], 3), round(c['t'] + d, 3), round(d, 3), c.get('what', '')[:60]))
+        c['t'] = round(c['t'] + d, 4); c['vt'] = round(c.get('vt', c['t'] - d) + d, 4); c['frame'] = round(c['t'] * 30); c['snapped'] = round(d, 3)
+    moves += drift
+    print(f'snap: ручная разметка подвинута к картинке: {len(drift)}')
     json.dump(C, open(a.out, 'w', encoding='utf-8'), ensure_ascii=False)
     md = ['# Приблизительные звуки, подогнанные к картинке', '', f'Окно {a.t0:.2f}–{a.t1:.2f} с; передвинуто {len(moves)}.', '',
           '| id | план | звук | было, с | стало, с | сдвиг, с | что |', '|---|---|---|---|---|---|---|'] + [f'| {m[0]} | {m[1]} | {m[2]} | {m[3]} | {m[4]} | {m[5]:+.3f} | {m[6]} |' for m in moves]

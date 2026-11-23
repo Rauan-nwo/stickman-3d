@@ -36,7 +36,14 @@ def main():
     keep_ids = {(p["need"], p["ov"]): p["id"] for p in old}  # stable names across re-runs
     taken -= set(keep_ids.values())
     picks, report = [], []
-    for need in CURATED:
+    # 2026-11-23: утверждённые записи старых потребностей не пересматриваются (берутся из прежнего picks.json как есть);
+    # заново отбираются только потребности priority 3 (физические звуки, игравшие синтезом).
+    from sfx_openverse_l002 import NEEDS
+    P3 = [k for k, v in NEEDS.items() if v[0] == 3]
+    for need in list(CURATED) + P3:
+        if need in CURATED and any(p["need"] == need for p in old):
+            picks.extend(p for p in old if p["need"] == need)
+            continue
         if need not in rank:
             report.append("%-18s no ranking" % need)
             continue

@@ -9,7 +9,7 @@
 //     сверху), снижается и поднимает взгляд — впереди открывается завод на краю города; останавливается, на «Memphis» — рывок к заводу.
 // Подпись «MEMPHIS, TN» делает фильм (ядро).   --set dur=<с> — длина клипа; --set camT=<с> — стоп-кадр камеры (отладка)
 import { THREE, V, clamp, E } from 'engine';
-import { noirCity, cityGrid, flight, NC } from 'engine/sets/noirCity.js';
+import { noirCity, cityGrid, flight, paintedRow, NC } from 'engine/sets/noirCity.js';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { softTex } from 'engine/core/textures.js';
 import { clipTimes } from '../colossus/timing.js';
@@ -58,8 +58,10 @@ export default {
     const CELL = 64, SW = [14, 12], GZ = 0;                      // сетка улиц: оси улиц x = k·64, z = k·64
     const ZE = -704, ZY = -846, ZF = -870, HD = 160, HH = 24;     // край города (ось последней улицы), забор двора, фасад, глубина/высота корпуса
     const HX0 = -50, HX1 = 350;                                  // корпус по x
-    const ZW = -1190;                                            // за заводом — полоса деревьев и река (Миссисипи), дальний берег
-    C.makeGround({ water: [-6000, -6000, 6000, ZW], waterCol: 0x0b1a2a, wetWater: .8, city: [-6000, ZY, 6000, 6000], lawn: [-6000, ZY, 6000, ZE - SW[1] / 2], grass: 0x1a2a24,
+    const ZW = -1190, ZB = -1900;                                // за заводом — полоса деревьев и река (Миссисипи) до дальнего берега ZB
+    // ревью 3 (#183 крит): одна панорама с плейтом L15 (#184–#188) — за рекой слева от завода даунтаун с пирамидой и арочный мост;
+    //   за даунтауном — берег (суша), поэтому горизонт = силуэт города на фоне неба, а не вода до верха кадра
+    C.makeGround({ water: [-6000, ZB, 6000, ZW], waterCol: 0x0b1a2a, wetWater: .8, city: [-6000, ZY, 6000, 6000], lawn: [-6000, ZY, 6000, ZE - SW[1] / 2], grass: 0x1a2a24,
       grid: [0, GZ, CELL, CELL], streetW: SW, wetStreet: .32, streak: .06, lampK: .7, lampR: 5, asphalt: 0x18212f, walk: 0x2a3446 });
     // ---- город: кварталы до края (последний квартал кончается у улицы ZE) ----
     const g = cityGrid({ x0: -1500, x1: 1500, z0: ZE + 4, z1: 420, grid: [0, GZ, CELL, CELL], streetW: SW, seed: 23, lampStep: 30, lampY: 6,
@@ -74,7 +76,7 @@ export default {
     plant.push({ x: (HX0 + HX1) / 2, z: ZF - HD / 2, y: HH, w: HX1 - HX0 - 2, d: HD - 2, h: .8, color: 0x3a3a44, style: 3, cell: [0, 0], seed: .32, wob: 0 });   // крыша — тёмный рубероид, не кирпич
     for (let i = 0; i < 7; i++) for (let j = 0; j < 2; j++)                                    // вентблоки на крыше (как на плейте — ряды)
       plant.push({ x: HX0 + 40 + i * 50, z: ZF - 40 - j * 70, y: HH, w: 30, d: 22, h: 7, color: 0x56606e, style: 3, cell: [0, 0], seed: .5 + i * .03, wob: 0 });
-    const TX = [-215, -180, -145, -110, -75];                                                   // турбины слева от корпуса
+    const TX = [-170, -138, -106, -74];   // ревью 3: четыре турбины у стены корпуса, как на плейте L15                                                 // турбины слева от корпуса
     for (const x of TX) {
       plant.push({ x, z: ZF - 22, w: 24, d: 34, h: 12, color: steel, style: 3, cell: [0, 0], seed: .7, wob: 0 });   // корпус турбины
       plant.push({ x, z: ZF - 2, w: 18, d: 6, h: 4, color: 0x8a6a40, style: 3, cell: [0, 0], seed: .72, wob: 0 });     // площадка с перилами
@@ -117,6 +119,32 @@ export default {
     for (let x = TX[0] - 60; x <= HX1 + 30; x += 48) L.push([x, 7, ZY + 2, 0xffd9a0, .9]);              // прожекторы забора
     for (const [x, z] of PYL) L.push([x, 47, z, 0xff4a3a, .9]);
     for (let i = 0; i < 160; i++) L.push([-2500 + tr() * 5000, 3 + tr() * 10, -2300 - tr() * 900, tr() < .7 ? 0xffb050 : 0xcfe6ff, .7]);   // огни дальнего берега
+    // ---- дальний берег: даунтаун (башни 60–150 м) левее завода, пирамида, арочный мост через реку (как на плейте L15) ----
+    { const DT = paintedRow(C, { z: ZB - 40, x0: -1500, x1: -150, ppm: 3, kind: 'tower', seed: 41, w: [26, 60], step: [.7, 1], base: -2,
+        heightAt: x => 28 + 120 * gauss(x, 0, -900, 0, 260) + 40 * gauss(x, 0, -420, 0, 160), lit: .5, spireH: 110, fogK: .55, boost: .45 });
+      L.push(...DT.lamps);
+      const low = paintedRow(C, { z: ZB - 25, x0: -2600, x1: 2600, ppm: 2, kind: 'tower', seed: 43, w: [30, 70], step: [.8, 1.1], base: -2,
+        heightAt: x => 62 + 14 * Math.sin(x * .01), lit: .35, fogK: .55, boost: .4 });
+      L.push(...low.lamps);
+      // пирамида (Bass Pro Pyramid): стеклянная, рёбра светятся сиренево-розовым; правее даунтауна у воды
+      const pc = document.createElement('canvas'); pc.width = 1024; pc.height = 620; const q = pc.getContext('2d');
+      const gr = q.createLinearGradient(0, 0, 0, 620); gr.addColorStop(0, '#6a4a9a'); gr.addColorStop(1, '#2a2a5a');
+      q.beginPath(); q.moveTo(512, 10); q.lineTo(1014, 610); q.lineTo(10, 610); q.closePath(); q.fillStyle = gr; q.fill();
+      q.beginPath(); q.moveTo(512, 10); q.lineTo(600, 610); q.lineTo(1014, 610); q.closePath(); q.fillStyle = 'rgba(20,16,50,.45)'; q.fill();
+      q.shadowColor = '#ff7ae0'; q.shadowBlur = 24; q.strokeStyle = '#ff9ae8'; q.lineWidth = 10; q.beginPath(); q.moveTo(10, 610); q.lineTo(512, 10); q.lineTo(1014, 610); q.moveTo(512, 10); q.lineTo(600, 610); q.stroke();
+      q.shadowBlur = 0; q.strokeStyle = '#0b0910'; q.lineWidth = 6; q.beginPath(); q.moveTo(10, 610); q.lineTo(512, 10); q.lineTo(1014, 610); q.closePath(); q.stroke();
+      const pt = new THREE.CanvasTexture(pc); pt.colorSpace = THREE.SRGBColorSpace; pt.userData.ready = true;
+      C.card(pt, { pos: V(-330, -1, ZB - 10), height: 98, aspect: 1024 / 620, bb: false, boost: .5, fogK: .5 });
+      L.push([-330, 98, ZB - 8, 0xff8ae0, 1.6]);
+      // арочный мост через реку: пролёты с арками, огни по настилу
+      const bc = document.createElement('canvas'); bc.width = 2400; bc.height = 300; const b = bc.getContext('2d');
+      b.strokeStyle = '#e8a050'; b.lineWidth = 7; b.shadowColor = '#ffb050'; b.shadowBlur = 14;
+      for (let i = 0; i < 3; i++) { const x0 = 100 + i * 740, x1 = x0 + 700; b.beginPath(); b.moveTo(x0, 230); b.quadraticCurveTo((x0 + x1) / 2, -60, x1, 230); b.stroke();
+        for (let k = 1; k < 12; k++) { const u = k / 12, xx = x0 + (x1 - x0) * u, yy = 230 - 4 * 290 / 2 * u * (1 - u) * 1.0; b.beginPath(); b.moveTo(xx, yy); b.lineTo(xx, 230); b.stroke(); } }
+      b.shadowBlur = 0; b.fillStyle = '#1a1620'; b.fillRect(40, 226, 2320, 22); b.fillStyle = '#ffd08a'; for (let x = 60; x < 2360; x += 60) b.fillRect(x, 222, 10, 6);
+      b.fillStyle = '#141018'; for (let i = 0; i <= 3; i++) b.fillRect(80 + i * 740, 240, 40, 60);
+      const bt = new THREE.CanvasTexture(bc); bt.colorSpace = THREE.SRGBColorSpace; bt.userData.ready = true;
+      C.card(bt, { pos: V(-760, -2, (ZW + ZB) / 2), height: 40, aspect: 2400 / 300, bb: false, ry: Math.PI / 2 - .35, boost: .5, fogK: .6 }); }
     C.lamps(L, { k: 1100 });
     C.hazeSheets([{ z: ZE - 60, alpha: .08, h: 16, width: 3000 }, { z: ZF - HD - 40, alpha: .12, h: 30, width: 4000 }]);
     // пар над трубами: облачка поднимаются, растут, тают; снизу подсвечены тёплым (как на плейте)
@@ -138,7 +166,7 @@ export default {
     const keys = [
       { p: [-6, 250, 300], at: [0, 0, 150], fov: 50 },
       { p: [8, 205, -20], at: [30, 0, -420], fov: 47 },
-      { p: [10, 118, -455], at: [30, 10, ZF - 30], fov: 46 },
+      { p: [10, 118, -455], at: [-60, 40, ZF - 60], fov: 50 },   // ревью 3: взгляд выше и левее — в кадре даунтаун за рекой и небо над ним
     ];
     const fl = flight(keys, { dur: TSTOP, accel: .02, decel: .62 });
     const AIM = [10, 18, ZF - 10];

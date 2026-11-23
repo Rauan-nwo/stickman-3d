@@ -411,8 +411,15 @@ shots.forEach((s, i) => {
   if (s.loc === 'T-number' && cf) {
     const c = cf(d, s, 0);
     const stages = c.custom ? [] : c.stages ? c.stages : [c];
+    // время счёта — как в финальном режиме animatic/core.js (numOpts HK.final + stagesFinal): счёт с первого кадра (.03) до land;
+    // следующая стадия — с land предыдущей + .25 (не позже land − .3). Раньше здесь была формула аниматика (за 1.1 с до land) —
+    // в фильме цифры бежали молча до 2 с (vis_audit #93 #173 #225).
+    let prevLand = null;
     for (const o of stages) {
-      const land = Math.max(.1, Math.min(d - .1, o.land ?? d * .5)), cd = o.from != null ? Math.min(1.1, Math.max(.3, land - .1)) : .12, at = Math.max(0, land - cd);
+      const land = Math.max(.1, Math.min(d - .1, o.land ?? d * .5)), cdOld = o.from != null ? Math.min(1.1, Math.max(.3, land - .1)) : .12;
+      let at = o.from != null ? .03 : Math.max(0, land - cdOld);
+      if (prevLand != null && o.from != null) at = Math.min(land - .3, prevLand + .25);
+      prevLand = land;
       const counting = o.from != null && /\d/.test(o.from) && /\d/.test(o.to || '') && o.from !== o.to;
       if (counting) add(s, { t: T + at, snd: 'ticker.run', align: 'span', dur: land - at, kind: 'template', what: `счётчик ${o.from} → ${o.to}`, vis: 'formula' });
       else add(s, { t: T + at, snd: 'type.run', align: 'span', dur: Math.max(.1, land - at), gain: -4, kind: 'template', what: `«${o.to}» впечатывается`, vis: 'formula' });

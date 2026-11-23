@@ -152,7 +152,7 @@ export function bigNumber(ctx, t, o = {}) {
   }
   // событие: красная черта маркером под числом + старое значение маленьким, зачёркнутым
   const lk = E.outCubic(clamp((t - tLand - .05) / .3));
-  if (lk > 0 && !ticker) {
+  if (lk > 0 && !ticker && o.underline !== false) {   // o.underline: false — без черты (L002 ревью 3: черта без руки)
     const pts = wobble([[cx - mw * .52, yU + 6], [cx + mw * .52, yU - 6]], 3, seed, 12); marker(ctx, partial(pts, lk), { w: 14 });
     if (strike && counting) {
       const sk = E.outCubic(clamp((t - tLand - .25) / .35)), fy = cy - size0 * .74;

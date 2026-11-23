@@ -2,7 +2,7 @@
 
 Сгенерирован `node production/L002/sound/cues.mjs` из `animatic/timing.json`, `animatic/words.json`, `animatic/conf.js`, постановки героев `cues_manual.mjs` и добавок `cues_extra.mjs`. Не править руками.
 
-Всего звуков: **1719**; по типам: foley 690, caption 27, camera 416, transition 355, template 188, event 23, title 20. Подложек (сегментов): 193.
+Всего звуков: **1733**; по типам: foley 705, caption 27, camera 415, transition 355, template 188, event 23, title 20. Подложек (сегментов): 193.
 
 ## По главам (весь лист, до фильтра плотности)
 
@@ -10,13 +10,13 @@
 |---|---|---|---|---|
 | 0 | The Bell | 0:00.00–0:43.98 | 82 | 111.9 |
 | 1 | The Office | 0:43.98–1:05.05 | 51 | 145.3 |
-| 2 | Two Exits | 1:05.05–4:24.32 | 358 | 107.8 |
+| 2 | Two Exits | 1:05.05–4:24.32 | 359 | 108.1 |
 | 3 | Evil | 4:24.32–6:27.48 | 211 | 102.8 |
-| 4 | The Ghost Investor | 6:27.48–7:55.68 | 172 | 117.0 |
-| 5 | The Machine in Memphis | 7:55.68–10:52.80 | 322 | 109.1 |
-| 6 | The Deal | 10:52.80–13:18.51 | 236 | 97.2 |
+| 4 | The Ghost Investor | 6:27.48–7:55.68 | 179 | 121.8 |
+| 5 | The Machine in Memphis | 7:55.68–10:52.80 | 323 | 109.4 |
+| 6 | The Deal | 10:52.80–13:18.51 | 240 | 98.8 |
 | 7 | Who Really Wins | 13:18.51–15:44.54 | 248 | 101.9 |
-| 8 | The Office | 15:44.54–15:57.84 | 39 | 176.0 |
+| 8 | The Office | 15:44.54–15:57.84 | 40 | 180.5 |
 
 ## Подложки, главы 0
 
@@ -77,8 +77,8 @@
 | c0039 | 7 | 370 | 0:12.34 | paper.place (-6) | onset | документ на столе | template |
 | c0040 | 7 | 415 | 0:13.84 | snap.soft (-6) | apex | рывок на «Claude» | camera |
 | c0041 | 7 | 415 | 0:13.84 | type.run | span 0.50 с | пишется «MAKER OF CLAUDE» | event |
-| c0042 | 8 | 438 | 0:14.61 | whoosh.cut (-8) | apex | склейка #7→#8: склейка внутри сцены | transition |
-| c0043 | 8 | 440 | 0:14.68 | ticker.run | span 0.76 с | счётчик $0 → $81 BILLION | template |
+| c0042 | 8 | 438 | 0:14.61 | ticker.run | span 0.83 с | счётчик $0 → $81 BILLION | template |
+| c0043 | 8 | 438 | 0:14.61 | whoosh.cut (-8) | apex | склейка #7→#8: склейка внутри сцены | transition |
 | c0044 | 8 | 463 | 0:15.44 | hit.number | onset | цифра встала: $81 BILLION | template |
 | c0045 | 8 | 509 | 0:16.96 | snap.soft | apex | рывок на «record» | camera |
 | c0046 | 8 | 512 | 0:17.06 | stamp | onset | штамп «RECORD IPO» | event |

@@ -279,6 +279,7 @@ function eye(x, kind, cx, cy, rx, ry, look, tilt, lw, ink, sd = 1) {
   if (kind === 'closed') { line(x, [[cx - rx * 1.7, cy + ry * .25], [cx, cy - ry * 1.15], [cx + rx * 1.7, cy + ry * .25]], lw, ink); return; }
   if (kind === 'flat') { line(x, [[cx - rx * 1.9, cy], [cx + rx * 1.9, cy + rx * .1]], lw, ink); return; }
   if (kind === 'dot') { ell(x, cx + lx, cy + ly, rx, ry, ink, null); return; }
+  if (kind === 'down') { const py = cy + ry * .6; ell(x, cx + lx, py, rx, ry * .8, ink, null); line(x, [[cx - rx * 2.1, py - ry * .95 - tilt], [cx + rx * 2.1, py - ry * .95 + tilt]], lw, ink); return; }   // L002 ревью 3 (#227): взгляд вниз — зрачок опущен, тяжёлое веко сразу над ним (новый вид, остальные не меняются)
   if (kind === 'wide') { ell(x, cx, cy - ry * .2, rx * 2.5, ry * 2.25, '#FFFFFF', ink, lw * .75); ell(x, cx + lx * 2.2, cy + ly * 1.6, rx * .9, ry * .75, ink, null); return; }
   const ly0 = cy - ry * .8;
   x.save(); x.beginPath(); x.rect(cx - rx * 3, ly0, rx * 6, ry * 4); x.clip();

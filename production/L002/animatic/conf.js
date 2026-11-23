@@ -32,8 +32,8 @@ export const NUMBERS = {
   67: (d, s) => ({ to: '6 MONTHS', label: 'PAUSE', land: ev(s, 1) }),                         // песочные часы — не нарисованы (см. отчёт)
   84: (d, s) => ({ from: '0', to: '100,000 CHIPS', land: ev(s, 0) }),
   93: (d, s) => ({ from: '$0', to: '$97.4 BILLION', sub: "OFFER FOR OPENAI'S NONPROFIT · FEB 2025", land: ev(s, 0) }),
-  152: (d, s) => ({ from: '$0', to: '$500 MILLION', land: ev(s, 0) }),
-  165: (d, s) => ({ to: '25 YEARS', land: wt(s, 'twenty-five') }),
+  152: (d, s) => ({ from: '$0', to: '$500 MILLION', land: ev(s, 0), ...(FIN.on ? { underline: false } : {}) }),   // ревью 3: без черты (рисовалась без руки)
+  165: (d, s) => ({ to: '25 YEARS', land: wt(s, 'twenty-five'), ...(FIN.on ? { underline: false, from: '25 YEARS' } : {}) }),   // ревью 3: без черты; финал — «25 YEARS» с первого кадра (from = to)
   // tag — подпись под цифрой в финале (текст закадра: «about thirty-seven billion at the IPO price. Close to fifty at the opening trade»)
   173: (d, s) => ({ sub: 'BY OUR MATH, FROM THE FILING', stages: [
     { from: '$1.3 BILLION', to: '~$37 BILLION', land: ev(s, 1), tag: 'AT IPO PRICE' },
@@ -135,14 +135,14 @@ export const BOARDS = {
     strings: [{ from: 'a', to: 'grok', t0: ev(s, 0) + .1, t1: ev(s, 0) + .5 }, { from: 'b', to: 'grok', t0: ev(s, 0) + .2, t1: ev(s, 0) + .6 }, { from: 'c', to: 'grok', t0: ev(s, 0) + .3, t1: ev(s, 0) + .7 }], focus: [960, 420] }),
   40: (d, s, t) => ({ items: items([label('yr', 960, 200, '2017–2018', { color: '#e9d27a' }), photo('a', 520, 560, '', { who: 'musk' }), photo('b', 1400, 560, '', { who: 'altman' }), on(t, ev(s, 1), label('ceo', 960, 640, 'CEO?'))]),
     strings: [{ from: 'yr', to: 'a', t0: .05, t1: .6 }, { from: 'yr', to: 'b', t0: .2, t1: .8 }], circle: { id: 'ceo', t0: ev(s, 1) + .2, dur: .5, pad: 26 } }),
-  42: (d, s, t) => ({ items: items([label('v', 600, 220, "OPENAI'S VERSION", { color: '#e9d27a' }), on(t, ev(s, 1), note('mc', 560, 640, 'MAJORITY CONTROL')), on(t, ev(s, 2), label('ceo', 1320, 560, 'CEO'))]),
+  42: (d, s, t) => ({ items: items([label('v', 600, 330, "OPENAI'S VERSION", { color: '#e9d27a' }) /* ревью 3 (#42): ниже — на панораме вниз заголовок в кадре */, on(t, ev(s, 1), note('mc', 560, 640, 'MAJORITY CONTROL')), on(t, ev(s, 2), label('ceo', 1320, 560, 'CEO'))]),
     strings: [{ from: 'v', to: 'mc', t0: ev(s, 1), t1: ev(s, 1) + .4 }, { from: 'mc', to: 'ceo', t0: ev(s, 2), t1: ev(s, 2) + .4 }], focus: [900, 480] }),
   44: (d, s, t) => ({ items: items([label('v', 1320, 220, "MUSK'S VERSION", { color: '#e9d27a' }), on(t, ev(s, 1), note('ms', 1260, 620, 'MISLED'))]),
     strings: [{ from: 'v', to: 'ms', t0: ev(s, 1), t1: ev(s, 1) + .4 }], circle: { id: 'ms', t0: ev(s, 1) + .5, dur: .5, pad: 24 } }),
   134: (d, s, t) => (FIN.on ? board134(d, s, t) : { items: items([on(t, ev(s, 0), label('a', 480, 420, 'BIAS?')), on(t, wt(s, 'revenge'), label('b', 960, 620, 'REVENGE?')), on(t, wt(s, 'both'), label('c', 1440, 420, 'BOTH?', { color: '#e9d27a' }))]),
     strings: [{ from: 'a', to: 'b', t0: wt(s, 'revenge'), t1: wt(s, 'revenge') + .3 }, { from: 'b', to: 'c', t0: wt(s, 'both'), t1: wt(s, 'both') + .3 }], focus: [960, 520] }),
   146: (d, s, t) => ({ items: items([photo('a', 520, 450, '', { who: 'musk' }), photo('b', 1400, 450, '', { who: 'dario' }), on(t, ev(s, 0), label('w', 960, 700, 'WHO PAYS?', { color: '#e9d27a' }))]), circle: { id: 'w', t0: ev(s, 0) + .25, dur: .45, pad: 24 } }),
-  198: (d, s, t) => (FIN.on ? { items: items([photo('chat', 900, 540, '', { w: 680, h: 560, draw: drawChat2(-1) }), on(t, ev(s, 1), label('usd', 1390, 360, '$', { color: '#e9d27a', w: 170, h: 120, size: 80 }))]), focus: [1000, 520] }
+  198: (d, s, t) => (FIN.on ? { items: items([photo('chat', 900, 540, '', { w: 680, h: 560, draw: drawChat2(99) }), on(t, ev(s, 1), label('usd', 1390, 360, '$', { color: '#e9d27a', w: 170, h: 120, size: 80 }))]), focus: [1000, 520] }
     : { items: items([photo('chat', 860, 520, '', { w: 520, h: 420, draw: drawChat(0) }), on(t, ev(s, 1), label('usd', 1300, 380, '$', { color: '#e9d27a', w: 140 }))]), focus: [960, 500] }),
   200: (d, s, t) => FIN.on ? { items: [photo('q', 560, 520, '', { w: 380, h: 340, draw: drawChat2(.15) }), photo('rack', 960, 520, '', { w: 250, h: 400, draw: drawRack(ev(s, 1)) }),
       photo('m', 1360, 520, '', { w: 320, h: 340, draw: drawMeter2(ev(s, 2)) })],
@@ -174,7 +174,7 @@ export const SPLITS = {
     .map((p, i) => (FIN.on ? { ...p, stamp: { text: 'BIAS COMPLAINT', at: ev(s, 1, d * .5) + i * .14 } } : p)), tag: 'FOUR LABS' }),   // финал: штамп в каждое окно по очереди
   161: () => ({ panes: [{ who: 'CUSTOMER (phone)', hero: { who: 'customer', act: 'phone' } }, { who: 'CLERK (headset)', hero: { who: 'clerkFtx', act: 'headset', facing: -1 } }], tag: 'PLEASE HOLD' }),
   163: (d, s, t) => ({ panes: [{ who: 'CUSTOMER (phone)', hero: { who: 'customer', act: 'phone' } }, { who: t < ev(s, 0) + .3 ? 'CLERK (takes off headset)' : '', hero: { who: 'clerkFtx', act: 'headsetOff', at: ev(s, 0), facing: -1 } }], tag: 'PLEASE HOLD' }),
-  199: (d, s) => (FIN.on ? { panes: [{ paper: true, text: 'BUILD', pic: 'crane', stamp: { text: '$ ONCE', at: ev(s, 1, d * .45), y: .58 } },
+  199: (d, s) => (FIN.on ? { panes: [{ paper: true, text: 'BUILD', pic: 'crane', stamp: { text: '$ ONCE', at: ev(s, 1, d * .45), y: .36 } },
       { paper: true, text: 'RUN', pic: 'rack', counter: { at: ev(s, 2, d * .8) } }], tag: 'BUILD | RUN' }
     : { panes: [{ paper: true, text: 'BUILD' }, { paper: true, text: 'RUN' }], tag: 'BUILD | RUN' }),
   237: (d, s) => (FIN.on ? { quotes: ['MACHINE · NOT ENOUGH CUSTOMERS', 'CUSTOMERS · NOT ENOUGH MACHINE'], panes: [{ plate: 'bg_colossus_interior', c: [.5, .55], label: 'MACHINE', stamp: { text: 'NOT ENOUGH CUSTOMERS', at: ev(s, 1, d * .4), y: .62 } },
@@ -204,17 +204,18 @@ export const MAPS = {
 const P_FEB12 = 'Your AI hates Whites & Asians, especially Chinese, heterosexuals and men. This is misanthropic and evil. Fix it.';
 const EVIL = 'This is misanthropic and evil. Fix it.';
 export const XPOSTS = {
-  13: (d, s) => ({ date: 'FEB 12, 2026', text: P_FEB12, doneBy: Math.max(1, ev(s, 2) - .5), marks: [{ str: EVIL, at: ev(s, 2), kind: 'red' }] }),
+  13: (d, s) => ({ date: 'FEB 12, 2026', text: P_FEB12, doneBy: Math.max(1, ev(s, 2) - .5), marks: [{ str: EVIL, at: ev(s, 2), kind: 'red' }], pushZ: 1.0 }),   // ревью 3 (#13): без наезда на строку — левый край текста в кадре
   116: (d, s) => ({ date: 'JAN 15, 2026', text: 'It was a helpful motivator that they cut us off and not good for their karma.', doneBy: Math.max(.8, ev(s, 1) - .3),
-    marks: [{ str: 'motivator', at: ev(s, 1), kind: 'hi' }, { str: 'karma', at: ev(s, 2), kind: 'hi' }] }),
+    marks: [{ str: 'motivator', at: ev(s, 1), kind: 'hi' }, { str: 'karma', at: ev(s, 2), kind: 'hi' }], pushZ: 1.0 }),   // ревью 3 (#116)
   129: () => ({ date: 'FEB 12, 2026', text: P_FEB12, at: .05, cps: 32, cursor: true }),
-  131: () => ({ date: 'FEB 12, 2026', text: P_FEB12, at: -20, focus: EVIL }),
+  131: () => ({ date: 'FEB 12, 2026', text: P_FEB12, at: -20, focus: EVIL, pushZ: 1.0 }),   // ревью 3 (#131)
   138: (d, s) => ({ date: 'FEB 27, 2026', text: 'Anthropic hates Western Civilization.', doneBy: Math.max(.8, ev(s, 1) - .4), marks: [{ str: 'Anthropic hates Western Civilization.', at: ev(s, 1), kind: 'hi' }] }),
   229: (d, s) => ({ date: 'NOV 1, 2026', text: 'The cost of serving Grok Bot was unsustainably high relative to revenue.', doneBy: Math.max(1, ev(s, 1) - .4),
-    marks: [{ str: 'unsustainably high relative to revenue', at: ev(s, 1), kind: 'hi' }] }),
+    marks: [{ str: 'unsustainably high relative to revenue', at: ev(s, 1), kind: 'hi' }], pushZ: 1 }),   // ревью 3 (#229): без доп. наезда на строку — карточка целиком в кадре
   242: (d, s) => ({ date: 'MAY 2026', text: 'Everyone I met was highly competent and cared a great deal about doing the right thing… No one set off my evil detector',
     doneBy: Math.max(1, ev(s, 0) - .3), marks: [{ str: 'highly competent', at: ev(s, 0), kind: 'hi' }, { str: 'No one set off my evil detector', at: ev(s, 1), kind: 'hi' }] }),
-  265: (d, s) => ({ date: 'MAY 2026', text: 'if compute gets super tight… we might need it back.', doneBy: Math.max(.8, ev(s, 1) - .4), marks: [{ str: 'we might need it back', at: ev(s, 1), kind: 'hi' }] }),
+  265: (d, s) => ({ date: 'MAY 2026', text: 'if compute gets super tight… we might need it back.', doneBy: Math.max(.8, ev(s, 1) - .4), marks: [{ str: 'we might need it back', at: ev(s, 1), kind: 'hi' }],
+    push: [{ str: 'if compute gets super tight… we might need it', at: ev(s, 1) }] }),   // ревью 3 #265: наезд на всю первую строку (центр карточки) — карточка целиком в кадре
   268: (d, s) => ({ date: 'JUL 9, 2026', text: 'I was clearly wrong about Anthropic. They are obviously currently the leader in AI.', at: -20,
     marks: [{ str: 'I was clearly wrong about Anthropic', at: wt(s, 'wrong'), kind: 'hi' }] }),
 };

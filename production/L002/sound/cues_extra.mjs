@@ -8,6 +8,10 @@
 // Остальные поля — как у любого звука листа: snd, gain, align ('onset'|'span'|'apex'|'end'), dur, pan, what.
 // 20.11: добавки планов, которые теперь озвучивает постановка (manual/*.mjs: формулы film/shots/chNN.js, drop), убраны отсюда.
 export const EXTRA = [
+  // ---------- 2026-11-23: FIX_3 глав 4–5 — штамп #199 приносит рука, гарнитура #163 уходит шагами до конца, обломки башни #159 ----------
+  ['5|Building a chatbot is expensive once', [{ t: 1.24, snd: 'cloth.rustle', gain: -12, what: 'рука со штампом $ ONCE входит' }, { t: 1.78, snd: 'cloth.rustle', gain: -14, what: 'рука уходит' }]],
+  ['4|CLERK: Please hold', [{ f: .97, snd: 'step', gain: -14, what: 'оператор уходит: последний шаг у края окна' }]],
+  ['4|Billions of dollars belonging', [{ w: 'gone', dt: .35, snd: 'crumble', gain: -8, what: 'куски башни ложатся на карту' }]],
   // ---------- гл. 0 ----------
   ['0|And its own filing says', [{ p: 1, snd: 'whoosh.cut', align: 'apex', gain: -6, what: 'камера ныряет в цифру' }]],
   // ---------- гл. 2 ----------

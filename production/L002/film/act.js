@@ -294,6 +294,13 @@ export function handShape(ctx, P, r, a = 0, grip = 'fist', ink = INK) {
   ctx.beginPath(); ctx.ellipse(-r * .15, 0, r * 1.05, r * .95, 0, 0, TAU); ctx.fill();                      // ладонь
   const fing = (x0, y0, x1, y1, w) => { ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); };
   if (grip === 'point') { fing(r * .4, -r * .35, r * 2.1, -r * .45, r * .52); fing(r * .2, -r * .7, r * .55, -r * 1.05, r * .5); }
+  // ревью 3 (новые формы, крупные вставки): pointF — указательный вытянут, три пальца поджаты (костяшки), большой сбоку; pinchF — щепоть большим и указательным
+  else if (grip === 'pointF' || grip === 'pinchF') {
+    for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.ellipse(r * .72, (-.12 + i * .36) * r, r * .34, r * .2, .1, 0, TAU); ctx.fill(); }   // поджатые пальцы
+    if (grip === 'pointF') { fing(r * .45, -r * .5, r * 2.35, -r * .62, r * .46); fing(-r * .05, -r * .78, r * .62, -r * 1.12, r * .44); }
+    else { fing(r * .45, -r * .5, r * 1.55, -r * .42, r * .44); fing(-r * .05, -r * .8, r * 1.5, -r * .5, r * .42); }
+    ctx.strokeStyle = 'rgba(0,0,0,.55)'; ctx.lineWidth = Math.max(1, r * .06); for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(r * .52, (-.12 + i * .36) * r - r * .16); ctx.lineTo(r * .52, (-.12 + i * .36) * r + r * .16); ctx.stroke(); }
+    ctx.strokeStyle = 'rgba(255,214,150,.5)'; ctx.lineWidth = Math.max(1, r * .08); ctx.beginPath(); ctx.moveTo(r * .9, -r * .78); ctx.lineTo(grip === 'pointF' ? r * 2.2 : r * 1.45, grip === 'pointF' ? -r * .86 : -r * .64); ctx.stroke(); ctx.strokeStyle = ink; }
   else if (grip === 'open') { for (let i = 0; i < 4; i++) fing(r * .5, (-.6 + i * .4) * r, r * 1.8, (-.9 + i * .6) * r, r * .42); fing(-r * .2, -r * .8, r * .4, -r * 1.5, r * .45); }
   else if (grip === 'pinch') { fing(r * .5, -r * .3, r * 1.45, -r * .2, r * .46); fing(r * .1, -r * .75, r * 1.25, -r * .45, r * .44); }
   else { for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.ellipse(r * .78, (-.62 + i * .41) * r, r * .36, r * .23, 0, 0, TAU); ctx.fill(); } fing(-r * .1, -r * .8, r * .6, -r * 1.0, r * .44); }

@@ -37,9 +37,9 @@ export const SHOTS = {
     const pl = HO.deskInsert(ctx, { Q, w: 60, h: 50, watch: [330, 150, 70] });
     const u = E.inCubic(clamp(t / tp)), it = { id: 'sheet', x: lerp(27, 31, u), y: lerp(17, 36, u), w: 21, h: 29.7, a: lerp(-.1, -.2, u), state: 'lying' };
     pl.item(ctx, A.V1, it, (q, w, h) => PR.printout(q, w / 2, h / 2, w, 0, {}), { res: 40 });
-    const tipP = pl.pt(it.x + 7, it.y + 9), k = 6.4, a = -2.35, r = 12 * k, palm = [tipP[0] - Math.cos(a) * r * 2, tipP[1] - Math.sin(a) * r * 2];
+    const tipP = pl.pt(it.x + 2, it.y + 4), k = 7.2, a = -2.35,   /* ревью 3 (#18): палец ближе к середине листа, кисть с поджатыми пальцами (pointF) */ r = 12 * k, palm = [tipP[0] - Math.cos(a) * r * 2, tipP[1] - Math.sin(a) * r * 2];
     const hk = A.hand(t, [[tp - .5, [palm[0] + 700, H + 400]], [tp, palm], [9, palm]]);
-    if (t > tp - .5) HO.hostArm(ctx, { sh: [hk.to[0] + 900, hk.to[1] + 1100], hand: hk.to, k, grip: 'point', a });
+    if (t > tp - .5) HO.hostArm(ctx, { sh: [hk.to[0] + 900, hk.to[1] + 1100], hand: hk.to, k, grip: 'pointF', a });
     if (t > tp) glowSpot(ctx, tipP[0], tipP[1], 70, '255,230,180', .25 * Math.exp(-(t - tp) * 6));
     ctx.restore(); },
   "1|It's worth more than it looks.": x => { const { ctx, t, T, cam, solo, s } = x, v = camView(HO.views.lampCu, cam, .3), tw = W_(x, 'worth', EV(x, 0, .12));   // КРУПНО ведущий у лампы: на «worth» поднимает лист к самому абажуру — бумага светится насквозь, «evil» проступает красным с обратной стороны
@@ -64,8 +64,8 @@ export const SHOTS = {
     const a = -2.4 + k * Math.PI * 2 * 1.12, tip = onSheet(pl, it, ev[0] + Math.cos(a) * ev[2] * .8, ev[1] + Math.sin(a) * 34);
     const ks = 9 * z, ang = -2.5, len = 68 * ks, grip = [tip[0] - Math.cos(ang) * len, tip[1] - Math.sin(ang) * len];
     const off = A.hand(t, [[te - .55, [grip[0] + 900, grip[1] + 700]], [te - .08, grip], [te + .5, grip], [te + .95, [grip[0] + 900, grip[1] + 800]]]);
-    const hp = t > te - .08 && t < te + .5 ? grip : off.to;
-    if (t > te - .55 && t < te + .95) HO.hostArm(ctx, { sh: [hp[0] + 1500, hp[1] + 1700], hand: hp, k: ks, grip: 'fist', held: A.held(A.PROP.pen('#c8231f', 66), { abs: ang, id: 'pen' }) });
+    const hp = t > te - .08 && t < te + .5 ? grip : off.to;   // ревью 3: плечо ближе (было +1500/+1700 — длиннее руки, кисть не дотягивалась, кончик ручки уходил с линии обвода)
+    if (t > te - .55 && t < te + .95) HO.hostArm(ctx, { sh: [hp[0] + 1000, hp[1] + 1050], hand: hp, k: ks, grip: 'fist', held: A.held(A.PROP.pen('#c8231f', 66), { abs: ang, id: 'pen' }) });
     ctx.save(); ctx.globalCompositeOperation = 'multiply'; const g = ctx.createRadialGradient(W * .25, H * .2, 0, W * .25, H * .2, W * 1.1); g.addColorStop(0, 'rgb(255,240,214)'); g.addColorStop(1, 'rgb(150,112,84)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();   // свет лампы слева сверху
     ctx.restore(); },
   '1|Three months later, he hands it the keys': x => { const { ctx, t, T, cam, solo, s } = x, v = camView(HO.views.mid, cam, .4), th = W_(x, 'hands', 1.0), tk = W_(x, 'keys', s.snap ?? EV(x, 0, 1.56));   // СРЕДНИЙ ведущий держит связку за кольцо; на «hands» протягивает её над столом; на «keys» пальцы разжимаются — связка падает на столешницу (звон, подскок) и лежит
@@ -88,9 +88,9 @@ export const SHOTS = {
     pl.item(ctx, A.V1, it, (q, w, h) => PR.keyring(q, w / 2, h / 2, .1, 0, { lie: 0, flip: f }), { res: 40 });
     // бирка: от кольца — по повороту .95 рад, 194 ед. (рисунок keyring) -> см предмета -> экран
     const ca = Math.cos(it.a), sa = Math.sin(it.a), lx = -194 * Math.sin(.95) * .1, ly = 194 * Math.cos(.95) * .1;
-    const tag = pl.pt(it.x + lx * ca - ly * sa, it.y + lx * sa + ly * ca), k = 4.2, P = [tag[0] + 26, tag[1] + 10];
+    const tag = pl.pt(it.x + lx * ca - ly * sa, it.y + lx * sa + ly * ca), k = 6.2, P = [tag[0] + 30, tag[1] + 12];   // ревью 3 (#22): рука толще, кисть — щепоть с пальцами (pinchF)
     const hk = A.hand(t, [[ta - .6, [P[0] + 600, H + 300]], [ta - .1, P], [ta + .4, [P[0] - 6, P[1] - 4]], [ta + .85, [P[0] + 700, H + 400]]]);
-    if (t > ta - .6 && t < ta + .85) HO.hostArm(ctx, { sh: [hk.to[0] + 420, hk.to[1] + 1050], hand: hk.to, k, grip: 'pinch', a: -2.6, elbow: 1 });
+    if (t > ta - .6 && t < ta + .85) HO.hostArm(ctx, { sh: [hk.to[0] + 560, hk.to[1] + 1300], hand: hk.to, k, grip: 'pinchF', a: -2.6, elbow: 1 });
     if (t > ta + .45) HO.sparkle(ctx, tag, 60, .5 * Math.exp(-(t - ta - .45) * 4));
     ctx.restore(); },
   '1|So what changed?': x => { const { ctx, t, T, cam, solo, s } = x, v = camView(HO.views.board, cam, .3), tc = W_(x, 'changed', s.snap ?? EV(x, 0, .42));   // КРУПНО ведущий поворачивается к пробковой доске, тянется и на «changed» прикалывает распечатку кнопкой; поворачивается к нам
@@ -115,9 +115,9 @@ export const SHOTS = {
     if (solo) return; ctx.save(); shake(ctx, cam); CX.factory(ctx, v, t, { puff: tm }); ctx.restore(); A.caption(ctx, 'MEMPHIS, TN', t - tm); },
   '1|But it starts with a warning.': x => { const { ctx, t, T, cam, solo, s } = x, v = camView({ cx: 960, cy: 400, k: 2.3 }, cam, .3), tw = W_(x, 'warning', EV(x, 0, 1.14));   // КРУПНО ведущий у лампы: на «warning» поднимает указательный палец у плеча — увеличенная тень пальца ложится на приколотую распечатку «evil»
     // ревью 2: кисть с поднятым указательным (крупно, палец вверх); от лампы на стену/доску ложится чёткая увеличенная тень кисти с пальцем — палец тени указывает на «evil» на приколотом листе
-    const up = E.outBack(clamp((t - tw + .12) / .3)), L = HO.CFG.lamp, Hh = [985, 402], M = 1.95;
-    const wall = c => { if (up < .05) return; const S = [L[0] + (Hh[0] - L[0]) * M, L[1] + (Hh[1] - L[1]) * M], P = toS(v, S), r = 12 * FS * v.k * M;   // тень кисти с пальцем от лампы через кисть
-      c.save(); c.globalAlpha = .62 * clamp(up); c.filter = `blur(${(.25 * v.k).toFixed(1)}px)`; A.handShape(c, P, r, -Math.PI / 2 + .3, 'point', 'rgb(24,10,6)'); c.restore(); };
+    const up = E.outBack(clamp((t - tw + .12) / .3)), L = HO.CFG.lamp, Hh = [985, 402], M = 1.95, MS = 1.6;   // ревью 3 (#27): тень пальца крупнее (×1.6), место тени то же
+    const wall = c => { if (up < .05) return; const S = [L[0] + (Hh[0] - L[0]) * M, L[1] + (Hh[1] - L[1]) * M], P = toS(v, S), r = 12 * FS * v.k * M * MS;   // тень кисти с пальцем от лампы через кисть
+      c.save(); c.globalAlpha = .7 * clamp(up); c.filter = `blur(${(.25 * v.k).toFixed(1)}px)`; A.handShape(c, P, r, -Math.PI / 2 + .3, 'pointF', 'rgb(24,10,6)'); c.restore(); };
     const r = HO.office(ctx, v, t, T, { solo, pinned: { circle: 1 }, pinAt: PIN, wall, host: { feet: NEAR_LAMP, keys: [[0, 'talk'], [tw, 'smug']], look: [.4, -.2], R: { k: up, to: Hh } } });
     if (r.hr && up > .3) A.handShape(ctx, r.hr, 12 * r.s * 1.15, -Math.PI / 2 + .1, 'point', '#1C1418');   // кисть ведущего: указательный вверх
     ctx.restore(); },
