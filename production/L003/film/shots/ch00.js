@@ -3,6 +3,7 @@
 // помощники глав 0–2 — shots/lib0_2.js (кожанка, листы, штампы, маски столов, которых нет в разметке).
 // Подписи нижней трети и места — ядро (conf.js LOWER/YEAR, под своим героем); всё, что в «КАПСЕ» события, нарисовано в кадре (SKIP_PROPS).
 import { W_, EV, shake, hash01 } from './common.js';
+import { templates as T } from 'engine';
 import { clamp, lerp, E, W, H, toS, camView, lerpView, glowSpot, soft, L3, A, INK, RED, NV, FONT, SERIF, NOSKIP, jensenTee, whipV, at, headP, chestP, waistP,
   fgItem, txt, stamp, paperFace, jacket, jacketHeld, jacketHang, sheetHeld, signOn, night, coinAt, person, member, brSeat, brFs, brTable } from './lib0_2.js';
 import * as CEO from '../staging/ceo_office.js';
@@ -106,18 +107,27 @@ export const SHOTS = {
       L: { k, to: [P[0] - 270 * fs, P[1] - 690 * fs] }, R: { k, to: [P[0] + 280 * fs, P[1] - 700 * fs] } }] });
     ctx.restore(); },
 
-  // #3 ВСТАВКА отрывной календарь «30 DAYS LEFT»: листки срываются сами (33, 32, 31); на «broke» ладонь Дженсена прихлопывает лист «30»
-  '0|He saved it from going broke.': x => { const { ctx, t, T, cam, solo } = x, tb = W_(x, 'broke', 1.06);
+  // #3 ВСТАВКА отрывной календарь «30 DAYS LEFT»: рука Дженсена (рукав поло 1993) срывает листки 33, 32, 31 за правый верхний угол;
+  //     на «broke» ладонь прихлопывает лист «30» СБОКУ (по правому краю) и уходит — «30 DAYS LEFT» открыт до склейки (ревью 2 #3)
+  '0|He saved it from going broke.': x => { const { ctx, t, T: TT, cam, solo } = x, tb = W_(x, 'broke', 1.06);
     if (solo) return; const v = camView({ cx: 1342, cy: 340, k: 3.6 }, cam, .25), Q = N90.L.quad('calendar');
-    ctx.save(); shake(ctx, cam); N90.draw(ctx, v, t, T, {});
-    const tears = [.12, .42, .72], n = 33 - tears.filter(q => t >= q).length;
+    ctx.save(); shake(ctx, cam); N90.draw(ctx, v, t, TT, {});
+    const tears = [.1, .34, .58], n = 33 - tears.filter(q => t >= q).length;
+    const sheetC = u => toS(v, [1342 + 160 * u + 40 * u * u, 330 - 60 * u + 380 * u * u]);
+    const cornerS = u => { const P = sheetC(u), s = v.k * .9, a = u * 2.4, lx = 100 * s * (1 - .5 * u), ly = -80 * s; return [P[0] + lx * Math.cos(a) - ly * Math.sin(a), P[1] + lx * Math.sin(a) + ly * Math.cos(a)]; };
     A.quad(ctx, v, Q, 200, 160, (q, w, h) => calPage(q, w, h, Math.max(30, n)));
-    tears.forEach((q, i) => { const u = (t - q) / .45; if (u <= 0 || u >= 1) return; const P = toS(v, [1342 + 160 * u + 40 * u * u, 330 - 60 * u + 380 * u * u]);   // сорванный лист летит вправо-вниз, кувыркаясь
+    tears.forEach((q, i) => { const u = (t - q) / .45; if (u <= 0 || u >= 1) return; const P = sheetC(u);   // сорванный лист летит вправо-вниз, кувыркаясь
       ctx.save(); ctx.translate(...P); ctx.rotate(u * 2.4); const s = v.k * .9; ctx.scale(s * (1 - .5 * u), s); ctx.translate(-100, -80); calPage(ctx, 200, 160, 33 - i); ctx.restore(); });
-    // ладонь: рука от правого нижнего угла (рукав поло 1993), прихлопывает на «broke» и остаётся прижатой
-    const hit = toS(v, [1350, 345]), k = 1.9 * v.k / 3.6 * 3.2, hk = A.hand(t, [[tb - .42, [hit[0] + 520, H + 260]], [tb, hit], [9, hit]]);
-    if (t > tb - .42) A.insertArm(ctx, { C: C.J93, sh: [hk.to[0] + 420, hk.to[1] + 520], hand: hk.to, k, grip: 'open', a: -2.3 });
-    if (t > tb) { const u = t - tb; ctx.save(); ctx.translate(...hit); ctx.translate(Math.sin(u * 60) * 6 * Math.exp(-u * 12), 0); ctx.restore(); glowSpot(ctx, hit[0], hit[1], 160, '255,240,200', .35 * Math.exp(-u * 8)); }
+    // рука: срывает листки за правый верхний угол (кисть ведёт угол листа 0.16 с), потом ладонь бьёт по правому краю листа «30» и уходит вниз-вправо
+    const rest = cornerS(0), hit = toS(v, [1426, 352]), off = [hit[0] + 520, H + 260], ez = E.inOutCubic;
+    let hp = null, grip = 'open';
+    if (t < tears[0] - .14) { const e = ez(clamp((t + .25) / (tears[0] + .11))); hp = [lerp(off[0], rest[0], e), lerp(off[1], rest[1], e)]; }
+    for (const q of tears) { if (t >= q - .14 && t < q) { hp = rest; grip = 'pinch'; } else if (t >= q && t < q + .16) { hp = cornerS((t - q) / .45); grip = 'pinch'; }
+      else if (t >= q + .16 && t < q + .24) { const e = ez((t - q - .16) / .08), a = cornerS(.16 / .45); hp = [lerp(a[0], rest[0], e), lerp(a[1], rest[1], e)]; } }
+    if (!hp) { const last = tears[2] + .24, up = [hit[0] + 60, hit[1] - 90];
+      const hk = A.hand(t, [[last, rest], [Math.max(last + .05, tb - .14), up], [tb, hit], [tb + .22, hit], [tb + .55, off]]); hp = hk.to || off; }
+    if (t < tb + .55) A.insertArm(ctx, { C: C.J93, sh: [hp[0] + 420, hp[1] + 520], hand: hp, k: 1.9 * v.k / 3.6 * 3.2, grip, a: -2.3 });
+    if (t > tb) { const u = t - tb; glowSpot(ctx, hit[0], hit[1], 160, '255,240,200', .35 * Math.exp(-u * 8)); }
     ctx.restore(); },
 
   // #4 ОБЩИЙ офис-склад: в центре коробки; на «software» на нижней проступает «CUDA»; на «nobody» с потолка спускается паук на нитке
@@ -175,7 +185,7 @@ export const SHOTS = {
   // #10 ОБЩИЙ совет за длинным столом: члены совета СИДЯТ в креслах, кисти на столе; Дженсен (без кожанки) стоит у переднего кресла;
   //     на «resignation» председательница ладонью толкает по столу лист «RESIGNATION» — лист скользит к Дженсену и остаётся лежать
   '0|BOARD: We accept your resignation.': x => { const { ctx, t, T, cam, solo } = x, tr = W_(x, 'resignation', .58);
-    const v = camView({ cx: 960, cy: 560, k: 1.25 }, cam, .35);
+    const v = camView({ cx: 880, cy: 560, k: 1.25 }, cam, .2);
     const p0 = tr - .38, p1 = p0 + .22, sx = t < p0 ? 382 : t < p1 ? lerp(382, 364, E.inOutSine((t - p0) / .22)) : lerp(364, 60, E.outCubic(clamp((t - p1) / .6)));
     const hand = TOP.pt(Math.max(sx, 364) + 22, 152), R = t < p1 + .05 ? { k: 1, to: hand } : A.hand(t, [[p1 + .05, hand], [p1 + .35, brTable('R', 0, 0, 0)]]);
     const JP = [372, 800], fJ = BR.fsAt(JP[1]);
@@ -210,8 +220,8 @@ export const SHOTS = {
     const red = clamp((t - tm) / .08), grab = E.outBack(clamp((t - ts + .15) / .3));
     ctx.save(); shake(ctx, cam);
     TR.draw(ctx, v, t, T, { solo, back: () => tickerBoard(ctx, v, { red, text: red > .5 ? '▼ 14.0%' : '▲ 0.4%' }),
-      cast: [{ C: C.TRD2, at: P2, fs: f2, view: 'back', facing: 1, keys: [[0, 'neutral']], sp: '', look: [0, -.5] },
-        { C: C.TRD, at: P1, fs: f1, view: 'threeQuarter', facing: -1, keys: [[0, 'neutral'], [tm + .1, 'worried'], [ts, 'scared']], look: [-.2, -.6], sp: '',
+      cast: [{ C: C.TRD2, at: P2, fs: f2, view: 'threeQuarter', facing: 1, keys: [[0, 'neutral'], [tm + .1, 'shock']], sp: '', look: [.3, -.6] },
+        { C: C.TRD, at: P1, fs: f1, view: 'threeQuarter', facing: -1, keys: [[0, 'neutral'], [tm + .1, 'nervous'], [ts - .1, 'shock']], look: [-.2, -.6], sp: '',
           L: { k: grab, to: headP(P1, f1, -120) }, R: { k: grab, to: headP(P1, f1, 120) } }] });
     ctx.restore(); },
 
@@ -229,9 +239,9 @@ export const SHOTS = {
 
   // #19 ВСТАВКА табло: на «best» зеленеет «$115.8B»; на «history» штамп «RECORD»
   '0|Nvidia posted the best quarter in its history.': x => { const { ctx, t, T, cam, solo } = x, tb = W_(x, 'best', .96), th = W_(x, 'history', 2.02);
-    if (solo) return; const v = camView({ cx: 1000, cy: 210, k: 2.6 }, cam, .3), g = clamp((t - tb) / .1);
+    if (solo) return; const v = camView({ cx: 1030, cy: 236, k: 2.4 }, cam, .1), g = clamp((t - tb) / .1);
     ctx.save(); shake(ctx, cam); TR.draw(ctx, v, t, T, {}); tickerBoard(ctx, v, { green: g, text: g > .5 ? 'Q3 REV $115.8B' : 'Q3 REV  ...', size: 40 });
-    stamp(ctx, toS(v, [1180, 238]), 300, 'RECORD', clamp((t - th + .06) / .12), -.12);
+    stamp(ctx, toS(v, [1150, 318]), 560, 'RECORD', clamp((t - th + .06) / .12), -.08);   // ревью 2 #19: «RECORD» крупно под суммой
     ctx.restore(); },
 
   // #20 ОБЩИЙ Овальный кабинет: Трамп за столом с телефоном; на «President» подпись (ядро); на «board» большой палец жмёт «отправить»
@@ -245,20 +255,42 @@ export const SHOTS = {
         for (const q of [out.hl, out.hr]) { c.fillStyle = INK; c.beginPath(); c.arc(q[0], q[1], 12 * out.s, 0, Math.PI * 2); c.fill(); } } }] });
     ctx.restore(); },
 
-  // #22 КРУПНО председатель совета: на «no» молоток бьёт по столу, на лежащий телефон падает лист «NO»
-  '0|The board says no.': x => { const { ctx, t, T, cam, solo } = x, tn = W_(x, 'no', .58);
-    const v = camView({ cx: 1380, cy: 500, k: 2.6 }, cam, .3), ch = BR.L.seat('R1.9'), fs = ch.fs;
-    const SLAB = [[1160, 566], [1720, 566], [1760, 740], [1120, 740]], SL = A.plane(SLAB, 300, 90), hit = SL.pt(150, 40), up = [hit[0] + 20, hit[1] - 120], u = t < tn - .18 ? 0 : t < tn ? E.inCubic((t - tn + .18) / .18) : 1, b = t > tn ? E.outCubic(clamp((t - tn) / .3)) : 0;
-    const hand = t <= tn ? [lerp(up[0], hit[0] + 8, u), lerp(up[1], hit[1] - 40, u)] : [lerp(hit[0] + 8, up[0], b * .5), lerp(hit[1] - 40, up[1], b * .5)], ga = t <= tn ? lerp(-2.4, -1.75, u) : lerp(-1.75, -2.2, b * .5);
-    const drop = A.toss(t, { t0: tn - .05, from: SL.pt(80, 10), to: SL.pt(80, 30), h: 10, dur: .2, flat: .5 });
+  // #22 КРУПНО председатель совета за столом: на «no» молоток бьёт по столу; левая кисть шлёпает на лежащий телефон лист «NO» (ревью 2: стол ниже —
+  //     обе кисти, молоток и лист в кадре над столешницей; лицо не срезано)
+  '0|The board says no.': x => { const { ctx, t, T: TT, cam, solo } = x, tn = W_(x, 'no', .58);
+    const v = camView({ cx: 1410, cy: 520, k: 2.15 }, cam, .08), ch = BR.L.seat('R1.9'), fs = ch.fs;
+    const SLAB = [[1150, 600], [1730, 600], [1770, 780], [1110, 780]], SL = A.plane(SLAB, 300, 90), hit = SL.pt(172, 3), up = [hit[0] + 20, hit[1] - 90];
+    const u = t < tn - .2 ? 0 : t < tn ? E.inCubic((t - tn + .2) / .2) : 1, b = t > tn ? E.outCubic(clamp((t - tn) / .3)) : 0;
+    const hand = t <= tn ? [lerp(up[0], hit[0] + 26, u), lerp(up[1], hit[1] - 34, u)] : [lerp(hit[0] + 26, up[0], b * .5), lerp(hit[1] - 34, up[1], b * .5)], ga = t <= tn ? lerp(-2.4, -1.75, u) : lerp(-1.75, -2.2, b * .5);
+    const PH = SL.pt(116, 22), drop = A.toss(t, { t0: tn - .05, from: SL.pt(116, 3), to: PH, h: 14, dur: .2, flat: .55 });
     ctx.save(); shake(ctx, cam);
-    BR.draw(ctx, v, t, T, { solo, items: [{ y: 1000, draw: c => { if (!solo) A.quad(c, v, SLAB, 300, 90, (q, w, h) => { const g = q.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#7a4a28'); g.addColorStop(1, '#4a2a16'); q.fillStyle = g; q.fillRect(0, 0, w, h); q.fillStyle = 'rgba(255,200,140,.25)'; q.fillRect(0, 0, w, 3); });
-        SL.item(c, v, { id: 'phone', x: 80, y: 30, w: 22, h: 11, a: .2, state: 'lying' }, (q, w, h) => { q.fillStyle = '#16161c'; q.fillRect(0, 0, w, h); q.fillStyle = '#5448ee'; q.fillRect(w * .06, h * .1, w * .88, h * .8); });
-        if (drop.state !== 'held') { const P = toS(v, drop.P), s = fs * v.k; c.save(); c.translate(...P); c.scale(s, s * drop.sy * 1.3); c.rotate(.15); paperFace(c, 120, 90, 'NO', { size: 60, ty: .5, lines: 0 }); c.restore(); } } }],
+    BR.draw(ctx, v, t, TT, { solo, items: [{ y: 1000, draw: c => { if (!solo) A.quad(c, v, SLAB, 300, 90, (q, w, h) => { const g = q.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#7a4a28'); g.addColorStop(1, '#4a2a16'); q.fillStyle = g; q.fillRect(0, 0, w, h); q.fillStyle = 'rgba(255,200,140,.25)'; q.fillRect(0, 0, w, 3); });
+        SL.item(c, v, { id: 'phone', x: 116, y: 22, w: 30, h: 15, a: .2, state: 'lying' }, (q, w, h) => { q.fillStyle = '#16161c'; q.fillRect(0, 0, w, h); q.fillStyle = '#5448ee'; q.fillRect(w * .06, h * .1, w * .88, h * .8); });
+        if (drop.state !== 'held') { const P = toS(v, drop.P), s = fs * v.k * 1.5; c.save(); c.translate(...P); c.scale(s, s * drop.sy * 1.3); c.rotate(.12); c.translate(-60, -45); paperFace(c, 120, 90, 'NO', { size: 62, ty: .52, lines: 0 }); c.restore(); A.track(c, 'sheet', P, drop.state === 'air' ? 'air' : 'lying'); } } }],
       cast: [{ C: C.CHAIR, ...ch, view: 'threeQuarter', facing: -1, keys: [[0, 'stone'], [tn, 'annoyed']], look: [-.4, .4], sp: '', R: { k: 1, to: hand }, heldR: A.held(q => PA.gavel(q, 0, 0, 1, 0), { abs: ga, id: 'gavel' }),
-        L: A.hand(t, [[0, SL.pt(80, 8)], [tn - .05, SL.pt(80, 8)], [tn + .35, null]]), heldL: t < tn - .05 ? sheetHeld('NO', { w: 120, abs: .1, dx: -60, dy: -10 }) : null }] });
+        L: A.hand(t, [[0, SL.pt(116, 1)], [tn - .05, SL.pt(116, 1)], [tn + .35, SL.pt(104, 0)]]), heldL: t < tn - .05 ? sheetHeld('NO', { w: 150, abs: .06, dx: -75, dy: -205, face: { ty: .5, lines: 0, size: 70 } }) : null }] });
     if (!solo && t > tn) glowSpot(ctx, ...toS(v, hit), 120 * v.k / 2.6, '255,230,190', .4 * Math.exp(-(t - tn) * 10));
     ctx.restore(); },
+
+  // #2 ШАБЛОН цифра «1993 → 2026»: на «thirty-three» под ней встаёт «33 YEARS» (крупно), на «company» — «ONE COMPANY» (ревью 2 #2: ярлыки ≈10 px)
+  '0|For thirty-three years, he ran one company.': x => { const { ctx, t, s, solo } = x; if (solo) return; const t33 = W_(x, 'thirty', .12), tc = W_(x, 'company', 1.96);
+    T.bigNumber(ctx, t, { to: '1993 → 2026', dur: s.dur, at: .03, countDur: .08, hold: true, showAt: 0, maxW: W * .64, cy: H * .4, strike: false });
+    bigLine(ctx, '33 YEARS', W / 2, H * .64, 118, E.outBack(clamp((t - t33 + .04) / .3)), '#f2e8c8');
+    bigLine(ctx, 'ONE COMPANY', W / 2, H * .8, 84, E.outBack(clamp((t - tc + .06) / .3)), '#e8b04a'); },
+
+  // #18 ШАБЛОН календарь: листок «NOV 12» срывается (в полёте — «NOV 12»), под ним «NOV 17» — встаёт к «later» (ревью 2 #18: в полёте был «NOV 17»)
+  '0|Five days later,': x => { const { ctx, t, s, solo } = x; if (solo) return; const tl = W_(x, 'later', .54);
+    T.year(ctx, t, { dur: s.dur, pages: ['NOV 12', 'NOV 17'], tearAt: [Math.max(.12, tl - .4)] }); },
+
+  // #21 ШАБЛОН телефон Truth Social: на «back» сверху выпадает КРУПНОЕ уведомление «"…REHIRES JENSEN HUANG." — NOV 23» (ревью 2 #21: было ≈10 px)
+  '0|to take him back.': x => { const { ctx, t, s, solo } = x; if (solo) return; const tb = W_(x, 'back', .62);
+    T.phone(ctx, t, { dur: s.dur, header: 'TRUTH SOCIAL', feed: 3 });
+    const k = E.outBack(clamp((t - tb + .1) / .3)); if (k <= 0) return; const w = 1240, h = 250, y = lerp(-h - 40, 150, k);
+    ctx.save(); ctx.fillStyle = 'rgba(2,3,8,.55)'; ctx.beginPath(); ctx.roundRect(W / 2 - w / 2 + 18, y + 22, w, h, 40); ctx.fill();
+    ctx.fillStyle = '#f4ecd8'; ctx.beginPath(); ctx.roundRect(W / 2 - w / 2, y, w, h, 40); ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+    ctx.fillStyle = '#5448ee'; ctx.beginPath(); ctx.roundRect(W / 2 - w / 2 + 34, y + 34, 74, 74, 18); ctx.fill(); txt(ctx, 'T', W / 2 - w / 2 + 71, y + 72, 52, '#fff');
+    txt(ctx, 'TRUTH SOCIAL · NOV 23', W / 2 - w / 2 + 134, y + 70, 38, '#3a3440', { align: 'left' });
+    txt(ctx, '"…REHIRES JENSEN HUANG."', W / 2, y + 170, 76, INK, { max: w - 80 }); ctx.restore(); },
 
   // #23 ОБЩИЙ пустое кресло CEO в луче, кожанка на спинке, ценник «MOST VALUABLE COMPANY ON EARTH»; на «one» кожанка медленно сползает
   '0|So how does the most valuable company on Earth': x => { const { ctx, t, T, cam, solo } = x, to = W_(x, 'one', 3.06);
@@ -276,6 +308,10 @@ export const SHOTS = {
     ctx.restore(); },
 };
 
+// крупная строка с тенью (k — выскок 0..1)
+function bigLine(ctx, s, x, y, size, k, col) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.shadowColor = 'rgba(0,0,0,.85)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
+  txt(ctx, s, 0, 0, size, col, { ls: 6 }); ctx.restore(); }
+
 // телефон в двух кистях экраном к зрителю (Трамп, #20)
 function PR_phone(c, P, s, sent) { c.save(); c.translate(...P); const w = 70 * s, h = w * 2.05; c.fillStyle = '#0e0e12'; c.beginPath(); c.roundRect(-w / 2, -h / 2, w, h, w * .14); c.fill();
   c.save(); c.beginPath(); c.roundRect(-w / 2 + w * .06, -h / 2 + w * .06, w * .88, h - w * .12, w * .1); c.clip(); c.translate(-w / 2 + w * .06, -h / 2 + w * .06); truthScreen(sent)(c, w * .88, h - w * .12); c.restore(); c.restore(); }
@@ -284,5 +320,6 @@ export const OVER = {};
 // всё из «КАПСА» событий нарисовано в кадре — таблички ядра не нужны (подписи нижней трети и места — ядро)
 export const SKIP_PROPS = Object.fromEntries(['0|This is Jensen.', '0|He saved it from going broke.', '0|He bet on software nobody wanted,', '0|and waited ten years to be right.', '0|He turned a gaming-chip maker',
   '0|he walked out of it.', '0|BOARD: We accept your resignation.', '0|JENSEN: Can I keep the jacket? BOARD: No.', "0|In one morning, Nvidia's stock", '0|AIDE: So who runs Nvidia now? COLETTE: Me.',
-  '0|Nvidia posted the best quarter in its history.', '0|And yesterday, the President of the United States', '0|The board says no.', '0|So how does the most valuable company on Earth'].map(k => [k, NOSKIP]));
+  '0|Nvidia posted the best quarter in its history.', '0|And yesterday, the President of the United States', '0|The board says no.', '0|So how does the most valuable company on Earth',
+  '0|For thirty-three years, he ran one company.', '0|Five days later,', '0|to take him back.'].map(k => [k, NOSKIP]));
 export const FLASH = {};

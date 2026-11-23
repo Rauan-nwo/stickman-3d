@@ -67,8 +67,8 @@ export const SHOTS = {
     c.beginPath(); c.moveTo(X1, fy - 170); c.lineTo(X1 + 150, fy - 140); c.lineTo(X1, fy - 105); c.closePath(); c.fill(); c.stroke(); txt(c, '2028', X1 + 62, fy - 138, 30, { col: '#fff' });
     if (t > t8 && t < t8 + .3) glowSpot(c, X1, fy, 160, '200,255,140', .5 * (1 - (t - t8) / .3)); c.restore(); },
   "8|It's that nobody left in charge": x => { const { ctx, t } = x, tc = W_(x, 'charge', EV(x, 0, 1.14));   // ОБЩИЙ доска «NEXT CUDA»: трое с калькуляторами; на «charge» все поворачиваются друг к другу — маркер на полочке никто не берёт
-    const v = V(x, { cx: 380, cy: 450, k: 1.4 }, .2, .2), ppl = [[C.EX, [440, 900]], [C.B2, [650, 930]], [C.BC, [850, 880]]], tn = t >= tc - .05;
-    stage(x, BRD.L, v, { back: c => BRD.board(c, v, (q, w, h) => { txt(q, 'NEXT CUDA', w / 2, h * .3, h * .2, { col: '#1c2a6a', font: "'Segoe Script', 'Comic Sans MS', cursive" }); q.strokeStyle = '#1c2a6a'; q.lineWidth = 3; q.strokeRect(w * .2, h * .5, w * .6, h * .35); txt(q, '?', w / 2, h * .68, h * .22, { col: '#b0202a' }); }),
+    const v = V(x, { cx: 540, cy: 450, k: 1.3 }, .1, 0), ppl = [[C.EX, [440, 900]], [C.B2, [650, 930]], [C.BC, [850, 880]]], tn = t >= tc - .05;
+    stage(x, BRD.L, v, { back: c => BRD.board(c, v, (q, w, h) => { txt(q, 'NEXT CUDA', w * .63, h * .3, h * .18, { col: '#1c2a6a', font: "'Segoe Script', 'Comic Sans MS', cursive", max: w * .6 }); q.strokeStyle = '#1c2a6a'; q.lineWidth = 3; q.strokeRect(w * .36, h * .5, w * .54, h * .35); txt(q, '?', w * .63, h * .68, h * .22, { col: '#b0202a' }); }),   // ревью 3 #244: доска у левого края плейта, удар ядра на «nobody» зумит от центра — надпись в правой части доски
       cast: ppl.map(([Cc, at], i) => { const f = BRD.fsAt(at[1]), side = i === 0 ? 1 : i === 2 ? -1 : 1;
         const tv = A.turn(t, tc - .05, { view: 'threeQuarter', facing: -1 }, { view: 'threeQuarter', facing: side }, 6 / 30);
         return { C: Cc, at, ...tv, keys: [[0, 'neutral'], [tc, 'worried']], look: tn ? [side * .7, 0] : [-.6, -.3], sp: '',
@@ -76,7 +76,7 @@ export const SHOTS = {
   '8|is paid to make the next bet like CUDA.': x => { const { ctx, t } = x, tc = W_(x, 'CUDA', EV(x, 0, 1.96)), cap = E.inCubic(u01(t, tc - .2, .2)), sh = t > tc ? 4 * Math.exp(-(t - tc) * 14) * Math.sin((t - tc) * 90) : 0;   // СВЕРХКРУПНО маркер на полочке доски: на «CUDA» рука надевает колпачок — щелчок; рядом калькулятор с «0»
     const v = V(x, { cx: 175, cy: 520, k: 4.2 }, .08), M = [W * .46, H * .56];
     ctx.save(); ctx.translate(sh, 0); stage(x, BRD.L, v, { blur: 3, over: c => { calc(c, [W * .18, H * .74], 240, '0', .1); bigMarker(c, M, 640, cap, -.04);
-      const capP = [M[0] + lerp(640 * .72, 640 * .4, cap), M[1] - 26]; A.insertArm(c, { C: C.EX, sh: [W + 260, H * .1], hand: capP, k: 4.4, cuff: '#dbe8f6', grip: 'pinch' });
+      const capP = [M[0] + lerp(640 * .72, 640 * .4, cap), M[1] - 26]; A.insertArm(c, { C: C.EX, sh: [W + 40, H * .2], hand: capP, k: 4.4, cuff: '#dbe8f6', grip: 'pinch' });
       if (t > tc && t < tc + .25) glowSpot(c, M[0] + 640 * .36, M[1], 120, '255,240,200', .5 * (1 - (t - tc) / .25)); A.track(c, 'marker', M, 'lying'); } }); ctx.restore(); },
   '8|And right now, nobody knows who gets to make it.': x => { const { ctx, t } = x, tn = W_(x, 'nobody', EV(x, 0, 1.06)), nar = E.inOutCubic(u01(t, tn - .05, .7));   // ОБЩИЙ пустое кресло в прожекторе (отъезд): на «nobody» луч сужается до кожанки на пустом кресле; на столе табличка «CEO: ?»
     const v = V(x, { cx: 960, cy: 480, k: 1.5 }, .25);

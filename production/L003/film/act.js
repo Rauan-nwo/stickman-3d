@@ -308,20 +308,55 @@ export function handShape(ctx, P, r, a = 0, grip = 'fist', ink = INK) {
   if (grip === 'fist') { ctx.strokeStyle = 'rgba(0,0,0,.55)'; ctx.lineWidth = Math.max(1, r * .07); for (let i = 1; i < 4; i++) { ctx.beginPath(); ctx.moveTo(r * .5, (-.82 + i * .41) * r); ctx.lineTo(r * 1.05, (-.82 + i * .41) * r); ctx.stroke(); } }
   ctx.restore();
 }
+// FIX_3_core (S8): рукав вместо стержня. Плечо уходит за край кадра (продолжение плеча по линии локоть→плечо, o.noExt — не продлевать),
+//   рукав цвета пиджака героя (S.body.fillRadial, o.sleeve — свой) с обводкой тушью, толще кисти; манжета o.cuff (по умолч. светлая рубашка);
+//   короткое запястье тушью, дальше кисть (handShape).
+const SLEEVE_DEF = '#34343c';
+function sleeveArm(ctx, o, S, ink, sh, e, hp, w, L) {
+  const st = S && S.body && S.body.fillRadial && S.body.fillRadial.stops, fill = o.sleeve || (st ? st[1][1] : SLEEVE_DEF), dk = st ? st[2][1] : '#16161a';
+  const ul = Math.hypot(sh[0] - hp[0], sh[1] - hp[1]) || 1, ext = o.noExt ? 0 : L * 2.2;   // продление — прочь от кисти (рука «из-за кадра»)
+  const s0 = [sh[0] + (sh[0] - hp[0]) / ul * ext, sh[1] + (sh[1] - hp[1]) / ul * ext];
+  const fl = Math.hypot(hp[0] - e[0], hp[1] - e[1]) || 1, wr = .8 - Math.min(.25, w * .9 / fl);   // конец рукава — до кисти
+  const cw = [lerp(e[0], hp[0], wr), lerp(e[1], hp[1], wr)];
+  const wu = w * 2.5, wl = w * 2.05, lw = Math.max(2, w * .22), outk = ink === '#1C1418' ? '#1b151a' : ink;
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // запястье (тушью) — под рукавом
+  ctx.strokeStyle = outk; ctx.lineWidth = w * 1.1; ctx.beginPath(); ctx.moveTo(...cw); ctx.lineTo(...hp); ctx.stroke();
+  const up = () => { ctx.beginPath(); ctx.moveTo(...s0); ctx.lineTo(...sh); ctx.lineTo(...e); }, lo = () => { ctx.beginPath(); ctx.moveTo(...e); ctx.lineTo(...cw); };
+  ctx.strokeStyle = outk; ctx.lineWidth = wu + lw * 2; up(); ctx.stroke(); ctx.lineWidth = wl + lw * 2; lo(); ctx.stroke();
+  ctx.strokeStyle = fill; ctx.lineWidth = wu; up(); ctx.stroke(); ctx.lineWidth = wl; lo(); ctx.stroke();
+  // тень по нижнему краю и блик по верхнему (свет сверху-слева, как у героев)
+  const nrm = (a, b, k2) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; let nx = -dy / l, ny = dx / l; if (ny < 0) { nx = -nx; ny = -ny; } return [nx * k2, ny * k2]; };
+  const band = (pts, ww, k2, col, lwid) => { ctx.strokeStyle = col; ctx.lineWidth = lwid; ctx.beginPath(); pts.forEach((p, i) => { const q = i ? pts[i - 1] : pts[1], n = i ? nrm(q, p, ww * k2) : nrm(p, q, ww * k2); i ? ctx.lineTo(p[0] + n[0], p[1] + n[1]) : ctx.moveTo(p[0] + n[0], p[1] + n[1]); }); ctx.stroke(); };
+  ctx.globalAlpha = .5; band([s0, sh, e], wu, .28, dk, wu * .3); band([e, cw], wl, .28, dk, wl * .3);
+  ctx.globalAlpha = .35; band([s0, sh, e], wu, -.3, 'rgba(255,255,255,.9)', wu * .1); band([e, cw], wl, -.3, 'rgba(255,255,255,.9)', wl * .1); ctx.globalAlpha = 1;
+  // складки у локтя
+  ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.lineWidth = Math.max(1.5, w * .16);
+  for (const f of [.14, .26]) { const p = [lerp(e[0], cw[0], f), lerp(e[1], cw[1], f)], n = nrm(e, cw, wl * .32); ctx.beginPath(); ctx.moveTo(p[0] - n[0], p[1] - n[1]); ctx.quadraticCurveTo(p[0] + (cw[0] - e[0]) / fl * w * .5, p[1] + (cw[1] - e[1]) / fl * w * .5, p[0] + n[0] * .6, p[1] + n[1] * .6); ctx.stroke(); }
+  // манжета рубашки
+  const c1 = [lerp(e[0], hp[0], wr + Math.min(.08, w * .45 / fl)), lerp(e[1], hp[1], wr + Math.min(.08, w * .45 / fl))];
+  ctx.lineCap = 'butt'; ctx.strokeStyle = outk; ctx.lineWidth = w * 1.55 + lw * 2; ctx.beginPath(); ctx.moveTo(...cw); ctx.lineTo(...c1); ctx.stroke();
+  ctx.strokeStyle = o.cuff && o.cuff !== fill ? o.cuff : '#eeeae2'; ctx.lineWidth = w * 1.55; ctx.beginPath(); ctx.moveTo(...cw); ctx.lineTo(...c1); ctx.stroke();
+  ctx.restore();
+}
 // рука во вставке: sh — плечо (экран; может быть за краем кадра), hand — кисть (экран), k — пикселей на ед. фигуры (тот же масштаб, что
 //   у героя в этой крупности: рука 228 ед., толщина 11 ед., кисть r 12 ед.), C — герой (цвет туши), held(ctx, P, k, info) — предмет в кисти
 //   (person-совместимо: held() выше), grip — форма кисти, elbow ±1 — куда гнуть локоть, a — угол кисти (по умолчанию — по предплечью)
 export function insertArm(ctx, o) {
-  const k = o.k, S = o.C ? o.C.spec : null, ink = (S && S.colors.ink) || INK, L = (S ? S.rig.armL : 228) * k, w = (S ? S.limbW : 11) * k, r = 12 * k;
-  let hp = o.hand; const sh = o.sh, d = Math.hypot(hp[0] - sh[0], hp[1] - sh[1]);
+  const k = o.k, S = o.C ? o.C.spec : null, ink = (S && S.colors.ink) || INK, L = (S ? S.rig.armL : 228) * k, w = (S ? S.limbW : 11) * k, r = (o.rod ? 12 : 13.5) * k;
+  let hp = o.hand, sh = o.sh, d = Math.hypot(hp[0] - sh[0], hp[1] - sh[1]);
+  // рукав (FIX_3_core): плечо ближе длины руки — отодвигаем по линии кисть→плечо до .86 длины (рука почти прямая, плечо за краем, без локтя-петли)
+  if (!o.rod && !o.noExt && d > 1 && d < L * .86) { const f = L * .86 / d; sh = [hp[0] + (sh[0] - hp[0]) * f, hp[1] + (sh[1] - hp[1]) * f]; d = L * .86; }
   if (d > L * .985) hp = [sh[0] + (hp[0] - sh[0]) * L * .985 / d, sh[1] + (hp[1] - sh[1]) * L * .985 / d];
   const ik = elbowIK(sh, hp, L, o.side ?? (hp[0] < sh[0] ? -1 : 1), o.elbow), e = ik.e, fa = Math.atan2(hp[1] - e[1], hp[0] - e[0]);
+  if (o.rod) {   // старый рисунок (стержень) — только по явному o.rod
   ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = ink === '#1C1418' ? '#1b151a' : ink; ctx.lineWidth = w;
   ctx.beginPath(); ctx.moveTo(sh[0], sh[1]); ctx.arcTo(e[0], e[1], hp[0], hp[1], w * 1.2); ctx.lineTo(hp[0], hp[1]); ctx.stroke();
   ctx.lineWidth = w * 1.12; ctx.beginPath(); ctx.moveTo(sh[0], sh[1]); ctx.lineTo((sh[0] * 2 + e[0]) / 3, (sh[1] * 2 + e[1]) / 3); ctx.stroke();
   ctx.strokeStyle = 'rgba(107,97,112,.55)'; ctx.lineWidth = w * .28; ctx.beginPath(); ctx.moveTo(sh[0] - w * .2, sh[1] - w * .2); ctx.arcTo(e[0] - w * .2, e[1] - w * .2, hp[0] - w * .2, hp[1] - w * .2, w * 1.2); ctx.stroke();   // блик
   if (o.cuff) { ctx.strokeStyle = o.cuff; ctx.lineWidth = w * 1.25; ctx.lineCap = 'butt'; const c0 = [lerp(e[0], hp[0], .72), lerp(e[1], hp[1], .72)], c1 = [lerp(e[0], hp[0], .8), lerp(e[1], hp[1], .8)]; ctx.beginPath(); ctx.moveTo(...c0); ctx.lineTo(...c1); ctx.stroke(); }
   ctx.restore();
+  } else sleeveArm(ctx, o, S, ink, sh, e, hp, w, L);
   const info = { a: fa, e, side: o.side ?? 1, s: k, reach: d <= L * .985 };
   if (o.held) o.held(ctx, hp, k, info);
   handShape(ctx, hp, r, o.a ?? fa, o.grip || (o.held ? 'fist' : 'point'), ink);
@@ -460,6 +495,6 @@ export function overShoulder(ctx, t, T, o) {
   let R = null;
   soft(ctx, o.blur ?? 2.5, c => { R = person(c, V, t, T, { C: o.C, at: AT, fs, view: 'back', facing: -side, keys: o.keys || [[0, 'neutral']], light: o.light || [-1, -.5], mouth: 'flat', sp: '', hideArm: side > 0 ? 'L' : 'R' }); }, 1, o.dark ?? .5);
   const sh = R ? R.sh[side > 0 ? 0 : 1] : [W / 2 + side * 700, H];                   // плечо на стороне кадра (вид со спины: левое экранное — ближе к центру)
-  const r = insertArm(ctx, { C: o.C, sh, hand: o.hand, k: fs, held: o.held, grip: o.grip, side: -side, a: o.a });
+  const r = insertArm(ctx, { C: o.C, sh, hand: o.hand, k: fs, held: o.held, grip: o.grip, side: -side, a: o.a, noExt: true, sleeve: o.sleeve });
   return { ...r, body: R };
 }

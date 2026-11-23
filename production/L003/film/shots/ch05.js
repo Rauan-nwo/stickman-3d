@@ -30,7 +30,7 @@ function board(c, v, text, o = {}) { const P = S(v, [o.x ?? 1010, o.y ?? 300]), 
   if (on > 0 && text) txt(c, text, P[0], P[1] + h * .04, h * .5, { col: o.col || `rgba(255,196,70,${on})`, glow: o.glow || 'rgba(255,150,30,.9)', font: "'Courier New', monospace", w: 900, max: w * .9 });
   c.restore(); if (on > 0) glowSpot(c, P[0], P[1], w * .6, o.rgb || '255,180,60', .18 * on); }
 // хлопки (ревью 2 #170: на уровне груди, размах шире): кисти у груди сходятся-расходятся
-const clap = (at, fs, t, k = 1, ph = 0) => { const sep = (6 + 46 * Math.abs(Math.sin(t * 9 + ph))) * fs * 1.6, cx = at[0], cy = at[1] - 560 * fs; return { L: { k, to: [cx - sep, cy] }, R: { k, to: [cx + sep, cy] } }; };
+const clap = (at, fs, t, k = 1, ph = 0) => { const sep = (22 + 40 * Math.abs(Math.sin(t * 9 + ph))) * fs * 1.6, cx = at[0], cy = at[1] - 500 * fs; return { L: { k, to: [cx - sep, cy] }, R: { k, to: [cx + sep, cy] } }; };
 // мел на полу: линия от a к b, k 0..1 — проведена
 function chalk(c, v, a, b, k) { if (k <= 0) return; const A0 = S(v, a), B0 = S(v, b), e = [lerp(A0[0], B0[0], k), lerp(A0[1], B0[1], k)]; c.save(); c.lineCap = 'round';
   c.strokeStyle = 'rgba(240,236,226,.88)'; c.lineWidth = 9 * v.k; c.setLineDash([46 * v.k, 9 * v.k]); c.beginPath(); c.moveTo(...A0); c.lineTo(...e); c.stroke(); c.restore(); }
@@ -71,7 +71,7 @@ export const SHOTS = {
         moneyBag(c, [cx, y + h - 40], 120 * lerp(.62, 1.15, g), ''); if (g > 0) for (let i = 0; i < 3; i++) { const u = clamp((t - tm - i * .2) / .5); if (u > 0 && u < 1) txt(c, '$', cx + (i - 1) * 120, y + h - 220 - 140 * u, 54, { col: `rgba(40,110,30,${1 - u})` }); } } },
       { lit: tl, draw: (c, cx, y, w, h) => { const base = y + h - 40; c.fillStyle = '#6a5a4a'; c.strokeStyle = INK; c.lineWidth = 4; c.fillRect(cx - 90, base - 150, 180, 150); c.strokeRect(cx - 90, base - 150, 180, 150);   // пьедестал
         txt(c, 'INTEL', cx, base - 75, 40, { col: '#e8dbbb' });
-        const P = fall <= 0 ? [cx, base - 150] : [cx + 150 * E.outCubic(fall), lerp(base - 150, base, fy) - bnc]; crown(c, P, 170, fall * 1.9);
+        const P = fall <= 0 ? [cx, base - 150] : [cx + 70 * E.outCubic(fall), lerp(base - 150, base, fy) - bnc]; crown(c, P, 170, fall * 1.9);   // ревью 3 #176: откат короче — корона в панели
         txt(c, 'LEAD ↓', cx, y + 80, 76, { col: `rgba(176,32,42,${clamp((t - tl) / .2)})`, max: w - 40 }); A.track(c, 'crown', P, fall > 0 && fall < 1 ? 'air' : 'lying'); } }]); },
   '5|Before the report, Wall Street was split three': x => { const { ctx, t } = x, t3 = W_(x, 'three', EV(x, 0, 2.28));   // ОБЩИЙ зал: трейдеры толпой в центре; на «three» мелом по полу проводятся две линии — трейдеры расходятся в три лагеря по двое (SELL · HOLD · BUY мелом на полу)
     const v = V(x, { cx: 990, cy: 640, k: 1.15 }, .35, .25), ck = E.inOutSine(u01(t, t3 - .5, .45)), lab = u01(t, t3 + .3, .4);

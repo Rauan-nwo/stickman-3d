@@ -59,6 +59,7 @@ const SPOTS = {
   none: { a: [.38, .62], b: [.64, .62], prop: [.5, .6] },
 };
 // вставки: фокус по слову в колонке «план» (иначе — prop плейта)
+const TPL_OWN = { 'T-wheel': /^JENSEN$/, 'T-arch': /^JENSEN$/ };   // FIX_3_core: надписи, которые шаблон рисует сам (wheelShot — ступица, archShot — замковый камень)
 const INS_AT = [[/табло/, [.5, .12]], [/календар/, [.5, .4]], [/ТВ|экран|монитор|ноутбук/, [.6, .3]]];
 // локация -> [плейт, плейт обратной точки]; null-ключ 'none' — тёмная стена. Все — ЗАГЛУШКИ до плейтов L003 (assets_needed.md)
 const LOCP = { 'L01-boardroom': ['bg_spacex_boardroom'], 'L02-ceo-office': ['bg_nvidia_ceo_office', 'bg_nvidia_office_reverse'], 'L03-two-desks': ['bg_nvidia_office_dry'],
@@ -228,6 +229,11 @@ export function animatic(stage, opt, HK = {}) {
       }
       return T.bigNumber(ctx, t, st[i]);
     }
+    if (HK.final && c.sub) {   // FIX_3_core (#2, S11): подзаголовок крупно (68 px, не 32 px шаблона) под чертой; вещи события («ONE COMPANY») — второй строкой ниже, на своём слове
+      const o = numOpts({ ...c, sub: '' }, d); T.bigNumber(ctx, t, o);
+      const y0 = (o.cy ?? H * .5) + (/(THOUSAND|MILLION|BILLION|TRILLION)/i.test(JSON.stringify({ ...c, sub: '' })) ? (o.size ?? 300) * .86 + 150 : (o.size ?? 300) * .56 + 104);
+      bigLine(ctx, c.sub, y0, t - (o.at + o.countDur + .15));
+      numExtras(s, d).forEach((x, k) => bigLine(ctx, x.q, y0 + 92 * (k + 1), t - x.t)); return; }
     T.bigNumber(ctx, t, numOpts(c, d));
   }
   // финал (ревью 1, #173 #282): вторая стадия считает ОТ удара первой (а не с первого кадра), первая плавно уезжает вверх и остаётся;
@@ -285,6 +291,8 @@ export function animatic(stage, opt, HK = {}) {
   }
   function splitShot(ctx, s, t, d, cam) {
     const P = SPLITS[s.n] ? SPLITS[s.n](d, s, t) : { panes: [{}, {}], tag: '' };
+    const ART = HK.final && HK.splitArt ? HK.splitArt(s) : null;   // FIX_3_core (S10): у каждого окна рисунок с первого кадра, слова — на слове
+    if (ART) { const full = SPLITS[s.n] ? SPLITS[s.n](d, s, d).panes : []; P.panes = ART.map((a, i) => ({ ...(P.panes[i] || {}), paper: false, text: '', lit: null, art: a, full: a.text ?? ((full[i] || {}).text || ''), at: a.at ?? (full[i] || {}).lit ?? 0 })); }
     const n = P.panes.length, pw = W / n;
     P.panes.forEach((p, i) => {
       ctx.save(); ctx.beginPath(); ctx.rect(i * pw + 4, 0, pw - 8, H); ctx.clip(); ctx.translate(i * pw + pw / 2 - W / 2, 0);
@@ -294,6 +302,7 @@ export function animatic(stage, opt, HK = {}) {
       ctx.restore();
       p = { ...p, drawn };
       const cx = i * pw + pw / 2;
+      if (p.art) paneArt(ctx, p, P.panes, cx, pw, t);
       if (p.paper) {                                     // лист бумаги с надписью
         const w = pw * .78, h = H * .56, y = H * .2;
         ctx.save(); ctx.fillStyle = 'rgba(2,3,8,.5)'; ctx.fillRect(cx - w / 2 + 14, y + 18, w, h);
@@ -317,6 +326,76 @@ export function animatic(stage, opt, HK = {}) {
     tag3d(ctx, 'T-SPLIT: ' + (P.tag || s.framing.replace(/^шаблон /, '')));
   }
 
+  // ---------- FIX_3_core (S10): рисунки окон сплита (HK.splitArt(s) -> [{ art, ... }] по окнам) ----------
+  //   art: folder (папка; слово — красный штамп на слове), chip (v: curves|triangles; cross: № окна — красный крест на его слове), tower (оргсхема-башня растёт на слове),
+  //   skyline (ряд офисных башен), stairs (v: intel — осыпается | nvidia — вырастает выше на слове), bear (медведь), hub (колесо вокруг одного человека)
+  // Лист и рисунок — с первого кадра; слово окна — крупно сверху, впечатывается на своём слове (p.at). Без HK.splitArt шаблон прежний.
+  function paneArt(ctx, p, panes, cx, pw, t) {
+    const a = p.art, w = Math.min(pw * .8, 820), h = H * .74, y = H * .12, ink = '#231a14', u = t - p.at, on = u >= 0;
+    ctx.save(); ctx.fillStyle = 'rgba(2,3,8,.5)'; ctx.fillRect(cx - w / 2 + 14, y + 18, w, h);
+    ctx.fillStyle = '#ece2c6'; ctx.fillRect(cx - w / 2, y, w, h); ctx.strokeStyle = '#0b0910'; ctx.lineWidth = 5; ctx.strokeRect(cx - w / 2, y, w, h);
+    ctx.beginPath(); ctx.rect(cx - w / 2, y, w, h); ctx.clip();
+    const ay = y + h * .6, S = Math.min(w, h) * .62;
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.strokeStyle = ink; ctx.lineWidth = 6;
+    const box = (x0, y0, ww, hh, f) => { ctx.fillStyle = f; ctx.fillRect(x0, y0, ww, hh); ctx.strokeRect(x0, y0, ww, hh); };
+    const word = !!p.full && on;
+    if (a.art === 'folder') {
+      const fw = S * 1.25, fh = S * .9, x0 = cx - fw / 2, y0 = ay - fh / 2 + 20;
+      ctx.fillStyle = '#c99a4e'; ctx.beginPath(); ctx.moveTo(x0, y0 + 14); ctx.lineTo(x0, y0 - 30); ctx.lineTo(x0 + fw * .34, y0 - 30); ctx.lineTo(x0 + fw * .4, y0 + 14); ctx.closePath(); ctx.fill(); ctx.stroke();
+      box(x0 + 26, y0 - 12, fw - 52, fh * .5, '#f6f1e4');
+      box(x0, y0 + 14, fw, fh, '#ddb466'); ctx.fillStyle = '#f6f1e4'; ctx.fillRect(cx - 130, y0 + 50, 260, 56); ctx.strokeRect(cx - 130, y0 + 50, 260, 56);
+      ctx.fillStyle = ink; ctx.font = "800 36px 'Courier New', monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('CASE FILE', cx, y0 + 79);
+      if (word) { const k = clamp(u / .18), sc = lerp(1.7, 1, outCubic(k)); ctx.save(); ctx.translate(cx, y0 + fh * .62); ctx.rotate(-.13); ctx.scale(sc, sc); ctx.globalAlpha = k;
+        ctx.font = "900 70px Bahnschrift, 'Segoe UI', sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; const tw = Math.min(fw * .95, ctx.measureText(p.full).width + 50);
+        ctx.strokeStyle = '#c0302a'; ctx.lineWidth = 9; ctx.strokeRect(-tw / 2, -54, tw, 108); ctx.fillStyle = '#c0302a'; ctx.fillText(p.full, 0, 4, tw - 30); ctx.restore(); }
+    } else if (a.art === 'chip') {
+      const cw = S * .95, x0 = cx - cw / 2, y0 = ay - cw / 2, tri = a.v === 'triangles';
+      ctx.fillStyle = '#c9a24a'; for (let k = 0; k < 6; k++) { const q = x0 + cw * (.14 + k * .145); for (const [px, py, qw, qh] of [[q - 8, y0 - 34, 16, 34], [q - 8, y0 + cw, 16, 34], [x0 - 34, q - 8, 34, 16], [x0 + cw, q - 8, 34, 16]]) { ctx.fillRect(px, py, qw, qh); ctx.strokeRect(px, py, qw, qh); } }
+      box(x0, y0, cw, cw, tri && on ? '#2f6a3c' : '#2c4a34'); box(x0 + cw * .14, y0 + cw * .14, cw * .72, cw * .72, '#1a2a20');
+      const ix = x0 + cw * .2, iy = y0 + cw * .2, iw = cw * .6; ctx.strokeStyle = tri ? '#8aff9e' : '#9ecbff'; ctx.lineWidth = 5;
+      if (!tri) for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.moveTo(ix, iy + iw * (.2 + k * .3)); ctx.bezierCurveTo(ix + iw * .3, iy + iw * (k * .3 - .15), ix + iw * .7, iy + iw * (.55 + k * .3), ix + iw, iy + iw * (.15 + k * .3)); ctx.stroke(); }
+      else { const nn = 3, st = iw / nn; for (let r = 0; r < nn; r++) for (let c = 0; c < nn; c++) { const X = ix + c * st, Y = iy + r * st; ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(X + st, Y); ctx.lineTo(X, Y + st); ctx.closePath(); ctx.moveTo(X + st, Y); ctx.lineTo(X + st, Y + st); ctx.lineTo(X, Y + st); ctx.stroke(); } }
+      ctx.strokeStyle = ink; ctx.lineWidth = 6;
+      if (a.cross != null) { const tc = (panes[a.cross] || {}).at ?? 99, k = clamp((t - tc) / .3); if (k > 0) { ctx.strokeStyle = '#d8262a'; ctx.lineWidth = 26; const r = cw * .62;
+        ctx.beginPath(); ctx.moveTo(cx - r, ay - r); ctx.lineTo(cx - r + 2 * r * clamp(k * 2), ay - r + 2 * r * clamp(k * 2)); ctx.stroke();
+        if (k > .5) { ctx.beginPath(); ctx.moveTo(cx + r, ay - r); ctx.lineTo(cx + r - 2 * r * clamp(k * 2 - 1), ay - r + 2 * r * clamp(k * 2 - 1)); ctx.stroke(); } } }
+    } else if (a.art === 'tower') {
+      const labs = ['…', '…', 'VP', 'COO', 'CEO'], fh = Math.min(100, h * .14), fw = S * .95, base = y + h - 40, n0 = 2, k = on ? outBack(clamp(u / .7)) : 0, nf = n0 + (labs.length - n0) * k;
+      ctx.fillStyle = '#5a4a3a'; ctx.fillRect(cx - fw * .7, base, fw * 1.4, 12);
+      for (let i = 0; i < labs.length; i++) { const vis = clamp(nf - i); if (vis <= 0) break; const yy = base - (i + 1) * fh, ww = fw * (1 - i * .08);
+        ctx.save(); ctx.beginPath(); ctx.rect(cx - fw, yy - 4, fw * 2, fh * vis + 4); ctx.clip(); ctx.translate(0, fh * (1 - vis)); box(cx - ww / 2, yy, ww, fh, i === labs.length - 1 ? '#3a4660' : '#56627a');
+        ctx.fillStyle = '#ffd98a'; for (let j = 0; j < 3; j++) ctx.fillRect(cx - ww / 2 + 18 + j * 46, yy + 18, 24, 22);
+        ctx.fillStyle = '#f6f1e4'; ctx.font = `800 ${Math.round(fh * .5)}px Bahnschrift, 'Segoe UI', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(labs[i], cx + ww * .2, yy + fh * .55); ctx.restore(); }
+    } else if (a.art === 'skyline') {
+      const base = y + h - 40, cols = [['#4a5670', .5], ['#56627a', .78], ['#3a4660', .62]]; ctx.fillStyle = '#5a4a3a'; ctx.fillRect(cx - S * .85, base, S * 1.7, 12);
+      cols.forEach(([c, hk], i) => { const bw = S * .42, bh = h * hk * .8, x0 = cx - S * .72 + i * S * .5; box(x0, base - bh, bw, bh, c); ctx.fillStyle = '#ffd98a';
+        for (let r = 0; r < Math.floor((bh - 30) / 60); r++) for (let j = 0; j < 3; j++) if ((r * 3 + j + i) % 4) ctx.fillRect(x0 + 16 + j * (bw - 32) / 3, base - bh + 20 + r * 60, 20, 26); });
+    } else if (a.art === 'stairs') {
+      const nv = a.v === 'nvidia', col = nv ? '#5fa82c' : '#3a6ab0', base = y + h - 40, stw = S * .26, sth = h * .085;
+      const n = nv ? 2 + 4 * (on ? outBack(clamp(u / .6)) : 0) : 5, x0 = cx - stw * (nv ? 2.6 : 2.5);
+      ctx.fillStyle = '#5a4a3a'; ctx.fillRect(cx - S * .85, base, S * 1.7, 12);
+      for (let i = 0; i < Math.ceil(n); i++) { const fr = Math.min(1, n - i); let dy = 0, rot = 0, al = 1;
+        if (!nv && i >= 2) { const q = t - (.3 + (4 - i) * .55); if (q > 0) { dy = 900 * q * q; rot = q * 2 * (i % 2 ? 1 : -1); al = clamp(1 - q * 1.2); } }
+        if (al <= 0 || fr <= 0) continue; ctx.save(); ctx.globalAlpha = al; const bx = x0 + i * stw * (nv ? .9 : 1), bh = sth * (i + 1) * fr;
+        ctx.translate(bx + stw / 2, base - bh / 2 + dy); ctx.rotate(rot); box(-stw / 2, -bh / 2, stw, bh, col); ctx.restore(); }
+      if (!nv && t > .3) { ctx.fillStyle = 'rgba(90,100,130,.7)'; for (let k = 0; k < 12; k++) { const q = (t * 1.1 + k * .13) % 1; ctx.fillRect(x0 + stw * (2.2 + (k % 3)) + Math.sin(k * 7) * 30, base - sth * 4.5 + q * sth * 4.5, 9, 9); } }
+    } else if (a.art === 'bear') {
+      const R = S * .36; ctx.fillStyle = '#7a4e2c'; for (const sx of [-1, 1]) { ctx.beginPath(); ctx.arc(cx - R * .25 + sx * R * .78, ay - R * .78, R * .36, 0, 6.283); ctx.fill(); ctx.stroke(); }
+      ctx.fillStyle = '#7a4e2c'; ctx.beginPath(); ctx.arc(cx - R * .25, ay, R, 0, 6.283); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#c99a6a'; ctx.beginPath(); ctx.ellipse(cx - R * .25, ay + R * .35, R * .45, R * .34, 0, 0, 6.283); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = ink; ctx.beginPath(); ctx.ellipse(cx - R * .25, ay + R * .2, R * .16, R * .11, 0, 0, 6.283); ctx.fill(); for (const sx of [-1, 1]) { ctx.beginPath(); ctx.arc(cx - R * .25 + sx * R * .38, ay - R * .18, R * .09, 0, 6.283); ctx.fill(); }
+      ctx.strokeStyle = '#d8262a'; ctx.lineWidth = 16; const ax = cx + R * 1.15; ctx.beginPath(); ctx.moveTo(ax, ay - R * .8); ctx.lineTo(ax, ay + R * .8); ctx.moveTo(ax - R * .3, ay + R * .45); ctx.lineTo(ax, ay + R * .85); ctx.lineTo(ax + R * .3, ay + R * .45); ctx.stroke();
+    } else if (a.art === 'hub') {
+      const R = S * .5; ctx.strokeStyle = '#8a7a5a'; ctx.lineWidth = 12; ctx.beginPath(); ctx.arc(cx, ay, R, 0, 6.283); ctx.stroke(); ctx.lineWidth = 3;
+      for (let k = 0; k < 16; k++) { const q = k / 16 * 6.283; ctx.beginPath(); ctx.moveTo(cx, ay); ctx.lineTo(cx + Math.cos(q) * R, ay + Math.sin(q) * R); ctx.stroke(); ctx.fillStyle = '#56627a'; ctx.beginPath(); ctx.arc(cx + Math.cos(q) * R, ay + Math.sin(q) * R, 12, 0, 6.283); ctx.fill(); }
+      ctx.fillStyle = '#121014'; ctx.strokeStyle = '#d4a548'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(cx, ay, R * .36, 0, 6.283); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#f1e6cc'; ctx.font = "800 40px Bahnschrift, 'Segoe UI', sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('JENSEN', cx, ay + 2, R * .66);
+    }
+    if (word && a.art !== 'folder' && a.art !== 'tower') {   // слово окна сверху, впечатывается на своём слове
+      const k = clamp(u / .2), sc = lerp(1.35, 1, outCubic(k)), long = p.full.length > 14, fs = long ? 60 : 92; ctx.save(); ctx.globalAlpha = k; ctx.translate(cx, y + (long ? 110 : 92)); ctx.scale(sc, sc);
+      ctx.fillStyle = a.col || ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `800 ${fs}px Bahnschrift, 'Segoe UI', sans-serif`;
+      const ws = long ? wrapT(ctx, p.full, w - 60) : [p.full]; ws.forEach((ln, j) => ctx.fillText(ln, 0, (j - (ws.length - 1) / 2) * fs * 1.1, w - 50)); ctx.restore(); }
+    ctx.restore();
+  }
   // финал: рисунок на листе сплита (#199): crane — кран над недостроенной стойкой, rack — стойка с огнями
   function paneFinal(ctx, p, cx, y, w, h, t) {
     ctx.fillStyle = '#231a14'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = "800 96px Bahnschrift, 'Segoe UI', sans-serif"; ctx.fillText(p.text, cx, y + 80, w - 40);
@@ -517,6 +596,21 @@ export function animatic(stage, opt, HK = {}) {
     for (const [nm, role] of LOWER[s.n] || []) r += ' ' + (role ? `${nm} — ${role}` : nm).toUpperCase();
     if (YEAR[s.n]) r += ' ' + YEAR[s.n].toUpperCase();
     ctCache.set(s.n, r); return r; };
+  // FIX_3_core: крупная строка под цифрой T-number (впечатывается на своём слове)
+  function bigLine(ctx, q, y, u) { if (u < 0) return; const k = clamp(u / .25); ctx.save(); ctx.globalAlpha = k; ctx.translate(W / 2, y); const sc = lerp(1.25, 1, outBack(k)); ctx.scale(sc, sc);
+    ctx.font = "800 68px Bahnschrift, 'Segoe UI', sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.letterSpacing = '6px';
+    ctx.lineWidth = 10; ctx.strokeStyle = '#0b0910'; ctx.strokeText(q, 0, 0, W - 200); ctx.fillStyle = '#f1e6cc'; ctx.fillText(q, 0, 0, W - 200); ctx.letterSpacing = '0px'; ctx.restore(); }
+  // FIX_3_core: листок отрывного календаря с надписью (T-scale «2 WEEKS»)
+  function calCard(ctx, q, x, y, u) { if (u < 0) return; const k = outBack(clamp(u / .3)), w = 300, h = 220; ctx.save(); ctx.translate(x, y + (1 - k) * -60); ctx.globalAlpha = clamp(u / .15); ctx.rotate(-.04);
+    ctx.fillStyle = 'rgba(2,3,8,.45)'; ctx.fillRect(-w / 2 + 10, 12, w, h); ctx.fillStyle = '#f2ead6'; ctx.fillRect(-w / 2, 0, w, h); ctx.fillStyle = '#b8322a'; ctx.fillRect(-w / 2, 0, w, 56);
+    ctx.strokeStyle = '#0b0910'; ctx.lineWidth = 5; ctx.strokeRect(-w / 2, 0, w, h); ctx.fillStyle = '#d8d0bc'; for (const dx of [-80, 80]) { ctx.beginPath(); ctx.arc(dx, 4, 10, 0, 6.283); ctx.fill(); ctx.stroke(); }
+    const m = q.match(/^(\S+)\s+(.*)$/) || [q, q, '']; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#231a14'; ctx.font = "800 96px Bahnschrift, 'Segoe UI', sans-serif"; ctx.fillText(m[1], 0, 116, w - 30);
+    ctx.font = "800 40px Bahnschrift, 'Segoe UI', sans-serif"; ctx.fillText(m[2], 0, 186, w - 30); ctx.restore(); }
+  // FIX_3_core: вещи события T-number, которых нет в шаблоне (тот же отбор, что в events) — для второй строки под цифрой
+  const nxCache = new Map();
+  function numExtras(s, d) { if (nxCache.has(s.n)) return nxCache.get(s.n); const ct = confText(s), nz = x => String(x).toUpperCase().replace(/[^A-Z0-9$%]/g, ''), ctN = nz(ct), out = [];
+    for (const e of evList(s, d)) for (const q of e.quotes.slice(0, 2)) if (!ctN.includes(nz(q)) && !(HK.skipProp && HK.skipProp(s, q))) out.push({ q, t: e.t });
+    nxCache.set(s.n, out); return out; }
   function events(ctx, s, t, d, cam) {
     const ev = evList(s, d); if (!ev.length) return;
     const ct = confText(s), props = [];
@@ -526,12 +620,18 @@ export function animatic(stage, opt, HK = {}) {
       const w = ctx.measureText('8 / 10').width + 90; ctx.fillStyle = 'rgba(8,6,12,.82)'; ctx.beginPath(); ctx.roundRect(-w / 2, -70, w, 140, 14); ctx.fill(); ctx.strokeStyle = '#5dff9a'; ctx.lineWidth = 5; ctx.stroke();
       ctx.fillStyle = '#5dff9a'; ctx.fillText('8 / 10', 0, 4); ctx.restore(); } }
     const inConf = q => (HK.final && ctN.includes(nz(q))) || [q, ...q.split(' — ')].some(x => ct.includes(x.toUpperCase()) || ct.includes(JSON.stringify(x).slice(1, -1).toUpperCase())) && q.split(' — ').every(x => ct.includes(JSON.stringify(x).slice(1, -1).toUpperCase()));
-    for (const e of ev) for (const q of e.quotes.slice(0, 2)) if (!inConf(q)) props.push({ e, q });   // уже есть на шаблоне (целиком или частями через « — ») — не дублируем
+    const own = HK.final ? TPL_OWN[s.loc] : null;   // FIX_3_core: надпись рисует сам шаблон (ступица колеса, замковый камень) — ярлык ядра не дублирует
+    for (const e of ev) for (const q of e.quotes.slice(0, 2)) if (!inConf(q) && !(own && own.test(q.trim()))) props.push({ e, q });   // уже есть на шаблоне (целиком или частями через « — ») — не дублируем
     // вещи в кадре: стопкой сверху по центру (на шаблоне цифры и документа — справа), каждая со своего слова до конца плана
     // финал: на 3D-планах вещи события рисует сама сцена (таблички, табло DAY, счётчик) — плашка ядра поверх 3D не нужна (ревью 1: #85 #248 #307)
     const shown = HK.final && s.loc.startsWith('3D-') ? [] : props.filter(p => t >= p.e.t && !(HK.skipProp && HK.skipProp(s, p.q)));
     const side = /^T-(doc|number|xpost|phone)$/.test(s.loc), px = s.loc === 'T-doc' ? W * .835 : s.loc === 'T-number' ? W * .8 : side ? W * .84 : W / 2, py = s.loc === 'T-number' ? H * .4 : H * .2;
-    shown.forEach((p, k) => { stub('prop', s, p.q); prop(ctx, p.q, p.e.kind, px, py + (k % 4) * 124, t - p.e.t, side ? 560 : W - 120); });   // вещь ядра поверх кадра — в финале флаг (С7)
+    if (HK.final && s.loc === 'T-number' && NUMBERS[s.n] && NUMBERS[s.n](d, s, d).sub) { return evTail(ctx, s, t, d, ev); }   // FIX_3_core (#2): строку рисует numberShot под цифрой
+    if (HK.final && s.loc === 'T-scale') { const cal = shown.filter(p => /WEEK|DAY|MONTH/.test(p.q)); cal.forEach(p => calCard(ctx, p.q, W / 2, H * .13, t - p.e.t)); shown.splice(0, shown.length, ...shown.filter(p => !cal.includes(p))); }   // #137: «2 WEEKS» — листок календаря, не ярлык
+    shown.forEach((p, k) => { stub('prop', s, p.q); prop(ctx, p.q, p.e.kind, px, py + (k % 4) * 124, t - p.e.t, side ? 560 : W - 120); });
+    evTail(ctx, s, t, d, ev);
+  }
+  function evTail(ctx, s, t, d, ev) {   // вещь ядра поверх кадра — в финале флаг (С7)
     let cur = null; for (const e of ev) if (t >= e.t) cur = e;
     if (cur && !HK.final && opt.sheet !== '1') note(ctx, cur.note, t - cur.t);
     const lampOwn = HK.final && HK.lamp && HK.lamp(s);      // финал: лампу ставит постановка (её свет и ореол) — ядро не темнит кадр

@@ -31,6 +31,15 @@ const LOWER_WHO = { 'JENSEN HUANG': ['jensen', 'jensen93', 'jensen97'], 'COLETTE
 export const TITLE_WHO = [[/^JENSEN HUANG/, 'jensen'], [/^ALICE HUANG/, 'alice', true], [/^KIMBERLY POWELL/, 'kimberly'], [/^DIRECT BUYER/, 'office'], [/^\?$/, 'unknown', true]];
 const G = window;
 
+// FIX_3_core (S10): окна T-split ядра — рисунок с первого кадра, слово окна на своём слове (animatic/core.js paneArt).
+//   at — своё время слова (иначе — из conf.js SPLITS), cross — № окна, на слове которого крест. Планы, которые глава рисует сама (#176, #212, #223), — не здесь.
+const SPLIT_ART = {
+  60: [{ art: 'folder' }, { art: 'folder' }],                                                   // папки; штампы NO CHARGES / NO PROOF на словах
+  66: [{ art: 'chip', v: 'curves', at: 0, cross: 1 }, { art: 'chip', v: 'triangles', col: '#2f6a3c' }],   // CURVES с первого кадра, на «wrong» — TRIANGLES и крест
+  94: [{ art: 'tower', text: '' }, { art: 'skyline', text: '' }],                            // оргсхема-башня растёт на «tower»; справа — ряд обычных офисных башен
+  148: [{ art: 'stairs', v: 'intel', at: 0, col: '#2c4f8a' }, { art: 'stairs', v: 'nvidia', col: '#3f7a1c' }],   // INTEL осыпается; на «passed» NVIDIA вырастает выше
+  178: [{ art: 'bear' }, { art: 'hub' }],                                                       // медведь (BEAR на «bear»), колесо вокруг Дженсена (NO INSIDER… на «insider»)
+};
 export function filmDef(ST) {   // ST = { SHOTS, OVER, SKIP_PROPS, FLASH, HEROES, LAMP } — таблицы постановки (shots/merge.js)
   return {
   fps: FPS, size: [W, H],
@@ -121,6 +130,7 @@ export function filmDef(ST) {   // ST = { SHOTS, OVER, SKIP_PROPS, FLASH, HEROES
       skipProp: (s, q) => !!(SKIP_PROPS[s.n] && SKIP_PROPS[s.n].test(q)),
       splitPane: solo ? null : paneHero,
       boardItem, lowerAt,
+      splitArt: s => SPLIT_ART[s.n] || null,                                 // FIX_3_core (S10): рисунки окон сплитов ядра
       lamp: s => !!LAMP[s.n],
     });
   },

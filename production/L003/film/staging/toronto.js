@@ -1,7 +1,7 @@
 // ГОТОВО: L10 зал конкурса 2012 — плейт, точки, масштаб, маски, базовые кадры (проверено листом locations_sheet / marks).
 // staging/toronto.js — ПРАВКА. Плейт: staging/plates/bg_toronto.png. Сгенерировано plates/gen_modules.py из plates/plates.json — правки разметки
 //   делать в plates/make_plates.py (рисунок и точки в одном месте) и перегенерировать.
-// экран (замер по яркости): (np.int64(503), np.int64(240), np.int64(1259), np.int64(649)) L10: на сцене масштаб .29 (meta.spotFs), в проходе — по fsAt; экран — quad screen (CAT/DOG рисует постановка).
+// экран: quad screen по рамке плейта 548..1382 × 244..602 (FIX_3_core #84; авто-замер по яркости ошибался). L10: на сцене масштаб .29 (meta.spotFs), в проходе — по fsAt; экран — quad screen (CAT/DOG рисует постановка).
 // Точки: podium, stageR, aisle, aisleFar. Кадры: wide, screen, podium, aisle. Маски: —. Плоскости: screen.
 import { makeLoc, onQuad, toS } from './kit.js';
 import PL from './plates/plates.json';

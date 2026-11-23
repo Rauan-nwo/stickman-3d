@@ -27,7 +27,7 @@
 //   trump        — Дональд Трамп: светлая объёмная укладка, тёмно-синий костюм, белая рубашка, длинный красный галстук; шире в плечах; немой
 //   jobs85       — Стив Джобс 1985: тёмные волосы до ушей с пробором, серый костюм, бабочка
 //   jobs11       — Стив Джобс 2011: чёрная водолазка, круглые очки без оправы, короткие с проседью, щетина-борода; худой
-//   cook11 / cook — Тим Кук 2011 / 2026: короткий ёжик (с проседью / белый), прямоугольные очки без оправы, тёмная рубашка без галстука
+//   cook11 / cook — Тим Кук 2011 / 2026: серебристый пробор и прямоугольные очки (2011) / белый ёжик (2026), прямоугольные очки без оправы, тёмная рубашка без галстука
 //   lisaSu       — Лиза Су: чёрное каре с чёлкой, чёрный жакет поверх красной блузы; lisaSuRobe — красный боксёрский халат (AMD по C.spec.robeK)
 //   chang        — Моррис Чанг (TSMC 2013): белый венчик, крупные очки в тёмной оправе, серый костюм, синий галстук
 //   sega         — руководитель Sega 1993 (SEGA EXECUTIVE, без имени): чёрные с проседью на пробор, очки (снимает: pose.glassesOff 0..1), костюм
@@ -127,7 +127,7 @@ HATS.L3_jones = H({ style: 'part', light: '#ffffff', mid: '#e2e2e4', dark: '#a8a
 HATS.L3_trump = (x, Hd, S, VW, p) => trumpHair(x, S, VW, p);
 HATS.L3_jobs85 = (x, Hd, S, VW, p) => jobs85Hair(x, S, VW, p);
 HATS.L3_jobs11 = H({ style: 'buzz', light: '#8a8684', mid: '#5c5856', dark: '#2e2c2a', gloss: .15 }, both(rimless(true), stubble));
-HATS.L3_cook11 = H({ style: 'buzz', light: '#b8b8bc', mid: '#86868c', dark: '#4a4a50', gloss: .2 }, rimless(false));
+HATS.L3_cook11 = H({ style: 'part', light: '#f2f2f4', mid: '#c2c2c8', dark: '#84848c', gloss: .45 }, rectGlasses);   // ревью 2 #195 (утв. 2026-11-23): серебристый пробор + прямоугольные очки — отличим от Джобса 2011
 HATS.L3_cook = H({ style: 'buzz', light: '#f4f4f6', mid: '#d4d4d8', dark: '#9a9aa0', gloss: .3 }, rimless(false));
 HATS.L3_lisa = (x, Hd, S, VW, p) => lisaHair(x, S, VW, p);
 HATS.L3_chang = H({ style: 'fringeBald', light: '#ffffff', mid: '#dcdcde', dark: '#a0a0a6' }, bigGlasses);

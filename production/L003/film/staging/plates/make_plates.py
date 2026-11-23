@@ -612,7 +612,8 @@ def bright_box(P, x0, y0, x1, y1, thr=200):
 def toronto():  # L10 зал конкурса 2012 (bg_event_hall + баннер)
     P = from_plate('toronto', os.path.join(A1, 'bg_event_hall.png')); linear(P, 453, .001226)
     sb = bright_box(P, 450, 200, 1450, 650, 215); P.note(f'экран (замер по яркости): {sb}')
-    if sb: P.quad('screen', [(sb[0] + 6, sb[1] + 6), (sb[2] - 6, sb[1] + 6), (sb[2] - 6, sb[3] - 6), (sb[0] + 6, sb[3] - 6)])
+    # FIX_3_core #84: авто-замер по яркости ловит засвет прожекторов вокруг рамки (509..1253 × 246..643) — экран по рамке плейта, ручной замер
+    P.quad('screen', [(548, 244), (1382, 244), (1382, 602), (548, 602)])
     sign(P, 960, 205, 'IMAGENET CHALLENGE · 2012', 34, '#eaf2ff', bg='#16243e', font='bahnschrift.ttf', pad=(30, 12))
     P.spot('podium', 600, 690); P.spot('stageR', 1250, 690); P.spot('aisle', 960, 930); P.spot('aisleFar', 960, 760)
     P.meta['spotFs'] = {'podium': .29, 'stageR': .29}

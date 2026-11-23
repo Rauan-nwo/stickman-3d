@@ -2,8 +2,9 @@
 // Помощники глав 0–2 — shots/lib0_2.js. Правило 3: Алиса Хуанг в кадре не изображается и не подписывается «шпионкой» (её тут нет вовсе:
 // Megaspeed — офис и ящики, без людей). Подписи нижней трети и места — ядро; вещи из «КАПСА» событий — в кадре (SKIP_PROPS).
 import { W_, EV, shake, hash01, gauss } from './common.js';
+import { templates as T, mapProjection as MAPP } from 'engine';
 import { clamp, lerp, E, W, H, toS, camView, glowSpot, L3, A, INK, RED, NV, FONT, SERIF, NOSKIP, jensenTee, whipV, at, headP, chestP, waistP,
-  fgItem, txt, stamp, paperFace, jacket, sheetHeld, signOn, neonK, night, member, brSeat, brFs, brTable } from './lib0_2.js';
+  fgItem, txt, stamp, paperFace, jacket, sheetHeld, signOn, neonK, night, member, brSeat, brFs, brTable, person } from './lib0_2.js';
 import { CEO_DESK, ceoDesk, CHAIR_BACK, jacketOnChair, tickerBoard } from './ch00.js';
 import * as CEO from '../staging/ceo_office.js';
 import * as REV from '../staging/ceo_office_rev.js';
@@ -17,7 +18,7 @@ import * as DJ from '../staging/doj.js';
 
 for (const m of [CEO, REV, BR, TR, NR, MS, CG, CT, DJ]) try { m.L.A(); } catch (e) {}
 const C = { J: L3.jensenB(), AIDE: L3.aide(), CHAIR: L3.boardChair(), BM: L3.boardMember(), BM2: L3.boardMember2(), BG: [0, 1, 2, 3, 4].map(i => L3.boardBg(i)),
-  TRD: L3.trader(), TRD2: L3.trader2(), CONG: [0, 1, 2].map(i => L3.congress(i)), AG: L3.actingAG(), PH: L3.photographer() };
+  TRD: L3.trader(), TRD2: L3.trader2(), KIM: L3.kimberly(), CONG: [0, 1, 2].map(i => L3.congress(i)), AG: L3.actingAG(), PH: L3.photographer() };
 const TOP = A.plane(BR.L.quad('tabletop'), 400, 160);
 
 // ---------- печатный станок (редакция): лента газеты бежит по валам; num — цифра на полосе (0..1 всплывает) ----------
@@ -73,6 +74,11 @@ const sandwich = A.held(q => { q.save(); q.rotate(Math.PI / 2); q.fillStyle = '#
 function sandwichAt(ctx, P, s, a, flat = 1) { ctx.save(); ctx.translate(...P); ctx.rotate(a); ctx.scale(s, s * flat); ctx.fillStyle = '#e0b060'; ctx.beginPath(); ctx.ellipse(0, -10, 48, 14, 0, 0, Math.PI * 2); ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = INK; ctx.stroke();
   ctx.fillStyle = '#6aa040'; ctx.fillRect(-46, -2, 92, 7); ctx.fillStyle = '#e0b060'; ctx.beginPath(); ctx.ellipse(0, 12, 48, 10, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore(); }
 
+// #33 #39 #45 #47 #51 ШАБЛОН календарь (ревью 2, S9: 0.3–0.4 с пустой стены до падения листка): прошлая дата висит с первого кадра,
+//   на своём слове срывается — под ней новая дата
+const yearFlip = (prev, cur, word, fb) => x => { const { ctx, t, s, solo } = x; if (solo) return; const tw = W_(x, word, fb);
+  T.year(ctx, t, { dur: s.dur, pages: [prev, cur], tearAt: [Math.max(.05, tw - .38)] }); };
+
 export const SHOTS = {
   // #26 ОБЩИЙ редакция ночью: на «Times» печатный станок на переднем плане запускается — полосы бегут (подпись места — ядро)
   '1|The New York Times reports': x => { const { ctx, t, T, cam, solo } = x, tt = W_(x, 'Times', .38);
@@ -86,6 +92,20 @@ export const SHOTS = {
     signOn(ctx, v, [[1340, 418], [1600, 412], [1600, 470], [1340, 474]], 'MEGASPEED', { bg: '#0c1418', col: on > .5 ? '#7affd8' : '#2a4a44', neon: on > .5 ? '#3affc8' : null, on, frame: '#2a3a3a', glow: on > .5 ? '80,255,210' : null, glowA: .3 * on, size: .58, ls: 6 });
     ctx.strokeStyle = 'rgba(190,220,255,.35)'; ctx.lineWidth = 2; for (let i = 0; i < 40; i++) { const xx = (hash01(i) * W + t * 200) % W, yy = ((hash01(i + 50) * H + t * 1400) % (H + 200)) - 100; const P = [xx * .5 + 420, yy * .45]; ctx.beginPath(); ctx.moveTo(...P); ctx.lineTo(P[0] - 6, P[1] + 30); ctx.stroke(); }   // дождь за окном
     ctx.restore(); },
+
+  // #31 ШАБЛОН карта: булавка «SINGAPORE» в кадре с 0.3 с, пунктир к Китаю; на «investigators» над булавкой наводится лупа (ревью 2 #31: булавка была за кадром)
+  '1|a Singapore company US investigators': x => { const { ctx, t, s, cam, solo } = x; if (solo) return; const ti = W_(x, 'investigators', 1.28);
+    const view = { c: [108, 10], span: 60 }, SG = [103.8, 1.35], CN = [113.5, 23], P = T_proj(view)(SG);
+    const z = 1 + (cam.z - 1) * .3; ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2);
+    T.map(ctx, t, { dur: s.dur, view, focus: [106, 8], zoom: 1.06, labels: [{ text: 'CHINA', at: [104, 25], size: 40 }, { text: 'MALAYSIA', at: [101.5, 4.6], size: 24 }],
+      pins: [{ id: 'sg', label: 'SINGAPORE', at: SG, t0: .12 }], routes: [{ from: SG, to: CN, t0: .5, t1: 1.2, bend: .2, arrow: true }] });
+    ctx.restore();
+    // лупа: въезжает справа-снизу и встаёт над булавкой на «investigators»
+    const u = E.outCubic(clamp((t - ti + .3) / .4)); if (u <= 0) return; const Pz = [W / 2 + (P[0] - W / 2) * z, H / 2 + (P[1] - H / 2) * z], L = [lerp(Pz[0] + 700, Pz[0] + 10, u), lerp(Pz[1] + 500, Pz[1] - 30, u)], r = 150;
+    ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = '#2a1e14'; ctx.lineWidth = 34; ctx.beginPath(); ctx.moveTo(L[0] + r * .72, L[1] + r * .72); ctx.lineTo(L[0] + r * 1.7, L[1] + r * 1.7); ctx.stroke();
+    ctx.strokeStyle = '#6a4a2a'; ctx.lineWidth = 22; ctx.stroke();
+    ctx.fillStyle = 'rgba(200,225,255,.16)'; ctx.beginPath(); ctx.arc(L[0], L[1], r, 0, Math.PI * 2); ctx.fill(); ctx.lineWidth = 16; ctx.strokeStyle = '#1a1612'; ctx.stroke(); ctx.lineWidth = 7; ctx.strokeStyle = '#c9a54a'; ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(L[0], L[1], r * .72, -2.6, -1.9); ctx.stroke(); ctx.restore(); },
 
   // #32 ВСТАВКА штабель ящиков «NVIDIA»: на «China» рука клеит на ящик бирку «→ CHINA?» (подпись «PROBE REPORTED BY BLOOMBERG» — ядро)
   '1|for moving Nvidia chips into China.': x => { const { ctx, t, T, cam, solo } = x, tc = W_(x, 'China', 1.52);
@@ -105,6 +125,13 @@ export const SHOTS = {
       held: !pr.mark ? A.held(q => { q.rotate(2.4 - .08); q.fillStyle = '#f4f0e4'; q.fillRect(-47, -17, 94, 34); q.lineWidth = 2; q.strokeStyle = RED; q.strokeRect(-47, -17, 94, 34); txt(q, '→ CHINA?', 0, 1, 16, RED, { max: 84 }); }, { abs: 0, id: 'tag' }) : null }); }
     ctx.restore(); },
 
+  // #33 #39 #45 #47 #51 — календарь: прошлая дата с первого кадра, на своём слове — новая (yearFlip, ревью 2 S9)
+  '1|November fifth.': yearFlip('OCT 29', 'NOV 5', 'fifth', .44),
+  '1|November eighth.': yearFlip('NOV 5', 'NOV 8', 'eighth', .4),
+  '1|November ninth.': yearFlip('NOV 8', 'NOV 9', 'ninth', .42),
+  '1|November eleventh.': yearFlip('NOV 9', 'NOV 11', 'eleventh', .44),
+  '1|November twelfth.': yearFlip('NOV 11', 'NOV 12', 'twelfth', .48),
+
   // #34 ОБЩИЙ зал комитета: три высоких кресла председателей (в них трое); на «Three» над ними загораются три лампы (подпись — ядро)
   '1|Three chairmen in Congress': x => { const { ctx, t, T, cam, solo } = x, t3 = W_(x, 'Three', 0);
     const v = camView({ cx: 960, cy: 470, k: 1.25 }, cam, .35), lamps = [0, 1, 2].map(i => clamp((t - t3 - .04 - i * .12) / .06));
@@ -112,7 +139,7 @@ export const SHOTS = {
 
   // #35 СРЕДНИЙ три таблички: на «foreign» — FOREIGN AFFAIRS, на «China» — CHINA COMMITTEE, на «intelligence» — INTELLIGENCE (панорама вправо)
   '1|foreign affairs, the China committee, and': x => { const { ctx, t, T, cam, solo } = x, tf = W_(x, 'foreign', 0), tc = W_(x, 'China', 1.28), ti = W_(x, 'intelligence', 2.4);
-    const v = camView({ cx: lerp(820, 1100, E.inOutSine(clamp(t / 2.6))), cy: 430, k: 2 }, cam, .25), plates = [tf, tc, ti].map(q => clamp((t - q + .02) / .22));
+    const v = camView({ cx: lerp(900, 1060, E.inOutSine(clamp(t / 2.6))), cy: 430, k: 1.85 }, cam, .15), plates = [tf, tc, ti].map(q => clamp((t - q + .02) / .22));
     ctx.save(); shake(ctx, cam); congress(ctx, v, t, T, { solo, plates, look: [0, .3] }); ctx.restore(); },
 
   // #38 СРЕДНИЙ Дженсен в кресле с письмом -> вип-пан к помощнику: на «reported» Дженсен опускает письмо; на «worry» помощник кладёт на стол свежую газету
@@ -136,7 +163,8 @@ export const SHOTS = {
     if (solo) return; const z = 1 + (cam.z - 1) * .5; ctx.save(); shake(ctx, cam);
     const v = camView({ cx: 1005, cy: 600, k: 2.6 }, cam, .2); CEO.draw(ctx, v, t, T, { blur: 6 }); night(ctx, .55);
     // экран ноутбука крупно (перспектива)
-    const Q = [[420, 120], [1500, 150], [1460, 820], [460, 860]].map(([a, b]) => [W / 2 + (a - W / 2) * z, H / 2 + (b - H / 2) * z]);
+    const Q = [[640, 120], [1720, 150], [1680, 820], [680, 860]].map(   // ревью 2 #40: окно на 220 px правее затылка
+     ([a, b]) => [W / 2 + (a - W / 2) * z, H / 2 + (b - H / 2) * z]);
     A.quad(ctx, null, Q, 1000, 700, (q, w, h) => { q.fillStyle = '#eef2f6'; q.fillRect(0, 0, w, h); q.fillStyle = '#2a3a4a'; q.fillRect(0, 0, w, 60); txt(q, 'New message', 110, 30, 26, '#fff');
       const typed = 'TO: ALL NVIDIA EMPLOYEES', n = Math.round(typed.length * clamp((t - te + .55) / .55));
       q.fillStyle = INK; q.font = `700 44px ${FONT}`; q.textAlign = 'left'; q.textBaseline = 'middle'; q.fillText(typed.slice(0, n) + (Math.floor(t * 3) % 2 && n < typed.length ? '|' : ''), 50, 130);
@@ -144,7 +172,7 @@ export const SHOTS = {
       if (t > te) { q.fillStyle = `rgba(255,214,80,${.5 * clamp((t - te) / .15)})`; q.fillRect(40, 100, 640, 60); } }, { glow: '180,210,255', glowA: .25 });
     // кисти печатают (рукава кожанки), затылок и плечо — передний план
     A.overShoulder(ctx, t, T, { C: C.J, side: 'L', hand: [600 + Math.sin(t * 22) * 12, 1000], fs: 2.4, grip: 'fist', dx: -60 });
-    A.insertArm(ctx, { C: C.J, sh: [1500, 1300], hand: [1180 + Math.cos(t * 19) * 12, 1010], k: 2.4, grip: 'fist' });
+    A.insertArm(ctx, { C: C.J, sh: [1700, 1300], hand: [1360 + Math.cos(t * 19) * 12, 1010], k: 2.4, grip: 'fist' });
     ctx.restore(); },
 
   // #43 ОБЩИЙ совет (ревью 1, S6: все сидят, кисти на столе): председательница держит папку «INVESTIGATION» над столом и на «investigation»
@@ -162,14 +190,18 @@ export const SHOTS = {
           heldL: lying ? null : A.held(q => { q.fillStyle = '#c8a050'; q.fillRect(-120, -10, 240, 120); q.lineWidth = 3; q.strokeStyle = INK; q.strokeRect(-120, -10, 240, 120); q.fillStyle = '#f4f0e2'; q.fillRect(-104, 28, 208, 48); txt(q, 'INVESTIGATION', 0, 52, 26, '#a01818', { max: 196 }); }, { abs: 0, id: 'folder' }) })] });
     ctx.restore(); },
 
-  // #46 ВСТАВКА иск на столе клерка: на «sue» штамп «SHAREHOLDER SUIT · SAN JOSE» (рука клерка)
-  '1|Shareholders sue.': x => { const { ctx, t, T, cam, solo } = x, ts = W_(x, 'sue', .56);
-    if (solo) return; const v = camView({ cx: 1100, cy: 600, k: 3.4 }, cam, .25); ctx.save(); shake(ctx, cam); CT.draw(ctx, v, t, T, {});
-    const pl = A.plane([[960, 590], [1250, 590], [1290, 660], [920, 660]], 120, 40);
-    pl.item(ctx, v, { id: 'suit', x: 60, y: 20, w: 40, h: 30, a: -.05 }, (q, w, h) => { paperFace(q, w, h, 'COMPLAINT', { size: h * .14, ty: .14, lines: 5 });
-      if (t >= ts) { q.save(); q.translate(w / 2, h * .62); q.rotate(-.1); const k = clamp((t - ts) / .1); q.globalAlpha = .9 * k; q.strokeStyle = RED; q.lineWidth = 1.2; q.strokeRect(-w * .42, -h * .14, w * .84, h * .28); txt(q, 'SHAREHOLDER SUIT', 0, -h * .05, h * .09, RED, { max: w * .8 }); txt(q, 'SAN JOSE', 0, h * .07, h * .08, RED, { max: w * .8 }); q.restore(); } });
-    const P = toS(v, pl.pt(60, 22)), pr = A.press(t, { t0: ts, at: P, fs: 3.4, tip: [0, 40], hold: .12, come: .4 });
-    if (pr.k > .01) { const hp = [lerp(P[0] + 500, pr.to[0], pr.k), lerp(-300, pr.to[1], pr.k)]; A.insertArm(ctx, { sh: [hp[0] + 300, hp[1] - 700], hand: hp, k: 3.4, grip: 'fist', a: Math.PI / 2, held: A.held(A.PROP.stamp(), { abs: Math.PI / 2, id: 'stamp' }) }); }
+  // #46 ВСТАВКА иск на столе клерка суда (зал суда размыт за листом): на «sue» рука клерка (справа, рукав) ставит штамп
+  //     «SHAREHOLDER SUIT · SAN JOSE» крупно (ревью 2 #46: оттиск не читался, рука — стержень сверху)
+  '1|Shareholders sue.': x => { const { ctx, t, T: TT, cam, solo } = x, ts = W_(x, 'sue', .56);
+    if (solo) return; const z = 1 + (cam.z - 1) * .35; ctx.save(); shake(ctx, cam);
+    CT.draw(ctx, camView({ cx: 1060, cy: 520, k: 1.6 }, { ...cam, dx: 0 }, .15), t, TT, { blur: 6 });
+    const sq = p => [W / 2 + (p[0] - W / 2) * z, H / 2 + (p[1] - H / 2) * z], Q = [[560, 150], [1360, 150], [1480, 1060], [440, 1060]].map(sq);
+    const k = clamp((t - ts) / .12);
+    A.quad(ctx, null, Q, 800, 800, (q, w, h) => { paperFace(q, w, h, 'COMPLAINT', { size: 66, ty: .09, lines: 0 }); txt(q, 'SUPERIOR COURT · SAN JOSE', w / 2, h * .17, 30, '#3a3030');
+      q.fillStyle = 'rgba(40,40,50,.32)'; for (let i = 0; i < 4; i++) q.fillRect(w * .1, h * (.25 + i * .05), w * (i % 3 === 2 ? .5 : .8), 6);
+      if (t >= ts) { stamp(q, [w / 2, h * .58], 680, 'SHAREHOLDER SUIT', k, -.07); if (k > .5) { q.save(); q.translate(w / 2, h * .58); q.rotate(-.07); txt(q, 'SAN JOSE', 0, 150, 56, RED, { ls: 8 }); q.restore(); } } }, { n: 4 });
+    const P = sq([960, 640]), pr = A.press(t, { t0: ts, at: P, fs: 3.2, tip: [0, 40], hold: .12, come: .35, from: [W + 200, P[1] - 120], to: [W + 260, P[1] - 60] });
+    if (pr.k > .01 && pr.to) { const hp = pr.to; A.insertArm(ctx, { sh: [hp[0] + 560, hp[1] + 90], hand: hp, k: 3.2, grip: 'fist', a: Math.PI / 2, held: A.held(A.PROP.stamp(), { abs: Math.PI / 2, id: 'stamp' }) }); }
     ctx.restore(); },
 
   // #48 КРУПНО печатный станок: на «second» на бегущей полосе всплывает цифра «2»
@@ -177,15 +209,29 @@ export const SHOTS = {
     if (solo) return; const ph = t * .9, slow = t < ts ? ph : (ts * .9 + (t - ts) * .15);
     ctx.save(); shake(ctx, cam); ctx.fillStyle = '#121216'; ctx.fillRect(0, 0, W, H); pressRun(ctx, t, { y0: 160, h: 760, speed: t < ts ? 1 : .2, phase: slow * .55, roll: slow, k: 1.6, num: t > ts ? E.outBack(clamp((t - ts) / .3)) : 0 }); ctx.restore(); },
 
+  // #49 ШАБЛОН доска: на «Powell» падает и прикалывается второе фото «KIMBERLY POWELL» (под ним полоска «NVIDIA VP, HEALTHCARE» — в кадре целиком),
+  //     нитка от фото Дженсена; на «healthcare» рядом карточка «NYT REPORT · NOT CONFIRMED OR DENIED» (ревью 2 #49: подпись резалась рамкой, карточка — краем кадра)
+  '1|with Kimberly Powell, Nvidia': x => { const { ctx, t, s, cam, solo } = x; if (solo) return; const tp = W_(x, 'Powell', .76), th = W_(x, 'healthcare', 3.24);
+    const face = Cc => (q, w, h) => A.portrait(q, w, h, (c, P, fs) => person(c, A.V1, 0, 0, { C: Cc, at: P, fs, view: 'front', mouth: 'flat', keys: [[0, 'neutral']], blinkOff: true, sp: '' }), { head: .3 });
+    const drop = (it, t0) => { const u = clamp((t - t0) / .3); if (u >= 1) return it; const e = E.outCubic(u); return { ...it, y: it.y - (1 - e) * 300, rot: (it.rot || 0) + (1 - e) * .3 }; };
+    const items = [{ id: 'j', kind: 'photo', x: 470, y: 420, w: 300, h: 340, rot: -.03, title: 'JENSEN HUANG', draw: face(C.J) }];
+    if (t >= tp - .05) { items.push(drop({ id: 'k', kind: 'photo', x: 1010, y: 400, w: 320, h: 360, rot: .02, title: 'KIMBERLY POWELL', draw: face(C.KIM) }, tp - .05));
+      items.push(drop({ id: 'kl', kind: 'label', x: 1010, y: 640, w: 600, h: 70, rot: .01, title: 'NVIDIA VP, HEALTHCARE', size: 32, pinned: false }, tp)); }
+    if (t >= th - .05) items.push(drop({ id: 'n', kind: 'note', x: 1330, y: 800, w: 480, h: 200, rot: -.03, title: 'NYT REPORT', lines: ['NOT CONFIRMED', 'OR DENIED'], size: 36 }, th - .05));
+    const z = 1 + (cam.z - 1) * .3; ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2);
+    T.board(ctx, t, { dur: s.dur, items, stringsUnder: true, focus: [980, 540], strings: [{ from: 'j', to: 'k', t0: tp + .1, t1: tp + .5 }, { from: 'k', to: 'n', t0: th + .1, t1: th + .5 }] });
+    ctx.restore(); },
+
   // #50 КРУПНО член совета (BOARD MEMBER): на «more» снимает очки и трёт переносицу
   '1|BOARD MEMBER: How many more are there?': x => { const { ctx, t, T, cam, solo } = x, tm = W_(x, 'more', .22);
     const seat = BR.L.seat('L1.55'), v = camView({ cx: 600, cy: 390, k: 3 }, cam, .25), fs = seat.fs, head = [seat.at[0] + 10 * fs, seat.at[1] - 470 * fs];
-    const R = A.hand(t, [[tm - .25, null], [tm + .05, at(head, 70 * fs, 10 * fs)], [tm + .35, at(head, 120 * fs, 140 * fs)], [9, at(head, 120 * fs, 140 * fs)]]);
-    const L = A.hand(t, [[tm + .2, null], [tm + .45, at(head, 18 * fs, 30 * fs)], [9, at(head, 18 * fs, 30 * fs)]]), rub = t > tm + .45 ? Math.sin((t - tm) * 18) * 5 * fs : 0;
+    // ревью 2 #50: кисть не идёт поперёк лица — пальцы к виску СНАРУЖИ головы, трёт висок, глаза закрыты (очков у члена совета нет — очки не снимаем)
+    const rx = (C.BM.spec.head.rx || 150) * fs, temple = at(head, 0, 0);
+    temple[0] += rx + 6 * fs; temple[1] -= 10 * fs;
+    const R = A.hand(t, [[tm - .25, null], [tm + .08, temple], [9, temple]]), L = { k: 0 }, rub = t > tm + .1 ? Math.sin((t - tm) * 16) * 6 * fs : 0;
     ctx.save(); shake(ctx, cam);
-    BR.draw(ctx, v, t, T, { solo, blur: 3, cast: [{ C: C.BM, ...seat, view: 'threeQuarter', facing: 1, keys: [[0, 'worried'], [tm + .4, 'annoyed']], look: [.3, .1], pose: { legs: [] },
-      R, L: L.k ? { k: L.k, to: at(L.to, 0, rub) } : L,
-      heldR: t > tm + .05 ? A.held(q => { q.lineWidth = 3; q.strokeStyle = '#2a2a30'; q.beginPath(); q.ellipse(10, -20, 22, 15, 0, 0, Math.PI * 2); q.stroke(); q.beginPath(); q.ellipse(10, 20, 22, 15, 0, 0, Math.PI * 2); q.stroke(); q.beginPath(); q.moveTo(10, -5); q.lineTo(10, 5); q.stroke(); }, { abs: 0, id: 'glasses' }) : null }] });
+    BR.draw(ctx, v, t, T, { solo, blur: 3, cast: [{ C: C.BM, ...seat, view: 'threeQuarter', facing: 1, keys: [[0, 'neutral', { eyes: 'dot', brows: [10, .6], mouth: 'flat' }], [tm + .1, 'neutral', { eyes: 'closed', brows: [14, .7], mouth: 'flat' }]], look: [.3, .1], pose: { legs: [] },
+      R: R.k ? { k: R.k, to: at(R.to, 0, rub) } : R, L }] });
     ctx.restore(); },
 
   // #53 ОБЩИЙ кабинет утром: на «morning» жалюзи поднимаются, в кабинет падает холодный свет
@@ -198,14 +244,14 @@ export const SHOTS = {
   // #55 ВСТАВКА табличка на двери «JENSEN HUANG — CEO»: на «immediately» рука снимает её с двери
   '1|Effective immediately.': x => { const { ctx, t, T, cam, solo } = x, ti = W_(x, 'immediately', .44);
     if (solo) return; const v = camView({ cx: 470, cy: 330, k: 3.4 }, cam, .25), PL = [470, 330];
-    const pk = A.hand(t, [[ti - .4, null], [ti, PL], [ti + .12, PL], [ti + .7, [PL[0] + 260, PL[1] + 220]]]), off = t > ti + .12;
+    const pk = A.hand(t, [[ti - .4, null], [ti, PL], [ti + .12, PL], [ti + .75, [PL[0] + 95, PL[1] + 70]], [ti + 1.4, [PL[0] + 300, PL[1] + 150]]]), off = t > ti + .12;   // ревью 2 #55: табличку уносят, а не она исчезает
     const P = off ? pk.to : PL;
     ctx.save(); shake(ctx, cam); REV.draw(ctx, v, t, T, {});
     if (off) { const S = toS(v, PL); ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(S[0] - 72 * v.k, S[1] - 20 * v.k, 144 * v.k, 40 * v.k); }   // светлый след на двери
     const S = toS(v, P); ctx.save(); ctx.translate(...S); ctx.rotate(off ? .12 * clamp((t - ti - .12) / .3) : 0); const w = 140 * v.k, h = 38 * v.k;
     ctx.fillStyle = '#c9a54a'; ctx.fillRect(-w / 2, -h / 2, w, h); ctx.lineWidth = 2 * v.k; ctx.strokeStyle = INK; ctx.strokeRect(-w / 2, -h / 2, w, h); txt(ctx, 'JENSEN HUANG — CEO', 0, 1, h * .42, INK, { max: w * .9 }); ctx.restore();
     A.track(ctx, 'plate', S, off ? 'held' : 'placed');
-    if (pk.k > .01) { const hp = [lerp(W + 200, S[0] + 40 * v.k, pk.k), lerp(H + 200, S[1] + 6 * v.k, pk.k)]; A.insertArm(ctx, { C: C.AIDE, sh: [hp[0] + 420, hp[1] + 480], hand: hp, k: v.k * .9, grip: 'pinch', a: -2.6 }); }
+    if (pk.k > .01) { const hp = [lerp(W + 200, S[0] + 40 * v.k, pk.k), lerp(S[1] + 300, S[1] + 6 * v.k, pk.k)]; A.insertArm(ctx, { C: C.AIDE, sh: [hp[0] + 560, hp[1] + 160], hand: hp, k: v.k * .9, grip: 'pinch', a: -2.9 }); }
     ctx.restore(); },
 
   // #56 СРЕДНИЙ трейдеры: на «fourteen» табло «NVDA −14%»; на «lunch» трейдер роняет сэндвич
@@ -215,17 +261,18 @@ export const SHOTS = {
     ctx.save(); shake(ctx, cam);
     TR.draw(ctx, v, t, T, { solo, back: () => tickerBoard(ctx, v, { red: clamp((t - tf) / .08), text: t >= tf ? '▼ −14%' : '▼ 3.2%' }),
       items: [{ y: P1[1] + 1, draw: c => { if (ts.state === 'held') return; const P = toS(v, ts.P); sandwichAt(c, P, f1 * v.k, ts.a, ts.sy); A.track(c, 'sandwich', P, ts.state === 'air' ? 'air' : 'lying'); } }],
-      cast: [{ C: C.TRD2, at: P2, fs: f2, view: 'back', facing: -1, keys: [[0, 'neutral']], sp: '', look: [0, -.5] },
-        { C: C.TRD, at: P1, fs: f1, view: 'threeQuarter', facing: -1, keys: [[0, 'neutral'], [tf + .1, 'worried'], [tl, 'scared']], look: [-.2, -.6], sp: '',
+      cast: [{ C: C.TRD2, at: P2, fs: f2, view: 'threeQuarter', facing: 1, keys: [[0, 'neutral'], [tf + .1, 'shock']], sp: '', look: [.3, -.6] },
+        { C: C.TRD, at: P1, fs: f1, view: 'threeQuarter', facing: -1, keys: [[0, 'neutral'], [tf + .1, 'nervous'], [tl - .05, 'shock']], look: [-.2, -.6], sp: '',
           L: ts.state === 'held' ? { k: 1, to: hold } : A.hand(t, [[tl - .1, hold], [tl + .4, null]]), heldL: ts.state === 'held' ? sandwich : null }] });
     ctx.restore(); },
 
-  // #58 ОБЩИЙ трибуна Минюста: вспышки фотографов; и.о. генпрокурора за кафедрой (подпись — ядро)
-  '1|And the acting attorney general': x => { const { ctx, t, T, cam, solo } = x, tg = W_(x, 'general', .74);
-    const v = camView({ cx: 960, cy: 640, k: 2.3 }, cam, .35), sp = DJ.L.stand('speaker');
+  // #58 ОБЩИЙ пресс-зал Минюста: задник «U.S. DEPARTMENT OF JUSTICE», флаги, кафедра; и.о. генпрокурора за кафедрой, кисти на её крае;
+  //     из зала бьют вспышки фотографов, на «general» — серия (подпись — ядро) (ревью 2 #58: был фиолетовый пол без задника)
+  '1|And the acting attorney general': x => { const { ctx, t, T: TT, cam, solo } = x, tg = W_(x, 'general', .74);
+    const v = camView({ cx: 960, cy: 440, k: 1.5 }, cam, .15), sp = DJ.L.stand('speaker');
     ctx.save(); shake(ctx, cam);
-    DJ.draw(ctx, v, t, T, { solo, cast: [{ C: C.AG, ...sp, view: 'front', facing: 1, keys: [[0, 'stone']], sp: '', look: [0, 0], L: { k: 1, to: [sp.at[0] - 60, sp.at[1] - 300 * sp.fs] }, R: { k: 1, to: [sp.at[0] + 60, sp.at[1] - 300 * sp.fs] } }] });
-    if (!solo) [.1, .45, tg - .05, tg + .3].forEach((q, i) => { const k = gauss(t, q, .035); if (k > .02) { const P = [[260, 980], [1680, 1000], [520, 1040], [1440, 1050]][i]; glowSpot(ctx, P[0], P[1], 420, '255,255,250', .9 * k); } });
+    DJ.draw(ctx, v, t, TT, { solo, cast: [{ C: C.AG, ...sp, view: 'front', facing: 1, keys: [[0, 'neutral', { eyes: 'dot', mouth: 'flat' }]], sp: '', look: [0, .05], L: { k: 1, to: [902, 648] }, R: { k: 1, to: [1018, 648] } }] });
+    if (!solo) [.08, .4, tg - .06, tg + .04, tg + .22, tg + .45].forEach((q, i) => { const k = gauss(t, q, .03); if (k > .02) { const P = [[300, 1010], [1640, 1030], [560, 1060], [1380, 1050], [820, 1070], [1180, 1040]][i]; glowSpot(ctx, P[0], P[1], 380, '255,255,250', .85 * k); glowSpot(ctx, P[0], P[1], 60, '255,255,255', k); } });
     ctx.restore(); },
 
   // #61 ОБЩИЙ пустой кабинет: кресло пустое, кожанка на спинке, кресло чуть покачивается; на «boss» гаснет настольная лампа
@@ -235,6 +282,9 @@ export const SHOTS = {
     A.lamp(ctx, v, { P: [1330, 520], on, r: 260, pool: [1280, 700, 260], room: .55 });
     ctx.restore(); },
 };
+// проекция карты шаблона (тот же вид — та же точка, что у T.map)
+const T_proj = view => MAPP(W, H, view);
+
 export const OVER = {};
 export const SKIP_PROPS = Object.fromEntries(Object.keys(SHOTS).map(k => [k, NOSKIP]));
 export const FLASH = { '1|And the acting attorney general': false };

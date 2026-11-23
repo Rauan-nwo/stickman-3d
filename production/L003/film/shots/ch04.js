@@ -8,7 +8,7 @@ import { W_, shake, gauss, hash01 } from './common.js';
 import { person } from '../chars_L2.js';
 import * as L3 from '../chars_L3.js';
 import * as A from '../act.js';
-import { NOPROP, INK, pop, ez, whipV, txt, plaque, tent, paper, lines, fgPlate, scene, drop, preload, bounce } from './ch03.js';
+import { NOPROP, INK, pop, ez, whipV, txt, plaque, tent, paper, lines, fgPlate, scene, drop, preload, bounce, scaleRig, ingot } from './ch03.js';
 import { member, brSeat, brFs, brTable, jacket as jacketL } from './lib0_2.js';
 import * as TD from '../staging/two_desks.js';
 import * as HP from '../staging/hp.js';
@@ -32,7 +32,8 @@ const CEO_DESK = [[412, 742], [440, 690], [1640, 690], [1668, 742], [1640, 782],
 const FS_TD = .86;                                                    // стоящий у переднего края кабинета (y ≈ 1065)
 const ceoDesk = v => ({ y: 1000, draw: c => fgPlate(c, TD.L, v, CEO_DESK) });
 const colSeatCeo = (o = {}) => ({ C: C.COL, at: [930, 700], fs: .53, pin: 'seat', view: 'front', facing: 1, pose: { legs: [] }, y: 900, light: [1, -.3], ...o });
-const colSeatCfo = (o = {}) => ({ C: C.COL, at: [300, 868], fs: .6, pin: 'seat', view: 'threeQuarter', facing: 1, pose: { legs: [] }, y: 1040, light: [-1, -.4], ...o });
+const colSeatCfo = (o = {}) => ({ C: C.COL, at: [295, 792], fs: .55,   // ревью 2 #129: в кресле плейта за столом CFO (по замеру кресло — x ≈ 295), а не над ним
+  pin: 'seat', view: 'threeQuarter', facing: 1, pose: { legs: [] }, y: 1040, light: [-1, -.4], ...o });
 // конверт с ракетой (экран): w — ширина
 function rocketEnv(c, x, y, w, a = 0) { const h = w * .62; c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = 'rgba(0,0,0,.3)'; c.fillRect(-w / 2 + 4, -h / 2 + 6, w, h);
   c.fillStyle = '#e8dcc0'; c.fillRect(-w / 2, -h / 2, w, h); c.lineWidth = Math.max(2, w * .025); c.strokeStyle = INK; c.strokeRect(-w / 2, -h / 2, w, h); c.beginPath(); c.moveTo(-w / 2, -h / 2); c.lineTo(0, 0); c.lineTo(w / 2, -h / 2); c.stroke();
@@ -84,8 +85,8 @@ export const SHOTS = {
     const v = camView({ cx: 760, cy: 600, k: 1.4 }, x.cam, .3, .5), at = [1060, 1068];
     scene(x, TD.L, v, { cast: [{ C: C.COL, at, fs: FS_TD, view: 'threeQuarter', facing: -1, sp: '', keys: [[0, 'calm'], [tf + .2, 'smug']], look: t < tf - .2 ? [-.2, -.4] : [-.9, 0],
         L: { k: 1, to: [at[0] - 70, at[1] - 360] }, R: { k: 1, to: [at[0] + 40, at[1] - 360] } }],
-      items: [ceoDesk(v), { y: 1001, draw: () => { if (t > tc - .05) { const P = toS(v, [820, 740]); tent(ctx, P[0], drop(t, tc - .05, P[1], 220 * v.k), 230 * v.k * .7, 'CEO (INTERIM)', { size: 22 * v.k }); }
-        if (t > tf - .05) { const P = toS(v, [430, 806]); tent(ctx, P[0], drop(t, tf - .05, P[1], 220 * v.k), 160 * v.k * .7, 'CFO', { size: 30 * v.k }); } } }] }); },
+      items: [ceoDesk(v), { y: 1001, draw: () => { if (t > tc - .05) { const P = toS(v, [820, 740]); tent(ctx, P[0], drop(t, tc - .05, P[1], 220 * v.k), 330 * v.k * .7, 'CEO (INTERIM)', { size: 32 * v.k }); }
+        if (t > tf - .05) { const P = toS(v, [430, 806]); tent(ctx, P[0], drop(t, tf - .05, P[1], 220 * v.k), 220 * v.k * .7, 'CFO', { size: 44 * v.k }); } } }] }); },
 
   // СРЕДНИЙ инженер у стола CEO: на «bold» кладёт на стол конверт с ракетой -> вип-пан на стол CFO: Колетт перебегает и садится за него («Show me the numbers»)
   "4|ENGINEER: I'd like money for something bold.": x => { const { ctx, t, s } = x, tw = s.whip?.t ?? 1.83, tb = W_(x, 'bold', .98);
@@ -94,20 +95,21 @@ export const SHOTS = {
     const dash = 1 - E.outCubic(clamp((t - tw - .05) / .35));
     const cast = [{ C: C.ENG, at: EA, fs: FS_TD, view: 'threeQuarter', facing: -1, keys: [[0, 'smile']], look: [-.5, -.1], L: R, heldL: !placed ? (c, P, sc) => rocketEnv(c, P[0] - 25 * sc, P[1], 120 * sc, -.2) : null }];
     if (t < tw + .05) cast.push(colSeatCeo({ keys: [[0, 'neutral']], look: [.5, .2], L: { k: 1, to: [880, 700] }, R: { k: 1, to: [980, 700] } }));
-    else if (t < tw + .55) { const wk = A.walk(t, { C: C.COL, path: [[820, 1000], [350, 990]], t0: tw + .02, t1: tw + .5, fs: TD.fsAt, view: 'side', facing: -1 });   // ревью 1: перебегает шагами
+    else if (t < tw + .55) { const wk = A.walk(t, { C: C.COL, path: [[760, 815], [320, 800]], t0: tw + .02, t1: tw + .5, fs: .55, view: 'side', facing: -1 });   // ревью 2 #129: перебегает за столом CFO (ноги под маской стола) к креслу
       cast.push({ C: C.COL, at: wk.at, fs: wk.fs, view: 'side', facing: -1, pose: wk.pose, swing: wk.swing, sp: '', keys: [[0, 'stone']], look: [-.6, 0], y: 1030 }); }
-    else { const sk = E.outCubic(clamp((t - tw - .55) / .2)); cast.push(colSeatCfo({ pose: { legs: [], dy: -60 * (1 - sk) }, keys: [[0, 'stone']], look: [.6, 0], L: { k: sk, to: [370, 808] }, R: { k: sk, to: [470, 810] } })); }
+    else { const sk = E.outCubic(clamp((t - tw - .55) / .25)); cast.push(colSeatCfo({ pose: { legs: [], dy: -60 * (1 - sk) }, keys: [[0, 'stone']], look: [.6, 0], L: { k: sk, to: [268, 795] }, R: { k: sk, to: [335, 795] } })); }
     scene(x, TD.L, v, { cast, items: [ceoDesk(v), { y: 1001, draw: () => { if (placed) { const P = toS(v, ENV); rocketEnv(ctx, P[0], P[1], 120 * v.k * .7, .15); A.track(ctx, 'env', P, 'lying'); } } }] }); },
 
   // СРЕДНИЙ инженер пожимает плечами («There aren't any yet») -> вип-пан на Колетт за столом CFO: на «come» ладонью отталкивает конверт-ракету по столу обратно к нему
   "4|ENGINEER: There aren't any yet.": x => { const { ctx, t, s } = x, tw = s.whip?.t ?? 1.12, tc = W_(x, 'come', 1.36);
-    const v = whipV(x, { cx: 760, cy: 600, k: 1.35 }, { cx: 400, cy: 640, k: 1.9 }, tw), EA = [800, 1068], sh = gauss(t, .55, .22);
-    const e0 = [420, 806], e1 = [585, 806], u = E.inOutCubic(clamp((t - tc) / .4)), EP = [lerp(e0[0], e1[0], u), e0[1]];
-    const R = A.hand(t, [[tc - .4, null], [tc - .1, [e0[0] - 30, e0[1] - 4]], [tc, [e0[0] - 30, e0[1] - 4]], [tc + .4, [EP[0] - 30, EP[1] - 4]], [tc + .75, null]]);
+    const v = whipV(x, { cx: 760, cy: 540, k: 1.35 }, { cx: 380, cy: 640, k: 1.9 }, tw), EA = [800, 1068], sh = gauss(t, .55, .22);
+    // ревью 2 #130: на «come» ладонь толкает конверт — он скользит по столу к краю, к инженеру (кисть провожает до вытянутой руки)
+    const e0 = [350, 806], e1 = [590, 800], u = E.outCubic(clamp((t - tc) / .55)), EP = [lerp(e0[0], e1[0], u), lerp(e0[1], e1[1], u)];
+    const R = A.hand(t, [[tc - .4, null], [tc - .1, [e0[0] - 34, e0[1] - 4]], [tc, [e0[0] - 34, e0[1] - 4]], [tc + .16, [e0[0] + 50, e0[1] - 4]], [tc + .6, null]]);
     scene(x, TD.L, v, { cast: [{ C: C.ENG, at: EA, fs: FS_TD, view: 'threeQuarter', facing: -1, keys: [[0, 'question']], look: [-.6, 0], pose: { dy: -18 * sh },
         L: { k: sh, to: [EA[0] - 230, EA[1] - 520] }, R: { k: sh, to: [EA[0] + 200, EA[1] - 520] } },
-      colSeatCfo({ keys: [[0, 'stone'], [tc, 'smug']], look: [.7, .2], L: { k: 1, to: [350, 810] }, R })],
-      items: [{ y: 1079, draw: () => { const P = toS(v, EP); rocketEnv(ctx, P[0], P[1], 120 * v.k * .5, .1 + u * .2); A.track(ctx, 'env', P, 'lying'); } }] }); },
+      colSeatCfo({ keys: [[0, 'stone'], [tc, 'smug']], look: [.7, .2], L: { k: 1, to: [268, 795] }, R })],
+      items: [{ y: 1079, draw: () => { const P = toS(v, EP); rocketEnv(ctx, P[0], P[1], 120 * v.k * .8, .1 + u * .3); A.track(ctx, 'env', P, 'lying'); } }] }); },
 
   // ===== L14 HP 2010 =====
   // ОБЩИЙ коридор HP (панорама вправо): CEO идёт к нам с коробкой вещей; на «resigns» табличка CEO с двери в торце срывается и падает на пол (подпись HP · 2010 — ядро)
@@ -126,11 +128,31 @@ export const SHOTS = {
       { C: C.AIDE, at: AA, fs: HB.fsAt(AA[1]) * .9, view: 'threeQuarter', facing: 1, keys: [[0, 'question']], look: [.6, -.1] }] }); },
 
   // КРУПНО финдиректор HP (женщина, факт 2010): «Me.» — у кресла CEO; на «Temporarily» садится в него (подпись HP CFO · INTERIM CEO — ядро)
-  '4|CFO: Me. Temporarily.': x => { const { t } = x, tt = W_(x, 'Temporarily', .26), v = camView({ cx: 960, cy: 400, k: 2.4 }, x.cam, .2, .45), S = HB.L.seat('b2'), k = ez(t, tt - .05, .5);
-    const me = { ...sitFront(HB, 'b2', C.CFOH), y: 900, pose: { legs: [], dy: -70 * (1 - k) }, keys: [[0, 'calm'], [tt + .5, 'smug']], look: [0, 0], L: { k: 1, to: [S.at[0] - 50, S.at[1] + 40 - 70 * (1 - k)] }, R: { k: 1, to: [S.at[0] + 50, S.at[1] + 40 - 70 * (1 - k)] } };
-    delete me.sp;
-    scene(x, HB.L, v, { cast: [sitFront(HB, 'b1', C.BG[1], { look: [.6, 0] }), sitFront(HB, 'b3', C.BG[3], { look: [-.6, 0] }), me],
+  // ревью 2 #136: она встала со своего кресла b3 (оно пустое), на «Me.» шагает к центральному креслу CEO (b2) и на «Temporarily» садится в него
+  '4|CFO: Me. Temporarily.': x => { const { t } = x, tt = W_(x, 'Temporarily', .26), v = camView({ cx: 1080, cy: 400, k: 2.1 }, x.cam, .2, .45), S2 = HB.L.seat('b2'), S3 = HB.L.seat('b3');
+    // стоит за столом (ступни под маской стола), идёт шагами от своего кресла b3 к b2, на «Temporarily» опускается в кресло
+    const t1 = Math.max(.45, tt + .2), FY = 665, wk = A.walk(t, { C: C.CFOH, path: [[S3.at[0] - 40, FY], [S2.at[0], FY]], t0: .05, t1, fs: .45, view: 'side', facing: -1 }), sit = ez(t, t1, .35);
+    const me = t < t1 ? { C: C.CFOH, at: wk.at, fs: .45, view: t > .05 ? 'side' : 'threeQuarter', facing: -1, pose: wk.pose, swing: wk.swing, keys: [[0, 'calm']], look: [-.5, 0] }
+      : { ...sitFront(HB, 'b2', C.CFOH), pose: { legs: [], dy: SIT_DY * (1 - sit) }, keys: [[0, 'calm'], [tt + .5, 'smug']], look: [0, 0],
+        L: { k: sit, to: [S2.at[0] - 50, S2.at[1] + 40] }, R: { k: sit, to: [S2.at[0] + 50, S2.at[1] + 40] } };
+    delete me.sp; void S3;
+    scene(x, HB.L, v, { cast: [sitFront(HB, 'b1', C.BG[1], { look: [.6, 0] }), sitFront(HB, 'b4', C.BG[2], { look: [-.6, 0] }), me],
  }); },
+
+  // ===== #137 весы HP (был шаблон T-scale: гиря падала НА чашу — HP «тяжелел», смысл наоборот) =====
+  // ревью 2 #137 (крит.): на левой чаше шар HP и гиря $15 BILLION — чаша внизу; на «weeks» — листок календаря 2 WEEKS;
+  // на «fifteen» гиря слетает с чаши HP (дугой вниз за кадр), чаша HP ПОДНИМАЕТСЯ — HP стал легче; красная подпись −$15 BILLION
+  '4|In two weeks, HP was fifteen': x => { const { ctx, t, cam } = x, tw = W_(x, 'weeks', .34), tf = W_(x, 'fifteen', 1.7);
+    const fly = clamp((t - tf) / .8), a = t < tf ? .2 : lerp(.2, -.2, E.outBack(clamp((t - tf - .04) / .55)));
+    ctx.save(); shake(ctx, cam);
+    const ends = scaleRig(ctx, a, [(c, x0, y) => { ingot(c, x0 - 70, y, 250, ['HP'], { size: 80, hk: .62, col: '#2a3a6a' }); if (t < tf) ingot(c, x0 + 130, y, 170, ['$15', 'BILLION'], { size: 34, col: '#8a6a1e', tc: '#fff4d8' }); }],
+      [(c, x0, y) => ingot(c, x0, y, 210, [''], { col: '#5a5a62' })]);
+    if (t >= tf) { const S = [411 + 130, 741], P = [S[0] - 900 * fly, S[1] - 420 * fly + 1500 * fly * fly]; ingot(ctx, P[0], P[1], 170, ['−$15', 'BILLION'], { size: 34, col: '#8a1e1e', tc: '#fff', a: -2.2 * fly });
+      A.track(ctx, 'weight', P, fly >= 1 ? 'gone' : 'air');
+      const k = pop(t, tf, .3); ctx.save(); ctx.translate(560, 150); ctx.scale(k, k); txt(ctx, '−$15 BILLION', 0, 0, 96, '#ff5a4a', { w: 900, stroke: 10 }); ctx.restore(); }
+    if (t > tw - .05) { const k = pop(t, tw - .05, .3); ctx.save(); ctx.translate(1750, 115); ctx.scale(k, k); ctx.rotate(.04); ctx.fillStyle = '#f2ecdc'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-150, -90, 300, 190, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#b0242a'; ctx.fillRect(-150, -90, 300, 50); ctx.strokeRect(-150, -90, 300, 50); txt(ctx, 'HP · 2010', 0, -65, 30, '#fff', { w: 900 }); txt(ctx, '2 WEEKS', 0, 25, 62, INK, { w: 900 }); ctx.restore(); }
+    void ends; ctx.restore(); },
 
   // ===== L11 биржа =====
   // СРЕДНИЙ трейдеры у табло: на «up» табло рынка зеленеет S&P 500 +6.8%, внизу красная строка HP; трейдеры вскидывают руки
@@ -157,24 +179,24 @@ export const SHOTS = {
   '4|AIDE: So who runs Intel now?': x => { const { t, s } = x, tw = s.whip?.t ?? 2.09, tn = W_(x, 'now', 1.1), tt = W_(x, 'Temporarily', 2.35);
     const v = whipV(x, { cx: 760, cy: 560, k: 1.3 }, { cx: 1250, cy: 440, k: 2.5 }, tw), look = q => (t > tn ? [q, .1] : [0, 0]), AA = [330, 950], S3 = IN.L.seat('b3'), up = ez(t, tt - .1, .3);
     scene(x, IN.L, v, { cast: [sitFront(IN, 'b0', C.BG[0], { look: look(.9) }), sitFront(IN, 'b1', C.BG[1], { look: look(.9) }),
-      sitFront(IN, 'b3', C.CFOI, { look: look(-.9), sp: 'CFO', keys: [[0, 'neutral'], [tt, 'calm']], R: { k: up, to: [S3.at[0] + 60, S3.at[1] - 200] } }),
+      sitFront(IN, 'b3', C.CFOI, { look: look(-.9), sp: 'CFO', keys: [[0, 'neutral'], [tt, 'calm']], R: { k: up, to: [S3.at[0] + 50, S3.at[1] - 330] } }),   // ревью 2 #142: рука поднята выше головы
       sitFront(IN, 'b4', C.IB, { look: look(-.9) }),
       { C: C.AIDE, at: AA, fs: IN.fsAt(950) * .92, view: 'threeQuarter', facing: 1, keys: [[0, 'question']], look: [.6, -.1] }] }); },
 
   // КРУПНО член совета Intel протягивает табличку CEO на «permanent» -> вип-пан на финдиректора: на «Sure» берёт её из её руки
   '4|BOARD: Want to make it permanent?': x => { const { t, s } = x, tw = s.whip?.t ?? 1.07, tp = W_(x, 'permanent', .42), ts = W_(x, 'Sure', tw);
-    const v = whipV(x, { cx: 1440, cy: 430, k: 2.6 }, { cx: 1300, cy: 430, k: 2.6 }, tw), MID = [1330, 445], ext = ez(t, tp - .25, .35), take = t > ts + .15;
-    const S3 = IN.L.seat('b3'), S4 = { at: [1410, 585], fs: .45 }, rest4 = [S4.at[0] - 40, S4.at[1] - 90], rest3 = [S3.at[0] + 50, S3.at[1] - 90];
+    const v = whipV(x, { cx: 1460, cy: 430, k: 2.4 }, { cx: 1330, cy: 430, k: 2.4 }, tw), MID = [1370, 445], ext = ez(t, tp - .25, .35), take = t > ts + .15;   // ревью 2 #143: член совета в своём кресле b4
+    const S3 = IN.L.seat('b3'), S4 = IN.L.seat('b4'), rest4 = [S4.at[0] - 40, S4.at[1] - 90], rest3 = [S3.at[0] + 50, S3.at[1] - 90];
     const bL = take ? A.hand(t, [[ts + .15, MID], [ts + .5, rest4]]) : { k: 1, to: [lerp(rest4[0], MID[0] + 8, ext), lerp(rest4[1], MID[1], ext)] };
     const cR = A.hand(t, [[ts - .25, rest3], [ts + .1, [MID[0] - 8, MID[1]]], [ts + .3, [MID[0] - 8, MID[1]]], [ts + .7, [S3.at[0] + 40, S3.at[1] - 60]]]);
-    const pl = (c, P, sc) => plaque(c, P[0], P[1] - 20 * sc, 130 * sc, 46 * sc, 'CEO', { bg: '#d8ccb0', size: 28 * sc });
+    const pl = (c, P, sc) => plaque(c, P[0], P[1] - 26 * sc, 180 * sc, 64 * sc, 'CEO', { bg: '#d8ccb0', size: 40 * sc });
     scene(x, IN.L, v, { cast: [sitFront(IN, 'b3', C.CFOI, { look: [.8, .2], keys: [[0, 'neutral'], [ts, 'smile']], R: cR, heldR: take ? pl : null }),
       sitFront(IN, 'b4', C.IB, { at: S4.at, view: 'threeQuarter', facing: -1, sp: 'BOARD', keys: [[0, 'calm']], look: [-.8, 0], L: bL, heldL: !take && ext > .02 ? pl : null })] }); },
 
   // ВСТАВКА лестница техпроцессов на стене: синие ступени 2014 … ; на «step» ступень NEXT NODE сползает вниз
   "4|Under its former finance chief, Intel's next": x => { const { ctx, t, T, cam, solo } = x, ts = W_(x, 'step', 3.04), tsl = W_(x, 'slipped', 3.78);
     const v = camView({ cx: 960, cy: 380, k: 1.8 }, cam, .2, .45);
-    ctx.save(); shake(ctx, cam); IN.draw(ctx, v, t, T, { solo, blur: 6, person }); if (!solo) stairs(ctx, t, ts, -1, 1); ctx.restore(); },
+    ctx.save(); shake(ctx, cam); IN.draw(ctx, v, t, T, { solo, blur: 6, person }); if (!solo) stairs(ctx, t, ts, 1e9, 1); ctx.restore(); },   // ревью 2 #144: трещины ещё нет (она — событие #145)
   // СВЕРХКРУПНО ступень NEXT NODE: на «again» соскальзывает ещё раз и трескается
   '4|and slipped again.': x => { const { ctx, t, T, cam, solo } = x, ta = W_(x, 'again', .76);
     const v = camView({ cx: 960, cy: 380, k: 1.8 }, cam, .15, .45);
@@ -189,11 +211,14 @@ export const SHOTS = {
   // ===== L16 бургерная =====
   // ОБЩИЙ бургерная (панорама вправо): повар у мойки, по грилю на переднем плане едут котлеты; на «spreadsheet» над поваром на шнурах опускается таблица EXCEL
   '4|A burger chain can run on a spreadsheet.': x => { const { ctx, t } = x, ts = W_(x, 'spreadsheet', 1.34), v = camView({ cx: 1150, cy: 560, k: 1.3 }, x.cam, .45, .5), at = [1150, 905];
+    // ревью 2 #150: повар ЗА мойкой (фасад мойки — маска поверх ног); таблица опускается слева от головы, не закрывая лицо; котлеты едут по грилю в кадре
+    const SINK = [[330, 612], [1450, 612], [1450, 930], [330, 930]];
     const flip = gauss(t, .8, .15) + gauss(t, 1.9, .15);
-    scene(x, BU.L, v, { cast: [{ C: C.BC, at, view: 'threeQuarter', facing: -1, sp: '', keys: [[0, 'neutral'], [ts + .2, 'smile']], look: [t > ts ? 0 : .5, t > ts ? -.8 : .4],
+    scene(x, BU.L, v, { cast: [{ C: C.BC, at, view: 'threeQuarter', facing: -1, sp: '', keys: [[0, 'neutral'], [ts + .2, 'smile']], look: [t > ts ? -.7 : .5, t > ts ? -.4 : .4],
         L: { k: 1, to: [at[0] - 60, at[1] - 220] }, R: { k: 1, to: [at[0] + 90, at[1] - 230 - 60 * flip] }, heldR: A.held(A.PROP.pen('#555', 90), { abs: -.2 }) }],
-      over: () => { for (let i = 0; i < 6; i++) { const px = ((t * 260 + i * 140) % 840) + 1340, P = toS(v, [px, 1010]); ctx.fillStyle = '#5a2e18'; ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(P[0], P[1], 46 * v.k * .6, 16 * v.k * .6, 0, 0, 7); ctx.fill(); ctx.stroke(); }
-        const P = toS(v, [1150, 430]), y = P[1] - (1 - E.outBack(clamp((t - ts + .1) / .45))) * 700, w = 560 * v.k * .6, h = 300 * v.k * .6;
+      items: [{ y: 1000, draw: () => fgPlate(ctx, BU.L, v, SINK) }],
+      over: () => { for (let i = 0; i < 6; i++) { const px = ((t * 260 + i * 140) % 840) + 1440, P = toS(v, [px, 900]); ctx.fillStyle = '#5a2e18'; ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(P[0], P[1], 46 * v.k * .6, 16 * v.k * .6, 0, 0, 7); ctx.fill(); ctx.stroke(); }
+        const P = toS(v, [800, 470]), y = P[1] - (1 - E.outBack(clamp((t - ts + .1) / .45))) * 700, w = 560 * v.k * .78, h = 300 * v.k * .78;
         ctx.strokeStyle = '#2a2420'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(P[0] - w * .4, y - h / 2); ctx.lineTo(P[0] - w * .4, y - h / 2 - 900); ctx.moveTo(P[0] + w * .4, y - h / 2); ctx.lineTo(P[0] + w * .4, y - h / 2 - 900); ctx.stroke();
         paper(ctx, P[0] - w / 2, y - h / 2, w, h, (c, ww, hh) => { c.fillStyle = '#1f7a3a'; c.fillRect(0, 0, ww, hh * .16); txt(c, 'EXCEL', ww / 2, hh * .08, hh * .11, '#fff', { w: 900 });
           c.strokeStyle = 'rgba(40,40,50,.5)'; c.lineWidth = 1.5; for (let i = 1; i < 6; i++) { c.beginPath(); c.moveTo(0, hh * (.16 + i * .14)); c.lineTo(ww, hh * (.16 + i * .14)); c.stroke(); } for (let j = 1; j < 4; j++) { c.beginPath(); c.moveTo(ww * j / 4, hh * .16); c.lineTo(ww * j / 4, hh); c.stroke(); }
@@ -201,14 +226,17 @@ export const SHOTS = {
 
   // ===== L17 Мишлен =====
   // ОБЩИЙ кухня Мишлен: шеф-Дженсен за раздачей; на «three» над кухней загораются ★★★; на «can't» из сковороды пламя до потолка
-  "4|A kitchen with three Michelin stars can't.": x => { const { ctx, t } = x, t3 = W_(x, 'three', .64), tc = W_(x, "can't", 1.7), v = camView({ cx: 960, cy: 470, k: 1.3 }, x.cam, .3, .5);
-    C.CHEF.spec.apronK = 0; C.CHEF.spec.toqueOff = false; const at = MI.L.spot('chef'), PAN = [1050, 575];
+  "4|A kitchen with three Michelin stars can't.": x => { const { ctx, t } = x, t3 = W_(x, 'three', .64), tc = W_(x, "can't", 1.7), v = camView({ cx: 1000, cy: 480, k: 2.3 }, x.cam, .3, .5);
+    // ревью 2 #151: сковорода поднята над раздачей; язык пламени растёт ИЗ сковороды (точка — по нарисованной кисти), а не из тарелки на стойке
+    C.CHEF.spec.apronK = 0; C.CHEF.spec.toqueOff = false; const at = MI.L.spot('chef'), PAN = [1060, 470]; let panP = null;
     scene(x, MI.L, v, { cast: [{ C: C.CHEF, at, view: 'threeQuarter', facing: 1, sp: '', keys: [[0, 'calm'], [tc, 'surprised']], look: [.6, .3],
-        R: { k: 1, to: [PAN[0] - 40, PAN[1] - 10] }, heldR: A.held((c) => { c.fillStyle = '#2a2a30'; c.strokeStyle = INK; c.lineWidth = 3; c.fillRect(-10, -5, 70, 10); c.beginPath(); c.ellipse(90, 0, 34, 12, 0, 0, 7); c.fill(); c.stroke(); }, { abs: 0 }) }],
-      over: () => { for (let i = 0; i < 3; i++) { const k = pop(t, t3 + i * .12), P = toS(v, [840 + i * 120, 215]); if (k <= 0) continue; ctx.save(); ctx.globalCompositeOperation = 'screen'; glowSpot(ctx, P[0], P[1], 150 * k, '255,210,90', .45); ctx.restore(); txt(ctx, '★', P[0], P[1], 140 * k, '#ffd84a', { w: 900, stroke: 6 }); }
-        const u = clamp((t - tc) / .35); if (u > 0) { const B = toS(v, [PAN[0] + 50, PAN[1] - 6]), top = lerp(B[1], 0, E.outCubic(u)); ctx.save(); ctx.globalCompositeOperation = 'screen';
-          for (let j = 0; j < 7; j++) { const w = (60 - j * 6) * v.k * (1 + .2 * Math.sin(t * 20 + j)), y = lerp(B[1], top, j / 7); ctx.fillStyle = j < 3 ? 'rgba(255,140,40,.8)' : 'rgba(255,210,90,.7)'; ctx.beginPath(); ctx.ellipse(B[0] + Math.sin(t * 13 + j) * 10, y, w, (B[1] - top) / 6, 0, 0, 7); ctx.fill(); }
-          glowSpot(ctx, B[0], (B[1] + top) / 2, 300 * v.k, '255,160,60', .4 * u); ctx.restore(); } } }); },
+        R: { k: 1, to: [PAN[0] - 40, PAN[1] - 10] }, heldR: A.held((c) => { c.fillStyle = '#2a2a30'; c.strokeStyle = INK; c.lineWidth = 3; c.fillRect(-10, -5, 70, 10); c.beginPath(); c.ellipse(90, 0, 34, 12, 0, 0, 7); c.fill(); c.stroke(); const m = c.getTransform(); panP = [m.transformPoint(new DOMPoint(90, -12)), Math.hypot(m.a, m.b)]; }, { abs: 0 }) }],
+      over: () => { for (let i = 0; i < 3; i++) { const k = pop(t, t3 + i * .12), P = toS(v, [890 + i * 110, 345]); if (k <= 0) continue; ctx.save(); ctx.globalCompositeOperation = 'screen'; glowSpot(ctx, P[0], P[1], 150 * k, '255,210,90', .45); ctx.restore(); txt(ctx, '★', P[0], P[1], 140 * k, '#ffd84a', { w: 900, stroke: 6 }); }
+        const u = clamp((t - tc) / .3); if (u > 0 && panP) { const cm = ctx.getTransform(), q = cm.inverse().transformPoint(panP[0]), B = [q.x, q.y], sc = panP[1] / Math.hypot(cm.a, cm.b), hgt = 420 * sc * E.outBack(u) * (1 + .06 * Math.sin(t * 23)), wd = 75 * sc;
+          ctx.save(); glowSpot(ctx, B[0], B[1] - hgt * .4, 320 * sc, '255,160,60', .45 * u);
+          for (const [kk, col] of [[1, '#f26a1e'], [.68, '#ffb42a'], [.38, '#fff0a0']]) { const h2 = hgt * kk, w2 = wd * kk, sw = Math.sin(t * 17) * 10 * sc; ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = kk === 1 ? 4 : 0;
+            ctx.beginPath(); ctx.moveTo(B[0] - w2, B[1]); ctx.bezierCurveTo(B[0] - w2 * 1.2, B[1] - h2 * .45, B[0] - w2 * .2 + sw, B[1] - h2 * .7, B[0] + sw * 2, B[1] - h2); ctx.bezierCurveTo(B[0] + w2 * .5 + sw, B[1] - h2 * .6, B[0] + w2 * 1.2, B[1] - h2 * .4, B[0] + w2, B[1]); ctx.closePath(); ctx.fill(); if (kk === 1) ctx.stroke(); }
+          ctx.restore(); A.track(ctx, 'flame', B, 'placed'); } } }); },
 
   // СРЕДНИЙ шеф в кожанке под фартуком пробует соус ложкой; на «kitchen» на фартуке проступает NVIDIA
   '4|Nvidia is that kitchen.': x => { const { t } = x, tk = W_(x, 'kitchen', 1.14), v = camView({ cx: 960, cy: 460, k: 3.0 }, x.cam, .2, .45), at = MI.L.spot('chef');
@@ -217,12 +245,18 @@ export const SHOTS = {
       R: { k: 1, to: [lerp(at[0] + 55, at[0] + 22, taste), lerp(at[1] - 100, at[1] - 175, taste)] }, heldR: A.held(c => { c.fillStyle = '#c8c8d0'; c.strokeStyle = INK; c.lineWidth = 2; c.fillRect(-6, -3, 52, 6); c.beginPath(); c.ellipse(54, 0, 12, 8, 0, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#8a2a18'; c.beginPath(); c.ellipse(54, 0, 7, 4, 0, 0, 7); c.fill(); }, { abs: -2.2 }) }] }); },
 
   // ОБЩИЙ кухня (отъезд): шеф уходит вправо; на «walked» дверь хлопает (толчок), колпак шефа падает на раздачу — кухня пустая
-  '4|And the chef just walked out.': x => { const { ctx, t } = x, tw = W_(x, 'walked', .98), v = camView({ cx: 960, cy: 470, k: 1.35 }, x.cam, .3, .5);
+  '4|And the chef just walked out.': x => { const { ctx, t } = x, tw = W_(x, 'walked', .98), v = camView({ cx: 1000, cy: 470, k: 1.12 }, x.cam, .3, .5);
+    // ревью 2 #153: справа за раздачей — дверь кухни (DR); шеф уходит в неё, колпак задевает косяк и падает на раздачу (на столешницу, не сквозь неё); на «walked» дверь захлопывается
+    const DR = [1700, 1840, 250, 640], tq0 = tw - .4, shut = ez(t, tw - .12, .14);
     // ревью 1 #153: шеф не исчезает — уходит шагами за правый край кадра; на «walked» колпак слетает с его головы и падает на пол позади него
-    const W0 = { C: C.CHEF, path: [[760, 640], [2150, 640]], t0: 0, t1: 2.1, fs: MI.fsAt, view: 'side', facing: 1 }, wk = A.walk(t, W0), wT = A.walk(tw, W0);
-    C.CHEF.spec.apronK = 1; C.CHEF.spec.toqueOff = t >= tw; const H0 = [wT.at[0] - 10, wT.at[1] - 800 * wT.fs], TQ = [wT.at[0] - 120, 636], u = clamp((t - tw) / .5);
-    scene(x, MI.L, v, { cast: [{ C: C.CHEF, at: wk.at, fs: wk.fs, view: 'side', facing: 1, pose: wk.pose, swing: wk.swing, sp: '', keys: [[0, 'stone']] }],
-      over: () => { if (t < tw) return; const P = toS(v, [lerp(H0[0], TQ[0], u), lerp(H0[1], TQ[1], bounce(u)) - Math.sin(u * Math.PI) * 30]); ctx.save(); ctx.translate(P[0], P[1]); ctx.rotate(lerp(0, -1.35, u)); ctx.scale(v.k * wT.fs * 1.6, v.k * wT.fs * 1.6);
+    const W0 = { C: C.CHEF, path: [[1000, 640], [1800, 640]], t0: 0, t1: tw - .1, fs: MI.fsAt, view: 'side', facing: 1 }, wk = A.walk(t, W0), wT = A.walk(tq0, W0);
+    C.CHEF.spec.apronK = 1; C.CHEF.spec.toqueOff = t >= tq0; const H0 = [wT.at[0] - 10, wT.at[1] - 800 * wT.fs], TQ = [1560, 586], u = clamp((t - tq0) / .5);
+    const door = c => { const P0 = toS(v, [DR[0], DR[2]]), P1 = toS(v, [DR[1], DR[3]]), w = P1[0] - P0[0], h = P1[1] - P0[1], op = 1 - shut;
+      c.save(); c.lineWidth = 6; c.strokeStyle = INK; c.fillStyle = '#0c0a0a'; c.fillRect(P0[0], P0[1], w, h); c.strokeRect(P0[0], P0[1], w, h); c.restore(); return () => {
+      const lw = w * (1 - .85 * op); c.save(); c.fillStyle = '#9aa0a8'; c.strokeStyle = INK; c.lineWidth = 6; c.beginPath(); c.rect(P0[0], P0[1], lw, h); c.fill(); c.stroke(); c.fillStyle = '#20242a'; c.fillRect(P0[0] + lw * .25, P0[1] + h * .12, lw * .5, h * .2); txt(c, 'KITCHEN', P0[0] + lw / 2, P0[1] + h * .45, Math.max(8, lw * .16), INK, { w: 900 }); c.restore(); }; };
+    let leaf = null;
+    scene(x, MI.L, v, { back: () => { leaf = door(ctx); }, cast: [t < tw + .05 ? { C: C.CHEF, at: wk.at, fs: wk.fs, view: 'side', facing: 1, pose: wk.pose, swing: wk.swing, sp: '', keys: [[0, 'stone']] } : null],
+      over: () => { if (leaf) leaf(); if (t < tq0) return; const P = toS(v, [lerp(H0[0], TQ[0], u), lerp(H0[1], TQ[1], bounce(u)) - Math.sin(u * Math.PI) * 30]); ctx.save(); ctx.translate(P[0], P[1]); ctx.rotate(lerp(0, -1.35, u)); ctx.scale(v.k * wT.fs * 1.6, v.k * wT.fs * 1.6);
         ctx.fillStyle = '#f6f2ea'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(-40, -30, 80, 30, 6); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.ellipse(0, -70, 60, 50, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); A.track(ctx, 'toque', P, u < 1 ? 'air' : 'lying'); } }); },
 
   // ОБРАТНАЯ окно кухни: за стеклом в зале двое в фартуках принюхиваются; на «smell» на бейджах читается GOOGLE и AMD (подсветка), от кухни к ним вьётся запах
@@ -246,7 +280,8 @@ export const SHOTS = {
   "4|a rival's sales pitch gets easier.": x => { const { ctx, t, T, cam, solo } = x, te = W_(x, 'easier', 1.32), v = camView({ cx: 960, cy: 560, k: 1 }, cam, .2, .4);
     ctx.save(); shake(ctx, cam); GO.draw(ctx, camView({ cx: 960, cy: 600, k: 1.3 }, cam, .2, .4), t, T, { solo, blur: 6, person });
     if (!solo) { booth(ctx, 470, 'GOOGLE', '#3a6ad8', t); booth(ctx, 1450, 'NVIDIA', '#76b900', t, 'CEO: —'); }
-    C.Q.forEach((Cc, i) => { const x1 = 760 - i * 120, wk = A.walk(t, { C: Cc, path: [[-200 - i * 160, 1010], [x1, 1010]], t0: te - .9 + i * .08, t1: te + .2 + i * .1, fs: .5, view: 'side', facing: -1 });
+    // ревью 2 #159: очередь стоит ПЕРЕД стойкой Google (ступни на 50 px ниже её низа — на полу перед ней, а не на стойке), приходит справа мимо пустого стенда Nvidia
+    C.Q.forEach((Cc, i) => { const x1 = 700 - i * 135, wk = A.walk(t, { C: Cc, path: [[2050 + i * 135, 1062], [x1, 1062]], t0: te - .95, t1: te + .15, fs: .5, view: 'side', facing: -1 });
       person(ctx, A.V1, t, T, { C: Cc, at: wk.at, fs: .5, view: 'side', facing: -1, pose: wk.pose, swing: wk.swing, sp: '', keys: [[0, 'neutral']], light: [-.3, -1], shadow: true }); });
     ctx.restore(); },
 
@@ -301,6 +336,7 @@ export const SHOTS = {
 };
 // ревью 1 (S6, #162–164): совет сидит в креслах плейта (lib0_2.member); коробка стоит на ближнем крае столешницы перед Колетт (левое переднее кресло)
 const BOXP = [668, 626], ENGP = [770, 868], ENGP2 = [990, 880], ENGFS = BR.fsAt(868);
+const SIT_DY = -18;   // #136: подъём сидящей в момент перехода «стоит -> садится» (сверено по голове в телеметрии)
 const at2 = (P, dx, dy) => [P[0] + dx, P[1] + dy];
 const colette = (t, o = {}) => member(C.COL, 'L', 0, { light: [0, -1], keys: [[0, 'stone']], sp: 'COLETTE', ...o });
 const bgMembers = (t, nod = 0) => [['L', 1, 0], ['L', 2, 1], ['L', 3, 3], ['R', 0, 2], ['R', 1, 3], ['R', 2, 4]].map(([sd, k, i]) =>
@@ -318,16 +354,17 @@ function stairs(ctx, t, slip, ag, sc) { const steps = ['22nm', '14nm', '10nm', '
 function chipOnStage(ctx, v, t, u, tg, tr) { const B = toS(v, [960, 690]), k = v.k;
   ctx.save(); ctx.translate(B[0], B[1]); ctx.scale(k, k); ctx.fillStyle = '#1c1c24'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.fillRect(-90, -120, 180, 120); ctx.strokeRect(-90, -120, 180, 120);
   ctx.fillStyle = '#3a6ad8'; ctx.fillRect(-80, -200, 160, 80); ctx.strokeRect(-80, -200, 160, 80); ctx.fillStyle = '#c8c8d0'; for (let i = 0; i < 7; i++) { ctx.fillRect(-76 + i * 24, -124, 8, 8); ctx.fillRect(-76 + i * 24, -204, 8, 8); }
-  txt(ctx, 'TPU', 0, -160, 30, '#fff', { w: 900 }); ctx.save(); ctx.globalCompositeOperation = 'screen'; glowSpot(ctx, 0, -160, 160, '120,170,255', .35 * u); ctx.restore();
+  txt(ctx, 'TPU', 0, -160, 46, '#fff', { w: 900 }); ctx.save(); ctx.globalCompositeOperation = 'screen'; glowSpot(ctx, 0, -160, 160, '120,170,255', .35 * u); ctx.restore();
   if (u < 1) { const a = 1 - u; ctx.save(); ctx.translate(60 * u, -300 * E.inCubic(u)); ctx.rotate(.5 * u); ctx.globalAlpha = a; ctx.fillStyle = '#7a1e2c'; ctx.beginPath(); ctx.moveTo(-110, 0); ctx.quadraticCurveTo(-100, -230, 0, -230); ctx.quadraticCurveTo(100, -230, 110, 0); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); }
-  [[tg, 'GOVERNMENTS', 50], [tr, 'REGULATED INDUSTRIES', 95]].forEach(([t0, s, dy]) => { if (!t0 || t < t0) return; const y = -330 + dy - (1 - E.outBack(clamp((t - t0) / .35))) * 300;
-    ctx.strokeStyle = '#2a2420'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-90, y - 18); ctx.lineTo(-90, -900); ctx.moveTo(90, y - 18); ctx.lineTo(90, -900); ctx.stroke(); plaque(ctx, 0, y, 230, 36, s, { size: 18 }); });
+  // ревью 2 #157: таблички рядом над чипом (обе в кадре вставки), не стопкой вверх за край
+  [[tg, 'GOVERNMENTS', -150], [tr, 'REGULATED INDUSTRIES', 150]].forEach(([t0, s, px]) => { if (!t0 || t < t0) return; const y = -262 - (1 - E.outBack(clamp((t - t0) / .35))) * 300;
+    ctx.strokeStyle = '#2a2420'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(px - 80, y - 22); ctx.lineTo(px - 80, -900); ctx.moveTo(px + 80, y - 22); ctx.lineTo(px + 80, -900); ctx.stroke(); plaque(ctx, px, y, 280, 46, s, { size: 22 }); });
   ctx.restore(); }
 // стенд выставки (экран): x — центр, name — компания, sign — табличка на стойке
 function booth(ctx, x, name, col, t, sign) { const y = 1010; ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(x, y, 330, 30, 0, 0, 7); ctx.fill();
   ctx.fillStyle = '#2a2e38'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.fillRect(x - 300, y - 560, 600, 420); ctx.strokeRect(x - 300, y - 560, 600, 420); ctx.fillStyle = col; ctx.fillRect(x - 300, y - 560, 600, 110); ctx.strokeRect(x - 300, y - 560, 600, 110);
   txt(ctx, name, x, y - 505, 70, '#fff', { w: 900 }); ctx.fillStyle = '#d8d0c0'; ctx.fillRect(x - 260, y - 200, 520, 200); ctx.strokeRect(x - 260, y - 200, 520, 200);
-  if (sign) tent(ctx, x, y - 200, 260, sign, { size: 44 }); ctx.restore(); void t; }
+  if (sign) tent(ctx, x, y - 200, 380, sign, { size: 64 }); ctx.restore(); void t; }
 // кожанка Дженсена висит на рукояти штурвала (экран): P — рукоять
 function jacket(ctx, P, k) { ctx.save(); ctx.translate(P[0], P[1]); ctx.scale(k * .55, k * .55); ctx.fillStyle = '#1a1416'; ctx.strokeStyle = '#000'; ctx.lineWidth = 4;
   ctx.beginPath(); ctx.moveTo(-10, 0); ctx.lineTo(-80, 30); ctx.lineTo(-95, 200); ctx.lineTo(-40, 205); ctx.lineTo(-30, 80); ctx.lineTo(30, 80); ctx.lineTo(40, 205); ctx.lineTo(95, 200); ctx.lineTo(80, 30); ctx.lineTo(10, 0); ctx.closePath(); ctx.fill(); ctx.stroke();

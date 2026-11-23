@@ -16,7 +16,7 @@ export const byChapter = {
     '3|No chief operating officer': scene('hq_no2', { rev: 1 }),                  // #97 на «officer» падает табличка COO; на «two» открывается дверь No. 2
   },
   5: {
-    '5|Those chips were designed': scene('belt', { shot: 'chips', rev: 1 }),     // #174 штампы DESIGNED/ORDERED/SOLD, на «Jensen» — J.H.
+    '5|Those chips were designed': scene('belt', { shot: 'chips', rev: 4 }),     // #174 штампы DESIGNED/ORDERED/SOLD, на «Jensen» — J.H.
   },
   8: {
     '8|Nvidia will keep making money': scene('belt', { shot: 'cash', rev: 1 }),  // #241 тележки с деньгами; на «years» табло 2026 · 2027 · 2028

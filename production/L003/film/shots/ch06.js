@@ -11,18 +11,15 @@ import * as CNG from '../staging/congress.js';
 import * as OVL from '../staging/oval.js';
 import * as PR from '../props.js';
 import { jobs85, jobs11, cook11, appleBoard, appleBg, jensenB, podcastHost, boardChair, boardMember2, boardBg, headhunter, exec, aide, lisaSu, lisaSuRobe, congress, photographer, trump } from '../chars_L3.js';
-import { HATS } from 'engine';
-import { hairHat, rectGlasses } from '../chars_L2.js';
 import washington from '../../../L001/assets/bg_washington_cold.png';
+import { templates } from 'engine';
 import { W_, EV, hash01, whipU, freezeFrame } from './common.js';
 import { V, stage, S, txt, plaque, box, apple, coin, framed, string, bow, tag, clamp, lerp, E, W, H, glowSpot, A, INK, u01, flashK, person, camView, splitScene, handshakeIcon } from './lib58.js';
 
 const C = { J85: jobs85(), J11: jobs11(), CK: cook11(), AB: appleBoard(), BG: [appleBg(0), appleBg(1), appleBg(2)], JN: jensenB(), PH: podcastHost(), BC: boardChair(), B2: boardMember2(),
   NB: [boardBg(0), boardBg(1)], HH: headhunter(0), EX: exec(), AI: aide(), SU: lisaSu(), SUR: lisaSuRobe(), CG: congress(0), PG: photographer(), TR: trump() };
 const legsOff = { legs: [] };
-// ревью 2 #195: Кук 2011 отличим от Джобса без подписи — серебристый пробор и прямоугольные очки (у Джобса — тёмный ёжик, круглые, водолазка)
-HATS.L3_cook11_part = hairHat({ style: 'part', light: '#f2f2f4', mid: '#c2c2c8', dark: '#84848c', gloss: .45 }, rectGlasses);
-C.CK.spec.hat = { ...(C.CK.spec.hat || {}), type: 'L3_cook11_part' };
+// ревью 2 #195: Кук 2011 — серебристый пробор и прямоугольные очки; с ревью 3 рисунок в chars_L3.js (HATS.L3_cook11)
 // перерисовать часть плейта поверх героя (передний край стола без своей маски): poly — точки плейта
 const plateOver = (L, v, poly) => ({ y: 5000, draw: c => { const a = L.A(); if (!a) return; c.save(); c.beginPath(); poly.forEach((p, i) => { const P = toS(v, p); i ? c.lineTo(...P) : c.moveTo(...P); }); c.closePath(); c.clip(); plate(c, a.plate, v); c.restore(); } });
 // лист бумаги в кадре (вставка): центр, ширина, угол, рисовальщик содержимого (w×h)
@@ -34,6 +31,7 @@ function written(c, s, x, y, size, k, col = '#1c2a6a') { c.save(); c.font = `700
 // картонная коробка в кистях: между двумя кистями (экран)
 const carton = (c, hl, hr, s) => { const P = [(hl[0] + hr[0]) / 2, (hl[1] + hr[1]) / 2 + 46 * s], w = Math.max(120 * s, Math.abs(hr[0] - hl[0]) + 10 * s); box(c, P, w, 92 * s, '', { col: '#b8884e' });
   for (const q of [hl, hr]) { c.fillStyle = INK; c.beginPath(); c.arc(q[0], q[1], 12 * s, 0, 7); c.fill(); } };
+let J190 = null;   // ревью 3 #190: голова Джобса на экране (для своей подписи после вип-пана)
 let WASH = typeof document !== 'undefined' ? img(washington) : null, LAST189 = null;   // ревью 1 #207: плейт грузится при импорте (иначе первые кадры — чёрные)
 // касса (вставка): ящик выезжает пустым (k), из него вылетает моль (m — время с открытия)
 function register(c, P, s, k, m) { c.save(); c.translate(...P); c.scale(s, s); c.lineJoin = 'round'; c.lineWidth = 5; c.strokeStyle = INK;
@@ -68,12 +66,12 @@ export const SHOTS = {
       plaque(c, S(v, [1010, 600]), 56 * v.k, '2011', { h: .34 }); } }] });
     A.track(ctx, 'apple', S(v, [1110, 572]), 'lying'); },
   "6|Apple's board strips Jobs of his duties.": x => { const { ctx, t } = x, ts = W_(x, 'strips', EV(x, 0, .58));   // ОБЩИЙ совет Apple 1985 (панорама вправо): Джобс в центре, перед ним табличка «STEVE JOBS»; на «strips» соседка по столу забирает табличку и убирает к себе
-    const v = V(x, { cx: 960, cy: 500, k: 1.3 }, .4), PL0 = [1010, 518], PL1 = [1240, 515];   // ревью 1 #189: табличка стоит перед Джобсом (b2), её забирает сосед справа (b3)
+    const v = V(x, { cx: 960, cy: 500, k: 1.3 }, .4), PL0 = [1005, 518], PL1 = [1150, 515];   // ревью 3 #189: табличка ровно перед Джобсом (b2 968), её забирает сосед справа (b3, наклон глубже)
     const pk = A.hand(t, [[ts - .35, null], [ts, [PL0[0] + 40, PL0[1] - 34]], [ts + .55, [PL1[0] + 40, PL1[1] - 34]], [ts + .95, null]]), held = t >= ts && t < ts + .55;
     if (t < ts) LAST189 = null; const P = t < ts ? PL0 : held ? [pk.to[0] - 40, pk.to[1] + 16] : PL1;
     const seat = (n, Cc, f, o = {}) => ({ C: Cc, ...A85.L.seat(n), stance: f > 0 ? 'sitR' : 'sitL', view: 'threeQuarter', facing: f, keys: [[0, 'neutral']], sp: '', pose: legsOff, ...o });
     stage(x, A85.L, v, { cast: [seat('b0', C.BG[0], 1, { look: [.6, 0] }), seat('b1', C.BG[1], 1, { look: [.6, 0] }), seat('b2', C.J85, 1, { keys: [[0, 'neutral'], [ts + .2, 'worried']], look: t > ts ? [.5, .3] : [0, 0] }),
-      seat('b3', C.AB, -1, { look: [-.5, .2], y: 719, pose: legsOff, lean: -.12 * pk.k, L: pk.k > 0 ? pk : undefined, after: (c, o) => { if (held) LAST189 = [o.hl[0] - 40 * v.k, o.hl[1] + 34 * v.k]; } }), seat('b4', C.BG[2], -1, { look: [-.6, 0] })],
+      seat('b3', C.AB, -1, { look: [-.5, .2], y: 719, pose: legsOff, lean: -.3 * pk.k, L: pk.k > 0 ? pk : undefined, after: (c, o) => { if (held) LAST189 = [o.hl[0] - 40 * v.k, o.hl[1] + 34 * v.k]; } }), seat('b4', C.BG[2], -1, { look: [-.6, 0] })],
       items: [{ y: 720, draw: c => { const Q = t < ts ? toS(v, P) : LAST189 || toS(v, P); plaque(c, Q, 210 * v.k, 'STEVE JOBS', { h: .3 }); A.track(c, 'plaque', Q, held ? 'held' : 'lying'); } }] }); },
   "6|BOARD: We're backing the professional, Steve.": x => { const { ctx, t, s, d } = x, tw = s.whip?.t ?? 2.78, tp = W_(x, 'professional', EV(x, 0, .62)), tsu = W_(x, 'Sure', tw), wu = whipU(t, tw);   // СРЕДНИЙ член совета протягивает Джобсу картонную коробку -> вип-пан со смазом на JOBS: на «Sure» он берёт коробку
     const va = V(x, { cx: 840, cy: 430, k: 1.6 }, .1, .1), vb = V(x, { cx: 1120, cy: 430, k: 1.6 }, .1, .1), v = lerpView(va, vb, clamp(wu));
@@ -84,7 +82,7 @@ export const SHOTS = {
       { C: C.AB, at: BA, view: 'threeQuarter', facing: 1, keys: [[0, 'calm']], look: [.6, 0], L: { k: 1, to: [bx - hw, Y] }, R: { k: 1, to: [bx + hw, Y] }, ...(take > .5 ? { L: undefined, R: undefined } : {}),
         after: (c, o) => { R[0] = o; } },
       { C: C.J85, at: JA, view: 'threeQuarter', facing: -1, keys: [[0, 'neutral'], [tsu, 'smug']], look: [-.5, .3 * (1 - take)], ...(t > tsu - .2 ? { L: { k: clamp((t - tsu + .2) / .2), to: [bx - hw, Y] }, R: { k: clamp((t - tsu + .2) / .2), to: [bx + hw, Y] } } : {}),
-        after: (c, o) => { R[1] = o; } }],
+        after: (c, o) => { R[1] = o; if (o.head) J190 = o.head; } }],
       over: c => { const s = f * v.k; carton(c, toS(v, [bx - hw, Y]), toS(v, [bx + hw, Y]), s); } });
     A.track(ctx, 'box', toS(v, [bx, Y]), 'held'); },
   '6|Apple goes through three CEOs in twelve years,': x => { const { ctx, t } = x, t3 = W_(x, 'three', EV(x, 0, .8)), t12 = W_(x, 'twelve', EV(x, 1, 2.02));   // ОБЩИЙ пустое кресло под яблоком-логотипом: на «three» табличка «CEO» на спинке меняется трижды (кресло каждый раз поворачивается)
@@ -127,8 +125,8 @@ export const SHOTS = {
   '6|Jensen waved off classic succession plans.': x => { const { ctx, t } = x, tw = W_(x, 'waved', EV(x, 0, .78)), tp = W_(x, 'plans', EV(x, 1, 2.36));   // КРУПНО Дженсен на диване: на «waved» отмахивается; на «plans» тыльной стороной кисти сталкивает папку «SUCCESSION PLAN» с подлокотника — она падает на пол
     // ревью 1 #200: папка лежит на подлокотнике в пределах руки; кисть доходит до её края, папка едет только после касания; папка крупнее ×1.5
     const v = V(x, { cx: 600, cy: 530, k: 1.85 }, .04, .1), G = POD.L.seat('guest'), wv = t > tw && t < tw + .7 ? Math.sin((t - tw) / .7 * Math.PI) : 0;
-    const F0 = [640, 700], tc = tp - .05, sl = E.inOutCubic(u01(t, tc, .3)), fall = u01(t, tc + .3, .4), X = F0[0] + 120 * sl + 40 * fall, Y = F0[1] + 210 * E.inCubic(fall);
-    const push = A.hand(t, [[tc - .4, null], [tc, [F0[0] - 105, F0[1] - 10]], [tc + .3, [F0[0] + 15, F0[1] - 10]], [tc + .7, null]]);
+    const F0 = [650, 688], tc = tp - .05, sl = E.inOutCubic(u01(t, tc, .3)), fall = u01(t, tc + .3, .4), X = F0[0] + 120 * sl + 40 * fall, Y = F0[1] + 210 * E.inCubic(fall);
+    const push = A.hand(t, [[tc - .4, null], [tc, [F0[0] - 105, F0[1] - 30]], [tc + .3, [F0[0] - 30, F0[1] - 30]], [tc + .7, null]]);
     stage(x, POD.L, v, { back: c => { const P = toS(v, [960, 335]); c.fillStyle = '#2a0608'; c.fillRect(P[0] - 96 * v.k, P[1] - 30 * v.k, 192 * v.k, 60 * v.k); txt(c, 'PODCAST', P[0], P[1], 40 * v.k, { col: '#ff5a48', glow: 'rgba(255,40,30,.9)' }); },
       cast: [{ C: C.JN, ...G, stance: 'sitR', view: 'threeQuarter', facing: 1, keys: [[0, 'neutral'], [tw, 'smug']], look: t > tc - .4 ? [.6, .5] : [.5, 0], sp: '',
       R: push.k > 0 ? push : { k: wv, to: [G.at[0] + 210 * G.fs + 60 * Math.sin((t - tw) * 18) * G.fs, G.at[1] - 330 * G.fs] } }],
@@ -143,7 +141,7 @@ export const SHOTS = {
       const cw = w * Math.cos(op * Math.PI); c.fillStyle = op < .5 ? '#e0bc72' : '#c8a058'; c.fillRect(-w / 2, -h / 2, cw, h); c.strokeRect(-w / 2, -h / 2, cw, h);
       if (op < .45) { c.fillStyle = '#f4ecd8'; c.fillRect(-w / 2 + 60 * Math.cos(op * Math.PI), -40, 360 * Math.cos(op * Math.PI), 80); txt(c, 'CANDIDATES', -w / 2 + 240 * Math.cos(op * Math.PI), 0, 52, { col: INK, max: 340 * Math.cos(op * Math.PI) }); }
       c.restore(); const hand = [P[0] - w / 2 + cw, P[1] + h * .3];
-      A.insertArm(c, { C: C.BC, sh: [W * .2, H + 260], hand, k: 4.2, cuff: '#621a26', grip: 'pinch' }); } });
+      A.insertArm(c, { C: C.BC, sh: [W * .3, H + 120], hand, k: 4.2, cuff: '#621a26', grip: 'pinch' }); } });
     A.track(ctx, 'folder', P, 'lying'); },
   '6|The board had to hire an outside firm to write it.': x => { const { ctx, t } = x, tf = W_(x, 'firm', EV(x, 0, 1.26));   // СРЕДНИЙ совет за столом; на «firm» справа входит человек с портфелем «SEARCH FIRM», члены совета оборачиваются
     const v = V(x, { cx: 1200, cy: 530, k: 1.4 }, .2, .25), wk = A.walk(t, { C: C.HH, path: [[1880, 885], [1430, 875]], t0: tf - .55, t1: tf + .45, fs: BRD.fsAt, view: 'side', facing: -1 });
@@ -159,7 +157,7 @@ export const SHOTS = {
     const v = V(x, { cx: 965, cy: 540, k: 1.2 }, .25, .15), EA = [600, 1010], AA = [1360, 1010], up = q => clamp((t - q + .05) / .3);
     stage(x, RNG.L, v, { back: c => card(c, v, [up(tc), up(te), up(ts)]),
       cast: [{ C: C.EX, at: EA, view: 'threeQuarter', facing: 1, keys: [[0, 'neutral']], look: t > tc ? [.4, -.5] : [.7, 0] },
-        { C: C.AI, at: AA, view: 'threeQuarter', facing: -1, keys: [[0, 'neutral']], look: [-.5, -.3], R: { k: E.inOutCubic(u01(t, tc - .3, .3)), to: [AA[0] - 170 * RNG.fsAt(1010), AA[1] - 600 * RNG.fsAt(1010)] } }] }); },
+        { C: C.AI, at: AA, view: 'threeQuarter', facing: -1, keys: [[0, 'neutral']], look: [-.5, -.3], R: { k: E.inOutCubic(u01(t, tc - .3, .3)), to: [AA[0] - 140 * RNG.fsAt(1010), AA[1] - 540 * RNG.fsAt(1010)] } }] }); },
   "6|EXEC: Doesn't she run AMD? The rival?": x => { const { ctx, t } = x, ta = W_(x, 'AMD', EV(x, 0, .58));   // СРЕДНИЙ Лиза Су в красном халате выходит на ринг: на «AMD» на халате проступает «AMD»
     const v = V(x, { cx: 1050, cy: 540, k: 1.9 }, .15), wk = A.walk(t, { C: C.SUR, path: [[1480, 790], [1080, 785]], t0: 0, t1: Math.max(.6, ta - .1), fs: RNG.fsAt, view: 'side', facing: -1 });
     C.SUR.spec.robeK = E.inOutCubic(u01(t, ta, .3)); const tv = A.turn(t, ta - .05, { view: 'side', facing: -1 }, { view: 'front', facing: -1 }, 6 / 30);
@@ -191,7 +189,7 @@ export const SHOTS = {
       { lit: tf, draw: (c, cx, y, w, h) => { framed(c, [cx + sh, y + h * .5], 420, 330, null, { draw: (q, fw, fh) => { q.fillStyle = '#3a3446'; q.fillRect(0, 0, fw, fh); handshakeIcon(q, [fw / 2, fh * .5], fw * .9); }, crack: cr }); } }]); },
   '6|Jensen talked him down to fifteen.': x => { const { ctx, t } = x, tf = W_(x, 'fifteen', EV(x, 0, 1.28));   // СРЕДНИЙ Трамп за столом, Дженсен перед столом; на «fifteen» Трамп зачёркивает на листе «20%» и пишет «15%» (наезд на лист)
     const push = E.inOutCubic(u01(t, tf - .5, .5)), v = camView(lerpView({ cx: 1000, cy: 520, k: 1.35 }, { cx: 905, cy: 505, k: 2.8 }, push), x.cam, .05, 0);   // ревью 2 #210: наезд-вставка на лист, Дженсен уходит за кадр целиком
-    const SP = [935, 574], st = u01(t, tf - .2, .2), wr = u01(t, tf, .45), seat = { ...OVL.L.seat('desk'), at: [960, 590] };
+    const SP = [935, 574], st = u01(t, tf - .2, .2), wr = u01(t, tf, .45), seat = { ...OVL.L.seat('desk'), at: [960, 615] };   // ревью 2: сидит ниже к столу — перо достаёт лист
     const tip = [SP[0] - 25 + 50 * (t < tf ? st : wr), SP[1] + (t < tf ? -4 : 12)];
     let HR = null;   // ревью 2 #210: лист рисуется поверх героя и стола (over), перо — в кисти поверх листа
     stage(x, OVL.L, v, { cast: [{ C: C.TR, ...seat, stance: 'sitR', view: 'threeQuarter', facing: 1, keys: [[0, 'calm']], look: [-.2, .6], y: 731, pose: legsOff,
@@ -202,7 +200,7 @@ export const SHOTS = {
         if (wr > 0) { c.save(); c.beginPath(); c.rect(P[0] - 16 * s, P[1], 32 * s * wr, 14 * s); c.clip(); txt(c, '15%', P[0], P[1] + 7 * s, 11 * s, { col: '#b0202a' }); c.restore(); }
         if (HR) { A.held(A.PROP.pen(), { abs: -2.4, id: 'pen' })(c, HR.hr, HR.s, { a: HR.aR }); c.fillStyle = INK; c.beginPath(); c.arc(HR.hr[0], HR.hr[1], 12 * HR.s, 0, 7); c.fill(); } } }); },
   '6|That deal was personal.': x => { const { ctx, t } = x, tp = W_(x, 'personal', EV(x, 0, .66)), fr = E.inOutCubic(u01(t, tp, .45));   // ВСТАВКА рукопожатие Трампа и Дженсена у стола; на «personal» кадр застывает фотографией и уменьшается в рамку на столе
-    const v = V(x, { cx: 960, cy: 560, k: 2.1 }, .1), TA = [870, 880], JA = [1070, 880], f = OVL.fsAt(880), P = [970, 880 - 430 * f], tt = Math.min(t, tp);
+    const v = V(x, { cx: 960, cy: 515, k: 1.9 }, .05, .1), TA = [870, 880]   /* ревью 2: головы не у кромки */, JA = [1070, 880], f = OVL.fsAt(880), P = [970, 880 - 430 * f], tt = Math.min(t, tp);
     const hs = A.handshake(tt, { P, t0: -1, t1: -.5, t2: 99, pumps: 6, amp: 8 }); const r = [];
     const draw = () => stage({ ...x, t: tt, T: x.T - t + tt }, OVL.L, v, { cast: [{ C: C.TR, at: TA, view: 'threeQuarter', facing: 1, keys: [[0, 'smile']], look: [.6, 0], R: hs, after: (c, o) => { r[0] = o; } },
       { C: C.JN, at: JA, view: 'threeQuarter', facing: -1, keys: [[0, 'smile']], look: [-.6, 0], sp: '', L: hs }], over: c => { if (r[0]) A.clasp(c, r[0].hr, r[0].s); } });
@@ -216,11 +214,14 @@ export const SHOTS = {
 function micStand(c, v, P) { const B = toS(v, P), k = v.k / 1.1, top = toS(v, [P[0], P[1] - 300]), m = toS(v, [P[0] - 120, P[1] - 330]); c.save(); c.strokeStyle = INK; c.lineWidth = 6 * k; c.lineCap = 'round';
   c.beginPath(); c.moveTo(B[0] - 40 * k, B[1]); c.lineTo(B[0] + 40 * k, B[1]); c.moveTo(...B); c.lineTo(...top); c.lineTo(...m); c.stroke(); c.fillStyle = '#2a2a30'; c.beginPath(); c.roundRect(m[0] - 18 * k, m[1] - 34 * k, 36 * k, 60 * k, 16 * k); c.fill(); c.stroke(); c.restore(); }
 export const OVER = {
+  // ревью 3 #190: подпись ядра печаталась под членом совета до вип-пана и не успевала. Своя (тот же шаблон ядра) — сразу после пана, под Джобсом
+  "6|BOARD: We're backing the professional, Steve.": (ctx, s, t) => { const a0 = (s.whip?.t ?? 2.78) + .08; if (t < a0) return;   // после пана ~0.9 с: шаблон вдвое быстрее — допечатан за ~0.47 с, держится до конца плана
+    templates.lowerThird(ctx, a0 + (t - a0) * 2, { name: 'STEVE JOBS', role: 'APPLE CO-FOUNDER', at: a0, x: clamp((J190 ? J190[0] : 944) - 260, 60, W - 980), point: null }); },
 };
 export const FLASH = { '6|where Jensen did the talking himself.': false };
 const ALL = /^(?!lower:)/;
 export const SKIP_PROPS = {
-  '6|The first time, it nearly went broke.': ALL, '6|The second time, it became one of the richest': ALL, "6|Apple's board strips Jobs of his duties.": ALL, "6|BOARD: We're backing the professional, Steve.": ALL,
+  '6|The first time, it nearly went broke.': ALL, '6|The second time, it became one of the richest': ALL, "6|Apple's board strips Jobs of his duties.": ALL, "6|BOARD: We're backing the professional, Steve.": /./,
   '6|Apple goes through three CEOs in twelve years,': ALL, '6|and nearly runs out of money.': ALL, '6|Jobs picks his successor himself: Tim Cook.': ALL, "6|JOBS: It's yours, Tim.": ALL, '6|In March, on a podcast,': ALL,
   '6|Jensen waved off classic succession plans.': ALL, "6|And the real list of candidates didn't exist.": ALL, '6|The board had to hire an outside firm to write it.': ALL, "6|EXEC: So who's on it?": ALL,
   "6|EXEC: Doesn't she run AMD? The rival?": ALL, "6|AIDE: Yes. She's also a distant relative of": ALL, '6|Whoever gets the job also inherits Washington': ALL, '6|where Jensen did the talking himself.': ALL,

@@ -15,15 +15,17 @@ const PI = Math.PI, BELT = .86, P = 1.25, SPEED = .55;          // верх ле
 const KEYS = { chips: '5|Those chips were designed', cash: '8|Nvidia will keep making money' };
 const sstep = (t, a, d) => { const k = clamp((t - a) / d); return k * k * (3 - 2 * k); };
 const fovZoom = (fov, z) => 2 * Math.atan(Math.tan(fov * PI / 360) / z) * 180 / PI;
-const STAMPS = [['DESIGNED', '#b3121f'], ['ORDERED', '#1d4fa0'], ['SOLD', '#1f7a3a']];
+const STAMPS = [['DESIGNED', '#ff2b3c'], ['ORDERED', '#3a86ff'], ['SOLD', '#22d25a']];   // ревью 3 #174: ярче (были #b3121f/#1d4fa0/#1f7a3a — тёмные на картоне)
 
 function stampTex(text, col, seed) {
   return tex(512, 160, (x, w, h) => {
     x.clearRect(0, 0, w, h); x.lineJoin = 'round';
-    x.strokeStyle = col; x.lineWidth = 12; x.beginPath(); x.roundRect(10, 10, w - 20, h - 20, 18); x.stroke();
-    x.font = `900 ${text.length > 5 ? 92 : 110}px "Arial Black", Arial`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = col; x.fillText(text, w / 2, h / 2 + 4);
+    x.fillStyle = 'rgba(246,238,220,.88)'; x.beginPath(); x.roundRect(6, 6, w - 12, h - 12, 20); x.fill();   // ревью 3 #174: светлая подложка — читается на тёмном картоне
+    x.strokeStyle = col; x.lineWidth = 14; x.beginPath(); x.roundRect(12, 12, w - 24, h - 24, 18); x.stroke();
+    x.font = `900 ${text.length > 5 ? 96 : 116}px "Arial Black", Arial`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = col; x.fillText(text, w / 2, h / 2 + 4, w - 64);
+    x.lineWidth = 3; x.strokeStyle = 'rgba(20,16,20,.55)'; x.strokeText(text, w / 2, h / 2 + 4, w - 64);
     x.globalCompositeOperation = 'destination-out'; let s = seed; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
-    for (let i = 0; i < 160; i++) { x.globalAlpha = .2 + r() * .5; x.beginPath(); x.arc(r() * w, r() * h, 1 + r() * 4, 0, 7); x.fill(); }
+    for (let i = 0; i < 90; i++) { x.globalAlpha = .15 + r() * .35; x.beginPath(); x.arc(r() * w, r() * h, 1 + r() * 4, 0, 7); x.fill(); }
   });
 }
 
@@ -81,12 +83,13 @@ export default {
         rbox(g, BW, BH, BD, boxM, 0, BH / 2, 0, { r: .012, px: 3 }); rbox(g, BW + .004, .012, .09, tape, 0, BH + .001, 0, { r: .004, px: 1.5 });
         decal(g, .15, .15, paint(0xffffff, { map: label, amp: .03 }), -BW / 2 + .1, BH * .55, BD / 2 + .002, { ink: 1 });
         // три штампа на боку: по высоте ящика, справа от наклейки; J.H. — на крышке
-        const sm = st.map((tx, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(.33, .103), new THREE.MeshBasicMaterial({ map: tx, transparent: true, opacity: 0, depthWrite: false, toneMapped: false, fog: false }));
-          m.position.set(.1, BH - .075 - k * .13, BD / 2 + .004); m.rotation.z = (k - 1) * .05 + (i % 3 - 1) * .03; g.add(m); return m; });
+        const sm = st.map((tx, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(.46, .143), new THREE.MeshBasicMaterial({ map: tx, transparent: true, opacity: 0, depthWrite: false, toneMapped: false, fog: false }));
+          m.position.set(.05, BH - .085 - k * .128, BD / 2 + .004 + k * .0015); m.rotation.z = (k - 1) * .04 + (i % 3 - 1) * .025; g.add(m); return m; });   // ревью 3 #174: ×1.4, на весь бок (поверх наклейки)
         const jm = new THREE.Mesh(new THREE.PlaneGeometry(.42, .26), new THREE.MeshBasicMaterial({ map: jh, transparent: true, opacity: 0, depthWrite: false, toneMapped: false, fog: false }));
         jm.rotation.x = -PI / 2; jm.rotation.z = .08; jm.position.set(0, BH + .009, .06); g.add(jm);
         items.push({ g, sm, jm });
       }
+      const fill = new THREE.DirectionalLight(0xffe6c4, 1.1); fill.position.set(-.6, 3.2, 3.2); G.add(fill, fill.target);   // ревью 3 #174: свет на ленту и ближние бока ящиков
       const tS = [T.ev[0] ?? T.word('designed'), T.ev[1] ?? T.word('ordered'), T.ev[2] ?? T.word('sold')], tJ = T.ev[3] ?? T.word('jensen');
       // штамп проступает за 2 кадра (удар), чуть «проседает» ящик; от ближних к дальним — без задержки (разом)
       extra = t => items.forEach(it => { it.sm.forEach((m, k) => { m.material.opacity = .95 * clamp((t - tS[k]) / .066); });
