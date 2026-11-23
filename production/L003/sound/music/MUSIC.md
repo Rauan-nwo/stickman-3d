@@ -4,8 +4,8 @@
 
 Музыка сменяется по настроению сцены (интрига, расследование, изложение, вау-факты, гэги, напряжение, финал), а не по главам:
 карта — `MOOD_MAP.md`, данные — `music_v2_spec.json`, сборка — `../tools/music_v2.py` → `../out/master_v2.wav`.
-17 треков Kevin MacLeod (incompetech.com), CC BY 4.0; 8 новых скачаны 2026-11-23 (Sneaky Snitch, Thinking Music, Cipher,
-Mesmerizing Galaxy, Investigations, Funkorama, Sneaky Adventure) или взяты из L001 (Spy Glass); реестр — `music_ledger.json`.
+17 треков Kevin MacLeod (incompetech.com), CC BY 4.0: 9 из v1, 7 новых скачаны 2026-11-23 (Sneaky Snitch, Thinking Music, Cipher,
+Mesmerizing Galaxy, Investigations, Funkorama, Sneaky Adventure), 1 взят из L001 (Spy Glass); реестр — `music_ledger.json`.
 Скачаны, но не вошли: Hidden Agenda, Fluffing a Duck, Bumbly March, Local Forecast - Elevator (81 % энергии в полосе речи),
 Night on the Docks - Sax, Interloper. **Рауан на слух не проверял.**
 

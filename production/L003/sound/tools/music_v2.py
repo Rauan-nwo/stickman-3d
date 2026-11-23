@@ -114,6 +114,33 @@ def main():
         for t in range(len(tgt)): g += (tgt[t] - g) * (aa if tgt[t] < g else rr); out[t] = g
         return np.interp(np.arange(N) / hop, np.arange(len(out)), out).astype('float32')
     music *= lin(follow(D['depth_db']))[:, None]; stingbus *= lin(follow(D['sting_depth_db']))[:, None]
+    # страж запаса голоса: по скользящему окну 1.5 с (шаг 50 мс) запас голос − музыка под речью ≥ guard_db; где меньше — фоны
+    # (не стинги) в этом месте дополнительно прижимаются на дефицит (не больше guard_max_db), затем всё снова к цели LUFS.
+    vm, _ = sf.read(str(STEMS / 'voice.wav'), dtype='float32'); vm = vm.mean(1) if vm.ndim > 1 else vm
+    H = int(.05 * SR); nh = N // H; W = 30
+    from scipy.ndimage import uniform_filter1d, maximum_filter1d
+    fp = lambda z: np.mean(z[:nh * H].reshape(nh, H, -1) ** 2, axis=(1, 2))
+    vraw = fp(vm[:, None]); vpow = uniform_filter1d(vraw, W); del vm
+    rdb = 10 * np.log10(vraw + 1e-12); vmask = uniform_filter1d(maximum_filter1d((rdb > np.percentile(rdb, 90) - 25).astype(float), 7), 4)   # голос звучит (±0.15 с)
+    pb, ps = fp(music), fp(stingbus)
+    vdb = 10 * np.log10(vpow + 1e-12); spk = vdb > np.percentile(vdb, 90) - 13
+    pre_bad = {}; guard_db = S.get('guard_db', 9.0); gmax = S.get('guard_max_db', 12.0); extra = np.zeros(nh)
+    lu0 = METER.integrated_loudness((music + stingbus).astype('float64'))
+    for it in range(15):
+        # integrated приближённо: сдвиг по мощности кадров (стробирование не пересчитываем), точный замер — после
+        mg = S['target_music_lufs'] - lu0 - 10 * np.log10(np.sum(pb * lin(-extra * vmask) ** 2 + ps) / np.sum(pb + ps))
+        mpow = uniform_filter1d((pb * lin(-extra * vmask) ** 2 + ps) * lin(mg) ** 2, W)
+        marg = vdb - 10 * np.log10(mpow + 1e-12); deficit = np.where(spk, np.maximum(0, guard_db - marg), 0)
+        if it == 0:   # какие участки виноваты (до стража)
+            for b in beds:
+                k0, k1 = int(b['t0'] / .05), int(b['t1'] / .05); s_ = spk[k0:k1]
+                if s_.sum(): pre_bad[b['id'] + ' ' + b['file']] = {'pct_lt8': round(float(np.mean(marg[k0:k1][s_] < 8) * 100), 1), 'p5': round(float(np.percentile(marg[k0:k1][s_], 5)), 1)}
+        if deficit.max() < .3: break
+        extra = np.minimum(gmax, extra + uniform_filter1d(maximum_filter1d(deficit, W // 2 + 1), 6) * .7)
+    extra = uniform_filter1d(extra, 6) * vmask
+    np.save(str(OUT / 'full_v2' / 'guard_extra.npy'), extra)
+    ge = np.repeat(lin(-extra).astype('float32'), H)
+    music[:nh * H] *= ge[:, None]; music[nh * H:] *= ge[-1]; del ge
     music += stingbus; del stingbus
     lu = METER.integrated_loudness(music.astype('float64')); mg = S['target_music_lufs'] - lu; music *= lin(mg)
     OD.mkdir(parents=True, exist_ok=True)
@@ -142,15 +169,23 @@ def main():
     vv, _ = sf.read(str(STEMS / 'voice.wav'), dtype='float32'); vv *= lin(gain); st['voice'] = round(METER.integrated_loudness(vv.astype('float64')), 1)
     w = int(1.5 * SR); nw = N // w
     pw = lambda z: 10 * np.log10(np.mean(z[:nw * w].reshape(nw, w, 2) ** 2, axis=(1, 2)) + 1e-12)
-    vp, mp = pw(vv), pw(mus_m); del vv
+    vp, mp = pw(vv), pw(mus_m); vv_keep = vv; del vv
     sp = vp > (np.percentile(vp, 90) - 12)                        # окна с речью
     gp = vp < (np.percentile(vp, 90) - 30)                        # окна без голоса
-    marg = (vp - mp)[sp]; gapm = mp[gp]
+    marg = (vp - mp)[sp]
+    w2 = int(.1 * SR); n2 = N // w2; p2 = lambda z: 10 * np.log10(np.mean(z[:n2 * w2].reshape(n2, w2, 2) ** 2, axis=(1, 2)) + 1e-12)
+    v2, m2 = p2(vv_keep), p2(mus_m); q = v2 < np.percentile(v2, 90) - 35; gp = np.zeros_like(q); i = 0
+    while i < n2:                                                    # паузы без голоса ≥ 1 с (без краёв 0.3 с)
+        j = i
+        while j < n2 and q[j]: j += 1
+        if j - i >= 10: gp[i + 3:j - 3] = True
+        i = max(j, i + 1)
+    gapm = m2[gp]; sp2 = v2 > np.percentile(v2, 90) - 12; del vv_keep
     rep = {'music_gain_to_target_db': round(mg, 2), 'master_gain_db': round(gain, 2), 'ebur128': m, 'stem_lufs': st,
            'voice_minus_music_under_speech_db': {'median': round(float(np.median(marg)), 1), 'p10': round(float(np.percentile(marg, 10)), 1),
-                                                 'p5': round(float(np.percentile(marg, 5)), 1)},
-           'music_rms_db_speech_vs_gaps': {'speech_median': round(float(np.median(mp[sp])), 1), 'gaps_median': round(float(np.median(gapm)), 1) if len(gapm) else None},
-           'beds': log, 'total': total, 'samples': N}
+                                                 'p5': round(float(np.percentile(marg, 5)), 1), 'pct_ge_8db': round(float(np.mean(marg >= 8) * 100), 1)},
+           'music_rms_db_speech_vs_gaps': {'note': 'окна 100 мс: под речью / в паузах без голоса ≥ 1 с', 'speech_median': round(float(np.median(m2[sp2])), 1), 'gaps_median': round(float(np.median(gapm)), 1) if len(gapm) else None},
+           'segments_before_guard': pre_bad, 'guard_extra_db': {'max': round(float(extra.max()), 1), 'pct_time_gt1db': round(float(np.mean(extra > 1) * 100), 1)}, 'beds': log, 'total': total, 'samples': N}
     json.dump(rep, open(OD / 'report.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('\n'.join(log)); print(json.dumps({k: v for k, v in rep.items() if k != 'beds'}, ensure_ascii=False, indent=1))
 
