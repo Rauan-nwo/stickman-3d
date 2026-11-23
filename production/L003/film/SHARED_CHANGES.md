@@ -30,3 +30,9 @@
 - `film_core.js`: таблица `SPLIT_ART` (#60, #66, #94, #148, #178) и хук `splitArt`.
 - `staging/toronto.js`, `plates/plates.json`, `plates/make_plates.py` (L10): quad `screen` по рамке плейта 548..1382 × 244..602 (авто-замер по яркости ошибался) — #84.
 - Новая сборка проверки: `entries/core3/film.js` (все главы).
+
+## 2026-11-23 — лица (FIX_faces.md)
+- `chars_L2.js`: `import 'engine/chars/actions.js'` — таблица FACE (worried, calm, stone, annoyed, smile, smirk, question, …) регистрируется в EMO.
+  Раньше модуль не импортировался, и все эти ключи молча рисовались как neutral (улыбка). Только сборка L003: движок не тронут, L001/L002 прежние.
+- `chars_L2.js`: свои лица L003 для ключей, которых нет ни в EMO, ни в FACE: `sad` (гл. 0), `surprised` (гл. 2, 3, 4, 7), `happy` (гл. 5).
+- `shots/ch00.js` #10, `shots/ch01.js` #43, `shots/ch08.js` #244: явный `neutral` (улыбка) на плохих новостях заменён (annoyed / worried / stone).

@@ -189,8 +189,8 @@ export const SHOTS = {
     scene(x, BR.L, v, { cast: [
       { C: C.EXEC, at: EA, fs: fE, view: 'threeQuarter', facing: 1, keys: [[0, 'question']], look: [.8, 0], R: pt, heldR: pt.k > .5 ? (c, P, sc) => A.handShape(c, P, 12 * sc, -.5, 'pointF') : null },
       { C: C.AIDE, at: AA, fs: fE, view: 'threeQuarter', facing: -1, keys: [[0, 'neutral'], [t1, 'smug']], look: [-.7, .3], L: ah,
-        heldL: lift > .02 ? (c, P, sc) => tent(c, P[0], P[1] + 30 * sc, 110 * v.k, 'NO. 2') : null }],
-      items: [{ y: 900, draw: () => { if (lift <= .02) { const P = toS(v, NP); tent(ctx, P[0], P[1], 110 * v.k, 'NO. 2'); } } }] }); },
+        heldL: lift > .02 ? (c, P, sc) => tent(c, P[0] - 62 * v.k, P[1] + 30 * sc, 150 * v.k, 'NO. 2', { size: 22 * v.k }) : null }],
+      items: [{ y: 900, draw: () => { if (lift <= .02) { const P = toS(v, NP); tent(ctx, P[0], P[1], 150 * v.k, 'NO. 2', { size: 22 * v.k }); } } }] }); },
 
   // КРУПНО EXEC разводит руками «And who did they deal with?» -> вип-пан на AIDE у доски: на «Guess» кивает на портрет Дженсена на доске
   '3|EXEC: And who did they deal with?': x => { const { ctx, t, s } = x, tw = s.whip?.t ?? 1.14, tg = W_(x, 'Guess', tw);
@@ -270,6 +270,50 @@ export const SHOTS = {
     const v = camView({ cx: 820, cy: 460, k: 2.1 }, x.cam, .25, .45), S = KT.L.seat('seatL');
     scene(x, KT.L, v, { cast: [heldPaper(S, t, { tg, keys: [[0, 'annoyed']] })] }); },
   // ВСТАВКА пенсионная выписка на столе: на «retirement» рука опускает штамп AUTO-ENROLLED (оттиск — с касания)
+  // FIX_3 (REVIEW_3 #108): своя пробковая доска вместо шаблона T-board — фото Дженсена и три покупателя в кадре с 0.3 с, никто не срезан;
+  //   на «three» прикалываются булавки и натягиваются нити от Дженсена к каждому
+  '3|In the first half of this year, just three direct': x => { const { ctx, t, d } = x, t3 = W_(x, 'three', 1.94), z = 1 + .05 * clamp(t / d);
+    ctx.save(); shake(ctx, x.cam); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2);
+    ctx.fillStyle = '#3a2618'; ctx.fillRect(-40, -40, W + 80, H + 80); ctx.fillStyle = '#9a7650'; ctx.fillRect(70, 60, W - 140, H - 120);
+    for (let i = 0; i < 900; i++) { ctx.fillStyle = hash01(i * 3.1) > .5 ? 'rgba(60,36,18,.35)' : 'rgba(200,160,110,.25)'; ctx.fillRect(70 + hash01(i * 1.7) * (W - 146), 60 + hash01(i * 2.3) * (H - 126), 5, 4); }
+    ctx.lineWidth = 10; ctx.strokeStyle = '#24160c'; ctx.strokeRect(70, 60, W - 140, H - 120);
+    const J = [330, 470], B = [[800, 420, 'DIRECT BUYER A'], [1180, 560, 'DIRECT BUYER B'], [1560, 420, 'DIRECT BUYER C']], pinU = clamp((t - t3) / .35);
+    const card = (cx, cy, w, h, a, drawIn, cap) => { ctx.save(); ctx.translate(cx, cy); ctx.rotate(a); ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(-w / 2 + 8, -h / 2 + 10, w, h); ctx.fillStyle = '#f2ede0'; ctx.fillRect(-w / 2, -h / 2, w, h);
+      ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.strokeRect(-w / 2, -h / 2, w, h); ctx.save(); ctx.translate(-w / 2 + w * .08, -h / 2 + w * .08); drawIn(w * .84, h * .7); ctx.restore(); txt(ctx, cap, 0, h * .4, h * .065, '#2a2228', { max: w * .9 }); ctx.restore(); };
+    // нити — под карточками, на «three»
+    if (pinU > 0) { ctx.strokeStyle = '#b0242a'; ctx.lineWidth = 5; for (const [bx, by] of B) { ctx.beginPath(); ctx.moveTo(J[0] + 60, J[1] - 150); ctx.lineTo(lerp(J[0] + 60, bx, pinU), lerp(J[1] - 150, by - 170, pinU)); ctx.stroke(); } }
+    card(J[0], J[1], 280, 360, -.03, (w, h) => A.portrait(ctx, w, h, (cc, at, fs) => person(cc, A.V1, 0, 0, { C: C.JEN, at, fs, view: 'front', mouth: 'flat', keys: [[0, 'neutral']], blinkOff: true, sp: '' }), { head: .32 }), 'JENSEN HUANG');
+    B.forEach(([bx, by, cap], i) => { const u = E.outBack(clamp((t - .3 - i * .12) / .3)); if (u <= 0) return; ctx.save(); ctx.globalAlpha = clamp((t - .3 - i * .12) / .12); ctx.translate(bx, by); ctx.scale(u, u); ctx.translate(-bx, -by);
+      card(bx, by, 300, 380, [.04, -.02, .03][i], (w, h) => { ctx.fillStyle = '#2c3448'; ctx.fillRect(0, 0, w, h); ctx.fillStyle = '#5a6a8a'; ctx.fillRect(w * .28, h * .22, w * .44, h * .78);
+        ctx.fillStyle = '#e8d890'; for (let r = 0; r < 6; r++) for (let c2 = 0; c2 < 4; c2++) if (hash01(i * 50 + r * 7 + c2) > .35) ctx.fillRect(w * .32 + c2 * w * .1, h * .28 + r * h * .11, w * .06, h * .06); }, cap); ctx.restore();
+      if (pinU > 0) { ctx.fillStyle = '#c8302a'; ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(bx, by - 170, 14 * E.outBack(pinU), 0, 7); ctx.fill(); ctx.stroke(); } });
+    ctx.fillStyle = '#c8302a'; ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(J[0] + 60, J[1] - 150, 14, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.restore(); },
+
+  // FIX_3 (REVIEW_3 #114): колесо-оргсхема рисуется здесь (тот же вид, что шаблон T-wheel), на «chips» на спицах повисают нарисованные копилки «401(k)»
+  '3|And this wheel holds more than chips.': x => { const { ctx, t, d } = x, tc = W_(x, 'chips', 1.46), z = 1 + .08 * clamp(t / d);
+    ctx.save(); shake(ctx, x.cam); const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#36302e'); g.addColorStop(1, '#1a1c2a'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#160e0a'; ctx.fillRect(0, H * .85, W, H * .15);
+    ctx.translate(W / 2, H * .5); ctx.scale(z, z); const R = H * .4, ang = t * .05;
+    ctx.save(); ctx.rotate(ang); ctx.strokeStyle = '#8a7a5a'; ctx.lineWidth = 16; ctx.beginPath(); ctx.arc(0, 0, R, 0, 6.283); ctx.stroke();
+    for (let i = 0; i < 60; i++) { const a = i / 60 * 6.283, cx = Math.cos(a) * R, cy = Math.sin(a) * R; ctx.strokeStyle = 'rgba(190,175,140,.35)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(cx * .94, cy * .94); ctx.stroke();
+      ctx.fillStyle = '#3a3428'; ctx.beginPath(); ctx.arc(cx, cy, 13, 0, 6.283); ctx.fill(); }
+    ctx.restore();
+    // копилки: висят на нитях с обода (рисунок не крутится — нить держит его вертикально)
+    for (let k = 0; k < 8; k++) { const a = ang + (k + .5) / 8 * 6.283, P = [Math.cos(a) * R, Math.sin(a) * R], u = E.outBack(clamp((t - tc + .1 - k * .04) / .3)); if (u <= 0 || Math.sin(a) > .5) continue;   // нижние ушли бы за край кадра
+      const hang = 70, Q = [P[0], P[1] + hang * u]; ctx.strokeStyle = '#d8c8a0'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(...P); ctx.lineTo(...Q); ctx.stroke();
+      ctx.save(); ctx.translate(Q[0], Q[1] + 44 * u); ctx.scale(u, u); ctx.rotate(Math.sin(t * 3 + k) * .06);
+      ctx.fillStyle = '#e8a6b6'; ctx.strokeStyle = INK; ctx.lineWidth = 4;
+      for (const lx of [-34, -12, 14, 34]) { ctx.fillRect(lx - 7, 22, 14, 22); ctx.strokeRect(lx - 7, 22, 14, 22); }                     // ноги
+      ctx.beginPath(); ctx.moveTo(-26, -34); ctx.lineTo(-16, -58); ctx.lineTo(-6, -36); ctx.closePath(); ctx.fill(); ctx.stroke();            // ухо
+      ctx.beginPath(); ctx.ellipse(0, 0, 62, 44, 0, 0, 6.283); ctx.fill(); ctx.stroke();                                                     // тело
+      ctx.beginPath(); ctx.ellipse(-62, 4, 12, 16, 0, 0, 6.283); ctx.fill(); ctx.stroke(); ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(-64, 0, 2.5, 0, 7); ctx.arc(-60, 9, 2.5, 0, 7); ctx.fill();   // пятачок
+      ctx.beginPath(); ctx.arc(-38, -12, 4, 0, 7); ctx.fill(); ctx.fillRect(-14, -42, 28, 6);                                                // глаз, прорезь
+      txt(ctx, '401(k)', 8, 8, 26, '#2a1418', { w: 900 }); ctx.restore(); }
+    // ступица
+    ctx.fillStyle = '#141018'; ctx.strokeStyle = '#d8a040'; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(0, 0, H * .125, 0, 7); ctx.fill(); ctx.stroke(); txt(ctx, 'JENSEN', 0, 4, 64, '#f1e6cc', { w: 800 });
+    ctx.restore(); },
+
   "3|You didn't have to. You just had to save for": x => { const { ctx, t, T, cam, solo } = x, tr = W_(x, 'retirement', 2.3);
     const v = camView({ cx: 960, cy: 600, k: 3.6 }, cam, .15, .4);
     ctx.save(); shake(ctx, cam); KT.draw(ctx, v, t, T, { solo, blur: 6, person });
@@ -278,11 +322,13 @@ export const SHOTS = {
         [['401(k) PLAN', 'S&P 500 INDEX FUND'], ['CONTRIBUTION', 'AUTO · EVERY PAYCHECK'], ['BALANCE', '$10,000']].forEach(([a, b], i) => { txt(q, a, w * .08, h * (.22 + i * .09), h * .04, '#3a3440', { al: 'left', w: 800 }); txt(q, b, w * .92, h * (.22 + i * .09), h * .04, '#1a1418', { al: 'right', w: 900 }); });
         lines(q, w, h, h * .52, 5, h * .05);
         if (t >= tr) { q.save(); q.translate(w * .5, h * .78); q.rotate(-.12); q.globalAlpha = .9; q.strokeStyle = '#b0242a'; q.lineWidth = 8; q.strokeRect(-w * .36, -h * .07, w * .72, h * .14); txt(q, 'AUTO-ENROLLED', 0, 0, h * .085, '#b0242a', { w: 900 }); q.restore(); } });
-      const map = A.homography(Q), hit = map(.5, .78), up = 1 - ez(t, tr - .3, .3) + ez(t, tr + .18, .35), sy = hit[1] - 260 * up;
-      const sx = hit[0] + 40 * up + 1100 * (1 - ez(t, tr - .85, .5));   // ревью 2 #122: штамп приносится к «retirement», до того выписка открыта
+      // FIX_3 (REVIEW_3 #122): штамп висит низко (не закрывает строки «S&P 500 INDEX FUND / $10,000»), рука снизу справа;
+      //   после оттиска штамп с рукой уходит вниз-вправо из кадра
+      const map = A.homography(Q), hit = map(.5, .78), up = 1 - ez(t, tr - .3, .3) + ez(t, tr + .18, .3), gone = ez(t, tr + .4, .5), sy = hit[1] - 110 * up + 700 * gone;
+      const sx = hit[0] + 40 * up + 1100 * (1 - ez(t, tr - .85, .5)) + 900 * gone;   // ревью 2 #122: штамп приносится к «retirement», до того выписка открыта
       ctx.save(); ctx.translate(sx, sy); ctx.fillStyle = '#2a2a30'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-190, -40, 380, 60, 10); ctx.fill(); ctx.stroke();   // штамп: подушка, колодка, рукоять
       ctx.fillStyle = '#8a5a30'; ctx.beginPath(); ctx.roundRect(-150, -110, 300, 74, 14); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.roundRect(-40, -250, 80, 150, 30); ctx.fill(); ctx.stroke(); ctx.restore();
-      A.insertArm(ctx, { C: C.VIEW, sh: [sx + 560, sy - 300], hand: [sx + 30, sy - 190], k: 3.6, grip: 'fist', cuff: '#56647c' }); }
+      A.insertArm(ctx, { C: C.VIEW, sh: [sx + 620, sy + 420], hand: [sx + 50, sy - 175], k: 3.6, grip: 'fist', cuff: '#56647c' }); }
     ctx.restore(); },
 
   // КРУПНО зритель за столом: на «private» в газете проступает заголовок NVIDIA CEO RESIGNS (он смотрит в неё); на «vote» бюллетень SHAREHOLDER VOTE сдувает со стола

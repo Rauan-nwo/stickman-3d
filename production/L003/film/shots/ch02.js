@@ -220,16 +220,16 @@ export const SHOTS = {
 
   // #82 КРУПНО Дженсен: на «forecast» вырывает лист «FORECAST» из папки финдиректора
   '2|JENSEN: Then leave it out of the forecast.': x => { const { ctx, t, T, cam, solo } = x, tf = W_(x, 'forecast', 1);
-    const v = camView({ cx: 1150, cy: 500, k: 2.1 }, cam, .3), CP = [1010, 880], fC = N90.fsAt(880), JP = [1220, 880], fJ = N90.fsAt(880);
+    const v = camView({ cx: 1150, cy: 500, k: 2.1 }, cam, .3), CP = [985, 880], fC = N90.fsAt(880), JP = [1255, 880], fJ = N90.fsAt(880);
     const fold = chestP(CP, fC, 180), grab = tf - .15, out = t > grab;
-    const R = A.hand(t, [[grab - .4, null], [grab, at(fold, 30, -50 * fC)], [grab + .35, chestP(JP, fJ, -90)], [9, chestP(JP, fJ, -90)]]);
+    const R = A.hand(t, [[grab - .4, null], [grab, at(fold, 30, -50 * fC)], [grab + .35, at(chestP(JP, fJ, -110), 0, 70 * fJ)], [9, at(chestP(JP, fJ, -110), 0, 70 * fJ)]]);
     ctx.save(); shake(ctx, cam);
     office90(ctx, v, t, T, { solo, night: .25,
       cast: [{ C: C.CFO, at: CP, fs: fC, view: 'threeQuarter', facing: 1, keys: [[0, 'worried'], [tf + .1, 'surprised']], look: [.6, 0], sp: '', L: { k: 1, to: at(fold, -40, 10) }, R: { k: 1, to: at(fold, 40, 10) },
           after: (c, o) => { const P = [(o.hl[0] + o.hr[0]) / 2, (o.hl[1] + o.hr[1]) / 2 - 40 * o.s]; c.save(); c.translate(...P); c.scale(o.s, o.s); c.fillStyle = '#c8a050'; c.fillRect(-80, -50, 160, 110); c.lineWidth = 3; c.strokeStyle = INK; c.strokeRect(-80, -50, 160, 110);
             if (!out) { c.fillStyle = '#f4f0e4'; c.fillRect(-60, -90, 120, 70); c.strokeRect(-60, -90, 120, 70); txt(c, 'FORECAST', 0, -72, 18, INK); } c.restore();
             for (const q of [o.hl, o.hr]) { c.fillStyle = INK; c.beginPath(); c.arc(q[0], q[1], 12 * o.s, 0, Math.PI * 2); c.fill(); } } },
-        { C: C.J97, at: JP, fs: fJ, view: 'threeQuarter', facing: -1, keys: [[0, 'calm'], [tf, 'smug']], look: [-.6, .1], R, grip: { R: 'pinch' }, heldR: out ? sheetHeld('FORECAST', { w: 120, abs: -.2, dx: -60, dy: -150 }) : null }] });
+        { C: C.J97, at: JP, fs: fJ, view: 'threeQuarter', facing: -1, keys: [[0, 'calm'], [tf, 'smug']], look: [-.6, .1], R, grip: { R: 'pinch' }, heldR: out ? sheetHeld('FORECAST', { w: 120, abs: -.2, dx: -60, dy: -20 }) : null }] });
     ctx.restore(); },
 
   // #83 ВСТАВКА коробка CUDA: на «company» Дженсен кладёт лист в коробку и закрывает крышку

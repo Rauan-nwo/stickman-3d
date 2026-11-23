@@ -314,8 +314,10 @@ export function handShape(ctx, P, r, a = 0, grip = 'fist', ink = INK) {
 const SLEEVE_DEF = '#34343c';
 function sleeveArm(ctx, o, S, ink, sh, e, hp, w, L) {
   const st = S && S.body && S.body.fillRadial && S.body.fillRadial.stops, fill = o.sleeve || (st ? st[1][1] : SLEEVE_DEF), dk = st ? st[2][1] : '#16161a';
-  const ul = Math.hypot(sh[0] - hp[0], sh[1] - hp[1]) || 1, ext = o.noExt ? 0 : L * 2.2;   // продление — прочь от кисти (рука «из-за кадра»)
-  const s0 = [sh[0] + (sh[0] - hp[0]) / ul * ext, sh[1] + (sh[1] - hp[1]) / ul * ext];
+  // FIX_3 (REVIEW_3 #71/#122): продление — по линии локоть→плечо (продолжение плеча), а не кисть→плечо: иначе у плеча второй излом
+  //   и рука читается «шлангом»; в кадре один излом — локоть
+  const ul = Math.hypot(sh[0] - e[0], sh[1] - e[1]) || 1, ext = o.noExt ? 0 : L * 2.2;
+  const s0 = [sh[0] + (sh[0] - e[0]) / ul * ext, sh[1] + (sh[1] - e[1]) / ul * ext];
   const fl = Math.hypot(hp[0] - e[0], hp[1] - e[1]) || 1, wr = .8 - Math.min(.25, w * .9 / fl);   // конец рукава — до кисти
   const cw = [lerp(e[0], hp[0], wr), lerp(e[1], hp[1], wr)];
   const wu = w * 2.5, wl = w * 2.05, lw = Math.max(2, w * .22), outk = ink === '#1C1418' ? '#1b151a' : ink;

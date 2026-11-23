@@ -218,7 +218,7 @@ export const SHOTS = {
         L: { k: 1, to: [at[0] - 60, at[1] - 220] }, R: { k: 1, to: [at[0] + 90, at[1] - 230 - 60 * flip] }, heldR: A.held(A.PROP.pen('#555', 90), { abs: -.2 }) }],
       items: [{ y: 1000, draw: () => fgPlate(ctx, BU.L, v, SINK) }],
       over: () => { for (let i = 0; i < 6; i++) { const px = ((t * 260 + i * 140) % 840) + 1440, P = toS(v, [px, 900]); ctx.fillStyle = '#5a2e18'; ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(P[0], P[1], 46 * v.k * .6, 16 * v.k * .6, 0, 0, 7); ctx.fill(); ctx.stroke(); }
-        const P = toS(v, [800, 470]), y = P[1] - (1 - E.outBack(clamp((t - ts + .1) / .45))) * 700, w = 560 * v.k * .78, h = 300 * v.k * .78;
+        const P = toS(v, [835, 470]), y = P[1] - (1 - E.outBack(clamp((t - ts + .1) / .45))) * 700, w = 560 * v.k * .62, h = 300 * v.k * .62;   // FIX_3 #150: таблица целиком в кадре и левее лица
         ctx.strokeStyle = '#2a2420'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(P[0] - w * .4, y - h / 2); ctx.lineTo(P[0] - w * .4, y - h / 2 - 900); ctx.moveTo(P[0] + w * .4, y - h / 2); ctx.lineTo(P[0] + w * .4, y - h / 2 - 900); ctx.stroke();
         paper(ctx, P[0] - w / 2, y - h / 2, w, h, (c, ww, hh) => { c.fillStyle = '#1f7a3a'; c.fillRect(0, 0, ww, hh * .16); txt(c, 'EXCEL', ww / 2, hh * .08, hh * .11, '#fff', { w: 900 });
           c.strokeStyle = 'rgba(40,40,50,.5)'; c.lineWidth = 1.5; for (let i = 1; i < 6; i++) { c.beginPath(); c.moveTo(0, hh * (.16 + i * .14)); c.lineTo(ww, hh * (.16 + i * .14)); c.stroke(); } for (let j = 1; j < 4; j++) { c.beginPath(); c.moveTo(ww * j / 4, hh * .16); c.lineTo(ww * j / 4, hh); c.stroke(); }
@@ -245,14 +245,15 @@ export const SHOTS = {
       R: { k: 1, to: [lerp(at[0] + 55, at[0] + 22, taste), lerp(at[1] - 100, at[1] - 175, taste)] }, heldR: A.held(c => { c.fillStyle = '#c8c8d0'; c.strokeStyle = INK; c.lineWidth = 2; c.fillRect(-6, -3, 52, 6); c.beginPath(); c.ellipse(54, 0, 12, 8, 0, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#8a2a18'; c.beginPath(); c.ellipse(54, 0, 7, 4, 0, 0, 7); c.fill(); }, { abs: -2.2 }) }] }); },
 
   // ОБЩИЙ кухня (отъезд): шеф уходит вправо; на «walked» дверь хлопает (толчок), колпак шефа падает на раздачу — кухня пустая
-  '4|And the chef just walked out.': x => { const { ctx, t } = x, tw = W_(x, 'walked', .98), v = camView({ cx: 1000, cy: 470, k: 1.12 }, x.cam, .3, .5);
+  '4|And the chef just walked out.': x => { const { ctx, t } = x, tw = W_(x, 'walked', .98), v = camView({ cx: 1330, cy: 450, k: 1.55 }, x.cam, .3, .5);   // FIX_3 (REVIEW_3 #153): кадр ближе, дверь KITCHEN целиком, шеф крупнее
     // ревью 2 #153: справа за раздачей — дверь кухни (DR); шеф уходит в неё, колпак задевает косяк и падает на раздачу (на столешницу, не сквозь неё); на «walked» дверь захлопывается
     const DR = [1700, 1840, 250, 640], tq0 = tw - .4, shut = ez(t, tw - .12, .14);
     // ревью 1 #153: шеф не исчезает — уходит шагами за правый край кадра; на «walked» колпак слетает с его головы и падает на пол позади него
     const W0 = { C: C.CHEF, path: [[1000, 640], [1800, 640]], t0: 0, t1: tw - .1, fs: MI.fsAt, view: 'side', facing: 1 }, wk = A.walk(t, W0), wT = A.walk(tq0, W0);
     C.CHEF.spec.apronK = 1; C.CHEF.spec.toqueOff = t >= tq0; const H0 = [wT.at[0] - 10, wT.at[1] - 800 * wT.fs], TQ = [1560, 586], u = clamp((t - tq0) / .5);
     const door = c => { const P0 = toS(v, [DR[0], DR[2]]), P1 = toS(v, [DR[1], DR[3]]), w = P1[0] - P0[0], h = P1[1] - P0[1], op = 1 - shut;
-      c.save(); c.lineWidth = 6; c.strokeStyle = INK; c.fillStyle = '#0c0a0a'; c.fillRect(P0[0], P0[1], w, h); c.strokeRect(P0[0], P0[1], w, h); c.restore(); return () => {
+      c.save(); c.lineWidth = 6; c.strokeStyle = INK; const gd = c.createLinearGradient(P0[0], P0[1], P0[0], P0[1] + h); gd.addColorStop(0, '#6a5038'); gd.addColorStop(1, '#2a2018'); c.fillStyle = gd; c.fillRect(P0[0], P0[1], w, h);   // FIX_3 #153: проём — освещённый коридор, не чёрный прямоугольник
+       c.strokeRect(P0[0], P0[1], w, h); c.restore(); return () => {
       const lw = w * (1 - .85 * op); c.save(); c.fillStyle = '#9aa0a8'; c.strokeStyle = INK; c.lineWidth = 6; c.beginPath(); c.rect(P0[0], P0[1], lw, h); c.fill(); c.stroke(); c.fillStyle = '#20242a'; c.fillRect(P0[0] + lw * .25, P0[1] + h * .12, lw * .5, h * .2); txt(c, 'KITCHEN', P0[0] + lw / 2, P0[1] + h * .45, Math.max(8, lw * .16), INK, { w: 900 }); c.restore(); }; };
     let leaf = null;
     scene(x, MI.L, v, { back: () => { leaf = door(ctx); }, cast: [t < tw + .05 ? { C: C.CHEF, at: wk.at, fs: wk.fs, view: 'side', facing: 1, pose: wk.pose, swing: wk.swing, sp: '', keys: [[0, 'stone']] } : null],

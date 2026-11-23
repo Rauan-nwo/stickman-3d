@@ -191,8 +191,8 @@ export const SHOTS = {
     const JP = [372, 800], fJ = BR.fsAt(JP[1]);
     ctx.save(); shake(ctx, cam);
     BR.draw(ctx, v, t, T, { solo, items: [{ y: 815, draw: c => TOP.item(c, v, { id: 'sheet', x: sx, y: 140, w: 46, h: 30, a: .04, state: t < p1 ? 'held' : 'lying' }, (q, w, h) => { q.fillStyle = '#f4f0e4'; q.fillRect(0, 0, w, h); q.lineWidth = 1; q.strokeStyle = INK; q.strokeRect(0, 0, w, h); txt(q, 'RESIGNATION', w / 2, h * .3, h * .22, INK, { max: w * .9 }); q.fillStyle = 'rgba(40,40,50,.3)'; for (let i = 0; i < 4; i++) q.fillRect(w * .12, h * (.5 + i * .11), w * .76, h * .04); }) }],
-      cast: [member(C.BG[0], 'H'), member(C.BG[1], 'L', 1), member(C.BM, 'L', 2, { keys: [[0, 'neutral']] }), member(C.BG[3], 'L', 3),
-        member(C.BM2, 'R', 1), member(C.BG[2], 'R', 2, { keys: [[0, 'neutral']] }),
+      cast: [member(C.BG[0], 'H'), member(C.BG[1], 'L', 1), member(C.BM, 'L', 2, { keys: [[0, 'annoyed']] }), member(C.BG[3], 'L', 3),
+        member(C.BM2, 'R', 1), member(C.BG[2], 'R', 2, { keys: [[0, 'worried']] }),
         member(C.CHAIR, 'R', 0, { keys: [[0, 'stone']], look: [-.7, .3], L: R }),
         { C: C.JT, at: JP, fs: fJ, view: 'threeQuarter', facing: 1, keys: [[0, 'worried']], look: [.6, .35], sp: '', y: 900 }] });
     ctx.restore(); },

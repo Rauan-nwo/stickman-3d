@@ -163,6 +163,15 @@ export const aide2 = () => make('aide2', 'LB_aide2', { hair: '#cfae6c', brow: '#
 //       heldL/heldR: (ctx, P экран, s) — предмет в кисти (рисуется ПЕРЕД кистью-точкой: кисть перекрывает его край), shadow: true — контактная тень,
 //       mouth: принудительный рот, blinkOff, only: 'base'|'front' }
 import { act, blinkAt, shoulder, restHand, arcHand, noirShade, clamp, elbowIK } from 'engine';
+// L003: лица таблицы FACE (worried, scared, calm, stone, smile, jawDrop, …) регистрируются в EMO только при импорте actions.js.
+// Без него act() молча подставлял neutral (улыбку). Импорт — только в сборке L003 (L001/L002 не затронуты). FIX_faces.md
+import 'engine/chars/actions.js';
+import { EMO as EMO_ } from 'engine/chars/stickman.js';
+// имена из постановки L003, которых нет ни в EMO, ни в FACE (sad — гл. 0, surprised — гл. 2, 3, 4, 7, happy — гл. 5) — свои лица L003
+{ const rest = () => ({ hL: [-15, 215], hR: [-15, 215], bL: 1, bR: 1 });
+  const L3F = { sad: { eyes: 'dot', mouth: 'frown', brows: [10, .6] }, surprised: { eyes: 'wide', mouth: 'o', brows: [22, .2] },
+    happy: { eyes: 'closed', mouth: 'smile', brows: [10, 0], blush: .5 } };
+  for (const k in L3F) if (!EMO_[k]) EMO_[k] = { ...L3F[k], body: rest }; }
 import { toS, fig, loc, toPlate, contact } from './staging/common.js';
 import { mouth as mouthOf, talkK, NOW } from './words.js';   // рот по словам L002 (animatic/words.json)
 // трубка у уха (копия production/L001/film/staging/desk.js handsetAt — без импорта локации L001 с её плейтами)

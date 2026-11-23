@@ -71,7 +71,7 @@ export const SHOTS = {
     stage(x, BRD.L, v, { back: c => BRD.board(c, v, (q, w, h) => { txt(q, 'NEXT CUDA', w * .63, h * .3, h * .18, { col: '#1c2a6a', font: "'Segoe Script', 'Comic Sans MS', cursive", max: w * .6 }); q.strokeStyle = '#1c2a6a'; q.lineWidth = 3; q.strokeRect(w * .36, h * .5, w * .54, h * .35); txt(q, '?', w * .63, h * .68, h * .22, { col: '#b0202a' }); }),   // ревью 3 #244: доска у левого края плейта, удар ядра на «nobody» зумит от центра — надпись в правой части доски
       cast: ppl.map(([Cc, at], i) => { const f = BRD.fsAt(at[1]), side = i === 0 ? 1 : i === 2 ? -1 : 1;
         const tv = A.turn(t, tc - .05, { view: 'threeQuarter', facing: -1 }, { view: 'threeQuarter', facing: side }, 6 / 30);
-        return { C: Cc, at, ...tv, keys: [[0, 'neutral'], [tc, 'worried']], look: tn ? [side * .7, 0] : [-.6, -.3], sp: '',
+        return { C: Cc, at, ...tv, keys: [[0, 'stone'], [tc, 'worried']], look: tn ? [side * .7, 0] : [-.6, -.3], sp: '',
           R: { k: 1, to: [at[0] + 40 * f, at[1] - 400 * f] }, heldR: A.held(q => calc(q, [0, -6], 36, '0', 0), { abs: 0, id: 'calc' + i }) }; }) }); },
   '8|is paid to make the next bet like CUDA.': x => { const { ctx, t } = x, tc = W_(x, 'CUDA', EV(x, 0, 1.96)), cap = E.inCubic(u01(t, tc - .2, .2)), sh = t > tc ? 4 * Math.exp(-(t - tc) * 14) * Math.sin((t - tc) * 90) : 0;   // СВЕРХКРУПНО маркер на полочке доски: на «CUDA» рука надевает колпачок — щелчок; рядом калькулятор с «0»
     const v = V(x, { cx: 175, cy: 520, k: 4.2 }, .08), M = [W * .46, H * .56];

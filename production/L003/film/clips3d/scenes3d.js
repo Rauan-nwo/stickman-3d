@@ -10,7 +10,7 @@ const tl = ({ t0 }) => ({ tl: t0.toFixed(3) });
 const scene = (name, set) => ({ scene: name, set, dur: true, from: 0, setFn: tl });
 export const byChapter = {
   2: {
-    '2|Today, analysts say roughly eight': scene('racks', { rev: 1 }),            // #88 проезд по проходу; на «eight» 8 рядов из 10 загораются
+    '2|Today, analysts say roughly eight': scene('racks', { rev: 3 }),            // #88 проезд по проходу; на «eight» 8 рядов из 10 загораются
   },
   3: {
     '3|No chief operating officer': scene('hq_no2', { rev: 1 }),                  // #97 на «officer» падает табличка COO; на «two» открывается дверь No. 2

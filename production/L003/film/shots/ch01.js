@@ -185,7 +185,7 @@ export const SHOTS = {
     BR.draw(ctx, v, t, T, { solo, items: [{ y: 815, draw: c => { if (lying) { TOP.item(c, v, { id: 'folder', x: 312, y: 116, w: 88, h: 40, a: -.06, state: 'lying' }, folderFace);
           if (t - put < .3) glowSpot(c, ...toS(v, FP), 90 * v.k, '255,230,190', .4 * Math.exp(-(t - put) * 9)); } } }],
       cast: [member(C.BG[0], 'H'), member(C.BG[1], 'L', 1), member(C.BM, 'L', 2, { keys: [[0, 'worried']] }), member(C.BG[3], 'L', 0), member(C.BG[4], 'L', 3),
-        member(C.BM2, 'R', 1), member(C.BG[2], 'R', 2, { keys: [[0, 'neutral']] }),
+        member(C.BM2, 'R', 1), member(C.BG[2], 'R', 2, { keys: [[0, 'stone']] }),
         member(C.CHAIR, 'R', 0, { look: [-.5, .4], L: { k: 1, to: hand },
           heldL: lying ? null : A.held(q => { q.fillStyle = '#c8a050'; q.fillRect(-120, -10, 240, 120); q.lineWidth = 3; q.strokeStyle = INK; q.strokeRect(-120, -10, 240, 120); q.fillStyle = '#f4f0e2'; q.fillRect(-104, 28, 208, 48); txt(q, 'INVESTIGATION', 0, 52, 26, '#a01818', { max: 196 }); }, { abs: 0, id: 'folder' }) })] });
     ctx.restore(); },
