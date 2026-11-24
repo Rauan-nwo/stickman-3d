@@ -26,7 +26,7 @@ export const member = (i, o = {}) => { const S = bSeat(i); return { C: BOARDC()[
   L: { k: 1, to: [S.at[0] - 85, 634] }, R: { k: 1, to: [S.at[0] + 85, 634] }, ...o }; };
 const boardAll = (over = {}) => [0, 1, 2, 3, 4].map(i => member(i, over[i] || {}));
 // флипчарт (плейт): верх-лево x, y, w×h; ножки до пола
-const FLIP = { x: 300, y: 430, w: 330, h: 250, floor: 950 };
+const FLIP = { x: 1480, y: 430, w: 330, h: 250, floor: 950 };
 function flipchart(c, v, draw) { const { x, y, w, h, floor } = FLIP, P = q => toS(v, q); c.save(); c.lineWidth = 7 * v.k; c.strokeStyle = '#2a2a30'; c.lineCap = 'round';
   for (const [a, b] of [[[x + 30, y + h], [x, floor]], [[x + w - 30, y + h], [x + w, floor]], [[x + w / 2, y + h], [x + w / 2, floor - 40]]]) { c.beginPath(); c.moveTo(...P(a)); c.lineTo(...P(b)); c.stroke(); }
   A.quad(c, v, [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], w, h, (q, ww, hh) => { q.fillStyle = '#f4f2ec'; q.fillRect(0, 0, ww, hh); q.lineWidth = 8; q.strokeStyle = '#4a4a52'; q.strokeRect(0, 0, ww, hh); if (draw) draw(q, ww, hh); }); c.restore(); }
@@ -60,12 +60,12 @@ function wallFrames(c, v, n, k, label = 'NO, THANKS', last = null) { const POS =
 
 export const SHOTS = {
   // #86 СРЕДНИЙ Отеллини у флипчарта в зале совета: на «graphics» пишет маркером «GPU?»; совет за столом смотрит
-  '3|Otellini wanted to buy a graphics company.': x => { const { t } = x, tg = W_(x, 'graphics', 1.26), P = [720, 960], fs = IB.L.fsAt(960);
-    const v = drift({ cx: 760, cy: 560, k: 1.45 }, x, 30, 0, .06), pen = A.pen({ text: 'GPU?', x: 60, y: 120, size: 110, col: '#1c2a6a', t0: tg - .1, dur: .55 });
+  '3|Otellini wanted to buy a graphics company.': x => { const { t } = x, tg = W_(x, 'graphics', 1.26), P = [1340, 975], fs = IB.L.fsAt(975);
+    const v = drift({ cx: 1400, cy: 560, k: 1.5 }, x, -30, 0, .06), pen = A.pen({ text: 'GPU?', x: 60, y: 120, size: 110, col: '#1c2a6a', t0: tg - .1, dur: .55 });
     const surf = q => [FLIP.x + q[0], FLIP.y + q[1]], wr = A.writeHand(t, pen, surf, fs, { grip: [-10, 40] });
     scene(x, IB.L, v, { back: c => flipchart(c, v, (q, w, h) => pen.draw(q, t)),
-      cast: [member(0, { look: [-.5, .1] }), member(1, { look: [-.6, .1] }), member(2, { look: [-.7, .1], keys: [[0, 'stone'], [tg + .4, 'question']] }),
-        { C: C.OT, at: P, fs, view: 'threeQuarter', facing: -1, keys: [[0, 'smile'], [tg + .5, 'happy']], look: [-.6, -.2], L: { k: wr.k, to: wr.to }, heldL: wr.hold }],
+      cast: [member(1, { look: [.5, .1] }), member(2, { look: [.6, .1], keys: [[0, 'stone'], [tg + .4, 'question']] }), member(3, { look: [.7, .1] }),
+        { C: C.OT, at: P, fs, view: 'threeQuarter', facing: 1, keys: [[0, 'smile'], [tg + .5, 'happy']], look: [.6, -.2], R: { k: wr.k, to: wr.to }, heldR: wr.hold }],
       over: (c, r) => [0, 1, 2].forEach(i => armsOver(c, r[i])) }); },
 
   // #87 ВСТАВКА зелёная папка: на «Nvidia» рука Отеллини кладёт на стол совета папку «NVIDIA»
@@ -94,7 +94,7 @@ export const SHOTS = {
   '3|OTELLINI: For a company that makes chips for video': x => { const { t } = x, tg = W_(x, 'games', 1.78), P = [1250, 1000], fs = IB.L.fsAt(1000);
     const v = drift({ cx: 1150, cy: 560, k: 1.6 }, x, -30, 0, .06), up = ez(t, tg - .35, .35);
     scene(x, IB.L, v, { cast: [member(2, { look: [.5, .1] }), member(3, { look: [.4, .1] }), member(4, { look: [-.2, .1] }),
-      { C: C.OT, at: P, fs, view: 'threeQuarter', facing: -1, keys: [[0, 'calm'], [tg - .2, 'question']], look: [-.4, -.1], R: { k: 1, to: [P[0] + 60 * fs, P[1] - lerp(420, 760, up) * fs] }, heldR: A.held(gamepad, { abs: -Math.PI / 2, scale: 1.4, id: 'pad' }),
+      { C: C.OT, at: P, fs, view: 'threeQuarter', facing: -1, keys: [[0, 'calm'], [tg - .2, 'question']], look: [-.4, -.1], R: { k: 1, to: [P[0] + 210 * fs, P[1] - lerp(420, 560, up) * fs] }, heldR: A.held(gamepad, { abs: -Math.PI / 2, scale: 1.4, id: 'pad' }),
         L: { k: 1, to: [P[0] - 150 * fs, P[1] - 470 * fs + 20 * wob(t, 1.5)] } }],
       over: (c, r) => [0, 1, 2].forEach(i => armsOver(c, r[i])) }); },
 
@@ -108,11 +108,11 @@ export const SHOTS = {
   '3|Instead, Intel decided to build its own graphics': x => { const { t } = x, to = W_(x, 'own', 2.1), P = [1060, 990], fs = FAB.fsAt(990);
     const v = drift({ cx: 1040, cy: 560, k: 1.5 }, x, -20, -10, .07), up = ez(t, to - .3, .35);
     scene(x, FAB.L, v, { cast: [{ C: C.ENG, at: P, fs, view: 'threeQuarter', facing: -1, keys: [[0, 'calm'], [to, 'happy']], sp: '', look: [-.3, -.1 - .3 * up],
-      R: { k: 1, to: [P[0] + 40 * fs, P[1] - lerp(460, 820, up) * fs] }, L: { k: 1, to: [P[0] - 130 * fs, P[1] - 440 * fs] } }],
+      R: { k: 1, to: [P[0] + 190 * fs, P[1] - lerp(460, 700, up) * fs] }, L: { k: 1, to: [P[0] - 130 * fs, P[1] - 440 * fs] } }],
       over: (c, r) => { const q = r[0]; if (!q) return; gpuCard(c, [q.hr[0], q.hr[1] - 50 * q.s], 210 * q.s, -.1 * up, 0, t > to ? 'INTEL GPU' : ''); c.fillStyle = INK; c.beginPath(); c.arc(q.hr[0], q.hr[1], 12 * q.s, 0, 7); c.fill(); } }); },
 
   // #95 ОБЩИЙ зал SIGGRAPH 2008: на экране «LARRABEE»; фотограф щёлкает вспышками (вспышки рисует постановка: FLASH false); панорама вправо
-  '3|It was shown off in 2008.': x => { const { t } = x, t8 = W_(x, '2008', .72), P = [760, 940], fs = EH.L.fsAt(940);
+  '3|It was shown off in 2008.': x => { const { t } = x, t8 = W_(x, '2008', .72), P = [640, 960], fs = EH.L.fsAt(960);
     const v = drift({ cx: 900, cy: 520, k: 1.25 }, x, 120, 0, .04), fl = [.25, t8, t8 + .5].map(a => flashK(t, a)).reduce((a, b) => Math.max(a, b), 0);
     scene(x, EH.L, v, { back: c => EH.plane(c, v, 'screen', (q, w, h) => { const g = q.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#0c2a5a'); g.addColorStop(1, '#2a5aa0'); q.fillStyle = g; q.fillRect(0, 0, w, h);
         txt(q, 'LARRABEE', w / 2, h * .42, h * .2, '#f4f6fa', { ls: 8 }); txt(q, 'INTEL', w / 2, h * .68, h * .1, '#8ac8ff'); gpuCard(q, [w * .82, h * .7], w * .16, -.1, .3); }),
@@ -136,11 +136,11 @@ export const SHOTS = {
       c.restore(); } }); },
 
   // #99 СРЕДНИЙ зритель с джойстиком у ТВ: видеокарта в ПК светится зелёным (delight); на «else» экран игры гаснет
-  '3|Those "video game" chips turned out to be perfect': x => { const { t } = x, te = W_(x, 'else', 2.62), P = [560, 960], fs = KT.L.fsAt(960), off = ez(t, te - .05, .2);
-    const v = drift({ cx: 500, cy: 520, k: 1.55 }, x, 40, 0, .06), mash = Math.sin(t * 22);
+  '3|Those "video game" chips turned out to be perfect': x => { const { t } = x, te = W_(x, 'else', 2.62), P = [640, 960], fs = KT.L.fsAt(960), off = ez(t, te - .05, .2);
+    const v = drift({ cx: 470, cy: 500, k: 1.5 }, x, 10, 0, .05), mash = Math.sin(t * 22);
     scene(x, KT.L, v, { back: c => { KT.tv(c, v, (q, w, h) => { q.fillStyle = '#2a6ac8'; q.fillRect(0, 0, w, h); q.fillStyle = '#3ac85a'; q.fillRect(0, h * .75, w, h * .25); const px = (t * 90) % w; q.fillStyle = '#e83a3a'; q.fillRect(px, h * .55, 18, 26); q.fillStyle = '#e8c04a'; for (let i = 0; i < 4; i++) q.fillRect((i * 97 + 40) % w, h * .3, 14, 14);
         q.fillStyle = `rgba(4,4,8,${off})`; q.fillRect(0, 0, w, h); });
-        const T = toS(v, [700, 930]), w = 80 * v.k; c.save(); c.translate(...T); c.fillStyle = '#2a2a30'; c.fillRect(-w / 2, -w * 2, w, w * 2); c.lineWidth = 3; c.strokeStyle = INK; c.strokeRect(-w / 2, -w * 2, w, w * 2); c.restore();
+        const T = toS(v, [840, 930]), w = 80 * v.k; c.save(); c.translate(...T); c.fillStyle = '#2a2a30'; c.fillRect(-w / 2, -w * 2, w, w * 2); c.lineWidth = 3; c.strokeStyle = INK; c.strokeRect(-w / 2, -w * 2, w, w * 2); c.restore();
         const gl = (1 - off) * (.7 + .3 * Math.sin(t * 6)); glowSpot(c, T[0], T[1] - w, w * 1.8, '118,185,0', .55 * gl); c.fillStyle = `rgba(118,185,0,${gl})`; c.fillRect(T[0] - w * .35, T[1] - w * 1.2, w * .7, w * .15); },
       cast: [{ C: C.VIEW, at: P, fs, view: 'threeQuarter', facing: -1, keys: [[0, 'delight'], [te, 'surprised']], sp: '', look: [-.7, -.1], tilt: .05 * Math.sin(t * 5),
         L: { k: 1, to: [P[0] - 40 * fs + 6 * mash, P[1] - 470 * fs] }, R: { k: 1, to: [P[0] + 30 * fs - 6 * mash, P[1] - 460 * fs] }, heldL: A.held(gamepad, { abs: 0, scale: 1.2, id: 'pad' }) }] }); },
@@ -173,8 +173,8 @@ export const SHOTS = {
 
   // #111 ОБЩИЙ кабинет CEO Intel: на «second» из-под двери (слева, за кадром) по полу въезжает конверт «AI · 2ND CHANCE»
   '3|And Intel got a second chance at AI.': x => { const { t } = x, ts = W_(x, 'second', 1.04), u = E.outCubic(clamp((t - ts + .35) / .55));
-    const v = drift({ cx: 900, cy: 600, k: 1.3 }, x, 60, 0, .06);
-    scene(x, CEO.L, v, { over: c => { const P = toS(v, [lerp(-80, 640, u), 930]); c.save(); c.translate(...P); envelope(c, [0, 0], 300 * v.k / 1.3, 'AI · 2ND CHANCE', .1 * (1 - u), .55, { size: 34 }); c.restore();
+    const v = drift({ cx: 900, cy: 640, k: 1.3 }, x, 60, 0, .06);
+    scene(x, CEO.L, v, { over: c => { const P = toS(v, [lerp(-80, 700, u), 880]); c.save(); c.translate(...P); envelope(c, [0, 0], 300 * v.k / 1.3, 'AI · 2ND CHANCE', .1 * (1 - u), .55, { size: 34 }); c.restore();
       if (u > .02 && u < 1) streak(c, [P[0] - 260, P[1] + 6], [P[0] - 160, P[1] + 6], 6, 'rgba(255,255,255,.25)'); } }); },
 
   // #113 ОБЩИЙ лофт OpenAI 2017: горстка людей у доски; на «OpenAI» маркером «OPENAI» (подпись места — ядро)
@@ -184,7 +184,7 @@ export const SHOTS = {
     scene(x, OA.L, v, { back: c => OA.plane(c, v, 'board', q => pen.draw(q, t)),
       cast: [{ C: C.SA, ...P, view: 'back', facing: 1, keys: [[0, 'calm']], sp: '', R: { k: wr.k, to: wr.to }, heldR: wr.hold },
         { C: C.S2, ...OA.L.stand('center'), view: 'threeQuarter', facing: 1, keys: [[0, 'smile']], sp: '', look: [.5, -.2] },
-        { C: C.SC, ...OA.L.stand('boardR'), view: 'threeQuarter', facing: -1, keys: [[0, 'calm'], [to, 'smile']], sp: '', look: [-.4, -.2], R: { k: 1, to: [1400, 560 + 10 * wob(t, 1.1)] }, heldR: A.held(A.PROP.mug(), { abs: 0 }) }] }); },
+        { C: C.SC, at: [1580, 760], fs: OA.L.fsAt(760), view: 'threeQuarter', facing: -1, keys: [[0, 'calm'], [to, 'smile']], sp: '', look: [-.4, -.2], R: { k: 1, to: [1640, 560 + 10 * wob(t, 1.1)] }, heldR: A.held(A.PROP.mug(), { abs: 0 }) }] }); },
 
   // #114 ВСТАВКА доска OpenAI: на «fifteen» на круге отрезается кусок «15%»; на «itself» подпись «OPENAI → INTEL?»
   '3|offers Intel fifteen percent of itself': x => { const { t } = x, tf = W_(x, 'fifteen', 1.18), ti = W_(x, 'itself', 2.38);
@@ -220,10 +220,10 @@ export const SHOTS = {
       over: (c, r) => armsOver(c, r[0]) }); },
 
   // #120 КРУПНО Свон: на «pass» роняет папку в корзину (smug)
-  '3|SWAN: Hard pass.': x => { const { t } = x, tp = W_(x, 'pass', .3), q0 = A.toss(t, { t0: tp - .05, from: [1080, 560], to: [1200, 640], h: 60, dur: .35, spin: .25, flat: .5 });
-    const v = drift({ cx: 1040, cy: 470, k: 2.4 }, x, 20, 0, .05), held = q0.state === 'held';
+  '3|SWAN: Hard pass.': x => { const { t } = x, tp = W_(x, 'pass', .3), q0 = A.toss(t, { t0: tp - .05, from: [1080, 560], to: [1610, 800], h: 140, dur: .45, spin: .3, flat: .5 });
+    const v = drift({ cx: 1200, cy: 560, k: 1.75 }, x, 20, 0, .05), held = q0.state === 'held';
     scene(x, CEO.L, v, { cast: [swanDesk({ keys: [[0, 'calm'], [tp, 'smug']], look: [.5, .3], R: held ? { k: 1, to: [1080, 560] } : A.hand(t, [[tp - .05, [1080, 560]], [tp + .3, [1055, 592]]]) })],
-      items: [{ y: 840, draw: c => { if (!held) { const P = toS(v, q0.P); if (q0.state === 'air') folder(c, P, 120 * v.k, '', '#c8a050', q0.a, q0.sy); } bin(c, v, [1210, 700], 110); } }],
+      items: [{ y: 840, draw: c => { if (!held) { const P = toS(v, q0.P); if (q0.state === 'air') folder(c, P, 120 * v.k, '', '#c8a050', q0.a, q0.sy); } bin(c, v, [1610, 880], 120); } }],
       over: (c, r) => { const q = r[0]; armsOver(c, q, { heldR: held ? A.held(A.PROP.folder('#c8a050', 110, 140, 'OPENAI'), { abs: -Math.PI / 2 }) : null }); } }); },
 
   // #122 ОБЩИЙ лофт OpenAI: на «ChatGPT» доска вспыхивает «ChatGPT · NOV 30, 2022»; люди хлопают
@@ -232,7 +232,7 @@ export const SHOTS = {
     const clapper = (Cc, P, f, seed) => ({ C: Cc, ...P, view: 'threeQuarter', facing: f, keys: [[0, 'smile'], [tc, 'delight']], sp: '', seed, look: [f * .4, -.2],
       L: { k: 1, to: [P.at[0] - (20 + 30 * clap) * P.fs * f, P.at[1] - 560 * P.fs] }, R: { k: 1, to: [P.at[0] + (20 + 30 * clap) * P.fs * f, P.at[1] - 560 * P.fs] } });
     scene(x, OA.L, v, { back: c => { OA.plane(c, v, 'board', (q, w, h) => { if (t > tc - .05) { txt(q, 'ChatGPT', w / 2, h * .4, h * .22, '#1a7a5a'); txt(q, 'NOV 30, 2022', w / 2, h * .7, h * .1, INK); } }); if (flash > 0) { const S = toS(v, [1280, 415]); glowSpot(c, S[0], S[1], 500 * v.k, '200,255,230', .5 * flash); } },
-      cast: [clapper(C.SA, OA.L.stand('board'), 1, 2), clapper(C.S2, OA.L.stand('center'), 1, 4), clapper(C.SC, OA.L.stand('boardR'), -1, 6)] }); },
+      cast: [clapper(C.SA, OA.L.stand('board'), 1, 2), clapper(C.S2, OA.L.stand('center'), 1, 4), clapper(C.SC, { at: [1580, 760], fs: OA.L.fsAt(760) }, -1, 6)] }); },
 
   // #123 ОБЩИЙ стена кабинета: в рамках листы со штампами «NO, THANKS»; на «future» рамок становится три
   '3|At this point, saying no to the future': x => { const { t } = x, tf = W_(x, 'future', 1.46);

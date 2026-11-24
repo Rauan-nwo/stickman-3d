@@ -101,12 +101,17 @@ export function folder(c, P, w, label = '', col = '#c8a050', a = 0, sy = 1, o = 
 
 // ---------- СКВОЗНОЙ ШТАМП «NO, THANKS» (один рисунок на весь ролик) ----------
 // оттиск-печать: центр P (экран), ширина w, k — удар 0..1 (печать «прилетает» 1.8 -> 1 и встаёт), a — наклон, text — по умолчанию NO, THANKS
-export function stampMark(ctx, P, w, text, k, a = -.12, col = RED) { if (k <= 0) return; const sc = lerp(1.8, 1, E.inCubic(clamp(k))), h = w * .32;
-  ctx.save(); ctx.translate(P[0], P[1]); ctx.rotate(a); ctx.scale(sc, sc); ctx.globalAlpha = clamp(k * 3) * .94; ctx.strokeStyle = col; ctx.lineWidth = w * .024; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, h * .12); ctx.stroke();
-  ctx.lineWidth = w * .01; ctx.beginPath(); ctx.roundRect(-w / 2 + w * .035, -h / 2 + w * .035, w - w * .07, h - w * .07, h * .08); ctx.stroke();
-  txt(ctx, text, 0, h * .04, h * .52, col, { max: w * .86, ls: Math.round(w * .008) });
-  ctx.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 26; i++) { ctx.globalAlpha = .25 + .4 * hash01(i * 3.1); ctx.beginPath(); ctx.arc((hash01(i) - .5) * w, (hash01(i + 40) - .5) * h, w * (.004 + .01 * hash01(i + 9)), 0, 7); ctx.fill(); }   // «зерно» резины
-  ctx.restore(); }
+// Оттиск рисуется в свой буфер (зерно резины 'destination-out' вырезает только сам оттиск — замечание B: по кадру точки пробивали до чёрного).
+const STAMP_BUF = new Map();
+function stampBuf(w, text, a, col) { const key = [Math.round(w), text, a.toFixed(3), col].join('|'); if (STAMP_BUF.has(key)) return STAMP_BUF.get(key);
+  const h = w * .32, R = Math.ceil(Math.hypot(w, h) / 2 + w * .05), cv = document.createElement('canvas'); cv.width = cv.height = 2 * R; const x = cv.getContext('2d');
+  x.translate(R, R); x.rotate(a); x.strokeStyle = col; x.lineWidth = w * .024; x.beginPath(); x.roundRect(-w / 2, -h / 2, w, h, h * .12); x.stroke();
+  x.lineWidth = w * .01; x.beginPath(); x.roundRect(-w / 2 + w * .035, -h / 2 + w * .035, w - w * .07, h - w * .07, h * .08); x.stroke();
+  txt(x, text, 0, h * .04, h * .52, col, { max: w * .86, ls: Math.round(w * .008) });
+  x.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 26; i++) { x.globalAlpha = .25 + .4 * hash01(i * 3.1); x.beginPath(); x.arc((hash01(i) - .5) * w, (hash01(i + 40) - .5) * h, w * (.004 + .01 * hash01(i + 9)), 0, 7); x.fill(); }
+  const r = { cv, R }; if (STAMP_BUF.size > 64) STAMP_BUF.delete(STAMP_BUF.keys().next().value); STAMP_BUF.set(key, r); return r; }
+export function stampMark(ctx, P, w, text, k, a = -.12, col = RED) { if (k <= 0 || w < 2) return; const sc = lerp(1.8, 1, E.inCubic(clamp(k))), b = stampBuf(w, text, a, col);
+  ctx.save(); ctx.translate(P[0], P[1]); ctx.scale(sc, sc); ctx.globalAlpha *= clamp(k * 3) * .94; ctx.drawImage(b.cv, -b.R, -b.R); ctx.restore(); }
 export const noThanks = (ctx, P, w, k, a = -.12) => stampMark(ctx, P, w, 'NO, THANKS', k, a);
 // штамп-печать в кисти (ручка вверх, резина вниз к поверхности): для person({ heldR: stampTool() }) — рабочий конец под кистью (A.press tip [0, 38])
 export const stampTool = (o = {}) => A.held((x) => { x.lineJoin = 'round'; const g = x.createLinearGradient(-12, 0, 12, 0); g.addColorStop(0, '#9a6a3a'); g.addColorStop(1, '#5a3a1e');

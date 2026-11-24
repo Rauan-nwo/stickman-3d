@@ -167,9 +167,10 @@ export const SHOTS = {
   // #83 ОБЩИЙ кабинет Отеллини: на «bigger» за окном разгорается огромный зелёный свет; Отеллини оборачивается (BUT-акцент)
   '2|And the next miss was even bigger.': x => { const { t } = x, tb = W_(x, 'bigger', 1.32), g = ez(t, tb - .25, .5);
     const v = drift({ cx: 975, cy: 470, k: 1.45 }, x, 0, -10, .08);
-    scene(x, CEO.L, v, { back: c => { if (g <= 0) return; const S = toS(v, [960, 230]), Y = toS(v, [0, 330])[1]; c.save(); c.beginPath(); c.rect(0, 0, W, Y); c.clip(); c.globalCompositeOperation = 'screen'; glowSpot(c, S[0], S[1], 1100 * v.k, '118,185,0', .75 * g); glowSpot(c, S[0], S[1], 380 * v.k, '200,255,140', .6 * g); c.restore(); },
+    const green = c => { if (g <= 0) return; const S = toS(v, [960, 230]), Y = toS(v, [0, 360])[1]; c.save(); c.beginPath(); c.rect(0, 0, W, Y); c.clip(); c.globalCompositeOperation = 'screen'; glowSpot(c, S[0], S[1], 1100 * v.k, '118,185,0', .8 * g); glowSpot(c, S[0], S[1], 420 * v.k, '200,255,140', .7 * g); c.restore(); };
+    scene(x, CEO.L, v, {
       cast: [otDesk({ keys: [[0, 'calm'], [tb, 'surprised']], look: t > tb - .1 ? [.7, -.4] : [0, .3], turn: t > tb ? .25 * ez(t, tb, .3) : 0 })],
-      over: (c, r) => { armsOver(c, r[0]); ceoEvening(c, v, 1, .3); } }); },
+      over: (c, r) => { armsOver(c, r[0]); ceoEvening(c, v, 1, .3); green(c); } }); },
 };
 
 export const OVER = {};
