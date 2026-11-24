@@ -1,0 +1,407 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Arial,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,4,2,2,120,120,60,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.99,Sub,,0,0,0,,Look at this chart.
+Dialogue: 0,0:00:01.36,0:00:02.21,Sub,,0,0,0,,Bitcoin?
+Dialogue: 0,0:00:02.56,0:00:03.65,Sub,,0,0,0,,My sleep schedule?
+Dialogue: 0,0:00:04.22,0:00:04.87,Sub,,0,0,0,,No.
+Dialogue: 0,0:00:04.89,0:00:05.84,Sub,,0,0,0,,This is Intel.
+Dialogue: 0,0:00:06.06,0:00:07.52,Sub,,0,0,0,,The company that's probably inside the
+Dialogue: 0,0:00:07.54,0:00:09.20,Sub,,0,0,0,,computer you're watching this on.
+Dialogue: 0,0:00:09.22,0:00:12.01,Sub,,0,0,0,,In June, Intel hit an all-time record.
+Dialogue: 0,0:00:12.15,0:00:13.95,Sub,,0,0,0,,The stock had almost quadrupled in six
+Dialogue: 0,0:00:13.97,0:00:14.64,Sub,,0,0,0,,months.
+Dialogue: 0,0:00:14.66,0:00:16.60,Sub,,0,0,0,,Then, on October thirtieth,
+Dialogue: 0,0:00:16.62,0:00:18.97,Sub,,0,0,0,,it had its worst day since 1974.
+Dialogue: 0,0:00:19.46,0:00:20.47,Sub,,0,0,0,,One afternoon.
+Dialogue: 0,0:00:20.76,0:00:23.77,Sub,,0,0,0,,One hundred and forty billion dollars gone
+Dialogue: 0,0:00:24.12,0:00:26.24,Sub,,0,0,0,,That's like every person in America losing
+Dialogue: 0,0:00:26.26,0:00:28.07,Sub,,0,0,0,,four hundred dollars before dinner.
+Dialogue: 0,0:00:28.24,0:00:29.53,Sub,,0,0,0,,And here's the crazy part.
+Dialogue: 0,0:00:29.95,0:00:32.32,Sub,,0,0,0,,Intel saw almost every disaster coming.
+Dialogue: 0,0:00:32.43,0:00:33.86,Sub,,0,0,0,,And said "no, thanks."
+Dialogue: 0,0:00:34.05,0:00:34.90,Sub,,0,0,0,,No, thanks.
+Dialogue: 0,0:00:34.92,0:00:35.77,Sub,,0,0,0,,It's a phone.
+Dialogue: 0,0:00:35.80,0:00:36.65,Sub,,0,0,0,,Exactly.
+Dialogue: 0,0:00:36.98,0:00:37.93,Sub,,0,0,0,,No, thanks.
+Dialogue: 0,0:00:38.34,0:00:39.02,Sub,,0,0,0,,In the next ten minutes,
+Dialogue: 0,0:00:39.05,0:00:39.62,Sub,,0,0,0,,you'll find out:
+Dialogue: 0,0:00:39.65,0:00:41.48,Sub,,0,0,0,,why Intel turned down the iPhone,
+Dialogue: 0,0:00:41.74,0:00:42.95,Sub,,0,0,0,,how it could have bought Nvidia for the
+Dialogue: 0,0:00:42.97,0:00:44.22,Sub,,0,0,0,,price of a mid-size bank,
+Dialogue: 0,0:00:44.45,0:00:45.77,Sub,,0,0,0,,why it said no to OpenAI,
+Dialogue: 0,0:00:46.09,0:00:47.76,Sub,,0,0,0,,why the fanciest factories on Earth fell
+Dialogue: 0,0:00:47.78,0:00:48.99,Sub,,0,0,0,,three years behind schedule,
+Dialogue: 0,0:00:49.23,0:00:50.81,Sub,,0,0,0,,how Apple quietly walked out,
+Dialogue: 0,0:00:50.88,0:00:52.72,Sub,,0,0,0,,and why the US government now owns a tenth
+Dialogue: 0,0:00:52.74,0:00:53.59,Sub,,0,0,0,,of Intel.
+Dialogue: 0,0:00:53.71,0:00:55.80,Sub,,0,0,0,,But first how do you get that big
+Dialogue: 0,0:00:56.78,0:00:57.63,Sub,,0,0,0,,1971.
+Dialogue: 0,0:00:58.42,0:01:00.32,Sub,,0,0,0,,A small company in California makes the
+Dialogue: 0,0:01:00.34,0:01:02.39,Sub,,0,0,0,,world's first commercial microprocessor.
+Dialogue: 0,0:01:02.71,0:01:05.31,Sub,,0,0,0,,A whole computer brain on a chip the size
+Dialogue: 0,0:01:05.33,0:01:06.34,Sub,,0,0,0,,of a fingernail
+Dialogue: 0,0:01:06.46,0:01:07.41,Sub,,0,0,0,,Then comes the PC.
+Dialogue: 0,0:01:07.77,0:01:09.28,Sub,,0,0,0,,Microsoft writes the software,
+Dialogue: 0,0:01:09.53,0:01:10.62,Sub,,0,0,0,,Intel makes the brain.
+Dialogue: 0,0:01:10.82,0:01:11.93,Sub,,0,0,0,,People call it "Wintel."
+Dialogue: 0,0:01:12.07,0:01:13.08,Sub,,0,0,0,,Intel Inside.
+Dialogue: 0,0:01:13.60,0:01:14.49,Sub,,0,0,0,,Inside what?
+Dialogue: 0,0:01:14.62,0:01:15.41,Sub,,0,0,0,,Everything.
+Dialogue: 0,0:01:15.43,0:01:16.30,Sub,,0,0,0,,For thirty years,
+Dialogue: 0,0:01:16.41,0:01:17.78,Sub,,0,0,0,,that was basically true.
+Dialogue: 0,0:01:17.93,0:01:20.34,Sub,,0,0,0,,Intel was so dominant that its main rival,
+Dialogue: 0,0:01:20.41,0:01:21.19,Sub,,0,0,0,,AMD,
+Dialogue: 0,0:01:21.21,0:01:23.34,Sub,,0,0,0,,was often called "the other one."
+Dialogue: 0,0:01:23.45,0:01:25.33,Sub,,0,0,0,,Its sticker was on hundreds of millions of
+Dialogue: 0,0:01:25.35,0:01:26.20,Sub,,0,0,0,,laptops.
+Dialogue: 0,0:01:26.25,0:01:28.95,Sub,,0,0,0,,Its jingle four notes was more famous than
+Dialogue: 0,0:01:28.97,0:01:29.86,Sub,,0,0,0,,most pop songs
+Dialogue: 0,0:01:30.08,0:01:31.73,Sub,,0,0,0,,Bum, bum, bum, BUM.
+Dialogue: 0,0:01:31.97,0:01:33.66,Sub,,0,0,0,,Intel didn't just design chips.
+Dialogue: 0,0:01:33.91,0:01:35.50,Sub,,0,0,0,,It built them in its own factories,
+Dialogue: 0,0:01:35.69,0:01:36.78,Sub,,0,0,0,,called fabs.
+Dialogue: 0,0:01:36.80,0:01:38.80,Sub,,0,0,0,,And building a fab costs about as much as
+Dialogue: 0,0:01:38.82,0:01:39.99,Sub,,0,0,0,,an aircraft carrier.
+Dialogue: 0,0:01:40.22,0:01:41.37,Sub,,0,0,0,,Nobody could catch them.
+Dialogue: 0,0:01:41.60,0:01:44.07,Sub,,0,0,0,,But when you're the king for thirty years,
+Dialogue: 0,0:01:44.42,0:01:46.01,Sub,,0,0,0,,you stop looking at the door.
+Dialogue: 0,0:01:46.98,0:01:47.83,Sub,,0,0,0,,2006.
+Dialogue: 0,0:01:48.32,0:01:50.47,Sub,,0,0,0,,Steve Jobs calls Intel's CEO,
+Dialogue: 0,0:01:50.72,0:01:51.67,Sub,,0,0,0,,Paul Otellini.
+Dialogue: 0,0:01:51.84,0:01:53.69,Sub,,0,0,0,,Apple is building a secret phone.
+Dialogue: 0,0:01:53.93,0:01:54.78,Sub,,0,0,0,,It needs a chip.
+Dialogue: 0,0:01:54.97,0:01:56.12,Sub,,0,0,0,,Would Intel make it?
+Dialogue: 0,0:01:56.17,0:01:57.36,Sub,,0,0,0,,Otellini does the math.
+Dialogue: 0,0:01:57.58,0:01:59.54,Sub,,0,0,0,,Apple's price is below what Intel thinks
+Dialogue: 0,0:01:59.56,0:02:00.89,Sub,,0,0,0,,the chip will cost to make.
+Dialogue: 0,0:02:01.04,0:02:02.29,Sub,,0,0,0,,And the volume looks small.
+Dialogue: 0,0:02:02.45,0:02:04.32,Sub,,0,0,0,,How many phones could you possibly sell?
+Dialogue: 0,0:02:04.47,0:02:05.13,Sub,,0,0,0,,Trust me.
+Dialogue: 0,0:02:05.15,0:02:06.10,Sub,,0,0,0,,Intel passes.
+Dialogue: 0,0:02:06.41,0:02:08.33,Sub,,0,0,0,,Apple went on to sell more than a billion
+Dialogue: 0,0:02:08.35,0:02:09.20,Sub,,0,0,0,,iPhones.
+Dialogue: 0,0:02:09.46,0:02:10.31,Sub,,0,0,0,,Years later,
+Dialogue: 0,0:02:10.54,0:02:11.91,Sub,,0,0,0,,Otellini admitted it himself:
+Dialogue: 0,0:02:12.46,0:02:14.05,Sub,,0,0,0,,"My gut told me to say yes."
+Dialogue: 0,0:02:14.20,0:02:15.05,Sub,,0,0,0,,And the volume?
+Dialogue: 0,0:02:15.50,0:02:17.44,Sub,,0,0,0,,"A hundred times what anyone thought."
+Dialogue: 0,0:02:17.64,0:02:19.74,Sub,,0,0,0,,To be fair, Intel's chips back then ate
+Dialogue: 0,0:02:19.76,0:02:21.93,Sub,,0,0,0,,battery like a teenager eats pizza.
+Dialogue: 0,0:02:22.09,0:02:23.76,Sub,,0,0,0,,Maybe it would never have worked anyway.
+Dialogue: 0,0:02:23.98,0:02:26.03,Sub,,0,0,0,,But Intel didn't just lose one phone.
+Dialogue: 0,0:02:26.25,0:02:28.31,Sub,,0,0,0,,It lost the whole phone era.
+Dialogue: 0,0:02:28.55,0:02:30.62,Sub,,0,0,0,,Every phone after the iPhone copied it.
+Dialogue: 0,0:02:30.68,0:02:32.75,Sub,,0,0,0,,And almost none of them had Intel inside.
+Dialogue: 0,0:02:33.03,0:02:34.54,Sub,,0,0,0,,Think about how many phones are in your
+Dialogue: 0,0:02:34.56,0:02:35.44,Sub,,0,0,0,,house right now.
+Dialogue: 0,0:02:35.87,0:02:38.18,Sub,,0,0,0,,Intel gets nothing from any of them.
+Dialogue: 0,0:02:38.26,0:02:40.11,Sub,,0,0,0,,And the next miss was even bigger.
+Dialogue: 0,0:02:41.11,0:02:41.96,Sub,,0,0,0,,2005.
+Dialogue: 0,0:02:42.41,0:02:43.86,Sub,,0,0,0,,According to the New York Times,
+Dialogue: 0,0:02:44.17,0:02:46.50,Sub,,0,0,0,,Otellini wanted to buy a graphics company.
+Dialogue: 0,0:02:46.62,0:02:48.23,Sub,,0,0,0,,Its name Nvidia
+Dialogue: 0,0:02:48.49,0:02:50.47,Sub,,0,0,0,,The price as much as twenty billion
+Dialogue: 0,0:02:50.49,0:02:51.27,Sub,,0,0,0,,dollars
+Dialogue: 0,0:02:51.29,0:02:52.48,Sub,,0,0,0,,The board said no.
+Dialogue: 0,0:02:52.64,0:02:53.49,Sub,,0,0,0,,Too expensive.
+Dialogue: 0,0:02:53.78,0:02:55.54,Sub,,0,0,0,,For a company that makes chips for video
+Dialogue: 0,0:02:55.56,0:02:56.32,Sub,,0,0,0,,games?
+Dialogue: 0,0:02:56.34,0:02:57.00,Sub,,0,0,0,,Exactly.
+Dialogue: 0,0:02:57.02,0:02:59.32,Sub,,0,0,0,,Instead, Intel decided to build its own
+Dialogue: 0,0:02:59.34,0:03:00.27,Sub,,0,0,0,,graphics chip.
+Dialogue: 0,0:03:00.41,0:03:01.26,Sub,,0,0,0,,Code name:
+Dialogue: 0,0:03:01.31,0:03:02.16,Sub,,0,0,0,,Larrabee.
+Dialogue: 0,0:03:02.22,0:03:03.49,Sub,,0,0,0,,It was shown off in 2008.
+Dialogue: 0,0:03:04.12,0:03:05.88,Sub,,0,0,0,,The first graphics card was cancelled in
+Dialogue: 0,0:03:05.90,0:03:06.95,Sub,,0,0,0,,2009.
+Dialogue: 0,0:03:07.18,0:03:09.49,Sub,,0,0,0,,And by 2010, the dream was dead.
+Dialogue: 0,0:03:09.66,0:03:10.59,Sub,,0,0,0,,And here's the twist.
+Dialogue: 0,0:03:10.86,0:03:12.74,Sub,,0,0,0,,Those video game chips turned out to be
+Dialogue: 0,0:03:12.76,0:03:14.07,Sub,,0,0,0,,perfect for something else
+Dialogue: 0,0:03:14.56,0:03:15.45,Sub,,0,0,0,,artificial intelligence
+Dialogue: 0,0:03:15.90,0:03:17.86,Sub,,0,0,0,,Training an AI means doing millions of
+Dialogue: 0,0:03:17.88,0:03:19.43,Sub,,0,0,0,,simple math problems at once.
+Dialogue: 0,0:03:19.63,0:03:21.84,Sub,,0,0,0,,A graphics chip does exactly that.
+Dialogue: 0,0:03:21.95,0:03:23.68,Sub,,0,0,0,,So when ChatGPT arrived,
+Dialogue: 0,0:03:23.83,0:03:25.38,Sub,,0,0,0,,the whole world ran to buy Nvidia.
+Dialogue: 0,0:03:25.71,0:03:26.56,Sub,,0,0,0,,Not Intel.
+Dialogue: 0,0:03:27.03,0:03:27.88,Sub,,0,0,0,,Today,
+Dialogue: 0,0:03:27.91,0:03:30.60,Sub,,0,0,0,,Nvidia is worth more than ten Intels.
+Dialogue: 0,0:03:31.03,0:03:32.86,Sub,,0,0,0,,Twenty billion dollars.
+Dialogue: 0,0:03:32.88,0:03:35.02,Sub,,0,0,0,,That's less than Nvidia now makes in a
+Dialogue: 0,0:03:35.04,0:03:35.89,Sub,,0,0,0,,single month.
+Dialogue: 0,0:03:36.32,0:03:37.66,Sub,,0,0,0,,It's like being offered Bitcoin at one
+Dialogue: 0,0:03:37.68,0:03:39.05,Sub,,0,0,0,,dollar and saying
+Dialogue: 0,0:03:39.36,0:03:40.33,Sub,,0,0,0,,I'll wait for a discount
+Dialogue: 0,0:03:40.51,0:03:42.90,Sub,,0,0,0,,And Intel got a second chance at AI.
+Dialogue: 0,0:03:43.24,0:03:44.09,Sub,,0,0,0,,2017.
+Dialogue: 0,0:03:44.57,0:03:47.33,Sub,,0,0,0,,A tiny lab called OpenAI offers Intel
+Dialogue: 0,0:03:47.35,0:03:50.15,Sub,,0,0,0,,fifteen percent of itself for one billion
+Dialogue: 0,0:03:50.17,0:03:51.04,Sub,,0,0,0,,dollars
+Dialogue: 0,0:03:51.06,0:03:52.55,Sub,,0,0,0,,Intel's CEO at the time,
+Dialogue: 0,0:03:52.80,0:03:54.37,Sub,,0,0,0,,Bob Swan, says no.
+Dialogue: 0,0:03:54.51,0:03:55.56,Sub,,0,0,0,,What do they make?
+Dialogue: 0,0:03:55.79,0:03:57.58,Sub,,0,0,0,,Nothing yet. Just research.
+Dialogue: 0,0:03:57.91,0:03:58.76,Sub,,0,0,0,,Hard pass.
+Dialogue: 0,0:03:59.00,0:04:00.17,Sub,,0,0,0,,Five years later,
+Dialogue: 0,0:04:00.36,0:04:02.53,Sub,,0,0,0,,OpenAI releases ChatGPT.
+Dialogue: 0,0:04:02.82,0:04:04.80,Sub,,0,0,0,,At this point, saying no to the future was
+Dialogue: 0,0:04:04.82,0:04:06.19,Sub,,0,0,0,,basically Intel's hobby.
+Dialogue: 0,0:04:06.40,0:04:07.74,Sub,,0,0,0,,But at least Intel still had its
+Dialogue: 0,0:04:07.76,0:04:08.61,Sub,,0,0,0,,factories.
+Dialogue: 0,0:04:08.95,0:04:09.80,Sub,,0,0,0,,Right?
+Dialogue: 0,0:04:10.41,0:04:11.96,Sub,,0,0,0,,Chips are made of tiny switches.
+Dialogue: 0,0:04:12.32,0:04:14.07,Sub,,0,0,0,,Smaller switches mean faster,
+Dialogue: 0,0:04:14.34,0:04:15.19,Sub,,0,0,0,,cooler chips.
+Dialogue: 0,0:04:15.30,0:04:17.32,Sub,,0,0,0,,Intel's next step was called "ten
+Dialogue: 0,0:04:17.34,0:04:18.19,Sub,,0,0,0,,nanometers."
+Dialogue: 0,0:04:18.33,0:04:19.94,Sub,,0,0,0,,That's about ten thousand times thinner
+Dialogue: 0,0:04:19.95,0:04:20.99,Sub,,0,0,0,,than a human hair.
+Dialogue: 0,0:04:21.19,0:04:23.44,Sub,,0,0,0,,Intel's own schedule said 2016.
+Dialogue: 0,0:04:23.73,0:04:24.80,Sub,,0,0,0,,Then 2017.
+Dialogue: 0,0:04:25.17,0:04:26.10,Sub,,0,0,0,,Then 2019.
+Dialogue: 0,0:04:26.58,0:04:28.34,Sub,,0,0,0,,It finally shipped in volume at the end of
+Dialogue: 0,0:04:28.36,0:04:29.21,Sub,,0,0,0,,2019.
+Dialogue: 0,0:04:29.50,0:04:30.57,Sub,,0,0,0,,Three years late.
+Dialogue: 0,0:04:30.73,0:04:31.51,Sub,,0,0,0,,In chips,
+Dialogue: 0,0:04:31.53,0:04:32.86,Sub,,0,0,0,,three years is a lifetime.
+Dialogue: 0,0:04:33.24,0:04:34.09,Sub,,0,0,0,,Why?
+Dialogue: 0,0:04:34.17,0:04:36.15,Sub,,0,0,0,,Intel tried to make switches smaller with
+Dialogue: 0,0:04:36.17,0:04:37.02,Sub,,0,0,0,,old tools.
+Dialogue: 0,0:04:37.24,0:04:38.89,Sub,,0,0,0,,Meanwhile a company in Taiwan
+Dialogue: 0,0:04:39.12,0:04:39.97,Sub,,0,0,0,,TSMC
+Dialogue: 0,0:04:40.30,0:04:42.35,Sub,,0,0,0,,bought new insanely expensive machines
+Dialogue: 0,0:04:42.62,0:04:45.60,Sub,,0,0,0,,EUV that print with light so precise it's
+Dialogue: 0,0:04:45.62,0:04:47.12,Sub,,0,0,0,,like writing your name on a grain of rice
+Dialogue: 0,0:04:47.14,0:04:48.15,Sub,,0,0,0,,from orbit
+Dialogue: 0,0:04:48.35,0:04:49.40,Sub,,0,0,0,,We bought the laser.
+Dialogue: 0,0:04:49.64,0:04:51.77,Sub,,0,0,0,,We bought… more coffee.
+Dialogue: 0,0:04:51.96,0:04:53.37,Sub,,0,0,0,,TSMC jumped ahead.
+Dialogue: 0,0:04:53.51,0:04:54.60,Sub,,0,0,0,,Then in 2020,
+Dialogue: 0,0:04:54.89,0:04:56.81,Sub,,0,0,0,,Intel admitted that the next step would be
+Dialogue: 0,0:04:56.83,0:04:57.68,Sub,,0,0,0,,late too.
+Dialogue: 0,0:04:57.72,0:04:58.69,Sub,,0,0,0,,Investors panicked.
+Dialogue: 0,0:04:59.14,0:05:00.22,Sub,,0,0,0,,For fifty years,
+Dialogue: 0,0:05:00.24,0:05:02.33,Sub,,0,0,0,,Intel's factories were its superpower.
+Dialogue: 0,0:05:02.72,0:05:04.17,Sub,,0,0,0,,Now they were its weakness.
+Dialogue: 0,0:05:04.49,0:05:06.98,Sub,,0,0,0,,And its most famous customer was watching.
+Dialogue: 0,0:05:07.98,0:05:09.62,Sub,,0,0,0,,Apple had been putting Intel chips in
+Dialogue: 0,0:05:09.64,0:05:11.71,Sub,,0,0,0,,every Mac since 2006.
+Dialogue: 0,0:05:11.92,0:05:13.71,Sub,,0,0,0,,Then, in June 2020,
+Dialogue: 0,0:05:14.12,0:05:15.69,Sub,,0,0,0,,Apple took the stage and said:
+Dialogue: 0,0:05:16.10,0:05:16.84,Sub,,0,0,0,,we're leaving.
+Dialogue: 0,0:05:16.86,0:05:19.85,Sub,,0,0,0,,In November came the M1 Apple's own chip
+Dialogue: 0,0:05:20.01,0:05:22.28,Sub,,0,0,0,,Built by… TSMC.
+Dialogue: 0,0:05:22.51,0:05:23.36,Sub,,0,0,0,,Faster.
+Dialogue: 0,0:05:23.39,0:05:24.03,Sub,,0,0,0,,Cooler.
+Dialogue: 0,0:05:24.05,0:05:25.16,Sub,,0,0,0,,Way longer battery.
+Dialogue: 0,0:05:25.44,0:05:27.60,Sub,,0,0,0,,In money, Apple was only a few percent of
+Dialogue: 0,0:05:27.62,0:05:28.47,Sub,,0,0,0,,Intel's sales.
+Dialogue: 0,0:05:28.71,0:05:29.86,Sub,,0,0,0,,But in reputation?
+Dialogue: 0,0:05:30.72,0:05:31.79,Sub,,0,0,0,,Everyone saw it.
+Dialogue: 0,0:05:31.84,0:05:33.50,Sub,,0,0,0,,The coolest computer company on Earth
+Dialogue: 0,0:05:33.52,0:05:35.99,Sub,,0,0,0,,said: we can do better without you.
+Dialogue: 0,0:05:36.05,0:05:38.17,Sub,,0,0,0,,One former Intel engineer later claimed
+Dialogue: 0,0:05:38.19,0:05:40.39,Sub,,0,0,0,,Apple had been Intel's number one bug
+Dialogue: 0,0:05:40.41,0:05:41.21,Sub,,0,0,0,,reporter.
+Dialogue: 0,0:05:41.23,0:05:42.54,Sub,,0,0,0,,Found another bug.
+Dialogue: 0,0:05:42.65,0:05:43.41,Sub,,0,0,0,,Thanks!
+Dialogue: 0,0:05:43.43,0:05:44.74,Sub,,0,0,0,,That's the last one.
+Dialogue: 0,0:05:45.03,0:05:45.85,Sub,,0,0,0,,We're out.
+Dialogue: 0,0:05:45.87,0:05:46.72,Sub,,0,0,0,,So let's count.
+Dialogue: 0,0:05:46.87,0:05:48.18,Sub,,0,0,0,,The phone missed
+Dialogue: 0,0:05:48.41,0:05:50.18,Sub,,0,0,0,,Graphics and AI missed
+Dialogue: 0,0:05:50.41,0:05:51.68,Sub,,0,0,0,,Factories behind
+Dialogue: 0,0:05:52.02,0:05:53.27,Sub,,0,0,0,,Apple gone
+Dialogue: 0,0:05:53.75,0:05:55.04,Sub,,0,0,0,,Intel needed a hero.
+Dialogue: 0,0:05:55.27,0:05:56.72,Sub,,0,0,0,,And it called back an old one.
+Dialogue: 0,0:05:57.63,0:05:58.78,Sub,,0,0,0,,February 2021.
+Dialogue: 0,0:05:59.23,0:06:00.82,Sub,,0,0,0,,Pat Gelsinger becomes CEO.
+Dialogue: 0,0:06:01.18,0:06:03.16,Sub,,0,0,0,,He joined Intel at eighteen and led the
+Dialogue: 0,0:06:03.18,0:06:05.69,Sub,,0,0,0,,design of the legendary 486 chip.
+Dialogue: 0,0:06:05.83,0:06:07.02,Sub,,0,0,0,,Engineers loved him.
+Dialogue: 0,0:06:07.10,0:06:08.84,Sub,,0,0,0,,A month later, he goes on camera with a
+Dialogue: 0,0:06:08.86,0:06:09.71,Sub,,0,0,0,,giant plan.
+Dialogue: 0,0:06:09.90,0:06:12.17,Sub,,0,0,0,,We will build chips for everyone
+Dialogue: 0,0:06:12.42,0:06:13.83,Sub,,0,0,0,,Even for our rivals
+Dialogue: 0,0:06:14.10,0:06:15.99,Sub,,0,0,0,,Intel would become a factory for hire,
+Dialogue: 0,0:06:16.22,0:06:17.27,Sub,,0,0,0,,like TSMC.
+Dialogue: 0,0:06:17.55,0:06:19.56,Sub,,0,0,0,,Twenty billion for new fabs in Arizona.
+Dialogue: 0,0:06:19.86,0:06:20.71,Sub,,0,0,0,,Then Ohio.
+Dialogue: 0,0:06:20.79,0:06:21.64,Sub,,0,0,0,,Then Europe.
+Dialogue: 0,0:06:21.67,0:06:23.47,Sub,,0,0,0,,In total, Intel said it planned to invest
+Dialogue: 0,0:06:23.49,0:06:25.41,Sub,,0,0,0,,more than a hundred billion dollars in
+Dialogue: 0,0:06:25.43,0:06:26.21,Sub,,0,0,0,,America.
+Dialogue: 0,0:06:26.23,0:06:27.36,Sub,,0,0,0,,Washington loved it.
+Dialogue: 0,0:06:27.40,0:06:29.18,Sub,,0,0,0,,Almost eight billion dollars in CHIPS Act
+Dialogue: 0,0:06:29.20,0:06:29.91,Sub,,0,0,0,,grants.
+Dialogue: 0,0:06:29.93,0:06:31.03,Sub,,0,0,0,,Investors loved it.
+Dialogue: 0,0:06:31.05,0:06:32.61,Sub,,0,0,0,,For a moment, it looked like the king was
+Dialogue: 0,0:06:32.62,0:06:33.57,Sub,,0,0,0,,back on the throne.
+Dialogue: 0,0:06:33.94,0:06:36.11,Sub,,0,0,0,,But a factory for hire needs one thing.
+Dialogue: 0,0:06:36.60,0:06:37.43,Sub,,0,0,0,,Customers.
+Dialogue: 0,0:06:37.45,0:06:38.66,Sub,,0,0,0,,And customers were nervous.
+Dialogue: 0,0:06:38.93,0:06:40.75,Sub,,0,0,0,,Would you hand your secret designs to the
+Dialogue: 0,0:06:40.77,0:06:42.22,Sub,,0,0,0,,company that competes with you?
+Dialogue: 0,0:06:42.24,0:06:43.41,Sub,,0,0,0,,So you'll make my chip…
+Dialogue: 0,0:06:43.50,0:06:44.18,Sub,,0,0,0,,Yes!
+Dialogue: 0,0:06:44.20,0:06:46.04,Sub,,0,0,0,,…and also sell a chip against it?
+Dialogue: 0,0:06:46.06,0:06:46.91,Sub,,0,0,0,,…Yes.
+Dialogue: 0,0:06:47.05,0:06:48.66,Sub,,0,0,0,,August 2024.
+Dialogue: 0,0:06:49.21,0:06:51.31,Sub,,0,0,0,,Intel cuts about fifteen percent of its
+Dialogue: 0,0:06:51.33,0:06:52.13,Sub,,0,0,0,,workers.
+Dialogue: 0,0:06:52.15,0:06:53.80,Sub,,0,0,0,,Fifteen thousand people.
+Dialogue: 0,0:06:53.92,0:06:56.20,Sub,,0,0,0,,The stock falls twenty-six percent in a
+Dialogue: 0,0:06:56.22,0:06:56.88,Sub,,0,0,0,,day.
+Dialogue: 0,0:06:56.90,0:06:58.75,Sub,,0,0,0,,Its worst day in fifty years.
+Dialogue: 0,0:06:59.01,0:07:01.39,Sub,,0,0,0,,In November, Intel is kicked out of the
+Dialogue: 0,0:07:01.41,0:07:04.28,Sub,,0,0,0,,Dow Jones, where it had been since 1999.
+Dialogue: 0,0:07:04.77,0:07:05.62,Sub,,0,0,0,,Its replacement?
+Dialogue: 0,0:07:06.18,0:07:07.03,Sub,,0,0,0,,Nvidia.
+Dialogue: 0,0:07:07.11,0:07:09.23,Sub,,0,0,0,,That year, Intel lost almost nineteen
+Dialogue: 0,0:07:09.25,0:07:10.63,Sub,,0,0,0,,billion dollars,
+Dialogue: 0,0:07:10.65,0:07:11.98,Sub,,0,0,0,,mostly on write-downs.
+Dialogue: 0,0:07:12.55,0:07:14.44,Sub,,0,0,0,,In December, Gelsinger is out.
+Dialogue: 0,0:07:14.87,0:07:16.65,Sub,,0,0,0,,The savior lasted less time than most
+Dialogue: 0,0:07:16.67,0:07:17.60,Sub,,0,0,0,,phone contracts.
+Dialogue: 0,0:07:18.73,0:07:19.78,Sub,,0,0,0,,March 2025.
+Dialogue: 0,0:07:20.33,0:07:22.44,Sub,,0,0,0,,The new CEO is Lip-Bu Tan,
+Dialogue: 0,0:07:22.77,0:07:23.98,Sub,,0,0,0,,a veteran chip investor.
+Dialogue: 0,0:07:24.29,0:07:25.48,Sub,,0,0,0,,His message is cold.
+Dialogue: 0,0:07:26.01,0:07:27.75,Sub,,0,0,0,,"I do not subscribe to the belief that if
+Dialogue: 0,0:07:27.77,0:07:29.30,Sub,,0,0,0,,you build it, they will come."
+Dialogue: 0,0:07:29.46,0:07:30.37,Sub,,0,0,0,,No customers
+Dialogue: 0,0:07:30.74,0:07:31.59,Sub,,0,0,0,,no new factory
+Dialogue: 0,0:07:31.87,0:07:34.08,Sub,,0,0,0,,Projects in Germany and Poland frozen
+Dialogue: 0,0:07:34.37,0:07:35.60,Sub,,0,0,0,,Then, in August,
+Dialogue: 0,0:07:35.73,0:07:37.51,Sub,,0,0,0,,President Trump calls Tan "highly
+Dialogue: 0,0:07:37.53,0:07:39.55,Sub,,0,0,0,,CONFLICTED" and demands that he resign,
+Dialogue: 0,0:07:39.57,0:07:41.22,Sub,,0,0,0,,over his ties to China.
+Dialogue: 0,0:07:41.44,0:07:42.98,Sub,,0,0,0,,A week later, they meet at the White
+Dialogue: 0,0:07:43.00,0:07:43.67,Sub,,0,0,0,,House.
+Dialogue: 0,0:07:43.69,0:07:45.37,Sub,,0,0,0,,And they walk out with a deal nobody
+Dialogue: 0,0:07:45.39,0:07:46.24,Sub,,0,0,0,,expected.
+Dialogue: 0,0:07:46.31,0:07:48.63,Sub,,0,0,0,,The US government buys almost ten percent
+Dialogue: 0,0:07:48.65,0:07:49.50,Sub,,0,0,0,,of Intel.
+Dialogue: 0,0:07:49.62,0:07:51.02,Sub,,0,0,0,,Paid for with money that was already
+Dialogue: 0,0:07:51.04,0:07:52.77,Sub,,0,0,0,,promised to Intel as grants.
+Dialogue: 0,0:07:53.06,0:07:54.11,Sub,,0,0,0,,So instead of a gift,
+Dialogue: 0,0:07:54.36,0:07:56.05,Sub,,0,0,0,,Washington took a piece of the company.
+Dialogue: 0,0:07:56.44,0:07:58.36,Sub,,0,0,0,,Like a parent who lends you money and then
+Dialogue: 0,0:07:58.38,0:07:59.77,Sub,,0,0,0,,moves into your spare room
+Dialogue: 0,0:07:59.82,0:08:01.43,Sub,,0,0,0,,SoftBank puts in two billion.
+Dialogue: 0,0:08:01.63,0:08:03.44,Sub,,0,0,0,,And in September another investor
+Dialogue: 0,0:08:04.02,0:08:04.87,Sub,,0,0,0,,Nvidia.
+Dialogue: 0,0:08:04.99,0:08:06.81,Sub,,0,0,0,,Five billion dollars.
+Dialogue: 0,0:08:06.83,0:08:07.57,Sub,,0,0,0,,Remember?
+Dialogue: 0,0:08:07.59,0:08:08.64,Sub,,0,0,0,,Twenty years ago,
+Dialogue: 0,0:08:08.71,0:08:10.16,Sub,,0,0,0,,Intel could have bought Nvidia.
+Dialogue: 0,0:08:10.42,0:08:12.50,Sub,,0,0,0,,Now Nvidia was buying a piece of Intel.
+Dialogue: 0,0:08:12.65,0:08:14.22,Sub,,0,0,0,,Hi. I'm here to help.
+Dialogue: 0,0:08:14.35,0:08:15.30,Sub,,0,0,0,,…I hate this.
+Dialogue: 0,0:08:15.42,0:08:16.29,Sub,,0,0,0,,But then,
+Dialogue: 0,0:08:16.64,0:08:18.09,Sub,,0,0,0,,something strange happened.
+Dialogue: 0,0:08:19.04,0:08:19.93,Sub,,0,0,0,,2026.
+Dialogue: 0,0:08:20.26,0:08:22.03,Sub,,0,0,0,,AI gets a new trick agents
+Dialogue: 0,0:08:22.36,0:08:23.99,Sub,,0,0,0,,Programs that don't just chat,
+Dialogue: 0,0:08:24.14,0:08:25.05,Sub,,0,0,0,,they do tasks.
+Dialogue: 0,0:08:25.34,0:08:26.82,Sub,,0,0,0,,And agents need lots of ordinary
+Dialogue: 0,0:08:26.84,0:08:27.69,Sub,,0,0,0,,processors.
+Dialogue: 0,0:08:27.92,0:08:29.21,Sub,,0,0,0,,The kind Intel makes.
+Dialogue: 0,0:08:29.46,0:08:32.16,Sub,,0,0,0,,Tan says demand for data-center CPUs is
+Dialogue: 0,0:08:32.18,0:08:33.05,Sub,,0,0,0,,bigger than supply.
+Dialogue: 0,0:08:33.35,0:08:34.01,Sub,,0,0,0,,April.
+Dialogue: 0,0:08:34.03,0:08:36.15,Sub,,0,0,0,,Elon Musk says Tesla will make chips on
+Dialogue: 0,0:08:36.17,0:08:37.44,Sub,,0,0,0,,Intel's newest process.
+Dialogue: 0,0:08:37.76,0:08:39.20,Sub,,0,0,0,,Intel itself says nothing.
+Dialogue: 0,0:08:39.43,0:08:40.21,Sub,,0,0,0,,June.
+Dialogue: 0,0:08:40.23,0:08:41.87,Sub,,0,0,0,,The Wall Street Journal reports Apple has
+Dialogue: 0,0:08:41.89,0:08:43.47,Sub,,0,0,0,,agreed to have Intel make some of its
+Dialogue: 0,0:08:43.49,0:08:44.17,Sub,,0,0,0,,chips.
+Dialogue: 0,0:08:44.19,0:08:45.32,Sub,,0,0,0,,Trump confirms it online.
+Dialogue: 0,0:08:45.61,0:08:46.72,Sub,,0,0,0,,Apple and Intel?
+Dialogue: 0,0:08:47.31,0:08:48.16,Sub,,0,0,0,,Silence.
+Dialogue: 0,0:08:48.19,0:08:48.99,Sub,,0,0,0,,The stock goes up,
+Dialogue: 0,0:08:49.01,0:08:50.56,Sub,,0,0,0,,and up, and up.
+Dialogue: 0,0:08:50.66,0:08:52.87,Sub,,0,0,0,,Almost four times higher in six months.
+Dialogue: 0,0:08:53.08,0:08:54.32,Sub,,0,0,0,,If you had put a thousand dollars into
+Dialogue: 0,0:08:54.34,0:08:55.34,Sub,,0,0,0,,Intel in January,
+Dialogue: 0,0:08:55.36,0:08:57.71,Sub,,0,0,0,,by June you'd have almost four thousand.
+Dialogue: 0,0:08:57.79,0:08:59.07,Sub,,0,0,0,,The government's stake was suddenly worth
+Dialogue: 0,0:08:59.09,0:09:00.52,Sub,,0,0,0,,several times what it paid.
+Dialogue: 0,0:09:00.69,0:09:01.94,Sub,,0,0,0,,Intel is back!
+Dialogue: 0,0:09:02.19,0:09:03.04,Sub,,0,0,0,,What changed?
+Dialogue: 0,0:09:03.18,0:09:04.03,Sub,,0,0,0,,The chart!
+Dialogue: 0,0:09:04.30,0:09:06.25,Sub,,0,0,0,,But a chart can go both ways.
+Dialogue: 0,0:09:07.33,0:09:08.77,Sub,,0,0,0,,October twenty-ninth.
+Dialogue: 0,0:09:08.79,0:09:10.40,Sub,,0,0,0,,Intel's quarter is actually good.
+Dialogue: 0,0:09:10.59,0:09:13.30,Sub,,0,0,0,,Data-center sales up about eighty percent
+Dialogue: 0,0:09:13.57,0:09:15.43,Sub,,0,0,0,,And then Intel tells investors what comes
+Dialogue: 0,0:09:15.45,0:09:16.18,Sub,,0,0,0,,next.
+Dialogue: 0,0:09:16.20,0:09:17.56,Sub,,0,0,0,,The next quarter will be weaker than
+Dialogue: 0,0:09:17.58,0:09:18.43,Sub,,0,0,0,,everyone hoped.
+Dialogue: 0,0:09:18.56,0:09:19.79,Sub,,0,0,0,,PC sales are shrinking
+Dialogue: 0,0:09:20.16,0:09:22.01,Sub,,0,0,0,,AI data centers are eating the memory
+Dialogue: 0,0:09:22.26,0:09:23.65,Sub,,0,0,0,,so PCs get pricier
+Dialogue: 0,0:09:23.75,0:09:25.65,Sub,,0,0,0,,And an accident at a factory in Israel
+Dialogue: 0,0:09:25.67,0:09:27.82,Sub,,0,0,0,,will cost about three hundred million.
+Dialogue: 0,0:09:28.01,0:09:29.90,Sub,,0,0,0,,Good news and bad news.
+Dialogue: 0,0:09:30.17,0:09:31.24,Sub,,0,0,0,,Good news first.
+Dialogue: 0,0:09:31.47,0:09:32.62,Sub,,0,0,0,,That was the good news.
+Dialogue: 0,0:09:32.83,0:09:35.74,Sub,,0,0,0,,The next day, minus twenty-nine percent.
+Dialogue: 0,0:09:36.07,0:09:37.86,Sub,,0,0,0,,That thousand dollars from June?
+Dialogue: 0,0:09:38.39,0:09:39.46,Sub,,0,0,0,,By late November,
+Dialogue: 0,0:09:39.69,0:09:41.36,Sub,,0,0,0,,it's worth less than four hundred.
+Dialogue: 0,0:09:41.88,0:09:44.43,Sub,,0,0,0,,The worst day since 1974.
+Dialogue: 0,0:09:45.11,0:09:45.96,Sub,,0,0,0,,November.
+Dialogue: 0,0:09:45.98,0:09:47.56,Sub,,0,0,0,,Shareholders sue Tan and the finance
+Dialogue: 0,0:09:47.58,0:09:48.31,Sub,,0,0,0,,chief.
+Dialogue: 0,0:09:48.33,0:09:49.18,Sub,,0,0,0,,New layoffs.
+Dialogue: 0,0:09:49.33,0:09:51.45,Sub,,0,0,0,,Then Tan announces the first customer for
+Dialogue: 0,0:09:51.47,0:09:53.54,Sub,,0,0,0,,Intel's most advanced factory process
+Dialogue: 0,0:09:53.76,0:09:54.61,Sub,,0,0,0,,Who is it?
+Dialogue: 0,0:09:54.87,0:09:55.72,Sub,,0,0,0,,He won't say.
+Dialogue: 0,0:09:55.74,0:09:58.19,Sub,,0,0,0,,The stock jumps sixteen percent in a day.
+Dialogue: 0,0:09:58.56,0:10:00.32,Sub,,0,0,0,,At this point, Intel's chart looks less
+Dialogue: 0,0:10:00.34,0:10:02.38,Sub,,0,0,0,,like a company and more like my heart rate
+Dialogue: 0,0:10:02.40,0:10:03.77,Sub,,0,0,0,,during a horror movie.
+Dialogue: 0,0:10:04.67,0:10:07.02,Sub,,0,0,0,,So how did Intel miss everything
+Dialogue: 0,0:10:07.56,0:10:08.95,Sub,,0,0,0,,Not because it was stupid.
+Dialogue: 0,0:10:09.22,0:10:10.51,Sub,,0,0,0,,Intel had the money,
+Dialogue: 0,0:10:10.74,0:10:11.58,Sub,,0,0,0,,the engineers,
+Dialogue: 0,0:10:11.60,0:10:12.75,Sub,,0,0,0,,and every chance.
+Dialogue: 0,0:10:12.99,0:10:14.92,Sub,,0,0,0,,It just kept asking one question:
+Dialogue: 0,0:10:15.43,0:10:17.50,Sub,,0,0,0,,will this make us money right now?
+Dialogue: 0,0:10:17.60,0:10:18.45,Sub,,0,0,0,,The iPhone?
+Dialogue: 0,0:10:18.71,0:10:19.55,Sub,,0,0,0,,Not enough.
+Dialogue: 0,0:10:19.57,0:10:20.42,Sub,,0,0,0,,Nvidia?
+Dialogue: 0,0:10:20.62,0:10:21.47,Sub,,0,0,0,,Too expensive.
+Dialogue: 0,0:10:21.66,0:10:22.51,Sub,,0,0,0,,New machines?
+Dialogue: 0,0:10:22.96,0:10:23.81,Sub,,0,0,0,,Too risky.
+Dialogue: 0,0:10:24.10,0:10:26.31,Sub,,0,0,0,,And every "no" was cheap.
+Dialogue: 0,0:10:26.97,0:10:28.26,Sub,,0,0,0,,Until it wasn't.
+Dialogue: 0,0:10:28.28,0:10:30.40,Sub,,0,0,0,,Saying no to the iPhone cost nothing in
+Dialogue: 0,0:10:30.42,0:10:31.27,Sub,,0,0,0,,2006.
+Dialogue: 0,0:10:31.72,0:10:34.18,Sub,,0,0,0,,Saying no to Nvidia saved twenty billion
+Dialogue: 0,0:10:34.20,0:10:35.17,Sub,,0,0,0,,in 2005.
+Dialogue: 0,0:10:35.93,0:10:36.96,Sub,,0,0,0,,Twenty years later,
+Dialogue: 0,0:10:37.11,0:10:38.04,Sub,,0,0,0,,the bill arrived.
+Dialogue: 0,0:10:38.30,0:10:39.29,Sub,,0,0,0,,All at once.
+Dialogue: 0,0:10:39.60,0:10:41.43,Sub,,0,0,0,,Today, Intel runs on hope.
+Dialogue: 0,0:10:41.60,0:10:42.45,Sub,,0,0,0,,The government,
+Dialogue: 0,0:10:42.54,0:10:43.39,Sub,,0,0,0,,Nvidia,
+Dialogue: 0,0:10:43.58,0:10:44.75,Sub,,0,0,0,,and a mystery customer.
+Dialogue: 0,0:10:45.19,0:10:46.06,Sub,,0,0,0,,So what do you think
+Dialogue: 0,0:10:46.39,0:10:48.25,Sub,,0,0,0,,is this the comeback or just the biggest
+Dialogue: 0,0:10:48.27,0:10:49.94,Sub,,0,0,0,,no thanks in tech history
+Dialogue: 0,0:10:50.05,0:10:50.82,Sub,,0,0,0,,Tell me in the comments.

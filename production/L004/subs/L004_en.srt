@@ -1,0 +1,1579 @@
+1
+00:00:00,000 --> 00:00:00,990
+Look at this chart.
+
+2
+00:00:01,356 --> 00:00:02,206
+Bitcoin?
+
+3
+00:00:02,557 --> 00:00:03,647
+My sleep schedule?
+
+4
+00:00:04,225 --> 00:00:04,868
+No.
+
+5
+00:00:04,888 --> 00:00:05,838
+This is Intel.
+
+6
+00:00:06,061 --> 00:00:07,521
+The company that's probably inside the
+
+7
+00:00:07,541 --> 00:00:09,199
+computer you're watching this on.
+
+8
+00:00:09,219 --> 00:00:12,009
+In June, Intel hit an all-time record.
+
+9
+00:00:12,151 --> 00:00:13,951
+The stock had almost quadrupled in six
+
+10
+00:00:13,971 --> 00:00:14,642
+months.
+
+11
+00:00:14,662 --> 00:00:16,602
+Then, on October thirtieth,
+
+12
+00:00:16,622 --> 00:00:18,972
+it had its worst day since 1974.
+
+13
+00:00:19,460 --> 00:00:20,470
+One afternoon.
+
+14
+00:00:20,763 --> 00:00:23,773
+One hundred and forty billion dollars gone
+
+15
+00:00:24,116 --> 00:00:26,236
+That's like every person in America losing
+
+16
+00:00:26,256 --> 00:00:28,066
+four hundred dollars before dinner.
+
+17
+00:00:28,242 --> 00:00:29,532
+And here's the crazy part.
+
+18
+00:00:29,947 --> 00:00:32,317
+Intel saw almost every disaster coming.
+
+19
+00:00:32,428 --> 00:00:33,858
+And said "no, thanks."
+
+20
+00:00:34,050 --> 00:00:34,900
+No, thanks.
+
+21
+00:00:34,922 --> 00:00:35,772
+It's a phone.
+
+22
+00:00:35,797 --> 00:00:36,647
+Exactly.
+
+23
+00:00:36,977 --> 00:00:37,927
+No, thanks.
+
+24
+00:00:38,345 --> 00:00:39,025
+In the next ten minutes,
+
+25
+00:00:39,045 --> 00:00:39,625
+you'll find out:
+
+26
+00:00:39,645 --> 00:00:41,475
+why Intel turned down the iPhone,
+
+27
+00:00:41,745 --> 00:00:42,945
+how it could have bought Nvidia for the
+
+28
+00:00:42,965 --> 00:00:44,215
+price of a mid-size bank,
+
+29
+00:00:44,445 --> 00:00:45,775
+why it said no to OpenAI,
+
+30
+00:00:46,085 --> 00:00:47,765
+why the fanciest factories on Earth fell
+
+31
+00:00:47,785 --> 00:00:48,995
+three years behind schedule,
+
+32
+00:00:49,225 --> 00:00:50,815
+how Apple quietly walked out,
+
+33
+00:00:50,885 --> 00:00:52,725
+and why the US government now owns a tenth
+
+34
+00:00:52,745 --> 00:00:53,595
+of Intel.
+
+35
+00:00:53,711 --> 00:00:55,801
+But first how do you get that big
+
+36
+00:00:56,777 --> 00:00:57,627
+1971.
+
+37
+00:00:58,421 --> 00:01:00,321
+A small company in California makes the
+
+38
+00:01:00,341 --> 00:01:02,391
+world's first commercial microprocessor.
+
+39
+00:01:02,710 --> 00:01:05,310
+A whole computer brain on a chip the size
+
+40
+00:01:05,330 --> 00:01:06,340
+of a fingernail
+
+41
+00:01:06,457 --> 00:01:07,407
+Then comes the PC.
+
+42
+00:01:07,771 --> 00:01:09,281
+Microsoft writes the software,
+
+43
+00:01:09,531 --> 00:01:10,621
+Intel makes the brain.
+
+44
+00:01:10,819 --> 00:01:11,929
+People call it "Wintel."
+
+45
+00:01:12,070 --> 00:01:13,080
+Intel Inside.
+
+46
+00:01:13,602 --> 00:01:14,492
+Inside what?
+
+47
+00:01:14,616 --> 00:01:15,409
+Everything.
+
+48
+00:01:15,429 --> 00:01:16,299
+For thirty years,
+
+49
+00:01:16,409 --> 00:01:17,779
+that was basically true.
+
+50
+00:01:17,934 --> 00:01:20,344
+Intel was so dominant that its main rival,
+
+51
+00:01:20,414 --> 00:01:21,194
+AMD,
+
+52
+00:01:21,214 --> 00:01:23,344
+was often called "the other one."
+
+53
+00:01:23,450 --> 00:01:25,330
+Its sticker was on hundreds of millions of
+
+54
+00:01:25,350 --> 00:01:26,200
+laptops.
+
+55
+00:01:26,252 --> 00:01:28,952
+Its jingle four notes was more famous than
+
+56
+00:01:28,972 --> 00:01:29,862
+most pop songs
+
+57
+00:01:30,082 --> 00:01:31,732
+Bum, bum, bum, BUM.
+
+58
+00:01:31,973 --> 00:01:33,663
+Intel didn't just design chips.
+
+59
+00:01:33,911 --> 00:01:35,501
+It built them in its own factories,
+
+60
+00:01:35,691 --> 00:01:36,781
+called fabs.
+
+61
+00:01:36,802 --> 00:01:38,802
+And building a fab costs about as much as
+
+62
+00:01:38,822 --> 00:01:39,992
+an aircraft carrier.
+
+63
+00:01:40,218 --> 00:01:41,368
+Nobody could catch them.
+
+64
+00:01:41,599 --> 00:01:44,069
+But when you're the king for thirty years,
+
+65
+00:01:44,419 --> 00:01:46,009
+you stop looking at the door.
+
+66
+00:01:46,978 --> 00:01:47,828
+2006.
+
+67
+00:01:48,319 --> 00:01:50,469
+Steve Jobs calls Intel's CEO,
+
+68
+00:01:50,719 --> 00:01:51,669
+Paul Otellini.
+
+69
+00:01:51,838 --> 00:01:53,688
+Apple is building a secret phone.
+
+70
+00:01:53,930 --> 00:01:54,780
+It needs a chip.
+
+71
+00:01:54,967 --> 00:01:56,117
+Would Intel make it?
+
+72
+00:01:56,165 --> 00:01:57,355
+Otellini does the math.
+
+73
+00:01:57,581 --> 00:01:59,541
+Apple's price is below what Intel thinks
+
+74
+00:01:59,561 --> 00:02:00,891
+the chip will cost to make.
+
+75
+00:02:01,043 --> 00:02:02,293
+And the volume looks small.
+
+76
+00:02:02,447 --> 00:02:04,317
+How many phones could you possibly sell?
+
+77
+00:02:04,473 --> 00:02:05,128
+Trust me.
+
+78
+00:02:05,148 --> 00:02:06,098
+Intel passes.
+
+79
+00:02:06,412 --> 00:02:08,332
+Apple went on to sell more than a billion
+
+80
+00:02:08,352 --> 00:02:09,202
+iPhones.
+
+81
+00:02:09,461 --> 00:02:10,311
+Years later,
+
+82
+00:02:10,541 --> 00:02:11,911
+Otellini admitted it himself:
+
+83
+00:02:12,461 --> 00:02:14,051
+"My gut told me to say yes."
+
+84
+00:02:14,196 --> 00:02:15,046
+And the volume?
+
+85
+00:02:15,495 --> 00:02:17,445
+"A hundred times what anyone thought."
+
+86
+00:02:17,637 --> 00:02:19,737
+To be fair, Intel's chips back then ate
+
+87
+00:02:19,757 --> 00:02:21,927
+battery like a teenager eats pizza.
+
+88
+00:02:22,092 --> 00:02:23,762
+Maybe it would never have worked anyway.
+
+89
+00:02:23,978 --> 00:02:26,028
+But Intel didn't just lose one phone.
+
+90
+00:02:26,255 --> 00:02:28,305
+It lost the whole phone era.
+
+91
+00:02:28,550 --> 00:02:30,620
+Every phone after the iPhone copied it.
+
+92
+00:02:30,680 --> 00:02:32,750
+And almost none of them had Intel inside.
+
+93
+00:02:33,025 --> 00:02:34,545
+Think about how many phones are in your
+
+94
+00:02:34,565 --> 00:02:35,435
+house right now.
+
+95
+00:02:35,865 --> 00:02:38,175
+Intel gets nothing from any of them.
+
+96
+00:02:38,260 --> 00:02:40,110
+And the next miss was even bigger.
+
+97
+00:02:41,112 --> 00:02:41,962
+2005.
+
+98
+00:02:42,411 --> 00:02:43,861
+According to the New York Times,
+
+99
+00:02:44,171 --> 00:02:46,501
+Otellini wanted to buy a graphics company.
+
+100
+00:02:46,617 --> 00:02:48,227
+Its name Nvidia
+
+101
+00:02:48,490 --> 00:02:50,470
+The price as much as twenty billion
+
+102
+00:02:50,490 --> 00:02:51,268
+dollars
+
+103
+00:02:51,288 --> 00:02:52,478
+The board said no.
+
+104
+00:02:52,637 --> 00:02:53,487
+Too expensive.
+
+105
+00:02:53,782 --> 00:02:55,542
+For a company that makes chips for video
+
+106
+00:02:55,562 --> 00:02:56,317
+games?
+
+107
+00:02:56,337 --> 00:02:56,999
+Exactly.
+
+108
+00:02:57,019 --> 00:02:59,319
+Instead, Intel decided to build its own
+
+109
+00:02:59,339 --> 00:03:00,269
+graphics chip.
+
+110
+00:03:00,410 --> 00:03:01,260
+Code name:
+
+111
+00:03:01,310 --> 00:03:02,160
+Larrabee.
+
+112
+00:03:02,224 --> 00:03:03,494
+It was shown off in 2008.
+
+113
+00:03:04,121 --> 00:03:05,881
+The first graphics card was cancelled in
+
+114
+00:03:05,901 --> 00:03:06,951
+2009.
+
+115
+00:03:07,184 --> 00:03:09,494
+And by 2010, the dream was dead.
+
+116
+00:03:09,659 --> 00:03:10,589
+And here's the twist.
+
+117
+00:03:10,859 --> 00:03:12,739
+Those video game chips turned out to be
+
+118
+00:03:12,759 --> 00:03:14,069
+perfect for something else
+
+119
+00:03:14,559 --> 00:03:15,449
+artificial intelligence
+
+120
+00:03:15,898 --> 00:03:17,858
+Training an AI means doing millions of
+
+121
+00:03:17,878 --> 00:03:19,428
+simple math problems at once.
+
+122
+00:03:19,628 --> 00:03:21,838
+A graphics chip does exactly that.
+
+123
+00:03:21,946 --> 00:03:23,676
+So when ChatGPT arrived,
+
+124
+00:03:23,826 --> 00:03:25,376
+the whole world ran to buy Nvidia.
+
+125
+00:03:25,707 --> 00:03:26,557
+Not Intel.
+
+126
+00:03:27,026 --> 00:03:27,876
+Today,
+
+127
+00:03:27,906 --> 00:03:30,596
+Nvidia is worth more than ten Intels.
+
+128
+00:03:31,032 --> 00:03:32,863
+Twenty billion dollars.
+
+129
+00:03:32,883 --> 00:03:35,023
+That's less than Nvidia now makes in a
+
+130
+00:03:35,043 --> 00:03:35,893
+single month.
+
+131
+00:03:36,317 --> 00:03:37,663
+It's like being offered Bitcoin at one
+
+132
+00:03:37,683 --> 00:03:39,047
+dollar and saying
+
+133
+00:03:39,357 --> 00:03:40,327
+I'll wait for a discount
+
+134
+00:03:40,511 --> 00:03:42,901
+And Intel got a second chance at AI.
+
+135
+00:03:43,239 --> 00:03:44,089
+2017.
+
+136
+00:03:44,568 --> 00:03:47,328
+A tiny lab called OpenAI offers Intel
+
+137
+00:03:47,348 --> 00:03:50,148
+fifteen percent of itself for one billion
+
+138
+00:03:50,168 --> 00:03:51,038
+dollars
+
+139
+00:03:51,058 --> 00:03:52,548
+Intel's CEO at the time,
+
+140
+00:03:52,798 --> 00:03:54,368
+Bob Swan, says no.
+
+141
+00:03:54,508 --> 00:03:55,558
+What do they make?
+
+142
+00:03:55,791 --> 00:03:57,581
+Nothing yet. Just research.
+
+143
+00:03:57,911 --> 00:03:58,761
+Hard pass.
+
+144
+00:03:59,001 --> 00:04:00,171
+Five years later,
+
+145
+00:04:00,361 --> 00:04:02,531
+OpenAI releases ChatGPT.
+
+146
+00:04:02,816 --> 00:04:04,796
+At this point, saying no to the future was
+
+147
+00:04:04,816 --> 00:04:06,186
+basically Intel's hobby.
+
+148
+00:04:06,398 --> 00:04:07,738
+But at least Intel still had its
+
+149
+00:04:07,758 --> 00:04:08,608
+factories.
+
+150
+00:04:08,954 --> 00:04:09,804
+Right?
+
+151
+00:04:10,408 --> 00:04:11,958
+Chips are made of tiny switches.
+
+152
+00:04:12,317 --> 00:04:14,067
+Smaller switches mean faster,
+
+153
+00:04:14,337 --> 00:04:15,187
+cooler chips.
+
+154
+00:04:15,301 --> 00:04:17,321
+Intel's next step was called "ten
+
+155
+00:04:17,341 --> 00:04:18,191
+nanometers."
+
+156
+00:04:18,335 --> 00:04:19,935
+That's about ten thousand times thinner
+
+157
+00:04:19,955 --> 00:04:20,985
+than a human hair.
+
+158
+00:04:21,192 --> 00:04:23,442
+Intel's own schedule said 2016.
+
+159
+00:04:23,725 --> 00:04:24,795
+Then 2017.
+
+160
+00:04:25,173 --> 00:04:26,103
+Then 2019.
+
+161
+00:04:26,582 --> 00:04:28,342
+It finally shipped in volume at the end of
+
+162
+00:04:28,362 --> 00:04:29,212
+2019.
+
+163
+00:04:29,500 --> 00:04:30,570
+Three years late.
+
+164
+00:04:30,727 --> 00:04:31,507
+In chips,
+
+165
+00:04:31,527 --> 00:04:32,857
+three years is a lifetime.
+
+166
+00:04:33,235 --> 00:04:34,085
+Why?
+
+167
+00:04:34,170 --> 00:04:36,150
+Intel tried to make switches smaller with
+
+168
+00:04:36,170 --> 00:04:37,020
+old tools.
+
+169
+00:04:37,237 --> 00:04:38,887
+Meanwhile a company in Taiwan
+
+170
+00:04:39,117 --> 00:04:39,967
+TSMC
+
+171
+00:04:40,297 --> 00:04:42,347
+bought new insanely expensive machines
+
+172
+00:04:42,617 --> 00:04:45,597
+EUV that print with light so precise it's
+
+173
+00:04:45,617 --> 00:04:47,117
+like writing your name on a grain of rice
+
+174
+00:04:47,137 --> 00:04:48,147
+from orbit
+
+175
+00:04:48,348 --> 00:04:49,398
+We bought the laser.
+
+176
+00:04:49,638 --> 00:04:51,768
+We bought… more coffee.
+
+177
+00:04:51,960 --> 00:04:53,370
+TSMC jumped ahead.
+
+178
+00:04:53,513 --> 00:04:54,603
+Then in 2020,
+
+179
+00:04:54,893 --> 00:04:56,813
+Intel admitted that the next step would be
+
+180
+00:04:56,833 --> 00:04:57,683
+late too.
+
+181
+00:04:57,718 --> 00:04:58,688
+Investors panicked.
+
+182
+00:04:59,141 --> 00:05:00,221
+For fifty years,
+
+183
+00:05:00,241 --> 00:05:02,331
+Intel's factories were its superpower.
+
+184
+00:05:02,719 --> 00:05:04,169
+Now they were its weakness.
+
+185
+00:05:04,490 --> 00:05:06,980
+And its most famous customer was watching.
+
+186
+00:05:07,984 --> 00:05:09,624
+Apple had been putting Intel chips in
+
+187
+00:05:09,644 --> 00:05:11,714
+every Mac since 2006.
+
+188
+00:05:11,917 --> 00:05:13,707
+Then, in June 2020,
+
+189
+00:05:14,117 --> 00:05:15,687
+Apple took the stage and said:
+
+190
+00:05:16,097 --> 00:05:16,844
+we're leaving.
+
+191
+00:05:16,864 --> 00:05:19,854
+In November came the M1 Apple's own chip
+
+192
+00:05:20,010 --> 00:05:22,280
+Built by… TSMC.
+
+193
+00:05:22,511 --> 00:05:23,361
+Faster.
+
+194
+00:05:23,393 --> 00:05:24,032
+Cooler.
+
+195
+00:05:24,052 --> 00:05:25,162
+Way longer battery.
+
+196
+00:05:25,441 --> 00:05:27,601
+In money, Apple was only a few percent of
+
+197
+00:05:27,621 --> 00:05:28,471
+Intel's sales.
+
+198
+00:05:28,712 --> 00:05:29,862
+But in reputation?
+
+199
+00:05:30,716 --> 00:05:31,786
+Everyone saw it.
+
+200
+00:05:31,844 --> 00:05:33,504
+The coolest computer company on Earth
+
+201
+00:05:33,524 --> 00:05:35,994
+said: we can do better without you.
+
+202
+00:05:36,049 --> 00:05:38,169
+One former Intel engineer later claimed
+
+203
+00:05:38,189 --> 00:05:40,389
+Apple had been Intel's number one bug
+
+204
+00:05:40,409 --> 00:05:41,208
+reporter.
+
+205
+00:05:41,228 --> 00:05:42,538
+Found another bug.
+
+206
+00:05:42,650 --> 00:05:43,406
+Thanks!
+
+207
+00:05:43,426 --> 00:05:44,736
+That's the last one.
+
+208
+00:05:45,026 --> 00:05:45,848
+We're out.
+
+209
+00:05:45,868 --> 00:05:46,718
+So let's count.
+
+210
+00:05:46,866 --> 00:05:48,176
+The phone missed
+
+211
+00:05:48,410 --> 00:05:50,180
+Graphics and AI missed
+
+212
+00:05:50,406 --> 00:05:51,676
+Factories behind
+
+213
+00:05:52,022 --> 00:05:53,272
+Apple gone
+
+214
+00:05:53,754 --> 00:05:55,044
+Intel needed a hero.
+
+215
+00:05:55,271 --> 00:05:56,721
+And it called back an old one.
+
+216
+00:05:57,630 --> 00:05:58,780
+February 2021.
+
+217
+00:05:59,228 --> 00:06:00,818
+Pat Gelsinger becomes CEO.
+
+218
+00:06:01,181 --> 00:06:03,161
+He joined Intel at eighteen and led the
+
+219
+00:06:03,181 --> 00:06:05,691
+design of the legendary 486 chip.
+
+220
+00:06:05,833 --> 00:06:07,023
+Engineers loved him.
+
+221
+00:06:07,102 --> 00:06:08,842
+A month later, he goes on camera with a
+
+222
+00:06:08,862 --> 00:06:09,712
+giant plan.
+
+223
+00:06:09,899 --> 00:06:12,169
+We will build chips for everyone
+
+224
+00:06:12,419 --> 00:06:13,829
+Even for our rivals
+
+225
+00:06:14,104 --> 00:06:15,994
+Intel would become a factory for hire,
+
+226
+00:06:16,224 --> 00:06:17,274
+like TSMC.
+
+227
+00:06:17,554 --> 00:06:19,564
+Twenty billion for new fabs in Arizona.
+
+228
+00:06:19,861 --> 00:06:20,711
+Then Ohio.
+
+229
+00:06:20,793 --> 00:06:21,643
+Then Europe.
+
+230
+00:06:21,669 --> 00:06:23,469
+In total, Intel said it planned to invest
+
+231
+00:06:23,489 --> 00:06:25,409
+more than a hundred billion dollars in
+
+232
+00:06:25,429 --> 00:06:26,212
+America.
+
+233
+00:06:26,232 --> 00:06:27,362
+Washington loved it.
+
+234
+00:06:27,402 --> 00:06:29,182
+Almost eight billion dollars in CHIPS Act
+
+235
+00:06:29,202 --> 00:06:29,911
+grants.
+
+236
+00:06:29,931 --> 00:06:31,025
+Investors loved it.
+
+237
+00:06:31,045 --> 00:06:32,605
+For a moment, it looked like the king was
+
+238
+00:06:32,625 --> 00:06:33,575
+back on the throne.
+
+239
+00:06:33,944 --> 00:06:36,114
+But a factory for hire needs one thing.
+
+240
+00:06:36,597 --> 00:06:37,427
+Customers.
+
+241
+00:06:37,447 --> 00:06:38,657
+And customers were nervous.
+
+242
+00:06:38,927 --> 00:06:40,747
+Would you hand your secret designs to the
+
+243
+00:06:40,767 --> 00:06:42,217
+company that competes with you?
+
+244
+00:06:42,240 --> 00:06:43,410
+So you'll make my chip…
+
+245
+00:06:43,499 --> 00:06:44,177
+Yes!
+
+246
+00:06:44,197 --> 00:06:46,036
+…and also sell a chip against it?
+
+247
+00:06:46,056 --> 00:06:46,906
+…Yes.
+
+248
+00:06:47,047 --> 00:06:48,657
+August 2024.
+
+249
+00:06:49,207 --> 00:06:51,307
+Intel cuts about fifteen percent of its
+
+250
+00:06:51,327 --> 00:06:52,134
+workers.
+
+251
+00:06:52,154 --> 00:06:53,804
+Fifteen thousand people.
+
+252
+00:06:53,922 --> 00:06:56,202
+The stock falls twenty-six percent in a
+
+253
+00:06:56,222 --> 00:06:56,882
+day.
+
+254
+00:06:56,902 --> 00:06:58,752
+Its worst day in fifty years.
+
+255
+00:06:59,013 --> 00:07:01,393
+In November, Intel is kicked out of the
+
+256
+00:07:01,413 --> 00:07:04,283
+Dow Jones, where it had been since 1999.
+
+257
+00:07:04,767 --> 00:07:05,617
+Its replacement?
+
+258
+00:07:06,184 --> 00:07:07,034
+Nvidia.
+
+259
+00:07:07,106 --> 00:07:09,226
+That year, Intel lost almost nineteen
+
+260
+00:07:09,246 --> 00:07:10,626
+billion dollars,
+
+261
+00:07:10,646 --> 00:07:11,976
+mostly on write-downs.
+
+262
+00:07:12,545 --> 00:07:14,435
+In December, Gelsinger is out.
+
+263
+00:07:14,870 --> 00:07:16,650
+The savior lasted less time than most
+
+264
+00:07:16,670 --> 00:07:17,600
+phone contracts.
+
+265
+00:07:18,733 --> 00:07:19,783
+March 2025.
+
+266
+00:07:20,329 --> 00:07:22,439
+The new CEO is Lip-Bu Tan,
+
+267
+00:07:22,769 --> 00:07:23,979
+a veteran chip investor.
+
+268
+00:07:24,291 --> 00:07:25,481
+His message is cold.
+
+269
+00:07:26,012 --> 00:07:27,752
+"I do not subscribe to the belief that if
+
+270
+00:07:27,772 --> 00:07:29,302
+you build it, they will come."
+
+271
+00:07:29,460 --> 00:07:30,370
+No customers
+
+272
+00:07:30,740 --> 00:07:31,590
+no new factory
+
+273
+00:07:31,869 --> 00:07:34,079
+Projects in Germany and Poland frozen
+
+274
+00:07:34,367 --> 00:07:35,597
+Then, in August,
+
+275
+00:07:35,727 --> 00:07:37,507
+President Trump calls Tan "highly
+
+276
+00:07:37,527 --> 00:07:39,547
+CONFLICTED" and demands that he resign,
+
+277
+00:07:39,567 --> 00:07:41,217
+over his ties to China.
+
+278
+00:07:41,439 --> 00:07:42,979
+A week later, they meet at the White
+
+279
+00:07:42,999 --> 00:07:43,674
+House.
+
+280
+00:07:43,694 --> 00:07:45,374
+And they walk out with a deal nobody
+
+281
+00:07:45,394 --> 00:07:46,244
+expected.
+
+282
+00:07:46,314 --> 00:07:48,634
+The US government buys almost ten percent
+
+283
+00:07:48,654 --> 00:07:49,504
+of Intel.
+
+284
+00:07:49,621 --> 00:07:51,021
+Paid for with money that was already
+
+285
+00:07:51,041 --> 00:07:52,771
+promised to Intel as grants.
+
+286
+00:07:53,056 --> 00:07:54,106
+So instead of a gift,
+
+287
+00:07:54,356 --> 00:07:56,046
+Washington took a piece of the company.
+
+288
+00:07:56,443 --> 00:07:58,363
+Like a parent who lends you money and then
+
+289
+00:07:58,383 --> 00:07:59,773
+moves into your spare room
+
+290
+00:07:59,816 --> 00:08:01,426
+SoftBank puts in two billion.
+
+291
+00:08:01,633 --> 00:08:03,443
+And in September another investor
+
+292
+00:08:04,021 --> 00:08:04,871
+Nvidia.
+
+293
+00:08:04,991 --> 00:08:06,811
+Five billion dollars.
+
+294
+00:08:06,831 --> 00:08:07,566
+Remember?
+
+295
+00:08:07,586 --> 00:08:08,636
+Twenty years ago,
+
+296
+00:08:08,706 --> 00:08:10,156
+Intel could have bought Nvidia.
+
+297
+00:08:10,415 --> 00:08:12,505
+Now Nvidia was buying a piece of Intel.
+
+298
+00:08:12,648 --> 00:08:14,218
+Hi. I'm here to help.
+
+299
+00:08:14,349 --> 00:08:15,299
+…I hate this.
+
+300
+00:08:15,420 --> 00:08:16,290
+But then,
+
+301
+00:08:16,640 --> 00:08:18,090
+something strange happened.
+
+302
+00:08:19,036 --> 00:08:19,926
+2026.
+
+303
+00:08:20,260 --> 00:08:22,030
+AI gets a new trick agents
+
+304
+00:08:22,360 --> 00:08:23,990
+Programs that don't just chat,
+
+305
+00:08:24,140 --> 00:08:25,050
+they do tasks.
+
+306
+00:08:25,344 --> 00:08:26,824
+And agents need lots of ordinary
+
+307
+00:08:26,844 --> 00:08:27,694
+processors.
+
+308
+00:08:27,924 --> 00:08:29,214
+The kind Intel makes.
+
+309
+00:08:29,458 --> 00:08:32,158
+Tan says demand for data-center CPUs is
+
+310
+00:08:32,178 --> 00:08:33,048
+bigger than supply.
+
+311
+00:08:33,346 --> 00:08:34,014
+April.
+
+312
+00:08:34,034 --> 00:08:36,154
+Elon Musk says Tesla will make chips on
+
+313
+00:08:36,174 --> 00:08:37,444
+Intel's newest process.
+
+314
+00:08:37,765 --> 00:08:39,195
+Intel itself says nothing.
+
+315
+00:08:39,434 --> 00:08:40,207
+June.
+
+316
+00:08:40,227 --> 00:08:41,867
+The Wall Street Journal reports Apple has
+
+317
+00:08:41,887 --> 00:08:43,467
+agreed to have Intel make some of its
+
+318
+00:08:43,487 --> 00:08:44,171
+chips.
+
+319
+00:08:44,191 --> 00:08:45,321
+Trump confirms it online.
+
+320
+00:08:45,609 --> 00:08:46,719
+Apple and Intel?
+
+321
+00:08:47,311 --> 00:08:48,161
+Silence.
+
+322
+00:08:48,193 --> 00:08:48,993
+The stock goes up,
+
+323
+00:08:49,013 --> 00:08:50,563
+and up, and up.
+
+324
+00:08:50,660 --> 00:08:52,870
+Almost four times higher in six months.
+
+325
+00:08:53,084 --> 00:08:54,324
+If you had put a thousand dollars into
+
+326
+00:08:54,344 --> 00:08:55,344
+Intel in January,
+
+327
+00:08:55,364 --> 00:08:57,714
+by June you'd have almost four thousand.
+
+328
+00:08:57,789 --> 00:08:59,069
+The government's stake was suddenly worth
+
+329
+00:08:59,089 --> 00:09:00,519
+several times what it paid.
+
+330
+00:09:00,688 --> 00:09:01,938
+Intel is back!
+
+331
+00:09:02,193 --> 00:09:03,043
+What changed?
+
+332
+00:09:03,185 --> 00:09:04,035
+The chart!
+
+333
+00:09:04,300 --> 00:09:06,250
+But a chart can go both ways.
+
+334
+00:09:07,330 --> 00:09:08,774
+October twenty-ninth.
+
+335
+00:09:08,794 --> 00:09:10,404
+Intel's quarter is actually good.
+
+336
+00:09:10,591 --> 00:09:13,301
+Data-center sales up about eighty percent
+
+337
+00:09:13,567 --> 00:09:15,427
+And then Intel tells investors what comes
+
+338
+00:09:15,447 --> 00:09:16,178
+next.
+
+339
+00:09:16,198 --> 00:09:17,558
+The next quarter will be weaker than
+
+340
+00:09:17,578 --> 00:09:18,428
+everyone hoped.
+
+341
+00:09:18,558 --> 00:09:19,788
+PC sales are shrinking
+
+342
+00:09:20,158 --> 00:09:22,008
+AI data centers are eating the memory
+
+343
+00:09:22,258 --> 00:09:23,648
+so PCs get pricier
+
+344
+00:09:23,750 --> 00:09:25,650
+And an accident at a factory in Israel
+
+345
+00:09:25,670 --> 00:09:27,820
+will cost about three hundred million.
+
+346
+00:09:28,014 --> 00:09:29,904
+Good news and bad news.
+
+347
+00:09:30,171 --> 00:09:31,241
+Good news first.
+
+348
+00:09:31,467 --> 00:09:32,617
+That was the good news.
+
+349
+00:09:32,833 --> 00:09:35,743
+The next day, minus twenty-nine percent.
+
+350
+00:09:36,068 --> 00:09:37,858
+That thousand dollars from June?
+
+351
+00:09:38,392 --> 00:09:39,462
+By late November,
+
+352
+00:09:39,692 --> 00:09:41,362
+it's worth less than four hundred.
+
+353
+00:09:41,885 --> 00:09:44,435
+The worst day since 1974.
+
+354
+00:09:45,113 --> 00:09:45,961
+November.
+
+355
+00:09:45,981 --> 00:09:47,561
+Shareholders sue Tan and the finance
+
+356
+00:09:47,581 --> 00:09:48,307
+chief.
+
+357
+00:09:48,327 --> 00:09:49,177
+New layoffs.
+
+358
+00:09:49,334 --> 00:09:51,454
+Then Tan announces the first customer for
+
+359
+00:09:51,474 --> 00:09:53,544
+Intel's most advanced factory process
+
+360
+00:09:53,756 --> 00:09:54,606
+Who is it?
+
+361
+00:09:54,874 --> 00:09:55,723
+He won't say.
+
+362
+00:09:55,743 --> 00:09:58,193
+The stock jumps sixteen percent in a day.
+
+363
+00:09:58,556 --> 00:10:00,316
+At this point, Intel's chart looks less
+
+364
+00:10:00,336 --> 00:10:02,376
+like a company and more like my heart rate
+
+365
+00:10:02,396 --> 00:10:03,766
+during a horror movie.
+
+366
+00:10:04,671 --> 00:10:07,021
+So how did Intel miss everything
+
+367
+00:10:07,562 --> 00:10:08,952
+Not because it was stupid.
+
+368
+00:10:09,224 --> 00:10:10,514
+Intel had the money,
+
+369
+00:10:10,744 --> 00:10:11,584
+the engineers,
+
+370
+00:10:11,604 --> 00:10:12,754
+and every chance.
+
+371
+00:10:12,987 --> 00:10:14,917
+It just kept asking one question:
+
+372
+00:10:15,427 --> 00:10:17,497
+will this make us money right now?
+
+373
+00:10:17,595 --> 00:10:18,445
+The iPhone?
+
+374
+00:10:18,706 --> 00:10:19,549
+Not enough.
+
+375
+00:10:19,569 --> 00:10:20,419
+Nvidia?
+
+376
+00:10:20,615 --> 00:10:21,465
+Too expensive.
+
+377
+00:10:21,663 --> 00:10:22,513
+New machines?
+
+378
+00:10:22,963 --> 00:10:23,813
+Too risky.
+
+379
+00:10:24,100 --> 00:10:26,310
+And every "no" was cheap.
+
+380
+00:10:26,968 --> 00:10:28,258
+Until it wasn't.
+
+381
+00:10:28,282 --> 00:10:30,402
+Saying no to the iPhone cost nothing in
+
+382
+00:10:30,422 --> 00:10:31,272
+2006.
+
+383
+00:10:31,718 --> 00:10:34,178
+Saying no to Nvidia saved twenty billion
+
+384
+00:10:34,198 --> 00:10:35,168
+in 2005.
+
+385
+00:10:35,931 --> 00:10:36,961
+Twenty years later,
+
+386
+00:10:37,111 --> 00:10:38,041
+the bill arrived.
+
+387
+00:10:38,296 --> 00:10:39,286
+All at once.
+
+388
+00:10:39,600 --> 00:10:41,430
+Today, Intel runs on hope.
+
+389
+00:10:41,601 --> 00:10:42,451
+The government,
+
+390
+00:10:42,541 --> 00:10:43,391
+Nvidia,
+
+391
+00:10:43,581 --> 00:10:44,751
+and a mystery customer.
+
+392
+00:10:45,194 --> 00:10:46,064
+So what do you think
+
+393
+00:10:46,394 --> 00:10:48,254
+is this the comeback or just the biggest
+
+394
+00:10:48,274 --> 00:10:49,944
+no thanks in tech history
+
+395
+00:10:50,055 --> 00:10:50,815
+Tell me in the comments.
