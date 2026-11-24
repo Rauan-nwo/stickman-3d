@@ -4,9 +4,11 @@
 // (engine/src/templates). L004: плейты всех локаций готовы (film/staging/plates/plates.json); T-wheel/T-arch L003 не используются.
 // Параметры (--set): debug=0 — без отладочной полосы; f0, f1 — диапазон кадров (рендер кусками); sheet=1 — подписи для листов.
 // Перед сборкой: pwsh prep_assets.ps1 (JPG-плейты в tmp/).
-import { templates as T } from 'engine';
+import { templates as T, E as EE } from 'engine';
+import { camPush as tplPush } from 'engine/templates/noir.js';
+import { LAND as MAP_LAND } from 'engine/templates/mapData.js';
 import timing from './timing.json';
-import { NUMBERS, MAPS, BOARDS, DOCS, LOWER, YEAR, YEAR_AT, SPLITS, TRANS, XPOSTS, PHONES, SCALES, CHARTS, YEARS, WHEELS, ARCHES, FIN, ev as evT, wt as wtT } from './conf.js';
+import { NUMBERS, MAPS, BOARDS, DOCS, LOWER, YEAR, YEAR_AT, LOWER_FIN, YEAR_AT_FIN, SPLITS, TRANS, XPOSTS, PHONES, SCALES, CHARTS, YEARS, WHEELS, ARCHES, FIN, ev as evT, wt as wtT } from './conf.js';
 import p_bg_intel71 from './tmp/bg_intel71.jpg';
 import p_bg_pcstore from './tmp/bg_pcstore.jpg';
 import p_bg_intel_ceo from './tmp/bg_intel_ceo.jpg';
@@ -138,6 +140,70 @@ export { FPS, W, H, timing, sizeOf, camOf, ZOOM, SPOTS, LOCP, speakerOf, nameOf,
 // время слова части события, где встречается текст q (для подписей на слове)
 const partTime = (s, q, fb) => { const parts = s.event.split(/;\s*/); const p = parts.findIndex(x => x.includes(q)); return p < 0 ? fb : evT(s, p, fb); };
 
+// ---------- финал (ревью 1 #142 «шаблон карта Земля с орбиты»): Земля целиком + спутник, луч к Тайваню ----------
+// Карта движка (noirMap, меркатор) — только Азия/Тихий океан/Америка: при span 330 получалась «Азия крупно». Здесь — глобус в ортографической
+// проекции (суша mapData движка + грубые контуры, которых там нет: Австралия целиком, Аравия/Иран, восток Африки, Европейская Россия, Новая Зеландия),
+// космос со звёздами, ореол атмосферы, терминатор. На слове события (s.ev[0]) спутник проходит над Тайванем, луч и булавка TAIWAN.
+const GLOBE_EXTRA = {
+  australia: [[113.5, -22], [114, -26], [115, -34], [118, -35], [123, -34], [129, -32], [134, -32.5], [138, -35], [140, -38], [144, -38.5], [147, -38], [150, -37], [153, -32], [153.5, -28], [153, -25], [150, -22], [146, -19], [145.5, -15], [143, -14], [142.5, -10.7], [141.5, -12.5], [140, -17.5], [136.5, -15], [136, -13.4], [136.6, -12], [134, -12], [132, -11.3], [130, -12.5], [129, -15], [126, -14], [122, -17], [121, -19], [117, -20.5], [113.5, -22]],
+  westAsia: [[34, 31], [36, 37], [40, 41], [45, 42], [50, 46], [60, 45], [70, 35], [70, 22], [66, 25], [61, 25], [57, 25.5], [56, 26.8], [52, 24], [50.5, 26], [48, 29.5], [49, 27], [51, 24.5], [55.5, 25.5], [59.8, 22.5], [57, 19], [52, 16], [45, 12.8], [43, 12.7], [39, 21], [35, 28], [34, 31]],
+  russiaW: [[60, 45], [50, 46], [45, 42], [40, 41], [30, 45], [28, 47], [30, 60], [40, 67], [45, 68], [55, 69], [60, 70], [60, 75], [60, 45]],
+  africaE: [[43, 12], [51, 11.8], [50, 8], [45, 1.5], [40, -3], [39.5, -8], [40.5, -15], [35, -23], [32.5, -28.7], [27, -34], [20, -35], [15, -25], [10, -5], [9, 4], [-5, 5], [-17, 15], [-17, 21], [-10, 30], [-5, 36], [10, 37], [25, 32], [33, 31], [34, 28], [37, 22], [39, 16], [43, 12]],
+  newZealand: [[172.7, -34.5], [174.8, -37], [178.5, -37.7], [176.9, -39.6], [174.6, -41.3], [172, -41.5], [170.5, -45.9], [166.5, -46], [168.3, -44], [171.3, -42], [172.7, -40.5], [173.9, -39], [172.7, -34.5]],
+};
+const GLOBE_LAND = [...Object.entries(MAP_LAND).filter(([k, v]) => v.length && k !== 'australia').map(([, v]) => v), ...Object.values(GLOBE_EXTRA)];
+const h01 = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+function globeShot(ctx, s, t, d) {
+  const RAD = Math.PI / 180, tE = s.ev && s.ev[0] ? s.ev[0].t : d * .45, cx = W / 2, cy = H * .53, R = 360;
+  const lon0 = (134 - 7 * t / Math.max(.5, d)) * RAD, lat0 = 16 * RAD, s0 = Math.sin(lat0), c0 = Math.cos(lat0);
+  const pr = ([lo, la]) => { const l = lo * RAD - lon0, f = la * RAD, cf = Math.cos(f), x = R * cf * Math.sin(l), y = R * (c0 * Math.sin(f) - s0 * cf * Math.cos(l)), z = s0 * Math.sin(f) + c0 * cf * Math.cos(l);
+    if (z >= 0) return [cx + x, cy - y, z]; const k = R / (Math.hypot(x, y) || 1); return [cx + x * k, cy - y * k, z]; };
+  const dens = pts => { const out = []; for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length]; let db = b[0] - a[0]; if (db > 180) db -= 360; if (db < -180) db += 360;
+    const n = Math.max(1, Math.ceil(Math.max(Math.abs(db), Math.abs(b[1] - a[1])) / 2)); for (let k = 0; k < n; k++) out.push([a[0] + db * k / n, a[1] + (b[1] - a[1]) * k / n]); } return out; };
+  ctx.save();
+  // космос
+  const sky = ctx.createRadialGradient(cx, cy, R * .8, cx, cy, W * .75); sky.addColorStop(0, '#0c1428'); sky.addColorStop(1, '#03050c'); ctx.fillStyle = sky; ctx.fillRect(-200, -200, W + 400, H + 400);
+  for (let i = 0; i < 170; i++) { const x = h01(i) * (W + 200) - 100, y = h01(i + 500) * (H + 200) - 100; if (Math.hypot(x - cx, y - cy) < R + 30) continue;
+    const a = .25 + .6 * h01(i + 900) * (.75 + .25 * Math.sin(t * 6 + i)), r = 1.5 + 2 * h01(i + 77); ctx.fillStyle = `rgba(235,235,255,${a.toFixed(3)})`; ctx.fillRect(x, y, r, r); }
+  // атмосфера
+  const at = ctx.createRadialGradient(cx, cy, R * .96, cx, cy, R * 1.16); at.addColorStop(0, 'rgba(120,175,255,.42)'); at.addColorStop(1, 'rgba(120,175,255,0)'); ctx.fillStyle = at; ctx.beginPath(); ctx.arc(cx, cy, R * 1.16, 0, 6.283); ctx.fill();
+  // океан
+  const oc = ctx.createRadialGradient(cx - R * .35, cy - R * .4, R * .1, cx, cy, R); oc.addColorStop(0, '#2b4a82'); oc.addColorStop(.6, '#16295a'); oc.addColorStop(1, '#0a1630');
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.fillStyle = oc; ctx.fill(); ctx.save(); ctx.clip();
+  // сетка
+  ctx.strokeStyle = 'rgba(140,190,255,.14)'; ctx.lineWidth = 1.6; ctx.setLineDash([3, 8]);
+  const grid = (f, a0, a1) => { ctx.beginPath(); let pen = false; for (let a = a0; a <= a1; a += 4) { const q = pr(f(a)); if (q[2] < 0) { pen = false; continue; } if (pen) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); pen = true; } ctx.stroke(); };
+  for (let lo = -180; lo < 180; lo += 20) grid(la => [lo, la], -88, 88);
+  for (let la = -60; la <= 80; la += 20) grid(lo => [lo, la], -180, 180);
+  ctx.setLineDash([]);
+  // суша: умбра, обводка тушью
+  for (const poly of GLOBE_LAND) { const P = dens(poly).map(pr); if (P.every(q => q[2] < 0)) continue;
+    ctx.beginPath(); P.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]))); ctx.closePath();
+    ctx.fillStyle = '#5b4a32'; ctx.fill(); ctx.lineJoin = 'round'; ctx.lineWidth = 3; ctx.strokeStyle = '#1c1418'; ctx.stroke(); }
+  // терминатор: ночная сторона справа-снизу, тёплый блик слева-сверху
+  const nt = ctx.createLinearGradient(cx - R * .6, cy - R * .6, cx + R, cy + R); nt.addColorStop(0, 'rgba(255,220,160,.10)'); nt.addColorStop(.45, 'rgba(0,0,0,0)'); nt.addColorStop(1, 'rgba(2,4,14,.62)');
+  ctx.fillStyle = nt; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R); ctx.restore();
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(28,20,24,.9)'; ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx, cy, R - 3, Math.PI * 1.05, Math.PI * 1.55); ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(190,220,255,.35)'; ctx.stroke();
+  // Тайвань: луч со спутника, круги, булавка с подписью
+  const TW = pr([121, 23.7]), ang = -.22, sp = 820, S0 = [TW[0] - 40, TW[1] - R * .62];
+  const SAT = [S0[0] + Math.cos(ang) * sp * (t - tE), S0[1] + Math.sin(ang) * sp * (t - tE)], kB = clamp((t - tE + .04) / .12) * (1 - clamp((t - tE - .5) / .3) * .5);
+  if (kB > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createLinearGradient(SAT[0], SAT[1], TW[0], TW[1]); g.addColorStop(0, `rgba(255,214,120,${(.5 * kB).toFixed(3)})`); g.addColorStop(1, `rgba(255,190,90,${(.18 * kB).toFixed(3)})`);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(SAT[0], SAT[1]); ctx.lineTo(TW[0] - 34, TW[1] + 6); ctx.lineTo(TW[0] + 34, TW[1] + 6); ctx.closePath(); ctx.fill();
+    const u = ((t - tE) % .5) / .5; ctx.strokeStyle = `rgba(255,214,120,${(.8 * (1 - u) * kB).toFixed(3)})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(TW[0], TW[1], 20 + 50 * u, (20 + 50 * u) * .45, 0, 0, 6.283); ctx.stroke(); ctx.restore(); }
+  const kP = clamp((t - tE) / .25);
+  ctx.fillStyle = '#e0473a'; ctx.strokeStyle = '#1c1418'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(TW[0], TW[1], 9 + 3 * kP, 0, 6.283); ctx.fill(); ctx.stroke();
+  if (kP > 0) { ctx.save(); ctx.globalAlpha = kP; ctx.font = "bold 40px 'Courier New', monospace"; ctx.letterSpacing = '4px'; ctx.textBaseline = 'middle'; const lw = ctx.measureText('TAIWAN').width + 34, lx = TW[0] + 30, ly = TW[1] + 34;
+    ctx.fillStyle = 'rgba(8,6,12,.8)'; ctx.beginPath(); ctx.roundRect(lx, ly - 28, lw, 56, 8); ctx.fill(); ctx.fillStyle = '#f2a94e'; ctx.fillRect(lx, ly - 28, 6, 56); ctx.fillStyle = '#f1e6cc'; ctx.fillText('TAIWAN', lx + 18, ly + 2); ctx.restore(); }
+  // спутник: корпус + две панели, по курсу
+  ctx.save(); ctx.translate(SAT[0], SAT[1]); ctx.rotate(ang); ctx.lineWidth = 3; ctx.strokeStyle = '#1c1418';
+  for (const sd of [-1, 1]) { const x0 = sd > 0 ? 26 : -96; ctx.fillStyle = '#2f5fbf'; ctx.fillRect(x0, -15, 70, 30); ctx.strokeRect(x0, -15, 70, 30);
+    ctx.strokeStyle = 'rgba(190,220,255,.6)'; ctx.lineWidth = 1.5; for (let k = 1; k < 5; k++) { ctx.beginPath(); ctx.moveTo(x0 + k * 14, -15); ctx.lineTo(x0 + k * 14, 15); ctx.stroke(); }
+    ctx.strokeStyle = '#1c1418'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(sd * 16, 0); ctx.lineTo(sd * 26, 0); ctx.stroke(); }
+  ctx.fillStyle = '#d4a548'; ctx.beginPath(); ctx.roundRect(-18, -16, 36, 32, 5); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#8a8a94'; ctx.beginPath(); ctx.arc(0, 20, 7, 0, 6.283); ctx.fill(); ctx.stroke();
+  if (Math.sin(t * 20) > .2) { ctx.fillStyle = '#ff5a4a'; ctx.beginPath(); ctx.arc(0, -22, 4, 0, 6.283); ctx.fill(); }
+  ctx.restore(); ctx.restore();
+}
 export function animatic(stage, opt, HK = {}) {
   FIN.on = !!HK.final;                                    // conf.js: данные шаблонов в финале (в аниматике — как были)
   const debug = opt.debug !== '0' && opt.debug !== 'false';
@@ -203,16 +269,36 @@ export function animatic(stage, opt, HK = {}) {
 
   // ---------- шаблоны ----------
   // T-number: land — когда число встаёт; от него — начало счёта (не дольше 1.1 с) или впечатывание текста
+  // финал (ревью 1 #161, #215): цифра и строка под ней не шире 56–60 % кадра — с наездом шаблона (до ×1.18), ударами камеры (×1.05, сдвиг 2 %)
+  //   и «впечатыванием» края не уходят за кадр («−$18.8 BILLIO|», «APPLE'S SHARE … ESTIMATE|»)
+  const NUM_MAXW_FIN = W * .56, LINE_MAXW_FIN = W * .6;
   function numOpts(o, d) {
     const land = Math.max(.1, Math.min(d - .1, o.land ?? d * .5)), cd = o.from != null ? Math.min(1.1, Math.max(.3, land - .1)) : .12;
     const at = Math.max(0, land - cd);
     if (HK.final) {                                         // финал (С13/S8): счёт с первого кадра, без пустого экрана и без перечёркнутого «$0»
       const a0 = o.from != null ? .03 : at;
-      if (o.from != null && String(o.from) === String(o.to)) return { maxW: W * .64, ...o, at: .03, countDur: Math.max(.08, land - .03), dur: Math.min(1.2, Math.max(.4, d * .35)), strike: false, hold: true };   // FIX_2: итог с первого кадра, удар на слове
-      if (o.from != null) { const L = Math.min(land, Math.max(.5, d * .45)); return { maxW: W * .64, ...o, at: a0, countDur: Math.max(.08, L - a0), dur: Math.min(1.2, Math.max(.4, d * .35)), tickHz: 10, strike: false, ease: 'out' }; }   // FIX_1: итог на экране большую часть плана
-      return { maxW: W * .64, ...o, at: a0, countDur: Math.max(.08, land - a0), dur: Math.min(1.2, Math.max(.4, d * .35)), tickHz: 10, strike: false, showAt: o.from == null ? 0 : undefined, ease: 'out' };   // FIX_2: с первого кадра   // ease out: счёт идёт сразу, без долгого «$0»
+      if (o.from != null && String(o.from) === String(o.to)) return { maxW: NUM_MAXW_FIN, ...o, at: .03, countDur: Math.max(.08, land - .03), dur: Math.min(1.2, Math.max(.4, d * .35)), strike: false, hold: true };   // FIX_2: итог с первого кадра, удар на слове
+      if (o.from != null) { const L = Math.min(land, Math.max(.5, d * .45)); return { maxW: NUM_MAXW_FIN, ...o, at: a0, countDur: Math.max(.08, L - a0), dur: Math.min(1.2, Math.max(.4, d * .35)), tickHz: 10, strike: false, ease: 'out' }; }   // FIX_1: итог на экране большую часть плана
+      return { maxW: NUM_MAXW_FIN, ...o, at: a0, countDur: Math.max(.08, land - a0), dur: Math.min(1.2, Math.max(.4, d * .35)), tickHz: 10, strike: false, showAt: o.from == null ? 0 : undefined, ease: 'out' };   // FIX_2: с первого кадра   // ease out: счёт идёт сразу, без долгого «$0»
     }
     return { maxW: W * .64, ...o, at, countDur: Math.max(.08, land - at), dur: Math.min(1.2, Math.max(.4, d * .35)), tickHz: 10 };
+  }
+  // финал (ревью 1 #252, #276): к столбикам шаблона — подписи под столбиками (labels), красный столбик (red: «слабее ожиданий») с красной табличкой
+  //   (redTag), пунктир-черта ожидания с подписью (line). Геометрия и наезд — как у seqChart движка (gauges.js), чтобы попадать в его столбики.
+  function barsFin(ctx, c, t, d) {
+    const b = c && c.bars; if (!b || !(b.labels || b.red || b.line || b.redTag)) return;
+    const x0 = W * .14, x1 = W * .86, y0 = H * .14, y1 = H * .86, n = b.items.length, bw = (x1 - x0) / (n * 1.6), vy = v => lerp(y1, y0, v), cxs = i => lerp(x0, x1, (i + .5) / n);
+    const val = it => { if (it.at == null) return it.v; const k = EE.outBack(clamp((t - it.at) / .5), 1.2); return lerp(it.v0 ?? 0, it.v, k); };
+    ctx.save(); tplPush(ctx, W, H, t, { dur: d, from: 1.0, to: 1.05, fx: W / 2, fy: H / 2, drift: 3, seed: 4 });
+    (b.red || []).forEach(i => { const yt = vy(Math.max(0, val(b.items[i]))); ctx.fillStyle = '#c8483c'; ctx.strokeStyle = '#0b0910'; ctx.lineWidth = 5; ctx.fillRect(cxs(i) - bw / 2, yt, bw, y1 - yt); ctx.strokeRect(cxs(i) - bw / 2, yt, bw, y1 - yt); });
+    const box = (text, x, y, col, bg, a) => { ctx.save(); ctx.globalAlpha = a; ctx.font = "bold 52px 'Courier New', monospace"; const tw = ctx.measureText(text).width + 50, bx = clamp(x - tw / 2, x0 - 40, x1 + 40 - tw), by = clamp(y - 40, y0 - 40, y1 - 40);
+      ctx.fillStyle = bg; ctx.strokeStyle = col; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(bx, by, tw, 80, 8); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#f1e6cc'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, bx + tw / 2, by + 42); ctx.restore(); };
+    if (b.line && t >= b.line.at) { const a = clamp((t - b.line.at) / .25), y = vy(b.line.v); ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = '#f2a94e'; ctx.lineWidth = 6; ctx.setLineDash([26, 16]);
+      ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 + (x1 - x0) * clamp((t - b.line.at) / .3), y); ctx.stroke(); ctx.restore(); if (b.line.text) box(b.line.text, x1 - 260, y - 64, '#f2a94e', '#2a1d0c', a); }
+    if (b.redTag && t >= b.redTag.at) { const i = b.redTag.i; box(b.redTag.text, cxs(i), vy(Math.max(0, val(b.items[i]))) - 70, '#ff6a5a', '#3a0f0c', clamp((t - b.redTag.at) / .15)); }
+    if (b.labels) { ctx.save(); ctx.font = "bold 46px 'Courier New', monospace"; ctx.letterSpacing = '4px'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#f1e6cc';
+      b.labels.forEach((L, i) => ctx.fillText(L, cxs(i), y1 + 36)); ctx.restore(); }
+    ctx.restore();
   }
   function numberShot(ctx, s, t, d) {
     const c = NUMBERS[s.n] ? NUMBERS[s.n](d, s, t) : { to: '?' };
@@ -321,6 +407,7 @@ export function animatic(stage, opt, HK = {}) {
       if (p.who && !p.drawn) { if (HK.final) stub('split', s, p.who); else figure(ctx, cx, H * .62, n > 2 ? 200 : 260, p.who, false); }
     });
     ctx.fillStyle = '#000'; for (let i = 1; i < n; i++) ctx.fillRect(i * pw - 4, 0, 8, H);
+    if (HK.final && P.stamp && t >= P.stamp.at) { ctx.save(); ctx.translate(W / 2, H * .66); ctx.scale(2.3, 2.3); prop(ctx, P.stamp.text, 'stamp', 0, 0, t - P.stamp.at, W * .3); ctx.restore(); }   // ревью 1 #225: штамп по всем окнам
     tag3d(ctx, 'T-SPLIT: ' + (P.tag || s.framing.replace(/^шаблон /, '')));
   }
 
@@ -434,7 +521,7 @@ export function animatic(stage, opt, HK = {}) {
     if (!/^T-(card|title)$/.test(s.loc)) for (const t0 of eventTimes(s, d)) { const u = t - t0; if (u > 0 && u < .25) cam.sh += HK.final ? 5 * Math.sin(Math.PI * u / .25) : 9 * Math.sin(u * 55) * (1 - u / .25); }   // толчок камеры на появлении; финал — плавный (без кадров-сирот)
     const settleDur = Math.min(1.2, Math.max(.4, d * .35));
     const sZ = /^T-(map|board|doc|xpost|number|wheel|arch)$/.test(s.loc) ? 1 + (cam.snapZ - 1) * .4 : cam.snapZ;   // на картах, документах, постах рывок мягче
-    const tZ = sZ * (/^T-(doc|number|board|map|split|xpost|phone|scale|chart|year|wheel|arch)$/.test(s.loc) && cam.kind !== 'static' ? Math.min(/^T-(board|map)$/.test(s.loc) ? 1.2 : 1.12, cam.z / cam.snapZ) : 1);
+    const tZ = sZ * (/^T-(doc|number|board|map|split|xpost|phone|scale|chart|year|wheel|arch)$/.test(s.loc) && cam.kind !== 'static' ? Math.min(/^T-(board|map)$/.test(s.loc) ? (HK.final && s.loc === 'T-board' ? 1.06 : 1.2) : 1.12, cam.z / cam.snapZ) : 1);
     const snapWrap = f => { ctx.save(); if (tZ !== 1) { ctx.translate(W / 2, H / 2); ctx.scale(tZ, tZ); ctx.translate(-W / 2, -H / 2); } f(); ctx.restore(); };
     ctx.save();
     const bx = beatXf(s, t); if (bx) { ctx.translate(W / 2 + bx.ox * W, H / 2); ctx.scale(bx.z, bx.z); ctx.translate(-W / 2, -H / 2); }   // удар камеры на слове
@@ -469,7 +556,7 @@ export function animatic(stage, opt, HK = {}) {
         break;
       }
       case 'T-number': snapWrap(() => numberShot(ctx, s, t, d)); break;
-      case 'T-map': snapWrap(() => T.map(ctx, t, { dur: d, ...MAPS[s.n](d, s, t) })); break;
+      case 'T-map': snapWrap(() => (HK.final && /Земля с орбиты/.test(s.framing) ? globeShot(ctx, s, t, d) : T.map(ctx, t, { dur: d, ...MAPS[s.n](d, s, t) }))); break;   // ревью 1 #142: глобус
       case 'T-board': snapWrap(() => T.board(ctx, t, { dur: d, ...(HK.final ? { stringsUnder: true } : {}), ...boardConf(s, t, d) })); break;
       case 'T-doc': snapWrap(() => T.document(ctx, t, { dur: settleDur, ...(HK.final ? { page: .8, redact: 'faint', size: 40, safe: true, stampFit: true } : {}), ...DOCS[s.n](d, s, t) })); break;
       case 'T-xpost': (HK.final ? f => f() : snapWrap)(() => { const c = XPOSTS[s.n](d, s, t);   // FIX_2 #227: без доп. наезда, карточка в безопасной зоне   // финал: аватар — рисунок Маска, без метки POST, наезд на строку на ударном слове
@@ -478,7 +565,7 @@ export function animatic(stage, opt, HK = {}) {
       case 'T-arch': snapWrap(() => archShot(ctx, s, t, d)); break;
       case 'T-phone': snapWrap(() => T.phone(ctx, t, { dur: d, ...PHONES[s.n](d, s, t) })); break;
       case 'T-scale': snapWrap(() => T.scale(ctx, t, { dur: d, ...(HK.final ? { cradle: true } : {}), ...SCALES[s.n](d, s, t) })); break;   // финал: груз в чаше между стропами
-      case 'T-chart': if (HK.final) T.chart(ctx, t, { dur: d, titleIn: true, ...CHARTS[s.n](d, s, t) }); else snapWrap(() => T.chart(ctx, t, { dur: d, ...CHARTS[s.n](d, s, t) })); break;   // FIX_1: без доп. наезда — подписи в кадре
+      case 'T-chart': if (HK.final) { const cc = CHARTS[s.n](d, s, t); T.chart(ctx, t, { dur: d, titleIn: true, ...cc }); barsFin(ctx, cc, t, d); } else snapWrap(() => T.chart(ctx, t, { dur: d, ...CHARTS[s.n](d, s, t) })); break;   // FIX_1: без доп. наезда — подписи в кадре
       case 'T-year': snapWrap(() => T.year(ctx, t, { dur: d, ...YEARS[s.n](d, s, t) })); break;
       case 'T-split': splitShot(ctx, s, t, d, cam); break;
       default: if (s.loc.startsWith('3D-')) threeD(ctx, s, t, d, sz, cam, sp); else plate(ctx, s, t, d, sz, cam, sp);
@@ -488,16 +575,17 @@ export function animatic(stage, opt, HK = {}) {
     events(ctx, s, t, d, cam);
     const ovl = HK.over && HK.over(s); if (ovl) ovl(ctx, s, t, d, API);
     // подписи в нижней трети: на слове своей части события (или доля d)
-    const lt = LOWER[s.n]; if (lt) lt.forEach(([name, role, at], i) => { const a0 = at == null ? partTime(s, name.toUpperCase(), d * .2) : at * d;
+    const lt = LOWER[s.n]; if (lt) lt.forEach(([name, role, at0], i) => { const at = HK.final && LOWER_FIN[s.n] ? LOWER_FIN[s.n][i] : at0, a0 = at == null ? partTime(s, name.toUpperCase(), d * .2) : at * d;   // ревью 1 #179: финал — LOWER_FIN
       const wl = s.whip && !lt[i + 1] && s.whip.t > a0, u = wl ? inOutExpo((t - s.whip.t + .1) / .22) : 0;   // подпись до вип-пана уезжает с героем
       let ax = 110, point = null;
       if (HK.final && HK.lowerAt && t >= a0) { const A = HK.lowerAt(s, name, t); if (A) { ax = A.x; point = A.point; } else stub('lower-third', s, name); }   // якорь к герою (S14)
-      if (u < 1) T.lowerThird(ctx, t, { name, role, at: a0, x: ax - u * W * 1.1, point, out: lt[i + 1] ? (lt[i + 1][2] ?? .6) * d - .1 : null }); });
-    const yearAt = () => (HK.final && YEAR_AT[s.n] != null ? YEAR_AT[s.n] : partTime(s, YEAR[s.n], 0));   // финал: своё время подписи (держится >= 1.5 с)
-    if (YEAR[s.n] && HK.final) { const a0 = yearAt(); if (t >= a0) { ctx.save(); ctx.font = `bold 60px 'Courier New', monospace`;   // финал (S15): тёмная подложка — читается на светлом окне
+      if (u < 1) T.lowerThird(ctx, t, { name, role, at: a0, x: ax - u * W * 1.1, point, out: lt[i + 1] ? ((HK.final && LOWER_FIN[s.n] ? LOWER_FIN[s.n][i + 1] : lt[i + 1][2]) ?? .6) * d - .1 : null }); });
+    const noYr = HK.final && HK.skipProp && HK.skipProp(s, 'lower:@year');   // финал: глава рисует подпись места сама (SKIP_PROPS плана ловит 'lower:@year'; NOPROP её не ловит)
+    const yearAt = () => (HK.final && YEAR_AT_FIN[s.n] != null ? YEAR_AT_FIN[s.n] : partTime(s, YEAR[s.n], 0));   // ревью 1 #141: финал — на своём слове   // финал: своё время подписи (держится >= 1.5 с)
+    if (YEAR[s.n] && HK.final && !noYr) { const a0 = yearAt(); if (t >= a0) { ctx.save(); ctx.font = `bold 60px 'Courier New', monospace`;   // финал (S15): тёмная подложка — читается на светлом окне
       const tw = Math.min(W - 180, ctx.measureText(YEAR[s.n]).width), a = clamp((t - a0) / .2); ctx.fillStyle = `rgba(8,6,12,${(.72 * a).toFixed(3)})`; ctx.beginPath(); ctx.roundRect(62, 140 - 57, tw + 56, 75, 10); ctx.fill();
       ctx.fillStyle = `rgba(242,169,78,${(.9 * a).toFixed(3)})`; ctx.fillRect(62, 140 - 57, 8, 75); ctx.restore(); } }
-    if (YEAR[s.n]) { const a0 = yearAt(); ctx.save(); ctx.font = `bold 60px 'Courier New', monospace`; ctx.fillStyle = 'rgba(241,230,204,.92)';
+    if (YEAR[s.n] && !noYr) { const a0 = yearAt(); ctx.save(); ctx.font = `bold 60px 'Courier New', monospace`; ctx.fillStyle = 'rgba(241,230,204,.92)';
       const n = Math.ceil(YEAR[s.n].length * clamp((t - a0) / .35)); ctx.shadowColor = '#000'; ctx.shadowBlur = 12; ctx.fillText(YEAR[s.n].slice(0, n), 90, 140, W - 180); ctx.restore(); }
   }
   // переходы (conf.js TRANS) + засвет перед титром главы
@@ -597,7 +685,8 @@ export function animatic(stage, opt, HK = {}) {
   // FIX_3_core: крупная строка под цифрой T-number (впечатывается на своём слове)
   function bigLine(ctx, q, y, u) { if (u < 0) return; const k = clamp(u / .25); ctx.save(); ctx.globalAlpha = k; ctx.translate(W / 2, y); const sc = lerp(1.25, 1, outBack(k)); ctx.scale(sc, sc);
     ctx.font = "800 68px Bahnschrift, 'Segoe UI', sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.letterSpacing = '6px';
-    ctx.lineWidth = 10; ctx.strokeStyle = '#0b0910'; ctx.strokeText(q, 0, 0, W - 200); ctx.fillStyle = '#f1e6cc'; ctx.fillText(q, 0, 0, W - 200); ctx.letterSpacing = '0px'; ctx.restore(); }
+    if (HK.final) { const fw = ctx.measureText(q).width; if (fw > LINE_MAXW_FIN) { ctx.font = `800 ${Math.max(38, Math.floor(68 * LINE_MAXW_FIN / fw))}px Bahnschrift, 'Segoe UI', sans-serif`; ctx.letterSpacing = '4px'; } }   // ревью 1 #161: кегль под ширину, а не сжатие
+    ctx.lineWidth = 10; ctx.strokeStyle = '#0b0910'; ctx.strokeText(q, 0, 0, HK.final ? LINE_MAXW_FIN : W - 200); ctx.fillStyle = '#f1e6cc'; ctx.fillText(q, 0, 0, HK.final ? LINE_MAXW_FIN : W - 200); ctx.letterSpacing = '0px'; ctx.restore(); }
   // FIX_3_core: листок отрывного календаря с надписью (T-scale «2 WEEKS»)
   function calCard(ctx, q, x, y, u) { if (u < 0) return; const k = outBack(clamp(u / .3)), w = 300, h = 220; ctx.save(); ctx.translate(x, y + (1 - k) * -60); ctx.globalAlpha = clamp(u / .15); ctx.rotate(-.04);
     ctx.fillStyle = 'rgba(2,3,8,.45)'; ctx.fillRect(-w / 2 + 10, 12, w, h); ctx.fillStyle = '#f2ead6'; ctx.fillRect(-w / 2, 0, w, h); ctx.fillStyle = '#b8322a'; ctx.fillRect(-w / 2, 0, w, 56);

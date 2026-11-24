@@ -11,7 +11,7 @@
 //        входят ребром и исчезают в корпусе), щель вспыхивает. Наезд → стоп → рывок на «eating».
 // Время — из L004 animatic/timing.json + words.json по ключу плана (../timing.js); длина клипа — плана (--set dur).
 import { THREE, V, clamp } from 'engine';
-import { paint, rbox, decal, tex } from 'engine/sets/noirInteriors.js';
+import { paint, rbox, decal, tex, camSpline } from 'engine/sets/noirInteriors.js';
 import { buildHall, LINES, MAIN, RH, RW, rackZ, lineOf } from '../../../L002/scenes/colossus/hall.js';
 import plateFar from '../../../L002/scenes/colossus/assets/plate_far.jpg';
 import { clipTimes } from '../timing.js';
@@ -128,18 +128,21 @@ export default {
       const base = faceLayer(G, main, gpuTex(), { d: .013 }), glw = faceLayer(G, main, gpuGlow(), { d: .016, additive: true, order: 4 });
       const on = t => flickOn(t, tE);
       lines = (t) => .05 + .95 * on(t); lamps = (t) => .3 + .55 * sstep(t, tE, .12);
-      const B = lightBoard(G, V(.05, 2.75, -8.6), { w: 2.2, h: .46, rod: 1.75, col: '120,255,150' });
-      extra = t => { const k = on(t); glw.set(() => .95 * k); base.set(() => .72 + .2 * k); B.set([{ text: 'GPU = MILLIONS AT ONCE', k: flickOn(t, tE + .1) }]); };
-      camera = grammar([[0, [-.55, 1.5, .5, .55, 1.62, -8, 42]], [1, [-.3, 1.48, -1.8, .5, 1.68, -9, 41]]], { tStop: tSnap - .18, snaps: [tSnap], zoom: .13 });
+      // ревью 1: табло ближе и крупнее (было z −8.6, буквы ≈ 25 px); камера по оси прохода — ближние двери справа не тёмной плитой на треть кадра
+      const B = lightBoard(G, V(0, 2.4, -5.4), { w: 2.7, h: .62, rod: 2.2, col: '120,255,150' });
+      extra = t => { const k = on(t); glw.set(() => .95 * k); base.set(() => .84 + .12 * k); B.set([{ text: 'GPU = MILLIONS AT ONCE', k: flickOn(t, tE + .1), size: .6 }]); };
+      camera = grammar([[0, [-.12, 1.5, .2, .04, 1.62, -8, 42]], [1, [-.05, 1.48, -1.6, .02, 1.7, -9, 41]]], { tStop: tSnap - .18, snaps: [tSnap], zoom: .13 });
     } else if (shot === 'agents') {
       // зал работает; на «agents» табло AI AGENTS над проходом + волна «работы» вглубь: огоньки рядов вспыхивают и мерцают
       hall.setAmbient(.26);
       const flick = (li, k, j, t) => .75 + .25 * Math.sin(t * 31 + li * 1.7 + k * 2.3 + j * 3.1);
       lines = (t, li, k, j) => { const wave = sstep(t, tE + k * .045, .1); return .45 + .55 * wave * flick(li, k, j, t); };
       lamps = (t, li, k) => .55 + .45 * sstep(t, tE + k * .045, .12);
-      const B = lightBoard(G, V(0, 2.95, -9.4), { w: 2.1, h: .62, rod: 1.55, col: '140,225,255' });
+      // ревью 1: другой ракурс, чем #102 (там — по оси прохода): камера у правого ряда, проезд ВДОЛЬ ряда, смотрим на левый ряд по диагонали
+      //   (стена стоек уходит вглубь кадра слева направо); табло над проходом развёрнуто к камере
+      const B = lightBoard(G, V(-.15, 2.55, -10.4), { w: 2.1, h: .62, rod: 2.1, ry: .24, col: '140,225,255' });
       extra = t => B.set([{ text: 'AI AGENTS', k: flickOn(t, tE), size: .66 }]);
-      camera = grammar([[0, [.35, 1.62, .5, .05, 1.95, -30, 44]], [1, [.12, 1.6, -2.6, 0, 1.95, -30, 43]]], { tStop: tSnap - .18, snaps: [tSnap], zoom: .13 });
+      camera = grammar([[0, [.78, 1.45, -4.4, -1.2, 1.55, -8.6, 46]], [1, [.72, 1.5, -6.4, -1.2, 1.6, -10.9, 45]]], { tStop: tSnap - .18, snaps: [tSnap], zoom: .13 });
     } else if (shot === 'cpu') {
       // стойка крупно: модуль k=1 правого ряда (центр — между 2-й и 3-й стойкой); соседние модули — тоже CPU, загораются позже и слабее
       hall.setAmbient(.32);
@@ -163,7 +166,10 @@ export default {
       const slots = faceLayer(G, aiL, slotGlow(), { d: .019, additive: true, order: 5, h: FH * 64 / 1024, y: ty(SLOT_Y) });
       lines = (t, li, k) => li === RIGHT ? .1 : .5; lamps = t => .55;
       // тележка-стеллаж: 2 колонки × 5 рядов плашек лицом к камере
+      // ревью 1: после последнего пуска тележка откатывается влево-вглубь (разворачиваясь вдоль прохода), камера уходит на стойки AI —
+      //   пустая решётка тележки не стоит поперёк нижней трети; плашки летят в щели ближних стоек AI справа (видимые в конце плана)
       const cart = new THREE.Group(); cart.position.set(-.35, 0, -4.2); cart.rotation.y = .38; G.add(cart);
+      const tR = tE + .36, cartAt = t => { const k = sstep(t, tR, .45); cart.position.set(-.35 - .45 * k, 0, -4.2 - 1.1 * k); cart.rotation.y = .38 + .85 * k; };
       const cM = paint(0x4a5262, { amp: .1 }), wh = paint(0x15181f, { amp: .05 });
       rbox(cart, 1.48, .04, .4, cM, 0, .16, 0, { r: .01, px: 2.5 });
       for (const sx of [-.72, .72]) for (const sz of [-.17, .17]) { rbox(cart, .03, 1.5, .03, cM, sx, .9, sz, { r: .006, px: 2 }); rbox(cart, .07, .07, .07, wh, sx, .05, sz, { r: .02, px: 2 }); }
@@ -177,14 +183,14 @@ export default {
         for (const z of [.0075, -.0075]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(.65, .172), ramM); m.position.z = z; if (z < 0) m.rotation.y = PI; g.add(m); }
         g.position.copy(L0); cart.add(g); cart.updateMatrixWorld();
         // цель: щель стойки (по очереди по ближним стойкам), конец пути — в корпусе стойки (там её прячет корпус)
-        const near = aiL.filter(q => q.k * 4 + q.j >= 2 && q.k * 4 + q.j <= 6), r = near[(i * 2 + (i >> 2)) % near.length];   // 5 стоек напротив тележки
-        sticks.push({ g, L0, r, t0: tE + i * .055 + (i % 3) * .012, P0: g.getWorldPosition(V(0, 0, 0)) });
+        const near = aiL.filter(q => q.k * 4 + q.j >= 1 && q.k * 4 + q.j <= 4), r = near[(i * 3 + (i >> 2)) % near.length];   // 4 ближние стойки AI справа
+        sticks.push({ g, L0, r, t0: tE + i * .035 + (i % 3) * .008, P0: g.getWorldPosition(V(0, 0, 0)) });
       }
       const qa = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, .38, 0)), qb = new THREE.Quaternion().setFromEuler(new THREE.Euler(PI / 2, -PI / 2, 0, 'YXZ'));
       const q = new THREE.Quaternion(), FL = .48;
       const sY = ty(SLOT_Y), hit = new Map();
       extra = t => {
-        hit.clear();
+        cartAt(t); hit.clear();
         for (const s of sticks) {
           const u = clamp((t - s.t0) / FL);
           // вспышка щели: разгорается на последней пятой пути, гаснет .3 с после входа
@@ -204,7 +210,10 @@ export default {
         slots.set(r => .25 + 1.1 * (hit.get(r) || 0));
         glw.set(r => .95 + .35 * (hit.get(r) || 0));
       };
-      camera = grammar([[0, [-.3, 1.62, .7, .95, 1.15, -5.8, 43]], [1, [-.12, 1.5, -1.1, 1.0, 1.15, -5.6, 41]]], { tStop: tSnap - .18, snaps: [tSnap], zoom: .12, pw: 2 });
+      const K1 = [[0, [-.3, 1.62, .7, .95, 1.15, -5.8, 43]], [1, [-.12, 1.5, -1.1, 1.0, 1.15, -5.6, 41]]], camA = grammar(K1, { tStop: tSnap - .18, snaps: [tSnap], zoom: .12, pw: 2 });
+      // после рывка — доворот на стойки AI справа (плавно, smootherstep): к концу плана в кадре щели и таблички AI, тележка ушла за левый край
+      const tP = Math.max(tSnap + .2, tE + .3), KB = [[0, K1[1][1]], [1, [-.5, 1.5, -1.3, 1.2, 1.3, -3.1, 41]]];
+      camera = t => (t <= tP ? camA(t) : { ...camSpline(KB, (t - tP) / Math.max(.3, DUR - tP)), fov: camA(t).fov });
     }
 
     hall.setLines((li, k, j) => lines(curT, li, k, j)); hall.setLamps((li, k) => lamps(curT, li, k));

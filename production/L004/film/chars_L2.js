@@ -186,6 +186,42 @@ export function handsetAt(x, S, side, ink = '#141014') {
 }
 export function bodyPt(S, p, q) { let [x, y] = q; const hy = S.rig.hipY, lean = p.lean || 0, hipDy = (p.bob || 0) + (p.sq || 0) * 60 * (S.u ?? 1); y -= hy; x *= 1 + (p.sq || 0) * .6; y *= 1 - (p.sq || 0); const c = Math.cos(lean), s = Math.sin(lean); return [x * c - y * s + (p.dx || 0), x * s + y * c + hy + hipDy + (p.dy || 0)]; }
 const shadeCache = new Map();
+// ---------- руки на тёмном костюме (ревью 1 L004, системное: Тан, Трамп, Отеллини, Гелсингер — рука-трубка тушью тонула в пиджаке) ----------
+// suitDark(S): средний тон пиджака (fillRadial stops[1] / body.fill) темнее порога — рука рисуется «рукавом»: светлый контур (подсветка края),
+//   сам рукав светлым тоном пиджака, белая манжета у запястья и светлая кисть с обводкой тушью (как лицо). C.spec.litArms = true|false — вручную;
+//   person({ lit: false }) — выключить в плане. Светлые костюмы/рубашки (инженер Intel, TSMC, зритель) — без изменений.
+export const SEAT_ARM = 1.15;
+const hexLum = c => { const m = /^#?([0-9a-f]{6})$/i.exec(String(c || '').trim()); if (!m) return 1; const n = parseInt(m[1], 16); return (.299 * (n >> 16) + .587 * ((n >> 8) & 255) + .114 * (n & 255)) / 255; };
+export function suitDark(S) {
+  if (S.litArms != null) return !!S.litArms;
+  if (S._suitDark == null) { const st = S.body && S.body.fillRadial && S.body.fillRadial.stops; S._suitDark = hexLum(st ? st[1][1] : S.body && S.body.fill) < .25; }
+  return S._suitDark;
+}
+const sleeveTone = S => { const st = S.body && S.body.fillRadial && S.body.fillRadial.stops; const c = st ? st[0][1] : '#4a4a52'; return hexLum(c) < .2 ? '#4c4c56' : c; };
+export const LIT = { rim: 'rgba(222,212,196,.92)', cuff: '#f4f1ea', hand: '#f7f4ef', handShade: '#ddd6cc' };
+// кисть: светлая с обводкой тушью (lit) или точка тушью (как было)
+export function handDot(ctx, S, P, s, lit) {
+  ctx.save(); ctx.beginPath(); ctx.arc(P[0], P[1], (lit ? 12.5 : 12) * s, 0, Math.PI * 2);
+  if (lit) { ctx.fillStyle = LIT.hand; ctx.fill(); ctx.lineWidth = Math.max(1.2, 2.6 * s); ctx.strokeStyle = S.colors.ink; ctx.stroke();
+    ctx.beginPath(); ctx.arc(P[0] + 2.5 * s, P[1] + 2.5 * s, 8.5 * s, .1, 1.6); ctx.lineWidth = Math.max(1, 2.4 * s); ctx.strokeStyle = LIT.handShade; ctx.stroke(); }
+  else { ctx.fillStyle = S.colors.ink; ctx.fill(); }
+  ctx.restore();
+}
+// рукав поверх нарисованной руки: pts = [плечо, локоть, кисть] (экран; плечо = null — только предплечье, для armsOver поверх стола), s — пикс. на ед.
+export function litArm(ctx, S, pts, s, o = {}) {
+  const [a, e, h] = pts; if (!e || !h) return;
+  const fl = Math.hypot(h[0] - e[0], h[1] - e[1]) || 1, ux = (h[0] - e[0]) / fl, uy = (h[1] - e[1]) / fl, rH = 12.5 * s;
+  const cuffL = Math.min(fl * .35, 7 * s), cw = [h[0] - ux * (rH * .7 + cuffL), h[1] - uy * (rH * .7 + cuffL)], c1 = [h[0] - ux * rH * .7, h[1] - uy * rH * .7];
+  const path = () => { ctx.beginPath(); if (a) { ctx.moveTo(a[0], a[1]); ctx.lineTo(e[0], e[1]); } else ctx.moveTo(e[0], e[1]); ctx.lineTo(cw[0], cw[1]); };
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.strokeStyle = LIT.rim; ctx.lineWidth = 15.5 * s; path(); ctx.stroke();                         // подсветка края рукава
+  ctx.strokeStyle = S.colors.ink; ctx.lineWidth = 12.6 * s; path(); ctx.stroke();                    // обводка тушью
+  ctx.strokeStyle = sleeveTone(S); ctx.lineWidth = 9.4 * s; path(); ctx.stroke();                    // рукав (светлый тон пиджака)
+  ctx.lineCap = 'butt'; ctx.strokeStyle = S.colors.ink; ctx.lineWidth = 14 * s; ctx.beginPath(); ctx.moveTo(cw[0] - ux * s, cw[1] - uy * s); ctx.lineTo(c1[0] + ux * s, c1[1] + uy * s); ctx.stroke();
+  ctx.strokeStyle = LIT.cuff; ctx.lineWidth = 11.2 * s; ctx.beginPath(); ctx.moveTo(cw[0], cw[1]); ctx.lineTo(c1[0], c1[1]); ctx.stroke();   // манжета рубашки
+  ctx.restore();
+  if (o.hand !== false) handDot(ctx, S, h, s, true);
+}
 // герой не оставляет за собой трансформ/состояние канваса (вид со спины сдвигал трансформ — всё, что рисовалось после, уезжало)
 export function person(ctx, v, t, T, o) { ctx.save(); try { return personRaw(ctx, v, t, T, o); } finally { ctx.restore(); } }
 // кто говорит голосом героя (words.json): sp по рисунку героя, если постановка не задала sp (sp: '' — немой). Ревью раунда 1, S5: у Даниэлы
@@ -214,7 +250,8 @@ function personRaw(ctx, v, t, T, o) {
   p.mouth = o.mouth || (o.laugh ? p.mouth : mouthOf(sp, T, restM, seed));
   if (o.eyes) p.eyes = o.eyes; if (o.brows) p.brows = o.brows;
   // кисти: цель (фигура до корпуса) -> не дальше длины руки от плеча (иначе предмет в кисти отрывался от нарисованной кисти: R4 микрофон)
-  const L = S.rig.armL * .985, req = {};
+  // ревью 1 L004 (системное): у сидящего руки длиннее (SEAT_ARM) — кисть дотягивается до стола/телефона; o.armK — свой множитель
+  const AL = S.rig.armL * (o.armK ?? (pin === 'seat' ? SEAT_ARM : 1)), L = AL * .985, req = {};
   const reach = (side, q) => { const sh = shoulder(S, side), d = Math.hypot(q[0] - sh[0], q[1] - sh[1]); return d > L ? [sh[0] + (q[0] - sh[0]) * L / d, sh[1] + (q[1] - sh[1]) * L / d] : q; };
   const hand = (side, m) => {
     const rest = restHand(S, side), sh = shoulder(S, side), sw = o.swing && o.swing[side < 0 ? 0 : 1];
@@ -224,15 +261,16 @@ function personRaw(ctx, v, t, T, o) {
     return r;
   };
   const hl = reach(-1, hand(-1, o.L)), hr = reach(1, hand(1, o.R));
-  const el = elbowIK(shoulder(S, -1), hl, S.rig.armL, -1).e, er = elbowIK(shoulder(S, 1), hr, S.rig.armL, 1).e;
-  p.arms = [o.hideArm === 'L' ? null : { to: hl, w: 11 }, o.hideArm === 'R' ? null : { to: hr, w: 11 }];
+  const el = elbowIK(shoulder(S, -1), hl, AL, -1).e, er = elbowIK(shoulder(S, 1), hr, AL, 1).e;
+  p.arms = [o.hideArm === 'L' ? null : { to: hl, w: 11, L: AL }, o.hideArm === 'R' ? null : { to: hr, w: 11, L: AL }];
+  const lit = o.lit ?? suitDark(S);   // тёмный костюм: рукав с контуром, манжета, светлая кисть (ревью 1 L004: руки Тана/Трампа тонули в пиджаке)
   const sP = q => toS(v, toPlate(S, o.at, o.fs, bodyPt(S, p, q), pin));
   const s0 = o.fs * v.k;
   if (o.before) o.before(ctx, { s: s0, seatS: toS(v, o.at), p });
   if (o.shadow && o.only !== 'front') { const F = toS(v, pin === 'feet' ? o.at : [o.at[0] + (p.facing || 1) * 140 * o.fs, o.at[1] + 300 * o.fs]), s = o.fs * v.k; contact(ctx, F[0], F[1] + 3 * s, (o.shadowW || 150) * s, 22 * s, .55, -(o.light || [-1])[0] * .3); }
   if (o.only !== 'front') fig(ctx, C, p, v, o.at, o.fs, pin, { only: 'base' });
   const HL = sP(hl), HR = sP(hr), EL = sP(el), ER = sP(er);
-  const out = { p, hl: HL, hr: HR, el: EL, er: ER, s: s0, head: sP([S.head.x || 0, S.head.y]), seatS: toS(v, o.at),
+  const out = { p, hl: HL, hr: HR, el: EL, er: ER, s: s0, head: sP([S.head.x || 0, S.head.y]), seatS: toS(v, o.at), lit, S,
     sh: [sP(shoulder(S, -1)), sP(shoulder(S, 1))], aL: Math.atan2(HL[1] - EL[1], HL[0] - EL[0]), aR: Math.atan2(HR[1] - ER[1], HR[0] - ER[0]),
     reachL: !req[-1] || Math.hypot(req[-1][0] - hl[0], req[-1][1] - hl[1]) < 2, reachR: !req[1] || Math.hypot(req[1][0] - hr[0], req[1][1] - hr[1]) < 2 };
   const PEO = (G_.__PEOPLE ||= []); if (PEO.length > 64) PEO.splice(0, 32);
@@ -244,13 +282,15 @@ function personRaw(ctx, v, t, T, o) {
   if (o.only === 'base') return out;
   if (o.under) o.under(ctx, out);
   fig(ctx, C, p, v, o.at, o.fs, pin, { only: 'front' });
+  if (lit) for (const [i, side] of [[0, 'L'], [1, 'R']]) if (o.hideArm !== side)
+    litArm(ctx, S, [out.sh[i], i ? out.er : out.el, i ? out.hr : out.hl], out.s, { hand: !(i ? o.heldR : o.heldL) && o.handset !== side });
   if (o.handset) { const side = o.handset === 'L' ? -1 : 1, P0 = toS(v, toPlate(S, o.at, o.fs, [0, 0], pin)), P1 = toS(v, toPlate(S, o.at, o.fs, [1, 0], pin)), sc = P1[0] - P0[0];
     if ((o.handsetK ?? 1) > .55) { ctx.save(); ctx.translate(P0[0], P0[1]); ctx.scale(sc, sc); const q = S.pins[pin]; ctx.translate(-q[0], -q[1]); ctx.translate(0, S.rig.hipY); ctx.rotate(p.lean || 0); ctx.translate(0, -S.rig.hipY); handsetAt(ctx, S, side, S.colors.ink); ctx.restore();
-      const hp = side < 0 ? out.hl : out.hr; ctx.fillStyle = S.colors.ink; ctx.beginPath(); ctx.arc(hp[0], hp[1], 12 * out.s, 0, Math.PI * 2); ctx.fill(); } }
+      const hp = side < 0 ? out.hl : out.hr; handDot(ctx, S, hp, out.s, lit); } }
   // предмет в кисти: рисуется в точке НАРИСОВАННОЙ кисти (после ограничения длиной руки), кисть-точка — поверх (перед предметом).
   // 4-й аргумент — угол предплечья и т.п. (act.held() поворачивает предмет вместе с предплечьем; старые heldX его не читают)
-  if (o.heldL) { o.heldL(ctx, out.hl, out.s, { a: out.aL, e: out.el, side: -1, s: out.s, reach: out.reachL }); ctx.fillStyle = S.colors.ink; ctx.beginPath(); ctx.arc(out.hl[0], out.hl[1], 12 * out.s, 0, Math.PI * 2); ctx.fill(); }
-  if (o.heldR) { o.heldR(ctx, out.hr, out.s, { a: out.aR, e: out.er, side: 1, s: out.s, reach: out.reachR }); ctx.fillStyle = S.colors.ink; ctx.beginPath(); ctx.arc(out.hr[0], out.hr[1], 12 * out.s, 0, Math.PI * 2); ctx.fill(); }
+  if (o.heldL) { o.heldL(ctx, out.hl, out.s, { a: out.aL, e: out.el, side: -1, s: out.s, reach: out.reachL }); handDot(ctx, S, out.hl, out.s, lit); }
+  if (o.heldR) { o.heldR(ctx, out.hr, out.s, { a: out.aR, e: out.er, side: 1, s: out.s, reach: out.reachR }); handDot(ctx, S, out.hr, out.s, lit); }
   if (o.after) o.after(ctx, out);
   return out;
 }

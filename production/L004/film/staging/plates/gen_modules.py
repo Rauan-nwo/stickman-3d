@@ -20,6 +20,9 @@ for n, m in meta.items():
     f = m.get('file', f'bg_{n}.png'); rel = f"./plates/{f}" if not f.startswith('..') else f.replace('../../../../', '../../../')
     notes = ' '.join(m.get('notes', []))
     pts = ', '.join(list(m.get('spots', {})) + [f"{k}(сид.)" for k in m.get('seats', {})])
+    nf = f.replace('.png', '_night.png'); has_n = rel.startswith('./') and os.path.exists(os.path.join(HERE, nf))   # ночной вариант (make_night.py): scene(…, { night: true })
+    night_imp = f"import srcNight from './plates/{nf}';   // ночной вариант (plates/make_night.py): кадр scene(…, {{ night: true }})" if has_n else ''
+    night_arg = ', { night: srcNight }' if has_n else ''
     shown = rel.replace('./', 'staging/', 1) if rel.startswith('./') else 'production/' + rel.replace('../../../', '')
     js = f"""// ГОТОВО: {m['locId']} — плейт, точки, масштаб, маски, базовые кадры (лист staging/locations_marks.jpg).
 // staging/{n}.js — {m['kind']}. Плейт: {shown}. Сгенерировано plates/gen_modules.py из plates/plates.json — правки разметки
@@ -29,8 +32,8 @@ for n, m in meta.items():
 import {{ makeLoc, onQuad, toS }} from './kit.js';
 import PL from './plates/plates.json';
 import src from '{rel}';
-
-export const L = makeLoc(src, PL['{n}']), CFG = L.CFG, views = L.views, fsAt = L.fsAt;
+{night_imp}
+export const L = makeLoc(src, PL['{n}']{night_arg}), CFG = L.CFG, views = L.views, fsAt = L.fsAt;
 export const draw = (ctx, v, t, T, o) => L.draw(ctx, v, t, T, o);
 {PLANE if m.get('quads') else ''}{EXTRA.get(n, '')}"""
     open(os.path.join(ST, f'{n}.js'), 'w', encoding='utf-8').write(js)

@@ -206,9 +206,11 @@ export function handshake(t, o) {
   return { k: h.k, to: h.to ? [h.to[0], h.to[1] + pump] : o.P, clasp: t >= o.t1 - .03 && t <= t2 + .03 ? 1 : 0 };
 }
 // сцепленные кисти (экран): рисовать ПОСЛЕ обоих героев. P — точка (экран, = person().hr левого = .hl правого), s — масштаб героя
-export function clasp(ctx, P, s, ink = INK) {
-  const r = 12 * s; ctx.save(); ctx.translate(P[0], P[1]); ctx.fillStyle = ink; ctx.beginPath(); ctx.ellipse(0, 0, r * 1.5, r * 1.02, 0, 0, TAU); ctx.fill();
-  ctx.strokeStyle = 'rgba(255,214,150,.45)'; ctx.lineWidth = 2.4 * s; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-r * .9, -r * .55); ctx.quadraticCurveTo(0, -r * 1.05, r * .9, -r * .55); ctx.stroke();   // большой палец сверху
+// lit = true — светлые кисти (тёмный костюм, chars_L2 suitDark / person().lit): заливка как у handDot, обводка и пальцы тушью (ревью 1, просьба C #231)
+export function clasp(ctx, P, s, ink = INK, lit = false) {
+  const r = 12 * s; ctx.save(); ctx.translate(P[0], P[1]); ctx.fillStyle = lit ? '#f7f4ef' : ink; ctx.beginPath(); ctx.ellipse(0, 0, r * 1.5, r * 1.02, 0, 0, TAU); ctx.fill();
+  if (lit) { ctx.lineWidth = Math.max(1.2, 2.6 * s); ctx.strokeStyle = ink; ctx.stroke(); }
+  ctx.strokeStyle = lit ? 'rgba(28,20,24,.55)' : 'rgba(255,214,150,.45)'; ctx.lineWidth = 2.4 * s; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-r * .9, -r * .55); ctx.quadraticCurveTo(0, -r * 1.05, r * .9, -r * .55); ctx.stroke();   // большой палец сверху
   ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.lineWidth = 1.6 * s; for (const dx of [-.35, .05, .45]) { ctx.beginPath(); ctx.moveTo(r * dx, r * .1); ctx.lineTo(r * (dx - .1), r * .8); ctx.stroke(); }   // пальцы
   ctx.restore();
 }

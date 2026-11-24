@@ -6,8 +6,8 @@
 import { makeLoc, onQuad, toS } from './kit.js';
 import PL from './plates/plates.json';
 import src from './plates/bg_intel_ceo.png';
-
-export const L = makeLoc(src, PL['intel_ceo']), CFG = L.CFG, views = L.views, fsAt = L.fsAt;
+import srcNight from './plates/bg_intel_ceo_night.png';   // ночной вариант (plates/make_night.py): кадр scene(…, { night: true })
+export const L = makeLoc(src, PL['intel_ceo'], { night: srcNight }), CFG = L.CFG, views = L.views, fsAt = L.fsAt;
 export const draw = (ctx, v, t, T, o) => L.draw(ctx, v, t, T, o);
 
 // надпись/картинка на плоскости плейта (quads из plates.json): draw(x, w, h) в координатах плоскости w×h (ширина/высота — по сторонам четырёхугольника)

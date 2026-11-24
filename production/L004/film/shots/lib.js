@@ -6,7 +6,7 @@
 import { clamp, lerp, E } from 'engine';
 import { W, H, toS, plate, camView, lerpView, glowSpot, soft, setPerson } from '../staging/kit.js';
 import { polyMask, masked } from '../staging/common.js';
-import { person } from '../chars_L2.js';
+import { person, litArm, handDot } from '../chars_L2.js';
 import * as CH from '../chars_L4.js';
 import * as A from '../act.js';
 import { shake, whipU, hash01 } from './common.js';
@@ -38,9 +38,11 @@ export const drift = (V, x, dx = 0, dy = 0, dk = 0, zk = .55) => { const u = E.i
 // предплечья (локоть -> кисть), предмет в кисти и кисти поверх стола тем же рисунком, что person(). o = { L: false | R: false — не рисовать, heldL, heldR }
 export function armsOver(ctx, r, o = {}) { if (!r) return; const s = r.s;
   for (const [e, h, a, held, side, on] of [[r.el, r.hl, r.aL, o.heldL, -1, o.L !== false], [r.er, r.hr, r.aR, o.heldR, 1, o.R !== false]]) { if (!on || !e || !h) continue;
-    ctx.save(); ctx.strokeStyle = o.ink || INK; ctx.lineCap = 'round'; ctx.lineWidth = 11 * s; ctx.beginPath(); ctx.moveTo(e[0], e[1]); ctx.lineTo(h[0], h[1]); ctx.stroke(); ctx.restore();
+    const lit = r.lit && o.lit !== false && !o.ink;   // тёмный костюм (chars_L2 suitDark): предплечье рукавом с контуром, манжета, светлая кисть
+    if (lit) litArm(ctx, r.S, [null, e, h], s, { hand: false });
+    else { ctx.save(); ctx.strokeStyle = o.ink || INK; ctx.lineCap = 'round'; ctx.lineWidth = 11 * s; ctx.beginPath(); ctx.moveTo(e[0], e[1]); ctx.lineTo(h[0], h[1]); ctx.stroke(); ctx.restore(); }
     if (held) held(ctx, h, s, { a, e, side, s, reach: true });
-    ctx.fillStyle = o.ink || INK; ctx.beginPath(); ctx.arc(h[0], h[1], 12 * s, 0, Math.PI * 2); ctx.fill(); } }
+    if (lit) handDot(ctx, r.S, h, s, true); else { ctx.fillStyle = o.ink || INK; ctx.beginPath(); ctx.arc(h[0], h[1], 12 * s, 0, Math.PI * 2); ctx.fill(); } } }
 
 // ---------- точки фигуры (плейт): ступни P, масштаб fs (рост 860 ед., голова 712) ----------
 export const at = (P, dx = 0, dy = 0) => [P[0] + dx, P[1] + dy];
@@ -110,28 +112,58 @@ function stampBuf(w, text, a, col) { const key = [Math.round(w), text, a.toFixed
   txt(x, text, 0, h * .04, h * .52, col, { max: w * .86, ls: Math.round(w * .008) });
   x.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 26; i++) { x.globalAlpha = .25 + .4 * hash01(i * 3.1); x.beginPath(); x.arc((hash01(i) - .5) * w, (hash01(i + 40) - .5) * h, w * (.004 + .01 * hash01(i + 9)), 0, 7); x.fill(); }
   const r = { cv, R }; if (STAMP_BUF.size > 64) STAMP_BUF.delete(STAMP_BUF.keys().next().value); STAMP_BUF.set(key, r); return r; }
-export function stampMark(ctx, P, w, text, k, a = -.12, col = RED) { if (k <= 0 || w < 2) return; const sc = lerp(1.8, 1, E.inCubic(clamp(k))), b = stampBuf(w, text, a, col);
-  ctx.save(); ctx.translate(P[0], P[1]); ctx.scale(sc, sc); ctx.globalAlpha *= clamp(k * 3) * .94; ctx.drawImage(b.cv, -b.R, -b.R); ctx.restore(); }
-export const noThanks = (ctx, P, w, k, a = -.12) => stampMark(ctx, P, w, 'NO, THANKS', k, a);
-// штамп-печать в кисти (ручка вверх, резина вниз к поверхности): для person({ heldR: stampTool() }) — рабочий конец под кистью (A.press tip [0, 38])
-export const stampTool = (o = {}) => A.held((x) => { x.lineJoin = 'round'; const g = x.createLinearGradient(-12, 0, 12, 0); g.addColorStop(0, '#9a6a3a'); g.addColorStop(1, '#5a3a1e');
-  x.beginPath(); x.ellipse(0, -6, 13, 11, 0, 0, Math.PI * 2); x.fillStyle = g; x.fill(); x.lineWidth = 2.2; x.strokeStyle = INK; x.stroke();          // набалдашник в кисти
-  x.fillStyle = '#4a3020'; x.fillRect(-4, 2, 8, 20); x.strokeRect(-4, 2, 8, 20);                                                                      // шейка
-  x.beginPath(); x.roundRect(-24, 22, 48, 10, 2); x.fillStyle = '#2a2a30'; x.fill(); x.stroke(); x.fillStyle = RED; x.fillRect(-22, 32, 44, 4); },    // колодка + красная резина
-{ abs: 0, id: o.id || 'stamp' });
+// o.pad: true — светлая подложка-рамка под оттиском (читается поверх пёстрого: иконки, мел, ярлыки); o.padCol — цвет подложки.
+export function stampMark(ctx, P, w, text, k, a = -.12, col = RED, o = {}) { if (k <= 0 || w < 2) return; const sc = lerp(1.8, 1, E.inCubic(clamp(k))), b = stampBuf(w, text, a, col);
+  ctx.save(); ctx.translate(P[0], P[1]); ctx.scale(sc, sc); ctx.globalAlpha *= clamp(k * 3) * .94;
+  if (o.pad) { const h = w * .32, m = w * .06; ctx.save(); ctx.rotate(a); ctx.fillStyle = o.padCol || 'rgba(246,240,226,.9)'; ctx.beginPath(); ctx.roundRect(-w / 2 - m, -h / 2 - m, w + 2 * m, h + 2 * m, h * .16); ctx.fill(); ctx.restore(); }
+  ctx.drawImage(b.cv, -b.R, -b.R); ctx.restore(); }
+export const noThanks = (ctx, P, w, k, a = -.12, o = {}) => stampMark(ctx, P, w, 'NO, THANKS', k, a, RED, o);
+// ---------- печать «NO, THANKS» (ревью 1, S3/S4): оттиск = подушка печати ----------
+// Подушка печати — pad ед. фигуры (по умолч. STAMP_PAD); оттиск этой печатью шириной pad·s пикс. (s — пикс. на ед. у кисти: person out.s, вставка k).
+// Раньше оттиск был в 2–3 раза шире резины. Герой с печатью в кадре: heldR: stampTool({ pad }), после удара noThanks(c, P, stampW(r.s, pad), 1, a).
+export const STAMP_PAD = 70, STAMP_TIP = 38;
+export const stampW = (s, pad = STAMP_PAD) => pad * s;
+// штамп-печать в кисти (ручка вверх, резина вниз к поверхности): для person({ heldR: stampTool() }) — рабочий конец под кистью (A.press tip [0, 38]);
+//   o.pad — ширина подушки (ед.), o.a — наклон колодки (= наклон оттиска)
+export const stampTool = (o = {}) => { const pw = o.pad ?? STAMP_PAD, hw = pw / 2 + 2;
+  return A.held((x) => { x.lineJoin = 'round'; const g = x.createLinearGradient(-12, 0, 12, 0); g.addColorStop(0, '#9a6a3a'); g.addColorStop(1, '#5a3a1e');
+    x.beginPath(); x.ellipse(0, -6, 13, 11, 0, 0, Math.PI * 2); x.fillStyle = g; x.fill(); x.lineWidth = 2.2; x.strokeStyle = INK; x.stroke();          // набалдашник в кисти
+    x.fillStyle = '#4a3020'; x.fillRect(-4, 2, 8, 14); x.strokeRect(-4, 2, 8, 14);                                                                      // шейка
+    x.beginPath(); x.moveTo(-7, 16); x.lineTo(7, 16); x.lineTo(hw * .55, 22); x.lineTo(-hw * .55, 22); x.closePath(); x.fillStyle = '#3a2a1c'; x.fill(); x.stroke();   // основание
+    x.beginPath(); x.roundRect(-hw, 22, hw * 2, 11, 2); x.fillStyle = '#2a2a30'; x.fill(); x.stroke();                                              // колодка во всю подушку
+    x.fillStyle = '#8a8a94'; x.fillRect(-hw + 3, 24, hw * 2 - 6, 2);
+    x.fillStyle = RED; x.fillRect(-pw / 2, 33, pw, 4); x.strokeStyle = 'rgba(0,0,0,.5)'; x.lineWidth = 1; x.strokeRect(-pw / 2, 33, pw, 4); },     // красная резина (= ширина оттиска)
+  { abs: o.a ?? 0, id: o.id || 'stamp' }); };
 // УДАР ШТАМПА во вставке/крупно (рука героя от края кадра — act.insertArm с рукавом его пиджака, печать stampTool в кисти, A.press):
 // o = { C — чья рука (otellini, swan …), at — точка оттиска (ЭКРАН), t0 — касание (слово), k — пикселей экрана на ед. фигуры (2–4),
-//       side 1 — рука справа-сверху, -1 — слева-сверху, text ('NO, THANKS'), w — ширина оттиска (экран), a — наклон оттиска, from/to — откуда/куда (экран) }
-// Оттиск появляется в момент касания (печать оставляет его, а не «прилетает»); рисовать ПОСЛЕ листа/предмета, на котором штамп.
+//       side 1 — рука справа-сверху, -1 — слева-сверху, text ('NO, THANKS'), w — желаемая ширина оттиска (экран), a — наклон оттиска,
+//       from — направление, откуда приходит рука (экран; точка задаёт только направление), pad — подложка под оттиском (true), come/hold/away,
+//       inFrame — печать с первого кадра над оттиском (слово в начале плана) }
+// Ревью 1 (S3/S4): печать соразмерна оттиску (подушка = w / k, в пределах 56–140 ед.; оттиск не уже 80 px), рука приходит ИЗ-ЗА КАДРА и после удара
+//   уходит за кадр (до и после удара печати в кадре нет); рука — рукав с манжетой от плеча за краем; плечо едет вместе с кистью
+//   (рука не переламывается: локоть всё время на одной стороне, без скачка горизонталь→вертикаль).
 export function stampStrike(ctx, t, o) {
-  const k = o.k || 2.4, P = o.at, sd = o.side ?? 1, L = 228 * k, sh = o.sh || [P[0] + sd * .5 * L, P[1] - .78 * L];
-  const from = o.from || [P[0] + sd * .3 * L, P[1] - .42 * L], to = o.to || from;
-  const pr = A.press(t, { t0: o.t0, at: P, fs: k, lift: 70 * k, from, to, come: o.come ?? .35, hold: o.hold ?? .12, away: o.away ?? .3 });
-  if (pr.mark) stampMark(ctx, P, o.w || 150 * k, o.text || 'NO, THANKS', 1, o.a ?? -.12, o.col || RED);
-  if (pr.press > 0) { ctx.save(); ctx.strokeStyle = `rgba(255,255,255,${.5 * pr.press})`; ctx.lineWidth = 3; for (let i = 0; i < 6; i++) { const a = -Math.PI * (.1 + .16 * i), r0 = 60 * k, r1 = 90 * k;
-    ctx.beginPath(); ctx.moveTo(P[0] + Math.cos(a) * r0, P[1] + Math.sin(a) * r0 * .5); ctx.lineTo(P[0] + Math.cos(a) * r1, P[1] + Math.sin(a) * r1 * .5); ctx.stroke(); } ctx.restore(); }   // штрихи удара
-  const hp = pr.to ? pr.to : from;
-  return A.insertArm(ctx, { C: o.C, sh, hand: hp, k, held: stampTool(), grip: 'fist', side: -sd });
+  const k = o.k || 2.4, P = o.at, sd = o.side ?? 1, L = 228 * k, ang = o.a ?? -.12;
+  const pad = clamp(Math.max(80, o.w || STAMP_PAD * k) / k, 56, 140), w = pad * k;
+  let u = o.from ? [o.from[0] - P[0], o.from[1] - P[1]] : [sd * .55, -1]; { const l = Math.hypot(u[0], u[1]) || 1; u = [u[0] / l, u[1] / l]; if (u[1] > -.35) { u = [u[0], -.35]; const l2 = Math.hypot(u[0], u[1]); u = [u[0] / l2, u[1] / l2]; } }
+  // за кадр: кисть + печать целиком за краем (запас — половина колодки и рукоять)
+  const m = w * .6 + 60 * k, exitAt = (Q) => { let s = 1e9; if (u[0] > 1e-3) s = Math.min(s, (W + m - Q[0]) / u[0]); if (u[0] < -1e-3) s = Math.min(s, (Q[0] + m) / -u[0]); if (u[1] < -1e-3) s = Math.min(s, (Q[1] + m) / -u[1]); return Math.max(0, s); };
+  const lift = 70 * k, up = [P[0], P[1] - lift], far = (Q) => { const s = exitAt(Q); return [Q[0] + u[0] * s, Q[1] + u[1] * s]; };
+  // подход не раньше начала плана (t — время плана): слово рано — печать влетает быстрее, но с первого кадра её в кадре нет
+  // o.inFrame — слово в самом начале плана: печать с первого кадра уже над оттиском (без влёта из-за кадра; просьба C #309)
+  const ap = o.inFrame ? Math.max(.06, o.t0) : Math.min((o.come ?? .35) + .12, Math.max(.1, o.t0 - 1 / 30)), dn = Math.min(.12, ap * .4), hold = o.hold ?? .12, away = o.away ?? .3, tip = STAMP_TIP * k;
+  const K = q => [q[0], q[1] - tip], F = far(up), t0 = o.t0;
+  const h = A.hand(t, [[t0 - ap, K(o.inFrame ? up : F)], [t0 - dn, K(up)], [t0, K(P)], [t0 + hold, K(P)], [t0 + hold + .14, K(up)], [t0 + hold + .14 + away, K(F)]]);
+  const pr = { to: h.to, mark: t >= t0, press: t >= t0 && t < t0 + hold ? Math.sin(Math.PI * (t - t0) / hold) : 0 };
+  if (pr.mark) stampMark(ctx, P, w, o.text || 'NO, THANKS', 1, ang, o.col || RED, { pad: o.pad });
+  if (pr.press > 0) { ctx.save(); ctx.strokeStyle = `rgba(255,255,255,${.5 * pr.press})`; ctx.lineWidth = 3; for (let i = 0; i < 6; i++) { const aa = -Math.PI * (.1 + .16 * i), r0 = w * .45, r1 = w * .65;
+    ctx.beginPath(); ctx.moveTo(P[0] + Math.cos(aa) * r0, P[1] + Math.sin(aa) * r0 * .5); ctx.lineTo(P[0] + Math.cos(aa) * r1, P[1] + Math.sin(aa) * r1 * .5); ctx.stroke(); } ctx.restore(); }   // штрихи удара
+  const hp = pr.to || K(F);
+  // кисть за кадром целиком — руку не рисуем (QA: ушла законно)
+  const off = hp[0] < -m * .5 || hp[0] > W + m * .5 || hp[1] < -m * .5;
+  if (off) { A.track(ctx, 'stamp', hp, 'gone'); return null; }
+  const sh = [hp[0] + u[0] * .93 * L, hp[1] + u[1] * .93 * L];   // плечо по направлению прихода: рука одной формы весь путь
+  return A.insertArm(ctx, { C: o.C, sh, hand: hp, k, held: stampTool({ pad, a: ang }), grip: 'fist', side: -sd });
 }
 // телефонная трубка в кисти (у уха): для person({ L|R: { k: 1, to: ухо }, heldL|R: handsetHeld() }). Встроенный person({ handset })
 // у СИДЯЩЕГО (pin 'seat') рисует трубку у пояса — не использовать его с сиденьем. ear: точка уха = голова ± 120·fs по x, +20·fs по y.

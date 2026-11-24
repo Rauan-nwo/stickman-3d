@@ -41,14 +41,30 @@ const isSide = VW => !!VW && VW.view === 'side';
 const eyesOf = (S, VW, p, dy = 2) => { const comp = VW ? (VW.view === 'side' ? .6 : .86) : 1, o = offOf(VW, p), ecx = (S.face.eyes[0].x + S.face.eyes[1].x) / 2; return S.face.eyes.map(e => [(e.x - ecx) * comp + ecx + o, e.y + dy]); };
 
 // ---------- очки ----------
+// Ревью 1 (#149, #151, #174): в профиль глаза сближаются (comp .6, ~55 ед.), а линзы оставались шириной 72–76 — обе линзы сливались в одну
+//   («оIо»). lensFit: в 3/4 и профиль ширина линзы — под расстояние между глазами, дальняя (у края головы) уже — ракурс; в профиль дужка
+//   от ближней линзы назад к уху. Анфас — как было.
+const lensFit = (E, VW, w) => {
+  if (!VW || (VW.view !== 'side' && VW.view !== 'threeQuarter')) return [w, w];
+  const gap = Math.abs(E[1][0] - E[0][0]), fit = Math.min(w, gap * (VW.view === 'side' ? .88 : .96)), far = (VW.facing ?? 1) > 0 ? 1 : 0;
+  return E.map((_, i) => (VW.view === 'side' && i === far ? fit * .74 : fit));
+};
+const temple = (x, E, VW, W2, col, lw) => { if (!isSide(VW)) return; const f = VW.facing ?? 1, near = f > 0 ? 0 : 1, [ex, ey] = E[near];
+  path(x, [[ex - f * W2[near] / 2, ey - 4], [ex - f * (W2[near] / 2 + 60), ey - 10, ex - f * (W2[near] / 2 + 92), ey + 2]], lw, col); };
+const bridge = (x, E, W2, lw, col, dy = -4, lift = 12) => { if (E[1][0] - W2[1] / 2 - (E[0][0] + W2[0] / 2) < 2) return;
+  path(x, [[E[0][0] + W2[0] / 2, E[0][1] + dy], [(E[0][0] + E[1][0]) / 2, E[0][1] + dy - lift * .67, E[1][0] - W2[1] / 2, E[1][1] + dy]], lw, col); };
 // тонкая металлическая оправа: round — круглые (Свон), иначе прямоугольные без оправы (Тан); col — цвет металла
-const wire = (round, col = 'rgba(40,40,50,.8)', lw = 2.6) => (x, S, VW, p) => { if (isBack(VW)) return; const E = eyesOf(S, VW, p), R = round ? 30 : 36;
-  for (const [ex, ey] of E) { x.beginPath(); if (round) x.arc(ex, ey, 30, 0, TAU); else x.roundRect(ex - 36, ey - 19, 72, 38, 10); x.fillStyle = 'rgba(190,215,235,.14)'; x.fill(); x.lineWidth = lw; x.strokeStyle = col; x.stroke(); path(x, [[ex - 16, ey - 6], [ex - 6, ey - 13]], 3, 'rgba(255,255,255,.45)'); }
-  path(x, [[E[0][0] + R, E[0][1] - 4], [(E[0][0] + E[1][0]) / 2, E[0][1] - 12, E[1][0] - R, E[1][1] - 4]], lw + .8, col); };
+const wire = (round, col = 'rgba(40,40,50,.8)', lw = 2.6) => (x, S, VW, p) => { if (isBack(VW)) return; const E = eyesOf(S, VW, p), W2 = lensFit(E, VW, round ? 60 : 72);
+  E.forEach(([ex, ey], i) => { const hw = W2[i] / 2; x.beginPath(); if (round) x.ellipse(ex, ey, hw, 30, 0, 0, TAU); else x.roundRect(ex - hw, ey - 19, hw * 2, 38, Math.min(10, hw * .4)); x.fillStyle = 'rgba(190,215,235,.14)'; x.fill(); x.lineWidth = lw; x.strokeStyle = col; x.stroke(); path(x, [[ex - hw * .44, ey - 6], [ex - hw * .17, ey - 14]], 3, 'rgba(255,255,255,.55)'); });
+  bridge(x, E, W2, lw + .8, col); temple(x, E, VW, W2, col, lw); };
 // толстая чёрная оправа (инженер Intel): квадратные линзы, жирный контур
-function thickGlasses(x, S, VW, p) { if (isBack(VW)) return; const ink = S.colors.ink, E = eyesOf(S, VW, p, 4);
-  for (const [ex, ey] of E) { x.beginPath(); x.roundRect(ex - 38, ey - 27, 76, 50, 6); x.fillStyle = 'rgba(175,205,225,.16)'; x.fill(); x.lineWidth = 10; x.strokeStyle = '#0c0c10'; x.stroke(); path(x, [[ex - 22, ey - 10], [ex - 10, ey - 18]], 3.5, 'rgba(255,255,255,.4)'); }
-  path(x, [[E[0][0] + 38, E[0][1] - 8], [E[1][0] - 38, E[1][1] - 8]], 8, ink); }
+function thickGlasses(x, S, VW, p) { if (isBack(VW)) return; const ink = S.colors.ink, E = eyesOf(S, VW, p, 4), W2 = lensFit(E, VW, 76);
+  E.forEach(([ex, ey], i) => { const hw = W2[i] / 2; x.beginPath(); x.roundRect(ex - hw, ey - 27, hw * 2, 50, 6); x.fillStyle = 'rgba(175,205,225,.16)'; x.fill(); x.lineWidth = isSide(VW) ? 8 : 10; x.strokeStyle = '#0c0c10'; x.stroke(); path(x, [[ex - hw * .58, ey - 10], [ex - hw * .26, ey - 18]], 3.5, 'rgba(255,255,255,.5)'); });
+  bridge(x, E, W2, 8, ink, -8, 0); temple(x, E, VW, W2, '#0c0c10', 7); }
+// Кук (chars_L3 rimless(false)) — те же линзы без оправы, но по глазам в профиль; Джобс 2011 (rimless(true)) — так же
+const rimlessFit = round => (x, S, VW, p) => { if (isBack(VW)) return; const E = eyesOf(S, VW, p), W2 = lensFit(E, VW, round ? 62 : 72), col = 'rgba(40,40,50,.75)';
+  E.forEach(([ex, ey], i) => { const hw = W2[i] / 2; x.beginPath(); if (round) x.ellipse(ex, ey, hw, 31, 0, 0, TAU); else x.roundRect(ex - hw, ey - 20, hw * 2, 40, Math.min(12, hw * .45)); x.fillStyle = 'rgba(190,215,235,.14)'; x.fill(); x.lineWidth = 2.6; x.strokeStyle = col; x.stroke(); path(x, [[ex - hw * .44, ey - 6], [ex - hw * .17, ey - 14]], 3, 'rgba(255,255,255,.55)'); });
+  bridge(x, E, W2, 3.5, 'rgba(40,40,50,.85)'); temple(x, E, VW, W2, col, 2.6); };
 // мешки под глазами (усталость): две мягкие дуги под линзами
 function eyeBags(x, S, VW, p) { if (isBack(VW)) return; for (const [ex, ey] of eyesOf(S, VW, p, 30)) path(x, [[ex - 20, ey], [ex, ey + 8, ex + 20, ey]], 4, 'rgba(90,60,70,.45)'); }
 
@@ -102,6 +118,7 @@ HATS.L4_tan = H({ style: 'part', light: '#4a4650', mid: '#18161c', dark: '#04030
 HATS.L4_intelExec = (x, Hd, S, VW, p) => perm(x, S, VW, p);
 HATS.L4_tsmcEng = (x, Hd, S, VW, p) => cleanHood(x, S, VW, p);
 HATS.L4_intelEng = H({ style: 'messy', light: '#5a4636', mid: '#2e2018', dark: '#100a06', gloss: .2 }, both(thickGlasses, eyeBags));
+HATS.L3_cook = H({ style: 'buzz', light: '#f4f4f6', mid: '#d4d4d8', dark: '#9a9aa0', gloss: .3 }, rimlessFit(false));   // ревью 1 #151: Кук (chars_L3) — линзы по глазам в профиль
 // вид со спины: затылок — короткие рыжие волосы до шеи под шапкой (иначе виден голый затылок с пятнами бороды)
 const gingerBack = (x, S) => poly(x, [[-136, 92], [-162, -112, -80, -168], [0, -190, 80, -168], [162, -112, 136, 92], [0, 140, -136, 92]], lgrad(x, -130, -170, 120, 60, [[0, '#c86a3a'], [.5, '#a8522a'], [1, '#5e2a10']]), S.colors.ink, S.lw);
 HATS.L4_appleEng = (x, Hd, S, VW, p) => { if (isBack(VW)) gingerBack(x, S); beanie(x, S, VW, p); beard(x, S, VW, p); };
