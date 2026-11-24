@@ -5,9 +5,11 @@
 import { clamp, lerp, E, NOIR_FONT } from 'engine';
 import { W, H, toS, camView, lerpView, glowSpot, contact, setPerson } from '../staging/kit.js';
 import { person } from '../chars_L2.js';
+import * as CL2 from '../chars_L2.js';
 import * as A from '../act.js';
 import { shake } from './common.js';
 import * as ERN from '../staging/earnings_call.js';
+import { mouth as mouthOf } from '../words.js';
 
 setPerson(person);
 export const INK = '#141014', LABEL = NOIR_FONT.label, TYPE = NOIR_FONT.type;
@@ -91,10 +93,15 @@ export function cake(c, P, w, o = {}) { const h = w * .42, e = w * .16; c.save()
   c.fillStyle = '#3a6ac8'; c.fillRect(-w / 2, -h * .45, w, h * .12); c.strokeRect(-w / 2, -h * .45, w, h * .12);
   c.fillStyle = '#fbf6ea'; c.beginPath(); c.ellipse(0, -h, w / 2, e, 0, 0, 7); c.fill(); c.stroke();                                          // верх
   for (let i = 0; i < 9; i++) { const a = Math.PI * (i / 8), x = Math.cos(a) * w * .48, y = -h + Math.sin(a) * e * .95; c.fillStyle = '#fbf6ea'; c.beginPath(); c.arc(x, y + 6, w * .03, 0, Math.PI); c.fill(); }
-  txt(c, 'INTEL', 0, -h * .72, h * .26, { col: '#1f62c8', ls: .1 });
-  const cut = o.cut || 0; if (cut > 0) {                                                                                                    // вырез клином спереди-справа
-    c.fillStyle = '#7a4a2a'; c.beginPath(); c.moveTo(0, -h); c.lineTo(w * .3, -h + e * .78); c.lineTo(w * .3, e * .78); c.lineTo(0, 0); c.closePath(); c.fill(); c.stroke();
-    c.fillStyle = '#d8c09a'; c.fillRect(0, -h * .62, w * .3, h * .06); }
+  const cut = o.cut || 0;
+  txt(c, 'INTEL', cut > 0 ? -w * .2 : 0, -h * .72, h * .26, { col: '#1f62c8', ls: .1 });
+  if (cut > 0) {   // ревью 1: вырез клином спереди-справа — видно срез бисквита (светлый, со слоем крема), а не тёмная плитка поперёк торта
+    const fx = w * .22, fy = e * .78;
+    c.save(); c.beginPath(); c.rect(fx, 0, w * .32, e * 1.3); c.clip(); c.fillStyle = '#e8e0cc'; c.beginPath(); c.ellipse(0, 0, w * .62, e * 1.2, 0, 0, 7); c.fill(); c.restore();    // блюдо в вырезе
+    const face = () => { c.beginPath(); c.moveTo(0, -h); c.lineTo(w / 2 + 1, -h); c.lineTo(w / 2 + 1, 0); c.lineTo(fx, 0); c.lineTo(fx, -h + fy); c.closePath(); };   // дальний срез (ось -> правый край), виден в вырезе
+    face(); c.fillStyle = '#e2c68c'; c.fill(); c.save(); face(); c.clip(); c.fillStyle = '#2f5aa8'; c.fillRect(0, -h * .45, w / 2 + 2, h * .12); c.fillStyle = 'rgba(0,0,0,.12)'; c.fillRect(fx, -h, w, h); c.restore();
+    face(); c.stroke(); c.beginPath(); c.moveTo(fx, -h + fy); c.lineTo(fx, fy); c.stroke();
+    c.strokeStyle = '#fbf6ea'; c.lineWidth = Math.max(3, h * .05); c.beginPath(); c.moveTo(0, -h); c.lineTo(w / 2, -h); c.moveTo(0, -h); c.lineTo(fx, -h + fy); c.stroke(); }
   c.restore();
   const bw = o.bow ?? 1; if (bw > 0) bow(c, [P[0] + (o.bowDx || 0), P[1] - h - e * .2 + (o.bowDy || 0)], w * .5, 1, { a: o.bowA || 0 });
   return { top: [P[0], P[1] - h], sliceAt: [P[0] + w * .15, P[1] - h * .5], h, e }; }
@@ -129,9 +136,9 @@ export const checkDraw = (amount = '$5,000,000,000', from = 'NVIDIA CORP.', to =
   txt(q, 'FIVE BILLION DOLLARS', w * .05, h * .82, h * .09, { align: 'left', col: '#2a4a2a', font: TYPE, max: w * .5 });
   q.strokeStyle = INK; q.lineWidth = 2; q.beginPath(); q.moveTo(w * .6, h * .87); q.lineTo(w * .95, h * .87); q.stroke(); q.beginPath(); q.moveTo(w * .62, h * .84); q.bezierCurveTo(w * .68, h * .74, w * .72, h * .92, w * .78, h * .8); q.bezierCurveTo(w * .82, h * .74, w * .86, h * .88, w * .9, h * .82); q.stroke(); };
 // счёт «THE BILL» (лист): lines — строки
-export const billSheet = (lines, o = {}) => (q, w, h) => { q.fillStyle = '#f6f2e6'; q.fillRect(0, 0, w, h); q.fillStyle = '#b0202a'; q.fillRect(0, 0, w, h * .12);
-  txt(q, o.head || 'THE BILL', w / 2, h * .065, h * .07, { col: '#fff', ls: .1 }); q.strokeStyle = 'rgba(0,0,0,.25)'; q.lineWidth = 2;
-  lines.forEach((l, i) => { const y = h * (.2 + i * .12); if (y > h * .9) return; txt(q, l, w * .08, y, h * .055, { align: 'left', col: INK, font: TYPE, w: 700, max: w * .6 }); txt(q, '$$$', w * .92, y, h * .055, { align: 'right', col: '#b0202a', font: TYPE }); q.beginPath(); q.moveTo(w * .08, y + h * .04); q.lineTo(w * .92, y + h * .04); q.stroke(); });
+export const billSheet = (lines, o = {}) => (q, w, h) => { q.fillStyle = '#f6f2e6'; q.fillRect(0, 0, w, h); q.fillStyle = '#b0202a'; q.fillRect(0, 0, w, h * .16);
+  txt(q, o.head || 'THE BILL', w / 2, h * .085, h * .11, { col: '#fff', ls: .08, max: w * .92 }); q.strokeStyle = 'rgba(0,0,0,.25)'; q.lineWidth = 2;   // ревью 1: шапка крупнее (#314)
+  lines.forEach((l, i) => { const y = h * (.27 + i * .12); if (y > h * .9) return; txt(q, l, w * .08, y, h * .055, { align: 'left', col: INK, font: TYPE, w: 700, max: w * .6 }); txt(q, '$$$', w * .92, y, h * .055, { align: 'right', col: '#b0202a', font: TYPE }); q.beginPath(); q.moveTo(w * .08, y + h * .04); q.lineTo(w * .92, y + h * .04); q.stroke(); });
   if (o.total) txt(q, o.total, w * .92, h * .94, h * .07, { align: 'right', col: '#b0202a' }); };
 
 // ---------- папка: P — центр, w×h; label; col ----------
@@ -146,7 +153,7 @@ export function folder(c, P, w, h, text, o = {}) { c.save(); c.translate(P[0], P
 
 // ---------- калькулятор: P — центр, w; disp — строка табло; glow — подсветка табло ----------
 export function calc(c, P, w, disp, o = {}) { const h = w * 1.4; c.save(); c.translate(P[0], P[1]); c.rotate(o.a || 0); c.fillStyle = '#2a2a30'; c.strokeStyle = INK; c.lineWidth = Math.max(2, w * .03); rr(c, -w / 2, -h / 2, w, h, w * .08); c.fill(); c.stroke();
-  c.fillStyle = '#9ab89a'; c.fillRect(-w * .42, -h * .42, w * .84, h * .2); txt(c, disp, w * .38, -h * .32, h * .11, { col: o.dcol || '#1a2a1a', align: 'right', font: "'Courier New', monospace", max: w * .78 });
+  c.fillStyle = '#9ab89a'; c.fillRect(-w * .42, -h * .42, w * .84, h * .2); txt(c, disp, w * .38, -h * .32, h * .14, { col: o.dcol || '#1a2a1a', align: 'right', font: "'Courier New', monospace", max: w * .78 });
   for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { c.fillStyle = j === 3 ? '#c86a2a' : '#5a5a62'; rr(c, -w * .4 + i * w * .21, -h * .14 + j * h * .15, w * .17, h * .11, w * .03); c.fill(); }
   c.restore(); }
 
@@ -164,11 +171,11 @@ export function phoneAt(c, P, w, screen, o = {}) { const h = w * 2; c.save(); c.
   if (o.glow) glowSpot(c, 0, 0, w * 1.4, '150,190,255', .25 * o.glow); c.restore(); }
 
 // ---------- маячок (оранжевый проблесковый): P — центр колпака, r; t — время ----------
-export function beacon(c, P, r, t, ph = 0) { const a = (t * 5.5 + ph) % (Math.PI * 2), on = .55 + .45 * Math.max(0, Math.cos(a));
-  glowSpot(c, P[0], P[1], r * 9, '255,150,40', .55 * on);
-  c.save(); c.globalCompositeOperation = 'screen'; c.translate(P[0], P[1]); const sx = Math.cos(a); c.fillStyle = `rgba(255,170,60,${(.28 * Math.max(0, Math.sin(a) * .5 + .5)).toFixed(3)})`;
+export function beacon(c, P, r, t, ph = 0, rgb = '255,150,40') { const a = (t * 5.5 + ph) % (Math.PI * 2), on = .55 + .45 * Math.max(0, Math.cos(a)), [R0, G0, B0] = rgb.split(',').map(Number);
+  glowSpot(c, P[0], P[1], r * 9, rgb, .55 * on);
+  c.save(); c.globalCompositeOperation = 'screen'; c.translate(P[0], P[1]); const sx = Math.cos(a); c.fillStyle = `rgba(${rgb},${(.28 * Math.max(0, Math.sin(a) * .5 + .5)).toFixed(3)})`;
   c.beginPath(); c.moveTo(0, 0); c.lineTo(sx * r * 30, -r * 3); c.lineTo(sx * r * 30, r * 3); c.closePath(); c.fill(); c.restore();
-  c.save(); c.fillStyle = `rgb(255,${Math.round(140 + 80 * on)},60)`; c.beginPath(); c.arc(P[0], P[1], r, Math.PI, 0); c.lineTo(P[0] + r, P[1] + r * .4); c.lineTo(P[0] - r, P[1] + r * .4); c.closePath(); c.fill(); c.strokeStyle = INK; c.lineWidth = 2; c.stroke(); c.restore(); }
+  c.save(); c.fillStyle = `rgb(${Math.min(255, R0 + 40 * on) | 0},${Math.min(255, G0 + 60 * on) | 0},${Math.min(255, B0 + 40 * on) | 0})`; c.beginPath(); c.arc(P[0], P[1], r, Math.PI, 0); c.lineTo(P[0] + r, P[1] + r * .4); c.lineTo(P[0] - r, P[1] + r * .4); c.closePath(); c.fill(); c.strokeStyle = INK; c.lineWidth = 2; c.stroke(); c.restore(); }
 
 // ---------- луч прожектора: всё вокруг темнеет, конус сверху на P (экран), r — радиус пятна; k 0..1 ----------
 export function beam(c, P, r, k = 1, o = {}) { if (k <= 0) return; const dark = (o.dark ?? .78) * k;
@@ -214,4 +221,67 @@ export function slide(ctx, v, draw, o = {}) { A.quad(ctx, v, ERN.L.quad('screen'
 // столбик: x — центр, base — низ, w, h — высота, col, label
 export function bar(q, x, base, w, h, col, lab, o = {}) { q.fillStyle = col; q.fillRect(x - w / 2, base - h, w, h); q.strokeStyle = 'rgba(255,255,255,.35)'; q.lineWidth = 2; q.strokeRect(x - w / 2, base - h, w, h);
   if (lab) txt(q, lab, x, base + 18, o.size || 20, { col: '#e8eef8', max: w * 1.6 }); }
+// ================= ревью 1 (REVIEW_1_ch7-10.md): обходы у себя, пока общие файлы не поправлены =================
+// КИСТИ НА ТЁМНОМ КОСТЮМЕ: светлая манжета у запястья + тёплая подсветка кромки кисти (руки тушью тонули в графите/синем: #220, #226, #228, #231…).
+// r — результат person() (res[i] сцены или out в after); o = { only: 'L'|'R', forearm — предплечье поверх (за столом, после маски), heldL/heldR — предмет
+// (перерисовать поверх маски), cuff — цвет манжеты, rim — подсветка 0..1 }
+// Если ведущий включил системную подсветку рук (chars_L2: person() -> r.lit — рукав с контуром, манжета, светлая кисть), берём её рисунок
+//   (CL2.litArm / CL2.handDot) и своих манжет/кромки не добавляем.
+export function armsLit(c, r, o = {}) { if (!r) return; const s = r.s, rim = o.rim ?? 1;
+  if (r.lit && r.S && CL2.litArm && CL2.handDot) { for (const [e, h, a, held, side] of [[r.el, r.hl, r.aL, o.heldL, 'L'], [r.er, r.hr, r.aR, o.heldR, 'R']]) { if (!e || !h || (o.only && o.only !== side)) continue;
+      if (o.forearm) CL2.litArm(c, r.S, [null, e, h], s, { hand: false }); if (held) held(c, h, s, { a, e, side: side === 'L' ? -1 : 1, s, reach: true }); CL2.handDot(c, r.S, h, s, true); } return; }
+  for (const [e, h, a, held, side] of [[r.el, r.hl, r.aL, o.heldL, 'L'], [r.er, r.hr, r.aR, o.heldR, 'R']]) { if (!e || !h || (o.only && o.only !== side)) continue;
+    const d = Math.hypot(h[0] - e[0], h[1] - e[1]) || 1, ux = (h[0] - e[0]) / d, uy = (h[1] - e[1]) / d, at = q => [h[0] - ux * q * s, h[1] - uy * q * s];
+    c.save(); c.lineCap = 'round';
+    if (o.forearm) { c.strokeStyle = INK; c.lineWidth = 11 * s; c.beginPath(); c.moveTo(e[0], e[1]); c.lineTo(h[0], h[1]); c.stroke(); }
+    if (d > 30 * s && o.cuff !== false) { c.lineCap = 'butt'; c.strokeStyle = INK; c.lineWidth = 19 * s; c.beginPath(); c.moveTo(...at(30)); c.lineTo(...at(13)); c.stroke();
+      c.strokeStyle = o.cuff || '#f4f0e6'; c.lineWidth = 15 * s; c.beginPath(); c.moveTo(...at(28.5)); c.lineTo(...at(14.5)); c.stroke(); }
+    c.restore();
+    if (held) held(c, h, s, { a, e, side: side === 'L' ? -1 : 1, s, reach: true });
+    c.save(); if (rim > 0) { c.strokeStyle = `rgba(255,226,176,${(.8 * rim).toFixed(2)})`; c.lineWidth = 2.4 * s; c.beginPath(); c.arc(h[0], h[1], 13 * s, Math.PI * .9, Math.PI * 1.9); c.stroke(); }   // кромка — со стороны света (сверху-слева), не кольцом
+    c.fillStyle = INK; c.beginPath(); c.arc(h[0], h[1], 12 * s, 0, 7); c.fill(); c.restore(); } }
+
+// ТАБЛИЧКА НА ГВОЗДЕ / КРЮЧКАХ (а не на нитях в небо): P — гвоздь (экран) или [P1, P2] — два крючка на перекладине; w×h; sw — качание; o — как hangSign
+export function nailSign(c, P, w, h, text, o = {}) { const two = Array.isArray(P[0]), N = two ? [(P[0][0] + P[1][0]) / 2, (P[0][1] + P[1][1]) / 2] : P, L = o.len ?? h * .55;
+  c.save(); c.translate(N[0], N[1]); c.rotate(o.sw || 0); c.strokeStyle = o.rope || '#c8c0b0'; c.lineWidth = Math.max(2, w * .012); c.lineJoin = 'round';
+  c.beginPath(); if (two) { const dx = (P[1][0] - P[0][0]) / 2; c.moveTo(-dx, 0); c.lineTo(-w * .32, L); c.moveTo(dx, 0); c.lineTo(w * .32, L); } else { c.moveTo(-w * .32, L); c.lineTo(0, 0); c.lineTo(w * .32, L); } c.stroke();
+  c.fillStyle = 'rgba(0,0,0,.3)'; rr(c, -w / 2 + w * .02, L + w * .025, w, h, w * .03); c.fill();
+  c.fillStyle = o.bg || '#f2e8cc'; rr(c, -w / 2, L, w, h, w * .03); c.fill(); c.lineWidth = Math.max(3, w * .014); c.strokeStyle = INK; c.stroke();
+  if (o.band) { c.fillStyle = o.band; c.fillRect(-w / 2 + w * .03, L + h * .08, w * .94, h * .1); }
+  txt(c, text, 0, L + h * .55, h * (o.size ?? .42), { col: o.ink || '#b0202a', max: w * .88 }); c.restore();
+  c.save(); c.fillStyle = '#8a8a92'; c.strokeStyle = INK; c.lineWidth = 2; for (const q of two ? P : [P]) { c.beginPath(); c.arc(q[0], q[1], Math.max(4, w * .022), 0, 7); c.fill(); c.stroke(); } c.restore(); }
+
+// ИНЕЙ ВЕТВЯМИ (#222): белая вуаль от краёв + ветвистые кристаллы от углов и кромок рамы; R — [x0, y0, x1, y1] экрана, k 0..1
+export function frostTree(c, R, k, seed = 1, o = {}) { if (k <= 0) return; const [x0, y0, x1, y1] = R, w = x1 - x0, h = y1 - y0, e = E.outCubic(clamp(k)), d = Math.min(w, h) * .5 * e;
+  c.save(); c.beginPath(); c.rect(x0, y0, w, h); c.clip();
+  const veil = (gx0, gy0, gx1, gy1) => { const g = c.createLinearGradient(gx0, gy0, gx1, gy1); g.addColorStop(0, 'rgba(228,242,255,.62)'); g.addColorStop(1, 'rgba(228,242,255,0)'); c.fillStyle = g; };
+  veil(x0, 0, x0 + d, 0); c.fillRect(x0, y0, d, h); veil(x1, 0, x1 - d, 0); c.fillRect(x1 - d, y0, d, h); veil(0, y0, 0, y0 + d); c.fillRect(x0, y0, w, d);
+  c.fillStyle = `rgba(235,245,255,${(.14 * e).toFixed(3)})`; c.fillRect(x0, y0, w, h);
+  const rnd = i => { const r = Math.sin(i * 12.9898 + seed * 7.1) * 43758.5453; return r - Math.floor(r); };
+  c.strokeStyle = 'rgba(246,252,255,.8)'; c.lineCap = 'round'; let n = 0;
+  const br = (x, y, a, L, dep) => { if (L < 5 || dep > 4) return; const ex = x + Math.cos(a) * L, ey = y + Math.sin(a) * L; c.lineWidth = Math.max(1.2, 4.2 - dep); c.beginPath(); c.moveTo(x, y); c.lineTo(ex, ey); c.stroke();
+    for (const f of [.4, .7]) { const px = x + Math.cos(a) * L * f, py = y + Math.sin(a) * L * f, q = rnd(++n); br(px, py, a + .75 + q * .3, L * .42, dep + 1); br(px, py, a - .75 - q * .3, L * .42, dep + 1); }
+    br(ex, ey, a + (rnd(++n) - .5) * .5, L * .55, dep + 1); };
+  const roots = [[x0, y0, .75], [x1, y0, 2.4], ...(o.bottom === false ? [] : [[x0, y1, -.75], [x1, y1, -2.4]])];
+  for (let i = 0; i < 10; i++) { const u = rnd(100 + i), side = i % 3; roots.push(side === 0 ? [x0, y0 + u * h, (rnd(200 + i) - .5) * 1.2] : side === 1 ? [x1, y0 + u * h, Math.PI + (rnd(200 + i) - .5) * 1.2] : [x0 + u * w, y0, Math.PI / 2 + (rnd(200 + i) - .5) * 1.2]); }
+  for (const [x, y, a] of roots) br(x, y, a, d * (.3 + .25 * rnd(++n)), 0);
+  c.restore(); }
+
+// МАРКЕР В КУЛАКЕ (кончик — точка письма, #303): кисть держит корпус у кончика; кончик на +fwd ед., торец на -back
+export const markerGrip = (col = '#1c2a6a', fwd = 30, back = 46) => x => { x.lineJoin = 'round'; rr(x, -back, -5.5, back + fwd - 8, 11, 4); x.fillStyle = '#e8e4da'; x.fill(); x.lineWidth = 2.2; x.strokeStyle = INK; x.stroke();
+  x.fillStyle = col; x.fillRect(-back, -5.5, 12, 11); x.beginPath(); x.moveTo(fwd - 9, -5); x.lineTo(fwd, -2); x.lineTo(fwd, 2); x.lineTo(fwd - 9, 5); x.closePath(); x.fill(); x.stroke(); };
+
+// РОТ ПО СЛОВАМ БЕЗ УЛЫБКИ (#282 nervous, #284 sad): липфлап words.js проходит через smile/smileS — у грустного лица меняем на ровный/«о»
+//   (и open: у движка это рот-«D», с грустными бровями читается как смех) -> o / frown / flat
+export const glumMouth = (sp, T, rest = 'frown', seed = 3) => { const m = mouthOf(sp, T, rest, seed); return m === rest ? m : ({ smile: 'frown', smileS: 'flat', open: 'o' })[m] || m; };
+
+// СТОЛЕШНИЦА ВИДОМ СВЕРХУ (#305, #307, #309: лист/папка лежат на столе, а не стоят в воздухе): дерево на весь кадр, волокна, свет сверху
+export function tableTop(c, o = {}) { const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, o.c0 || '#5a3a22'); g.addColorStop(1, o.c1 || '#2e1c10'); c.save(); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.strokeStyle = 'rgba(20,10,4,.28)'; c.lineWidth = 3; for (let i = 0; i < 26; i++) { const y = i * 46 + 10 * Math.sin(i * 1.7); c.beginPath(); c.moveTo(0, y); for (let x = 0; x <= W; x += 120) c.lineTo(x, y + 9 * Math.sin(x * .004 + i)); c.stroke(); }
+  c.strokeStyle = 'rgba(255,220,170,.06)'; c.lineWidth = 8; for (let i = 0; i < 12; i++) { const y = i * 97 + 30; c.beginPath(); c.moveTo(0, y); c.lineTo(W, y + 14 * Math.sin(i)); c.stroke(); }
+  const r = c.createRadialGradient(W / 2, H * .55, H * .2, W / 2, H * .55, H * .95); r.addColorStop(0, 'rgba(255,220,160,.12)'); r.addColorStop(1, 'rgba(0,0,0,.55)'); c.fillStyle = r; c.fillRect(0, 0, W, H); c.restore(); }
+
+// ЖЕСТ «ПОКАЗЫВАЕТ НА …» стоящего (ревью 1: #251, #270, #275): точка кисти на вытянутой руке в сторону цели P (плейт) — не дальше руки (QA «не дотягивается»)
+//   A0 — ступни, f — масштаб, sh — плечо относительно ступней (ед.), len — длина руки (ед., < 228)
+export const aim = (A0, f, P, len = 200, sh = [40, -610]) => { const S0 = [A0[0] + sh[0] * f, A0[1] + sh[1] * f], dx = P[0] - S0[0], dy = P[1] - S0[1], d = Math.hypot(dx, dy) || 1; return [S0[0] + dx / d * len * f, S0[1] + dy / d * len * f]; };
 export { clamp, lerp, E, W, H, toS, camView, lerpView, glowSpot, contact, A, person };

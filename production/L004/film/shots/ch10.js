@@ -9,7 +9,7 @@ import * as IFB from '../staging/intel_fab.js';
 import * as KIT from '../staging/kitchen.js';
 import { tan, otellini, intelBoard, boardBg, viewer, intelEng } from '../chars_L4.js';
 import { W_, EV } from './common.js';
-import { V, stage, S, txt, label, stampMark, noThanks, stampStrike, stampAt, tag, hangSign, piggy, folder, billSheet, beam, phoneAt, legsOff, u01, ease, oBack, oCub, clamp, lerp, E, W, H, toS, glowSpot, A, INK, LABEL } from './lib710.js';
+import { V, stage, S, txt, label, markerGrip, tableTop, armsLit, stampMark, noThanks, stampStrike, stampAt, tag, hangSign, piggy, folder, billSheet, beam, phoneAt, legsOff, u01, ease, oBack, oCub, clamp, lerp, E, W, H, toS, glowSpot, A, INK, LABEL } from './lib710.js';
 
 const C = { TAN: tan(), OT: otellini(), BD: intelBoard(), BG: [boardBg(0), boardBg(1), boardBg(3)], VW: viewer(), IE: intelEng() };
 const rr = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
@@ -22,7 +22,7 @@ function memo(c, P, w, head, o = {}) { const h = w * 1.3; c.save(); c.translate(
   txt(c, head, 0, -h * .33, h * .055, { col: INK, max: w * .86 }); c.fillStyle = 'rgba(40,40,50,.4)'; for (let i = 0; i < 9; i++) c.fillRect(-w * .38, -h * .2 + i * h * .055, w * (i % 3 === 2 ? .45 : .76), h * .012);
   c.restore(); }
 // удар штампа сверху (сверхкрупно): общий stampStrike (рука героя с печатью от края кадра, A.press; оттиск — с касания); ts — слово
-const slam = (c, t, ts, P, w, text, o = {}) => stampStrike(c, t, { C: o.C || C.OT, at: P, t0: ts, k: w / 100, w, text, side: 1, a: o.a ?? -.1, come: .3 });
+const slam = (c, t, ts, P, w, text, o = {}) => stampStrike(c, t, { C: o.C || C.OT, at: P, t0: ts, k: w / 100, w, text, side: 1, a: o.a ?? -.1, come: .5 });
 // толчок кадра от удара штампа (до рисования; ctx film_core сохраняет/восстанавливает сам)
 const shk = (ctx, t, ts) => { if (t >= ts && t < ts + .2) ctx.translate(10 * Math.sin((t - ts) * 70) * (1 - (t - ts) / .2), 0); };
 // стопка отказов на столе: P — низ по центру (экран), w
@@ -46,43 +46,60 @@ export const SHOTS = {
     const v = V(x, { cx: 970, cy: 500, k: 1.35 }, .2, .5);
     stage(x, CEO.L, v, { items: [{ y: 900, draw: c => { dark(c, .45); A.lamp(c, v, { P: [1300, 420], on, pool: [1120, 595, 330], room: .35, r: 300 }); beam(c, S(v, [990, 585]), 230 * v.k, 1, { dark: .35 }); rejects(c, S(v, [990, 592]), 190 * v.k); A.track(c, 'rejects', S(v, [990, 592]), 'lying'); } }] }); },
   '10|It just kept asking one question:': x => { const { ctx, t } = x, tq = W_(x, 'question', EV(x, 0, 1.16));   // ОБЩИЙ совет Intel: на «question» все головы по очереди поворачиваются к доске на мольберте справа
-    const v = V(x, { cx: 700, cy: 540, k: 1 }, .25, .3), turn = i => ease(u01(t, tq - .1 + i * .07, .3));
-    const sb = (seat, Cc, i, o = {}) => { const k = turn(i); return { C: Cc, ...BRD.L.seat(seat), stance: 'sitR', view: k > .5 ? 'threeQuarter' : 'front', facing: -1, pose: legsOff, keys: [[0, 'stone']], look: [lerp(i % 2 ? .4 : -.3, -.9, k), lerp(0, -.15, k)], sp: '', ...o }; };
+    // ревью 1: поворот раньше и быстрее (на «question» все уже в 3/4 к доске), кадр ближе — лица крупнее
+    const v = V(x, { cx: 720, cy: 520, k: 1.18 }, .25, .3), t0 = i => tq - .3 + i * .05;
+    const sb = (seat, Cc, i, o = {}) => { const q = A.turn(t, t0(i), { view: 'front', facing: 1 }, { view: 'threeQuarter', facing: -1 }, 5 / 30), k = ease(u01(t, t0(i), .2));
+      return { C: Cc, ...BRD.L.seat(seat), stance: 'sitR', view: q.view, facing: q.facing, turn: q.turn, pose: legsOff, keys: [[0, 'stone']], look: [lerp(i % 2 ? .4 : -.3, -.95, k), lerp(0, -.1, k)], sp: '', ...o }; };
     stage(x, BRD.L, v, { items: [{ y: 905, draw: c => easel(c, v, null) }], cast: [sb('b0', C.BG[0], 0), sb('b1', C.BD, 1, { keys: [[0, 'calm']] }), sb('b2', C.OT, 2), sb('b3', C.BG[1], 3), sb('b4', C.BG[2], 4)] }); },
   '10|will this make us money right now?': x => { const { ctx, t } = x, d = x.d;   // ВСТАВКА доска: маркер пишет «WILL THIS MAKE US MONEY RIGHT NOW?» (рука Отеллини ведёт кончик)
-    const v = V(x, { cx: 1000, cy: 540, k: 1.2 }, .1, .3), B = [W * .16, H * .1, W * .68, H * .8], lines = QTXT.map((s, i) => A.pen({ text: s, x: B[0] + 70, y: B[1] + 120 + i * 155, size: 120, col: '#1c2a6a', t0: .05 + i * (d - .25) / 4, dur: (d - .25) / 4 - .2 }));
+    // ревью 1 (блокер): кончик маркера = точка письма. Кисть держит маркер у кончика (markerGrip), маркер смотрит кончиком вверх-влево к строке,
+    //   кисть — ниже-правее кончика на длину «пальцы → кончик»; буквы рождаются ровно у кончика (A.pen: clip по кончику). Последняя строка дописана
+    //   за 0.5 с до конца плана, потом рука уходит вниз-вправо из кадра — «?» открыт.
+    const v = V(x, { cx: 1000, cy: 540, k: 1.2 }, .1, .3), B = [W * .16, H * .1, W * .68, H * .8], T1 = d - .4, gap = .22, seg = (T1 - .03) / 4;
+    const lines = QTXT.map((s, i) => A.pen({ text: s, x: B[0] + 70, y: B[1] + 120 + i * 155, size: 120, col: '#1c2a6a', t0: .03 + i * seg, dur: seg - gap }));
+    const K = 4.6, ANG = -2.2, FWD = 30, TIPOFF = [-Math.cos(ANG) * FWD * K, -Math.sin(ANG) * FWD * K];   // кисть = кончик + TIPOFF
     stage(x, BRD.L, v, { blur: 6, over: c => { c.save(); c.fillStyle = 'rgba(0,0,0,.4)'; c.fillRect(B[0] + 18, B[1] + 22, B[2], B[3]); c.fillStyle = '#f2f4f2'; c.fillRect(B[0], B[1], B[2], B[3]); c.strokeStyle = '#8a8e96'; c.lineWidth = 16; c.strokeRect(B[0], B[1], B[2], B[3]); c.restore();
-      for (const p of lines) p.draw(c, t); const ci = Math.max(0, lines.findIndex(p => t < p.t1)), cur = t >= lines[lines.length - 1].t1 ? lines[lines.length - 1] : lines[ci], pv = lines[ci - 1];
-      const tip = pv && t < cur.t0 ? (a => [lerp(pv.tip(pv.t1)[0], cur.tip(cur.t0)[0], a), lerp(pv.tip(pv.t1)[1], cur.tip(cur.t0)[1], a)])(ease(u01(t, pv.t1, cur.t0 - pv.t1))) : cur.tip(Math.min(t, cur.t1));   // между строками кисть переходит плавно
-      A.insertArm(c, { C: C.OT, sh: [tip[0] + 250, H + 120], hand: [tip[0] + 12, tip[1] + 30], k: 4.6, cuff: '#f4f4f0', grip: 'fist', held: A.held(A.PROP.marker('#1c2a6a'), { abs: -2.4 }) }); A.track(c, 'marker', tip, 'held'); } }); },
+      for (const p of lines) p.draw(c, t); const last = lines[lines.length - 1], ci = Math.max(0, lines.findIndex(p => t < p.t1)), cur = t >= last.t1 ? last : lines[ci], pv = lines[ci - 1];
+      let tip = pv && t < cur.t0 ? (a => [lerp(pv.tip(pv.t1)[0], cur.tip(cur.t0)[0], a), lerp(pv.tip(pv.t1)[1] - 30 * Math.sin(Math.PI * a), cur.tip(cur.t0)[1], a)])(ease(u01(t, pv.t1, cur.t0 - pv.t1))) : cur.tip(Math.min(t, cur.t1));   // между строками кончик приподнят над доской
+      const away = ease(u01(t, last.t1 + .04, .34)); if (away > 0) tip = [tip[0] + 420 * away, tip[1] + 620 * away];
+      const hp = [tip[0] + TIPOFF[0], tip[1] + TIPOFF[1]];
+      if (away < 1) { A.insertArm(c, { C: C.OT, sh: [hp[0] + 330, H + 260], hand: hp, k: K, cuff: '#f4f4f0', grip: 'fist', held: A.held(markerGrip('#1c2a6a', FWD), { abs: ANG }) }); A.track(c, 'marker', tip, away > 0 ? 'gone' : 'held'); } } }); },
   '10|The iPhone?': x => { const { ctx, t } = x, ti = W_(x, 'iPhone', EV(x, 0, .12)), bk = ease(u01(t, ti - .05, .2));   // ВСТАВКА кабинет Apple в темноте: на «iPhone» луч падает на айфон на столе, ярлык «iPHONE»
     const v = V(x, { cx: 960, cy: 520, k: 2 }, .15, .5);
     stage(x, APL.L, v, { over: c => { dark(c, .55); const P = S(v, [960, 560]); beam(c, [P[0], P[1] + 40], 240, bk, { dark: .45 }); iphone(c, P, 92, bk); c.fillStyle = 'rgba(0,0,0,.4)'; c.beginPath(); c.ellipse(P[0], P[1] + 92, 70, 12, 0, 0, 7); c.fill();
       label(c, [P[0], P[1] + 190], 'iPHONE', 46, u01(t, ti + .1, .25)); A.track(c, 'iphone', P, 'lying'); } }); },
   '10|Not enough.': x => { const { ctx, t } = x, te = W_(x, 'enough', EV(x, 0, .18));   // СВЕРХКРУПНО: рука Отеллини бьёт штампом «NO, THANKS» по служебке про iPhone; ярлык «NOT ENOUGH»
     const v = V(x, { cx: 960, cy: 540, k: 2 }, .1, .3);
-    shk(ctx, t, te); stage(x, APL.L, v, { blur: 6, over: c => { dark(c, .5); memo(c, [W / 2, H * .56], 620, 'iPHONE CHIP — PROPOSAL', { a: .03 }); slam(c, t, te, [W / 2, H * .62], 560, 'NO, THANKS'); label(c, [W * .5, H * .17], 'NOT ENOUGH', 64, u01(t, te + .08, .2)); } });
+    shk(ctx, t, te); stage(x, APL.L, v, { blur: 6, over: c => { tableTop(c); memo(c, [W / 2, H * .56], 620, 'iPHONE CHIP — PROPOSAL', { a: .03 }); slam(c, t, te, [W / 2, H * .62], 560, 'NO, THANKS'); label(c, [W * .5, H * .17], 'NOT ENOUGH', 64, u01(t, te + .08, .2)); } });   // ревью 1: вид сверху на стол — служебка лежит на столешнице, а не стоит в воздухе
   },
   '10|Nvidia?': x => { const { ctx, t } = x, tn = W_(x, 'Nvidia', EV(x, 0, 0)), bk = ease(u01(t, tn - .02, .2));   // ВСТАВКА стол совета: зелёная папка «NVIDIA» в луче
     const v = V(x, { cx: 1000, cy: 590, k: 2.2 }, .15, .5);
     stage(x, BRD.L, v, { blur: 3, over: c => { dark(c, .5); const P = S(v, [1000, 625]); beam(c, P, 300, bk, { dark: .45 }); folder(c, P, 520, 360, 'NVIDIA', { col: '#5a8a3a', sy: .6, ink: '#1c3a10' }); glowSpot(c, P[0], P[1], 380, '118,220,60', .25 * bk); A.track(c, 'folder', P, 'lying'); } }); },
   '10|Too expensive.': x => { const { ctx, t } = x, te = W_(x, 'expensive', EV(x, 0, .12));   // СВЕРХКРУПНО: штамп «NO, THANKS» по папке NVIDIA; ярлык «TOO EXPENSIVE»
     const v = V(x, { cx: 1000, cy: 590, k: 2.2 }, .1, .3);
-    shk(ctx, t, te); stage(x, BRD.L, v, { blur: 6, over: c => { dark(c, .5); folder(c, [W / 2, H * .58], 760, 520, 'NVIDIA', { col: '#5a8a3a', ink: '#1c3a10', a: -.03 }); slam(c, t, te, [W / 2, H * .66], 560, 'NO, THANKS', { C: C.BD }); label(c, [W * .5, H * .15], 'TOO EXPENSIVE', 64, u01(t, te + .08, .2)); } }); },
+    shk(ctx, t, te); stage(x, BRD.L, v, { blur: 6, over: c => { tableTop(c, { c0: '#3a3a44', c1: '#1a1a22' }); folder(c, [W / 2, H * .58], 760, 520, 'NVIDIA', { col: '#5a8a3a', ink: '#1c3a10', a: -.03 }); slam(c, t, te, [W / 2, H * .66], 560, 'NO, THANKS', { C: C.BD }); label(c, [W * .5, H * .15], 'TOO EXPENSIVE', 64, u01(t, te + .08, .2)); } }); },   // ревью 1: вид сверху на стол совета (тёмная столешница) — папка лежит
   '10|New machines?': x => { const { ctx, t } = x, tm = W_(x, 'machines', EV(x, 0, .22)), bk = ease(u01(t, tm - .05, .2));   // ВСТАВКА машина EUV в луче (TSMC), на «machines» ярлык «EUV»
     const v = V(x, { cx: 935, cy: 500, k: 1.7 }, .2, .5);
     stage(x, TSF.L, v, { over: c => { dark(c, .55); const P = S(v, [935, 560]); beam(c, P, 520, bk, { dark: .35 }); glowSpot(c, S(v, [935, 480])[0], S(v, [935, 480])[1], 300, '220,120,255', .35 * bk); label(c, [P[0], H * .16], 'EUV', 72, u01(t, tm + .05, .25)); } }); },
   '10|Too risky.': x => { const { ctx, t } = x, tr = W_(x, 'risky', EV(x, 0, .16));   // СВЕРХКРУПНО: штамп «NO, THANKS» по заказу на машины EUV; ярлык «TOO RISKY»
     const v = V(x, { cx: 935, cy: 500, k: 1.7 }, .1, .3);
-    shk(ctx, t, tr); stage(x, TSF.L, v, { blur: 6, over: c => { dark(c, .5); memo(c, [W / 2, H * .56], 620, 'ORDER: EUV MACHINES', { a: -.03 }); slam(c, t, tr, [W / 2, H * .62], 560, 'NO, THANKS', { C: C.OT }); label(c, [W * .5, H * .16], 'TOO RISKY', 64, u01(t, tr + .08, .2)); } }); },
-  '10|And every "no" was cheap.': x => { const { ctx, t } = x, te = W_(x, 'every', EV(x, 0, .14)), tc = W_(x, 'cheap', EV(x, 1, 1.64)), dn = ease(u01(t, te - .3, .3)), tg = u01(t, tc - .15, .35);   // ВСТАВКА стол CEO: рука ставит на стол штамп «NO, THANKS» на «every»; на «cheap» к нему привязан ценник «$0»
-    const v = V(x, { cx: 990, cy: 520, k: 3 }, .12, .4), SP = [990, 588], hp = A.hand(t, [[0, [990, 470]], [te, [990, 548]], [te + .35, [990, 545]], [te + .75, null]]);
-    stage(x, CEO.L, v, { items: [{ y: 900, draw: c => { dark(c, .35); const B = S(v, [SP[0], lerp(470, SP[1], dn)]); beam(c, S(v, SP), 300, 1, { dark: .35 }); const ss = 1.35 * v.k; { c.save(); c.translate(B[0] - 120 * v.k, B[1] + 4); c.scale(1, .42); noThanks(c, [0, 0], 110 * v.k, 1, -.1); c.restore(); } stampAt(c, [B[0], B[1] - 8 * ss], ss);
-      const sw = tg > 0 ? .3 * Math.exp(-(t - tc) * 2.4) * Math.sin((t - tc) * 8) : 0; if (tg > 0) tag(c, [B[0] + 8 * ss, B[1] - 40 * ss], 52 * v.k, '$0', { a: .5 + sw, k: tg, ink: '#1c7a3a' });
-      if (hp.k > .01) { const HP = S(v, hp.to); A.insertArm(c, { C: C.TAN, sh: [HP[0] + 300, HP[1] - 54 * v.k - 640], hand: [HP[0], HP[1] - 54 * v.k], k: v.k * .5 * 2.1, cuff: '#f6f4f0', grip: t < te + .3 ? 'fist' : 'open' }); }
-      A.track(c, 'stamp', B, t < te ? 'held' : 'placed'); } }] }); },
+    shk(ctx, t, tr + .18); stage(x, TSF.L, v, { blur: 6, over: c => { tableTop(c, { c0: '#4a4a52', c1: '#22222a' }); memo(c, [W / 2, H * .56], 620, 'ORDER: EUV MACHINES', { a: -.03 }); slam(c, t, tr + .18, [W / 2, H * .62], 560, 'NO, THANKS', { C: C.OT }); label(c, [W * .5, H * .16], 'TOO RISKY', 64, u01(t, tr + .08, .2)); } }); },   // ревью 1: вид сверху на стол — заказ лежит на столешнице
+  '10|And every "no" was cheap.': x => { const { ctx, t } = x, te = W_(x, 'every', EV(x, 0, .14)), tc = W_(x, 'cheap', EV(x, 1, 1.64));   // ВСТАВКА стол CEO: рука бьёт штампом по листу на «every», ставит штамп рядом и отпускает; на «cheap» та же рука вешает на ручку ценник «$0»
+    // ревью 1 (блокер): штамп в кулаке с первого кадра до самого стола (кулак на набалдашнике), оттиск появляется в момент удара (под штампом), потом
+    //   кисть переставляет штамп правее (оттиск открывается), отпускает и уходит; на «cheap» кисть приносит ценник за нитку и вешает на шейку штампа
+    const v = V(x, { cx: 990, cy: 520, k: 3 }, .12, .4), IP = [955, 592], SP = [1012, 590], ss = 1.35 * v.k, kk = v.k * .5 * 2.1, KN = 42 * ss / v.k, NK = [SP[0] + 4 * ss / v.k, SP[1] - 22 * ss / v.k - 2];   // KN — набалдашник над низом колодки, NK — шейка штампа (плейт)
+    const sk = [[0, [IP[0] + 8, IP[1] - 95]], [te - .02, IP], [te + .16, IP], [te + .34, [(IP[0] + SP[0]) / 2, IP[1] - 34]], [te + .52, SP]];   // низ колодки (плейт)
+    const STB = A.hand(t, sk).to, rel = te + .62, gone = t > rel, hk = A.hand(t, [[rel, [SP[0], SP[1] - KN]], [rel + .38, [SP[0] + 190, SP[1] - 330]], [tc - .62, [SP[0] + 190, SP[1] - 330]], [tc - .04, NK], [tc + .22, NK], [tc + .6, [SP[0] + 90, SP[1] - 260]]]);
+    const HP = gone ? hk.to : [STB[0], STB[1] - KN], tagOn = t >= tc, tagIn = t > rel + .42 && !tagOn, sw = tagOn ? .3 * Math.exp(-(t - tc) * 2.4) * Math.sin((t - tc) * 8) : .08 * Math.sin(t * 9);
+    stage(x, CEO.L, v, { items: [{ y: 900, draw: c => { dark(c, .35); beam(c, S(v, SP), 300, 1, { dark: .35 }); const B = S(v, gone ? SP : STB), H0 = S(v, HP);
+      if (t >= te) { c.save(); c.translate(S(v, IP)[0], S(v, IP)[1] + 4); c.scale(1, .42); noThanks(c, [0, 0], 110 * v.k, 1, -.1); c.restore(); }   // оттиск — с касания
+      stampAt(c, [B[0], B[1] - 8 * ss], ss);
+      if (tagOn) tag(c, [B[0] + 4 * ss, B[1] - 22 * ss], 52 * v.k, '$0', { a: .5 + sw, k: 1, ink: '#1c7a3a' });
+      else if (tagIn) tag(c, [H0[0], H0[1] + 2 * v.k], 52 * v.k, '$0', { a: lerp(sw, .5, ease(u01(t, tc - .4, .4))), k: 1, ink: '#1c7a3a' });
+      const vis = H0[1] < H + 200 && H0[0] < W + 200; if (vis) A.insertArm(c, { C: C.TAN, sh: [H0[0] + 300, H0[1] - 640], hand: H0, k: kk, cuff: '#f6f4f0', grip: !gone ? 'fist' : tagIn || (tagOn && t < tc + .22) ? 'pinch' : 'open' });
+      A.track(c, 'stamp', B, gone ? 'placed' : 'held'); if (tagIn || tagOn) A.track(c, 'tag', tagOn ? [B[0] + 4 * ss, B[1] - 22 * ss] : H0, tagOn ? 'placed' : 'held'); } }] }); },
   '10|Twenty years later, the bill arrived.': x => { const { ctx, t } = x, tb = W_(x, 'bill', EV(x, 0, 1.32)), fl = u01(t, tb - .35, .35), land = t > tb;   // СРЕДНИЙ Тан за столом: на «bill» сверху падает счёт «THE BILL», шок
-    const v = V(x, { cx: 970, cy: 455, k: 2 }, .2, .5), bnc = land ? 8 * Math.exp(-(t - tb) * 9) * Math.abs(Math.sin((t - tb) * 22)) : 0;
+    const v = V(x, { cx: 970, cy: 462, k: 2 }, .2, .15), bnc = land ? 8 * Math.exp(-(t - tb) * 9) * Math.abs(Math.sin((t - tb) * 22)) : 0;   // ревью 1: наезд слабее — макушка в кадре
     stage(x, CEO.L, v, { cast: [tanSit({ keys: [[0, 'calm'], [tb + .05, 'shock']], look: land ? [0, .3] : [0, -.3], L: { k: 1, to: [918, 560] }, R: { k: 1, to: [1022, 560] } })],
       items: [{ y: 900, draw: c => { if (fl <= 0) return; const P = S(v, [1000, lerp(200, 590, E.inCubic(fl))]), w = 150 * v.k, a = land ? -.05 : Math.sin(t * 14) * .25; c.save(); c.translate(P[0], P[1] - bnc); c.rotate(a); c.scale(1, land ? .4 : lerp(1, .6, fl));
         c.fillStyle = 'rgba(0,0,0,.3)'; c.fillRect(-w / 2 + 10, -w * .65 + 10, w, w * 1.3); c.translate(-w / 2, -w * .65); billSheet(['iPHONE', 'NVIDIA', 'AI', 'FABS', 'APPLE'], { total: '$$$$$' })(c, w, w * 1.3); c.restore(); A.track(c, 'bill', P, land ? 'placed' : 'air'); } }] }); },
@@ -96,12 +113,13 @@ export const SHOTS = {
   '10|Today, Intel runs on hope.': x => { const { ctx, t } = x, th = W_(x, 'hope', EV(x, 1, 1.38)), on = A.lampK(t, th - .05, { dur: .3, flicker: 1 });   // ОБЩИЙ цех: горит половина ламп; инженер один в проходе; на «hope» над дальними воротами загорается табличка «HOPE»
     const v = V(x, { cx: 960, cy: 500, k: 1.3 }, .2, .5);
     stage(x, IFB.L, v, { cast: [{ C: C.IE, at: [960, 800], view: 'back', facing: 1, keys: [[0, 'stone']], look: [0, -.4], sp: '' }],
-      back: c => { c.save(); c.fillStyle = 'rgba(10,8,20,.42)'; c.fillRect(0, 0, W, H); c.fillStyle = 'rgba(10,8,20,.55)';
-        for (let i = 0; i < 8; i++) { const yy = 40 + i * 45, wq = 220 - i * 22; if (i % 2) continue; for (const sd of [-1, 1]) { const P = S(v, [960 + sd * (180 - i * 15), yy]); c.fillRect(P[0] - wq * v.k / 2, P[1] - 12 * v.k, wq * v.k, 24 * v.k); } } c.restore(); const P = S(v, [960, 395]); hangSign(c, P, 170 * v.k, 62 * v.k, 'HOPE', { k: 1, len: 40, from: 0, bg: on > .5 ? '#2a1a0a' : '#1a1418', ink: on > .3 ? '#ffd88a' : '#4a3a2a', size: .62, glow: on, glowRgb: '255,200,110' });
+      // ревью 1: половина цеха без света — левая половина в темноте (лампы там погашены), справа лампы горят; переход мягкий
+      back: c => { c.save(); c.fillStyle = 'rgba(10,8,20,.32)'; c.fillRect(0, 0, W, H); const g = c.createLinearGradient(0, 0, W * .62, 0); g.addColorStop(0, 'rgba(6,5,14,.72)'); g.addColorStop(.7, 'rgba(6,5,14,.6)'); g.addColorStop(1, 'rgba(6,5,14,0)');
+        c.fillStyle = g; c.fillRect(0, 0, W, H); c.restore(); for (let i = 0; i < 5; i++) { const P = S(v, [1040 + i * 150, 60 + i * 30]); glowSpot(c, P[0], P[1], 260 * v.k, '255,236,170', .22); } const P = S(v, [960, 395]); hangSign(c, P, 170 * v.k, 62 * v.k, 'HOPE', { k: 1, len: 40, from: 0, bg: on > .5 ? '#2a1a0a' : '#1a1418', ink: on > .3 ? '#ffd88a' : '#4a3a2a', size: .62, glow: on, glowRgb: '255,200,110' });
         if (on > 0) glowSpot(c, P[0], P[1] + 40 * v.k, 600, '255,200,110', .3 * on); } }); },
-  '10|So what do you think': x => { const { ctx, t } = x, tv = A.turn(t, .25, { view: 'threeQuarter', facing: 1 }, { view: 'front', facing: 1 }, 6 / 30);   // СРЕДНИЙ зритель за столом поворачивается к нам (question)
+  '10|So what do you think': x => { const { ctx, t } = x, tv = A.turn(t, W_(x, 'think', EV(x, 0, .42)) - .15, { view: 'side', facing: 1 }, { view: 'front', facing: 1 }, 7 / 30);   // СРЕДНИЙ зритель за столом поворачивается к нам (question); ревью 1: сначала в профиль к копилке, к нам — на «think»
     const v = V(x, { cx: 860, cy: 520, k: 1.75 }, .15, .5);
-    stage(x, KIT.L, v, { cast: [{ C: C.VW, ...KIT.L.seat('seatL'), stance: 'sitR', view: tv.view, facing: tv.facing, turn: tv.turn, keys: [[0, 'sad'], [.35, 'question']], look: t < .3 ? [.6, .4] : [0, 0], sp: '' }],
+    stage(x, KIT.L, v, { cast: [{ C: C.VW, ...KIT.L.seat('seatL'), stance: 'sitR', view: tv.view, facing: tv.facing, turn: tv.turn, keys: [[0, 'sad'], [W_(x, 'think', EV(x, 0, .42)) - .05, 'question']], look: tv.view === 'front' ? [0, 0] : [.6, .4], sp: '' }],
       items: [{ y: 880, draw: c => { const P = S(v, [905, 600]); piggy(c, P, 54 * v.k * .9, { label: 'INTC', inflate: .78, facing: -1, sad: 1 }); A.track(c, 'piggy', P, 'lying'); } }] }); },
   '10|just the biggest "no, thanks" in tech history?': x => { const { ctx, t } = x, tb = W_(x, 'biggest', EV(x, 0, .34)), sh = t > tb && t < tb + .3 ? 16 * Math.sin((t - tb) * 60) * (1 - (t - tb) / .3) : 0;   // СВЕРХКРУПНО: гигантский штамп «NO, THANKS» на весь кадр (тень растёт, удар на «biggest»)
     const v = V(x, { cx: 970, cy: 470, k: 1.6 }, .1, .3), pre = u01(t, 0, Math.max(.1, tb));
@@ -110,9 +128,9 @@ export const SHOTS = {
       else { noThanks(c, [W / 2, H / 2], W * .86, u01(t, tb, .12), -.1); glowSpot(c, W / 2, H / 2, 900, '255,60,50', .35 * Math.exp(-(t - tb) * 3)); } } });
     ctx.restore(); },
   '10|Tell me in the comments.': x => { const { ctx, t } = x, tc = W_(x, 'comments', EV(x, 0, .48)), tap = t > .05 ? 4 * Math.max(0, Math.sin(t * 16)) : 0;   // ОБЩИЙ кухня: зритель печатает в телефоне; на «comments» ярлык «COMMENTS ↓», из телефона всплывают пузырьки
-    const v = V(x, { cx: 900, cy: 520, k: 1.45 }, .2, .5), seat = KIT.L.seat('seatL'), f = seat.fs, PH = [seat.at[0] + 95 * f, seat.at[1] - 300 * f];
-    stage(x, KIT.L, v, { cast: [{ C: C.VW, ...seat, stance: 'sitR', view: 'threeQuarter', facing: 1, keys: [[0, 'calm']], look: [.3, .7], sp: '', R: { k: 1, to: [PH[0] + 6 * f, PH[1] + tap * .3] }, L: { k: 1, to: [PH[0] - 22 * f, PH[1] + 8 * f] },
-      heldR: A.held(A.PROP.phone((q, w, h) => { q.fillStyle = '#f4f2ee'; q.fillRect(0, 0, w, h); q.fillStyle = '#c8202a'; q.fillRect(0, 0, w, h * .12); q.fillStyle = '#8a8a96'; for (let i = 0; i < 4; i++) q.fillRect(w * .1, h * (.24 + i * .16), w * .8, h * .08); }, 36, 74), { abs: -Math.PI / 2 + .3, id: 'phone' }) }],
+    const v = V(x, { cx: 900, cy: 520, k: 1.45 }, .2, .5), seat = KIT.L.seat('seatL'), f = seat.fs, PH = [seat.at[0] + 150 * f, seat.at[1] - 190 * f];   // ревью 1: телефон перед грудью над столом, экраном вверх-к нам, большой палец стучит (а не у уха)
+    stage(x, KIT.L, v, { cast: [{ C: C.VW, ...seat, stance: 'sitR', view: 'threeQuarter', facing: 1, keys: [[0, 'calm']], look: [.3, .7], sp: '', R: { k: 1, to: [PH[0] + 30 * f, PH[1] + 4 * f] }, L: { k: 1, to: [PH[0] - 34 * f + tap * 2 * f, PH[1] - 18 * f - tap * 1.5 * f] },
+      heldR: A.held(A.PROP.phone((q, w, h) => { q.fillStyle = '#f4f2ee'; q.fillRect(0, 0, w, h); q.fillStyle = '#c8202a'; q.fillRect(0, 0, w, h * .12); q.fillStyle = '#8a8a96'; for (let i = 0; i < 4; i++) q.fillRect(w * .1, h * (.24 + i * .16), w * .8 * (i === 3 ? clamp(t * .9) : 1), h * .08); }, 36, 74), { abs: -Math.PI * .85, id: 'phone', scale: 1.4 }) }],
       items: [{ y: 880, draw: c => { const P = S(v, [905, 600]); piggy(c, P, 54 * v.k * .9, { label: 'INTC', inflate: .78, facing: -1, sad: 1 }); } }],
       over: c => { const P = S(v, PH); for (let i = 0; i < 3; i++) { const u = (t - tc + .1 - i * .2) / 1; if (u <= 0) continue; const q = [P[0] + 110 + i * 95, P[1] - 110 - u * 220]; c.save(); c.globalAlpha = clamp(1.3 - u); c.translate(q[0], q[1]); c.scale(1.7, 1.7); c.translate(-q[0], -q[1]); c.fillStyle = '#f4f2ee'; c.strokeStyle = INK; c.lineWidth = 3; rr(c, q[0] - 46, q[1] - 26, 92, 52, 14); c.fill(); c.stroke();
           c.beginPath(); c.moveTo(q[0] - 20, q[1] + 26); c.lineTo(q[0] - 30, q[1] + 42); c.lineTo(q[0] - 4, q[1] + 26); c.fill(); c.fillStyle = '#5a5a66'; for (let k = 0; k < 2; k++) c.fillRect(q[0] - 32, q[1] - 10 + k * 16, 64 - k * 20, 6); c.restore(); }

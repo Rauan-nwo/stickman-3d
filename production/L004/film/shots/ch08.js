@@ -9,7 +9,7 @@ import * as OVL from '../staging/oval.js';
 import * as TRD from '../staging/trading.js';
 import { tan, uncleSam, viewer, investor4, aide, editor } from '../chars_L4.js';
 import { W_, EV } from './common.js';
-import { slide, bar, intc, V, stage, S, txt, label, bill, piggy, calc, flashK, u01, ease, oBack, oCub, clamp, lerp, E, W, H, toS, glowSpot, A, INK, LABEL } from './lib710.js';
+import { slide, bar, intc, aim, V, stage, S, txt, label, bill, piggy, calc, flashK, u01, ease, oBack, oCub, clamp, lerp, E, W, H, toS, glowSpot, A, INK, LABEL } from './lib710.js';
 
 const C = { TAN: tan(), US: uncleSam(), VW: viewer(), INV: investor4(), AI: aide(), ED: editor() };
 const rr = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
@@ -30,18 +30,19 @@ const phoneChart = A.PROP.phone((q, w, h) => { q.fillStyle = '#0c1a12'; q.fillRe
 
 export const SHOTS = {
   '8|Tan says demand for data-center CPUs': x => { const { ctx, t } = x, td = W_(x, 'demand', EV(x, 0, .46)), gr = oCub(u01(t, td, .8)), pt = ease(u01(t, td - .3, .3));   // СРЕДНИЙ Тан у экрана: щёлкает пультом — на «demand» столбик «DEMAND» растёт выше рамки
-    const v = V(x, { cx: 820, cy: 470, k: 1.6 }, .2, .5), A0 = [480, 955], f = ERN.fsAt(955);
+    // ревью 1: кадр выше и шире (заголовок и столбик в кадре, наезд ядра слабее), столбик растёт до верха экрана; Тан показывает рукой с пультом на столбик
+    const v = V(x, { cx: 800, cy: 410, k: 1.5 }, .2, .12), A0 = [480, 955], f = ERN.fsAt(955);
     stage(x, ERN.L, v, { back: c => slide(c, v, (q, w, h) => { txt(q, 'DATA-CENTER CPUs', 30, 32, 26, { col: '#e8eef8', align: 'left' }); q.strokeStyle = 'rgba(255,255,255,.3)'; q.beginPath(); q.moveTo(40, 270); q.lineTo(w - 40, 270); q.stroke();
-        bar(q, 230, 270, 110, 60 + 330 * gr, '#3ac0a0', 'DEMAND'); bar(q, 430, 270, 110, 120, '#5a6a8a', 'SUPPLY'); if (gr > .5) txt(q, '▲', 230, 270 - 60 - 330 * gr + 40, 40, { col: '#fff' }); }),
-      cast: [{ C: C.TAN, at: A0, fs: f, view: 'threeQuarter', facing: 1, keys: [[0, 'calm'], [td + .3, 'smile']], look: [.5, -.3], sp: '', R: { k: lerp(.55, 1, pt), to: [A0[0] + 150 * f, A0[1] - 560 * f - 40 * pt * f] }, heldR: A.held(clicker(), { a: 0, id: 'clicker' }) }] }); },
+        bar(q, 340, 270, 110, 60 + 160 * gr, '#3ac0a0', 'DEMAND'); bar(q, 510, 270, 110, 100, '#5a6a8a', 'SUPPLY'); if (gr > .5) txt(q, '▲', 340, 270 - 60 - 160 * gr - 22, 34, { col: '#fff' }); }),
+      cast: [{ C: C.TAN, at: A0, fs: f, view: 'threeQuarter', facing: 1, keys: [[0, 'calm'], [td + .3, 'smile']], look: [.55, -.55], sp: '', R: { k: lerp(.35, 1, pt), to: aim(A0, f, [960, 250]) }, heldR: A.held(clicker(), { a: 0, id: 'clicker', scale: 2.4 }) }] }); },
   '8|Intel itself says nothing.': x => { const { ctx, t } = x, tn = W_(x, 'nothing', EV(x, 1, .9)), dr = clamp((t - (tn - .25)) / .25), bnc = t > tn ? 10 * Math.exp(-(t - tn) * 9) * Math.abs(Math.sin((t - tn) * 22)) : 0;   // ОБЩИЙ пустая трибуна: микрофоны, никого; на «nothing» на стол падает табличка «NO COMMENT»
     const v = V(x, { cx: 960, cy: 455, k: 1.9 }, .15, .5);
     stage(x, PRS.L, v, { items: [{ y: 720, draw: c => { const P = S(v, [960, 548]); if (dr > 0) { const y = lerp(P[1] - 500, P[1], E.inCubic(dr)) - bnc; plaque(c, [P[0], y], 230 * v.k * .95, 'NO COMMENT'); A.track(c, 'plaque', [P[0], y], dr < 1 ? 'air' : 'placed'); } } }],
       over: c => { const fl = flashK(t, tn + .12); if (fl > 0) glowSpot(c, W * .2, H * .8, 600, '255,255,255', .8 * fl); } }); },
   '8|The Wall Street Journal reports': x => { const { ctx, t } = x, tj = W_(x, 'Journal', EV(x, 0, .4)), pr = clamp((t - .05) / Math.max(.4, x.d - .2));   // ОБЩИЙ редакция: на «Journal» принтер выдаёт полосу «THE WALL STREET JOURNAL»; редактор склоняется к листу
     const v = V(x, { cx: 1260, cy: 540, k: 1.7 }, .2, .5), lean = ease(u01(t, tj, .4));
-    stage(x, NWS.L, v, { cast: [{ C: C.ED, at: [1530, 960], view: 'threeQuarter', facing: -1, keys: [[0, 'stone'], [tj + .1, 'surprised']], look: [-.6, .35], sp: '', lean: -.08 * lean }],
-      items: [{ y: 700, draw: c => { const P = S(v, [1250, 640]), w = 150 * v.k * .75; c.save(); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; c.fillStyle = '#d8d4cc'; rr(c, P[0] - w * .7, P[1] - w * .45, w * 1.4, w * .45, 8); c.fill(); c.stroke();
+    stage(x, NWS.L, v, { cast: [{ C: C.ED, at: [1530, 960], view: 'threeQuarter', facing: -1, keys: [[0, 'stone'], [tj + .1, 'surprised']], look: [-.6, .35], sp: '', mouth: 'flat', lean: -.08 * lean }],   // ревью 1: рот закрыт (говорит не он); принтер крупнее и стоит на столе
+      items: [{ y: 700, draw: c => { const P = S(v, [1095, 690]), w = 150 * v.k * .84; c.save(); c.fillStyle = 'rgba(0,0,0,.4)'; c.beginPath(); c.ellipse(P[0] + 8, P[1] + 2, w * .78, w * .07, 0, 0, 7); c.fill(); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; c.fillStyle = '#d8d4cc'; rr(c, P[0] - w * .7, P[1] - w * .45, w * 1.4, w * .45, 8); c.fill(); c.stroke();
         c.fillStyle = '#4a4a52'; c.fillRect(P[0] - w * .55, P[1] - w * .47, w * 1.1, 8); c.fillStyle = '#5dff9a'; c.beginPath(); c.arc(P[0] + w * .55, P[1] - w * .2, 5, 0, 7); c.fill(); c.restore();
         A.printSheet(c, [P[0] - w * .5, P[1] - w * .47, w], pr, w * 1.3, wsjPage, 'up'); A.track(c, 'page', [P[0], P[1] - w * .47 - w * 1.3 * pr], 'held'); } }] }); },
   '8|If you had put a thousand dollars into Intel in': x => { const { ctx, t } = x, tt = W_(x, 'thousand', EV(x, 0, .41));   // СРЕДНИЙ зритель с копилкой «INTC»: на «thousand» опускает в прорезь купюры «$1,000», потом вторую
@@ -60,11 +61,11 @@ export const SHOTS = {
         label(c, [P[0] + 520, H * .3], '≈ $4,000', 78, u01(t, tf + .05, .35), { edge: '#5dff9a' }); }
       const pk = clamp((t - .2) / 1); if (pk > 0 && t < tf) { const hp = [P[0] - 420 + 60 * Math.sin(t * 4), P[1] - 330]; A.insertArm(c, { C: C.VW, sh: [hp[0] - 250, H + 120], hand: hp, k: 3.2, cuff: '#56647c', grip: 'open' }); } } }); },
   "8|The government's stake was suddenly worth several": x => { const { ctx, t } = x, ts = W_(x, 'several', EV(x, 0, 1.3)), up = ease(u01(t, 0, .35)), cnt = clamp((t - ts + .2) / .9);   // СРЕДНИЙ дядя Сэм в Овальном с калькулятором: на «several» на табло растёт «STAKE ▲» (delight)
-    const v = V(x, { cx: 820, cy: 480, k: 1.35 }, .2, .3), f = OVL.fsAt(860), A0 = [800, 860], HP = [A0[0] + 120 * f, A0[1] - 470 * f];
+    const v = V(x, { cx: 840, cy: 440, k: 1.35 }, .2, .12), f = OVL.fsAt(860), A0 = [800, 860], HP = [A0[0] + 130 * f, A0[1] - 430 * f];   // ревью 1: цилиндр в кадре (кадр выше, наезд слабее), калькулятор ×2 экраном к нам
     const disp = t < ts - .2 ? 'STAKE' : 'STAKE ' + '▲'.repeat(1 + Math.floor(cnt * 2.99));
     stage(x, OVL.L, v, { cast: [{ C: C.US, at: A0, fs: f, view: 'threeQuarter', facing: 1, keys: [[0, 'smug'], [ts + .15, 'delight']], look: t < ts + .4 ? [.4, .55] : [.1, 0], sp: '',
       R: { k: up, to: [HP[0] + 25 * f, HP[1]] }, L: { k: up, to: [HP[0] - 60 * f, HP[1] + 10 * f] },
-      after: (c, o) => { if (up > .2) { const P = [(o.hl[0] + o.hr[0]) / 2, (o.hl[1] + o.hr[1]) / 2 - 30 * o.s]; calc(c, P, 120 * o.s, disp, { a: -.12, dcol: t > ts - .2 ? '#0c5a1a' : '#1a2a1a' }); A.track(c, 'calc', P, 'held');
+      after: (c, o) => { if (up > .2) { const P = [(o.hl[0] + o.hr[0]) / 2, (o.hl[1] + o.hr[1]) / 2 - 30 * o.s]; calc(c, P, 240 * o.s, disp, { a: -.06, dcol: t > ts - .2 ? '#0c5a1a' : '#1a2a1a' }); A.track(c, 'calc', P, 'held');
         if (t > ts - .2) glowSpot(c, P[0], P[1] - 50 * o.s, 200 * o.s, '120,255,150', .35 * cnt); } } }] }); },
   '8|INVESTOR: Intel is back!': x => { const { ctx, t } = x, tb = W_(x, 'back', EV(x, 0, .68)), A0 = [960, 1050], f = TRD.fsAt(1050);   // СРЕДНИЙ инвестор на бирже: на «back» подбрасывает телефон и ловит (delight)
     const v = V(x, { cx: 960, cy: 640, k: 1.6 }, .2, .4), HP = [A0[0] + 100 * f, A0[1] - 470 * f], u = (t - tb) / .7, fly = u > 0 && u < 1;
@@ -75,11 +76,13 @@ export const SHOTS = {
   '8|AIDE: What changed?': x => { const { ctx, t } = x, A0 = [1180, 960], f = TRD.fsAt(960), sc = t > .15 ? Math.sin((t - .15) * 16) : 0, up = ease(u01(t, 0, .25));   // КРУПНО помощник: чешет затылок (question)
     const v = V(x, { cx: 1175, cy: 600, k: 2.6 }, .1, .4);
     stage(x, TRD.L, v, { blur: 3, cast: [{ C: C.AI, at: A0, fs: f, view: 'threeQuarter', facing: -1, keys: [[0, 'question']], look: [-.4, -.1], R: { k: up, to: [A0[0] + 70 * f + 10 * sc * f, A0[1] - 765 * f] }, tilt: .08 }] }); },
-  '8|INVESTOR: The chart!': x => { const { ctx, t } = x, A0 = [1330, 990], f = TRD.fsAt(990), jab = t > .2 ? Math.max(0, Math.sin((t - .2) * 14)) : 0, up = ease(u01(t, 0, .2));   // ВСТАВКА табло: инвестор тычет в монитор «INTC ▲▲▲» (happy)
+  '8|INVESTOR: The chart!': x => { const { ctx, t } = x, A0 = [1395, 990], f = TRD.fsAt(990), jab = t > .2 ? Math.max(0, Math.sin((t - .2) * 14)) : 0, up = ease(u01(t, 0, .2));   // ВСТАВКА табло: инвестор тычет в монитор «INTC ▲▲▲» (smile: глаза открыты, смотрит на табло)
     const v = V(x, { cx: 1440, cy: 610, k: 2 }, .15, .4), MQ = [[1614, 512], [1756, 505], [1756, 598], [1614, 603]];
     stage(x, TRD.L, v, { back: c => { A.quad(c, v, MQ, 160, 100, (q, w, h) => { q.fillStyle = '#06160c'; q.fillRect(0, 0, w, h); intc(q, 6, h * .38, w - 12, h * .56, 'ралли', clamp(t / .6), { lw: 4, glow: 'rgba(93,255,154,.8)' });
         txt(q, 'INTC ▲▲▲', w / 2, h * .24, h * .28, { col: '#b8ffd0', glow: 'rgba(93,255,154,.8)' }); }, { glow: '93,255,154', glowA: .3 }); },
-      cast: [{ C: C.INV, at: A0, fs: f, view: 'threeQuarter', facing: 1, keys: [[0, 'happy']], look: [.6, -.3], R: { k: up, to: [A0[0] + (150 + 40 * jab) * f, A0[1] - (690 + 30 * jab) * f] } }] }); },
+      // ревью 1: стоит ближе к табло, рука вытянута к краю монитора (цель — левая кромка табло), тычки к нему; взгляд на табло
+      cast: [{ C: C.INV, at: A0, fs: f, view: 'threeQuarter', facing: 1, keys: [[0, 'smile']], look: [.85, -.55], R: { k: up, to: aim(A0, f, [1620, 560], 205) }, pose: { lean: .05 * jab },
+        after: (c, o) => { if (up > .5) { const a = Math.atan2(S(v, [1620, 560])[1] - o.hr[1], S(v, [1620, 560])[0] - o.hr[0]), L = (26 + 10 * jab) * o.s; c.save(); c.strokeStyle = INK; c.lineCap = 'round'; c.lineWidth = 7 * o.s; c.beginPath(); c.moveTo(o.hr[0], o.hr[1]); c.lineTo(o.hr[0] + Math.cos(a) * L, o.hr[1] + Math.sin(a) * L); c.stroke(); c.restore(); } } }] }); },   // указательный палец к табло
 };
 export const OVER = {};
 const ALL = /^(?!lower:)/;
