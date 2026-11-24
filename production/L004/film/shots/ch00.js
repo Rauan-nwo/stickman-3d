@@ -32,8 +32,7 @@ export const intcScreen = (kind = 'весь', u = 1) => (x, w, h) => { x.fillSty
   txt(x, 'INTC', w * .3, h * .07, h * .09, CREAM, { max: w * .5 }); intc(x, w * .06, h * .22, w * .88, h * .6, kind, u, { lw: Math.max(1.5, w * .05), grid: false }); };
 // кабинет CEO Intel 2006 — вечер: тёплая лампа на столе (плейт: лампа справа), комната притемнена (постоянно — кадр не «мигает»)
 export const LAMP_P = [1268, 412], LAMP_POOL = [1180, 590, 260];
-export function ceoEvening(ctx, v, on = 1, room = .14) { night(ctx, room, '30,26,60');   // ночь — у плейта ядра (night: true); здесь лёгкая тень комнаты
-  A.lamp(ctx, v, { P: LAMP_P, r: 300, on, pool: LAMP_POOL, room: 0 }); }   // ревью 1 (S6): лампа только светит пятном, комнату не темнит/не светлит
+export function ceoEvening(ctx, v, on = 1) { A.lamp(ctx, v, { P: LAMP_P, r: 300, on, pool: LAMP_POOL, room: 0 }); }   // ночь — плейт ядра (scene(…, { night: true })); общего притемнения нет, лампа светит только пятном
 // Отеллини за столом CEO (сиденье desk): руки на столе; o — поверх
 export const OT_SEAT = { at: [970, 612], fs: .56, pin: 'seat' };   // сиденье desk (575, .5) ближе к столу и крупнее: кисти дотягиваются до столешницы
 export const otDesk = (o = {}) => ({ C: C.OT, ...OT_SEAT, view: 'front', facing: 1, pose: { legs: [] }, keys: [[0, 'calm']], light: [.6, -.8],
@@ -378,7 +377,7 @@ export const SHOTS = {
   "0|And here's the crazy part.": x => { const { t } = x, tc = W_(x, 'crazy', .5), on = A.lampK(t, tc - .04, { dur: .3, flicker: .8 });
     const v = drift({ cx: 990, cy: 470, k: 1.35 }, x, -30, 0, .07);
     scene(x, CEO.L, v, { night: true, back: c => { deskSheet(c, v, [880, 588], 70, (q, w, h) => { q.fillStyle = 'rgba(40,40,50,.3)'; for (let i = 0; i < 6; i++) q.fillRect(w * .12, h * (.2 + i * .1), w * .7, 3); }, .2); },
-      over: c => { night(c, .22, '24,22,56'); A.lamp(c, v, { P: LAMP_P, r: 320, on, pool: LAMP_POOL, room: 0 }); } }); },
+      over: c => { A.lamp(c, v, { P: LAMP_P, r: 320, on, pool: LAMP_POOL, room: 0 }); } }); },
 
   // #15 СРЕДНИЙ Отеллини за столом: на «disaster» на стол один за другим шлёпаются три конверта «iPHONE · NVIDIA · OPENAI» — летят со стороны камеры (не сквозь героя);
   //     подпись «PAUL OTELLINI» — своя, с первого кадра, ниже конвертов (OVER)

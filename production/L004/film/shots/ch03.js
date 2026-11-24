@@ -275,7 +275,7 @@ export const SHOTS = {
   '3|SWAN: Hard pass.': x => { const { t } = x, tp = W_(x, 'pass', .3), REL = [1118, 520], BIN = [1255, 905], ON = [1062, 590];
     const tr = tp + .06, pk = A.pick(t, { t0: Math.max(.06, tp - .26), at: ON, come: .1, then: [[tp - .02, [1098, 536]], [tr, REL], [tr + .12, [1126, 548]], [tr + .45, [1055, 592]]] });
     const q0 = A.toss(t, { t0: tr, from: REL, to: [BIN[0], BIN[1] - 120], h: 70, dur: .36, spin: .15, flat: .8 }), held = pk.inHand && q0.state === 'held';
-    const v = drift({ cx: 1140, cy: 630, k: 1.45 }, x, 16, 0, .05);
+    const v = drift({ cx: 1140, cy: 600, k: 1.33 }, x, 16, 0, .05);   // голова Свона и корзина целиком
     scene(x, CEO.L, v, { night: true, cast: [swanDesk({ keys: [[0, 'calm'], [tp, 'smug']], look: t < tr + .1 ? [.4, .4] : [.6, .7], R: { k: pk.k, to: pk.to } })],
       items: [{ y: 840, draw: c => { if (!pk.inHand) folder(c, toS(v, ON), 121 * v.k, 'OPENAI', '#c8a050', 0, .42, { size: 10 * v.k });
         if (q0.state === 'air') folder(c, toS(v, q0.P), 110 * v.k, 'OPENAI', '#c8a050', q0.a, q0.sy, { size: 10 * v.k });
