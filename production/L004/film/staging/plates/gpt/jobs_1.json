@@ -1,0 +1,29 @@
+[
+ {
+  "out": "raw/pcstore.png",
+  "promptFile": "prompts/pcstore.txt",
+  "refs": [
+   "refs/bg_restaurant_v2.png",
+   "refs/bg_nvidia_ceo_office.png"
+  ],
+  "refMode": "material"
+ },
+ {
+  "out": "raw/tsmc_fab.png",
+  "promptFile": "prompts/tsmc_fab.txt",
+  "refs": [
+   "refs/bg_restaurant_v2.png",
+   "refs/bg_nvidia_ceo_office.png"
+  ],
+  "refMode": "material"
+ },
+ {
+  "out": "raw/fab_site.png",
+  "promptFile": "prompts/fab_site.txt",
+  "refs": [
+   "refs/bg_restaurant_v2.png",
+   "refs/bg_nvidia_ceo_office.png"
+  ],
+  "refMode": "material"
+ }
+]

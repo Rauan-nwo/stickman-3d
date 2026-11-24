@@ -187,3 +187,6 @@ touched: raw/research/2026-11-23-l003-factcheck.md, production/L003/script.md, p
 
 ## [2026-11-23 21:00] video | L003 — музыка v2 по настроениям сцен (35 участков, 17 треков, мотив гэгов), master_v2.wav
 touched: production/L003/sound/music/MOOD_MAP.md, music/music_v2_spec.json, music/MUSIC.md, music/music_ledger.json, tools/music_v2.py, tools/full_check.py, README.md
+
+## [2026-11-24 11:45] video | L004 — герои и плейты до раскадровки: каркас film/ (копия L003), 14 новых героев + Джобс 2006, 10 GPT-плейтов + 13 локаций по ссылке, разметка 23 локаций, проверочная сборка
+touched: production/L004/assets_needed.md, production/L004/film/ (chars_L4.js, staging/, tools/, entries/test/, README.md)

@@ -1,0 +1,29 @@
+[
+ {
+  "out": "raw/intel_ceo.png",
+  "promptFile": "prompts/intel_ceo.txt",
+  "refs": [
+   "refs/bg_restaurant_v2.png",
+   "refs/bg_nvidia_ceo_office.png"
+  ],
+  "refMode": "material"
+ },
+ {
+  "out": "raw/wwdc.png",
+  "promptFile": "prompts/wwdc.txt",
+  "refs": [
+   "refs/bg_restaurant_v2.png",
+   "refs/bg_nvidia_ceo_office.png"
+  ],
+  "refMode": "material"
+ },
+ {
+  "out": "raw/earnings_call.png",
+  "promptFile": "prompts/earnings_call.txt",
+  "refs": [
+   "refs/bg_restaurant_v2.png",
+   "refs/bg_nvidia_ceo_office.png"
+  ],
+  "refMode": "material"
+ }
+]
