@@ -58,7 +58,7 @@ export const SHOTS = {
     stage(x, KIT.L, v, { blur: 6, over: c => { const P = [W / 2, H * .86]; c.save(); c.translate(P[0], P[1]); c.rotate(wob); c.translate(-P[0], -P[1]); const o = piggy(c, P, 190, { label: 'INTC', inflate: inf, facing: -1 }); c.restore();
       if (t > tf) { for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2 + t, rr0 = 330 + 30 * Math.sin(t * 6 + i); glowSpot(c, P[0] + Math.cos(a) * rr0, o.body[1] + Math.sin(a) * rr0 * .55, 50, '255,226,120', .55 * u01(t, tf, .3)); }
         label(c, [P[0] + 520, H * .3], '≈ $4,000', 78, u01(t, tf + .05, .35), { edge: '#5dff9a' }); }
-      const pk = clamp((t - .2) / 1); if (pk > 0 && t < tf) { const hp = [P[0] - 420 + 60 * Math.sin(t * 4), P[1] - 330]; A.insertArm(c, { C: C.VW, sh: [hp[0] - 300, H + 220], hand: hp, k: 3.2, cuff: '#56647c', grip: 'open' }); } } }); },
+      const pk = clamp((t - .2) / 1); if (pk > 0 && t < tf) { const hp = [P[0] - 420 + 60 * Math.sin(t * 4), P[1] - 330]; A.insertArm(c, { C: C.VW, sh: [hp[0] - 250, H + 120], hand: hp, k: 3.2, cuff: '#56647c', grip: 'open' }); } } }); },
   "8|The government's stake was suddenly worth several": x => { const { ctx, t } = x, ts = W_(x, 'several', EV(x, 0, 1.3)), up = ease(u01(t, 0, .35)), cnt = clamp((t - ts + .2) / .9);   // СРЕДНИЙ дядя Сэм в Овальном с калькулятором: на «several» на табло растёт «STAKE ▲» (delight)
     const v = V(x, { cx: 820, cy: 480, k: 1.35 }, .2, .3), f = OVL.fsAt(860), A0 = [800, 860], HP = [A0[0] + 120 * f, A0[1] - 470 * f];
     const disp = t < ts - .2 ? 'STAKE' : 'STAKE ' + '▲'.repeat(1 + Math.floor(cnt * 2.99));
@@ -74,7 +74,7 @@ export const SHOTS = {
       over: c => { if (fly) { const P = S(v, [hand[0] + 20 * f, hand[1] - 50 * f - 330 * f * 4 * u * (1 - u)]); c.save(); c.translate(P[0], P[1]); c.rotate(u * Math.PI * 4); c.scale(f * v.k * 1.6, f * v.k * 1.6); phoneChart(c); c.restore(); A.track(c, 'phone', P, 'air'); } } }); },
   '8|AIDE: What changed?': x => { const { ctx, t } = x, A0 = [1180, 960], f = TRD.fsAt(960), sc = t > .15 ? Math.sin((t - .15) * 16) : 0, up = ease(u01(t, 0, .25));   // КРУПНО помощник: чешет затылок (question)
     const v = V(x, { cx: 1175, cy: 600, k: 2.6 }, .1, .4);
-    stage(x, TRD.L, v, { blur: 3, cast: [{ C: C.AI, at: A0, fs: f, view: 'threeQuarter', facing: -1, keys: [[0, 'question']], look: [-.4, -.1], R: { k: up, to: [A0[0] + 70 * f + 10 * sc * f, A0[1] - 820 * f] }, tilt: .08 }] }); },
+    stage(x, TRD.L, v, { blur: 3, cast: [{ C: C.AI, at: A0, fs: f, view: 'threeQuarter', facing: -1, keys: [[0, 'question']], look: [-.4, -.1], R: { k: up, to: [A0[0] + 70 * f + 10 * sc * f, A0[1] - 765 * f] }, tilt: .08 }] }); },
   '8|INVESTOR: The chart!': x => { const { ctx, t } = x, A0 = [1330, 990], f = TRD.fsAt(990), jab = t > .2 ? Math.max(0, Math.sin((t - .2) * 14)) : 0, up = ease(u01(t, 0, .2));   // ВСТАВКА табло: инвестор тычет в монитор «INTC ▲▲▲» (happy)
     const v = V(x, { cx: 1440, cy: 610, k: 2 }, .15, .4), MQ = [[1614, 512], [1756, 505], [1756, 598], [1614, 603]];
     stage(x, TRD.L, v, { back: c => { A.quad(c, v, MQ, 160, 100, (q, w, h) => { q.fillStyle = '#06160c'; q.fillRect(0, 0, w, h); intc(q, 6, h * .38, w - 12, h * .56, 'ралли', clamp(t / .6), { lw: 4, glow: 'rgba(93,255,154,.8)' });

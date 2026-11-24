@@ -74,12 +74,12 @@ export const SHOTS = {
     stage(x, ERN.L, v, { back: c => A.quad(c, v, ERN.L.quad('screen'), 680, 320, (q, w, h) => { callGrid(q, w, h, [tile(C.INV, x, { keys: [[0, 'smile']], sp: 'INVESTOR', head: .1 })], { active: 0 });
       q.fillStyle = 'rgba(0,0,0,.55)'; q.fillRect(12, h - 44, 150, 32); txt(q, 'INVESTOR', 20, h - 28, 18, { col: '#fff', align: 'left' }); q.fillStyle = '#ff3a3a'; q.beginPath(); q.arc(w - 30, 30, 8, 0, 7); q.fill(); }, { glow: '120,170,255', glowA: .15 }) }); },
   '9|TAN: That was the good news.': x => { const { ctx, t } = x, tu = .25, tr = .55, h = ease(u01(t, tu, .3)), dn = ease(u01(t, tr + .1, .35)), off = t > tr;   // СРЕДНИЙ Тан: снимает очки (рука к лицу — очки в кисти — опускает), sad
-    const v = V(x, { cx: 965, cy: 450, k: 2.5 }, .1, .4), face = [965, 575 - 205 * .4], HP = off ? [lerp(face[0] + 18, 1010, dn), lerp(face[1] + 6, 568, dn)] : [lerp(1005, face[0] + 18, h), lerp(572, face[1] + 6, h)];
+    const v = V(x, { cx: 965, cy: 450, k: 2.5 }, .1, .4), face = [965, 580 - 470 * .4], HP = off ? [lerp(face[0] + 18, 1010, dn), lerp(face[1] + 6, 568, dn)] : [lerp(1005, face[0] + 18, h), lerp(572, face[1] + 6, h)];
     const glasses = A.held(q => { q.save(); q.rotate(Math.PI / 2 - .3); q.strokeStyle = 'rgba(150,150,160,.95)'; q.lineWidth = 3; q.fillStyle = 'rgba(190,215,235,.18)'; for (const dx of [-22, 22]) { rr(q, dx - 18, -10, 36, 20, 6); q.fill(); q.stroke(); } q.beginPath(); q.moveTo(-4, -3); q.lineTo(4, -3); q.stroke(); q.restore(); }, { abs: 0, id: 'glasses' });
     stage(x, ERN.L, v, { cast: [tanCall({ C: off ? C.TNG : C.TAN, keys: [[0, 'worried'], [tr, 'sad']], look: [0, off ? .35 : 0], L: { k: 1, to: [925, 572] }, R: { k: 1, to: HP }, heldR: off ? glasses : null })] }); },
   '9|That thousand dollars from June?': x => { const { ctx, t } = x, hug = ease(u01(t, .1, .5));   // СРЕДНИЙ зритель с раздутой копилкой «≈ $4,000» обнимает её (worried)
     const v = V(x, { cx: 860, cy: 520, k: 1.75 }, .25, .6), PG = [905, 600];
-    stage(x, KIT.L, v, { cast: [{ C: C.VW, ...KIT.L.seat('seatL'), stance: 'sitR', view: 'threeQuarter', facing: 1, keys: [[0, 'worried']], look: [.6, .4], sp: '', R: { k: hug, to: [880, 520] }, L: { k: hug, to: [850, 545] } }],
+    stage(x, KIT.L, v, { cast: [{ C: C.VW, ...KIT.L.seat('seatL'), stance: 'sitR', view: 'threeQuarter', facing: 1, keys: [[0, 'worried']], look: [.6, .4], sp: '', R: { k: hug, to: [870, 525] }, L: { k: hug, to: [800, 560] } }],
       items: [{ y: 880, draw: c => { const P = S(v, PG), r = 54 * v.k * .9; piggy(c, P, r, { label: 'INTC', inflate: 1.5, facing: -1 }); label(c, [P[0] + r * 1.5, P[1] - r * 3.5], '≈ $4,000', 34, 1, { edge: '#5dff9a' }); A.track(c, 'piggy', P, 'lying'); } }] }); },
   "9|By late November, it's worth less than four hundre": x => { const { ctx, t } = x, tf = W_(x, 'four', EV(x, 0, 2.22)), df = ease(u01(t, tf - .25, .7)), inf = lerp(1.5, .78, df);   // ВСТАВКА копилка сдувается: на «four» купюры вылетают из прорези и улетают, ярлык «< $400»
     const v = V(x, { cx: 905, cy: 560, k: 3.2 }, .1, .4), wob = df > 0 && df < 1 ? .05 * Math.sin(t * 40) : 0;
@@ -116,7 +116,7 @@ export const SHOTS = {
     stage(x, TRD.L, v, { back: c => { const a = S(v, [640, 52]), b = S(v, [1560, 150]); c.save(); c.fillStyle = g > 0 ? `rgba(10,40,20,${(.9 * g).toFixed(2)})` : 'rgba(0,0,0,0)'; rr(c, a[0], a[1], b[0] - a[0], b[1] - a[1], 12); c.fill();
         if (g > 0) { txt(c, 'INTC +16% ▲', (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (b[1] - a[1]) * .7, { col: '#b8ffd0', glow: 'rgba(93,255,154,.9)', max: b[0] - a[0] - 20 }); glowSpot(c, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 500, '93,255,154', .4 * g); } c.restore(); },
       cast: [{ C: C.TR2, ...TRD.L.stand('trader2'), view: 'threeQuarter', facing: 1, keys: [[0, 'stone'], [tj + .05, 'surprised']], look: [.2, -.8], sp: '', R: { k: g, to: [790 + 80 * f2, 905 - 800 * f2] } },
-        { C: C.TR1, ...TRD.L.stand('trader'), view: 'threeQuarter', facing: -1, keys: [[0, 'stone'], [tj + .05, 'delight']], look: [-.2, -.8], sp: '', pose: { dy: -140 * jp }, L: { k: g, to: [1180 - 120 * f2, 905 - 900 * f2 - 140 * jp * f2] }, R: { k: g, to: [1180 + 120 * f2, 905 - 900 * f2 - 140 * jp * f2] } }] }); },
+        { C: C.TR1, ...TRD.L.stand('trader'), view: 'threeQuarter', facing: -1, keys: [[0, 'stone'], [tj + .05, 'delight']], look: [-.2, -.8], sp: '', pose: { dy: -140 * jp }, L: { k: g, to: [1180 - 120 * f2, 905 - 760 * f2 - 140 * jp * f2] }, R: { k: g, to: [1180 + 120 * f2, 905 - 760 * f2 - 140 * jp * f2] } }] }); },
 };
 export const OVER = {};
 const ALL = /^(?!lower:)/;
