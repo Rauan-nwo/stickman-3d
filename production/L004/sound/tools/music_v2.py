@@ -105,7 +105,8 @@ def main():
     ap.add_argument('--spec', default=str(MUS / 'music_v2_spec.json')); a = ap.parse_args()
     STEMS = Path(a.stems); OD = OUT / 'full_v2'; OD.mkdir(parents=True, exist_ok=True)
     S = json.load(open(a.spec, encoding='utf-8'))
-    tim = json.load(open(L / 'animatic/timing.json', encoding='utf-8')); total = float(tim['total']); N = int(round(total * SR))
+    tim = json.load(open(L / 'animatic/timing.json', encoding='utf-8')); total0 = float(tim['total']); N0 = int(round(total0 * SR))
+    total = total0 + S.get('tail_s', 0.0); N = int(round(total * SR))   # L004: хвост музыки после картинки (аутро, правило 11–12 Топлеса); стемы дополняются тишиной
     WORDS = json.load(open(L / 'animatic/words.json', encoding='utf-8'))['words']
 
     def at_of(x):
@@ -119,7 +120,9 @@ def main():
     xfd = S['xf_default']; beds = S['beds']
     for b in beds: b['t0'] = at_of(b['t0']); b['t1'] = at_of(b['t1'])
     for i, b in enumerate(beds):
-        if i and abs(beds[i - 1]['t1'] - b['t0']) > 1e-3: log.append(f'!! {b["id"]}: t0 {b["t0"]} ≠ t1 предыдущего {beds[i - 1]["t1"]}')
+        if i and abs(beds[i - 1]['t1'] - b['t0']) > 1e-3:
+            gap_ok = b['t0'] > beds[i - 1]['t1'] and any(at_of(m['t0']) <= beds[i - 1]['t1'] + .05 and at_of(m['t1']) >= b['t0'] - .05 for m in S.get('stops', []))
+            log.append(f'{"   стоп" if gap_ok else "!!"} {beds[i - 1]["t1"]:.2f}–{b["t0"]:.2f}' + ('' if gap_ok else f' — {b["id"]}: t0 ≠ t1 предыдущего'))
         xin = b.get('xf_in', xfd if i else 0.0)
         xout = b.get('xf_out', beds[i + 1].get('xf_in', xfd) if i + 1 < len(beds) else 0.0)
         a0 = max(0.0, b['t0'] - xin / 2); a1 = min(total, b['t1'] + xout / 2); tid = b['file']
@@ -139,9 +142,18 @@ def main():
         if ni: seg[:ni] *= ramp(ni)[:, None]
         if no: seg[n - no:] *= ramp(no, False)[:, None]
         if b.get('tail_fade'): k = int(b['tail_fade'] * SR); seg[n - k:] *= np.linspace(1, 0, k, dtype='float32')[:, None]
+        if b.get('tapestop'):   # «остановка плёнки»: скорость 1 -> 0 за D с, конец куска — тишина (правило 6 Топлеса)
+            Dt = b['tapestop']; k = int(Dt * SR); j0 = n - k; tau = np.arange(k) / SR; pos = j0 + (tau - tau ** 2 / (2 * Dt)) * SR
+            for ch in range(2): seg[j0:, ch] = np.interp(pos, np.arange(n), seg[:, ch])
+            seg[j0:] *= np.linspace(1, .3, k, dtype='float32')[:, None]; f = int(.04 * SR); seg[n - f:] *= ramp(f, False)[:, None]
         music[i0:i0 + n] += seg[:N - i0]; del seg, body
         b['src_used'] = round(src0, 2)
         log.append(f'{b["id"]} {b["mood"]:9s} {b["t0"]:7.2f}-{b["t1"]:7.2f} {tid:30s} src {src0:7.2f} chunk {lu:6.1f} LUFS gain {g:+5.1f}')
+
+    # подъёмы громкости по участку (финал: к вопросу в комментарии +3…4 дБ) — до прижима и стража, чтобы страж их учёл
+    for rp in S.get('ramps', []):
+        t0r, t1r = at_of(rp['t0']), at_of(rp['t1']); te = at_of(rp.get('t_end', total)); i0, i1, ie = int(t0r * SR), int(t1r * SR), min(N, int(te * SR))
+        music[i0:i1] *= lin(np.linspace(0, rp['db'], i1 - i0)).astype('float32')[:, None]; music[i1:ie] *= lin(rp['db'])
 
     # стинги: мотивы по видам, время — слово голоса; прижим фона под стингом (интервалы, а не дорожка на весь фильм)
     MOT = {}
@@ -155,10 +167,10 @@ def main():
     for st in S['stings']:
         t = at_of(st['at']); x, M = MOT[st['kind']]; stings.append({**st, 't': round(t, 3), 'gain_db': st.get('gain_db', 0)})
     dips = [(st['t'] - .25, st['t'] + st.get('dip', MOT[st['kind']][1].get('dip_s', 1.0)), MOT[st['kind']][1]['dip_db']) for st in stings]
-    dips += [(at_of(m['t0']), at_of(m['t1']), m['db']) for m in S.get('mutes', [])]
-    r = int(.12 * SR)
-    for d0, d1, ddb in dips:
-        i0, i1 = int(d0 * SR), int(d1 * SR); dl = lin(ddb)
+    dips = [(*d, .12) for d in dips] + [(at_of(m['t0']), at_of(m['t1']), m['db'], .12) for m in S.get('mutes', [])]
+    dips += [(at_of(m['t0']), at_of(m['t1']), -70, m.get('ramp', .03)) for m in S.get('stops', [])]   # стоп-тишина (правило 5 Топлеса): музыка ≤ −50 LUFS
+    for d0, d1, ddb, rs in dips:
+        r = max(48, int(rs * SR)); i0, i1 = int(d0 * SR), int(d1 * SR); dl = lin(ddb)
         env = np.ones(i1 - i0 + 2 * r, 'float32'); env[r:-r] = dl
         env[:r] = 1 - (1 - dl) * (1 - ramp(r, False)); env[-r:] = 1 - (1 - dl) * (1 - ramp(r))
         a_ = max(0, i0 - r); b_ = min(N, i1 + r); music[a_:b_] *= env[a_ - (i0 - r):a_ - (i0 - r) + (b_ - a_)][:, None]
@@ -169,10 +181,10 @@ def main():
     for k in MOT: x, M = MOT[k]; MOT[k] = (Pedalboard([PeakFilter(E['peak_hz'], E['gain_db'], E['q'])])(x.T.copy(), SR).T.astype('float32'), M)
 
     # огибающая голоса (кадры 10 мс), читается блоками
-    hop = 480; vf = sf.SoundFile(str(STEMS / 'voice.wav')); assert vf.frames == N, (vf.frames, N)
+    hop = 480; vf = sf.SoundFile(str(STEMS / 'voice.wav')); assert vf.frames == N0, (vf.frames, N0)
     rms = []
     for s in range(0, N, B):
-        y = vf.read(min(B, N - s), dtype='float32').mean(1); nf = len(y) // hop
+        y = vf.read(min(B, N - s), dtype='float32'); y = (np.r_[y, np.zeros((min(B, N - s) - len(y), 2), 'float32')] if len(y) < min(B, N - s) else y).mean(1); nf = len(y) // hop
         rms.append(np.sqrt(np.mean(y[:nf * hop].reshape(nf, hop) ** 2, 1) + 1e-12))
     vf.close(); rms = np.concatenate(rms)
     act = 20 * np.log10(rms) > -42
@@ -241,26 +253,50 @@ def main():
         if over > 0:   # срезаем стинг на превышение (вычитаем часть, уже лежащую в музыке)
             a_, b_ = max(0, i0), min(N, i0 + len(y)); music[a_:b_] -= y[a_ - i0:b_ - i0] * (1 - lin(-over)); capped.append((round(float(st['t']), 2), round(float(over), 1)))
             st['_p4'] -= over
+    # райзеры (правило 6): шум нарастает до −rel_db к голосу и обрывается на слове-раскрытии
+    risers = []
+    for rz in S.get('risers', []):
+        te = at_of(rz['to']); Dz = rz['dur']; k = int(Dz * SR); rng = np.random.default_rng(7)
+        z = rng.standard_normal((k, 2)).astype('float64'); out = np.zeros_like(z); nb = 24
+        from scipy import signal as SG
+        for j in range(nb):   # полоса растёт: срез 400 Гц -> 9 кГц
+            a_, b_ = j * k // nb, (j + 1) * k // nb; fc = 400 * (9000 / 400) ** (j / (nb - 1)); pad_ = 2048
+            sos = SG.butter(2, [max(100, fc * .35), min(20000, fc)], 'bandpass', fs=SR, output='sos'); seg_ = SG.sosfilt(sos, z[max(0, a_ - pad_):b_], axis=0)
+            out[a_:b_] = seg_[-(b_ - a_):]
+        env = np.exp(np.linspace(np.log(lin(-30)), 0, k)) ; out *= env[:, None]; f = int(.008 * SR); out[-f:] *= np.linspace(1, 0, f)[:, None]
+        p_end = 10 * np.log10(np.mean(out[-int(.4 * SR):] ** 2) + 1e-12); gz = (vref_master - rz.get('rel_db', 4.0)) - p_end - mg
+        i0 = int(te * SR) - k; music[i0:i0 + k] += (out * lin(gz)).astype('float32')
+        risers.append({'to': round(te, 2), 'dur': Dz, 'end_vs_voice_db': -rz.get('rel_db', 4.0), 'why': rz.get('why', '')})
     music *= lin(mg)
+    # «только музыка — на уровень голоса» (правило 11): титры глав и аутро — музыка вперёд до уровня голоса − db
+    fwd = []
+    for fw in S.get('forward', []):
+        t0f, t1f = at_of(fw['t0']), at_of(fw['t1']); i0, i1 = int(t0f * SR), min(N, int(t1f * SR))
+        if i1 - i0 < int(.3 * SR): continue
+        pm = 10 * np.log10(np.mean(music[i0:i1] ** 2) + 1e-12); g = float(np.clip((vref_master - fw.get('db', 3.0)) - pm, 0, fw.get('max_up', 14.0)))
+        rr = int(fw.get('ramp', .15) * SR); env = np.full(i1 - i0, lin(g), 'float32')
+        env[:rr] = np.linspace(1, lin(g), rr); env[-rr:] = np.linspace(lin(g), 1, rr) if fw.get('ramp_out', True) else lin(g)
+        music[i0:i1] *= env[:, None]; fwd.append({'t0': round(t0f, 2), 't1': round(t1f, 2), 'up_db': round(g, 1), 'why': fw.get('why', '')})
     for st in stings: st['vs_voice_db'] = round(st['_p4'] + mg - vref_master, 1); st.pop('_p4', None)
 
     # сведение и мастер (кусками по 60 с)
     names = ('voice', 'sfx', 'amb'); files = {k: sf.SoundFile(str(STEMS / f'{k}.wav')) for k in names}
-    assert all(f.frames == N for f in files.values()), {k: f.frames for k, f in files.items()}
+    assert all(f.frames == N0 for f in files.values()), {k: f.frames for k, f in files.items()}
     pre = OD / 'premix.wav'; B2 = 60 * SR
     with sf.SoundFile(str(pre), 'w', SR, 2, 'FLOAT') as fo:
         for s in range(0, N, B2):
             y = music[s:s + B2].copy()
-            for f in files.values(): f.seek(s); y += f.read(min(B2, N - s), dtype='float32')
+            for f in files.values():
+                if s < N0: f.seek(s); z = f.read(min(B2, N0 - s), dtype='float32'); y[:len(z)] += z
             fo.write(y)
     for f in files.values(): f.close()
-    gain = -14.0 - ebur(pre)['I']; dst = Path(a.out)
+    gain = -14.0 - ebur(pre)['I']; dst = Path(a.out); CEIL = S.get('ceiling_dbtp', R.MIX['ceiling_dbtp'])   # L004: −1.3 dBTP и после AAC
     for it in range(4):
         with sf.SoundFile(str(pre)) as fi, sf.SoundFile(str(dst), 'w', SR, 2, 'PCM_24') as fo:
             for s in range(0, N, B2):
-                y, _ = R.true_peak_limit(fi.read(min(B2, N - s), dtype='float32') * lin(gain), R.MIX['ceiling_dbtp'] - .3); fo.write(y)
+                y, _ = R.true_peak_limit(fi.read(min(B2, N - s), dtype='float32') * lin(gain), CEIL - .3); fo.write(y)
         m = ebur(dst); print(f'проход {it + 1}: {gain:+.2f} дБ -> {m}', flush=True)
-        if abs(m['I'] + 14) <= .15 and m['TP'] <= R.MIX['ceiling_dbtp']: break
+        if abs(m['I'] + 14) <= .15 and m['TP'] <= CEIL: break
         gain += -14 - m['I']
     pre.unlink(missing_ok=True)
     music *= lin(gain); sf.write(str(OD / 'music.wav'), music, SR, subtype='PCM_24')
@@ -269,7 +305,9 @@ def main():
     st_l = {'music': round(ebur(OD / 'music.wav')['I'], 1)}
     for k in names: st_l[k] = round(ebur(STEMS / f'{k}.wav')['I'] + gain, 1)
     vfile = sf.SoundFile(str(STEMS / 'voice.wav'))
-    def rv(s0, n): vfile.seek(s0); return vfile.read(n, dtype='float32') * lin(gain)
+    def rv(s0, n):
+        if s0 >= N0: return np.zeros((n, 2), 'float32')
+        vfile.seek(s0); z = vfile.read(min(n, N0 - s0), dtype='float32') * lin(gain); return np.r_[z, np.zeros((n - len(z), 2), 'float32')] if len(z) < n else z
     rm = lambda s0, n: music[s0:s0 + n]
     db_ = lambda p: 10 * np.log10(p + 1e-12)
     w = int(1.5 * SR); nw = N // w; vp, mp = db_(winpow(rv, N, w)), db_(winpow(rm, N, w))
@@ -286,6 +324,23 @@ def main():
     for (i0, y) in stingbus:
         for kk in range(max(0, i0) // w, min(nw - 1, (i0 + len(y)) // w) + 1): st_win[kk] = True
     marg_beds = (vp - mp)[sp & ~st_win]
+    # стопы: самое громкое окно 400 мс музыки внутри (без краёв 0.05 с), dBFS после мастера
+    stops_rep = []
+    for m_ in S.get('stops', []):
+        t0s, t1s = at_of(m_['t0']), at_of(m_['t1']); i0, i1 = int((t0s + .05) * SR), int((t1s - .05) * SR); w4 = int(.4 * SR)
+        mx = max(10 * np.log10(np.mean(music[j:j + w4] ** 2) + 1e-12) for j in range(i0, max(i0 + 1, i1 - w4), int(.05 * SR)))
+        stops_rep.append({'t0': round(t0s, 2), 't1': round(t1s, 2), 'len': round(t1s - t0s, 2), 'music_max400_dbfs': round(float(mx), 1), 'why': m_.get('why', '')})
+    # эффекты к пикам голоса: 50-мс RMS, пик каждого события эффектов (локальный максимум > −70 dBFS) против p95 речи
+    from scipy.ndimage import maximum_filter1d as _mf
+    sfile = sf.SoundFile(str(STEMS / 'sfx.wav'))
+    def rs_(s0, n):
+        if s0 >= N0: return np.zeros((n, 2), 'float32')
+        sfile.seek(s0); z = sfile.read(min(n, N0 - s0), dtype='float32') * lin(gain); return np.r_[z, np.zeros((n - len(z), 2), 'float32')] if len(z) < n else z
+    w5 = int(.05 * SR); vfile = sf.SoundFile(str(STEMS / 'voice.wav')); v5 = db_(winpow(rv, N, w5)); s5 = db_(winpow(rs_, N, w5)); sfile.close(); vfile.close()
+    vpk = float(np.percentile(v5[v5 > np.percentile(v5, 90) - 20], 95)); pk = (s5 == _mf(s5, 9)) & (s5 > -70); d_ = s5[pk] - vpk
+    sfx_rep = {'voice_p95_50ms_dbfs': round(vpk, 1), 'events': int(pk.sum()), 'median': round(float(np.median(d_)), 1), 'p95': round(float(np.percentile(d_, 95)), 1),
+               'max': round(float(d_.max()), 1), 'pct_within_-12': round(float(np.mean(d_ <= -12) * 100), 1),
+               'note': 'пик 50-мс RMS события эффектов минус p95 50-мс RMS речи; цель Топлеса — 12–20 дБ ниже'}
     rep = {'music_gain_to_target_db': round(mg, 2), 'master_gain_db': round(gain, 2), 'ebur128': m, 'stem_lufs': st_l,
            'voice_minus_music_under_speech_db': {'median': round(float(np.median(marg)), 1), 'p10': round(float(np.percentile(marg, 10)), 1),
                                                  'p5': round(float(np.percentile(marg, 5)), 1), 'pct_ge_8db': round(float(np.mean(marg >= 8) * 100), 1),
@@ -293,6 +348,7 @@ def main():
                                                  'note': 'окна 1.5 с с речью; beds_only — без окон, где лежит стинг'},
            'music_rms_db_speech_vs_gaps': {'note': 'окна 100 мс: под речью / в паузах без голоса ≥ 1 с', 'speech_median': round(float(np.median(m2[sp2])), 1), 'gaps_median': round(float(np.median(gapm)), 1) if len(gapm) else None},
            'stings': [{k: v for k, v in s.items() if k in ('kind', 't', 'why', 'vs_voice_db')} for s in stings], 'stings_capped': capped,
+           'stops': stops_rep, 'risers': risers, 'forward': fwd, 'sfx_vs_voice_peaks_db': sfx_rep,
            'stings_note': 'vs_voice_db — самое громкое окно 400 мс стинга против медианы окна 400 мс речи (после прижима голосом); цель ≤ −sting_below_voice_db',
            'segments_before_guard': pre_bad, 'guard_extra_db': {'max': round(float(extra.max()), 1), 'pct_time_gt1db': round(float(np.mean(extra > 1) * 100), 1)},
            'beds': log, 'total': total, 'samples': N}

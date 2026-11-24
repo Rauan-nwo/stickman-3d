@@ -24,8 +24,9 @@ def env(x, hop=48):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--video', default='film/out/full_sound.mp4'); ap.add_argument('--mix', default='sound/out/full/mix.wav', help='v2: sound/out/master_v2.wav'); ap.add_argument('--out', default='sound/out/full/full_check.json'); a = ap.parse_args()
-    T = json.load(open(L / 'animatic/timing.json', encoding='utf-8')); total_f = round(T['total'] * 30)
+    ap = argparse.ArgumentParser(); ap.add_argument('--video', default='film/out/full_sound.mp4'); ap.add_argument('--mix', default='sound/out/full/mix.wav', help='v2: sound/out/master_v2.wav'); ap.add_argument('--out', default='sound/out/full/full_check.json')
+    ap.add_argument('--tail', type=float, default=0.0, help='L004: хвост аутро после картинки, с (последний кадр продлён)'); a = ap.parse_args()
+    T = json.load(open(L / 'animatic/timing.json', encoding='utf-8')); total_f = round((T['total'] + a.tail) * 30)
     v = L / a.video
     nf = int(subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', str(v)], capture_output=True, text=True).stdout.strip())
     dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(v)], capture_output=True, text=True).stdout)

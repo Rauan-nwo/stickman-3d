@@ -42,6 +42,10 @@ export const EXTRA = [
   ['0|losing four hundred dollars be', [
     { w: 'four', snd: 'cash.register', gain: -4, what: '«−$400» купюры вылетают из кармана: касса' },
   ]],
+  // ---- список «In the next ten minutes…» (Топлес, правило 8): свист на каждый пункт, ≈ −15 дБ к голосу ----
+  ...[['0|why Intel turned down the iPhon', 'iPhone'], ['0|how it could have bought Nvidia', 'Nvidia'], ['0|why it said no to OpenAI,', 'OpenAI'],
+      ['0|why the fanciest factories on E', 'factories'], ['0|how Apple quietly walked out,', 'Apple'], ['0|and why the US government now', 'government']]
+    .map(([k, w]) => [k, [{ t: 0.0, snd: 'whoosh.air', gain: 0, what: `список: пункт «${w}» — свист на входе пункта` }]]),
   // ---- поворот финала (как BUT-акцент) ----
   ["10|Until it wasn't.", [
     { w: 'until', snd: 'hit.punch', gain: -2, what: 'поворот «Until it wasn\'t.» — удар на входе (стинг but — в музыке)' },

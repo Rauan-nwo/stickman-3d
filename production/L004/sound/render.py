@@ -108,6 +108,11 @@ MID_SKIP = {'air.move', 'hit.event', 'tag.tick', 'body.pass',   # L002: блик
             'whoosh.small', 'hit.kick', 'cloth.slide', 'glass.lift', 'glasses.tick', 'servo'}
 # (19.11, проход по звуку по просьбе Рауана: в mid вернулись осмысленные фоли — страница, бумага, стул, рукопожатие, пыль, стропы,
 #  щелчок, наушники, лампа; выкидываются только декоративные толчки/блики/«воздух»)
+# L004, подача по Топлесу (raw/research/2026-11-24-toples-delivery-study.md, «Музыка и звук (подробно)», правило 9; решение 2026-11-24):
+# уровень класса считается к медиане 50-мс RMS речи (vref), пики речи ≈ vref + 5 дБ -> max_db −10 ≈ «на 15 дБ ниже пиков голоса» (замер: p95 событий ≤ −12);
+# тише min_db (−28) звук всё равно тонет под музыкой — не ставим; мем-звуки и мелкие камерные удары — вон; свист склейки — только на смене места.
+TOPLESS = {'on': True, 'max_db': -10.0, 'min_db': -28.0, 'cut_gain_max': -3,
+           'drop': {'beat', 'snap.soft', 'spring', 'wink', 'bot.giggle', 'bot.sigh', 'confetti.pop', 'laugh.group', 'laugh.man', 'laugh.woman', 'laugh.jensen'}}
 AMB_BY_DENSITY = {'full': 13.0, 'mid': 10.0, 'lean': 8.0}   # L003: в L002 фон вышел −56.8 LUFS (Рауан: слишком тихо) — цель −45…−48
 LEAN_SKIP = {'cloth.rustle', 'cloth.slide', 'headphone', 'dust.puff', 'glasses.tick', 'glass.lift', 'servo', 'lamp.buzz', 'lamp.flicker', 'tape.clack',
              'air.move', 'hit.event', 'chair.creak', 'chair.scrape', 'tag.tick', 'clip.snap', 'whoosh.cut', 'glint', 'motor.hum', 'box.lid', 'af.beep',
@@ -345,11 +350,15 @@ def render_sfx(cues, bank, t0, n, vref, bed_at, mask, density='mid'):
         snd = c['snd']
         if density == 'lean' and (snd in LEAN_SKIP or c.get('ducked')): continue
         if density == 'mid' and (snd in MID_SKIP or (c.get('ducked') and snd.startswith('snap'))): continue
+        if TOPLESS['on'] and (snd in TOPLESS['drop'] or (snd == 'whoosh.cut' and c.get('gain', 0) <= TOPLESS['cut_gain_max'])): continue
         snd = c['snd']; seed = int(hashlib.md5(c['id'].encode()).hexdigest()[:6], 16) % 997 + 1
         y = bank.get(snd, seed % 7 + 1, c.get('dur'), c.get('n'))
         if snd in VARY: y = vary(y, seed)
         span = c.get('align') == 'span'
         lv = LEVEL.get(snd, -14) + c.get('gain', 0) + MIX['sfx_trim_db']
+        if TOPLESS['on']:   # L004 (Топлес, правило 9): эффекты — подсветка на 12–20 дБ ниже пиков голоса; самые мелкие — вон
+            if lv < TOPLESS['min_db']: continue
+            lv = min(lv, TOPLESS['max_db'])
         y = y * (vref * lin(lv) / max(level_ref(y, span), 1e-9))
         pk = float(np.abs(y).max())   # короткий щелчок с тем же RMS даёт огромный пик: пик не выше +peak_cap_db к уровню голоса
         if pk > vref * lin(MIX['peak_cap_db'] + min(0, c.get('gain', 0))): y = y * (vref * lin(MIX['peak_cap_db'] + min(0, c.get('gain', 0))) / pk)
