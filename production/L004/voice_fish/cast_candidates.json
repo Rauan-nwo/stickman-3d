@@ -1,0 +1,160 @@
+{
+  "OTELLINI": [
+    {
+      "label": "peter",
+      "id": "a84d19016bc34098b3c89d78f9299e33"
+    },
+    {
+      "label": "James_FE",
+      "id": "3863442a6d7b46d0adc17c62829d9150"
+    },
+    {
+      "label": "Tom_Pearl",
+      "id": "f4923bed889f48c79ebb455e6c45e9f5"
+    },
+    {
+      "label": "Voice_DL",
+      "id": "1936333080804be19655c6749b2ae7b2"
+    }
+  ],
+  "INTEL EXEC": [
+    {
+      "label": "Energetic_Male",
+      "id": "802e3bc2b27e49c2995d23ef70e6ac89"
+    },
+    {
+      "label": "Larrry_Advertising",
+      "id": "d114dfc1ac7f422d88faf45da0f937e3"
+    },
+    {
+      "label": "American_Tech_Review",
+      "id": "a80cf1a25ee848c78d61ebcbe68be474"
+    }
+  ],
+  "SWAN": [
+    {
+      "label": "Mp40",
+      "id": "e978dba06f7047a787221160b3e2daa0"
+    },
+    {
+      "label": "ton",
+      "id": "b97618c195814c9fb7558ea34093cd28"
+    },
+    {
+      "label": "Stoic",
+      "id": "2947ec32c7e1479c8ec5628a1fc035f1"
+    }
+  ],
+  "TSMC ENGINEER": [
+    {
+      "label": "Alex",
+      "id": "b5f4515fd395410b9ed3aef6fa51d9a0"
+    },
+    {
+      "label": "adam_adam",
+      "id": "9259a7392c454a1eb6436141abb5a558"
+    },
+    {
+      "label": "Adam",
+      "id": "722523118ee94709b661502c76b016b7"
+    }
+  ],
+  "INTEL ENGINEER": [
+    {
+      "label": "boy",
+      "id": "d9ce1833c191476db346efb50aa20722"
+    },
+    {
+      "label": "Nex_Watch_TV",
+      "id": "eebc395fe36b45a8b313fca358c34a92"
+    },
+    {
+      "label": "CALM_NORMAL",
+      "id": "0b74ead073f2474a904f69033535b98e"
+    }
+  ],
+  "APPLE ENGINEER": [
+    {
+      "label": "Ethan",
+      "id": "536d3a5e000945adb7038665781a4aca"
+    },
+    {
+      "label": "steavo",
+      "id": "2a2d3ad1c9904c7e908a31c3ba9c47e4"
+    },
+    {
+      "label": "Lans",
+      "id": "b743cc6093ec48aa869133ee542fcdfc"
+    }
+  ],
+  "GELSINGER": [
+    {
+      "label": "old_man_calm_friendly",
+      "id": "f4011527d52045bebe004aa874695276"
+    },
+    {
+      "label": "Hi_there_sample",
+      "id": "24379298f58f4d3a9da1685030f50f68"
+    },
+    {
+      "label": "Marcus_the_worm",
+      "id": "8bed0e9b444046e2bf72da4b251d9a1d"
+    }
+  ],
+  "CUSTOMER": [
+    {
+      "label": "Measured_Storyteller",
+      "id": "8906b5268cae414fb9b8d3da6e84413d"
+    },
+    {
+      "label": "Woman_professional_deep",
+      "id": "e5653035f4bd402da1762114d0587e29"
+    },
+    {
+      "label": "Abby",
+      "id": "f6a19fe5ab494e1fa51bb1476d583a44"
+    }
+  ],
+  "INTEL": [
+    {
+      "label": "Christopher",
+      "id": "5242b14421644f79967a481e5debed0b"
+    },
+    {
+      "label": "alex",
+      "id": "1d52151a55eb4878a997bd06e816b5f6"
+    },
+    {
+      "label": "SK1",
+      "id": "7295a63f84f64fa29730719b83239ebd"
+    }
+  ],
+  "TAN": [
+    {
+      "label": "old_man_measured",
+      "id": "4d801c05a9314e15996a2a8d00bac2b6"
+    },
+    {
+      "label": "BOOK_RECORD_REGULAR",
+      "id": "f8dfe9c83081432386f143e2fe9767ef"
+    },
+    {
+      "label": "Psychological",
+      "id": "c8c398f58ea74012969c3d9e51dd086c"
+    }
+  ],
+  "INVESTOR": [
+    {
+      "label": "WNBA_VOICEOVER",
+      "id": "fb7ec16ca51a45a5a4db881244d7990a"
+    },
+    {
+      "label": "Adam_8f0d",
+      "id": "8f0d80aa445544ff82d1237bbba7e270"
+    },
+    {
+      "label": "Alex_American_Young_male",
+      "id": "078eaa5208ca42a1909d2e6fac9c93f7"
+    }
+  ]
+}

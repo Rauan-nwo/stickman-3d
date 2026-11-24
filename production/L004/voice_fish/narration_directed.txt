@@ -1,0 +1,261 @@
+{tempo=0.92} [mysterious] Look at this chart.
+{tempo=0.96 gap=0.35} [curious] Bitcoin?
+{tempo=0.96 gap=0.5} [amused] My sleep schedule?
+{tempo=0.92 gap=0.5} [serious] No.
+{tempo=1.06} [confident] This is Intel.
+{tempo=1.06} [confident] The company that's probably inside the computer [emphasis] you're watching this on.
+{tempo=1.06} [excited] In June, Intel hit an all-time record.
+{tempo=1.06} [confident] The stock had almost quadrupled in six months.
+{tempo=0.96} [serious] Then, on October thirtieth, it had its worst day since 1974.
+{tempo=0.9} [serious] One afternoon.
+{tempo=0.9} [shocked] One hundred and forty billion dollars — [break] gone.
+{tempo=1.0} [amused] That's like every person in America losing four hundred dollars before dinner.
+{tempo=1.02} [excited] And here's the crazy part.
+{tempo=1.0 gap=0.5} [sarcastic] Intel saw almost every disaster coming.
+{tempo=1.0} [sarcastic] And said [break] "no, thanks."
+[OTELLINI] [calm] No, thanks.
+[JOBS] [excited] It's a phone.
+[OTELLINI] [calm] Exactly. [break] No, thanks.
+{tempo=1.14 gap=0.3} [excited] In the next ten minutes, you'll find out: why Intel turned down the iPhone, how it could have bought Nvidia for the price of a mid-size bank, why it said no to OpenAI, why the fanciest factories on Earth fell three years behind schedule, how Apple quietly walked out, and why the US government now owns a tenth of Intel.
+{tempo=1.0 gap=0.3} [curious] But first — [break] how do you get that big?
+{tempo=0.96} [warm] 1971.
+{tempo=0.96} [warm] A small company in California makes the world's first commercial microprocessor.
+{tempo=0.96} [delighted] A whole computer brain — on a chip the size of a fingernail.
+{tempo=1.04} [confident] Then comes the PC.
+{tempo=1.04} [confident] Microsoft writes the software, Intel makes the brain.
+{tempo=1.0} [amused] People call it "Wintel."
+[INTEL EXEC] [excited] Intel Inside.
+[AIDE] [confused] Inside what?
+[INTEL EXEC] [proud] Everything.
+{tempo=0.98 gap=0.1} [calm] For thirty years, that was basically true.
+{tempo=1.02} [amused] Intel was so dominant that its main rival, AMD, was often called "the other one."
+{tempo=1.04} [confident] Its sticker was on hundreds of millions of laptops.
+{tempo=1.04} [excited] Its jingle — four notes — was more famous than most pop songs.
+[AIDE] [happy] Bum, bum, bum, BUM.
+{tempo=1.0 gap=0.1} [calm] Intel didn't just design chips.
+{tempo=1.0} [confident] It built them in its own factories, called fabs.
+{tempo=1.0} [serious] And building a fab costs about as much as an [emphasis] aircraft carrier.
+{tempo=1.0} [confident] Nobody could catch them.
+{tempo=0.88 gap=0.35} [mysterious] [soft tone] But when you're the king for thirty years, [break] you stop looking at the door.
+{tempo=0.98} [mysterious] 2006.
+{tempo=0.98} [serious] Steve Jobs calls Intel's CEO, Paul Otellini.
+{tempo=1.0} [mysterious] Apple is building a secret phone.
+{tempo=1.0} [serious] It needs a chip.
+{tempo=1.0} [curious] Would Intel make it?
+{tempo=1.0} [calm] Otellini does the math.
+{tempo=1.02} [confident] Apple's price is below what Intel thinks the chip will cost to make.
+{tempo=1.0} [skeptical] And the volume looks small.
+[OTELLINI] [skeptical] How many phones could you possibly sell?
+[JOBS] [confident] Trust me.
+{tempo=0.92} [serious] Intel passes.
+{tempo=1.0} [sarcastic] Apple went on to sell more than [emphasis] a billion iPhones.
+{tempo=0.96} [serious] Years later, Otellini admitted it himself: [break] "My gut told me to say yes."
+{tempo=1.0} [curious] And the volume?
+{tempo=1.0 gap=0.5} [amused] "A hundred times what anyone thought."
+{tempo=1.02} [amused] To be fair, Intel's chips back then ate battery [break] like a teenager eats pizza.
+{tempo=1.0 gap=0.1} [calm] Maybe it would never have worked anyway.
+{tempo=0.96} [serious] But Intel didn't just lose one phone.
+{tempo=0.92} [serious] It lost the whole [emphasis] phone era.
+{tempo=1.0} [confident] Every phone after the iPhone copied it.
+{tempo=0.96} [serious] And almost none of them had Intel inside.
+{tempo=1.0} [curious] Think about how many phones are in your house right now.
+{tempo=0.92 gap=0.5} [serious] Intel gets [emphasis] nothing from any of them.
+{tempo=0.98} [mysterious] And the next miss was even bigger.
+{tempo=0.98} [mysterious] 2005.
+{tempo=0.98} [mysterious] According to the New York Times, Otellini wanted to buy a graphics company.
+{tempo=1.0} [confident] Its name — [break] Nvidia.
+{tempo=0.96} [serious] The price — as much as twenty billion dollars.
+{tempo=1.0} [calm] The board said no.
+[BOARD] [bored] Too expensive.
+[OTELLINI] [skeptical] For a company that makes chips for video games?
+[BOARD] [confident] Exactly.
+{tempo=1.02 gap=0.1} [calm] Instead, Intel decided to build its own graphics chip.
+{tempo=1.0} [mysterious] Code name: [break] Larrabee.
+{tempo=1.06} [confident] It was shown off in 2008.
+{tempo=1.06} [calm] The first graphics card was cancelled in 2009.
+{tempo=0.96} [serious] And by 2010, the dream was dead.
+{tempo=1.04} [excited] And here's the twist.
+{tempo=0.98} [mysterious] Those "video game" chips turned out to be perfect for something else — [break] [emphasis] artificial intelligence.
+{tempo=1.04} [confident] Training an AI means doing millions of simple math problems at once.
+{tempo=1.04} [confident] A graphics chip does exactly that.
+{tempo=1.04} [excited] So when ChatGPT arrived, the whole world ran to buy Nvidia.
+{tempo=0.94} [serious] Not Intel.
+{tempo=0.92 gap=0.3} [serious] Today, Nvidia is worth more than [emphasis] ten Intels.
+{tempo=0.9 gap=0.6} [shocked] Twenty billion dollars.
+{tempo=0.94} [serious] That's less than Nvidia now makes in a single month.
+{tempo=1.02 gap=0.5} [sarcastic] It's like being offered Bitcoin at one dollar — and saying [break] "I'll wait for a discount."
+{tempo=1.0 gap=0.1} [amused] And Intel got a second chance at AI.
+{tempo=0.98} [serious] 2017.
+{tempo=1.02} [confident] A tiny lab called OpenAI offers Intel fifteen percent of itself — for one billion dollars.
+{tempo=1.0} [calm] Intel's CEO at the time, Bob Swan, says no.
+[SWAN] [bored] What do they make?
+[AIDE] [hopeful] Nothing yet. Just research.
+[SWAN] [indifferent] Hard pass.
+{tempo=0.96 gap=0.1} [serious] Five years later, OpenAI releases ChatGPT.
+{tempo=1.02} [sarcastic] At this point, saying no to the future was basically Intel's hobby.
+{tempo=1.0} [confident] But at least Intel still had its factories.
+{tempo=1.0 gap=0.5} [curious] Right?
+{tempo=1.0} [calm] Chips are made of tiny switches.
+{tempo=1.02} [confident] Smaller switches mean faster, cooler chips.
+{tempo=1.0} [calm] Intel's next step was called "ten nanometers."
+{tempo=1.0} [excited] That's about ten thousand times thinner than a human hair.
+{tempo=1.04} [confident] Intel's own schedule said 2016.
+{tempo=1.04} [sarcastic] Then 2017.
+{tempo=1.04} [bored] Then 2019.
+{tempo=1.0} [calm] It finally shipped in volume at the end of 2019.
+{tempo=0.9} [serious] Three years late.
+{tempo=0.94} [serious] In chips, three years is a lifetime.
+{tempo=1.0} [curious] Why?
+{tempo=0.98 gap=0.5} [mysterious] Intel tried to make switches smaller with old tools.
+{tempo=1.04} [excited] Meanwhile, a company in Taiwan, TSMC, bought new, insanely expensive machines — EUV, that print with light so precise, it's like writing your name on a grain of rice — [break] from orbit.
+[TSMC ENGINEER] [proud] We bought the laser.
+[INTEL ENGINEER] [embarrassed] We bought… more coffee.
+{tempo=1.0 gap=0.1} [serious] TSMC jumped ahead.
+{tempo=1.0} [serious] Then in 2020, Intel admitted that the next step would be late too.
+{tempo=1.0} [worried] Investors panicked.
+{tempo=0.9 gap=0.35} [soft tone] For fifty years, Intel's factories were its superpower.
+{tempo=0.88} [sad] Now they were its weakness.
+{tempo=0.94} [mysterious] And its most famous customer was watching.
+{tempo=0.98} [serious] Apple had been putting Intel chips in every Mac since 2006.
+{tempo=0.96} [serious] Then, in June 2020, Apple took the stage and said: [break] we're leaving.
+{tempo=1.02} [confident] In November came the M1 — Apple's own chip.
+{tempo=1.0} [sarcastic] Built by… [break] TSMC.
+{tempo=1.06} [excited] Faster.
+{tempo=1.06} [excited] Cooler.
+{tempo=1.06} [excited] Way longer battery.
+{tempo=1.0} [calm] In money, Apple was only a few percent of Intel's sales.
+{tempo=1.0} [curious] But in reputation?
+{tempo=0.94 gap=0.5} [serious] Everyone saw it.
+{tempo=0.96} [serious] The coolest computer company on Earth said: [break] we can do better without you.
+{tempo=1.02} [amused] One former Intel engineer later claimed Apple had been Intel's number one [emphasis] bug reporter.
+[APPLE ENGINEER] [bored] Found another bug.
+[INTEL ENGINEER] [happy] Thanks!
+[APPLE ENGINEER] [calm] That's the last one. [break] We're out.
+{tempo=1.06 gap=0.1} [confident] So let's count.
+{tempo=1.1} [serious] The phone — missed.
+{tempo=1.1} [serious] Graphics and AI — missed.
+{tempo=1.1} [serious] Factories — behind.
+{tempo=1.04} [serious] Apple — [emphasis] gone.
+{tempo=0.96 gap=0.35} [hopeful] Intel needed a hero.
+{tempo=0.96} [mysterious] And it called back an old one.
+{tempo=1.0} [hopeful] February 2021.
+{tempo=1.0} [hopeful] Pat Gelsinger becomes CEO.
+{tempo=1.0} [warm] He joined Intel at eighteen and led the design of the legendary four-eighty-six chip.
+{tempo=1.0} [warm] Engineers loved him.
+{tempo=1.04} [excited] A month later, he goes on camera with a giant plan.
+[GELSINGER] [excited] We will build chips — [break] for everyone. Even for our rivals.
+{tempo=1.02} [confident] Intel would become a factory for hire, like TSMC.
+{tempo=1.08} [excited] Twenty billion for new fabs in Arizona.
+{tempo=1.08} [excited] Then Ohio.
+{tempo=1.08} [excited] Then Europe.
+{tempo=1.02} [confident] In total, Intel said it planned to invest more than a hundred billion dollars in America.
+{tempo=1.1} [happy] Washington loved it.
+{tempo=1.1} [confident] Almost eight billion dollars in CHIPS Act grants.
+{tempo=1.1} [happy] Investors loved it.
+{tempo=1.0} [hopeful] For a moment, it looked like the king was back on the throne.
+{tempo=0.96 gap=0.35} [serious] But a factory for hire needs one thing.
+{tempo=0.94 gap=0.5} [serious] Customers.
+{tempo=1.0} [calm] And customers were nervous.
+{tempo=1.0} [curious] Would you hand your secret designs to the company that competes with you?
+[CUSTOMER] [skeptical] So you'll make my chip…
+[INTEL] [excited] Yes!
+[CUSTOMER] [skeptical] …and also sell a chip against it?
+[INTEL] [embarrassed] …Yes.
+{tempo=0.86 gap=0.4} [serious] August 2024.
+{tempo=0.86} [serious] Intel cuts about fifteen percent of its workers.
+{tempo=0.84} [sad] Fifteen thousand people.
+{tempo=0.88} [shocked] The stock falls twenty-six percent in a day.
+{tempo=0.86} [serious] Its worst day in fifty years.
+{tempo=0.9} [serious] In November, Intel is kicked out of the Dow Jones, where it had been since 1999.
+{tempo=0.94} [curious] Its replacement?
+{tempo=0.94 gap=0.5} [sarcastic] Nvidia.
+{tempo=0.88} [serious] That year, Intel lost almost nineteen billion dollars, mostly on write-downs.
+{tempo=0.88} [serious] In December, Gelsinger is out.
+{tempo=1.0 gap=0.5} [sarcastic] The savior lasted less time than most phone contracts.
+{tempo=1.02} [confident] March 2025.
+{tempo=1.02} [confident] The new CEO is Lip-Bu Tan, a veteran chip investor.
+{tempo=0.94} [serious] His message is cold.
+{tempo=0.94 gap=0.5} [calm] "I do not subscribe to the belief that if you build it, they will come."
+{tempo=1.02} [confident] No customers — [break] no new factory.
+{tempo=1.0} [serious] Projects in Germany and Poland — frozen.
+{tempo=1.02} [surprised] Then, in August, President Trump calls Tan "highly CONFLICTED" and demands that he resign, over his ties to China.
+{tempo=1.0} [curious] A week later, they meet at the White House.
+{tempo=0.98} [mysterious] And they walk out with a deal nobody expected.
+{tempo=0.96} [surprised] The US government buys almost [emphasis] ten percent of Intel.
+{tempo=1.0} [calm] Paid for with money that was already promised to Intel as grants.
+{tempo=1.02} [sarcastic] So instead of a gift, Washington took a piece of the company.
+{tempo=1.02 gap=0.4} [amused] Like a parent who lends you money — and then moves into your spare room.
+{tempo=1.08 gap=0.1} [confident] SoftBank puts in two billion.
+{tempo=1.0} [mysterious] And in September — another investor.
+{tempo=0.96 gap=0.5} [surprised] Nvidia.
+{tempo=1.0} [confident] Five billion dollars.
+{tempo=1.0} [amused] Remember?
+{tempo=1.0} [calm] Twenty years ago, Intel could have bought Nvidia.
+{tempo=1.0} [sarcastic] Now Nvidia was buying a piece of Intel.
+[JENSEN] [happy] Hi. I'm here to help.
+[TAN] [resigned] …I hate this.
+{tempo=0.98 gap=0.1} [mysterious] But then, something strange happened.
+{tempo=1.08} [excited] 2026.
+{tempo=1.08} [excited] AI gets a new trick — "agents."
+{tempo=1.08} [confident] Programs that don't just chat, they do tasks.
+{tempo=1.08} [confident] And agents need lots of ordinary processors.
+{tempo=1.08} [excited] The kind Intel makes.
+{tempo=1.08} [confident] Tan says demand for data-center CPUs is bigger than supply.
+{tempo=1.1} [excited] April.
+{tempo=1.1} [confident] Elon Musk says Tesla will make chips on Intel's newest process.
+{tempo=1.04} [sarcastic] Intel itself says nothing.
+{tempo=1.1} [excited] June.
+{tempo=1.1} [confident] The Wall Street Journal reports Apple has agreed to have Intel make some of its chips.
+{tempo=1.1} [confident] Trump confirms it online.
+{tempo=1.04} [curious] Apple and Intel?
+{tempo=1.0 gap=0.5} [amused] Silence.
+{tempo=1.12} [excited] The stock goes up, and up, and up.
+{tempo=1.12} [excited] Almost four times higher in six months.
+{tempo=1.08} [excited] If you had put a thousand dollars into Intel in January, by June you'd have almost four thousand.
+{tempo=1.08} [confident] The government's stake was suddenly worth several times what it paid.
+[INVESTOR] [excited] Intel is back!
+[AIDE] [curious] What changed?
+[INVESTOR] [excited] The chart!
+{tempo=0.88 gap=0.3} [mysterious] [soft tone] But a chart can go both ways.
+{tempo=0.96} [serious] October twenty-ninth.
+{tempo=1.0} [confident] Intel's quarter is actually good.
+{tempo=1.0} [happy] Data-center sales — up about eighty percent.
+{tempo=0.96} [serious] And then Intel tells investors what comes next.
+{tempo=1.04} [serious] The next quarter will be weaker than everyone hoped.
+{tempo=1.04} [worried] PC sales are shrinking — AI data centers are eating the memory, so PCs get pricier.
+{tempo=1.0} [serious] And an accident at a factory in Israel will cost about three hundred million.
+[TAN] [calm] Good news and bad news.
+[INVESTOR] [hopeful] Good news first.
+[TAN] [resigned] That was the good news.
+{tempo=0.88 gap=0.15} [shocked] The next day, minus twenty-nine percent.
+{tempo=0.96} [curious] That thousand dollars from June?
+{tempo=0.88 gap=0.5} [serious] By late November, it's worth less than [emphasis] four hundred.
+{tempo=0.86} [shocked] The worst day since 1974.
+{tempo=1.12 gap=0.35} [confident] November.
+{tempo=1.12} [serious] Shareholders sue Tan and the finance chief.
+{tempo=1.12} [serious] New layoffs.
+{tempo=1.1} [surprised] Then — Tan announces the first customer for Intel's most advanced factory process.
+{tempo=1.06} [curious] Who is it?
+{tempo=1.04 gap=0.5} [sarcastic] He won't say.
+{tempo=1.1} [excited] The stock jumps sixteen percent in a day.
+{tempo=1.02 gap=0.4} [amused] At this point, Intel's chart looks less like a company and more like my heart rate [break] during a horror movie.
+{tempo=0.94} [curious] So — [break] how did Intel miss everything?
+{tempo=0.94 gap=0.5} [calm] Not because it was stupid.
+{tempo=0.96} [confident] Intel had the money, the engineers, and every chance.
+{tempo=0.94} [serious] It just kept asking one question: [break] will this make us money right now?
+{tempo=1.02} [curious] The iPhone?
+{tempo=1.02 gap=0.4} [sarcastic] Not enough.
+{tempo=1.02} [curious] Nvidia?
+{tempo=1.02 gap=0.4} [sarcastic] Too expensive.
+{tempo=1.02} [curious] New machines?
+{tempo=1.02 gap=0.4} [sarcastic] Too risky.
+{tempo=0.88 gap=0.35} [soft tone] And every "no" was cheap.
+{tempo=0.86 gap=0.6} [serious] Until it wasn't.
+{tempo=0.94} [calm] Saying no to the iPhone cost nothing in 2006.
+{tempo=0.94} [calm] Saying no to Nvidia saved twenty billion in 2005.
+{tempo=0.9} [serious] Twenty years later, the bill arrived.
+{tempo=0.86} [serious] All at once.
+{tempo=0.94} [calm] Today, Intel runs on hope.
+{tempo=0.94} [mysterious] The government, Nvidia, and a mystery customer.
+{tempo=1.0 gap=0.35} [curious] So what do you think — is this the comeback, or just the biggest "no, thanks" in tech history?
+{tempo=1.02} [happy] Tell me in the comments.

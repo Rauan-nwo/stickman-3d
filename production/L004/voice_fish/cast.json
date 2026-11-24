@@ -1,0 +1,134 @@
+{
+ "_note": "Голоса L004 в Fish Audio. NARRATOR — Engaging Storyteller (проба хука narrator_probe.py: живее Calm Storyteller при той же чистоте, см. README). JOBS, JENSEN, AIDE, BOARD — как в L003. Новые роли — по рисунку (film/chars_L4.js: пол, возраст), публичная библиотека Fish, кандидаты из пула L001–L003 (без клонов знаменитостей/персонажей), по одной пробе (cast_probe.py). Цитаты Трампа и Маска читает рассказчик. f0_hz — проба роли, f0_track_hz — дорожка (role_f0.py).",
+ "model": "s2.1-pro-free",
+ "NARRATOR": {
+  "id": "cae6bd9461f74fdb8aa965ad74faa391",
+  "name": "Engaging Storyteller",
+  "speed": 1.0,
+  "temperature": 0.75,
+  "top_p": 0.75,
+  "f0_hz": 132,
+  "note": "мужской, средних лет, выразительный; заменил Calm Storyteller (L001–L003). Темп строки — множитель tempo в narration_directed.txt",
+  "f0_track_hz": 139
+ },
+ "JOBS": {
+  "id": "79d0bd3e4e5444b18f7b6d89b5927bf1",
+  "name": "Jordan",
+  "speed": 1.0,
+  "f0_hz": 117,
+  "note": "как в L003: мужской, зрелый, тёплый, уверенный; не двойник Джобса",
+  "f0_track_hz": 92
+ },
+ "JENSEN": {
+  "id": "b7204d4e40ef4a548c7c8547b7f73492",
+  "name": "Alok",
+  "speed": 1.0,
+  "f0_hz": 110,
+  "note": "как в L001–L003",
+  "f0_track_hz": 109
+ },
+ "AIDE": {
+  "id": "05aff7ff557d45d2ace9a639452451ea",
+  "name": "News reporter",
+  "speed": 1.0,
+  "f0_hz": 127,
+  "note": "как в L003: мужской, чёткий, деловой",
+  "f0_track_hz": 128
+ },
+ "BOARD": {
+  "id": "e3cd384158934cc9a01029cd7d278634",
+  "name": "Laura",
+  "speed": 1.0,
+  "f0_hz": 160,
+  "note": "как в L003: женский, зрелый (рисунок intelBoard — ж)",
+  "f0_track_hz": 208
+ },
+ "OTELLINI": {
+  "id": "f4923bed889f48c79ebb455e6c45e9f5",
+  "name": "Tom Pearl",
+  "speed": 1.0,
+  "f0_hz": 160,
+  "note": "мужской, зрелый, с хрипотцой (рисунок otellini, 55+); от JOBS (Jordan 110–117) +43 Гц, от BOARD (Laura, ж) — по тембру; в L002 — COACH",
+  "f0_track_hz": 140
+ },
+ "INTEL EXEC": {
+  "id": "802e3bc2b27e49c2995d23ef70e6ac89",
+  "name": "Energetic Male",
+  "speed": 1.0,
+  "f0_hz": 281,
+  "note": "мужской, бодрый, рекламный (рисунок intelExec, 40, маркетолог 1991); заменил Larrry (Advertising): на дорожке 136 Гц — вплотную к AIDE 128; в L001 — CUSTOMER",
+  "f0_track_hz": 156
+ },
+ "SWAN": {
+  "id": "b97618c195814c9fb7558ea34093cd28",
+  "name": "ton",
+  "speed": 1.0,
+  "f0_hz": 83,
+  "note": "мужской, гладкий, сухой (рисунок swan, 55+); от AIDE (127) −44 Гц; в L001 — SPOKESMAN",
+  "f0_track_hz": 100
+ },
+ "TSMC ENGINEER": {
+  "id": "9259a7392c454a1eb6436141abb5a558",
+  "name": "adam adam",
+  "speed": 1.0,
+  "f0_hz": 162,
+  "note": "мужской, молодой (рисунок tsmcEng, 30); от INTEL ENGINEER (113) +49 Гц; в L001 — DRIVER",
+  "f0_track_hz": 178
+ },
+ "INTEL ENGINEER": {
+  "id": "0b74ead073f2474a904f69033535b98e",
+  "name": "CALM- NORMAL",
+  "speed": 1.0,
+  "f0_hz": 113,
+  "note": "мужской, ровный, усталый (рисунок intelEng, 35); в L002 — проба DARIO",
+  "f0_track_hz": 126
+ },
+ "APPLE ENGINEER": {
+  "id": "2a2d3ad1c9904c7e908a31c3ba9c47e4",
+  "name": "steavo",
+  "speed": 1.0,
+  "f0_hz": 91,
+  "note": "мужской, молодой, сухой (рисунок appleEng, 30); заменил Alex: на дорожке 124 Гц — вплотную к INTEL ENGINEER 126; в L002 — проба GROK",
+  "f0_track_hz": 94
+ },
+ "GELSINGER": {
+  "id": "24379298f58f4d3a9da1685030f50f68",
+  "name": "Hi there — this is a quick sample",
+  "speed": 1.0,
+  "f0_hz": 113,
+  "note": "мужской, пожилой, бодрый (рисунок gelsinger, 60); в L001 — SENATOR",
+  "f0_track_hz": 163
+ },
+ "CUSTOMER": {
+  "id": "e5653035f4bd402da1762114d0587e29",
+  "name": "Woman (professional deep)",
+  "speed": 1.0,
+  "f0_hz": 184,
+  "note": "женский, зрелый, авторитетный (рисунок customer — ж, 45); в L003 — BOARD MEMBER",
+  "f0_track_hz": 248
+ },
+ "INTEL": {
+  "id": "7295a63f84f64fa29730719b83239ebd",
+  "name": "SK1",
+  "speed": 1.0,
+  "f0_hz": 107,
+  "note": "мужской, молодой, дружелюбный (рисунок intelRep — продавец Intel Foundry, 30; отдельный от INTEL EXEC герой); от CUSTOMER (ж, 184) −77 Гц; в L003 — CFO",
+  "f0_track_hz": 108
+ },
+ "TAN": {
+  "id": "c8c398f58ea74012969c3d9e51dd086c",
+  "name": "Psychological",
+  "speed": 1.0,
+  "f0_hz": 80,
+  "note": "мужской, низкий, спокойный, сухой (рисунок tan, 65; не клон); от JENSEN (110) −30 Гц, от INVESTOR (206) −126; в L001 — OFFICER",
+  "f0_track_hz": 84
+ },
+ "INVESTOR": {
+  "id": "078eaa5208ca42a1909d2e6fac9c93f7",
+  "name": "Alex American Young male",
+  "speed": 1.0,
+  "f0_hz": 206,
+  "note": "мужской, молодой, азартный (рисунок investor4, 30); от AIDE (127) +79 Гц, от TAN (80) +126; в L002 — проба SBF",
+  "f0_track_hz": 234
+ }
+}

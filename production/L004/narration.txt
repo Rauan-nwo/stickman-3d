@@ -1,0 +1,261 @@
+Look at this chart.
+Bitcoin?
+My sleep schedule?
+No.
+This is Intel.
+The company that's probably inside the computer you're watching this on.
+In June, Intel hit an all-time record.
+The stock had almost quadrupled in six months.
+Then, on October thirtieth, it had its worst day since 1974.
+One afternoon.
+One hundred and forty billion dollars — gone.
+That's like every person in America losing four hundred dollars before dinner.
+And here's the crazy part.
+Intel saw almost every disaster coming.
+And said "no, thanks."
+[OTELLINI] No, thanks.
+[JOBS] It's a phone.
+[OTELLINI] Exactly. No, thanks.
+In the next ten minutes, you'll find out: why Intel turned down the iPhone, how it could have bought Nvidia for the price of a mid-size bank, why it said no to OpenAI, why the fanciest factories on Earth fell three years behind schedule, how Apple quietly walked out, and why the US government now owns a tenth of Intel.
+But first — how do you get that big?
+1971.
+A small company in California makes the world's first commercial microprocessor.
+A whole computer brain — on a chip the size of a fingernail.
+Then comes the PC.
+Microsoft writes the software, Intel makes the brain.
+People call it "Wintel."
+[INTEL EXEC] Intel Inside.
+[AIDE] Inside what?
+[INTEL EXEC] Everything.
+For thirty years, that was basically true.
+Intel was so dominant that its main rival, AMD, was often called "the other one."
+Its sticker was on hundreds of millions of laptops.
+Its jingle — four notes — was more famous than most pop songs.
+[AIDE] Bum, bum, bum, BUM.
+Intel didn't just design chips.
+It built them in its own factories, called fabs.
+And building a fab costs about as much as an aircraft carrier.
+Nobody could catch them.
+But when you're the king for thirty years, you stop looking at the door.
+2006.
+Steve Jobs calls Intel's CEO, Paul Otellini.
+Apple is building a secret phone.
+It needs a chip.
+Would Intel make it?
+Otellini does the math.
+Apple's price is below what Intel thinks the chip will cost to make.
+And the volume looks small.
+[OTELLINI] How many phones could you possibly sell?
+[JOBS] Trust me.
+Intel passes.
+Apple went on to sell more than a billion iPhones.
+Years later, Otellini admitted it himself: "My gut told me to say yes."
+And the volume?
+"A hundred times what anyone thought."
+To be fair, Intel's chips back then ate battery like a teenager eats pizza.
+Maybe it would never have worked anyway.
+But Intel didn't just lose one phone.
+It lost the whole phone era.
+Every phone after the iPhone copied it.
+And almost none of them had Intel inside.
+Think about how many phones are in your house right now.
+Intel gets nothing from any of them.
+And the next miss was even bigger.
+2005.
+According to the New York Times, Otellini wanted to buy a graphics company.
+Its name — Nvidia.
+The price — as much as twenty billion dollars.
+The board said no.
+[BOARD] Too expensive.
+[OTELLINI] For a company that makes chips for video games?
+[BOARD] Exactly.
+Instead, Intel decided to build its own graphics chip.
+Code name: Larrabee.
+It was shown off in 2008.
+The first graphics card was cancelled in 2009.
+And by 2010, the dream was dead.
+And here's the twist.
+Those "video game" chips turned out to be perfect for something else — artificial intelligence.
+Training an AI means doing millions of simple math problems at once.
+A graphics chip does exactly that.
+So when ChatGPT arrived, the whole world ran to buy Nvidia.
+Not Intel.
+Today, Nvidia is worth more than ten Intels.
+Twenty billion dollars.
+That's less than Nvidia now makes in a single month.
+It's like being offered Bitcoin at one dollar — and saying "I'll wait for a discount."
+And Intel got a second chance at AI.
+2017.
+A tiny lab called OpenAI offers Intel fifteen percent of itself — for one billion dollars.
+Intel's CEO at the time, Bob Swan, says no.
+[SWAN] What do they make?
+[AIDE] Nothing yet. Just research.
+[SWAN] Hard pass.
+Five years later, OpenAI releases ChatGPT.
+At this point, saying no to the future was basically Intel's hobby.
+But at least Intel still had its factories.
+Right?
+Chips are made of tiny switches.
+Smaller switches mean faster, cooler chips.
+Intel's next step was called "ten nanometers."
+That's about ten thousand times thinner than a human hair.
+Intel's own schedule said 2016.
+Then 2017.
+Then 2019.
+It finally shipped in volume at the end of 2019.
+Three years late.
+In chips, three years is a lifetime.
+Why?
+Intel tried to make switches smaller with old tools.
+Meanwhile, a company in Taiwan, TSMC, bought new, insanely expensive machines — EUV, that print with light so precise, it's like writing your name on a grain of rice — from orbit.
+[TSMC ENGINEER] We bought the laser.
+[INTEL ENGINEER] We bought… more coffee.
+TSMC jumped ahead.
+Then in 2020, Intel admitted that the next step would be late too.
+Investors panicked.
+For fifty years, Intel's factories were its superpower.
+Now they were its weakness.
+And its most famous customer was watching.
+Apple had been putting Intel chips in every Mac since 2006.
+Then, in June 2020, Apple took the stage and said: we're leaving.
+In November came the M1 — Apple's own chip.
+Built by… TSMC.
+Faster.
+Cooler.
+Way longer battery.
+In money, Apple was only a few percent of Intel's sales.
+But in reputation?
+Everyone saw it.
+The coolest computer company on Earth said: we can do better without you.
+One former Intel engineer later claimed Apple had been Intel's number one bug reporter.
+[APPLE ENGINEER] Found another bug.
+[INTEL ENGINEER] Thanks!
+[APPLE ENGINEER] That's the last one. We're out.
+So let's count.
+The phone — missed.
+Graphics and AI — missed.
+Factories — behind.
+Apple — gone.
+Intel needed a hero.
+And it called back an old one.
+February 2021.
+Pat Gelsinger becomes CEO.
+He joined Intel at eighteen and led the design of the legendary 486 chip.
+Engineers loved him.
+A month later, he goes on camera with a giant plan.
+[GELSINGER] We will build chips — for everyone. Even for our rivals.
+Intel would become a factory for hire, like TSMC.
+Twenty billion for new fabs in Arizona.
+Then Ohio.
+Then Europe.
+In total, Intel said it planned to invest more than a hundred billion dollars in America.
+Washington loved it.
+Almost eight billion dollars in CHIPS Act grants.
+Investors loved it.
+For a moment, it looked like the king was back on the throne.
+But a factory for hire needs one thing.
+Customers.
+And customers were nervous.
+Would you hand your secret designs to the company that competes with you?
+[CUSTOMER] So you'll make my chip…
+[INTEL] Yes!
+[CUSTOMER] …and also sell a chip against it?
+[INTEL] …Yes.
+August 2024.
+Intel cuts about fifteen percent of its workers.
+Fifteen thousand people.
+The stock falls twenty-six percent in a day.
+Its worst day in fifty years.
+In November, Intel is kicked out of the Dow Jones, where it had been since 1999.
+Its replacement?
+Nvidia.
+That year, Intel lost almost nineteen billion dollars, mostly on write-downs.
+In December, Gelsinger is out.
+The savior lasted less time than most phone contracts.
+March 2025.
+The new CEO is Lip-Bu Tan, a veteran chip investor.
+His message is cold.
+"I do not subscribe to the belief that if you build it, they will come."
+No customers — no new factory.
+Projects in Germany and Poland — frozen.
+Then, in August, President Trump calls Tan "highly CONFLICTED" and demands that he resign, over his ties to China.
+A week later, they meet at the White House.
+And they walk out with a deal nobody expected.
+The US government buys almost ten percent of Intel.
+Paid for with money that was already promised to Intel as grants.
+So instead of a gift, Washington took a piece of the company.
+Like a parent who lends you money — and then moves into your spare room.
+SoftBank puts in two billion.
+And in September — another investor.
+Nvidia.
+Five billion dollars.
+Remember?
+Twenty years ago, Intel could have bought Nvidia.
+Now Nvidia was buying a piece of Intel.
+[JENSEN] Hi. I'm here to help.
+[TAN] …I hate this.
+But then, something strange happened.
+2026.
+AI gets a new trick — "agents."
+Programs that don't just chat, they do tasks.
+And agents need lots of ordinary processors.
+The kind Intel makes.
+Tan says demand for data-center CPUs is bigger than supply.
+April.
+Elon Musk says Tesla will make chips on Intel's newest process.
+Intel itself says nothing.
+June.
+The Wall Street Journal reports Apple has agreed to have Intel make some of its chips.
+Trump confirms it online.
+Apple and Intel?
+Silence.
+The stock goes up, and up, and up.
+Almost four times higher in six months.
+If you had put a thousand dollars into Intel in January, by June you'd have almost four thousand.
+The government's stake was suddenly worth several times what it paid.
+[INVESTOR] Intel is back!
+[AIDE] What changed?
+[INVESTOR] The chart!
+But a chart can go both ways.
+October twenty-ninth.
+Intel's quarter is actually good.
+Data-center sales — up about eighty percent.
+And then Intel tells investors what comes next.
+The next quarter will be weaker than everyone hoped.
+PC sales are shrinking — AI data centers are eating the memory, so PCs get pricier.
+And an accident at a factory in Israel will cost about three hundred million.
+[TAN] Good news and bad news.
+[INVESTOR] Good news first.
+[TAN] That was the good news.
+The next day, minus twenty-nine percent.
+That thousand dollars from June?
+By late November, it's worth less than four hundred.
+The worst day since 1974.
+November.
+Shareholders sue Tan and the finance chief.
+New layoffs.
+Then — Tan announces the first customer for Intel's most advanced factory process.
+Who is it?
+He won't say.
+The stock jumps sixteen percent in a day.
+At this point, Intel's chart looks less like a company and more like my heart rate during a horror movie.
+So — how did Intel miss everything?
+Not because it was stupid.
+Intel had the money, the engineers, and every chance.
+It just kept asking one question: will this make us money right now?
+The iPhone?
+Not enough.
+Nvidia?
+Too expensive.
+New machines?
+Too risky.
+And every "no" was cheap.
+Until it wasn't.
+Saying no to the iPhone cost nothing in 2006.
+Saying no to Nvidia saved twenty billion in 2005.
+Twenty years later, the bill arrived.
+All at once.
+Today, Intel runs on hope.
+The government, Nvidia, and a mystery customer.
+So what do you think — is this the comeback, or just the biggest "no, thanks" in tech history?
+Tell me in the comments.
