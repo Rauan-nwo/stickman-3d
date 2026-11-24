@@ -43,8 +43,23 @@ const wrapL = (str, n = 30) => { const out = []; let ln = ''; for (const w of st
 const R = n => '[[' + 'x'.repeat(n) + ']]';
 
 // ---------- T-number ----------
+// финал (ревью 1 гл. 0–3, S1; FIX_2_core): цифра не стоит готовой с первого кадра — считается от 0 и встаёт ровно на своём слове (удар, вспышка),
+//   текст впечатывается на своём слове (как хук гл. 0: ch00.js #7, #11). Ключ — 'глава|начало текста' (номера меняются при перенумерации),
+//   w — слово удара (words.json); stages — по частям: «15%» на «for», «$1 BILLION» считается к «billion».
+const ON_WORD_K = {
+  '2|Apple went on to sell': { w: 'billion' },                                                          // #69  0 → 1 BILLION на «billion»
+  '3|The price as much as twenty': { w: 'billion' },                                                    // #88  $0 → $20 BILLION на «billion»
+  '3|artificial intelligence': { w: 'artificial' },                                                     // #100 «AI» на «artificial» (первое слово плана)
+  '3|Twenty billion dollars': { w: 'billion' },                                                         // #107 $0 → $20 BILLION: счёт на «Twenty», встаёт на «billion»
+  '3|for one billion dollars': { stages: [{ to: '15%', w: 'for', tag: 'FOR' }, { to: '$1 BILLION', from: '$0', w: 'billion' }] },   // #115
+};
+const onWordOf = s => { const k = Object.keys(ON_WORD_K).find(k => { const i = k.indexOf('|'); return +k.slice(0, i) === s.ch && s.text.startsWith(k.slice(i + 1)); }); return k ? ON_WORD_K[k] : null; };
 export const NUMBERS = auto((d, s) => {
-  const b = body(s), c = caps(s), x = b[0] || { q: '?', t: d * .5 };
+  const b = body(s), c = caps(s), x = b[0] || { q: '?', t: d * .5 }, ow = FIN.on ? onWordOf(s) : null;
+  if (ow) { const sub = c.map(y => y.q).join(' · ') || (b[1] ? b[1].q : '');
+    if (ow.stages) return { sub, stages: ow.stages.map(g => ({ to: g.to, ...(g.from ? { from: g.from } : {}), land: wt(s, g.w, 0, x.t), tag: g.tag, onWord: true })) };
+    const num = /^[^\dA-Za-z]*[\d.,]+\s*(%|THOUSAND|MILLION|BILLION|TRILLION|[KMBT])?$/i.test(x.q.trim());
+    return { to: x.q, ...(num ? { from: x.q.match(/^[^\d]*/)[0] + '0' } : {}), land: wt(s, ow.w, 0, x.t), sub, onWord: true }; }
   const plain = /^[^\dA-Za-z]*[\d.,]+\s*(%|THOUSAND|MILLION|BILLION|TRILLION|[KMBT])?$/i.test(x.q.trim());   // FIX_1: счёт — только число к числу
   // FIX_2: в финале — итог с первого кадра (from = to: никаких промежуточных чисел, удар — на своём слове); счёт с 0 — только в аниматике
   const from = !plain ? undefined : FIN.on ? x.q : x.q.replace(/\d[\d.,]*/, '0');
@@ -59,20 +74,27 @@ export const DOCS = auto((d, s) => {
   xs.forEach(x => { strike.push({ i: lines.length, at: x.t }); lines.push(x.q); });   // FIX_1 #54: вычёркивание по словам
   while (lines.length < 4) lines.push(R(18 + lines.length * 4));
   const hlT = hl.length ? hl[0].t : 99, step = hl.length > 1 ? Math.max(.15, (hl[1].t - hl[0].t) / Math.max(1, wrapL(hl[0].q, 26).length)) : .2;
+  // финал (ревью 1 #85, FIX_2_core): длинный штамп («AS REPORTED BY THE NYT · OCT 2024») шаблон ужимал в одну строку до ≈ 10 px букв — в финале
+  //   штамп рисует core.js docStamp в несколько строк (≈ 45–60 px букв); шаблону — пустой штамп (удар и вздрагивание листа на stampAt остаются)
+  const own = FIN.on && st && st.q.length > 22 && s.ch <= 3;   // гл. 4–10 приняты ревью 2 — не трогаем (#290 «ALLEGATIONS · NOT PROVEN» можно так же)
   return doc({ head: /письм|конверт/.test(s.framing + s.event) ? 'letter' : /иск|суд/.test(s.event) ? 'court' : 'report', org: head ? head.q : '', title: FIN.on && /шаблон иск/.test(s.framing) ? 'CLASS ACTION' : '',   // ревью 1 #290: иск — не «ORDER» (решение суда)
-    lines, highlight: hi, strike, hlAt: hlT, hlStep: step, size: 46, ...(st ? { stamp: st.q, stampAt: st.t, ...(st.q.length > 16 ? { stampX: .56, stampScale: .66 } : {}) } : {}) });
+    lines, highlight: hi, strike, hlAt: hlT, hlStep: step, size: 46, ...(st ? { stamp: own ? '' : st.q, stampAt: st.t, ...(own ? { stampOwn: st.q, seed: 7 } : st.q.length > 16 ? { stampX: .56, stampScale: .66 } : {}) } : {}) });
 });
 // ---------- T-board (L004: в центре — фото из события «фото «INTEL»», карточки — на своих словах) ----------
 const photo = (id, x, y, title = '', o = {}) => ({ id, kind: 'photo', x, y, w: 300, h: 340, rot: (x % 7 - 3) * .012, title, ...o });
 const note = (id, x, y, title, o = {}) => ({ id, kind: 'note', x, y, w: 420, h: 200, rot: (x % 5 - 2) * .02, title, lines: [], ...o });
+// финал (ревью 2 Н7, #317): кнопка — на верхней кромке карточки, над текстом (была на строке и протыкала «US GOVERNMENT», «MYSTERY CUSTOMER»);
+//   текст ×1.3 (кегль 34 вместо 26), карточка шире; «ИМЯ · ЦИФРА» — две строки (цифра второй строкой), фото крупнее (подпись ×1.25)
+const noteFin = (id, x, y, title) => { const [a, ...r] = title.split(' · '); return note(id, x, y, a, { w: 460, size: 34, lines: r.length ? [r.join(' · ')] : [], pin: [0, -18], text: title }); };   // text — вся строка события (core.js: вещь уже на доске, ярлык ядра не дублирует)
+const photoFin = (id, x, y, title) => photo(id, x, y, title, { w: 375, h: 425, pin: [0, -8] });
 export const BOARDS = auto((d, s, t) => {
   const all = body(s), ci = all.findIndex(x => /фото\s*$/.test(parts(s)[x.p].split('«' + x.q)[0])), c = ci >= 0 ? all[ci] : { q: 'INTEL' }, b = all.filter((_, i) => i !== ci), n = b.length;
   // финал (ревью 1 #317): все карточки в безопасной зоне кадра с наездом (x 240–1680, y 135–945): фото слева от центра, карточки веером справа
   //   (раньше третья карточка «MYSTERY CUSTOMER ?» в x 1450–1870 срезалась правой кромкой, фото — левой)
   const FL = [[[1150, 520]], [[1080, 360], [1080, 720]], [[1010, 330], [1390, 560], [1010, 790]], [[1000, 300], [1400, 380], [1000, 700], [1400, 780]]];
-  const items = [{ ...photo('j', FIN.on ? 500 : 300, FIN.on ? 520 : 400, c.q) }];
+  const items = [FIN.on ? photoFin('j', 500, 520, c.q) : photo('j', 300, 400, c.q)];
   b.forEach((x, i) => { const L = FIN.on && FL[n - 1] ? FL[n - 1][i] : null, X = L ? L[0] : n === 1 ? 1100 : 760 + i * (900 / Math.max(1, n - 1)), Y = L ? L[1] : i % 2 ? 720 : 400;
-    items.push(on(t, x.t, note('b' + i, X, Y, x.q))); });
+    items.push(on(t, x.t, (FIN.on ? noteFin : note)('b' + i, X, Y, x.q))); });
   return { items: items.filter(Boolean), strings: b.map((x, i) => ({ from: 'j', to: 'b' + i, t0: x.t + .1, t1: x.t + .5 })), focus: FIN.on ? [960, 540] : [960, 520] };
 });
 // ---------- T-split: окна по вещам события, каждое появляется на своём слове ----------
@@ -110,7 +132,8 @@ export const XPOSTS = auto((d, s) => {
 });
 // ---------- T-phone (L004): чат ChatGPT / экран звонка Tesla (Маск — немой аватар) ----------
 export const PHONES = auto((d, s) => { const b = body(s), t0 = b[0] ? b[0].t : d * .4;
-  if (/ChatGPT/.test(s.framing)) return { header: 'CHATGPT', feed: 0, bubbles: [{ text: 'Can you help me?', me: true, at: .1 }, ...(b[1] ? [{ text: b[1].q, at: b[1].t }] : [])] };
+  // финал (ревью 1 #103, FIX_2_core): текст чата ≈ 12 px — телефон крупнее (×1.45) и ниже: шапка «CHATGPT» в кадре, пузыри ≈ 40+ px
+  if (/ChatGPT/.test(s.framing)) return { header: 'CHATGPT', feed: 0, bubbles: [{ text: 'Can you help me?', me: true, at: .1 }, ...(b[1] ? [{ text: b[1].q, at: b[1].t }] : [])], ...(FIN.on ? { s: 1.22, y: 700 } : {}) };
   if (/Tesla/.test(s.framing)) return { header: 'TESLA EARNINGS CALL', feed: 2, ...(b[1] ? { banner: { text: b[1].q, at: b[1].t } } : {}) };
   return { header: 'TRUTH SOCIAL', feed: 3, ...(b[0] ? { banner: { text: b[0].q, at: t0 } } : {}) }; });
 // ---------- T-scale ----------
@@ -139,7 +162,13 @@ export const CHARTS = auto((d, s) => {
   if (!kind || !INTC[kind]) {   // столбики / линия TSMC: вещь события — табличка на её слове
     const g = b[0] || { q: '', t: first }, at = Math.max(.15, g.t);
     if (/TSMC/.test(s.framing)) return { title, seq: { pts: [[0, .2], [.5, .32], [1, .9]], seg: [[0, at * .6], [at * .6, Math.min(d - .1, at + .5)]] }, tags: [{ text: 'TSMC', i: 2, at }] };
+    // финал (ревью 1 #65, #72; FIX_2_core): не пустой график до слова — узкий столбик-щепка с подписью с первого кадра, на слове «едва поднимается» (рисует core.js barsFin)
+    if (/VOLUME|GUESS/.test(g.q) && FIN.on) return { title: '', bars: { items: [], solo: { v: .1, v0: .03, at, text: g.q, tagAt: .03 } } };
     if (/VOLUME|GUESS/.test(g.q)) return { title: '', bars: { items: [{ v: .08, v0: 0, at }], tag: { text: g.q, i: 0, at } } };
+    // финал (ревью 1 #108): «столбик «NVIDIA: ONE MONTH» вырастает выше столбика 2005; на «month» он вспыхивает» — два столбика, первый подписан «2005 PRICE»
+    //   (цена 2005 г. из #107 «THE 2005 PRICE»), вспышка на своём слове
+    if (FIN.on && /выше столбика 2005/.test(s.event)) return { title: '', bars: { items: [{ v: .42 }, { v: .92, v0: .2, at }], tag: { text: g.q, i: 1, at }, labels: ['2005 PRICE', ''],
+      flash: /вспыхивает/.test(s.event) ? { i: 1, at: ev(s, 1, Math.min(d - .4, at + 1.2)) } : null } };
     // финал (ревью 1 #276): «столбик «$15–16B» не дотягивает до черты «~$17B HOPED»» — один столбик красным (слабее ожиданий), пунктир HOPED с подписью
     if (/HOPED|\$15/.test(g.q) && FIN.on) { const hp = b.find(x => /HOPED/.test(x.q)), bar = b.find(x => /\$15/.test(x.q)) || g;
       return { title: 'NEXT QUARTER', bars: { items: [{ v: .6, v0: .3, at }], red: [0], redTag: { text: bar.q, i: 0, at }, line: { v: .76, text: hp ? hp.q : '', at: Math.max(.05, at - .45) } } }; }

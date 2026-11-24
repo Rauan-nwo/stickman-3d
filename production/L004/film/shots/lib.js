@@ -163,7 +163,7 @@ export function stampStrike(ctx, t, o) {
   const off = hp[0] < -m * .5 || hp[0] > W + m * .5 || hp[1] < -m * .5;
   if (off) { A.track(ctx, 'stamp', hp, 'gone'); return null; }
   const sh = [hp[0] + u[0] * .93 * L, hp[1] + u[1] * .93 * L];   // плечо по направлению прихода: рука одной формы весь путь
-  return A.insertArm(ctx, { C: o.C, sh, hand: hp, k, held: stampTool({ pad, a: ang }), grip: 'fist', side: -sd });
+  return A.insertArm(ctx, { C: o.C, sh, hand: hp, k, held: stampTool({ pad, a: ang }), grip: 'fist', side: -sd, lit: o.lit ?? 'auto' });   // FIX_2_core: тёмный костюм — рукав с подсветкой, светлая кисть
 }
 // телефонная трубка в кисти (у уха): для person({ L|R: { k: 1, to: ухо }, heldL|R: handsetHeld() }). Встроенный person({ handset })
 // у СИДЯЩЕГО (pin 'seat') рисует трубку у пояса — не использовать его с сиденьем. ear: точка уха = голова ± 120·fs по x, +20·fs по y.

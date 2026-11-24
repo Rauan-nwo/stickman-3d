@@ -197,7 +197,7 @@ export function suitDark(S) {
   if (S._suitDark == null) { const st = S.body && S.body.fillRadial && S.body.fillRadial.stops; S._suitDark = hexLum(st ? st[1][1] : S.body && S.body.fill) < .25; }
   return S._suitDark;
 }
-const sleeveTone = S => { const st = S.body && S.body.fillRadial && S.body.fillRadial.stops; const c = st ? st[0][1] : '#4a4a52'; return hexLum(c) < .2 ? '#4c4c56' : c; };
+export const sleeveTone = S => { const st = S.body && S.body.fillRadial && S.body.fillRadial.stops; const c = st ? st[0][1] : '#4a4a52'; return hexLum(c) < .2 ? '#4c4c56' : c; };
 export const LIT = { rim: 'rgba(222,212,196,.92)', cuff: '#f4f1ea', hand: '#f7f4ef', handShade: '#ddd6cc' };
 // кисть: светлая с обводкой тушью (lit) или точка тушью (как было)
 export function handDot(ctx, S, P, s, lit) {

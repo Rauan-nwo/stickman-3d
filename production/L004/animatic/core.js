@@ -275,6 +275,11 @@ export function animatic(stage, opt, HK = {}) {
   function numOpts(o, d) {
     const land = Math.max(.1, Math.min(d - .1, o.land ?? d * .5)), cd = o.from != null ? Math.min(1.1, Math.max(.3, land - .1)) : .12;
     const at = Math.max(0, land - cd);
+    if (HK.final && o.onWord) {                             // FIX_2_core (ревью 1 гл. 0–3, S1): счёт с первого кадра ВСТАЁТ на своём слове (land = слово),
+      const L = Math.max(.04, Math.min(d - .1, o.land ?? d * .5)), dr = Math.min(1.2, Math.max(.4, d * .35));   //   текст впечатывается на слове (до слова — пусто ≤ 1 кадра)
+      if (o.from != null && L > .2) return { maxW: NUM_MAXW_FIN, ...o, at: .03, countDur: L - .03, dur: dr, tickHz: 10, strike: false, ease: 'in' };   // разгон: итог — ровно на слове
+      return { maxW: NUM_MAXW_FIN, ...o, from: undefined, at: L < .1 ? 0 : L - .04, countDur: L < .1 ? .001 : .04, dur: dr, strike: false };   // слово в начале плана — удар с первого кадра (без пустого кадра после склейки)
+    }
     if (HK.final) {                                         // финал (С13/S8): счёт с первого кадра, без пустого экрана и без перечёркнутого «$0»
       const a0 = o.from != null ? .03 : at;
       if (o.from != null && String(o.from) === String(o.to)) return { maxW: NUM_MAXW_FIN, ...o, at: .03, countDur: Math.max(.08, land - .03), dur: Math.min(1.2, Math.max(.4, d * .35)), strike: false, hold: true };   // FIX_2: итог с первого кадра, удар на слове
@@ -286,13 +291,21 @@ export function animatic(stage, opt, HK = {}) {
   // финал (ревью 1 #252, #276): к столбикам шаблона — подписи под столбиками (labels), красный столбик (red: «слабее ожиданий») с красной табличкой
   //   (redTag), пунктир-черта ожидания с подписью (line). Геометрия и наезд — как у seqChart движка (gauges.js), чтобы попадать в его столбики.
   function barsFin(ctx, c, t, d) {
-    const b = c && c.bars; if (!b || !(b.labels || b.red || b.line || b.redTag)) return;
+    const b = c && c.bars; if (!b || !(b.labels || b.red || b.line || b.redTag || b.solo || b.flash)) return;
     const x0 = W * .14, x1 = W * .86, y0 = H * .14, y1 = H * .86, n = b.items.length, bw = (x1 - x0) / (n * 1.6), vy = v => lerp(y1, y0, v), cxs = i => lerp(x0, x1, (i + .5) / n);
     const val = it => { if (it.at == null) return it.v; const k = EE.outBack(clamp((t - it.at) / .5), 1.2); return lerp(it.v0 ?? 0, it.v, k); };
     ctx.save(); tplPush(ctx, W, H, t, { dur: d, from: 1.0, to: 1.05, fx: W / 2, fy: H / 2, drift: 3, seed: 4 });
     (b.red || []).forEach(i => { const yt = vy(Math.max(0, val(b.items[i]))); ctx.fillStyle = '#c8483c'; ctx.strokeStyle = '#0b0910'; ctx.lineWidth = 5; ctx.fillRect(cxs(i) - bw / 2, yt, bw, y1 - yt); ctx.strokeRect(cxs(i) - bw / 2, yt, bw, y1 - yt); });
     const box = (text, x, y, col, bg, a) => { ctx.save(); ctx.globalAlpha = a; ctx.font = "bold 52px 'Courier New', monospace"; const tw = ctx.measureText(text).width + 50, bx = clamp(x - tw / 2, x0 - 40, x1 + 40 - tw), by = clamp(y - 40, y0 - 40, y1 - 40);
       ctx.fillStyle = bg; ctx.strokeStyle = col; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(bx, by, tw, 80, 8); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#f1e6cc'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, bx + tw / 2, by + 42); ctx.restore(); };
+    // FIX_2_core (ревью 1 #65, #72): один узкий столбик (ширина как у ряда из трёх) — щепка с первого кадра, с подписью; на слове «едва поднимается» и зеленеет
+    if (b.solo) { const o = b.solo, w = (x1 - x0) / 4.8, v = val(o), yt = vy(Math.max(.004, v)), on = t >= o.at;
+      ctx.fillStyle = on ? '#6fcf7a' : 'rgba(241,230,204,.8)'; ctx.strokeStyle = '#0b0910'; ctx.lineWidth = 5; ctx.fillRect(W / 2 - w / 2, yt, w, y1 - yt); ctx.strokeRect(W / 2 - w / 2, yt, w, y1 - yt);
+      if (t >= (o.tagAt ?? o.at)) box(o.text, W / 2, vy(o.v) - 90, on ? '#6fcf7a' : '#f2a94e', on ? '#0f2a16' : '#2a1d0c', clamp((t - (o.tagAt ?? o.at)) / .15)); }
+    // FIX_2_core (ревью 1 #108): «на «month» он вспыхивает» — одна плавная вспышка столбика (без мигания кадр-через-кадр) и ореол
+    if (b.flash && t >= b.flash.at) { const i = b.flash.i, u = t - b.flash.at, a = Math.exp(-u * 4.5) * clamp(u / .05), yt = vy(Math.max(0, val(b.items[i])));
+      ctx.save(); ctx.shadowColor = 'rgba(160,255,170,.9)'; ctx.shadowBlur = 60 * a; ctx.strokeStyle = `rgba(220,255,225,${(.9 * a).toFixed(3)})`; ctx.lineWidth = 10; ctx.strokeRect(cxs(i) - bw / 2 - 6, yt - 6, bw + 12, y1 - yt + 12);
+      ctx.shadowBlur = 0; ctx.fillStyle = `rgba(240,255,240,${(.55 * a).toFixed(3)})`; ctx.fillRect(cxs(i) - bw / 2, yt, bw, y1 - yt); ctx.restore(); }
     if (b.line && t >= b.line.at) { const a = clamp((t - b.line.at) / .25), y = vy(b.line.v); ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = '#f2a94e'; ctx.lineWidth = 6; ctx.setLineDash([26, 16]);
       ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 + (x1 - x0) * clamp((t - b.line.at) / .3), y); ctx.stroke(); ctx.restore(); if (b.line.text) box(b.line.text, x1 - 260, y - 64, '#f2a94e', '#2a1d0c', a); }
     if (b.redTag && t >= b.redTag.at) { const i = b.redTag.i; box(b.redTag.text, cxs(i), vy(Math.max(0, val(b.items[i]))) - 70, '#ff6a5a', '#3a0f0c', clamp((t - b.redTag.at) / .15)); }
@@ -314,7 +327,7 @@ export function animatic(stage, opt, HK = {}) {
       return T.bigNumber(ctx, t, st[i]);
     }
     if (HK.final && c.sub) {   // FIX_3_core (#2, S11): подзаголовок крупно (68 px, не 32 px шаблона) под чертой; вещи события («ONE COMPANY») — второй строкой ниже, на своём слове
-      const o = numOpts({ ...c, sub: '' }, d); T.bigNumber(ctx, t, o);
+      const o = numOpts({ cy: H * .45, ...c, sub: '' }, d); T.bigNumber(ctx, t, o);   // ревью 2 Н9 (#180, #215): блок цифра + строка выше на 5 % (строка не у нижней кромки)
       const y0 = (o.cy ?? H * .5) + (/(THOUSAND|MILLION|BILLION|TRILLION)/i.test(JSON.stringify({ ...c, sub: '' })) ? (o.size ?? 300) * .86 + 150 : (o.size ?? 300) * .56 + 104);
       bigLine(ctx, c.sub, y0, t - (o.at + o.countDur + .15));
       numExtras(s, d).forEach((x, k) => bigLine(ctx, x.q, y0 + 92 * (k + 1), t - x.t)); return; }
@@ -333,9 +346,26 @@ export function animatic(stage, opt, HK = {}) {
     T.bigNumber(ctx, t, { ...st[0], size: s0, cy: y0 });
     tag(c.stages[0].tag, y0 + s0 * 1.05, land(st[0]) + .1);
     if (i > 0) { T.bigNumber(ctx, t, { ...st[i], size: 200, cy: H * .55, label: '', bg: false }); tag(c.stages[i].tag, H * .55 + 200 * 1.05, land(st[i]) + .1); }
-    if (c.sub) { ctx.save(); ctx.globalAlpha = clamp((t - .1) / .3); ctx.font = "bold 38px 'Courier New', monospace"; ctx.letterSpacing = '4px'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if (c.sub) { ctx.save(); ctx.globalAlpha = clamp((t - .1) / .3); ctx.font = `bold ${c.stages[0].onWord ? 50 : 38}px 'Courier New', monospace`; ctx.letterSpacing = '4px'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';   // FIX_2_core: #115 источник крупнее (телефон)
       ctx.fillStyle = 'rgba(241,230,204,.85)'; ctx.fillText(c.sub, W / 2, H * .845); ctx.restore(); }
   }
+  // FIX_2_core (ревью 1 #85): штамп документа в несколько строк поверх листа шаблона (T.document с page .8, safe — та же камера, что у шаблона:
+  //   наезд 1 → 1.05 к центру листа, seed из conf). Строки — части текста через « · », длинная часть — по словам (≤ 16 знаков); буквы 45–60 px в кадре.
+  const DSTAMP = new Map();
+  function docStampLayer(text) { if (DSTAMP.has(text)) return DSTAMP.get(text);
+    const L = []; text.split(' · ').forEach(part => { let ln = ''; for (const w of part.split(' ')) { if (ln && (ln + ' ' + w).length > 16) { L.push(ln); ln = w; } else ln = ln ? ln + ' ' + w : w; } if (ln) L.push(ln); });
+    const w = 720, lh = 92, h = 60 + L.length * lh, c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'), col = '#c22a24';
+    x.strokeStyle = col; x.lineWidth = 10; x.strokeRect(8, 8, w - 16, h - 16); x.lineWidth = 4; x.strokeRect(26, 26, w - 52, h - 52);
+    x.fillStyle = col; x.textAlign = 'center'; x.textBaseline = 'middle';
+    L.forEach((ln, i) => { let fz = 76; x.letterSpacing = '6px'; x.font = `900 ${fz}px Bahnschrift, 'Arial Black', sans-serif`; while (fz > 40 && x.measureText(ln).width > w - 90) x.font = `900 ${--fz}px Bahnschrift, 'Arial Black', sans-serif`;
+      x.fillText(ln, w / 2 + 3, 30 + lh * (i + .5) + 4); });
+    x.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 700; i++) { x.globalAlpha = .25 + .75 * h01(i * 3.7 + 1); x.beginPath(); x.arc(h01(i * 1.3 + 7) * w, h01(i * 2.9 + 3) * h, .8 + 3 * h01(i * 5.1), 0, 6.283); x.fill(); }
+    DSTAMP.set(text, c); return c; }
+  function docStamp(ctx, c, t, dur) { const u = t - (c.stampAt - .1); if (u < 0) return;
+    const k = clamp(u / .1), sc = lerp(1.9, 1, k * k * k), L = docStampLayer(c.stampOwn);
+    ctx.save(); tplPush(ctx, W, H, t, { dur, from: 1.0, to: 1.05, fx: W * .5, fy: H * .52, drift: 3, seed: c.seed });
+    ctx.translate(W * .5, H * .52); ctx.rotate(-.025); ctx.scale(.8, .8); ctx.translate(0, 200);   // лист: центр (W/2, .52 H), наклон −0.025, масштаб .8; штамп — в нижней половине листа (в кадре и при наезде)
+    ctx.rotate(-.09); ctx.scale(sc, sc); ctx.globalAlpha = k >= 1 ? .92 : .35 * k; ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(L, -L.width / 2, -L.height / 2); ctx.restore(); }
   function trumpAvatar(ctx, cx, cy, r) {                 // аватар поста: круг с инициалами (рисунок героя — в финале)
     ctx.save(); ctx.fillStyle = '#3a2f2a'; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 6.283); ctx.fill(); ctx.fillStyle = '#f1e6cc';
     ctx.font = `800 ${Math.round(r * .8)}px Bahnschrift, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('DT', cx, cy + 2); ctx.restore();
@@ -621,7 +651,8 @@ export function animatic(stage, opt, HK = {}) {
       case 'T-number': snapWrap(() => numberShot(ctx, s, t, d)); break;
       case 'T-map': snapWrap(() => (HK.final && /Земля с орбиты/.test(s.framing) ? globeShot(ctx, s, t, d) : T.map(ctx, t, { dur: d, ...MAPS[s.n](d, s, t) }))); break;   // ревью 1 #142: глобус
       case 'T-board': snapWrap(() => T.board(ctx, t, { dur: d, ...(HK.final ? { stringsUnder: true } : {}), ...boardConf(s, t, d) })); break;
-      case 'T-doc': snapWrap(() => T.document(ctx, t, { dur: settleDur, ...(HK.final ? { page: .8, redact: 'faint', size: 40, safe: true, stampFit: true } : {}), ...DOCS[s.n](d, s, t) })); break;
+      case 'T-doc': snapWrap(() => { const dc = DOCS[s.n](d, s, t); T.document(ctx, t, { dur: settleDur, ...(HK.final ? { page: .8, redact: 'faint', size: 40, safe: true, stampFit: true } : {}), ...dc });
+        if (HK.final && dc.stampOwn) docStamp(ctx, dc, t, settleDur); }); break;   // FIX_2_core (#85): длинный штамп — крупно, в несколько строк
       case 'T-xpost': (HK.final ? f => f() : snapWrap)(() => { const c = XPOSTS[s.n](d, s, t);   // FIX_2 #227: без доп. наезда, карточка в безопасной зоне   // финал: аватар — рисунок Маска, без метки POST, наезд на строку на ударном слове
         T.xpost(ctx, t, { author: 'DONALD J. TRUMP', tag: 'TRUTH SOCIAL', dur: d, ...(HK.final ? { tag: '', avatar: trumpAvatar, pushSafe: 70, push: c.push ?? (c.marks?.length ? true : c.focus ? [{ str: c.focus, at: s.snap ?? d * .5 }] : null) } : {}), ...c }); }); break;
       case 'T-wheel': snapWrap(() => wheelShot(ctx, s, t, d, cam)); break;
