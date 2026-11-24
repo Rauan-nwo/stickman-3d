@@ -4,6 +4,7 @@ import { clamp, lerp, E } from 'engine';
 import { toS, glowSpot, plate as plateImg, W, H } from '../staging/kit.js';
 import { txt, INK, LABEL } from './lib46.js';
 import { hash01 } from './common.js';
+import * as SL from './lib.js';
 
 const TAU = Math.PI * 2;
 const rr = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
@@ -16,14 +17,12 @@ export function fgPoly(c, L, v, poly) { const a = L.A(); if (!a) return; c.save(
 export function dim(c, a, rgb = '6,8,20') { if (a <= 0) return; c.save(); c.fillStyle = `rgba(${rgb},${a.toFixed(3)})`; c.fillRect(-4000, -4000, 12000, 12000); c.restore(); }
 
 // ---------- штамп (сквозной мотив): оттиск красной резиновой печати на плоскости; u — с момента удара (с) ----------
-export function stampMark(c, P, w, text, u, o = {}) { if (u < 0) return; const k = E.outCubic(clamp(u / .09)), s = lerp(1.55, 1, k), h = w * (o.h ?? .3), col = o.col || '#c8202a';
-  c.save(); c.translate(P[0], P[1]); c.rotate(o.a ?? -.1); c.scale(s, s); c.globalAlpha = clamp(u / .05) * (o.alpha ?? .92);
-  c.strokeStyle = col; c.lineWidth = w * .028; rr(c, -w / 2, -h / 2, w, h, w * .03); c.stroke(); c.lineWidth = w * .012; rr(c, -w / 2 + w * .03, -h / 2 + w * .03, w - w * .06, h - w * .06, w * .02); c.stroke();
-  txt(c, text, 0, h * .04, h * .62, { col, max: w * .86, ls: .06 });
-  c.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 46; i++) { c.fillStyle = `rgba(0,0,0,${.25 + .5 * hash01(i + 3)})`; c.beginPath(); c.arc((hash01(i) - .5) * w, (hash01(i + 50) - .5) * h, w * .006 * (1 + 2 * hash01(i + 9)), 0, TAU); c.fill(); }
-  c.restore();
-  if (u < .12) { c.save(); c.globalAlpha = 1 - u / .12; c.strokeStyle = 'rgba(255,240,220,.7)'; c.lineWidth = 3; for (let i = 0; i < 8; i++) { const a = i / 8 * TAU, r0 = w * .55, r1 = w * (.62 + u * 2);
-    c.beginPath(); c.moveTo(P[0] + Math.cos(a) * r0, P[1] + Math.sin(a) * r0 * .5); c.lineTo(P[0] + Math.cos(a) * r1, P[1] + Math.sin(a) * r1 * .5); c.stroke(); } c.restore(); } }
+// сквозной штамп — общий рисунок ведущего (shots/lib.js stampMark): u — секунды с момента удара
+// зерно резины в SL.stampMark — destination-out: прямо по кадру оно пробивает плейт до чёрного; поэтому оттиск рисуется в своём буфере и кладётся поверх
+let STB = null;
+export function stampMark(c, P, w, text, u, o = {}) { if (u < 0) return; if (!STB) { STB = document.createElement('canvas'); STB.width = W; STB.height = H; } const q = STB.getContext('2d');
+  q.setTransform(1, 0, 0, 1, 0, 0); q.clearRect(0, 0, W, H); q.setTransform(c.getTransform()); SL.stampMark(q, P, w, text, clamp(u / .12), o.a ?? -.12, o.col);
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(STB, 0, 0); c.restore(); }
 // резиновая печать в руке (вид крупно): P — низ резины, w — ширина
 export function stampTool(c, P, w, a = 0) { c.save(); c.translate(P[0], P[1]); c.rotate(a); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = Math.max(2, w * .03);
   c.fillStyle = '#c8202a'; c.fillRect(-w / 2, -w * .08, w, w * .08); c.fillStyle = '#2a2a30'; rr(c, -w / 2, -w * .3, w, w * .24, w * .03); c.fill(); c.stroke();
@@ -117,12 +116,8 @@ export function laptop(c, P, w, o = {}) { const open = o.open ?? 1, d = w * .55,
     if (o.sticker) o.sticker(c, w, sw, lh); }
   c.restore(); }
 // стикер «INTEL INSIDE» (кружок с овалом): P — центр, r; peel 0..1 — угол отклеивается, a — поворот
-export function intelSticker(c, P, r, o = {}) { const peel = o.peel || 0; c.save(); c.translate(P[0], P[1]); c.rotate(o.a || 0); c.scale(o.sx ?? 1, 1);
-  c.fillStyle = '#f4f6fa'; c.strokeStyle = INK; c.lineWidth = Math.max(1.5, r * .06); rr(c, -r, -r * .8, r * 2, r * 1.6, r * .25); c.fill(); c.stroke();
-  c.strokeStyle = '#0068b5'; c.lineWidth = r * .1; c.beginPath(); c.ellipse(0, 0, r * .82, r * .55, -.2, .3, TAU - .6); c.stroke();
-  txt(c, 'intel', 0, -r * .12, r * .55, { col: '#0068b5', font: 'Arial' }); txt(c, 'INSIDE', 0, r * .38, r * .3, { col: '#0068b5' });
-  if (peel > 0) { c.fillStyle = '#d8dce4'; c.beginPath(); c.moveTo(r, r * .8 - peel * r * 1.4); c.lineTo(r - peel * r * 1.4, r * .8); c.lineTo(r - peel * r * .5, r * .8 - peel * r * .5); c.closePath(); c.fill(); c.stroke(); }
-  c.restore(); }
+// стикер «INTEL INSIDE» — общий рисунок ведущего (shots/lib.js insideSticker): r — половина ширины; peel, a, sx (переворот при падении)
+export function intelSticker(c, P, r, o = {}) { c.save(); c.translate(P[0], P[1]); c.scale(o.sx ?? 1, 1); SL.insideSticker(c, [0, 0], r * 2, 1, o.a || 0, o.peel || 0); c.restore(); }
 // чип: P — центр, w; lbl — надпись (n — сколько букв проступило), a — поворот, sy — наклон (вид сверху под углом)
 export function cpu(c, P, w, lbl = '', o = {}) { c.save(); c.translate(P[0], P[1]); c.scale(1, o.sy ?? 1); c.rotate(o.a || 0); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = Math.max(2, w * .02);
   c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(-w / 2 + w * .04, -w / 2 + w * .05, w, w);

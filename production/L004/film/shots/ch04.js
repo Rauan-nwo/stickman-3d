@@ -28,7 +28,7 @@ export const SHOTS = {
     fab(x, v, { back: c => { cobweb(c, S(v, [1627, 413]), 150 * v.k, web, [1, 1]); cobweb(c, S(v, [1808, 413]), 130 * v.k, clamp(web * 1.2 - .1), [-1, 1]); cobweb(c, S(v, [1553, 335]), 90 * v.k, clamp(web * 1.3 - .25), [1, 1]);
         wallClock(c, S(v, [1505, 400]), 40 * v.k, t * (t < t3 ? 1.5 : 4 + (t - t3) * 6), t >= tl ? '3 YEARS' : null); },
       cast: [{ C: C.IE, at, fs, view: 'threeQuarter', facing: 1, keys: [[0, 'worried'], [tl, 'sad']], look: [.5, -.35 + .45 * sl], pose: { dy: 10 * sl, lean: .04 * sl },
-        L: { k: 1, to: [at[0] + 40 * fs, at[1] - 430 * fs] }, R: { k: 1, to: [1552, at[1] - 430 * fs] } }],
+        L: { k: 1, to: [at[0] + 40 * fs, at[1] - 430 * fs] }, R: { k: 1, to: [1528, at[1] - 440 * fs] } }],
       over: c => { if (web > 0) cobweb(c, S(v, [1553, at[1] - 300 * fs]), 80 * v.k, clamp(web * 1.4 - .4), [1, 1]); } }); },
   '4|Intel tried to make switches smaller with old tools.': x => { const { ctx, t } = x, to = W_(x, 'old', EV(x, 0, 2));   // ВСТАВКА стол у станка: кисть шкрябает пластину напильником, другая держит лупу; на «old» сверху падает ярлык «OLD TOOLS»
     const v = V(x, { cx: 430, cy: 520, k: 2.3 }, .15), k = 4, rub = Math.sin(t * 13) * 46;
@@ -53,8 +53,8 @@ export const SHOTS = {
       A.track(c, 'wafer', WP, 'lying'); } }); },
   '4|bought new, insanely expensive machines': x => { const { ctx, t } = x, te = W_(x, 'expensive', EV(x, 0, .62));   // ОБЩИЙ цех TSMC (проезд): инженер TSMC смотрит на машину; на «expensive» на машине повисает ценник «INSANELY EXPENSIVE»
     const v = V(x, { cx: 960, cy: 470, k: 1.3 }, .45), at = [1480, 800], dn = u01(t, te - .08, .35), sw = t > te ? .3 * Math.sin((t - te) * 6) * Math.exp(-(t - te) * 1.6) : 0;
-    tsmc(x, v, { over: c => { hangTag(c, S(v, [1300, 292]), 250 * v.k, [['INSANELY', .16, '#b0202a'], ['EXPENSIVE', .16, '#b0202a']], { k: dn, len: 70 * v.k, h: .5, sw, paper: '#f4ecd2', ys: [.36, .7] });
-        if (dn > 0 && dn < 1) A.track(c, 'pricetag', S(v, [1300, 292 + 70]), 'air'); },
+    tsmc(x, v, { over: c => { const top = [S(v, [1300, 0])[0], -20], L0 = S(v, [1300, 300])[1] + 20; hangTag(c, top, 250 * v.k, [['INSANELY', .16, '#b0202a'], ['EXPENSIVE', .16, '#b0202a']], { k: dn, len: L0, h: .5, sw, paper: '#f4ecd2', ys: [.36, .7] });
+        if (dn > 0) A.track(c, 'pricetag', [top[0], top[1] + L0 * E.outBack(dn)], dn < .3 ? 'enter' : dn < 1 ? 'air' : 'hanging'); },
       cast: [{ C: C.TE, at, view: 'threeQuarter', facing: -1, keys: [[0, 'smile'], [te + .1, 'smug']], look: [-.6, -.5], L: A.hand(t, [[0, null], [te + .1, null], [te + .45, chest(at, TS.fsAt(800), 90)]]) }] }); },
   '4|EUV, that print with light so precise,': x => { const { ctx, t } = x, tl = W_(x, 'light', EV(x, 0, 1.54));   // ВСТАВКА окно машины: столик с пластиной сканирует; на «light» внутри вспыхивает луч EUV; ярлык «EUV — EXTREME ULTRAVIOLET»
     const v = V(x, { cx: 935, cy: 520, k: 2.2 }, .15), fl = t >= tl ? Math.exp(-(t - tl) * 3) : 0, pre = .25 + .15 * Math.abs(Math.sin(t * 9));
@@ -100,7 +100,7 @@ export const SHOTS = {
         LAMPS.forEach(([y, w, h], r) => { const k = clamp(off * LAMPS.length - (LAMPS.length - 1 - r)), P = S(v, [958, y]); if (k <= 0) return; c.save(); c.fillStyle = `rgba(40,34,20,${.92 * k})`; c.fillRect(P[0] - w * v.k / 2, P[1] - h * v.k / 2, w * v.k, h * v.k); c.restore(); });
         dim(c, .35 * off); sign(c, S(v, [1000, 330]), 440 * v.k, 'SUPERPOWER', { flip: fl, text2: 'WEAKNESS', h: .2, hang: 60 * v.k, glow: flick }); } }); },
   '4|And its most famous customer was watching.': x => { const { ctx, t } = x, tw = W_(x, 'watching', EV(x, 0, 1.86));   // СРЕДНИЙ Кук у окна с биноклем смотрит на Intel; на «watching» опускает бинокль и поворачивается к нам (stone). BUT-акцент — камера ядра
-    const v = V(x, { cx: 1250, cy: 520, k: 1.8 }, .2), at = [1380, 835], fs = APL.fsAt(835), dn = E.inOutCubic(u01(t, tw - .05, .35)), tv = A.turn(t, tw + .05, { view: 'side', facing: -1 }, { view: 'threeQuarter', facing: 1 }, 6 / 30);
+    const v = V(x, { cx: 1250, cy: 520, k: 1.8 }, .2), at = [1380, 835], fs = APL.fsAt(835), dn = E.inOutCubic(u01(t, tw - .05, .35)), tv = A.turn(t, tw + .05, { view: 'side', facing: -1 }, { view: 'threeQuarter', facing: 1 }, 10 / 30);
     const eyes = [at[0] - 120 * fs, at[1] - 720 * fs], low = chest(at, fs, tv.view === 'side' ? -60 : 40), B = [lerp(eyes[0], low[0], dn), lerp(eyes[1], low[1], dn)];
     stage(x, APL.L, v, { cast: [{ C: C.CK, at, fs, view: tv.view, facing: tv.facing, turn: tv.turn, keys: [[0, 'neutral'], [tw, 'stone']], look: dn > .5 ? [.2, 0] : [-.3, -.1],
       L: { k: 1, to: [B[0] + 10 * fs, B[1] + 40 * fs] }, R: { k: 1, to: [B[0] + 40 * fs, B[1] + 50 * fs] }, after: (c, o) => binocSide(c, [o.hl[0] - 20 * o.s, o.hl[1] - 30 * o.s], o.s, dn > .6 ? 1 : -1) }] }); },

@@ -38,8 +38,8 @@ const folderOn = (c, v, X) => folderFlat(c, S(v, [X, TOP[1] - 4]), 120 * v.k, 'S
 
 export const SHOTS = {
   '6|Pat Gelsinger becomes CEO.': x => { const { ctx, t } = x, tc = W_(x, 'CEO', EV(x, 0, 1.02));   // СРЕДНИЙ Гелсингер входит за стол; на «CEO» вешает пиджак на спинку кресла (happy); подпись — ядро
-    const v = V(x, { cx: 740, cy: 480, k: 1.6 }, .25), fs = CEO.fsAt(700), wk = A.walk(t, { C: C.G, path: [[200, 700], [850, 700]], t0: 0, t1: tc - .3, fs, view: 'side', facing: 1 });
-    const HP = [910, 380], hung = t >= tc, tv = t < tc - .3 ? { view: 'side', facing: 1 } : A.turn(t, tc + .25, { view: 'side', facing: 1 }, { view: 'threeQuarter', facing: -1 }, 5 / 30);
+    const v = V(x, { cx: 740, cy: 480, k: 1.6 }, .25), fs = CEO.fsAt(700), wk = A.walk(t, { C: C.G, path: [[200, 700], [865, 700]], t0: 0, t1: tc - .3, fs, view: 'side', facing: 1 });
+    const HP = [905, 388], hung = t >= tc, tv = t < tc - .3 ? { view: 'side', facing: 1 } : A.turn(t, tc + .25, { view: 'side', facing: 1 }, { view: 'threeQuarter', facing: -1 }, 5 / 30);
     const hk = A.hand(t, [[0, [wk.at[0] + 60 * fs, wk.at[1] - 470 * fs]], [tc - .3, [wk.at[0] + 60 * fs, wk.at[1] - 470 * fs]], [tc, HP], [tc + .15, HP], [tc + .5, null]]);
     stage(x, CEO.L, v, { back: c => { if (hung) blazerHang(c, S(v, [955, 368]), 120 * v.k); },
       cast: [{ C: C.G, at: wk.at, fs, view: tv.view, facing: tv.facing, turn: tv.turn, pose: wk.pose, swing: t < tc - .3 ? wk.swing : null, keys: [[0, 'smile'], [tc, 'happy']], sp: '', look: [.3, 0],
@@ -48,16 +48,16 @@ export const SHOTS = {
     const v = V(x, { cx: 1080, cy: 540, k: 3.0 }, .15), CP = S(v, [1030, 590]), lay = E.inOutCubic(u01(t, .2, .55)), n = clamp((t - t4 + .05) / .5) * 9, gl = t >= t4 ? Math.exp(-(t - t4) * 2.5) : 0;
     const hold = t < .8, hp = hold ? [lerp(CP[0] + 60, CP[0], lay), lerp(CP[1] - 300, CP[1] - 20, lay)] : A.hand(t, [[.8, [CP[0], CP[1] - 20]], [1.3, [CP[0] + 400, CP[1] - 520]]]).to;
     stage(x, I71.L, v, { items: [{ y: 900, draw: c => { const P = hold ? [hp[0], hp[1] + 20] : CP;
-      cpu(c, P, 330, 'INTEL 486', { sy: .5, n, col: '#3a3a40', core: '#6a6458', fz: .12, glow: gl > .05 ? 'rgba(255,214,120,.9)' : null }); if (gl > 0) glowSpot(c, P[0], P[1], 300, '255,214,120', .5 * gl);
-      A.insertArm(c, { C: C.G, sh: [1900, -150], hand: hp, k: 3.4, side: 1, grip: 'fist', held: (q, Pp, s, info) => tweezers(q, [Pp[0] - 6, Pp[1] + 22], 230, info.a + Math.PI, .03) });
+      cpu(c, P, 360, 'INTEL 486', { sy: .5, n, col: '#3a3a40', core: '#7a7464', fz: .2, ink: '#fff6dc', glow: gl > .05 ? 'rgba(255,214,120,.9)' : null }); if (gl > 0) glowSpot(c, P[0], P[1], 300, '255,214,120', .5 * gl);
+      A.insertArm(c, { C: C.G, sh: [1600, -200], hand: hp, k: 4.5, side: 1, grip: 'fist', held: (q, Pp, s, info) => tweezers(q, [Pp[0] - 6, Pp[1] + 22], 230, info.a + Math.PI, .03) });
       A.track(c, 'chip486', P, hold ? 'held' : 'lying'); } }] }); },
   '6|Engineers loved him.': x => { const { ctx, t } = x, tl = W_(x, 'loved', EV(x, 0, .28));   // ОБЩИЙ цех: инженеры поднимают кружки (happy)
     const v = V(x, { cx: 960, cy: 560, k: 1.25 }, .25), list = [[C.IE, [560, 905], 1], [C.E1, [850, 880], 1], [C.E2, [1100, 885], -1], [C.SC, [1380, 905], -1]];
     stage(x, FAB.L, v, { cast: list.map(([Cc, at, f], i) => { const fs = FAB.fsAt(at[1]), up = E.outBack(u01(t, tl - .1 + i * .05, .3));
-      return { C: Cc, at, fs, view: 'threeQuarter', facing: f, keys: [[0, 'smile'], [tl, 'happy']], sp: '', look: [f * .3, -.2], R: { k: 1, to: [at[0] + f * 90 * fs, lerp(at[1] - 470 * fs, at[1] - 860 * fs, up)] },
+      return { C: Cc, at, fs, view: 'threeQuarter', facing: f, keys: [[0, 'smile'], [tl, 'happy']], sp: '', look: [f * .3, -.2], R: { k: 1, to: [at[0] + f * lerp(110, 200, up) * fs, lerp(at[1] - 430 * fs, at[1] - 640 * fs, up)] },
         heldR: A.held(mugProp('INTEL'), { abs: -Math.PI / 2, id: 'mug' + i }) }; }) }); },
   '6|A month later, he goes on camera': x => { const { ctx, t } = x, tc = W_(x, 'camera', EV(x, 1, 1.18)), on = t >= tc ? 1 : 0;   // ОБЩИЙ студия (панорама влево): Гелсингер встаёт на метку, камера и свет; на «camera» загорается «ON AIR» и красный огонёк камеры
-    const v = V(x, { cx: 900, cy: 470, k: 1.25 }, .45), at = [830, 700], fs = IDM.fsAt(700);
+    const v = V(x, { cx: 900, cy: 470, k: 1.25 }, .45), at = [740, 712], fs = IDM.fsAt(712);
     stage(x, IDM.L, v, { back: c => { onAir(c, S(v, [960, 160]), 230 * v.k, on); if (on) { const P = S(v, [118, 430]); glowSpot(c, P[0], P[1], 60, '255,40,30', .9); c.save(); c.fillStyle = '#ff2a1a'; c.beginPath(); c.arc(P[0], P[1], 9, 0, 7); c.fill(); c.restore(); } },
       cast: [{ C: C.G, at, fs, view: 'front', facing: 1, keys: [[0, 'calm'], [tc, 'smile']], sp: '', L: A.hand(t, [[0, chest(at, fs, -40)], [.6, chest(at, fs, -40)], [1, null]]), R: A.hand(t, [[0, chest(at, fs, 30)], [.6, chest(at, fs, 30)], [1, null]]) }] }); },
   '6|with a giant plan.': x => { const { ctx, t } = x, tp = W_(x, 'plan', EV(x, 0, .58)), up = E.outBack(u01(t, tp - .1, .4));   // ВСТАВКА экраны студии: чертёж рисуется линиями; на «plan» на центральном экране встаёт «IDM 2.0»
@@ -67,13 +67,13 @@ export const SHOTS = {
     stage(x, IDM.L, v, { back: c => { IDM.plane(c, v, 'screenL', blue); IDM.plane(c, v, 'screenR', blue); IDM.plane(c, v, 'screen', (q, w, h) => { blue(q, w, h);
       if (up > 0) { q.save(); q.translate(w / 2, lerp(h * 1.1, h * .52, up)); txt(q, 'IDM 2.0', 0, 0, h * .32, { col: '#f4f8ff', glow: 'rgba(120,180,255,1)', ls: .04 }); q.restore(); } }); } }); },
   '6|GELSINGER: We will build chips for everyone.': x => { const { ctx, t } = x, te = W_(x, 'everyone', EV(x, 0, 1.46)), op = E.outBack(u01(t, te - .2, .35));   // СРЕДНИЙ Гелсингер к камере: на «everyone» разводит руки, на экранах «FOR EVERYONE» (happy)
-    const v = V(x, { cx: 880, cy: 470, k: 2.0 }, .15), at = [830, 700], fs = IDM.fsAt(700);
-    stage(x, IDM.L, v, { back: c => { IDM.plane(c, v, 'screen', (q, w, h) => { q.fillStyle = '#0a2a6a'; q.fillRect(0, 0, w, h); txt(q, 'IDM 2.0', w / 2, h * .25, h * .16, { col: '#cfe2ff' });
-        if (op > 0) { q.globalAlpha = clamp(op); txt(q, 'FOR EVERYONE', w / 2, h * .62, h * .2, { col: '#ffffff', glow: 'rgba(120,180,255,1)' }); q.globalAlpha = 1; } }); },
+    const v = V(x, { cx: 860, cy: 470, k: 2.0 }, .15), at = [740, 712], fs = IDM.fsAt(712);
+    stage(x, IDM.L, v, { back: c => { IDM.plane(c, v, 'screen', (q, w, h) => { q.fillStyle = '#0a2a6a'; q.fillRect(0, 0, w, h); txt(q, 'IDM 2.0', w / 2, h * .16, h * .14, { col: '#cfe2ff' });
+        if (op > 0) { q.globalAlpha = clamp(op); txt(q, 'FOR EVERYONE', w * .6, h * .4, h * .18, { col: '#ffffff', glow: 'rgba(120,180,255,1)' }); q.globalAlpha = 1; } }); },
       cast: [{ C: C.G, at, fs, view: 'front', facing: 1, keys: [[0, 'smile'], [te, 'happy']], look: [0, 0],
         L: { k: 1, to: [lerp(at[0] - 60 * fs, at[0] - 230 * fs, op), lerp(at[1] - 500 * fs, at[1] - 660 * fs, op)] }, R: { k: 1, to: [lerp(at[0] + 60 * fs, at[0] + 230 * fs, op), lerp(at[1] - 500 * fs, at[1] - 660 * fs, op)] } }] }); },
   '6|Even for our rivals.': x => { const { ctx, t } = x, tr = W_(x, 'rivals', EV(x, 0, .8)), on = u01(t, tr - .05, .25);   // КРУПНО Гелсингер: на «rivals» показывает на боковой экран — там «RIVALS TOO» (smile)
-    const v = V(x, { cx: 720, cy: 430, k: 2.4 }, .12), at = [830, 700], fs = IDM.fsAt(700);
+    const v = V(x, { cx: 640, cy: 440, k: 2.4 }, .12), at = [760, 712], fs = IDM.fsAt(712);
     stage(x, IDM.L, v, { back: c => IDM.plane(c, v, 'screenL', (q, w, h) => { q.fillStyle = '#0a2a6a'; q.fillRect(0, 0, w, h); if (on > 0) { q.globalAlpha = on; txt(q, 'RIVALS', w / 2, h * .4, h * .17, { col: '#fff', glow: 'rgba(255,140,120,1)' }); txt(q, 'TOO', w / 2, h * .62, h * .17, { col: '#ffd0c0', glow: 'rgba(255,140,120,1)' }); q.globalAlpha = 1; } }),
       cast: [{ C: C.G, at, fs, view: 'threeQuarter', facing: -1, keys: [[0, 'smile'], [tr + .1, 'smug']], look: [-.3, 0], L: A.hand(t, [[0, null], [tr - .25, null], [tr + .05, [at[0] - 200 * fs, at[1] - 640 * fs]]]) }] }); },
   '6|Intel would become a factory for hire,': x => { const { ctx, t } = x, th = W_(x, 'hire', EV(x, 0, 1.42)), on = u01(t, th - .1, .4);   // ОБЩИЙ ворота фабрики: продавец Intel зазывает; на «hire» над воротами загорается вывеска «FOUNDRY — FOR HIRE»
@@ -92,11 +92,11 @@ export const SHOTS = {
       hangTag(c, [hk[0], hk[1] + lerp(260, 40, up)], 380, [['PLAN', .22, '#1e3a8a']], { len: 50, h: .4, sw, paper: '#f2d24a' }); A.track(c, 'plan', [hk[0], hk[1] + lerp(260, 40, up) + 80], up > 0 && up < 1 ? 'air' : 'lying'); } }); },
   '6|Washington loved it.': x => { const { ctx, t } = x, tl = W_(x, 'loved', EV(x, 0, .36));   // ОБЩИЙ президиум Конгресса: на «loved» конгрессмены за кафедрой встают и аплодируют
     const v = V(x, { cx: 965, cy: 430, k: 2.2 }, .2), up = E.outCubic(u01(t, tl - .1, .3)), mem = [[C.K0, 770, 1], [C.K1, 960, 1], [C.K2, 1160, -1]];
-    stage(x, CNG.L, v, { cast: mem.map(([Cc, X, f], i) => { const at = [X, lerp(575, 540, up)], fs = .34; return { C: Cc, at, fs, view: 'threeQuarter', facing: f, keys: [[0, 'smile'], [tl, 'happy']], sp: '', ...clap(at, fs, t + i * .3, up, i) }; }),
+    stage(x, CNG.L, v, { cast: mem.map(([Cc, X, f], i) => { const at = [X, lerp(690, 625, up)], fs = .34; return { C: Cc, at, fs, view: 'threeQuarter', facing: f, keys: [[0, 'smile'], [tl, 'happy']], sp: '', ...clap(at, fs, t + i * .3, up, i) }; }),
       over: c => fgPoly(c, CNG.L, v, [[40, 488], [1880, 488], [1880, 900], [40, 900]]) }); },
   '6|Investors loved it.': x => { const { ctx, t } = x, tl = W_(x, 'loved', EV(x, 0, .38));   // СРЕДНИЙ трейдеры у табло: на «loved» табло зеленеет «INTC ▲», трейдеры вскидывают руки (happy)
     const v = V(x, { cx: 985, cy: 560, k: 1.5 }, .25), P1 = [800, 910], P2 = [1170, 910], f = TRD.fsAt(910), up = E.outBack(u01(t, tl - .05, .3)), gr = t >= tl;
-    const arms = at => ({ L: { k: 1, to: [at[0] - lerp(80, 150, up) * f, lerp(at[1] - 480 * f, at[1] - 900 * f, up)] }, R: { k: 1, to: [at[0] + lerp(80, 150, up) * f, lerp(at[1] - 480 * f, at[1] - 900 * f, up)] } });
+    const arms = at => ({ L: { k: 1, to: [at[0] - lerp(80, 120, up) * f, lerp(at[1] - 480 * f, at[1] - 790 * f, up)] }, R: { k: 1, to: [at[0] + lerp(80, 120, up) * f, lerp(at[1] - 480 * f, at[1] - 790 * f, up)] } });
     stage(x, TRD.L, v, { back: c => ticker(c, S(v, [985, 330]), 560 * v.k, 120 * v.k, gr ? 'INTC ▲' : 'INTC', gr ? { col: '#5dff7a', glow: 'rgba(40,220,90,.9)', rgb: '80,255,120' } : {}),
       cast: [{ C: C.T2, at: P1, fs: f, view: 'threeQuarter', facing: 1, keys: [[0, 'neutral'], [tl, 'happy']], look: [.3, -.6], ...arms(P1) }, { C: C.T1, at: P2, fs: f, view: 'threeQuarter', facing: -1, keys: [[0, 'neutral'], [tl + .05, 'happy']], look: [-.3, -.6], ...arms(P2) }] }); },
   '6|For a moment, it looked like the king was back on …': x => { const { ctx, t } = x, tt = W_(x, 'throne', EV(x, 1, 2.08));   // ОБЩИЙ Гелсингер садится в кресло CEO; на «throne» на голову опускается корона (happy)
@@ -114,10 +114,10 @@ export const SHOTS = {
       cast: [{ C: C.CU, at, fs, view: 'threeQuarter', facing: 1, keys: [[0, 'worried']], look: [.4, .2 + .05 * sq], sp: '', L: { k: 1, to: chest(at, fs, -20 + 4 * sq) }, heldL: A.held(folderProp('SECRET DESIGN'), { abs: -Math.PI / 2, id: 'folder' }), R: { k: 1, to: chest(at, fs, 40) } }] }); },
   '6|Would you hand your secret designs to the company …': x => { const { ctx, t } = x, th = W_(x, 'hand', EV(x, 0, .26)), tc = W_(x, 'competes', EV(x, 1, 2.32));   // ВСТАВКА столик: на «hand» рука клиентки кладёт папку «SECRET DESIGN»; на «competes» с другой стороны тянется рука с бейджем «INTEL»
     const v = V(x, { cx: 1000, cy: 560, k: 2.6 }, .12), F = S(v, [960, TOP[1] - 4]), down = t >= th + .1;
-    const cuH = A.hand(t, [[0, [F[0] - 60, F[1] - 220]], [th + .1, [F[0] - 40, F[1] - 10]], [th + .4, [F[0] - 40, F[1] - 10]], [th + .9, [-200, F[1] + 300]]]).to;
-    const inH = A.hand(t, [[0, [2200, F[1] - 120]], [tc - .35, [2200, F[1] - 120]], [tc + .15, [F[0] + 190, F[1] - 30]]]).to;
+    const cuH = A.hand(t, [[0, [F[0] - 60, F[1] - 220]], [th + .1, [F[0] - 40, F[1] - 10]], [th + .4, [F[0] - 40, F[1] - 10]], [th + .9, [380, F[1] + 420]]]).to;
+    const inH = A.hand(t, [[0, [1880, F[1] + 60]], [tc - .35, [1880, F[1] + 60]], [tc + .15, [F[0] + 190, F[1] - 30]]]).to;
     stage(x, BRD.L, v, { items: [{ y: 880, draw: c => { pitchTable(c, v); if (down) folderOn(c, v, 960);
-      if (t < th + .9) A.insertArm(c, { C: C.CU, sh: [-120, 1250], hand: cuH, k: 3.4, side: -1, grip: down ? 'open' : 'fist', held: down ? null : A.held(folderProp('SECRET DESIGN'), { abs: -.1, id: 'folder' }) });
+      if (t < th + .9) A.insertArm(c, { C: C.CU, sh: [260, 1120], hand: cuH, k: 4.6, side: -1, grip: down ? 'open' : 'fist', held: down ? null : A.held(folderProp('SECRET DESIGN'), { abs: -.1, id: 'folder', scale: .37 }) });
       if (t > tc - .4) { const r = A.insertArm(c, { C: C.IR, sh: [2100, 1150], hand: inH, k: 3.4, side: 1, grip: 'open' }); const B = [lerp(r.elbow[0], r.hand[0], .7), lerp(r.elbow[1], r.hand[1], .7) + 26];
         c.save(); c.translate(B[0], B[1]); c.rotate(.1); c.fillStyle = '#f2f2ee'; c.strokeStyle = INK; c.lineWidth = 3; c.fillRect(-48, -30, 96, 60); c.strokeRect(-48, -30, 96, 60); c.fillStyle = '#0068b5'; c.fillRect(-48, -30, 96, 18); txt(c, 'INTEL', 0, 10, 26, { col: '#0068b5' }); c.restore(); }
       A.track(c, 'folder', down ? F : cuH, down ? 'lying' : 'held'); } }] }); },
@@ -140,10 +140,10 @@ export const SHOTS = {
     stage(x, BRD.L, v, { items: [{ y: 880, draw: c => pitchTable(c, v) }],
       cast: [{ C: C.IR, at, fs, view: 'threeQuarter', facing: -1, keys: [[0, 'smile'], [.3, 'worried']], look: [-.4, .1], L: A.hand(t, [[0, [1085, TOP[1] - 30]], [.9, null]]) }] }); },
   '6|Fifteen thousand people.': x => { const { ctx, t } = x, tt = W_(x, 'thousand', EV(x, 1, .476));   // ОБЩИЙ коридор: сотрудники с коробками на плече уходят к двери; на «thousand» ярлык «15,000»
-    const v = V(x, { cx: 960, cy: 560, k: 1.3 }, .3), crew = [[C.SA, [700, 1060], [880, 760]], [C.SB, [1180, 1010], [1010, 740]], [C.AC, [900, 960], [950, 700]], [C.SF, [1330, 1080], [1080, 800]]];
-    stage(x, COR.L, v, { cast: crew.map(([Cc, a, b], i) => { const wk = A.walk(t, { C: Cc, path: [a, b], t0: -.4 + i * .1, t1: x.d + 1.2, fs: COR.fsAt, view: 'back', facing: b[0] >= a[0] ? 1 : -1 }), f = wk.fs, P = [wk.at[0] + 10 * f, wk.at[1] - 900 * f];
-        return { C: Cc, at: wk.at, fs: f, view: 'back', facing: wk.facing, pose: wk.pose, keys: [[0, 'sad']], sp: '', L: { k: 1, to: [P[0] - 70 * f, P[1] + 40 * f] }, R: { k: 1, to: [P[0] + 70 * f, P[1] + 40 * f] },
-          after: (c, o) => box(c, [(o.hl[0] + o.hr[0]) / 2, Math.min(o.hl[1], o.hr[1]) + 10 * o.s], 200 * o.s, 120 * o.s, '', { col: '#c09058' }) }; }),
+    const v = V(x, { cx: 960, cy: 560, k: 1.3 }, .3), crew = [[C.SA, [520, 1060], [800, 780]], [C.SB, [1240, 1000], [1060, 740]], [C.SC, [870, 940], [930, 700]], [C.SF, [1500, 1080], [1180, 800]]];
+    stage(x, COR.L, v, { cast: crew.map(([Cc, a, b], i) => { const wk = A.walk(t, { C: Cc, path: [a, b], t0: -.4 + i * .1, t1: x.d + 1.2, fs: COR.fsAt, view: 'back', facing: b[0] >= a[0] ? 1 : -1 }), f = wk.fs, sd = i % 2 ? -1 : 1;
+        return { C: Cc, at: wk.at, fs: f, view: 'back', facing: wk.facing, pose: wk.pose, keys: [[0, 'sad']], sp: '', [sd > 0 ? 'R' : 'L']: { k: 1, to: [wk.at[0] + sd * 150 * f, wk.at[1] - 690 * f] },
+          after: (c, o) => { const h = sd > 0 ? o.hr : o.hl; box(c, [h[0] + sd * 20 * o.s, h[1] + 10 * o.s], 170 * o.s, 110 * o.s, '', { col: '#c09058' }); } }; }),
       over: c => label(c, [W / 2, 160], 420, '15,000', t - tt, { h: .3, fz: .62 }) }); },
   '6|Its worst day in fifty years.': x => { const { ctx, t } = x, tw = W_(x, 'worst', EV(x, 0, .18)), tf = W_(x, 'fifty', EV(x, 1, .92));   // ОБЩИЙ биржа: на «worst» табло красное «INTC ▼», трейдеры роняют головы; на «fifty» ярлык «WORST DAY IN 50 YEARS»
     const v = V(x, { cx: 985, cy: 540, k: 1.3 }, .3), red = t >= tw, f = TRD.fsAt(910), dn = E.inOutCubic(u01(t, tw, .5));
@@ -156,10 +156,10 @@ export const SHOTS = {
     stage(x, TRD.L, v, { blur: 3, back: c => ticker(c, S(v, [985, 330]), 560 * v.k, 120 * v.k, t >= tr ? 'DOW: ?' : 'DOW: —', { on: bl, col: '#ffbf3a' }) }); },
   '6|In December, Gelsinger is out.': x => { const { ctx, t } = x, to = W_(x, 'out', EV(x, 1, 1.46));   // ОБЩИЙ пресс-центр: пустое кресло, табличка «PAT GELSINGER» на столе; на «out» рука сверху снимает табличку; подпись даты — ядро
     const v = V(x, { cx: 960, cy: 470, k: 2.2 }, .2), NP = S(v, [960, 548]), lift = t > to;
-    const hk = A.hand(t, [[0, [NP[0] + 300, -300]], [to - .45, [NP[0] + 300, -300]], [to, [NP[0] + 40, NP[1] - 45]], [to + .1, [NP[0] + 40, NP[1] - 45]], [to + .7, [NP[0] + 220, -360]]]).to;
-    const P = lift ? [hk[0] - 40, hk[1] + 45] : NP;
-    stage(x, PRS.L, v, { items: [{ y: 900, draw: c => { plaqueTxt(c, P, 300, 'PAT GELSINGER', lift ? (hk[0] - NP[0] - 40) * .0015 : 0);
-      if (t > to - .5) A.insertArm(c, { C: C.SF, sh: [NP[0] + 520, -420], hand: hk, k: 3.4, side: 1, grip: 'fist' }); A.track(c, 'nameplate', P, lift ? 'held' : 'lying'); } }] }); },
+    const hk = A.hand(t, [[0, [NP[0] + 300, -300]], [to - .45, [NP[0] + 300, -300]], [to, [NP[0], NP[1] - 82]], [to + .1, [NP[0], NP[1] - 82]], [to + .7, [NP[0] + 220, -360]]]).to;
+    const P = lift ? [hk[0], hk[1] + 82] : NP;
+    stage(x, PRS.L, v, { items: [{ y: 900, draw: c => { plaqueTxt(c, P, 300, 'PAT GELSINGER', lift ? (hk[0] - NP[0]) * .0015 : 0);
+      if (t > to - .5) A.insertArm(c, { C: C.SF, sh: [NP[0] + 300, -250], hand: hk, k: 4.5, side: 1, grip: 'fist' }); A.track(c, 'nameplate', P, lift ? 'held' : 'lying'); } }] }); },
 };
 // табличка-домик (крупно): P — низ по центру (экран), w; a — наклон
 function plaqueTxt(c, P, w, s, a = 0) { const h = w * .26; c.save(); c.translate(P[0], P[1]); c.rotate(a); c.fillStyle = 'rgba(0,0,0,.35)'; c.beginPath(); c.ellipse(0, 0, w * .55, h * .14, 0, 0, 7); c.fill();
