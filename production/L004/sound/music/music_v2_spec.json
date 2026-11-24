@@ -1,0 +1,955 @@
+{
+ "_note": "Музыка L004 по этапам повествования (MOOD_MAP.md). Собрано build_spec.py — не править руками. tools/music_v2.py -> out/full_v2/music.wav + out/master.wav. t0/t1 — границы (начала фраз out/lines_fish.json или слово {w, near}); xf — кроссфейд вокруг границы (центр на t0), xf_in/xf_out 0.12 — резка на удар (BUT, обвал). src auto — ровный кусок трека с сильной доли, не повторяющий взятые; hit — сильная доля трека src попадает в кадр film. stings — мотивы по видам (motifs) на словах голоса; mutes — фон уходит.",
+ "ref_lufs": -20.0,
+ "mood_gain_db": {
+  "intrigue": 0,
+  "detective": 0,
+  "neutral": -1.5,
+  "curious": 0.5,
+  "comedic": 0.5,
+  "tension": 0,
+  "crash": 1.0,
+  "rally": 1.0,
+  "hope": 0,
+  "reflect": -0.5,
+  "finale": 1.0
+ },
+ "beds": [
+  {
+   "id": "b01",
+   "mood": "intrigue",
+   "t0": 0.0,
+   "t1": {
+    "w": "worst",
+    "near": 17.08
+   },
+   "file": "inc-rising-tide",
+   "gain_db": -1,
+   "xf_out": 0.12,
+   "src": "auto",
+   "why": "хук: «Look at this chart» — Bitcoin? мой режим сна? нет — это Intel; рекорд в июне, ×4 за полгода"
+  },
+  {
+   "id": "b02",
+   "mood": "crash",
+   "t0": {
+    "w": "worst",
+    "near": 17.08
+   },
+   "t1": 28.24,
+   "file": "inc-stay-the-course",
+   "xf_in": 0.12,
+   "src": "auto",
+   "why": "обвал 30 октября: худший день с 1974 (удар на «worst»), −140 млрд за полдня, −$400 до ужина"
+  },
+  {
+   "id": "b03",
+   "mood": "comedic",
+   "t0": 28.24,
+   "t1": 38.34,
+   "file": "inc-hackbeat",
+   "src": "auto",
+   "why": "«And here's the crazy part»: Intel видела беды и говорила «no, thanks» — Отеллини со штампом, «It's a phone»"
+  },
+  {
+   "id": "b04",
+   "mood": "intrigue",
+   "t0": 38.34,
+   "t1": 55.631,
+   "file": "inc-phantom-from-space",
+   "src": "auto",
+   "why": "список-обещание на 10 минут: iPhone, Nvidia, OpenAI, фабрики, Apple, госдоля (6 штампов); BUT «But first…»"
+  },
+  {
+   "id": "b05",
+   "mood": "curious",
+   "t0": 55.631,
+   "t1": 77.93,
+   "file": "inc-digital-lemonade",
+   "gain_db": -1.5,
+   "src": "auto",
+   "why": "гл. 1: 1971, первый микропроцессор, ПК, Wintel; «Intel Inside — Inside what? — Everything»"
+  },
+  {
+   "id": "b06",
+   "mood": "comedic",
+   "t0": 77.93,
+   "t1": 91.97,
+   "file": "inc-pixel-peeker-polka-slower",
+   "gain_db": -1.5,
+   "src": "auto",
+   "why": "AMD «the other one», стикер на ноутбуках, джингл; под «Bum, bum, bum, BUM» музыка уходит"
+  },
+  {
+   "id": "b07",
+   "mood": "curious",
+   "t0": 91.97,
+   "t1": 101.599,
+   "file": "inc-cipher",
+   "src": "auto",
+   "why": "вау: свои фабрики, фабрика = авианосец, «Nobody could catch them»"
+  },
+  {
+   "id": "b08",
+   "mood": "tension",
+   "t0": 101.599,
+   "t1": 105.839,
+   "file": "inc-stay-the-course",
+   "xf_in": 0.12,
+   "src": "auto",
+   "why": "BUT «But when you're the king for thirty years…» — перестаёшь смотреть на дверь → титр гл. 2"
+  },
+  {
+   "id": "b09",
+   "mood": "detective",
+   "t0": 105.839,
+   "t1": 126.41,
+   "file": "inc-spy-glass",
+   "gain_db": -1,
+   "src": "auto",
+   "why": "гл. 2: 2006, Джобс звонит Отеллини, секретный телефон, расчёт; «Trust me»; «Intel passes» (штамп)"
+  },
+  {
+   "id": "b10",
+   "mood": "curious",
+   "t0": 126.41,
+   "t1": 137.64,
+   "file": "inc-funkorama",
+   "src": "auto",
+   "why": "вау: больше миллиарда iPhone, «My gut told me to say yes», ×100"
+  },
+  {
+   "id": "b11",
+   "mood": "comedic",
+   "t0": 137.64,
+   "t1": 143.978,
+   "file": "inc-hackbeat",
+   "src": "auto",
+   "why": "батарея — как подросток ест пиццу; «может, и не вышло бы»"
+  },
+  {
+   "id": "b12",
+   "mood": "tension",
+   "t0": 143.978,
+   "t1": 159.94,
+   "file": "inc-crypto",
+   "gain_db": -1,
+   "xf_in": 0.12,
+   "src": "auto",
+   "why": "BUT «But Intel didn't just lose one phone» — вся эра телефонов, «Intel gets nothing»; BUT «even bigger» → титр гл. 3"
+  },
+  {
+   "id": "b13",
+   "mood": "detective",
+   "t0": 159.94,
+   "t1": 177.02,
+   "file": "inc-investigations",
+   "gain_db": -3,
+   "src": "auto",
+   "why": "гл. 3: 2005, по NYT Отеллини хотел купить Nvidia за 20 млрд; совет — нет (штамп); «Too expensive… Exactly»"
+  },
+  {
+   "id": "b14",
+   "mood": "neutral",
+   "t0": 177.02,
+   "t1": 189.66,
+   "file": "inc-bass-walker",
+   "gain_db": -1,
+   "src": "auto",
+   "why": "Larrabee: показали в 2008, отменили в 2009, к 2010 мечта мертва"
+  },
+  {
+   "id": "b15",
+   "mood": "intrigue",
+   "t0": 189.66,
+   "t1": 207.03,
+   "file": "inc-rising-tide",
+   "gain_db": -1,
+   "src": "auto",
+   "why": "«And here's the twist»: игровые чипы — для ИИ; миллионы задач разом; ChatGPT — все бегут к Nvidia; «Not Intel.»"
+  },
+  {
+   "id": "b16",
+   "mood": "curious",
+   "t0": 207.03,
+   "t1": 220.51,
+   "file": "inc-cipher",
+   "src": "auto",
+   "why": "вау: Nvidia дороже десяти Intel, 20 млрд — меньше её месяца; Bitcoin за $1 — «I'll wait for a discount»"
+  },
+  {
+   "id": "b17",
+   "mood": "intrigue",
+   "t0": 220.51,
+   "t1": 239.0,
+   "file": "inc-covert-affair",
+   "gain_db": -2,
+   "src": "auto",
+   "why": "второй шанс: OpenAI 2017, 15 % за миллиард, Свон — нет (штамп); «What do they make? … Hard pass»"
+  },
+  {
+   "id": "b18",
+   "mood": "comedic",
+   "t0": 239.0,
+   "t1": 246.398,
+   "file": "inc-sneaky-snitch",
+   "gain_db": -1.5,
+   "src": "auto",
+   "why": "через 5 лет ChatGPT; «говорить нет будущему — хобби Intel»"
+  },
+  {
+   "id": "b19",
+   "mood": "tension",
+   "t0": 246.398,
+   "t1": 249.254,
+   "file": "inc-stay-the-course",
+   "xf_in": 0.12,
+   "src": "auto",
+   "why": "BUT «But at least Intel still had its factories. Right?» → титр гл. 4"
+  },
+  {
+   "id": "b20",
+   "mood": "curious",
+   "t0": 249.254,
+   "t1": 261.19,
+   "file": "inc-thinking-music",
+   "src": "auto",
+   "why": "гл. 4: чипы из крошечных переключателей; 10 нм — в 10 000 раз тоньше волоса"
+  },
+  {
+   "id": "b21",
+   "mood": "comedic",
+   "t0": 261.19,
+   "t1": 273.24,
+   "file": "inc-sneaky-adventure",
+   "src": "auto",
+   "why": "график едет: 2016 → 2017 → 2019; три года опоздания — «в чипах это целая жизнь»"
+  },
+  {
+   "id": "b22",
+   "mood": "curious",
+   "t0": 273.24,
+   "t1": 291.96,
+   "file": "inc-mesmerizing-galaxy",
+   "gain_db": -2,
+   "src": "auto",
+   "why": "вау: старые инструменты против EUV TSMC — имя на рисовом зерне с орбиты; «We bought the laser — …more coffee»"
+  },
+  {
+   "id": "b23",
+   "mood": "tension",
+   "t0": 291.96,
+   "t1": 306.81,
+   "file": "inc-chase-pulse",
+   "gain_db": -3,
+   "src": "auto",
+   "why": "TSMC ушла вперёд, снова опоздание, паника инвесторов, сила → слабость; BUT «customer was watching» → титр гл. 5"
+  },
+  {
+   "id": "b24",
+   "mood": "detective",
+   "t0": 306.81,
+   "t1": 325.44,
+   "file": "inc-deadly-roulette",
+   "src": "auto",
+   "why": "гл. 5: Apple с 2006 на Intel; WWDC 2020 «we're leaving»; M1 «Built by… TSMC»; Faster. Cooler. Battery."
+  },
+  {
+   "id": "b25",
+   "mood": "neutral",
+   "t0": 325.44,
+   "t1": 331.84,
+   "file": "inc-crypto",
+   "gain_db": -1,
+   "src": "auto",
+   "why": "в деньгах — несколько процентов; BUT «But in reputation?» — «Everyone saw it»"
+  },
+  {
+   "id": "b26",
+   "mood": "detective",
+   "t0": 331.84,
+   "t1": 341.23,
+   "file": "inc-acid-trumpet",
+   "src": "auto",
+   "why": "«we can do better without you»; бывший инженер: Apple — главный баг-репортёр Intel"
+  },
+  {
+   "id": "b27",
+   "mood": "comedic",
+   "t0": 341.23,
+   "t1": 345.87,
+   "file": "inc-hackbeat",
+   "src": "auto",
+   "why": "«Found another bug. — Thanks! — That's the last one. We're out.»"
+  },
+  {
+   "id": "b28",
+   "mood": "tension",
+   "t0": 345.87,
+   "t1": 356.551,
+   "file": "inc-investigations",
+   "gain_db": -3,
+   "src": "auto",
+   "why": "«So let's count»: телефон — missed, графика — missed, фабрики — behind, Apple — gone; нужен герой; BUT «called back an old one» → титр гл. 6"
+  },
+  {
+   "id": "b29",
+   "mood": "hope",
+   "t0": 356.551,
+   "t1": 393.944,
+   "file": "inc-inspired",
+   "src": "auto",
+   "why": "гл. 6: Гелсингер, 486-й, «chips for everyone», фабрика по найму, 20 млрд Аризона, Огайо, Европа, 100 млрд; «король снова на троне»"
+  },
+  {
+   "id": "b30",
+   "mood": "comedic",
+   "t0": 393.944,
+   "t1": 407.05,
+   "file": "inc-sneaky-snitch",
+   "gain_db": -1.5,
+   "xf_in": 0.12,
+   "src": "auto",
+   "why": "BUT «But a factory for hire needs one thing» — «Customers.»; клиентка: «…and also sell a chip against it? — …Yes.»"
+  },
+  {
+   "id": "b31",
+   "mood": "tension",
+   "t0": 407.05,
+   "t1": {
+    "w": "falls",
+    "near": 414.28
+   },
+   "file": "inc-chase-pulse",
+   "gain_db": -3,
+   "xf_out": 0.12,
+   "src": "auto",
+   "why": "август 2024: −15 % сотрудников, 15 000 человек"
+  },
+  {
+   "id": "b32",
+   "mood": "crash",
+   "t0": {
+    "w": "falls",
+    "near": 414.28
+   },
+   "t1": 419.01,
+   "file": "inc-stay-the-course",
+   "xf_in": 0.12,
+   "src": "auto",
+   "why": "обвал: акции −26 % за день (удар на «falls»), худший день за 50 лет"
+  },
+  {
+   "id": "b33",
+   "mood": "intrigue",
+   "t0": 419.01,
+   "t1": 427.11,
+   "file": "inc-covert-affair",
+   "gain_db": -2,
+   "src": "auto",
+   "why": "из Dow Jones после 1999; «Its replacement? — Nvidia.»"
+  },
+  {
+   "id": "b34",
+   "mood": "tension",
+   "t0": 427.11,
+   "t1": 437.43,
+   "file": "inc-crypto",
+   "gain_db": -1,
+   "src": "auto",
+   "why": "−19 млрд за год, Гелсингер ушёл — «спаситель продержался меньше телефонного контракта» → титр гл. 7"
+  },
+  {
+   "id": "b35",
+   "mood": "detective",
+   "t0": 437.43,
+   "t1": 454.37,
+   "file": "inc-acid-trumpet",
+   "src": "auto",
+   "why": "гл. 7: Лип-Бу Тан, холодное письмо; нет клиентов — нет фабрики; Германия и Польша заморожены"
+  },
+  {
+   "id": "b36",
+   "mood": "tension",
+   "t0": 454.37,
+   "t1": 463.69,
+   "file": "inc-chase-pulse",
+   "gain_db": -3,
+   "src": "auto",
+   "why": "Трамп: «highly CONFLICTED», требует отставки; через неделю — встреча в Белом доме"
+  },
+  {
+   "id": "b37",
+   "mood": "intrigue",
+   "t0": 463.69,
+   "t1": 476.44,
+   "file": "inc-rising-tide",
+   "gain_db": -1,
+   "src": "auto",
+   "why": "сделка, которой никто не ждал: государство покупает ~10 % Intel на деньги грантов"
+  },
+  {
+   "id": "b38",
+   "mood": "comedic",
+   "t0": 476.44,
+   "t1": 479.82,
+   "file": "inc-sneaky-adventure",
+   "src": "auto",
+   "why": "«как родитель, который дал денег — и въехал в свободную комнату»"
+  },
+  {
+   "id": "b39",
+   "mood": "intrigue",
+   "t0": 479.82,
+   "t1": 492.65,
+   "file": "inc-phantom-from-space",
+   "src": "auto",
+   "why": "SoftBank 2 млрд; ещё инвестор — Nvidia, 5 млрд; «Remember?» — теперь Nvidia покупает кусок Intel"
+  },
+  {
+   "id": "b40",
+   "mood": "comedic",
+   "t0": 492.65,
+   "t1": 495.42,
+   "file": "inc-hackbeat",
+   "xf_out": 0.12,
+   "src": "auto",
+   "why": "«Hi. I'm here to help. — …I hate this.»"
+  },
+  {
+   "id": "b41",
+   "mood": "curious",
+   "t0": 495.42,
+   "t1": 513.35,
+   "file": "inc-digital-lemonade",
+   "gain_db": -1.5,
+   "xf_in": 0.12,
+   "src": "auto",
+   "why": "BUT «But then, something strange happened» → гл. 8: агенты 2026, обычные процессоры — те, что делает Intel; спрос > предложения"
+  },
+  {
+   "id": "b42",
+   "mood": "intrigue",
+   "t0": 513.35,
+   "t1": 528.19,
+   "file": "inc-spy-glass",
+   "gain_db": -1,
+   "xf_out": 0.3,
+   "src": "auto",
+   "why": "апрель: Маск — Tesla на техпроцессе Intel; июнь: WSJ — Apple; Трамп подтверждает; «Apple and Intel? — Silence.» (музыка замолкает)"
+  },
+  {
+   "id": "b43",
+   "mood": "rally",
+   "t0": 528.19,
+   "t1": 544.3,
+   "file": "inc-cut-and-run",
+   "hit": {
+    "film": {
+     "w": "up",
+     "near": 528.77
+    },
+    "src": 65.53
+   },
+   "xf_in": 0.3,
+   "xf_out": 0.12,
+   "why": "РАЛЛИ: «up, and up, and up» — сильная доля раздела D на первое «up»; ×4 за полгода, $1000 → $4000; «Intel is back! — The chart!»"
+  },
+  {
+   "id": "b44",
+   "mood": "tension",
+   "t0": 544.3,
+   "t1": 546.08,
+   "file": "inc-stay-the-course",
+   "xf_in": 0.12,
+   "src": "auto",
+   "why": "BUT «But a chart can go both ways.» — ралли обрывается на «But» → титр гл. 9"
+  },
+  {
+   "id": "b45",
+   "mood": "neutral",
+   "t0": 546.08,
+   "t1": 556.2,
+   "file": "inc-bass-walker",
+   "gain_db": -1,
+   "src": "auto",
+   "why": "гл. 9: 29 октября, квартал хороший, ЦОД +80 %"
+  },
+  {
+   "id": "b46",
+   "mood": "tension",
+   "t0": 556.2,
+   "t1": 568.01,
+   "file": "inc-chase-pulse",
+   "gain_db": -3,
+   "src": "auto",
+   "why": "прогноз слабее надежд, ПК дорожают из-за памяти, авария в Израиле −300 млн"
+  },
+  {
+   "id": "b47",
+   "mood": "comedic",
+   "t0": 568.01,
+   "t1": {
+    "w": "minus",
+    "near": 573.87
+   },
+   "file": "inc-sneaky-snitch",
+   "gain_db": -1.5,
+   "xf_out": 0.12,
+   "src": "auto",
+   "why": "«Good news and bad news. — Good news first. — That was the good news.»"
+  },
+  {
+   "id": "b48",
+   "mood": "crash",
+   "t0": {
+    "w": "minus",
+    "near": 573.87
+   },
+   "t1": 585.11,
+   "file": "inc-stay-the-course",
+   "xf_in": 0.12,
+   "src": "auto",
+   "why": "обвал: «minus twenty-nine percent» (удар на «minus»), $1000 → меньше $400, худший день с 1974"
+  },
+  {
+   "id": "b49",
+   "mood": "intrigue",
+   "t0": 585.11,
+   "t1": 598.56,
+   "file": "inc-covert-affair",
+   "gain_db": -2,
+   "src": "auto",
+   "why": "ноябрь: иск, увольнения; первый клиент — «Who is it? He won't say»; +16 % за день"
+  },
+  {
+   "id": "b50",
+   "mood": "comedic",
+   "t0": 598.56,
+   "t1": 604.671,
+   "file": "inc-sneaky-adventure",
+   "src": "auto",
+   "why": "«график — как мой пульс на фильме ужасов» → титр гл. 10"
+  },
+  {
+   "id": "b51",
+   "mood": "reflect",
+   "t0": 604.671,
+   "t1": 626.97,
+   "file": "inc-dreamer",
+   "gain_db": -2,
+   "src": "auto",
+   "why": "гл. 10: как Intel упустила всё — один вопрос «принесёт ли деньги прямо сейчас?»; iPhone? Nvidia? машины? (3 штампа); «every no was cheap»"
+  },
+  {
+   "id": "b52",
+   "mood": "tension",
+   "t0": 626.97,
+   "t1": 639.6,
+   "file": "inc-crypto",
+   "gain_db": -1,
+   "xf_in": 0.12,
+   "src": "auto",
+   "why": "«Until it wasn't.» — нет iPhone стоило 0, нет Nvidia сэкономило 20 млрд; через 20 лет пришёл счёт — «All at once.»"
+  },
+  {
+   "id": "b53",
+   "mood": "finale",
+   "t0": 639.6,
+   "t1": 653.479,
+   "file": "inc-i-knew-a-guy",
+   "gain_db": -1.5,
+   "src_exact": 143.041,
+   "xf_out": 0,
+   "tail_fade": 1.5,
+   "why": "финал: «Intel runs on hope», камбэк или самое большое «no, thanks»?; тема канала, финальный аккорд (доля 154.92) — на последний план #322"
+  }
+ ],
+ "motifs": {
+  "gag": {
+   "file": "inc-sneaky-snitch",
+   "src": 0.07,
+   "dur": 2.0,
+   "fade_out": 0.6,
+   "gain_db": -6.0,
+   "dip_db": -10,
+   "dip_s": 1.2,
+   "why": "первый такт Sneaky Snitch (пиццикато) — мотив гэгов канала, как в L003, но на 6 дБ громче"
+  },
+  "joke": {
+   "file": "inc-loping-sting",
+   "src_exact": 0.0,
+   "dur": 1.4,
+   "fade_out": 0.5,
+   "gain_db": -6.0,
+   "dip_db": -10,
+   "dip_s": 1.0,
+   "why": "начало Loping Sting (бодрый юмористический стинг) — на конце шутки рассказчика"
+  },
+  "but": {
+   "file": "inc-mystery-sting",
+   "src_exact": 0.28,
+   "dur": 1.8,
+   "fade_out": 0.9,
+   "gain_db": -4.0,
+   "dip_db": -12,
+   "dip_s": 1.0,
+   "why": "удар Mystery Sting (тёмный, загадочный) — на каждом «But…»-повороте"
+  },
+  "crash": {
+   "file": "inc-danse-macabre-big-hit-1",
+   "src_exact": 0.48,
+   "dur": 3.0,
+   "fade_out": 1.5,
+   "gain_db": 0.0,
+   "dip_db": -14,
+   "dip_s": 1.5,
+   "why": "тяжёлый оркестровый удар — обвал акции"
+  },
+  "crash2": {
+   "file": "inc-danse-macabre-big-hit-2",
+   "src_exact": 0.18,
+   "dur": 2.4,
+   "fade_out": 1.2,
+   "gain_db": -3.0,
+   "dip_db": -12,
+   "dip_s": 1.2,
+   "why": "удар полегче — повтор «worst day», «All at once»"
+  }
+ },
+ "stings": [
+  {
+   "kind": "joke",
+   "at": {
+    "w": "no",
+    "near": 4.225,
+    "edge": "e"
+   },
+   "why": "«Bitcoin? My sleep schedule? — No.»"
+  },
+  {
+   "kind": "crash",
+   "at": {
+    "w": "worst",
+    "near": 17.08
+   },
+   "why": "«its worst day since 1974» — обвал 30.10"
+  },
+  {
+   "kind": "but",
+   "at": {
+    "w": "but",
+    "near": 53.71
+   },
+   "why": "BUT #30 «But first — how do you get that big?»"
+  },
+  {
+   "kind": "gag",
+   "at": {
+    "w": "everything",
+    "near": 74.62,
+    "edge": "e"
+   },
+   "why": "«Inside what? — Everything.»"
+  },
+  {
+   "kind": "but",
+   "at": {
+    "w": "but",
+    "near": 101.6
+   },
+   "why": "BUT #55 «But when you're the king for thirty years»"
+  },
+  {
+   "kind": "gag",
+   "at": {
+    "w": "me",
+    "near": 124.65,
+    "edge": "e"
+   },
+   "why": "«How many phones could you possibly sell? — Trust me.»"
+  },
+  {
+   "kind": "joke",
+   "at": {
+    "w": "pizza",
+    "near": 141.44,
+    "edge": "e"
+   },
+   "why": "«ate battery like a teenager eats pizza»"
+  },
+  {
+   "kind": "but",
+   "at": {
+    "w": "but",
+    "near": 143.98
+   },
+   "why": "BUT #77 «But Intel didn't just lose one phone»"
+  },
+  {
+   "kind": "but",
+   "at": {
+    "w": "and",
+    "near": 158.26
+   },
+   "why": "BUT #83 «And the next miss was even bigger»"
+  },
+  {
+   "kind": "gag",
+   "at": {
+    "w": "exactly",
+    "near": 176.34,
+    "edge": "e"
+   },
+   "why": "«For a company that makes chips for video games? — Exactly.»"
+  },
+  {
+   "kind": "joke",
+   "at": {
+    "w": "discount",
+    "near": 219.84,
+    "edge": "e"
+   },
+   "why": "«Bitcoin at one dollar — I'll wait for a discount»"
+  },
+  {
+   "kind": "gag",
+   "at": {
+    "w": "pass",
+    "near": 238.21,
+    "edge": "e"
+   },
+   "why": "«Nothing yet. Just research. — Hard pass.»"
+  },
+  {
+   "kind": "joke",
+   "at": {
+    "w": "hobby",
+    "near": 245.76,
+    "edge": "e"
+   },
+   "why": "«saying no to the future was basically Intel's hobby»"
+  },
+  {
+   "kind": "but",
+   "at": {
+    "w": "but",
+    "near": 246.4
+   },
+   "why": "BUT #125 «But at least Intel still had its factories. Right?»"
+  },
+  {
+   "kind": "gag",
+   "at": {
+    "w": "coffee",
+    "near": 291.14,
+    "edge": "e"
+   },
+   "why": "«We bought the laser. — We bought… more coffee.»"
+  },
+  {
+   "kind": "but",
+   "at": {
+    "w": "and",
+    "near": 304.49
+   },
+   "why": "BUT #151 «And its most famous customer was watching»"
+  },
+  {
+   "kind": "but",
+   "at": {
+    "w": "but",
+    "near": 328.71
+   },
+   "why": "BUT #162 «But in reputation?»"
+  },
+  {
+   "kind": "gag",
+   "at": {
+    "w": "out",
+    "near": 345.39,
+    "edge": "e"
+   },
+   "why": "«That's the last one. We're out.»"
+  },
+  {
+   "kind": "but",
+   "at": {
+    "w": "and",
+    "near": 355.27
+   },
+   "why": "BUT #177 «And it called back an old one»"
+  },
+  {
+   "kind": "but",
+   "at": {
+    "w": "but",
+    "near": 393.94
+   },
+   "why": "BUT #198 «But a factory for hire needs one thing»"
+  },
+  {
+   "kind": "gag",
+   "at": {
+    "w": "yes",
+    "near": 406.06,
+    "edge": "e"
+   },
+   "why": "«…and also sell a chip against it? — …Yes.»"
+  },
+  {
+   "kind": "crash",
+   "at": {
+    "w": "falls",
+    "near": 414.28
+   },
+   "why": "«The stock falls twenty-six percent in a day»"
+  },
+  {
+   "kind": "joke",
+   "at": {
+    "w": "nvidia",
+    "near": 426.18,
+    "edge": "e"
+   },
+   "why": "«Its replacement? — Nvidia.»"
+  },
+  {
+   "kind": "joke",
+   "at": {
+    "w": "contracts",
+    "near": 436.93,
+    "edge": "e"
+   },
+   "why": "«lasted less time than most phone contracts»"
+  },
+  {
+   "kind": "joke",
+   "at": {
+    "w": "room",
+    "near": 479.22,
+    "edge": "e"
+   },
+   "why": "«and then moves into your spare room»"
+  },
+  {
+   "kind": "gag",
+   "at": {
+    "w": "this",
+    "near": 494.79,
+    "edge": "e"
+   },
+   "why": "«Hi. I'm here to help. — …I hate this.»"
+  },
+  {
+   "kind": "but",
+   "at": {
+    "w": "but",
+    "near": 495.42
+   },
+   "why": "BUT #245 «But then, something strange happened»"
+  },
+  {
+   "kind": "gag",
+   "at": {
+    "w": "chart",
+    "near": 543.33,
+    "edge": "e"
+   },
+   "why": "«What changed? — The chart!»"
+  },
+  {
+   "kind": "but",
+   "at": {
+    "w": "but",
+    "near": 544.3
+   },
+   "why": "BUT #271 «But a chart can go both ways»"
+  },
+  {
+   "kind": "gag",
+   "at": {
+    "w": "news",
+    "near": 572.15,
+    "edge": "e"
+   },
+   "why": "«Good news first. — That was the good news.»"
+  },
+  {
+   "kind": "crash",
+   "at": {
+    "w": "minus",
+    "near": 573.87
+   },
+   "why": "«The next day, minus twenty-nine percent»"
+  },
+  {
+   "kind": "crash2",
+   "at": {
+    "w": "worst",
+    "near": 582.05
+   },
+   "why": "«The worst day since 1974» (повтор хука)"
+  },
+  {
+   "kind": "joke",
+   "at": {
+    "w": "movie",
+    "near": 603.2,
+    "edge": "e"
+   },
+   "why": "«my heart rate during a horror movie»"
+  },
+  {
+   "kind": "but",
+   "at": {
+    "w": "until",
+    "near": 626.97
+   },
+   "why": "поворот финала «Until it wasn't.»"
+  },
+  {
+   "kind": "crash2",
+   "at": {
+    "w": "once",
+    "near": 638.72
+   },
+   "why": "«the bill arrived. All at once.»"
+  }
+ ],
+ "mutes": [
+  {
+   "t0": 90.0,
+   "t1": 91.9,
+   "db": -14,
+   "why": "помощник поёт джингл «Bum, bum, bum, BUM» — музыка уступает"
+  },
+  {
+   "t0": {
+    "w": "silence",
+    "near": 527.31,
+    "dt": -0.08
+   },
+   "t1": 528.12,
+   "db": -40,
+   "why": "«Apple and Intel? — Silence.» — музыка замолкает на слове"
+  }
+ ],
+ "duck": {
+  "depth_db": -11.0,
+  "attack_ms": 60,
+  "release_ms": 450,
+  "hold_ms": 150,
+  "sting_depth_db": -2.0
+ },
+ "eq": {
+  "peak_hz": 2500,
+  "gain_db": -3.0,
+  "q": 0.7
+ },
+ "xf_default": 1.5,
+ "guard_db": 9.0,
+ "guard_max_db": 12.0,
+ "sting_below_voice_db": 3.0,
+ "target_music_lufs": -25.0
+}

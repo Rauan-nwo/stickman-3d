@@ -1,0 +1,53 @@
+{
+ "file": "inc-der-kleber-sting.mp3",
+ "duration_s": 8.07,
+ "samplerate": 44100,
+ "channels": 2,
+ "sounding_from_s": 0.6,
+ "sounding_to_s": 5.9,
+ "lufs_integrated": -11.8,
+ "peak_dbfs": 0.1,
+ "spectrum": {
+  "1_4k_share_pct": 39.4,
+  "1_4k_rel_dB": -4.0,
+  "below_250_share_pct": 13.3,
+  "centroid_median_hz": 1570
+ },
+ "key": {
+  "key": "C minor",
+  "corr": 0.815,
+  "runner_up": "C major",
+  "runner_up_corr": 0.791
+ },
+ "tempo_bpm": 161.5,
+ "tempo_raw_bpm": 161.5,
+ "tempo_fix": null,
+ "catalog_bpm": "none",
+ "pulse_clarity": 0.332,
+ "beat_interval_cv": 0.025,
+ "pulsed": false,
+ "loudness_5s_lufs": [
+  -11.7,
+  -47.4
+ ],
+ "bar_s": null,
+ "grid_unit": "2s",
+ "sections": [
+  {
+   "label": "A",
+   "start_s": 0.0,
+   "end_s": 8.07,
+   "units": 4,
+   "rel_level_db": -34.7
+  }
+ ],
+ "novelty_peaks_s": [],
+ "loops": [],
+ "section_cut_points_s": [],
+ "strong_novelty_points_s": [],
+ "quiet_bar_starts_s": [
+  6.0
+ ],
+ "phrase_points_s": [],
+ "id": "inc-der-kleber-sting"
+}

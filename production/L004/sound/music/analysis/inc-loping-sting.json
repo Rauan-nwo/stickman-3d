@@ -1,0 +1,50 @@
+{
+ "file": "inc-loping-sting.mp3",
+ "duration_s": 4.52,
+ "samplerate": 44100,
+ "channels": 2,
+ "sounding_from_s": 0.0,
+ "sounding_to_s": 3.76,
+ "lufs_integrated": -8.7,
+ "peak_dbfs": -0.1,
+ "spectrum": {
+  "1_4k_share_pct": 4.09,
+  "1_4k_rel_dB": -13.9,
+  "below_250_share_pct": 81.5,
+  "centroid_median_hz": 2044
+ },
+ "key": {
+  "key": "C major",
+  "corr": 0.699,
+  "runner_up": "G major",
+  "runner_up_corr": 0.593
+ },
+ "tempo_bpm": 123.0,
+ "tempo_raw_bpm": 123.0,
+ "tempo_fix": null,
+ "catalog_bpm": 120.0,
+ "pulse_clarity": 0.399,
+ "beat_interval_cv": 0.0,
+ "pulsed": true,
+ "loudness_5s_lufs": [
+  -8.7
+ ],
+ "bar_s": null,
+ "grid_unit": "2s",
+ "sections": [
+  {
+   "label": "A",
+   "start_s": 0.0,
+   "end_s": 4.52,
+   "units": 2,
+   "rel_level_db": -13.3
+  }
+ ],
+ "novelty_peaks_s": [],
+ "loops": [],
+ "section_cut_points_s": [],
+ "strong_novelty_points_s": [],
+ "quiet_bar_starts_s": [],
+ "phrase_points_s": [],
+ "id": "inc-loping-sting"
+}

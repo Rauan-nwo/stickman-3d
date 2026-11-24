@@ -1,0 +1,50 @@
+{
+ "file": "inc-danse-macabre-big-hit-2.mp3",
+ "duration_s": 4.34,
+ "samplerate": 44100,
+ "channels": 2,
+ "sounding_from_s": 0.26,
+ "sounding_to_s": 2.79,
+ "lufs_integrated": -13.0,
+ "peak_dbfs": -0.0,
+ "spectrum": {
+  "1_4k_share_pct": 19.29,
+  "1_4k_rel_dB": -7.1,
+  "below_250_share_pct": 40.5,
+  "centroid_median_hz": 1119
+ },
+ "key": {
+  "key": "G major",
+  "corr": 0.775,
+  "runner_up": "G minor",
+  "runner_up_corr": 0.696
+ },
+ "tempo_bpm": 184.6,
+ "tempo_raw_bpm": 184.6,
+ "tempo_fix": null,
+ "catalog_bpm": "none",
+ "pulse_clarity": 0.146,
+ "beat_interval_cv": 0.0,
+ "pulsed": false,
+ "loudness_5s_lufs": [
+  -13.0
+ ],
+ "bar_s": null,
+ "grid_unit": "2s",
+ "sections": [
+  {
+   "label": "A",
+   "start_s": 0.0,
+   "end_s": 4.34,
+   "units": 2,
+   "rel_level_db": -36.3
+  }
+ ],
+ "novelty_peaks_s": [],
+ "loops": [],
+ "section_cut_points_s": [],
+ "strong_novelty_points_s": [],
+ "quiet_bar_starts_s": [],
+ "phrase_points_s": [],
+ "id": "inc-danse-macabre-big-hit-2"
+}
