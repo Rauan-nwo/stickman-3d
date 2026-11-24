@@ -75,7 +75,7 @@ export const SHOTS = {
     const v = drift(LAB.views.chips, x, -20, 0, .05), up = ez(t, .1, 1.0);
     scene(x, LAB.L, v, { blur: 6, over: c => { const hp = [W * .62 + 40 * up, lerp(H * .74, H * .46, up)], tip = [hp[0] - 300, hp[1] + 40];
       c.save(); c.fillStyle = 'rgba(0,0,0,.35)'; c.beginPath(); c.ellipse(W * .45, H * .86, 380, 40, 0, 0, 7); c.fill(); c.restore();
-      const ar = A.insertArm(c, { C: C.ENG, sh: [W + 120, H * .2], hand: hp, k: 2.6, held: A.held(tweezers, { abs: Math.PI + .14 }), grip: 'pinch', side: -1 }), ta = Math.PI + .14;
+      const ar = A.insertArm(c, { C: C.ENG, sh: [W - 60, H * .3], hand: hp, k: 2.6, held: A.held(tweezers, { abs: Math.PI + .14 }), grip: 'pinch', side: -1 }), ta = Math.PI + .14;
       chip4004(c, [ar.hand[0] + Math.cos(ta) * 112 * 2.6, ar.hand[1] + Math.sin(ta) * 112 * 2.6 + 18], 150, -.08);
       if (t > tf) plaque(c, W / 2, H * .16, 1180, 120, "INTEL 4004 — WORLD'S FIRST MICROPROCESSOR", { size: 50, a: -.02 * (1 - ez(t, tf, .3)) }); } }); },
 
@@ -97,9 +97,9 @@ export const SHOTS = {
 
   // #36 ОБЩИЙ магазин ПК: на «PC» продавец ставит на витрину бежевый ПК (подпись — ядро)
   '1|Then comes the PC.': x => { const { t } = x, tp = W_(x, 'PC', .54);
-    const v = drift({ cx: 1180, cy: 560, k: 1.65 }, x, -40, 0, .04), P = [1130, 870], fs = PC.fsAt(870), SPOT = [1330, 650];
+    const v = drift({ cx: 1220, cy: 560, k: 1.65 }, x, -40, 0, .04), P = [1120, 880], fs = PC.fsAt(880), SPOT = [1228, 700];
     const u = ez(t, 0, tp), hold = [lerp(P[0] + 80 * fs, SPOT[0] - 40, u), lerp(P[1] - 470 * fs, SPOT[1] - 30, u)], placed = t > tp;
-    scene(x, PC.L, v, { cast: [{ C: C.SELL, at: P, fs, view: 'threeQuarter', facing: 1, keys: [[0, 'smile'], [tp + .1, 'happy']], sp: '', look: [.6, .2], L: { k: 1, to: placed ? A.hand(t, [[tp, [SPOT[0] - 120, SPOT[1] - 40]], [tp + .4, null]]).to || [P[0], P[1] - 400 * fs] : [hold[0] - 110, hold[1]] }, R: { k: 1, to: placed ? [SPOT[0] + 60, SPOT[1] - 40] : [hold[0] + 50, hold[1]] } }],
+    scene(x, PC.L, v, { cast: [{ C: C.SELL, at: P, fs, view: 'threeQuarter', facing: 1, keys: [[0, 'smile'], [tp + .1, 'happy']], sp: '', look: [.6, .2], L: { k: 1, to: placed ? A.hand(t, [[tp, [SPOT[0] - 40, SPOT[1] - 40]], [tp + .4, null]]).to || [P[0], P[1] - 400 * fs] : [hold[0] - 50, hold[1]] }, R: { k: 1, to: placed ? [SPOT[0] + 30, SPOT[1] - 40] : [hold[0] + 30, hold[1]] } }],
       items: [{ y: 931, draw: c => { const S = placed ? toS(v, [SPOT[0], SPOT[1] + 6 * (1 - ez(t, tp, .15))]) : toS(v, [hold[0] - 30, hold[1] + 60]); beigePC(c, S, 190 * v.k * .7); } }] }); },
 
   // #38 ВСТАВКА баннер над кассой: половинки «WIN» и «TEL» съезжаются в «WINTEL»
@@ -110,7 +110,7 @@ export const SHOTS = {
       if (u > .95) glowSpot(c, W / 2, y, 700, '140,190,255', .25 * (1 - clamp((t - tw) / .6))); } }); },
 
   // #39 СРЕДНИЙ директор Intel у стенда: на «Inside» хлопает стикер «INTEL INSIDE» на корпус ПК (smug); подпись — ядро
-  '1|INTEL EXEC: Intel Inside.': x => { const { t } = x, ti = W_(x, 'Inside', .4), P = [880, 960], fs = PC.fsAt(960), PCP = [600, 690], ST = [690, 600];
+  '1|INTEL EXEC: Intel Inside.': x => { const { t } = x, ti = W_(x, 'Inside', .4), P = [790, 900], fs = PC.fsAt(900), PCP = [600, 690], ST = [690, 645];
     const v = drift({ cx: 760, cy: 520, k: 1.75 }, x, 20, 0, .05), pr = A.press(t, { t0: ti, at: ST, fs, from: [P[0] - 60 * fs, P[1] - 520 * fs], to: [P[0] - 120 * fs, P[1] - 600 * fs], tip: [0, 0], come: .3 });
     scene(x, PC.L, v, { cast: [{ C: C.EXEC, at: P, fs, view: 'threeQuarter', facing: -1, keys: [[0, 'smile'], [ti + .1, 'smug']], look: [-.6, 0], L: pr, R: { k: 1, to: [P[0] + 120 * fs, P[1] - 420 * fs] } }],
       back: c => { beigePC(c, toS(v, PCP), 260 * v.k); if (pr.mark) insideSticker(c, toS(v, ST), 70 * v.k, 1, -.08); },
@@ -138,11 +138,11 @@ export const SHOTS = {
       if (t > ta - .02) { const y = drop(t, ta - .02, H * .74, 300, .3); box(c, [W * .72, y], 120, 110, 'AMD', '#2a7a3a'); } } }); },
 
   // #45 СРЕДНИЙ продавец у полки: на «other» клеит на маленькую коробку ценник «THE OTHER ONE» (smug)
-  '1|was often called "the other one."': x => { const { t } = x, to = W_(x, 'other', 1.36), P = [1030, 900], fs = PC.fsAt(900), BX = [1330, 650];
-    const v = drift({ cx: 1180, cy: 540, k: 1.9 }, x, 10, 0, .05), pr = A.press(t, { t0: to, at: [BX[0], BX[1] - 30], fs, from: [P[0] + 120 * fs, P[1] - 500 * fs], to: [P[0] + 150 * fs, P[1] - 480 * fs], tip: [0, 0] });
+  '1|was often called "the other one."': x => { const { t } = x, to = W_(x, 'other', 1.36), P = [1130, 905], fs = PC.fsAt(905), AMD = [1232, 702], INT = [1345, 690];
+    const v = drift({ cx: 1220, cy: 560, k: 1.9 }, x, 10, 0, .05), TG = [AMD[0] + 4, AMD[1] - 22], pr = A.press(t, { t0: to, at: TG, fs, from: [P[0] + 60 * fs, P[1] - 480 * fs], to: [P[0] + 80 * fs, P[1] - 470 * fs], tip: [0, 0] });
     scene(x, PC.L, v, { cast: [{ C: C.SELL, at: P, fs, view: 'threeQuarter', facing: 1, keys: [[0, 'calm'], [to, 'smug']], sp: '', look: [.6, .2], R: pr }],
-      items: [{ y: 931, draw: c => { const S = toS(v, BX); box(c, [S[0] - 260 * v.k * .35, S[1] - 150 * v.k * .35], 300 * v.k * .35, 300 * v.k * .35, 'INTEL', BLUE, { sticker: true }); box(c, [S[0] + 60 * v.k * .35, S[1] - 40 * v.k * .35], 80 * v.k * .35, 80 * v.k * .35, 'AMD', '#2a7a3a');
-        if (pr.mark) tag(c, toS(v, [BX[0] + 8, BX[1] - 30]), 200 * v.k * .35, 'THE OTHER ONE', 1, -.15); } }],
+      items: [{ y: 931, draw: c => { const sc = v.k * .35, SI = toS(v, INT), SA = toS(v, AMD); box(c, [SI[0], SI[1] - 150 * sc], 300 * sc, 300 * sc, 'INTEL', BLUE, { sticker: true }); box(c, [SA[0], SA[1] - 40 * sc], 80 * sc, 80 * sc, 'AMD', '#2a7a3a');
+        if (pr.mark) tag(c, toS(v, TG), 200 * sc, 'THE OTHER ONE', 1, -.15); } }],
       over: (c, r) => { if (!pr.mark && r[0]) tag(c, r[0].hr, 200 * v.k * .35, 'THE OTHER ONE', 1, -.4); } }); },
 
   // #47 КРУПНО телевизор в магазине: реклама Intel; на «four» по экрану бегут «4 NOTES»

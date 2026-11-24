@@ -7,7 +7,10 @@
   неизвестный ключ молча давал улыбку) и падает с ошибкой, если ключа нет;
 - `chars_L2.js` — копия L003 с исправлением: Маск со спины не закрывал `save()` (лист героев обрывался после Маска, в кадре протекал клип);
 - `film_core.js`: `BASE_HEROES`, `LOWER_WHO`, `TITLE_WHO` — герои L004; `SPLIT_ART` пуст (номера планов — после раскадровки);
-- `shots/index.js` и `clips3d/chNN.js` (гл. 0–10) — пустые заготовки; `animatic/` L004 ещё нет — полная сборка `film.js` появится вместе с аниматиком;
+- постановка 4b (2026-11-24): ведущий — гл. 0–3 и общие файлы, B — гл. 4–6, C — гл. 7–10; журнал общих правок и просьб — `SHARED_CHANGES.md`;
+  общие помощники всех глав (штамп NO, THANKS, график INTC, стикер, `drift`, `armsOver`) — `shots/lib.js`; отчёты — `STAGE_ch0-3.md`, `STAGE_3d.md` и отчёты B/C;
+  все 3D-планы — нативные сцены `production/L004/scenes/{racks,belt}` (`clips3d/scenes3d.js`); `clips3d/chNN.js` пусты;
+  сборка главы: `node production/L004/film/tools/build_test.mjs production/L004/film/entries/ch0_3` (ch4_6, ch7_10), всего фильма — `… build_test.mjs production/L004/film`;
 - `staging/` — 23 локации (10 новых GPT-плейтов + 13 «берём» по ссылке на L001/L002/L003), см. `staging/README.md`;
 - `lint_cast.mjs` — главные L004 (Отеллини, Гелсингер, Тан, Свон); `photographer` из `chars.js` в L004 не берём (похож на Тана) — `photographer4`.
 

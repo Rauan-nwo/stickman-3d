@@ -20,10 +20,10 @@ const C = { get OT() { return hero('otellini'); }, get BOARD() { return hero('in
   get SWAN() { return hero('swan'); }, get AIDE() { return hero('aide'); }, get SA() { return hero('staffA'); }, get S2() { return hero('staffB'); }, get SC() { return hero('staffC'); } };
 
 // ---------- L06 совет Intel 2005: члены совета сидят за столом лицом к нам (сиденья ближе к столу — кисти на столешнице, armsOver) ----------
-const SEATX = [525, 765, 1005, 1250, 1490], bSeat = i => ({ at: [SEATX[i], 624], fs: .5, pin: 'seat' });
+const SEATX = [525, 765, 1005, 1250, 1490], bSeat = i => ({ at: [SEATX[i], 634], fs: .5, pin: 'seat' });
 const BOARDC = () => [C.BG0, C.BG3, C.BOARD, C.BG0, C.BG3];
 export const member = (i, o = {}) => { const S = bSeat(i); return { C: BOARDC()[i], ...S, view: 'front', facing: 1, pose: { legs: [] }, keys: [[0, 'stone']], sp: i === 2 ? undefined : '', light: [0, -1], look: [0, .2], seed: i * 3 + 1,
-  L: { k: 1, to: [S.at[0] - 85, 634] }, R: { k: 1, to: [S.at[0] + 85, 634] }, ...o }; };
+  L: { k: 1, to: [S.at[0] - 50, 618] }, R: { k: 1, to: [S.at[0] + 50, 618] }, ...o }; };
 const boardAll = (over = {}) => [0, 1, 2, 3, 4].map(i => member(i, over[i] || {}));
 // флипчарт (плейт): верх-лево x, y, w×h; ножки до пола
 const FLIP = { x: 1480, y: 430, w: 330, h: 250, floor: 950 };
@@ -74,11 +74,11 @@ export const SHOTS = {
     scene(x, IB.L, v, { blur: 3, cast: [member(1), member(2, { keys: [[0, 'stone'], [tn + .1, 'surprised']], look: [0, .6] }), member(3)],
       over: (c, r) => { [0, 1, 2].forEach(i => armsOver(c, r[i])); const S = [lerp(W * .3, W * .5, u), lerp(H * .95, H * .66, u)], sy = lerp(.8, .4, u);
         folder(c, S, 520, 'NVIDIA', NV, -.04 * (1 - u), sy, { size: 76 }); const away = ez(t, tn + .1, .35);
-        A.insertArm(c, { C: C.OT, sh: [-160, H + 240], hand: [S[0] - 170 - 200 * away, S[1] + 70 + 240 * away], k: 2.6, grip: away > 0 ? 'open' : 'pinch', side: 1 }); } }); },
+        A.insertArm(c, { C: C.OT, sh: [W * .05, H + 60], hand: [S[0] - 170 - 200 * away, S[1] + 70 + 240 * away], k: 2.6, grip: away > 0 ? 'open' : 'pinch', side: 1 }); } }); },
 
   // #89 ОБЩИЙ совет за столом: на «no» председатель бьёт штамп «NO, THANKS» по зелёной папке; совет отворачивается
-  '3|The board said no.': x => { const { t } = x, tn = W_(x, 'no', .62), FP = [1005, 640], S2 = bSeat(2);
-    const v = drift({ cx: 1000, cy: 560, k: 1.45 }, x, 0, 0, .06), pr = A.press(t, { t0: tn, at: FP, fs: S2.fs, from: [S2.at[0] + 85, 634], to: [S2.at[0] + 85, 630], come: .35, lift: 70 });
+  '3|The board said no.': x => { const { t } = x, tn = W_(x, 'no', .62), FP = [1030, 630], S2 = bSeat(2);
+    const v = drift({ cx: 1000, cy: 560, k: 1.45 }, x, 0, 0, .06), pr = A.press(t, { t0: tn, at: FP, fs: S2.fs, from: [S2.at[0] + 50, 618], to: [S2.at[0] + 50, 618], come: .35, lift: 50 });
     const away = i => ({ look: t > tn + .1 ? [(i < 2 ? -1 : 1) * .8, 0] : [0, .5], turn: t > tn + .1 ? (i < 2 ? -1 : 1) * .3 * ez(t, tn + .1 + i * .04, .25) : 0, keys: [[0, 'stone'], [tn + .1, 'annoyed']] });
     scene(x, IB.L, v, { cast: boardAll({ 0: away(0), 1: away(1), 2: { R: pr, keys: [[0, 'stone'], [tn + .15, 'smug']], look: [0, .6] }, 3: away(3), 4: away(4) }),
       items: [{ y: 830, draw: c => { folder(c, toS(v, FP), 160 * v.k, 'NVIDIA', NV, .03, .42, { size: 20 }); if (pr.mark) noThanks(c, toS(v, [FP[0], FP[1] - 2]), 150 * v.k, 1, -.12); } }],
@@ -87,7 +87,7 @@ export const SHOTS = {
   // #90 КРУПНО член совета (председатель): «Too expensive.» — опускает очки на нос и смотрит поверх (stone)
   '3|BOARD: Too expensive.': x => { const { t } = x, S = bSeat(2), hd = [S.at[0] + 20, S.at[1] - 440 * S.fs];
     const v = drift({ cx: 1005, cy: 450, k: 3 }, x, 0, 0, .05);
-    scene(x, IB.L, v, { cast: [member(1), member(2, { keys: [[0, 'stone']], look: [0, -.05], tilt: -.05, R: A.hand(t, [[0, [S.at[0] + 85, 634]], [.2, hd], [.7, hd], [1.0, [S.at[0] + 85, 634]]]) }), member(3)],
+    scene(x, IB.L, v, { cast: [member(1), member(2, { keys: [[0, 'stone']], look: [0, -.05], tilt: -.05, R: A.hand(t, [[0, [S.at[0] + 50, 618]], [.2, hd], [.7, hd], [1.0, [S.at[0] + 50, 618]]]) }), member(3)],
       over: (c, r) => [0, 1, 2].forEach(i => armsOver(c, r[i])) }); },
 
   // #91 СРЕДНИЙ Отеллини перед советом: на «games» поднимает игровой джойстик (question)
@@ -244,7 +244,7 @@ export const SHOTS = {
     const v = drift({ cx: 1700, cy: 260, k: 3 }, x, 0, 0, .04);
     scene(x, CEO.L, v, { over: c => { const P = [W / 2, lerp(H * .62, H * .45, u)]; c.save(); c.fillStyle = 'rgba(0,0,0,.4)'; c.fillRect(P[0] - 380 + 10, P[1] - 250 + 14, 760, 500); c.fillStyle = '#c9a54a'; c.fillRect(P[0] - 380, P[1] - 250, 760, 500); c.lineWidth = 8; c.strokeStyle = INK; c.strokeRect(P[0] - 380, P[1] - 250, 760, 500);
       c.fillStyle = '#f4efe2'; c.fillRect(P[0] - 330, P[1] - 200, 660, 400); txt(c, 'HOBBY:', P[0], P[1] - 70, 90, INK); txt(c, 'SAYING NO', P[0], P[1] + 50, 110, RED); c.restore();
-      const away = ez(t, th + .15, .3); A.insertArm(c, { C: C.SWAN, sh: [W + 100, H + 200], hand: [P[0] + 380 + 140 * away, P[1] + 230 + 300 * away], k: 3, grip: away > 0 ? 'open' : 'pinch', side: -1 }); } }); },
+      const away = ez(t, th + .15, .3); A.insertArm(c, { C: C.SWAN, sh: [W - 80, H + 100], hand: [P[0] + 380 + 140 * away, P[1] + 230 + 300 * away], k: 3, grip: away > 0 ? 'open' : 'pinch', side: -1 }); } }); },
 
   // #125 ОБЩИЙ огромный цех: на «factories» свет включается рядами; на «Right» одна лампа мигает (BUT-акцент; лампа — постановка: LAMP)
   '3|But at least Intel still had its factories. Right?': x => { const { t } = x, tf = W_(x, 'factories', 1.36), tr = W_(x, 'Right', 2.56);

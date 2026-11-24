@@ -187,7 +187,7 @@ export const SHOTS = {
       over: c => { const S = toS(v, [P[0], lerp(P[1] + 160, P[1], u)]), sy = lerp(.9, .42, u), fw = 400, hold = [S[0], S[1] + fw * .74 * sy * .42];
         folder(c, S, fw, 'NVIDIA', NV, -.05, sy, { size: 58 });
         const away = ez(t, tn + .12, .3), hp = [hold[0] + 260 * away, hold[1] + 420 * away];
-        A.insertArm(c, { C: C.OT, sh: [W * .2, H + 300], hand: hp, k: 2.4, grip: away > 0 ? 'open' : 'pinch', side: 1 }); } }); },
+        A.insertArm(c, { C: C.OT, sh: [W * .25, H + 120], hand: hp, k: 2.4, grip: away > 0 ? 'open' : 'pinch', side: 1 }); } }); },
 
   // #24 ОБЩИЙ лофт OpenAI: «3/6»; на доске «OPENAI»; на «no» снимок и штамп «NO, THANKS»
   '0|why it said no to OpenAI,': x => { const { ctx, t } = x, tn = W_(x, 'no', .44);

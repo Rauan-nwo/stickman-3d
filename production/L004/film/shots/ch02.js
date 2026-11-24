@@ -14,7 +14,7 @@ preload(CEO, AP, KT, PC);
 
 const C = { get JOBS() { return hero('jobs06'); }, get OT() { return hero('otellini'); }, get VIEW() { return hero('viewer'); } };
 // Джобс за столом Apple: ближе к столу и крупнее (как Отеллини), кисти на столе; аппарат на столе слева
-export const JB_SEAT = { at: [980, 612], fs: .56, pin: 'seat' }, AP_PHONE = [760, 588];
+export const JB_SEAT = { at: [980, 612], fs: .56, pin: 'seat' }, AP_PHONE = [865, 592];
 export const jobsDesk = (o = {}) => ({ C: C.JOBS, ...JB_SEAT, view: 'front', facing: 1, pose: { legs: [] }, keys: [[0, 'calm']], light: [-1, -.4], L: { k: 1, to: [890, 594] }, R: { k: 1, to: [1070, 594] }, ...o });
 // настольный телефон (экран): центр низа S, ширина w; ring 0..1 — дрожит со штрихами звонка; noHandset — трубка снята
 export function deskPhone(c, S, w, ring = 0, noHandset = false) { const h = w * .5, j = ring > 0 ? Math.sin(ring * 60) * w * .02 : 0; c.save(); c.translate(S[0] + j, S[1]); c.lineWidth = Math.max(2, w * .02); c.strokeStyle = INK;
@@ -49,7 +49,7 @@ export const SHOTS = {
       over: (c, r) => armsOver(c, r[0], { heldL: up ? handsetHeld() : null }) }); },
 
   // #59 СРЕДНИЙ Отеллини берёт трубку: аппарат звонит; на «Otellini» он хватает трубку к уху; подпись — ядро
-  '2|Paul Otellini.': x => { const { t } = x, to = W_(x, 'Otellini', .2), PH = [1262, 566];
+  '2|Paul Otellini.': x => { const { t } = x, to = W_(x, 'Otellini', .2), PH = [1130, 572];
     const v = drift({ cx: 1040, cy: 480, k: 1.9 }, x, -30, 0, .05), got = t > to + .1;
     const L = A.hand(t, [[0, [885, 592]], [to - .05, [885, 592]], [to + .1, [PH[0] - 20, PH[1] - 10]], [to + .45, earOf(OT_SEAT, 1)]]);
     scene(x, CEO.L, v, { cast: [otDesk({ keys: [[0, 'calm'], [to + .1, 'surprised'], [to + .5, 'smile']], look: got ? [.1, .05] : [.6, .4], R: got ? L : { k: 1, to: [1055, 592] } })],
@@ -167,7 +167,8 @@ export const SHOTS = {
   // #83 ОБЩИЙ кабинет Отеллини: на «bigger» за окном разгорается огромный зелёный свет; Отеллини оборачивается (BUT-акцент)
   '2|And the next miss was even bigger.': x => { const { t } = x, tb = W_(x, 'bigger', 1.32), g = ez(t, tb - .25, .5);
     const v = drift({ cx: 975, cy: 470, k: 1.45 }, x, 0, -10, .08);
-    const green = c => { if (g <= 0) return; const S = toS(v, [960, 230]), Y = toS(v, [0, 360])[1]; c.save(); c.beginPath(); c.rect(0, 0, W, Y); c.clip(); c.globalCompositeOperation = 'screen'; glowSpot(c, S[0], S[1], 1100 * v.k, '118,185,0', .8 * g); glowSpot(c, S[0], S[1], 420 * v.k, '200,255,140', .7 * g); c.restore(); };
+    const green = c => { if (g <= 0) return; const Y = toS(v, [0, 420])[1], gr = c.createLinearGradient(0, 0, 0, Y); gr.addColorStop(0, `rgba(118,200,0,${(.7 * g).toFixed(3)})`); gr.addColorStop(.6, `rgba(118,200,0,${(.35 * g).toFixed(3)})`); gr.addColorStop(1, 'rgba(118,200,0,0)');
+      c.save(); c.globalCompositeOperation = 'screen'; c.fillStyle = gr; c.fillRect(0, 0, W, Y); c.restore(); };
     scene(x, CEO.L, v, {
       cast: [otDesk({ keys: [[0, 'calm'], [tb, 'surprised']], look: t > tb - .1 ? [.7, -.4] : [0, .3], turn: t > tb ? .25 * ez(t, tb, .3) : 0 })],
       over: (c, r) => { armsOver(c, r[0]); ceoEvening(c, v, 1, .3); green(c); } }); },
