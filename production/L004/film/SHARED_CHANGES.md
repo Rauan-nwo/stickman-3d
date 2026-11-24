@@ -30,3 +30,15 @@
   в `clips3d/chNN.js` своих глав ничего не пишите.
 - Выражения лиц — только ключи из `tools/charsheet.mjs` FACE_KEYS: neutral, talk, stone, calm, smile, happy, worried, sad, surprised, annoyed, shock, nervous, smug,
   question, jawDrop, delight (иной ключ молча даёт улыбку).
+
+## 2026-11-24 — C: ch07–ch10 собираются; просьба по #317 (T-board)
+- **`shots/ch07.js`, `ch08.js`, `ch09.js`, `ch10.js` собираются** (`entries/ch7_10/film.js`, `tools/build_test.mjs`) — можно добавить в `shots/index.js`.
+  Помощники C — `shots/lib710.js` (импортирует из `shots/lib.js` штамп `noThanks / stampMark / stampStrike / stampAt` и график `intc` — свои рисунки штампа не используются),
+  вариант героя `chars_C.js` (`tanNoGl` — Тан без очков, #284). `check.mjs --ch 7,8,9,10`: все 59 планов на локациях поставлены; остаются только 3D (#247, #249, #250, #278 — у ведущего) и #317 ниже.
+- **Просьба (film_core.js, `TITLE_WHO`)**: #317 «The government, Nvidia, and a mystery customer.» — в `conf.js BOARDS` центр доски — фото «INTEL» без лица,
+  `check.mjs` даёт ошибку «фото «INTEL» без лица». Предлагаю в `TITLE_WHO` добавить `[/^INTEL$/, 'office']` (boardItem уже рисует `who: 'office'` — здание штаб-квартиры),
+  карточки «US GOVERNMENT · 9.9%», «NVIDIA · $5B» — таблички, «MYSTERY CUSTOMER ?» — если ядро делает её фото, то силуэт по `[/^\?$/…]` или по подписи `MYSTERY CUSTOMER` → `'unknown', true`.
+  Сам план #317 C не ставит (шаблон ядра).
+→ сделано (ведущий, 2026-11-24): `film_core.js` `TITLE_WHO` += `[/^INTEL$/, 'office']`, `[/^MYSTERY CUSTOMER/, 'unknown', true]`; `check.mjs --ch 7,8,9,10` — #317 больше не в ошибках.
+  Заодно: `film_core.js` был в рабочей копии с CRLF — регулярка `check.mjs` для `TITLE_WHO` не находила таблицу (все фото без `who` шли в ошибки); файл в LF.
+  `shots/index.js`: добавлены ch07–ch10 (и ch00–ch02 ведущего). 3D #247, #249, #250, #278 — у ведущего (сцены в работе).

@@ -26,9 +26,10 @@ export const BASE_HEROES = { otellini: L3.otellini, swan: L3.swan, gelsinger: L3
 // подпись нижней трети (conf.js LOWER, заглавными) -> рисунки героя (person().name)
 const LOWER_WHO = { 'PAUL OTELLINI': ['otellini'], 'BOB SWAN': ['swan'], 'PAT GELSINGER': ['gelsinger'], 'LIP-BU TAN': ['tan'], 'STEVE JOBS': ['jobs06', 'jobs11'], 'TIM COOK': ['cook'],
   'JENSEN HUANG': ['jensen'], 'DONALD TRUMP': ['trump'], 'ELON MUSK': ['musk'], 'LISA SU': ['lisaSu'], 'MORRIS CHANG': ['chang'] };
-// фото на доске без who: лицо по подписи (silhouette — лицо не показываем; «?» — таинственный клиент 18A-P не назван)
+// фото на доске без who: лицо по подписи (L004 #317, просьба C: INTEL — штаб-квартира 'office', MYSTERY CUSTOMER — силуэт) (silhouette — лицо не показываем; «?» — таинственный клиент 18A-P не назван)
 export const TITLE_WHO = [[/^PAUL OTELLINI/, 'otellini'], [/^BOB SWAN/, 'swan'], [/^PAT GELSINGER/, 'gelsinger'], [/^LIP-BU TAN/, 'tan'], [/^JENSEN HUANG/, 'jensen'],
-  [/^ELON MUSK/, 'musk'], [/^DONALD TRUMP/, 'trump'], [/^TIM COOK/, 'cook'], [/^\?$/, 'unknown', true]];
+  [/^ELON MUSK/, 'musk'], [/^DONALD TRUMP/, 'trump'], [/^TIM COOK/, 'cook'], [/^\?$/, 'unknown', true],
+  [/^INTEL$/, 'office'], [/^MYSTERY CUSTOMER/, 'unknown', true]];
 const G = window;
 
 // FIX_3_core (S10): окна T-split ядра — рисунок с первого кадра, слово окна на своём слове (animatic/core.js paneArt).

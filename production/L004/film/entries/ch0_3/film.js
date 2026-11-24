@@ -2,4 +2,7 @@
 import { filmDef } from '../../film_core.js';
 import { merge } from '../../shots/merge.js';
 import * as c00 from '../../shots/ch00.js';
-export default filmDef(merge([ c00 ]));
+import * as c01 from '../../shots/ch01.js';
+import * as c02 from '../../shots/ch02.js';
+import * as c03 from '../../shots/ch03.js';
+export default filmDef(merge([ c00, c01, c02, c03 ]));
