@@ -190,3 +190,6 @@ touched: production/L003/sound/music/MOOD_MAP.md, music/music_v2_spec.json, musi
 
 ## [2026-11-24 11:45] video | L004 — герои и плейты до раскадровки: каркас film/ (копия L003), 14 новых героев + Джобс 2006, 10 GPT-плейтов + 13 локаций по ссылке, разметка 23 локаций, проверочная сборка
 touched: production/L004/assets_needed.md, production/L004/film/ (chars_L4.js, staging/, tools/, entries/test/, README.md)
+
+## [2026-11-24 13:20] video | L004 — раскадровка и аниматик: 322 плана, 29.5 склеек/мин, средний план 2.03 с, планов > 6 с — 0; разбор конкурента DODTTHzUp1U кадр в кадр и его динамика; аниматик 10:53 отрендерен, энергия по главам ≥ 1.1× его
+touched: production/L004/shotlist.md, production/L004/animatic/ (make_shotlist.py, make_timing.mjs, core.js, conf.js, energy.py, render_all.mjs, prep_assets.ps1, timing.json, words.json), production/L004/competitor/ (shot_for_shot.md, dynamics.md, dynamics/)
