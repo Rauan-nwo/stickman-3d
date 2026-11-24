@@ -15,7 +15,7 @@ import { cook, tsmcEng, intelEng, appleEng, reporter, editor, trader, trader2, a
 import { W_, EV, hash01 } from './common.js';
 import * as SL from './lib.js';
 import { V, stage, S, txt, INK, LABEL, clamp, lerp, E, W, H, glowSpot, A, u01, dim, label, stampMark, stampTool, laptop, intelSticker, cpu, deskPhone, cape, jar, jarProp, chipProp, stickerProp,
-  laptopProp, box, clap, flashAt, silhouetteLayer, person } from './lib46.js';
+  laptopProp, box, clap, flashAt, silhouetteLayer, person, jarOnPalm, bigStamp, openBox, platePatch } from './lib46.js';
 
 const C = { CK: cook(), TE: tsmcEng(), IE: intelEng(), AE: appleEng(), RP: reporter(), ED: editor(), a1: trader(), a2: trader2(), a3: aide(), a4: viewer(), a5: staffA(), a6: staffB(), a7: photographer4(), a8: investor4() };
 const chest = (at, fs, dx = 0) => [at[0] + dx * fs, at[1] - 520 * fs], face = (at, fs, dx = 0) => [at[0] + dx * fs, at[1] - 720 * fs];
@@ -54,19 +54,23 @@ export const SHOTS = {
         R: A.hand(t, [[0, null], [tl, null], [tl + .3, [wk.at[0] - 120 * STAGE_FS, wk.at[1] - 640 * STAGE_FS]]]) }] }); },
   "5|In November came the M1 Apple's own chip.": x => { const { ctx, t } = x, tm = W_(x, 'M1', EV(x, 0, .96));   // ВСТАВКА экран: Кук внизу смотрит на экран; на «M1» на экране поднимается чип «M1» и вспыхивает; подпись «NOV 10, 2020» — ядро
     const v = V(x, { cx: 960, cy: 430, k: 1.7 }, .2), up = E.outBack(u01(t, tm - .15, .45)), at = [640, 700];
-    stage(x, WW.L, v, { back: c => WW.plane(c, v, 'screen', (q, w, h) => { wwScreen(q, w, h); if (up > 0) { glowSpot(q, w / 2, h * .5, h * .7 * up, '160,200,255', .5 * up);
-        cpu(q, [w / 2, lerp(h * 1.2, h * .5, up)], h * .5, 'M1', { col: '#1c1c22', core: '#2e2e36', fz: .34, ink: '#f4f6fa', a: (1 - up) * .3, glow: 'rgba(160,200,255,.9)' }); } }),
-      cast: [{ C: C.CK, at, fs: STAGE_FS, view: 'threeQuarter', facing: 1, keys: [[0, 'calm'], [tm + .2, 'smile']], look: [.5, -.8], R: A.hand(t, [[0, null], [tm - .1, null], [tm + .25, [at[0] + 130 * STAGE_FS, at[1] - 780 * STAGE_FS]]]) }] }); },
+    stage(x, WW.L, v, { back: c => { WW.plane(c, v, 'screen', (q, w, h) => { wwScreen(q, w, h); if (up > 0) { glowSpot(q, w / 2, h * .5, h * .7 * up, '160,200,255', .5 * up);
+        cpu(q, [w / 2, lerp(h * 1.2, h * .5, up)], h * .5, 'M1', { col: '#1c1c22', core: '#2e2e36', fz: .34, ink: '#f4f6fa', a: (1 - up) * .3, glow: 'rgba(160,200,255,.9)' }); } });
+        spot(c, S(v, [at[0] + 40, 80]), S(v, at), 170 * v.k, 1); },   // ревью 1: луч, как в #155
+      cast: [{ C: C.CK, at, fs: STAGE_FS, view: 'threeQuarter', facing: 1, keys: [[0, 'calm'], [tm + .2, 'smile']], look: [.5, -.8], R: A.hand(t, [[0, null], [tm - .1, null], [tm + .25, [at[0] + 210 * STAGE_FS, at[1] - 640 * STAGE_FS]]]) }] }); },
   '5|Built by… TSMC.': x => { const { ctx, t } = x, tt = W_(x, 'TSMC', EV(x, 0, .66));   // СРЕДНИЙ инженер TSMC: на «TSMC» кладёт чип «M1» в коробку «APPLE» на столике (smug)
-    const v = V(x, { cx: 1020, cy: 560, k: 1.7 }, .2), at = [960, 900], fs = TS.fsAt(900), BX = [1090, 618], inH = t < tt + .05;
-    const hk = A.hand(t, [[0, chest(at, fs, 60)], [Math.max(.1, tt - .35), chest(at, fs, 80)], [tt, [BX[0], BX[1] - 70]], [tt + .25, [BX[0], BX[1] - 70]], [tt + .6, chest(at, fs, 40)]]);
-    stage(x, TS.L, v, { items: [{ y: 905, draw: c => { const k = v.k, T0 = S(v, [1020, 640]), T1 = S(v, [1250, 640]);
+    // ревью 1: коробка открыта (клапаны откинуты), чип опускается в проём и скрывается за передней стенкой — не сквозь крышку
+    const v = V(x, { cx: 1020, cy: 560, k: 1.7 }, .2), at = [925, 900], fs = TS.fsAt(900), BX = [1075, 642], inH = t < tt + .12;
+    const hk = A.hand(t, [[0, chest(at, fs, 60)], [Math.max(.1, tt - .4), [BX[0] - 4, 532]], [tt, [BX[0] + 2, 580]], [tt + .2, [BX[0] + 2, 580]], [tt + .45, [BX[0] - 4, 536]], [tt + .8, chest(at, fs, 40)]]);
+    const BOX = { col: '#f2f2f4', top: '#ffffff', side: '#c8ccd6', ink: '#1c1c22' };
+    stage(x, TS.L, v, { items: [{ y: 880, draw: c => { const k = v.k, T0 = S(v, [1000, 642]), T1 = S(v, [1230, 642]);
         c.save(); c.fillStyle = '#c8ccd6'; c.strokeStyle = INK; c.lineWidth = 4; c.fillRect(T0[0], T0[1], T1[0] - T0[0], 14 * k); c.strokeRect(T0[0], T0[1], T1[0] - T0[0], 14 * k);
         c.fillStyle = '#9aa0ac'; c.fillRect(T0[0] + 10 * k, T0[1] + 14 * k, 8 * k, 250 * k); c.fillRect(T1[0] - 18 * k, T0[1] + 14 * k, 8 * k, 250 * k); c.restore();
-        box(c, S(v, [BX[0] + 50, 642]), 180 * k, 90 * k, 'APPLE', { col: '#f2f2f4', top: '#ffffff', side: '#c8ccd6', ink: '#1c1c22' });
-        if (!inH) { const P = S(v, [BX[0] + 40, 642 - 66]); glowSpot(c, P[0], P[1], 90 * k, '160,200,255', .4 * clamp(1 - (t - tt) / .6)); } } }],
+        openBox(c, S(v, BX), 150 * k, 80 * k, 'back', '', BOX);
+        if (!inH) { const P = S(v, [BX[0] + 14, BX[1] - 92]); glowSpot(c, P[0], P[1], 90 * k, '160,200,255', .4 * clamp(1 - (t - tt) / .6)); } } },
+      { y: 905, draw: c => openBox(c, S(v, BX), 150 * v.k, 80 * v.k, 'front', 'APPLE', BOX) }],
       cast: [{ C: C.TE, at, fs, view: 'threeQuarter', facing: 1, keys: [[0, 'smile'], [tt, 'smug']], look: [.6, .3], R: hk, heldR: inH ? A.held(chipProp('M1', 90), { abs: 0, id: 'chip' }) : null }] });
-    if (!inH) A.track(ctx, 'chip', S(v, [BX[0] + 40, 600]), 'placed'); },
+    if (!inH) A.track(ctx, 'chip', S(v, [BX[0] + 2, 600]), 'gone'); },
   '5|Way longer battery.': x => { const { ctx, t } = x, tb = W_(x, 'battery', EV(x, 0, .56));   // ВСТАВКА ноутбук на кухонном столе: часы на экране бегут до «10 H», батарея «100%» не убывает
     const v = V(x, { cx: 960, cy: 500, k: 3.0 }, .1), P = S(v, [960, 612]), hrs = Math.min(10, Math.floor(1 + 9 * clamp(t / Math.max(.3, tb + .3))));
     stage(x, KIT.L, v, { items: [{ y: 880, draw: c => laptop(c, P, 230 * v.k, { open: 1, flat: .16, scr: (q, w, h) => { q.fillStyle = '#0e1a2e'; q.fillRect(0, 0, w, h);
@@ -81,8 +85,9 @@ export const SHOTS = {
         spot(c, S(v, [920, 80]), S(v, [900, 700]), 170 * v.k, 1); },
       cast: [{ C: C.CK, ...WW.L.stand('stageC'), view: 'front', facing: 1, keys: [[0, 'calm'], [tr, 'smile']], R: A.hand(t, [[0, null], [tr, null], [tr + .3, [945, 500]]]) },
 ],
-      over: c => { silhouetteLayer(c, q => aud.forEach(([Cc, X], i) => { const at = [X, lerp(1430, 1225, up)], f = WW.fsAt(1225); person(q, v, t, x.T, { C: Cc, at, fs: f, view: 'back', facing: i % 2 ? -1 : 1, keys: [[0, 'neutral']], sp: '', ...clap([X, 1225], f, t + i, up, i) }); }));
-        if (t > tr) for (let i = 0; i < 6; i++) { const tf = tr + .08 + i * .17 + hash01(i) * .1; if (t >= tf && t < tf + .1) flashAt(c, S(v, [300 + hash01(i + 5) * 1400, 860 + hash01(i + 2) * 160]), 90, 1 - (t - tf) / .1); } } }); },
+      over: c => { const f = WW.fsAt(1225) * .8; silhouetteLayer(c, q => aud.forEach(([Cc, X], i) => { const at = [X, lerp(1400, 1235, up)]; person(q, v, t, x.T, { C: Cc, at, fs: f, view: 'back', facing: i % 2 ? -1 : 1, keys: [[0, 'neutral']], sp: '', ...clap([X, 1235], f, t + i, up, i) }); }));
+        // ревью 1: силуэты сплошные и на 20 % меньше; вспышки камер у голов зала, по 2–3 кадра, чаще
+        if (t > tr - .05) for (let i = 0; i < 12; i++) { const tf = tr + i * .1 + hash01(i) * .08, X = aud[i % aud.length][1] + (hash01(i + 9) - .5) * 160; if (t >= tf && t < tf + .09) flashAt(c, S(v, [X, 1235 - 820 * f - hash01(i + 2) * 60]), 110, 1 - (t - tf) / .12); } } }); },
   '5|Everyone saw it.': x => { const { ctx, t } = x, ts = W_(x, 'saw', EV(x, 0, .34)), on = u01(t, ts - .03, .12);   // ОБЩИЙ редакция: на «saw» все мониторы разом показывают «M1», журналисты оборачиваются к экранам
     const v = V(x, { cx: 960, cy: 560, k: 1.1 }, .2), Q = [[[212, 700], [398, 696], [400, 868], [214, 874]], [[316, 576], [406, 574], [406, 642], [316, 644]], [[768, 558], [836, 558], [836, 604], [768, 604]], [[1303, 568], [1398, 568], [1398, 640], [1303, 640]], [[1487, 316], [1626, 302], [1630, 404], [1491, 410]]];
     const m1 = (q, w, h) => { q.fillStyle = '#0e1a2e'; q.fillRect(0, 0, w, h); glowSpot(q, w / 2, h / 2, w * .6, '160,200,255', .5); txt(q, 'M1', w / 2, h * .52, h * .56, { col: '#f4f6fa', glow: 'rgba(160,200,255,.9)' }); };
@@ -93,9 +98,9 @@ export const SHOTS = {
   '5|The coolest computer company on Earth said:': x => { const { ctx, t } = x, tc = W_(x, 'coolest', EV(x, 0, .14));   // СРЕДНИЙ Кук на сцене поднимает MacBook; на «coolest» прожектор вспыхивает (calm)
     const v = V(x, { cx: 900, cy: 540, k: 2.4 }, .15), at = WW.L.stand('stageC').at, fs = STAGE_FS, fl = t >= tc ? Math.exp(-(t - tc) * 4) : 0;
     const scr = (q, w, h) => { q.fillStyle = '#0e1a2e'; q.fillRect(0, 0, w, h); txt(q, 'M1', w / 2, h / 2, h * .5, { col: '#f4f6fa' }); };
-    stage(x, WW.L, v, { back: c => { spot(c, S(v, [940, 80]), S(v, at), 170 * v.k, .8 + 1.2 * fl); if (fl > 0) glowSpot(c, ...S(v, [900, 560]), 420, '255,240,200', .5 * fl); },
-      cast: [{ C: C.CK, at, fs, view: 'threeQuarter', facing: 1, keys: [[0, 'calm']], look: [.3, -.1], R: A.hand(t, [[0, chest(at, fs, 110)], [.5, [at[0] + 170 * fs, at[1] - 560 * fs]]]),
-        heldR: A.held(laptopProp(scr, 210), { abs: -Math.PI / 2, id: 'macbook' }) }] }); },
+    stage(x, WW.L, v, { back: c => { WW.plane(c, v, 'screen', (q, w, h) => wwScreen(q, w, h, .9)); spot(c, S(v, [940, 80]), S(v, at), 170 * v.k, .8 + 1.2 * fl); if (fl > 0) glowSpot(c, ...S(v, [900, 560]), 420, '255,240,200', .5 * fl); },
+      cast: [{ C: C.CK, at, fs, view: 'threeQuarter', facing: 1, keys: [[0, 'calm']], look: [.3, -.1], R: A.hand(t, [[0, chest(at, fs, 110)], [.5, [at[0] + 200 * fs, at[1] - 420 * fs]]]),
+        heldR: A.held(laptopProp(scr, 300), { abs: -Math.PI / 2, id: 'macbook' }) }] }); },
   '5|we can do better without you.': x => { const { ctx, t } = x, tw = W_(x, 'without', EV(x, 0, 1.22));   // ВСТАВКА экран сцены: крышка MacBook во весь экран; на «without» стикер «INTEL INSIDE» отклеивается и падает за край экрана
     const v = V(x, { cx: 960, cy: 410, k: 1.7 }, .15), pe = u01(t, tw - .1, .25), fa = Math.max(0, t - tw - .15);
     stage(x, WW.L, v, { back: c => WW.plane(c, v, 'screen', (q, w, h) => { const g = q.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#d8dce6'); g.addColorStop(1, '#a8aeba'); q.fillStyle = g; q.fillRect(0, 0, w, h);
@@ -105,15 +110,20 @@ export const SHOTS = {
   '5|APPLE ENGINEER: Found another bug.': x => { const { ctx, t } = x, tb = W_(x, 'bug', EV(x, 1, .58));   // СРЕДНИЙ инженер Apple с банкой (жук внутри); на «bug» наклеивает ярлык «BUG #…» (annoyed)
     const v = V(x, { cx: 600, cy: 470, k: 2.3 }, .15), at = [600, 905], fs = APL.fsAt(905), J = chest(at, fs, 60), u = t - tb;
     stage(x, APL.L, v, { cast: [{ C: C.AE, at, fs, view: 'threeQuarter', facing: 1, keys: [[0, 'annoyed']], look: [.2, .3],
-      L: { k: 1, to: [J[0], J[1] + 40 * fs] }, heldL: A.held(jarProp(t, 'BUG #…', u, 130), { abs: -Math.PI / 2, id: 'jar' }),
-      R: A.hand(t, [[0, null], [Math.max(.05, tb - .35), [J[0] + 120 * fs, J[1] - 30 * fs]], [tb, [J[0] + 10 * fs, J[1] - 20 * fs]], [tb + .2, [J[0] + 10 * fs, J[1] - 20 * fs]], [tb + .55, null]]) }] }); },
+      L: { k: 1, to: [J[0], J[1] + 100 * fs] }, heldL: A.held(jarOnPalm(t, 'BUG #…', u, 110), { abs: -Math.PI / 2, id: 'jar' }),   // ревью 1: кисть под донышком, не внутри стекла
+      R: A.hand(t, [[0, null], [Math.max(.05, tb - .35), [J[0] + 120 * fs, J[1] + 50 * fs]], [tb, [J[0] + 14 * fs, J[1] + 64 * fs]], [tb + .2, [J[0] + 14 * fs, J[1] + 64 * fs]], [tb + .55, null]]) }] }); },
   '5|INTEL ENGINEER: Thanks!': x => { const { ctx, t } = x;   // КРУПНО инженер Intel принимает банку с жуком из руки слева (smile)
-    const v = V(x, { cx: 760, cy: 520, k: 2.6 }, .1), at = [820, 905], fs = FAB.fsAt(905), G = [at[0] - 170 * fs, at[1] - 520 * fs], got = t > .32, Jp = got ? A.hand(t, [[.32, G], [.75, chest(at, fs, -40)]]).to : [lerp(G[0] - 260, G[0], E.outCubic(u01(t, 0, .32))), G[1]];
-    stage(x, FAB.L, v, { over: c => { if (!got) A.insertArm(c, { C: C.AE, sh: [60, S(v, G)[1] + 160], hand: S(v, Jp), k: 3.4, side: -1, grip: 'fist', held: A.held(jarProp(t, null, -1, 100), { abs: -Math.PI / 2, id: 'jar' }) }); },
-      cast: [{ C: C.IE, at, fs, view: 'threeQuarter', facing: -1, keys: [[0, 'smile']], look: [-.6, .2], L: { k: got ? 1 : E.outCubic(u01(t, 0, .3)), to: got ? Jp : G }, heldL: got ? A.held(jarProp(t, null, -1, 100), { abs: -Math.PI / 2, id: 'jar' }) : null }] }); },
+    // ревью 1 (блокер): банка одного экранного размера в обеих руках (рука вставки ближе к камере — крупнее, банка в ней в масштабе героя);
+    //   передача в одной точке: банка с ладони вставки встаёт на ладонь героя (сдвиг dx гаснет за .2 с), рука вставки разжимается и уходит за левый край
+    const v = V(x, { cx: 760, cy: 520, k: 2.6 }, .1), at = [820, 905], fs = FAB.fsAt(905), G = [at[0] - 285 * fs, at[1] - 420 * fs], tg = .32, got = t > tg, JW = 110, kA = 4, sH = fs * v.k;
+    const off = 30, Gh = [G[0] + off * fs, G[1]], Gs = S(v, G), wJ = JW * sH / kA;
+    const Jp = got ? A.hand(t, [[tg, Gh], [.75, [at[0] - 245 * fs, at[1] - 410 * fs]]]).to : Gh, dxJ = got ? -off * clamp(1 - (t - tg) / .2) : -off;
+    const SHI = [-150, Gs[1] + 260], aw = E.inCubic(u01(t, tg + .03, .2)), ih = !got ? [lerp(Gs[0] - 260, Gs[0], E.outCubic(u01(t, 0, tg))), Gs[1]] : [lerp(Gs[0], SHI[0] + (Gs[0] - SHI[0]) * .06, aw), lerp(Gs[1], SHI[1] + (Gs[1] - SHI[1]) * .06, aw)];   // уходит по своей оси к плечу за краем кадра (рукав не перечёркивает кадр)
+    stage(x, FAB.L, v, { over: c => { if (aw < 1) A.insertArm(c, { C: C.AE, sh: SHI, hand: ih, k: kA, side: -1, grip: got ? 'open' : 'fist', held: got ? null : A.held(jarOnPalm(t, null, -1, wJ, 10 * sH / kA), { abs: -Math.PI / 2, id: 'jar' }) }); },
+      cast: [{ C: C.IE, at, fs, view: 'threeQuarter', facing: -1, keys: [[0, 'smile']], look: [-.6, .2], L: { k: got ? 1 : E.outCubic(u01(t, 0, .3)), to: Jp }, heldL: got ? A.held(jarOnPalm(t, null, -1, JW, 10, dxJ), { abs: -Math.PI / 2, id: 'jar' }) : null }] }); },
   "5|APPLE ENGINEER: That's the last one. We're out.": x => { const { ctx, t } = x, to = W_(x, 'out', EV(x, 0, 1.96));   // СРЕДНИЙ инженер Apple за столом: на «out» захлопывает ноутбук, встаёт и уходит вправо (smug)
-    const v = V(x, { cx: 1000, cy: 480, k: 1.9 }, .15), seat = APL.L.seat('desk'), LP = [990, 600], cl = E.inCubic(u01(t, to - .12, .14)), up = t > to + .12;
-    const wk = A.walk(t, { C: C.AE, path: [[980, 712], [1240, 712]], t0: to + .16, t1: to + 1.1, fs: .5, view: 'side', facing: 1 });
+    const v = V(x, { cx: 1000, cy: 480, k: 1.9 }, .15), seat = APL.L.seat('desk'), LP = [990, 600], cl = E.inCubic(u01(t, to - .12, .14)), up = t > to + .08;
+    const wk = A.walk(t, { C: C.AE, path: [[980, 712], [1240, 712]], t0: to + .1, t1: Math.max(to + .5, x.d - .05), fs: .5, view: 'side', facing: 1 });   // ревью 1: уходит до конца плана
     const lidTop = S(v, [LP[0], LP[1] - 80]);
     stage(x, APL.L, v, { items: [{ y: 830, draw: c => { laptop(c, S(v, LP), 125 * v.k, { back: true, open: 1 - cl }); A.track(c, 'laptop', S(v, LP), 'lying'); } }],
       cast: [up ? { C: C.AE, at: wk.at, fs: .5, view: wk.view, facing: 1, pose: wk.pose, swing: wk.swing, keys: [[0, 'smug']] }
@@ -121,15 +131,18 @@ export const SHOTS = {
   '5|The phone missed.': x => { const { ctx, t } = x, tm = W_(x, 'missed', EV(x, 0, .38));   // ВСТАВКА iPhone на столе Apple: на «missed» рука с печатью сверху ставит оттиск «MISSED»
     const v = V(x, { cx: 980, cy: 560, k: 3.0 }, .1), P = S(v, [980, 605]), hit = [P[0] + 6, P[1] - 4];
     const hk = A.hand(t, [[0, [hit[0] + 330, hit[1] - 520]], [Math.max(.05, tm - .1), [hit[0] + 20, hit[1] - 60]], [tm, [hit[0], hit[1] - 10]], [tm + .12, [hit[0], hit[1] - 10]], [tm + .45, [hit[0] + 280, hit[1] - 560]]]);
-    stage(x, APL.L, v, { items: [{ y: 830, draw: c => { iphoneFlat(c, P, 70 * v.k, .5); const k = 3.2, L = 228 * k, from = [hit[0] + .3 * L, hit[1] - .42 * L], pr = A.press(t, { t0: tm, at: hit, fs: k, lift: 70 * k, from, to: from, come: .35, hold: .12, away: .3 });
-      if (pr.mark) stampMark(c, hit, 380, 'MISSED', t - tm);   // как SL.stampStrike, но оттиск через буфер (зерно не пробивает кадр)
-      A.insertArm(c, { C: C.IE, sh: [hit[0] + .5 * L, hit[1] - .78 * L], hand: pr.to || from, k, held: SL.stampTool(), grip: 'fist', side: -1 }); A.track(c, 'phone', P, 'lying'); } }] }); },
+    // ревью 1 (блокер): плечо высоко справа за кадром, кисть ходит сверху вниз по линии руки (локоть не переламывается); печать ×1.5, оттиск = ширина резины
+    stage(x, APL.L, v, { items: [{ y: 830, draw: c => { iphoneFlat(c, P, 70 * v.k, .5); const k = 3.2, L = 228 * k, SC = 1.5, tip = [0, 36 * SC], from = [hit[0] + 150, hit[1] - 477];
+      const pr = A.press(t, { t0: tm, at: hit, fs: k, tip, lift: 60 * k, from, to: from, come: .35, hold: .12, away: .3 });
+      if (pr.mark) stampMark(c, hit, 46 * SC * k, 'MISSED', t - tm);   // как SL.stampStrike, но оттиск через буфер (зерно не пробивает кадр)
+      A.insertArm(c, { C: C.IE, sh: [hit[0] + 220, hit[1] - 740], hand: pr.to || [from[0] - tip[0] * k, from[1] - tip[1] * k], k, held: bigStamp(SC), grip: 'fist', side: -1 }); A.track(c, 'phone', P, 'lying'); } }] }); },
   '5|Graphics and AI missed.': x => { const { ctx, t } = x, tm = W_(x, 'missed', EV(x, 1, .82));   // ВСТАВКА экран SIGGRAPH «LARRABEE»: на «missed» поверх слайда ложится оттиск «MISSED»
     const v = V(x, { cx: 965, cy: 430, k: 1.9 }, .15);
     stage(x, EVH.L, v, { back: c => EVH.plane(c, v, 'screen', (q, w, h) => { larrabee(q, w, h); stampMark(q, [w / 2, h * .55], w * .55, 'MISSED', t - tm, { a: -.14 }); }) }); },
   '5|Factories behind.': x => { const { ctx, t } = x, tb = W_(x, 'behind', EV(x, 0, .5));   // ОБЩИЙ цех: инженер бредёт по проходу; на «behind» на стеклянные ворота ложится оттиск «BEHIND»
-    const v = V(x, { cx: 960, cy: 520, k: 1.4 }, .25), wk = A.walk(t, { C: C.IE, path: [[480, 930], [640, 915]], t0: 0, t1: x.d + .6, fs: FAB.fsAt, view: 'side' });
-    stage(x, FAB.L, v, { back: c => { dim(c, .15); const Q = [[790, 420], [1210, 420], [1210, 640], [790, 640]]; A.quad(c, v, Q, 420, 220, (q, w, h) => stampMark(q, [w / 2, h / 2], w * .92, 'BEHIND', t - tb, { a: -.08 })); },
+    // ревью 1: оттиск — на передней стенке машины справа (а не в воздухе посреди цеха); инженер идёт в 3/4 (очки в профиль — SHARED_CHANGES)
+    const v = V(x, { cx: 1150, cy: 500, k: 1.4 }, .25), wk = A.walk(t, { C: C.IE, path: [[700, 930], [850, 915]], t0: 0, t1: x.d + .6, fs: FAB.fsAt, view: 'threeQuarter' });
+    stage(x, FAB.L, v, { back: c => { dim(c, .15); const Q = [[1172, 300], [1356, 292], [1356, 566], [1172, 572]]; A.quad(c, v, Q, 300, 330, (q, w, h) => stampMark(q, [w / 2, h / 2], w * .94, 'BEHIND', t - tb, { a: -.08 })); },
       cast: [{ C: C.IE, ...wk, keys: [[0, 'sad']], look: [.5, .3] }] }); },
   '5|Apple gone.': x => { const { ctx, t } = x, tg = W_(x, 'gone', EV(x, 0, .3));   // ОБЩИЙ пустая сцена WWDC: пятно прожектора без Кука; на «gone» на экране оттиск «GONE»
     const v = V(x, { cx: 960, cy: 470, k: 1.3 }, .25);
@@ -140,8 +153,14 @@ export const SHOTS = {
         g.addColorStop(0, 'rgba(255,220,160,.5)'); g.addColorStop(1, 'rgba(255,220,160,.12)'); c.fillStyle = g; const a = S(v, [880, 600]), b = S(v, [1060, 600]); c.beginPath(); c.moveTo(top[0] - 20, top[1]); c.lineTo(top[0] + 20, top[1]); c.lineTo(b[0], b[1]); c.lineTo(a[0], a[1]); c.closePath(); c.fill(); c.restore();
         glowSpot(c, ...S(v, [970, 450]), 260 * v.k, '255,214,150', .35); cape(c, S(v, [968, 372]), 180 * v.k, k, t); A.track(c, 'cape', S(v, [968, 372]), k > 0 && k < 1 ? 'air' : 'placed'); } }); },
   '5|And it called back an old one.': x => { const { ctx, t } = x, to = W_(x, 'old', EV(x, 0, .84));   // ВСТАВКА настольный телефон звонит: на «old» на экранчике «CALLING: PAT». BUT-акцент — камера ядра
-    const v = V(x, { cx: 1262, cy: 545, k: 3.6 }, .1);
-    stage(x, CEO.L, v, { items: [{ y: 900, draw: c => { deskPhone(c, S(v, [1262, 600]), 150 * v.k, t, { ring: 1, lcd: t >= to ? 'CALLING: PAT' : 'CALLING…' }); if (t >= to) glowSpot(c, ...S(v, [1272, 565]), 150, '180,240,160', .4); } }] }); },
+    // ревью 1: свой телефон стоял поверх телефона плейта (два аппарата) -> надпись на экранчике телефона плейта (A.quad), трубка плейта подпрыгивает
+    const v = V(x, { cx: 1268, cy: 545, k: 5.4 }, .1), LCD = [[1272, 533], [1307.5, 535], [1302.5, 548.5], [1268, 545.6]], HS = [[1235, 508], [1265, 511], [1268, 519], [1252, 530], [1238, 570], [1229, 591], [1205, 588], [1202, 570], [1219, 530]];
+    stage(x, CEO.L, v, { items: [{ y: 900, draw: c => { const jig = Math.abs(Math.sin(t * 38)) * 1.6 * v.k, tw = Math.sin(t * 40) * .6 * v.k; platePatch(c, CEO.L, v, HS, tw, -jig);
+      A.quad(c, v, LCD, 240, 92, (q, w, h) => { q.fillStyle = t >= to ? '#c8f0b0' : '#9ec8a4'; q.fillRect(0, 0, w, h);
+        if (t >= to) { txt(q, 'CALLING:', w / 2, h * .3, h * .3, { col: '#122012', font: "'Courier New', monospace" }); txt(q, 'PAT', w / 2, h * .7, h * .42, { col: '#122012', font: "'Courier New', monospace" }); }
+        else txt(q, 'CALLING…', w / 2, h * .5, h * .32, { col: '#2a3a2a', font: "'Courier New', monospace" }); });
+      const R = S(v, [1236, 506]); c.save(); c.strokeStyle = 'rgba(255,214,140,.85)'; c.lineWidth = 6; for (let i = 0; i < 3; i++) { const ph = (t * 3 + i / 3) % 1; c.globalAlpha = 1 - ph; c.beginPath(); c.arc(R[0], R[1] + 40, 60 + ph * 150, -2.5, -.65); c.stroke(); } c.restore();
+      if (t >= to) glowSpot(c, ...S(v, [1288, 541]), 150, '180,240,160', .45); A.track(c, 'phone', S(v, [1262, 560]), 'lying'); } }] }); },
 };
 
 export const OVER = {};

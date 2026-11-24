@@ -5,6 +5,7 @@ import { toS, glowSpot, plate as plateImg, W, H } from '../staging/kit.js';
 import { txt, INK, LABEL } from './lib46.js';
 import { hash01 } from './common.js';
 import * as SL from './lib.js';
+import * as A from '../act.js';
 
 const TAU = Math.PI * 2;
 const rr = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
@@ -42,7 +43,7 @@ export function sign(c, P, w, text, o = {}) { const h = w * (o.h ?? .2), on = o.
   c.font = `900 ${Math.round(h * .58)}px ${LABEL}`; c.textAlign = 'left'; c.textBaseline = 'middle'; const tw = Math.min(c.measureText(s).width, w * .86), sc = tw / Math.max(1, c.measureText(s).width);
   c.save(); c.translate(-tw / 2, h * .03); c.scale(sc, 1); let x = 0;
   for (let i = 0; i < n; i++) { const ch = s[i], cw = c.measureText(ch).width, li = clamp(lit * n - i);
-    c.shadowColor = li > .5 ? col : 'transparent'; c.shadowBlur = li > .5 ? h * .35 : 0; c.fillStyle = li > .5 ? col : '#3a3640'; c.fillText(ch, x, 0); x += cw; }
+    c.shadowColor = li > .5 ? col : 'transparent'; c.shadowBlur = li > .5 ? h * .35 : 0; c.fillStyle = li > .5 ? col : (o.unlit || '#19171d'); c.fillText(ch, x, 0); x += cw; }
   c.restore(); c.restore();
   if (lit > .05) glowSpot(c, P[0], P[1], w * .7, second ? '255,80,60' : '255,210,110', .3 * lit * (o.glow ?? 1)); }
 // бирка на нитке (картон): A — точка подвеса (экран), w, lines [[текст, кегль-доля, цвет]]; k 0..1 — опускается; sw — качание (рад)
@@ -163,8 +164,10 @@ export function euvBeam(c, top, P, w, k) { if (k <= 0) return; c.save(); c.globa
 export function cape(c, P, w, k, t = 0) { if (k <= 0) return; const f = E.outBounce ? E.outBounce(clamp(k)) : E.outCubic(clamp(k)), y0 = P[1] - (1 - f) * w * 2.2, fl = (1 - clamp(k)) * .5 + Math.sin(t * 6) * .02;
   c.save(); c.translate(P[0], y0); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = Math.max(2, w * .02);
   const h = w * 1.15, g = c.createLinearGradient(-w / 2, 0, w / 2, 0); g.addColorStop(0, '#7a0c12'); g.addColorStop(.45, '#d8202a'); g.addColorStop(.7, '#a8141c'); g.addColorStop(1, '#5a080c'); c.fillStyle = g;
-  c.beginPath(); c.moveTo(-w * .32, 0); c.quadraticCurveTo(0, -w * .06, w * .32, 0); c.quadraticCurveTo(w * (.55 + fl), h * .5, w * (.5 + fl * .5), h); for (let i = 0; i <= 6; i++) c.lineTo(w * (.5 - i / 6), h + (i % 2 ? -w * .05 : w * .02)); c.quadraticCurveTo(-w * (.55 + fl), h * .5, -w * .32, 0); c.closePath(); c.fill(); c.stroke();
+  c.beginPath(); c.moveTo(-w * .32, 0); c.quadraticCurveTo(0, -w * .06, w * .32, 0); c.quadraticCurveTo(w * (.55 + fl), h * .5, w * (.5 + fl * .5), h); for (let i = 0; i <= 6; i++) c.lineTo(w * (.5 - i / 6) + Math.sin(t * 4 + i * 1.3) * w * .03, h + (i % 2 ? -w * .05 : w * .02) + Math.sin(t * 5 + i) * w * .045); c.quadraticCurveTo(-w * (.55 + fl), h * .5, -w * .32, 0); c.closePath(); c.fill(); c.stroke();
   c.strokeStyle = 'rgba(0,0,0,.35)'; c.lineWidth = w * .02; for (const x of [-.22, 0, .22]) { c.beginPath(); c.moveTo(x * w, w * .05); c.quadraticCurveTo(x * w * 1.3, h * .5, x * w * 1.5, h * .95); c.stroke(); }
+  // ревью 1 #176: воротник-стойка (читается как плащ героя, а не чехол)
+  c.fillStyle = '#9a1018'; c.beginPath(); c.moveTo(-w * .32, 0); c.quadraticCurveTo(-w * .42, -w * .14, -w * .36, -w * .24); c.quadraticCurveTo(0, -w * .14, w * .36, -w * .24); c.quadraticCurveTo(w * .42, -w * .14, w * .32, 0); c.quadraticCurveTo(0, -w * .06, -w * .32, 0); c.closePath(); c.fill(); c.lineWidth = Math.max(2, w * .02); c.stroke();
   c.fillStyle = '#e8b840'; c.beginPath(); c.arc(0, w * .02, w * .05, 0, TAU); c.fill(); c.lineWidth = Math.max(1.5, w * .01); c.strokeStyle = INK; c.stroke();
   c.restore(); }
 // лампа «ON AIR»: P — центр, w; on 0..1
@@ -174,7 +177,8 @@ export function onAir(c, P, w, on) { const h = w * .32; c.save(); c.translate(P[
 // папка, лежащая на столе (вид сверху-спереди): P — центр, w; lbl; a — поворот
 export function folderFlat(c, P, w, lbl, o = {}) { const h = w * .72, sy = o.sy ?? .45; c.save(); c.translate(P[0], P[1]); c.scale(1, sy); c.rotate(o.a || 0); c.lineJoin = 'round';
   c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(-w / 2 + w * .03, -h / 2 + w * .04, w, h); c.fillStyle = o.col || '#c8302a'; c.strokeStyle = INK; c.lineWidth = Math.max(2, w * .012) / sy; rr(c, -w / 2, -h / 2, w, h, w * .03); c.fill(); c.stroke();
-  c.fillStyle = 'rgba(255,255,255,.12)'; c.fillRect(-w / 2, -h / 2, w * .12, h); if (lbl) { c.fillStyle = '#f4ecd8'; c.fillRect(-w * .36, -h * .18, w * .72, h * .36); txt(c, lbl, 0, 0, h * .18, { col: '#c8202a', max: w * .66 }); }
+  c.fillStyle = 'rgba(255,255,255,.12)'; c.fillRect(-w / 2, -h / 2, w * .12, h); if (lbl) { const L = lbl.split('|'), ly = o.ly || 1; c.fillStyle = '#f4ecd8'; const lh = Math.min(h * .8, h * .36 * (L.length > 1 ? 1.5 : 1) * ly); c.fillRect(-w * .38, -lh / 2, w * .76, lh);   // ly — надпись меньше сжата перспективой (ревью 1 #202)
+    c.save(); c.scale(1, ly); L.forEach((q, i) => txt(c, q, 0, (i - (L.length - 1) / 2) * h * .25, h * (L.length > 1 ? .22 : .18), { col: '#c8202a', max: w * .68 })); c.restore(); }
   c.restore(); }
 // папка в кисти (для held): тот же рисунок стоймя в единицах фигуры (кисть держит нижний край)
 export const folderProp = (lbl, col = '#c8302a', w = 190, h = 150) => (x) => { x.save(); x.rotate(Math.PI / 2); x.translate(-w / 2, -14); x.lineJoin = 'round';
@@ -204,7 +208,36 @@ export function flashAt(c, P, r, k) { if (k <= 0) return; glowSpot(c, P[0], P[1]
 
 // силуэты (зал, толпа): draw(q) рисует героев в буфер с тем же преобразованием, буфер заливается тёмным и кладётся поверх кадра
 let SB = null;
-export function silhouetteLayer(c, draw, col = '#0b0912', a = .96) { if (!SB) { SB = document.createElement('canvas'); SB.width = W; SB.height = H; } const q = SB.getContext('2d');
+export function silhouetteLayer(c, draw, col = '#0b0912', a = 1) { if (!SB) { SB = document.createElement('canvas'); SB.width = W; SB.height = H; } const q = SB.getContext('2d');
   q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-over'; q.clearRect(0, 0, W, H); q.setTransform(c.getTransform()); draw(q);
   q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillStyle = col; q.fillRect(0, 0, W, H); q.globalCompositeOperation = 'source-over';
-  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = a; c.drawImage(SB, 0, 0); c.restore(); }
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = a; c.drawImage(SB, 0, 0); c.drawImage(SB, 0, 0); c.restore(); }   // дважды: полупрозрачные края тел -> сплошной силуэт (ревью 1 #162)
+
+// ---------- ревью 1 (гл. 4–6) ----------
+// банка на ладони (held): кисть под донышком снаружи банки, банка стоит на ней; by — от центра кисти до дна (ед.), dx — сдвиг банки по экрану (ед.)
+export const jarOnPalm = (t, lbl = null, u = -1, w = 110, by = 9, dx = 0) => (x) => { x.save(); x.rotate(Math.PI / 2); jar(x, [dx, -by], w, t, lbl, u); x.restore(); };
+// резиновая печать крупно (тот же рисунок, что lib.js stampTool, масштаб sc): рабочий конец под кистью на 36·sc ед. (A.press tip [0, 36·sc])
+export const bigStamp = (sc = 1.5) => A.held((x) => { x.lineJoin = 'round'; const g = x.createLinearGradient(-12, 0, 12, 0); g.addColorStop(0, '#9a6a3a'); g.addColorStop(1, '#5a3a1e');
+  x.beginPath(); x.ellipse(0, -6, 13, 11, 0, 0, TAU); x.fillStyle = g; x.fill(); x.lineWidth = 2.2; x.strokeStyle = INK; x.stroke();
+  x.fillStyle = '#4a3020'; x.fillRect(-4, 2, 8, 20); x.strokeRect(-4, 2, 8, 20);
+  x.beginPath(); x.roundRect(-24, 22, 48, 10, 2); x.fillStyle = '#2a2a30'; x.fill(); x.stroke(); x.fillStyle = '#c8202a'; x.fillRect(-22, 32, 44, 4); }, { abs: 0, id: 'stamp', scale: sc });
+// открытая коробка (клапаны откинуты): P — низ по центру (экран), w×h, d — глубина верха; part 'back' — задние клапаны, бок, тёмный проём (рисовать ДО того, что в неё кладут),
+//   'front' — передняя стенка с ярлыком (ПОСЛЕ: закрывает то, что опустили внутрь)
+export function openBox(c, P, w, h, part, label = '', o = {}) { const d = o.d ?? h * .34; c.save(); c.translate(P[0], P[1]); c.lineJoin = 'round'; c.lineWidth = Math.max(2, w * .014); c.strokeStyle = INK;
+  const top = o.top || '#d8b27a', side = o.side || '#9a7444', col = o.col || '#c09058';
+  if (part === 'back') {
+    c.fillStyle = top; c.beginPath(); c.moveTo(-w / 2 + d, -h - d); c.lineTo(w / 2 + d, -h - d); c.lineTo(w / 2 + d - w * .05, -h - d - h * .5); c.lineTo(-w / 2 + d + w * .05, -h - d - h * .5); c.closePath(); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(-w / 2, -h); c.lineTo(-w / 2 + d, -h - d); c.lineTo(-w / 2 + d - w * .2, -h - d - h * .3); c.lineTo(-w / 2 - w * .2, -h - h * .22); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = side; c.beginPath(); c.moveTo(w / 2, -h); c.lineTo(w / 2 + d, -h - d); c.lineTo(w / 2 + d, -d); c.lineTo(w / 2, 0); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = top; c.beginPath(); c.moveTo(w / 2, -h); c.lineTo(w / 2 + d, -h - d); c.lineTo(w / 2 + d + w * .2, -h - d - h * .26); c.lineTo(w / 2 + w * .2, -h - h * .2); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = '#3a2a1a'; c.beginPath(); c.moveTo(-w / 2, -h); c.lineTo(-w / 2 + d, -h - d); c.lineTo(w / 2 + d, -h - d); c.lineTo(w / 2, -h); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = 'rgba(0,0,0,.35)'; c.beginPath(); c.moveTo(-w / 2 + d, -h - d); c.lineTo(w / 2 + d, -h - d); c.lineTo(w / 2 + d * .4, -h - d * .55); c.lineTo(-w / 2 + d * 1.2, -h - d * .55); c.closePath(); c.fill();
+  } else {
+    c.fillStyle = col; c.fillRect(-w / 2, -h, w, h); c.strokeRect(-w / 2, -h, w, h); c.fillStyle = 'rgba(80,50,20,.3)'; c.fillRect(-w * .06, -h, w * .12, h);
+    if (label) { c.fillStyle = '#f4ecd8'; const lw = w * .84, lh = h * .38; c.fillRect(-lw / 2, -h * .62, lw, lh); c.lineWidth = Math.max(1.5, w * .008); c.strokeRect(-lw / 2, -h * .62, lw, lh);
+      txt(c, label, 0, -h * .62 + lh / 2, lh * .62, { col: o.ink || '#1c1a22', max: lw * .92 }); }
+  }
+  c.restore(); }
+// кусок плейта по полигону (точки плейта), сдвинутый на (dx, dy) px экрана: трубка телефона подпрыгивает, когда он звонит
+export function platePatch(c, L, v, poly, dx = 0, dy = 0) { const a = L.A(); if (!a) return; c.save(); c.translate(dx, dy); c.beginPath(); poly.forEach((p, i) => { const q = toS(v, p); if (i) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); });
+  c.closePath(); c.clip(); plateImg(c, a.plate, v); c.restore(); }
