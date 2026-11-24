@@ -26,10 +26,12 @@ B = [
      "обвал 30.10: тяжёлый удар на «worst», дальше низкая держащаяся нота; «…billion dollars — gone» — в тишине; «−$400 до ужина»"),
     ('m03', 'intrigue', 28.24, 38.34, 'inc-galactic-rap', {'gain_db': -1},
      "«And here's the crazy part»: Intel видела беды и говорила «no, thanks» — Отеллини со штампом, «It's a phone. — Exactly. No, thanks.»"),
-    ('m04', 'list', 38.34, 53.711, 'inc-ethernight-club', {'gain_db': -1},
-     "список «In the next ten minutes…» — самый плотный трек ролика (маримба, колокольчики, пульс), на +4.5 дБ к предыдущему; свист на каждый пункт"),
-    ('m05', 'curious', 53.711, 101.599, 'inc-digital-lemonade', {'gain_db': -1.5},
-     "«But first — how do you get that big?» → гл. 1: 1971, мозг на ногте, ПК, Wintel, «Intel Inside», «the other one», джингл (музыка уступает пению), фабрики"),
+    ('m04', 'list', 38.34, 53.711, 'inc-limit-70', {'src_exact': 112.87},
+     "список «In the next ten minutes…» — самый плотный кусок (электропиано, синты, мягкий пульс), на +4.5 дБ к предыдущему; свист на каждый пункт. "
+     "v4 (правка Рауана 2026-11-24: Ethernight Club «выбивался»): ближайший к соседям трек по цифрам — sound/music/MATCH_v4.md"),
+    ('m05', 'curious', 53.711, 101.599, 'inc-ossuary-7-resolve', {'src_exact': 166.74},
+     "«But first — how do you get that big?» → гл. 1: 1971, мозг на ногте, ПК, Wintel, «Intel Inside», «the other one», джингл (музыка уступает пению), фабрики. "
+     "v4: вместо Digital Lemonade — спокойная синт-подложка без ударных, ближайшая к соседям по цифрам (MATCH_v4.md)"),
     ('m06', 'detective', 101.599, 137.64, 'inc-secrets-of-the-schoolyard', {'gain_db': -2},
      "BUT «king for thirty years… stop looking at the door» → гл. 2: 2006, Джобс звонит, расчёт Отеллини, «Trust me», «Intel passes», миллиард iPhone, ×100"),
     ('m07', 'weighty', 137.64, 159.94, 'inc-floating-cities', {'gain_db': -1.5},

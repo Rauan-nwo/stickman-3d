@@ -4,8 +4,8 @@
 → `../out/master.wav`. 21 треков Kevin MacLeod (incompetech.com), все **CC BY 4.0**: коммерция и монетизация на YouTube разрешены,
 резать и сводить можно, обязательна строка автора в описании ролика (блок ниже). Реестр — `music_ledger.json` (адрес файла, ISRC, sha256,
 дата проверки лицензии). Файлы — `candidates/` (в git не кладём: `*.mp3` в .gitignore), анализ (темп, доли, громкость, полоса речи) — `analysis/`.
-Новые для L004 (скачаны 2026-11-24, `../tools/music_fetch.py`): Rising Tide, Long Note Three, Galactic Rap, Ethernight Club, Digital Lemonade, Secrets Of The Schoolyard, Floating Cities, Unwritten Return, Intuit, Babylon, Inspired, Night Cave, Cut and Run, Cherry Blossom, Danse Macabre - Big Hit 1; остальные — из L001–L003.
-Скачаны, но не вошли (после перехода на подачу Топлеса — без комедийной музыки и нуара): Blip Stream, Danse Macabre - Big Hit 2, Der Kleber Sting, Discovery Hit, Dreamy Flashback, Earth Prelude, Hackbeat, Limit 70, Loping Sting, Mystery Sting, Phantom from Space, Pixel Peeker Polka - slower, Volatile Reaction.
+Новые для L004 (скачаны 2026-11-24, `../tools/music_fetch.py`): Rising Tide, Long Note Three, Galactic Rap, Limit 70, Ossuary 7 Resolve, Secrets Of The Schoolyard, Floating Cities, Unwritten Return, Intuit, Babylon, Inspired, Night Cave, Cut and Run, Cherry Blossom, Danse Macabre - Big Hit 1; остальные — из L001–L003.
+Скачаны, но не вошли (после перехода на подачу Топлеса — без комедийной музыки и нуара): Airship Serenity, Beauty Flow, Blip Stream, Clean Soul, Danse Macabre - Big Hit 2, Der Kleber Sting, Destiny Day, Digital Lemonade, Discovery Hit, Dreamy Flashback, Earth Prelude, Equatorial Complex, Ethernight Club, Hackbeat, Half Mystery, Jerry Five, Loping Sting, Mystery Sting, Northern Glade, Numinous Shine, Odyssey, Phantom from Space, Pixel Peeker Polka - slower, Sincerely, Soaring, Volatile Reaction.
 **Рауан на слух не проверял.**
 
 | трек | кусков | ударов | BPM | тональность | полоса речи 1–4 кГц | новый |
@@ -13,8 +13,8 @@
 | Rising Tide | 1 | 0 | 107.7 | A minor | 7.0 % | да |
 | Long Note Three | 3 | 0 | 129.2 | C major | 0.3 % | да |
 | Galactic Rap | 1 | 0 | 117.5 | G minor | 3.3 % | да |
-| Ethernight Club | 1 | 0 | 117.5 | A minor | 2.1 % | да |
-| Digital Lemonade | 1 | 0 | 123.0 | C major | 7.9 % | да |
+| Limit 70 | 1 | 0 | 103.4 | Eb minor | 3.0 % | да |
+| Ossuary 7 Resolve | 1 | 0 | 89.1 | Bb major | 3.0 % | да |
 | Secrets Of The Schoolyard | 1 | 0 | 99.4 | D minor | 6.3 % | да |
 | Floating Cities | 1 | 0 | 117.5 | C minor | 7.2 % | да |
 | Unwritten Return | 1 | 0 | 80.7 | C minor | 1.5 % | да |
@@ -51,11 +51,11 @@ http://creativecommons.org/licenses/by/4.0/
 Licensed under Creative Commons: By Attribution 4.0
 http://creativecommons.org/licenses/by/4.0/
 
-"Ethernight Club" Kevin MacLeod (incompetech.com)
+"Limit 70" Kevin MacLeod (incompetech.com)
 Licensed under Creative Commons: By Attribution 4.0
 http://creativecommons.org/licenses/by/4.0/
 
-"Digital Lemonade" Kevin MacLeod (incompetech.com)
+"Ossuary 7 - Resolve" Kevin MacLeod (incompetech.com)
 Licensed under Creative Commons: By Attribution 4.0
 http://creativecommons.org/licenses/by/4.0/
 

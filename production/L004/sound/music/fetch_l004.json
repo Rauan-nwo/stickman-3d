@@ -166,5 +166,83 @@
   "title": "Intuit",
   "mood": "intrigue",
   "source": "incompetech"
+ },
+ {
+  "id": "inc-half-mystery",
+  "title": "Half Mystery",
+  "mood": "v4-cand",
+  "source": "incompetech"
+ },
+ {
+  "id": "inc-beauty-flow",
+  "title": "Beauty Flow",
+  "mood": "v4-cand",
+  "source": "incompetech"
+ },
+ {
+  "id": "inc-jerry-five",
+  "title": "Jerry Five",
+  "mood": "v4-cand",
+  "source": "incompetech"
+ },
+ {
+  "id": "inc-sincerely",
+  "title": "Sincerely",
+  "mood": "v4-cand",
+  "source": "incompetech"
+ },
+ {
+  "id": "inc-odyssey",
+  "title": "Odyssey",
+  "mood": "v4-cand",
+  "source": "incompetech"
+ },
+ {
+  "id": "inc-numinous-shine",
+  "title": "Numinous Shine",
+  "mood": "v4-cand",
+  "source": "incompetech"
+ },
+ {
+  "id": "inc-soaring",
+  "title": "Soaring",
+  "mood": "v4-cand",
+  "source": "incompetech"
+ },
+ {
+  "id": "inc-equatorial-complex",
+  "title": "Equatorial Complex",
+  "mood": "v4-cand",
+  "source": "incompetech"
+ },
+ {
+  "id": "inc-destiny-day",
+  "title": "Destiny Day",
+  "mood": "v4-cand",
+  "source": "incompetech"
+ },
+ {
+  "id": "inc-ossuary-7-resolve",
+  "title": "Ossuary 7 - Resolve",
+  "mood": "v4-cand",
+  "source": "incompetech"
+ },
+ {
+  "id": "inc-northern-glade",
+  "title": "Northern Glade",
+  "mood": "v4-cand",
+  "source": "incompetech"
+ },
+ {
+  "id": "inc-airship-serenity",
+  "title": "Airship Serenity",
+  "mood": "v4-cand",
+  "source": "incompetech"
+ },
+ {
+  "id": "inc-clean-soul",
+  "title": "Clean Soul",
+  "mood": "v4-cand",
+  "source": "incompetech"
  }
 ]

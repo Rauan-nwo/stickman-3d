@@ -1,0 +1,302 @@
+{
+ "file": "inc-equatorial-complex.mp3",
+ "duration_s": 240.07,
+ "samplerate": 44100,
+ "channels": 2,
+ "sounding_from_s": 0.51,
+ "sounding_to_s": 232.83,
+ "lufs_integrated": -25.5,
+ "peak_dbfs": -7.4,
+ "spectrum": {
+  "1_4k_share_pct": 2.87,
+  "1_4k_rel_dB": -15.4,
+  "below_250_share_pct": 80.8,
+  "centroid_median_hz": 596
+ },
+ "key": {
+  "key": "Bb major",
+  "corr": 0.823,
+  "runner_up": "Bb minor",
+  "runner_up_corr": 0.618
+ },
+ "tempo_bpm": 117.5,
+ "tempo_raw_bpm": 117.5,
+ "tempo_fix": null,
+ "catalog_bpm": "none",
+ "pulse_clarity": 0.632,
+ "beat_interval_cv": 0.025,
+ "pulsed": false,
+ "loudness_5s_lufs": [
+  -28.1,
+  -23.6,
+  -23.3,
+  -23.7,
+  -23.6,
+  -24.0,
+  -24.2,
+  -24.3,
+  -23.6,
+  -24.1,
+  -25.2,
+  -24.5,
+  -25.1,
+  -24.7,
+  -24.8,
+  -24.4,
+  -24.3,
+  -25.0,
+  -24.8,
+  -25.8,
+  -30.7,
+  -32.2,
+  -33.4,
+  -27.9,
+  -25.1,
+  -25.2,
+  -25.0,
+  -26.1,
+  -24.4,
+  -25.2,
+  -24.9,
+  -24.8,
+  -24.7,
+  -24.7,
+  -35.9,
+  -53.2,
+  null,
+  -36.6,
+  -36.3,
+  -36.0,
+  -35.3,
+  -35.5,
+  -35.8,
+  -36.3,
+  -36.0,
+  -36.9,
+  -45.1,
+  null
+ ],
+ "bar_s": null,
+ "grid_unit": "2s",
+ "sections": [
+  {
+   "label": "A",
+   "start_s": 0.0,
+   "end_s": 12.0,
+   "units": 6,
+   "rel_level_db": -12.5
+  },
+  {
+   "label": "B",
+   "start_s": 12.0,
+   "end_s": 28.0,
+   "units": 8,
+   "rel_level_db": -6.8
+  },
+  {
+   "label": "B",
+   "start_s": 28.0,
+   "end_s": 50.0,
+   "units": 11,
+   "rel_level_db": -6.9
+  },
+  {
+   "label": "C",
+   "start_s": 50.0,
+   "end_s": 78.0,
+   "units": 14,
+   "rel_level_db": -7.7
+  },
+  {
+   "label": "D",
+   "start_s": 78.0,
+   "end_s": 92.0,
+   "units": 7,
+   "rel_level_db": -7.8
+  },
+  {
+   "label": "E",
+   "start_s": 92.0,
+   "end_s": 100.0,
+   "units": 4,
+   "rel_level_db": -8.6
+  },
+  {
+   "label": "F",
+   "start_s": 100.0,
+   "end_s": 116.0,
+   "units": 8,
+   "rel_level_db": -17.3
+  },
+  {
+   "label": "G",
+   "start_s": 116.0,
+   "end_s": 134.0,
+   "units": 9,
+   "rel_level_db": -8.0
+  },
+  {
+   "label": "B",
+   "start_s": 134.0,
+   "end_s": 168.0,
+   "units": 17,
+   "rel_level_db": -7.3
+  },
+  {
+   "label": "H",
+   "start_s": 168.0,
+   "end_s": 184.0,
+   "units": 8,
+   "rel_level_db": -38.6
+  },
+  {
+   "label": "I",
+   "start_s": 184.0,
+   "end_s": 192.0,
+   "units": 4,
+   "rel_level_db": -30.0
+  },
+  {
+   "label": "J",
+   "start_s": 192.0,
+   "end_s": 228.0,
+   "units": 18,
+   "rel_level_db": -22.9
+  },
+  {
+   "label": "K",
+   "start_s": 228.0,
+   "end_s": 240.07,
+   "units": 6,
+   "rel_level_db": -51.2
+  }
+ ],
+ "novelty_peaks_s": [
+  12.0,
+  28.0,
+  50.0,
+  78.0,
+  92.0,
+  100.0,
+  116.0,
+  134.0,
+  168.0,
+  184.0,
+  192.0,
+  228.0
+ ],
+ "loops": [
+  {
+   "from_s": 206.0,
+   "to_s": 222.0,
+   "units": 8,
+   "len_s": 16.0,
+   "similarity": 0.87
+  },
+  {
+   "from_s": 198.0,
+   "to_s": 214.0,
+   "units": 8,
+   "len_s": 16.0,
+   "similarity": 0.841
+  },
+  {
+   "from_s": 122.0,
+   "to_s": 138.0,
+   "units": 8,
+   "len_s": 16.0,
+   "similarity": 0.801
+  },
+  {
+   "from_s": 194.0,
+   "to_s": 224.0,
+   "units": 15,
+   "len_s": 30.0,
+   "similarity": 0.773
+  },
+  {
+   "from_s": 8.0,
+   "to_s": 24.0,
+   "units": 8,
+   "len_s": 16.0,
+   "similarity": 0.759
+  },
+  {
+   "from_s": 146.0,
+   "to_s": 162.0,
+   "units": 8,
+   "len_s": 16.0,
+   "similarity": 0.733
+  }
+ ],
+ "section_cut_points_s": [
+  12.0,
+  28.0,
+  50.0,
+  78.0,
+  92.0,
+  100.0,
+  116.0,
+  134.0,
+  168.0,
+  184.0,
+  192.0,
+  228.0
+ ],
+ "strong_novelty_points_s": [
+  92.0,
+  98.0,
+  100.0,
+  116.0,
+  168.0,
+  170.0,
+  182.0,
+  184.0,
+  186.0,
+  188.0
+ ],
+ "quiet_bar_starts_s": [
+  2.0,
+  4.0,
+  6.0,
+  8.0,
+  10.0,
+  12.0,
+  14.0,
+  16.0,
+  18.0,
+  22.0,
+  24.0,
+  26.0,
+  28.0,
+  30.0,
+  32.0,
+  34.0,
+  36.0,
+  38.0,
+  42.0,
+  44.0,
+  48.0,
+  50.0,
+  52.0,
+  54.0,
+  56.0,
+  58.0,
+  60.0,
+  62.0,
+  66.0,
+  68.0,
+  70.0,
+  72.0,
+  74.0,
+  80.0,
+  84.0,
+  86.0,
+  88.0,
+  90.0,
+  94.0,
+  96.0
+ ],
+ "phrase_points_s": [],
+ "id": "inc-equatorial-complex"
+}

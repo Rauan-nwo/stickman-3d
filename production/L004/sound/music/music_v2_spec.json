@@ -59,20 +59,18 @@
    "mood": "list",
    "t0": 38.34,
    "t1": 53.711,
-   "file": "inc-ethernight-club",
-   "gain_db": -1,
-   "src": "auto",
-   "why": "список «In the next ten minutes…» — самый плотный трек ролика (маримба, колокольчики, пульс), на +4.5 дБ к предыдущему; свист на каждый пункт"
+   "file": "inc-limit-70",
+   "src_exact": 112.87,
+   "why": "список «In the next ten minutes…» — самый плотный кусок (электропиано, синты, мягкий пульс), на +4.5 дБ к предыдущему; свист на каждый пункт. v4 (правка Рауана 2026-11-24: Ethernight Club «выбивался»): ближайший к соседям трек по цифрам — sound/music/MATCH_v4.md"
   },
   {
    "id": "m05",
    "mood": "curious",
    "t0": 53.711,
    "t1": 101.599,
-   "file": "inc-digital-lemonade",
-   "gain_db": -1.5,
-   "src": "auto",
-   "why": "«But first — how do you get that big?» → гл. 1: 1971, мозг на ногте, ПК, Wintel, «Intel Inside», «the other one», джингл (музыка уступает пению), фабрики"
+   "file": "inc-ossuary-7-resolve",
+   "src_exact": 166.74,
+   "why": "«But first — how do you get that big?» → гл. 1: 1971, мозг на ногте, ПК, Wintel, «Intel Inside», «the other one», джингл (музыка уступает пению), фабрики. v4: вместо Digital Lemonade — спокойная синт-подложка без ударных, ближайшая к соседям по цифрам (MATCH_v4.md)"
   },
   {
    "id": "m06",
