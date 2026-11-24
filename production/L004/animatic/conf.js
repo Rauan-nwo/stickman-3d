@@ -148,7 +148,8 @@ export const CHARTS = auto((d, s) => {
     if (FIN.on && /^DEMAND/.test(g.q)) return { title: '', bars: { items: [{ v: .88, v0: .36, at }, { v: .5 }], tag: { text: g.q, i: 0, at }, labels: ['DEMAND', 'SUPPLY'] } };
     return { title: '', bars: { items: [{ v: .34 }, { v: .9, v0: .3, at }, { v: .28 }], tag: { text: g.q, i: 1, at } } };
   }
-  const pts = INTC[kind], n = pts.length - 1;
+  // финал (ревью 2 #298): кардиограмма ниже (×0.75) — табличка над пиком в свободной полосе под верхом рамки, не поперёк линии и не на «INTC»
+  const pts = FIN.on && kind === 'кардиограмма' ? INTC[kind].map(([u, v]) => [u, v * .75]) : INTC[kind], n = pts.length - 1;
   let seg;
   if (kind === 'весь') seg = pts.slice(1).map(() => FIN.on ? [-.04, -.02] : [0, .02]);                          // весь график с первого кадра (финал: целиком уже в кадре 0 — ревью 1 #4: первый кадр t≈0.008 рвал линию на куски)
   else if (kind === 'ралли') { const ups = [0, 1, 2].map(k => wt(s, 'up', k, null)).filter(x => x != null), T3 = ups.length === 3 ? ups : [d * .2, d * .45, d * .7];
@@ -161,8 +162,9 @@ export const CHARTS = auto((d, s) => {
   const brkAt = pts.findIndex((p, i) => i > 0 && p[1] < pts[i - 1][1] - .3);
   const lo = pts.reduce((a, p, i) => (p[1] < pts[a][1] ? i : a), 0), hi = pts.reduce((a, p, i) => (p[1] > pts[a][1] ? i : a), 0);
   const own = p => (s.ev || []).some(e => e.p === p);   // табличка без своего слова — сразу за переломом
+  // финал (ревью 2 #298, #319): табличка кардиограммы — над вторым пиком (узел 6), «COMEBACK?» — у узла n−1 (у конца лезла на «INTC»)
   // финал (ревью 1 #298): табличка кардиограммы — у конца линии (на пике она упиралась в верх рамки и закрывала «INTC» и сам пик)
-  const tags = b.filter(x => x.kind === 'thing').slice(0, 2).map(x => ({ text: x.q, i: /−|▼/.test(x.q) ? (brkAt > 0 ? brkAt : lo) : kind === 'кардиограмма' ? (FIN.on ? n : hi) : /RECORD|\$140/.test(x.q) ? hi : n, at: Math.max(.2, own(x.p) ? x.t : Math.min(d - .5, first + .4)) }));
+  const tags = b.filter(x => x.kind === 'thing').slice(0, 2).map(x => ({ text: x.q, i: /−|▼/.test(x.q) ? (brkAt > 0 ? brkAt : lo) : kind === 'кардиограмма' ? (FIN.on ? 6 : hi) : kind === 'камбэк' && FIN.on ? n - 1 : /RECORD|\$140/.test(x.q) ? hi : n, at: Math.max(.2, own(x.p) ? x.t : Math.min(d - .5, first + .4)) }));
   return { title, seq: { pts, seg }, tags };
 });
 // ---------- T-year: листки из «…» (через «…»/«→»); один — падает на гвоздь, несколько — срываются ----------

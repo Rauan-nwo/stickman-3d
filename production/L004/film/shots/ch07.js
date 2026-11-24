@@ -26,7 +26,7 @@ function papers(c, P, w, n = 1) { for (let i = 0; i < n; i++) { c.save(); c.tran
 // микросхема (россыпь): P — центр, s — размер; a — поворот; sy — лежит
 function chip(c, P, s, a = 0, sy = .5) { c.save(); c.translate(P[0], P[1]); c.scale(1, sy); c.rotate(a); c.fillStyle = '#1c1c22'; c.strokeStyle = '#d8b048'; c.lineWidth = Math.max(1.5, s * .09);
   for (let i = -2; i <= 2; i++) { c.beginPath(); c.moveTo(i * s * .18, -s * .5); c.lineTo(i * s * .18, -s * .68); c.moveTo(i * s * .18, s * .5); c.lineTo(i * s * .18, s * .68); c.stroke(); }
-  c.fillRect(-s * .5, -s * .5, s, s); c.strokeStyle = '#3a3a44'; c.strokeRect(-s * .5, -s * .5, s, s); c.fillStyle = '#9aa0ac'; c.fillRect(-s * .28, -s * .28, s * .56, s * .56); c.fillStyle = '#c8a040'; c.beginPath(); c.arc(-s * .36, -s * .36, s * .06, 0, 7); c.fill(); c.restore(); }
+  c.fillRect(-s * .5, -s * .5, s, s); c.strokeStyle = '#3a3a44'; c.strokeRect(-s * .5, -s * .5, s, s); c.fillStyle = '#4a4e58'; c.fillRect(-s * .28, -s * .28, s * .56, s * .56); c.fillStyle = '#c8a040'; c.beginPath(); c.arc(-s * .36, -s * .36, s * .06, 0, 7); c.fill(); c.restore(); }
 
 export const SHOTS = {
   '7|The new CEO is Lip-Bu Tan,': x => { const { ctx, t } = x, tt = W_(x, 'Tan', EV(x, 0, 1.4)), up = ease(u01(t, tt - .2, .3));   // СРЕДНИЙ Тан за столом: листает бумаги; на «Tan» поднимает глаза на нас (calm)
@@ -44,15 +44,16 @@ export const SHOTS = {
     stage(x, CEO.L, v, { cast: [tanSit({ keys: [[0, 'calm']], look: [lerp(.5, .1, land), .6], L: { k: 1, to: HL } })], over: (c, r) => armsLit(c, r[0], { only: 'L', forearm: true }), items: [{ y: 900, draw: () => {
       const P = S(v, F), w = w0 * v.k, hp = S(v, hand.to), held = t < ti, carry = held ? [hp[0] - w * .46, hp[1] + 8 * v.k] : P;
       for (let i = 2; i >= 0; i--) folder(ctx, [carry[0] + i * 8, carry[1] - i * 18 * (held ? .8 : .6)], w, w * .72, i === 0 ? 'PORTFOLIO' : '', { col: ['#c8a050', '#3a6ac8', '#5a8a3a'][i], sy: held ? lerp(.62, .45, land) : .45 });
-      if (t > ti) for (let i = 0; i < 9; i++) { const u = oCub(u01(t, ti + .02 * i, .45)), a = -1.2 + i * .32, r = (60 + (i * 37) % 70) * v.k * .55; chip(ctx, [P[0] + w * .3 + Math.cos(a) * r * u, P[1] + Math.sin(a) * r * .25 * u + 6], 22 * v.k, i * .7 + u * 2, .55); }   // чипы высыпаются из верхней папки (не трек: рождаются из неё)
+      if (t > ti) for (let i = 0; i < 3; i++) { const u = oCub(u01(t, ti + .05 * i, .45)), a = -.55 + i * .55, r = 120 * v.k * .55; chip(ctx, [P[0] + w * .34 + Math.cos(a) * r * u, P[1] + Math.sin(a) * r * .3 * u + 4], 40 * v.k, -.25 + i * .25 + (1 - u) * .8, .6); }   // ревью 2 Н14: три чипа ×2 веером (тёмный корпус, золотые ножки)   // чипы высыпаются из верхней папки (не трек: рождаются из неё)
       if (hp[0] < W + 200) A.insertArm(ctx, { C: C.PH, sh: [hp[0] + 760, hp[1] - 120], hand: hp, k: v.k * .5 * 2.1, sleeve: '#56607a', cuff: '#f6f4f0', grip: t < ti + .1 ? 'fist' : 'open' });
       A.track(ctx, 'portfolio', carry, held ? 'held' : 'placed'); } }] }); },
   '7|His message is cold.': x => { const { ctx, t } = x, tc = W_(x, 'cold', EV(x, 0, .66)), fk = u01(t, tc - .2, .5);   // КРУПНО Тан: на «cold» по стеклу за спиной ползёт иней, изо рта облачко пара (stone)
     const v = V(x, { cx: 970, cy: 400, k: 3.1 }, .1, .4);
     stage(x, CEO.L, v, { back: c => { const b = S(v, [1560, 560]); frostTree(c, [0, 0, W, Math.min(H, b[1])], fk, 3, { bottom: false }); },   // ревью 1: иней ветвями от углов и кромок + вуаль
-      cast: [tanSit({ keys: [[0, 'stone']], look: [0, 0], L: { k: 1, to: HL }, R: { k: 1, to: HR } })],
-      over: (c, r) => { const u = t - tc - .1; if (u > 0 && u < 1.1 && r[0]) { const s = r[0].s, P = [r[0].head[0], r[0].head[1] + 58 * s]; c.save(); c.globalAlpha = .6 * Math.sin(Math.PI * clamp(u / 1.1)); c.fillStyle = '#eef4ff';   // облачко пара — изо рта вверх
-        for (let i = 0; i < 4; i++) { const q = clamp(u * 1.6 - i * .18); if (q <= 0) continue; c.beginPath(); c.arc(P[0] + (24 + 30 * i) * s + 150 * s * q, P[1] - 18 * s * q - i * 10 * s, (14 + i * 8) * s * (.45 + q), 0, 7); c.fill(); c.lineWidth = 2.5 * s; c.strokeStyle = 'rgba(110,135,170,.75)'; c.stroke(); } c.restore(); } } }); },   // пар с голубой обводкой — виден и на лице
+      cast: [tanSit({ keys: [[0, 'stone']], look: [0, 0], L: { k: 1, to: HL }, R: { k: 1, to: HR }, mouth: t > tc + .05 && t < tc + .95 ? 'o' : undefined })],   // выдох: рот «o»
+      over: (c, r) => { const u = t - tc - .1; if (u > 0 && u < 1.1 && r[0]) { const s = r[0].s, P = [r[0].head[0] + 2 * s, r[0].head[1] + 58 * s]; c.save();   // ревью 2: облачко растёт у самого рта и чуть уходит вбок-вверх (не «пятно на щеке»)
+        c.globalAlpha = .6 * Math.sin(Math.PI * clamp(u / 1.1)); c.fillStyle = '#eef4ff';   // облачко пара — изо рта вверх
+        for (let i = 0; i < 4; i++) { const q = clamp(u * 1.6 - i * .18); if (q <= 0) continue; c.beginPath(); c.arc(P[0] + (6 + 10 * i) * s + 45 * s * q, P[1] - 14 * s * q - i * 7 * s, (9 + i * 6) * s * (.5 + q), 0, 7); c.fill(); c.lineWidth = 2.5 * s; c.strokeStyle = 'rgba(110,135,170,.75)'; c.stroke(); } c.restore(); } } }); },   // пар с голубой обводкой — виден и на лице
   '7|No customers no new factory.': x => { const { ctx, t } = x, tf = W_(x, 'factory', EV(x, 0, 1.56)), cl = E.inCubic(u01(t, tf - .55, .55)), bang = t > tf ? Math.exp(-(t - tf) * 9) * Math.sin((t - tf) * 60) : 0;   // ОБЩИЙ ворота стройки: створка катится и захлопывается на «factory», висит табличка «NO CUSTOMERS — NO FAB», щёлкает замок
     const v = V(x, { cx: 1500, cy: 560, k: 1.8 }, .25, .5);
     ctx.save(); ctx.translate(bang * 8, 0);
@@ -91,7 +92,8 @@ export const SHOTS = {
     // ревью 1 (блокер): герои шире (сцепка в просвете между ними, а не на пиджаках), на «deal» наезд на сцепку; манжеты обоих + тёплая кромка кистей;
     //   папка «DEAL» крупно в свободной руке Тана (вместо папки на столе: 8 px не читались)
     const f = OVL.fsAt(885), XL = 792, XR = 1128, CP = [960, 885 - 495 * f], hs = A.handshake(t, { P: CP, t0: td - .55, t1: td - .05, t2: Math.min(x.d - .25, td + 1.25), pumps: 3, amp: 16 });
-    const zi = ease(u01(t, td - .35, .45)), v = lerpView(V(x, { cx: 960, cy: 585, k: 1.38 }, .2, .5), V(x, { cx: 960, cy: CP[1] - 25, k: 2.15 }, .1, .3), zi); let r0 = null, r1 = null;
+    // ревью 2: сцепка была ≈40 px, руки-нитки -> наезд сильнее (k 3.0, центр на сцепке, подбородки в кадре), сцепка рисуется ×1.6, рукава подсвечены
+    const zi = ease(u01(t, td - .4, .5)), v = lerpView(V(x, { cx: 960, cy: 585, k: 1.38 }, .2, .5), V(x, { cx: 960, cy: CP[1] - 62, k: 3.0 }, .05, .2), zi); let r0 = null, r1 = null;
     const fl = [tn, tn + .22, tn + .5, tn + .9].map((q, i) => [flashK(t, q), i % 2 ? 1 : -1]);
     const dealF = A.held((q) => { q.lineJoin = 'round'; q.fillStyle = 'rgba(0,0,0,.3)'; q.fillRect(-58, -92, 120, 92); rr(q, -64, -100, 124, 94, 5); q.fillStyle = '#2a3a7a'; q.fill(); q.lineWidth = 2.6; q.strokeStyle = INK; q.stroke();
       q.fillStyle = '#f4ecd8'; q.fillRect(-52, -74, 100, 42); q.strokeRect(-52, -74, 100, 42); q.fillStyle = '#b0202a'; q.font = '900 34px Bahnschrift, Arial'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText('DEAL', -2, -52, 92); }, { abs: -.08, id: 'deal' });
@@ -100,10 +102,10 @@ export const SHOTS = {
         { C: C.TAN, at: [XR, 885], fs: f, view: 'threeQuarter', facing: -1, keys: [[0, 'calm'], [tn, 'smile']], look: [t > tn ? .3 : -.5, 0], L: hs, R: { k: 1, to: [XR + 70 * f, 885 - 360 * f] }, heldR: dealF, after: (c, o) => { r1 = o; } }],
       over: c => { if (r1) armsLit(c, r1, { only: 'R' }); if (r0 && r1) { const s0 = r0.s;
         if (hs.k > .05) { armsLit(c, r0, { only: 'R', rim: 0 }); armsLit(c, r1, { only: 'L', rim: 0 }); }
-        if (hs.clasp) { const q = r0.hr; c.save(); c.strokeStyle = 'rgba(255,232,190,.95)'; c.lineWidth = 3.5 * s0; c.beginPath(); c.ellipse(q[0], q[1], 19 * s0, 14 * s0, 0, 0, 7); c.stroke(); c.restore();
-          if (r0.lit) { const rr0 = 12.5 * s0; c.save(); c.translate(q[0], q[1]); c.fillStyle = '#f7f4ef'; c.strokeStyle = INK; c.lineWidth = Math.max(1.2, 2.6 * s0); c.beginPath(); c.ellipse(0, 0, rr0 * 1.5, rr0 * 1.02, 0, 0, 7); c.fill(); c.stroke();   // сцепка светлыми кистями (как у героев)
+        if (hs.clasp) { const q = r0.hr; c.save(); c.strokeStyle = 'rgba(255,232,190,.95)'; c.lineWidth = 4.5 * s0; c.beginPath(); c.ellipse(q[0], q[1], 30 * s0, 22 * s0, 0, 0, 7); c.stroke(); c.restore();
+          if (r0.lit) { const rr0 = 20 * s0; c.save(); c.translate(q[0], q[1]); c.fillStyle = '#f7f4ef'; c.strokeStyle = INK; c.lineWidth = Math.max(1.2, 2.6 * s0); c.beginPath(); c.ellipse(0, 0, rr0 * 1.5, rr0 * 1.02, 0, 0, 7); c.fill(); c.stroke();   // сцепка светлыми кистями (как у героев)
             c.lineWidth = Math.max(1, 1.6 * s0); for (const dx of [-.35, .05, .45]) { c.beginPath(); c.moveTo(rr0 * dx, rr0 * .1); c.lineTo(rr0 * (dx - .1), rr0 * .8); c.stroke(); } c.beginPath(); c.moveTo(-rr0 * .9, -rr0 * .5); c.quadraticCurveTo(0, -rr0 * 1.05, rr0 * .9, -rr0 * .5); c.stroke(); c.restore(); }
-          else A.clasp(c, q, s0); } }
+          else A.clasp(c, q, s0 * 1.6); } }
         for (const [k, sd] of fl) if (k > 0) glowSpot(c, sd < 0 ? 60 : W - 60, H * .38, 700, '255,255,255', .9 * k); } }); },
   '7|So instead of a gift, Washington took a piece of': x => { const { ctx, t } = x, tg = W_(x, 'gift', EV(x, 0, .54)), tp = W_(x, 'piece', EV(x, 1, 2.02));   // ВСТАВКА торт «INTEL» на столе: на «gift» бант слетает; на «piece» рука дяди Сэма ножом отрезает кусок и уносит
     const v = V(x, { cx: 960, cy: 470, k: 2.6 }, .15, .4), P = S(v, [960, 566]), w = 175 * v.k, ub = u01(t, tg, .7);
@@ -116,7 +118,8 @@ export const SHOTS = {
       A.track(c, 'bow', [P[0] + lerp(0, w * 1.2, ub), P[1] - w * .5], ub >= 1 ? 'gone' : 'air'); } }); },
   '7|Like a parent who lends you money': x => { const { ctx, t } = x, tl = W_(x, 'lends', EV(x, 0, .72));   // СРЕДНИЙ кухня: дядя Сэм протягивает зрителю купюру (smile); зритель берёт (delight)
     // ревью 1: камера выше (цилиндр в кадре), купюра ×2; зритель берёт её кистью за свой край (дядя Сэм держит за другой) — без скачка
-    const v = V(x, { cx: 960, cy: 418, k: 1.2 }, .2, .4), f = KIT.fsAt(905), gv = ease(u01(t, tl - .35, .35)), take = t > tl + .3, tk = ease(u01(t, tl + .3, .3)), hb = 62;
+    const v = V(x, { cx: 960, cy: 372, k: 1.2 }, .15, .15), f = KIT.fsAt(905)   // ревью 2 Н3: наезд ядра ослаблен (zk .4 -> .15) и кадр выше — цилиндр в кадре до конца плана
+   , gv = ease(u01(t, tl - .35, .35)), take = t > tl + .3, tk = ease(u01(t, tl + .3, .3)), hb = 62;
     const B = [960, 905 - 470 * f], BT = take ? [lerp(B[0], 900, tk), lerp(B[1], 905 - 430 * f, tk)] : B;
     const usH = take ? [lerp(B[0] + hb * f, 1120, tk), lerp(B[1], 905 - 360 * f, tk)] : [lerp(1110, B[0] + hb * f, gv), lerp(905 - 380 * f, B[1], gv)];
     const vwH = t > tl ? (take ? [BT[0] - hb * f, BT[1]] : [lerp(820, B[0] - hb * f, ease(u01(t, tl, .3))), lerp(905 - 400 * f, B[1], ease(u01(t, tl, .3)))]) : null;
@@ -126,7 +129,7 @@ export const SHOTS = {
   '7|and then moves into your spare room.': x => { const { ctx, t } = x, tm = W_(x, 'moves', EV(x, 0, .2)), tr = W_(x, 'room', EV(x, 1, 1.04));   // ОБЩИЙ кухня: дядя Сэм вкатывает чемодан к двери слева; на «room» вешает на дверь табличку «UNCLE SAM'S ROOM»; зритель за столом в шоке
     // ревью 1: стороны как в #235 (зритель стоит слева, дядя Сэм приходит справа), камера выше (цилиндр в кадре); табличка в его кисти с первого кадра,
     //   на «room» он вешает её на гвоздь двери (нить треугольником на гвоздь, не нити в небо)
-    const v = V(x, { cx: 700, cy: 420, k: 1.15 }, .1, .3), f0 = KIT.fsAt(880), wk = A.walk(t, { C: C.US, path: [[1180, 872], [372, 862]], t0: 0, t1: tr - .3, fs: KIT.fsAt, view: 'side', facing: -1 });
+    const v = V(x, { cx: 700, cy: 420, k: 1.15 }, .1, .3), f0 = KIT.fsAt(880), wk = A.walk(t, { C: C.US, path: [[1180, 965], [690, 955], [372, 885]], t0: 0, t1: tr - .3, fs: KIT.fsAt, view: 'side', facing: -1 });   // ревью 2 Н4: проходит ПЕРЕД зрителем (ниже по кадру) — чемодан и табличка по глубине с ним, не «сквозь» зрителя
     const tv = A.turn(t, tr - .3, { view: 'side', facing: -1 }, { view: 'threeQuarter', facing: -1 }), hang = ease(u01(t, tr - .32, .3)), hung = t > tr, sw = hung ? .12 * Math.exp(-(t - tr) * 3) * Math.sin((t - tr) * 10) : .05 * Math.sin(t * 7);
     const DQ = [[70, 175], [255, 215], [255, 805], [70, 832]], SP = [165, 430]; let sam = null;
     stage(x, KIT.L, v, { back: c => { const Q = DQ.map(q => S(v, q)); c.save(); c.lineJoin = 'round'; c.fillStyle = '#5a3a26'; c.beginPath(); Q.forEach((q, i) => (i ? c.lineTo(...q) : c.moveTo(...q))); c.closePath(); c.fill();
@@ -138,7 +141,7 @@ export const SHOTS = {
         { C: C.US, at: wk.at, fs: wk.fs, view: t < tr - .3 ? wk.view : tv.view, facing: -1, turn: tv.turn, pose: wk.pose, swing: wk.swing, keys: [[0, 'smug']], look: [-.5, 0], sp: '',
           R: { k: 1, to: [wk.at[0] + 95 * wk.fs, wk.at[1] - 395 * wk.fs] }, after: (c, o) => { sam = o; },
           L: hung ? { k: 1 - ease(u01(t, tr + .1, .35)), to: SP } : { k: 1, to: [lerp(wk.at[0] - 60 * wk.fs, SP[0], hang), lerp(wk.at[1] - 470 * wk.fs, SP[1], hang)] } }],
-      items: [{ y: 890, draw: c => { if (!sam) return; const G = S(v, [0, wk.at[1] + 4])[1], hd = sam.hr, ca = -.3, L = (G - hd[1]) / Math.cos(ca), sw0 = L / 2.01, P = [hd[0] - Math.sin(ca) * L, G];   // чемодан катится за кистью: ручка — в нарисованной кисти
+      items: [{ y: wk.at[1] + .5, draw: c => { if (!sam) return; const G = S(v, [0, wk.at[1] + 4])[1], hd = sam.hr, ca = -.3, L = (G - hd[1]) / Math.cos(ca), sw0 = L / 2.01, P = [hd[0] - Math.sin(ca) * L, G];   // чемодан катится за кистью: ручка — в нарисованной кисти
         suitcase(c, P, sw0, { a: ca }); A.track(c, 'suitcase', P, 'held');
         const np = hung ? S(v, SP) : sam.hl;   // табличка: нить в кисти до «room», потом на гвозде двери
         nailSign(c, np, 180 * v.k, 66 * v.k, "UNCLE SAM'S ROOM", { len: 22 * v.k, sw, size: .32, band: '#1a2a6a', ink: '#141014', bg: '#f4ecd8' });
@@ -167,11 +170,12 @@ export const SHOTS = {
     stage(x, BRD.L, v, { blur: 3, cast: [{ C: C.BD, ...BRD.L.seat('b2'), stance: 'sitR', view: 'front', facing: 1, pose: legsOff, keys: [[0, 'stone']], look: [0, .5], sp: '' }],
       items: [{ y: 900, draw: c => { const P = S(v, F), w = 200 * v.k * 1.15; folder(c, P, w, w * .7, 'NVIDIA — $20B', { col: '#5a8a3a', sy: .55, a: -.04, ink: '#1c3a10' });
         c.save(); c.translate(P[0], P[1]); c.scale(1, .55); noThanks(c, [0, w * .14], w * .8, 1, -.14); noThanks(c, [0, w * .14], w * .8, 1, -.14); c.restore();   // ревью 1: оттиск плотнее (дважды)
-        if (hp.k > .01) A.insertArm(c, { C: C.BD, sh: [S(v, hp.to)[0] + 250, S(v, hp.to)[1] - 300], hand: S(v, hp.to), k: v.k * .45 * 2, cuff: '#eef0f4', grip: 'open' }); A.track(c, 'folder', P, sl < 1 ? 'held' : 'lying'); } }] });
+        if (hp.k > .01) A.insertArm(c, { C: C.BD, sh: [S(v, hp.to)[0] + 420, S(v, hp.to)[1] - 470], hand: S(v, hp.to), k: v.k * .72 * 2, cuff: '#eef0f4', grip: 'open' }); A.track(c, 'folder', P, sl < 1 ? 'held' : 'lying'); } }] });   // ревью 2 Н11: рука вставки крупнее (рукав с манжетой, а не «трубка»)
     ctx.restore(); sepiaOver(ctx, t);
     if (gk > 0) { const P = S(v, [F[0], F[1] + 14]); glowSpot(ctx, P[0], P[1], 620, '255,70,50', .95 * gk); glowSpot(ctx, P[0], P[1], 260, '255,200,160', .6 * gk); } },
   '7|Now Nvidia was buying a piece of Intel.': x => { const { ctx, t } = x, tb = W_(x, 'buying', EV(x, 0, .82)), dn = ease(u01(t, tb - .35, .35));   // ВСТАВКА стол Тана: рука в кожаном рукаве кладёт на стол чек «$5,000,000,000»; Тан смотрит
-    const v = V(x, { cx: 990, cy: 455, k: 3 }, .12, .4), CQ = [960, 590], hp = A.hand(t, [[tb - .7, null], [tb - .05, [CQ[0] - 40, CQ[1] - 4]], [tb + .25, [CQ[0] - 40, CQ[1] - 2]], [tb + .7, null]]);
+    const v = V(x, { cx: 990, cy: 436, k: 3 }, .12, .25), CQ = [960, 590]   // ревью 2: кадр выше и наезд слабее — макушка Тана в кадре
+   , hp = A.hand(t, [[tb - .7, null], [tb - .05, [CQ[0] - 40, CQ[1] - 4]], [tb + .25, [CQ[0] - 40, CQ[1] - 2]], [tb + .7, null]]);
     stage(x, CEO.L, v, { cast: [tanSit({ keys: [[0, 'stone']], look: [0, lerp(.2, .7, dn)], L: { k: 1, to: HL }, R: { k: 1, to: HR } })],
       items: [{ y: 900, draw: c => { const P = S(v, [lerp(760, CQ[0], dn), lerp(560, CQ[1], dn)]), w = 210 * v.k * .75, h = w * .45, sy = lerp(.85, .5, dn);
         c.save(); c.translate(P[0], P[1]); c.rotate(lerp(-.2, -.04, dn)); c.scale(1, sy); c.fillStyle = 'rgba(0,0,0,.3)'; c.fillRect(-w / 2 + 8, -h / 2 + 10, w, h); c.translate(-w / 2, -h / 2); checkDraw()(c, w, h); c.restore();

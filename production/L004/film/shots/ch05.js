@@ -135,7 +135,8 @@ export const SHOTS = {
     stage(x, APL.L, v, { items: [{ y: 830, draw: c => { iphoneFlat(c, P, 70 * v.k, .5); const k = 3.2, L = 228 * k, SC = 1.5, tip = [0, 36 * SC], from = [hit[0] + 150, hit[1] - 477];
       const pr = A.press(t, { t0: tm, at: hit, fs: k, tip, lift: 60 * k, from, to: from, come: .35, hold: .12, away: .3 });
       if (pr.mark) stampMark(c, hit, 46 * SC * k, 'MISSED', t - tm);   // как SL.stampStrike, но оттиск через буфер (зерно не пробивает кадр)
-      A.insertArm(c, { C: C.IE, sh: [hit[0] + 220, hit[1] - 740], hand: pr.to || [from[0] - tip[0] * k, from[1] - tip[1] * k], k, held: bigStamp(SC), grip: 'fist', side: -1 }); A.track(c, 'phone', P, 'lying'); } }] }); },
+      const HP = pr.to || [from[0] - tip[0] * k, from[1] - tip[1] * k], AL = ((C.IE.spec && C.IE.spec.rig.armL) || 228) * k * .984, DR = [.4, -.917];   // ревью 2 Н5: плечо всегда на одном направлении и расстоянии от кисти (рука почти прямая — локоть не «вылезает» из-за кромки на ударе) —
+      A.insertArm(c, { C: C.IE, sh: [HP[0] + DR[0] * AL, HP[1] + DR[1] * AL], hand: HP, k, held: bigStamp(SC), grip: 'fist', side: -1, noExt: true }); A.track(c, 'phone', P, 'lying'); } }] }); },   //   форма руки одна на всём пути (раньше рукав «вытягивался» до .86L и на ударе выскакивал локоть)
   '5|Graphics and AI missed.': x => { const { ctx, t } = x, tm = W_(x, 'missed', EV(x, 1, .82));   // ВСТАВКА экран SIGGRAPH «LARRABEE»: на «missed» поверх слайда ложится оттиск «MISSED»
     const v = V(x, { cx: 965, cy: 430, k: 1.9 }, .15);
     stage(x, EVH.L, v, { back: c => EVH.plane(c, v, 'screen', (q, w, h) => { larrabee(q, w, h); stampMark(q, [w / 2, h * .55], w * .55, 'MISSED', t - tm, { a: -.14 }); }) }); },

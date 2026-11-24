@@ -37,6 +37,15 @@ function box(c, P, w, o = {}) { const h = w * .62, d = h * .2; c.save(); c.trans
   if (o.inside) o.inside(c, w, h); c.fillStyle = '#c09058'; c.fillRect(-w / 2, -h, w, h); c.strokeRect(-w / 2, -h, w, h); c.fillStyle = '#9a7444'; c.beginPath(); c.moveTo(-w / 2, -h); c.lineTo(-w / 2 - d, -h - d * 1.4); c.lineTo(-w / 2 + d * .3, -h - d * 1.2); c.closePath(); c.fill(); c.stroke();
   c.beginPath(); c.moveTo(w / 2, -h); c.lineTo(w / 2 + d, -h - d * 1.4); c.lineTo(w / 2 - d * .3, -h - d * 1.2); c.closePath(); c.fill(); c.stroke(); c.fillStyle = 'rgba(80,50,20,.35)'; c.fillRect(-w * .45, -h * .55, w * .9, h * .1); c.restore(); }
 // бейдж INTEL: P — центр, w
+// ревью 2 (#277): «полупустой магазин» без новой генерации — коробки на стеллажах плейта закрашены задником полок, остались редкие (плейт-координаты).
+//   Ряды 1–2 боковых секций и верхний ряд средней (ниже — продавец, касса и цветы плейта; третий ряд закрыт компьютерами)
+const SHELF_BAYS = [[289, 438], [461, 603], [624, 747], [787, 1144], [1181, 1322], [1331, 1482], [1491, 1642]], SHELF_ROWS = [[397, 442], [462, 507]];
+const SHELF_KEEP = [[.15, .32], [.62, .7], [.05, .18], [.8, .92], [.4, .52], [.0, .1], [.55, .68], [.86, 1], [.3, .4], [.7, .78], [.1, .22], [.64, .74], [.45, .6], [.9, 1]];   // что остаётся на полке (доли ширины)
+function emptyShelves(c, v) { c.save(); let n = 0;
+  SHELF_BAYS.forEach(([x0, x1], b) => SHELF_ROWS.forEach(([y0, y1], r) => { if (b === 3 && r === 1) return; const keep = SHELF_KEEP[n++ % SHELF_KEEP.length], segs = [[0, keep[0]], [keep[1], 1]];
+    for (const [a, z] of segs) { if (z - a < .02) continue; const P0 = S(v, [lerp(x0, x1, a), y0]), P1 = S(v, [lerp(x0, x1, z), y1]), g = c.createLinearGradient(0, P0[1], 0, P1[1]);
+      g.addColorStop(0, 'rgb(96,66,61)'); g.addColorStop(.45, 'rgb(70,52,61)'); g.addColorStop(1, 'rgb(58,46,61)'); c.fillStyle = g; c.fillRect(P0[0], P0[1], P1[0] - P0[0], P1[1] - P0[1]); } }));
+  c.restore(); }
 function badge(c, P, w, a = 0) { const h = w * 1.35; c.save(); c.translate(P[0], P[1]); c.rotate(a); c.fillStyle = '#f4f6fa'; c.strokeStyle = INK; c.lineWidth = Math.max(1.5, w * .04); rr(c, -w / 2, -h / 2, w, h, w * .08); c.fill(); c.stroke();
   c.fillStyle = '#0068b5'; c.fillRect(-w / 2, -h / 2, w, h * .28); txt(c, 'INTEL', 0, -h * .36, h * .15, { col: '#fff' }); c.fillStyle = '#c8ccd8'; c.fillRect(-w * .3, -h * .12, w * .6, h * .4); c.fillStyle = '#5a5a6a'; c.fillRect(-w * .35, h * .34, w * .7, h * .06); c.restore(); }
 
@@ -58,7 +67,7 @@ export const SHOTS = {
       over: (c, r) => { if (jab > 0 && r[0]) { const P = r[0].hr; glowSpot(c, P[0] + 40 * r[0].s, P[1] - 10 * r[0].s, 90, '255,110,80', .8 * jab); } } }); },
   '9|PC sales are shrinking': x => { const { ctx, t } = x, ts = W_(x, 'shrinking', EV(x, 0, .7)), dr = u01(t, ts - .15, .45), sw = t > ts ? .08 * Math.exp(-(t - ts) * 2.5) * Math.sin((t - ts) * 8) : 0;   // ОБЩИЙ полупустой магазин: продавец скучает за стойкой; на «shrinking» сверху опускается табличка «PC SALES ▼»
     const v = V(x, { cx: 960, cy: 500, k: 1.2 }, .5, .5);
-    stage(x, PCS.L, v, { cast: [{ C: C.CLK, ...PCS.L.stand('clerk'), view: 'front', facing: 1, keys: [[0, 'sad']], look: [0, .3], sp: '', L: { k: .8, to: [915, 560] }, R: { k: .8, to: [1005, 560] } }],
+    stage(x, PCS.L, v, { back: c => emptyShelves(c, v), cast: [{ C: C.CLK, ...PCS.L.stand('clerk'), view: 'front', facing: 1, keys: [[0, 'sad']], look: [0, .3], sp: '', L: { k: .8, to: [915, 560] }, R: { k: .8, to: [1005, 560] } }],
       over: c => { hangSign(c, S(v, [960, 230]), 360 * v.k, 120 * v.k, 'PC SALES ▼', { k: dr, sw, len: 40, from: 700, band: '#b0202a', size: .5 }); A.track(c, 'sign', S(v, [960, 230]), dr < 1 ? 'air' : 'placed'); } }); },
   '9|so PCs get pricier.': x => { const { ctx, t } = x, tp = W_(x, 'pricier', EV(x, 0, .68)), cr = u01(t, tp - .1, .2), nw = u01(t, tp + .12, .35);   // ВСТАВКА ценник на ПК: «$999» перечёркивается, рядом качается новый «$$$»
     const v = V(x, { cx: 1690, cy: 560, k: 2.6 }, .12, .4), sw = nw > 0 ? .25 * Math.exp(-(t - tp) * 2.5) * Math.sin((t - tp) * 9) : 0;
@@ -134,10 +143,12 @@ export const SHOTS = {
       after: (c, o) => { pressCamera(c, o.hr[0] + 10 * o.s, o.hr[1], o.s * 1.1, 0, 1); A.track(c, 'camera', o.hr, 'held'); } }] }); },
   "9|He won't say.": x => { const { ctx, t } = x, up = ease(u01(t, 0, .25));   // СРЕДНИЙ Тан: палец к губам (smug)
     // ревью 1: кадр шире (надписи экрана на тех же местах, что в #293), кисть у подбородка, палец вертикально к губам
-    const v = V(x, { cx: 1010, cy: 395, k: 2.05 }, .1, .2);
+    // ревью 2 Н2: «MOST ADVANCED» срезалось левой кромкой -> кадр левее; палец — светлый (как кисть, с контуром), вертикально поперёк губ
+    const v = V(x, { cx: 962, cy: 395, k: 2.05 }, .1, .2);
     stage(x, PRS.L, v, { back: c => pressScreen(c, v, (q, w, h) => firstCustomer(q, w, h, 1)),
-      cast: [tanPress({ keys: [[0, 'smug']], look: [.1, 0], mouth: 'o', L: { k: 1, to: [930, PSY - 10] }, R: { k: up, to: [962, PSY - 128] },
-        after: (c, o) => { if (up > .7) { c.save(); c.strokeStyle = INK; c.lineCap = 'round'; c.lineWidth = 11 * o.s; c.beginPath(); c.moveTo(o.hr[0], o.hr[1] - 6 * o.s); c.lineTo(o.hr[0] + 1 * o.s, o.hr[1] - 62 * o.s * clamp((up - .7) / .3)); c.stroke(); c.restore(); } } })] }); },
+      cast: [tanPress({ keys: [[0, 'smug']], look: [.1, 0], mouth: 'o', L: { k: 1, to: [930, PSY - 10] }, R: { k: up, to: [955, PSY - 128] },
+        after: (c, o) => { if (up > .7) { const L = 58 * o.s * clamp((up - .7) / .3), fw = 13 * o.s; c.save(); c.lineJoin = 'round'; c.fillStyle = '#f7f4ef'; c.strokeStyle = INK; c.lineWidth = Math.max(1.5, 2.6 * o.s);
+          c.beginPath(); c.roundRect(o.hr[0] - fw / 2, o.hr[1] - 8 * o.s - L, fw, L + 8 * o.s, fw / 2); c.fill(); c.stroke(); c.restore(); } } })] }); },
   '9|The stock jumps sixteen percent in a day.': x => { const { ctx, t } = x, tj = W_(x, 'jumps', EV(x, 0, .32)), g = ease(u01(t, tj, .3)), jp = Math.max(0, Math.sin(Math.PI * clamp((t - tj - .05) / .45)));   // ОБЩИЙ трейдеры: на «jumps» табло зеленеет «INTC +16%», трейдер подпрыгивает (surprised)
     const v = V(x, { cx: 985, cy: 450, k: 1.12 }, .25, .12), f2 = TRD.fsAt(905);   // ревью 1: наезд слабее — табло не срезается
     stage(x, TRD.L, v, { back: c => { const a = S(v, [640, 52]), b = S(v, [1560, 150]); c.save(); c.fillStyle = g > 0 ? `rgba(10,40,20,${(.9 * g).toFixed(2)})` : 'rgba(0,0,0,0)'; rr(c, a[0], a[1], b[0] - a[0], b[1] - a[1], 12); c.fill();

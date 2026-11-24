@@ -179,7 +179,7 @@ export function beacon(c, P, r, t, ph = 0, rgb = '255,150,40') { const a = (t * 
 
 // ---------- луч прожектора: всё вокруг темнеет, конус сверху на P (экран), r — радиус пятна; k 0..1 ----------
 export function beam(c, P, r, k = 1, o = {}) { if (k <= 0) return; const dark = (o.dark ?? .78) * k;
-  c.save(); const g = c.createRadialGradient(P[0], P[1], r * .45, P[0], P[1], r * 1.6); g.addColorStop(0, 'rgba(4,3,8,0)'); g.addColorStop(1, `rgba(4,3,8,${dark.toFixed(3)})`); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.save(); const g = c.createRadialGradient(P[0], P[1], r * .45, P[0], P[1], r * 1.6); g.addColorStop(0, 'rgba(4,3,8,0)'); g.addColorStop(1, `rgba(4,3,8,${dark.toFixed(3)})`); c.fillStyle = g; c.fillRect(-FM, -FM, W + 2 * FM, H + 2 * FM);
   c.globalCompositeOperation = 'screen'; const top = o.top ?? -40, tw = r * .22; const lg = c.createLinearGradient(0, top, 0, P[1]); lg.addColorStop(0, `rgba(255,226,170,${(.24 * k).toFixed(3)})`); lg.addColorStop(1, `rgba(255,226,170,${(.08 * k).toFixed(3)})`);
   c.fillStyle = lg; c.beginPath(); c.moveTo(P[0] - tw, top); c.lineTo(P[0] + tw, top); c.lineTo(P[0] + r, P[1]); c.lineTo(P[0] - r, P[1]); c.closePath(); c.fill();
   c.translate(P[0], P[1]); c.scale(1, .32); const pg = c.createRadialGradient(0, 0, 0, 0, 0, r); pg.addColorStop(0, `rgba(255,226,170,${(.32 * k).toFixed(3)})`); pg.addColorStop(1, 'rgba(255,226,170,0)'); c.fillStyle = pg; c.fillRect(-r, -r, r * 2, r * 2);
@@ -206,8 +206,8 @@ export function doorLight(c, v, k, o = {}) { if (k <= 0) return; const P = q => 
   glowSpot(c, a[0], (a[1] + b[1]) / 2, 520 * v.k, '118,220,60', .45 * k); c.restore(); }
 
 // ---------- сепия-флэшбэк: виньетка, зерно ----------
-export function sepiaOver(c, t) { c.save(); c.globalCompositeOperation = 'multiply'; c.fillStyle = 'rgba(214,170,110,.42)'; c.fillRect(0, 0, W, H); c.restore();
-  c.save(); const g = c.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, H * .95); g.addColorStop(0, 'rgba(30,18,8,0)'); g.addColorStop(1, 'rgba(30,18,8,.6)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+export function sepiaOver(c, t) { c.save(); c.globalCompositeOperation = 'multiply'; c.fillStyle = 'rgba(214,170,110,.42)'; c.fillRect(-FM, -FM, W + 2 * FM, H + 2 * FM); c.restore();
+  c.save(); const g = c.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, H * .95); g.addColorStop(0, 'rgba(30,18,8,0)'); g.addColorStop(1, 'rgba(30,18,8,.6)'); c.fillStyle = g; c.fillRect(-FM, -FM, W + 2 * FM, H + 2 * FM);
   c.fillStyle = 'rgba(255,240,210,.06)'; for (let i = 0; i < 60; i++) { const r = Math.sin(i * 91.1 + Math.floor(t * 12) * 7.7) * 43758.5; const u = r - Math.floor(r), q = (r * 7) - Math.floor(r * 7); c.fillRect(u * W, q * H, 2, 2); } c.restore(); }
 
 // ---------- экран видеосвязи (рисунок в координатах экрана w×h): окна с людьми ----------
@@ -275,11 +275,13 @@ export const markerGrip = (col = '#1c2a6a', fwd = 30, back = 46) => x => { x.lin
 //   (и open: у движка это рот-«D», с грустными бровями читается как смех) -> o / frown / flat
 export const glumMouth = (sp, T, rest = 'frown', seed = 3) => { const m = mouthOf(sp, T, rest, seed); return m === rest ? m : ({ smile: 'frown', smileS: 'flat', open: 'o' })[m] || m; };
 
+// ревью 2 Н1: заливки на весь кадр — с запасом FM за край (тряска на ударе и удар камеры ядра сдвигают кадр, по кромке открывалась полоса плейта)
+export const FM = 160;
 // СТОЛЕШНИЦА ВИДОМ СВЕРХУ (#305, #307, #309: лист/папка лежат на столе, а не стоят в воздухе): дерево на весь кадр, волокна, свет сверху
-export function tableTop(c, o = {}) { const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, o.c0 || '#5a3a22'); g.addColorStop(1, o.c1 || '#2e1c10'); c.save(); c.fillStyle = g; c.fillRect(0, 0, W, H);
-  c.strokeStyle = 'rgba(20,10,4,.28)'; c.lineWidth = 3; for (let i = 0; i < 26; i++) { const y = i * 46 + 10 * Math.sin(i * 1.7); c.beginPath(); c.moveTo(0, y); for (let x = 0; x <= W; x += 120) c.lineTo(x, y + 9 * Math.sin(x * .004 + i)); c.stroke(); }
-  c.strokeStyle = 'rgba(255,220,170,.06)'; c.lineWidth = 8; for (let i = 0; i < 12; i++) { const y = i * 97 + 30; c.beginPath(); c.moveTo(0, y); c.lineTo(W, y + 14 * Math.sin(i)); c.stroke(); }
-  const r = c.createRadialGradient(W / 2, H * .55, H * .2, W / 2, H * .55, H * .95); r.addColorStop(0, 'rgba(255,220,160,.12)'); r.addColorStop(1, 'rgba(0,0,0,.55)'); c.fillStyle = r; c.fillRect(0, 0, W, H); c.restore(); }
+export function tableTop(c, o = {}) { const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, o.c0 || '#5a3a22'); g.addColorStop(1, o.c1 || '#2e1c10'); c.save(); c.fillStyle = g; c.fillRect(-FM, -FM, W + 2 * FM, H + 2 * FM);
+  c.strokeStyle = 'rgba(20,10,4,.28)'; c.lineWidth = 3; for (let i = -3; i < 29; i++) { const y = i * 46 + 10 * Math.sin(i * 1.7); c.beginPath(); c.moveTo(-FM, y); for (let x = -FM; x <= W + FM; x += 120) c.lineTo(x, y + 9 * Math.sin(x * .004 + i)); c.stroke(); }
+  c.strokeStyle = 'rgba(255,220,170,.06)'; c.lineWidth = 8; for (let i = 0; i < 12; i++) { const y = i * 97 + 30; c.beginPath(); c.moveTo(-FM, y); c.lineTo(W + FM, y + 14 * Math.sin(i)); c.stroke(); }
+  const r = c.createRadialGradient(W / 2, H * .55, H * .2, W / 2, H * .55, H * .95); r.addColorStop(0, 'rgba(255,220,160,.12)'); r.addColorStop(1, 'rgba(0,0,0,.55)'); c.fillStyle = r; c.fillRect(-FM, -FM, W + 2 * FM, H + 2 * FM); c.restore(); }
 
 // ЖЕСТ «ПОКАЗЫВАЕТ НА …» стоящего (ревью 1: #251, #270, #275): точка кисти на вытянутой руке в сторону цели P (плейт) — не дальше руки (QA «не дотягивается»)
 //   A0 — ступни, f — масштаб, sh — плечо относительно ступней (ед.), len — длина руки (ед., < 228)

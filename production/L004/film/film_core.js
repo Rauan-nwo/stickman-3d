@@ -34,7 +34,17 @@ const G = window;
 
 // FIX_3_core (S10): окна T-split ядра — рисунок с первого кадра, слово окна на своём слове (animatic/core.js paneArt).
 //   at — своё время слова (иначе — из conf.js SPLITS), cross — № окна, на слове которого крест. Планы, которые глава рисует сама (#176, #212, #223), — не здесь.
-const SPLIT_ART = {};   // L004: окна T-split по номерам планов — заполнить после раскадровки (в L003 здесь были планы #60, #66, #94, #148, #178)
+// L004 (ревью 2 #300): шесть сплитов гл. 7–10 были одинаковыми листами со словом — у каждого окна свой значок (core.js paneIcon), тон бумаги и наклон.
+//   Ключ — 'глава|начало текста' (как в shots/chNN.js: номера планов меняются при перенумерации шотлиста).
+const SPLIT_ART_K = {
+  '7|Projects in Germany and Poland frozen.': [{ art: 'icon', icon: 'flagDE', rot: -.025 }, { art: 'icon', icon: 'flagPL', rot: .02 }],
+  "8|Programs that don't just chat, they do tasks.": [{ art: 'icon', icon: 'chat', paper: '#dfe6ea', rot: .02 }, { art: 'icon', icon: 'tasks', paper: '#e6ecd8', rot: -.02 }],
+  '8|Apple and Intel?': [{ art: 'icon', icon: 'apple', paper: '#f0e8dc', rot: -.03 }, { art: 'icon', icon: 'chip', paper: '#dde4ee', rot: .025 }],
+  '10|Intel had the money, the engineers, and every': [{ art: 'icon', icon: 'money', rot: -.03 }, { art: 'icon', icon: 'gears', paper: '#e2e4e6' }, { art: 'icon', icon: 'door', paper: '#f2e8cc', rot: .03 }],
+  '10|Saying no to the iPhone cost nothing in 2006.': [{ art: 'icon', icon: 'iphone', paper: '#e4e8ee', rot: .02 }, { art: 'icon', icon: 'coin0', rot: -.02 }],
+  '10|Saying no to Nvidia saved twenty billion in 2005.': [{ art: 'icon', icon: 'nvchip', paper: '#e2ead6', rot: -.02 }, { art: 'icon', icon: 'coins', paper: '#f0e6c8', rot: .025 }],
+};
+const SPLIT_ART = byText(SPLIT_ART_K, timing.shots);   // L004: окна T-split (в L003 здесь были планы #60, #66, #94, #148, #178)
 export function filmDef(ST) {   // ST = { SHOTS, OVER, SKIP_PROPS, FLASH, HEROES, LAMP } — таблицы постановки (shots/merge.js)
   return {
   fps: FPS, size: [W, H],

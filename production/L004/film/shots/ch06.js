@@ -18,7 +18,7 @@ import { gelsinger, intelEng, intelRep, customer, congress, trader, trader2, eng
 import { engineer2 } from '../chars_A.js';
 import { W_, EV, hash01 } from './common.js';
 import { talkK } from '../words.js';
-import { V, stage, S, txt, INK, clamp, lerp, E, W, H, glowSpot, A, u01, dim, sign, label, ticker, mugProp, cpu, onAir, folderFlat, folderProp, hangTag, crown, box, fgPoly, clap, tweezers, flashAt } from './lib46.js';
+import { V, stage, S, txt, INK, clamp, lerp, E, W, H, glowSpot, A, u01, ease, dim, sign, label, ticker, mugProp, cpu, onAir, folderFlat, folderProp, hangTag, crown, box, fgPoly, clap, tweezers, flashAt } from './lib46.js';
 
 const C = { G: gelsinger(), IE: intelEng(), IR: intelRep(), CU: customer(), E1: engineer(), E2: engineer2(), SC: staffC(), T1: trader(), T2: trader2(), K0: congress(0), K1: congress(1), K2: congress(2),
   SA: staffA(), SB: staffB(), AC: accountant(), SF: staffer() };
@@ -55,7 +55,7 @@ const TOP = [1000, 548], TR = 175;
 function pitchTable(c, v) { const P = S(v, TOP), r = TR * v.k, k = v.k; c.save(); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 4;
   c.fillStyle = '#2a2a30'; c.fillRect(P[0] - 9 * k, P[1], 18 * k, 330 * k); c.strokeRect(P[0] - 9 * k, P[1], 18 * k, 330 * k); c.beginPath(); c.ellipse(P[0], P[1] + 330 * k, 80 * k, 16 * k, 0, 0, 7); c.fill(); c.stroke();
   c.fillStyle = '#e8e2d6'; c.beginPath(); c.ellipse(P[0], P[1], r, r * .2, 0, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#bfb8aa'; c.beginPath(); c.ellipse(P[0], P[1] + 6 * k, r, r * .2, 0, 0, Math.PI); c.fill(); c.stroke(); c.restore(); }
-const CU_AT = [770, 905], IR_AT = [1235, 905];
+const CU_AT = [770, 905], IR_AT = [1235, 905], HUG_Y = 385;   // ревью 2 Н12: высота папки «прижимает к себе» (ед. от ступней)
 // папка на столике: x — плейт (по столешнице)
 const folderOn = (c, v, X) => folderFlat(c, S(v, [X, TOP[1] - 4]), 130 * v.k, 'SECRET|DESIGN', { sy: .32, ly: 1.9 });   // ревью 1 #202: надпись ×1.5
 
@@ -77,12 +77,16 @@ export const SHOTS = {
       A.insertArm(c, { C: C.G, sh: [1400, -30], hand: hp, k: 4.5, side: 1, grip: 'fist', held: (q, Pp, s, info) => tweezers(q, [Pp[0] - 6, Pp[1] + 22], 230, info.a + Math.PI, .03) });
       A.track(c, 'chip486', P, hold ? 'held' : 'lying'); } }] }); },
   '6|Engineers loved him.': x => { const { ctx, t } = x, tl = W_(x, 'loved', EV(x, 0, .28));   // ОБЩИЙ цех: инженеры поднимают кружки (happy)
-    const v = V(x, { cx: 960, cy: 560, k: 1.25 }, .25), list = [[C.IE, [560, 905], 1], [C.E1, [850, 880], 1], [C.E2, [1100, 885], -1], [C.SC, [1380, 905], -1]];
+    const v = V(x, { cx: 960, cy: 545, k: 1.25 }, .25), list = [[C.IE, [555, 905], 1], [C.E1, [815, 885], -1], [C.E2, [1105, 885], 1], [C.SC, [1365, 905], -1]];   // ревью 2: две пары лицом друг к другу
     // ревью 1: кружки ×1.8; поднимает рука той стороны, куда герой смотрит (не через грудь), кружка над плечом — тост; искра на «loved»
-    stage(x, FAB.L, v, { cast: list.map(([Cc, at, f], i) => { const fs = FAB.fsAt(at[1]), up = E.outBack(u01(t, tl - .1 + i * .05, .3)), sd = f > 0 ? 'R' : 'L';
-      return { C: Cc, at, fs, view: 'threeQuarter', facing: f, keys: [[0, 'smile'], [tl, 'happy']], sp: '', look: [f * .3, -.3], [sd]: { k: 1, to: [at[0] + f * lerp(110, 165, up) * fs, lerp(at[1] - 430 * fs, at[1] - 735 * fs, up)] },
+    // ревью 2: кружка была у виска («говорит по телефону») -> две пары лицом друг к другу чокаются: кружки идут вперёд к соседу и сходятся
+    //   посередине между ними на высоте груди (ниже подбородков, в просвете между головами), на «loved» — «клинк» (искра в точке встречи), потом чуть расходятся
+    const clink = ease(u01(t, tl - .14, .2)) * (1 - .3 * ease(u01(t, tl + .22, .3)));
+    stage(x, FAB.L, v, { cast: list.map(([Cc, at, f], i) => { const fs = FAB.fsAt(at[1]), up = E.outBack(u01(t, Math.max(.02, tl - .3) + (i % 2) * .04, .24)), sd = f > 0 ? 'R' : 'L', pr = list[i ^ 1][1], mx = (at[0] + pr[0]) / 2;
+      const hi = [lerp(at[0] + f * 150 * fs, mx - f * 16 * fs, clink), at[1] - lerp(500, 545, clink) * fs];
+      return { C: Cc, at, fs, view: 'threeQuarter', facing: f, keys: [[0, 'smile'], [tl, 'happy']], sp: '', look: [f * .6, -.1], [sd]: { k: 1, to: [lerp(at[0] + f * 110 * fs, hi[0], up), lerp(at[1] - 430 * fs, hi[1], up)] },
         ['held' + sd]: A.held(mugProp('INTEL'), { abs: -Math.PI / 2, id: 'mug' + i, scale: 1.8 }) }; }),
-      over: (c, r) => { if (t >= tl && t < tl + .12) (r || []).forEach((o, i) => { const h = list[i][2] > 0 ? o.hr : o.hl; if (h) flashAt(c, [h[0], h[1] - 70 * o.s], 70, 1 - (t - tl) / .12); }); } }); },
+      over: (c, r) => { if (t >= tl && t < tl + .16) (r || []).forEach((o, i) => { const h = list[i][2] > 0 ? o.hr : o.hl; if (h) flashAt(c, [h[0], h[1] - 70 * o.s], 100, 1 - (t - tl) / .16); }); } }); },
   '6|A month later, he goes on camera': x => { const { ctx, t } = x, tc = W_(x, 'camera', EV(x, 1, 1.18)), on = t >= tc ? 1 : 0;   // ОБЩИЙ студия (панорама влево): Гелсингер встаёт на метку, камера и свет; на «camera» загорается «ON AIR» и красный огонёк камеры
     const v = V(x, { cx: 900, cy: 470, k: 1.25 }, .45), at = [740, 712], fs = IDM.fsAt(712);
     stage(x, IDM.L, v, { back: c => { onAir(c, S(v, [960, 160]), 230 * v.k, on); if (on) { const P = S(v, [118, 430]); glowSpot(c, P[0], P[1], 60, '255,40,30', .9); c.save(); c.fillStyle = '#ff2a1a'; c.beginPath(); c.arc(P[0], P[1], 9, 0, 7); c.fill(); c.restore(); } },
@@ -145,8 +149,9 @@ export const SHOTS = {
   '6|And customers were nervous.': x => { const { ctx, t } = x;   // СРЕДНИЙ клиентка у столика прижимает папку к груди (worried)
     const v = V(x, { cx: 820, cy: 520, k: 1.8 }, .15), at = CU_AT, fs = BRD.fsAt(at[1]), sq = .5 + .5 * Math.sin(t * 5);
     stage(x, BRD.L, v, { items: [{ y: 880, draw: c => pitchTable(c, v) }],
-      cast: [{ C: C.CU, at, fs, view: 'threeQuarter', facing: 1, keys: [[0, 'worried']], look: [.4, .2 + .05 * sq], sp: '', L: { k: 1, to: chest(at, fs, -95 + 3 * sq) }, heldL: A.held(folderSide('SECRET DESIGN', 1), { abs: -Math.PI / 2, id: 'folder' }),
-        R: { k: 1, to: [at[0] + (-95 + 3 * sq + FW - 20) * fs * Math.cos(-.1), at[1] - 520 * fs + (FW - 20) * fs * Math.sin(-.1)] } }] }); },
+      // ревью 2 Н12: «штанга» (кисти на уровне плеч, локти в стороны) -> папка ниже, у груди-живота: кисти на боковых кромках папки, руки почти прямые, локти вниз
+      cast: [{ C: C.CU, at, fs, view: 'threeQuarter', facing: 1, keys: [[0, 'worried']], look: [.4, .2 + .05 * sq], sp: '', L: { k: 1, to: [at[0] + (-84 + 3 * sq) * fs, at[1] - HUG_Y * fs] }, heldL: A.held(folderSide('SECRET DESIGN', 1), { abs: -Math.PI / 2, id: 'folder' }),
+        R: { k: 1, to: [at[0] + (-84 + 3 * sq + FW - 20) * fs * Math.cos(-.1), at[1] - HUG_Y * fs + (FW - 20) * fs * Math.sin(-.1)] } }] }); },
   '6|Would you hand your secret designs to the company …': x => { const { ctx, t } = x, th = W_(x, 'hand', EV(x, 0, .26)), tc = W_(x, 'competes', EV(x, 1, 2.32));   // ВСТАВКА столик: на «hand» рука клиентки кладёт папку «SECRET DESIGN»; на «competes» с другой стороны тянется рука с бейджем «INTEL»
     const v = V(x, { cx: 1000, cy: 560, k: 2.6 }, .12), F = S(v, [960, TOP[1] - 4]), down = t >= th + .1;
     const cuH = A.hand(t, [[0, [F[0] - 60, F[1] - 220]], [th + .1, [F[0] - 40, F[1] - 10]], [th + .4, [F[0] - 40, F[1] - 10]], [th + .9, [380, F[1] + 420]]]).to;
@@ -167,9 +172,10 @@ export const SHOTS = {
   '6|CUSTOMER: …and also sell a chip against it?': x => { const { ctx, t } = x, tp = .95;   // КРУПНО клиентка щурится и забирает папку к груди (annoyed)
     const v = V(x, { cx: 860, cy: 470, k: 2.3 }, .12), at = CU_AT, fs = BRD.fsAt(at[1]), got = t >= tp;
     // ревью 1: подозрение без улыбки (annoyed, без прищура-«лукавства»); папку забирает и прижимает к груди двумя руками
-    const cR = [at[0] + 85 * fs, at[1] - 520 * fs], hk = A.hand(t, [[0, null], [tp, [915 - 30 + 70, TOP[1] - 8]], [tp + .5, cR]]), dxL = (FW - 20) * fs;
+    const cR = [at[0] + 76 * fs, at[1] - HUG_Y * fs], hk = A.hand(t, [[0, null], [tp, [915 - 30 + 70, TOP[1] - 8]], [tp + .5, cR]]), dxL = (FW - 20) * fs;
     stage(x, BRD.L, v, { items: [{ y: 880, draw: c => { pitchTable(c, v); if (!got) folderOn(c, v, 915); } }],
-      cast: [{ C: C.CU, at, fs, view: 'threeQuarter', facing: 1, keys: [[0, 'surprised'], [.4, 'annoyed']], look: [.5, 0], mouth: t > .4 ? (k => k >= 1 ? 'open' : k > 0 ? 'flat' : undefined)(talkK('CUSTOMER')) : undefined, R: hk, heldR: got ? A.held(folderSide('SECRET DESIGN', -1), { abs: -Math.PI / 2, id: 'folder' }) : null,
+      // ревью 2: на «chip» рот «D» с прищуром читался ухмылкой -> подозрение: annoyed (веки), рот без улыбки: в речи «o»/flat, в паузе frown
+      cast: [{ C: C.CU, at, fs, view: 'threeQuarter', facing: 1, keys: [[0, 'surprised'], [.4, 'annoyed']], look: [.5, 0], mouth: t > .4 ? (k => k >= 1 ? 'o' : k > 0 ? 'flat' : 'frown')(talkK('CUSTOMER')) : undefined, R: hk, heldR: got ? A.held(folderSide('SECRET DESIGN', -1), { abs: -Math.PI / 2, id: 'folder' }) : null,
         L: A.hand(t, [[0, null], [tp + .35, null], [tp + .6, [cR[0] - dxL, cR[1]]]]) }] });
     A.track(ctx, 'folder', S(v, [915, TOP[1]]), got ? 'gone' : 'lying'); },
   '6|INTEL: …Yes.': x => { const { ctx, t } = x;   // СРЕДНИЙ продавец Intel: улыбка застывает, рука медленно опускается (worried); папки на столике уже нет

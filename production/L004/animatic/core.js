@@ -417,8 +417,9 @@ export function animatic(stage, opt, HK = {}) {
   // Лист и рисунок — с первого кадра; слово окна — крупно сверху, впечатывается на своём слове (p.at). Без HK.splitArt шаблон прежний.
   function paneArt(ctx, p, panes, cx, pw, t) {
     const a = p.art, w = Math.min(pw * .8, 820), h = H * .74, y = H * .12, ink = '#231a14', u = t - p.at, on = u >= 0;
-    ctx.save(); ctx.fillStyle = 'rgba(2,3,8,.5)'; ctx.fillRect(cx - w / 2 + 14, y + 18, w, h);
-    ctx.fillStyle = '#ece2c6'; ctx.fillRect(cx - w / 2, y, w, h); ctx.strokeStyle = '#0b0910'; ctx.lineWidth = 5; ctx.strokeRect(cx - w / 2, y, w, h);
+    ctx.save(); if (a.rot) { ctx.translate(cx, y + h / 2); ctx.rotate(a.rot); ctx.translate(-cx, -(y + h / 2)); }   // ревью 2 #300: у листов окон свой наклон и тон бумаги
+    ctx.fillStyle = 'rgba(2,3,8,.5)'; ctx.fillRect(cx - w / 2 + 14, y + 18, w, h);
+    ctx.fillStyle = a.paper || '#ece2c6'; ctx.fillRect(cx - w / 2, y, w, h); ctx.strokeStyle = '#0b0910'; ctx.lineWidth = 5; ctx.strokeRect(cx - w / 2, y, w, h);
     ctx.beginPath(); ctx.rect(cx - w / 2, y, w, h); ctx.clip();
     const ay = y + h * .6, S = Math.min(w, h) * .62;
     ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.strokeStyle = ink; ctx.lineWidth = 6;
@@ -474,11 +475,73 @@ export function animatic(stage, opt, HK = {}) {
       for (let k = 0; k < 16; k++) { const q = k / 16 * 6.283; ctx.beginPath(); ctx.moveTo(cx, ay); ctx.lineTo(cx + Math.cos(q) * R, ay + Math.sin(q) * R); ctx.stroke(); ctx.fillStyle = '#56627a'; ctx.beginPath(); ctx.arc(cx + Math.cos(q) * R, ay + Math.sin(q) * R, 12, 0, 6.283); ctx.fill(); }
       ctx.fillStyle = '#121014'; ctx.strokeStyle = '#d4a548'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(cx, ay, R * .36, 0, 6.283); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#f1e6cc'; ctx.font = "800 40px Bahnschrift, 'Segoe UI', sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('JENSEN', cx, ay + 2, R * .66);
-    }
+    } else if (a.art === 'icon') paneIcon(ctx, a, cx, ay, S, u, on, ink);   // ревью 2 #300: значок окна (флаг, чат, список, яблоко, чип, мешок, шестерни, дверь, телефон, монета, монеты)
     if (word && a.art !== 'folder' && a.art !== 'tower') {   // слово окна сверху, впечатывается на своём слове
-      const k = clamp(u / .2), sc = lerp(1.35, 1, outCubic(k)), long = p.full.length > 14, fs = long ? 60 : 92; ctx.save(); ctx.globalAlpha = k; ctx.translate(cx, y + (long ? 110 : 92)); ctx.scale(sc, sc);
+      ctx.font = "800 92px Bahnschrift, 'Segoe UI', sans-serif";   // ревью 2 Н10: не влезает в лист на 92 px — две строки по 60 px (было: сжатие по ширине)
+      const k = clamp(u / .2), sc = lerp(1.35, 1, outCubic(k)), long = p.full.length > 14 || (a.art === 'icon' && ctx.measureText(p.full).width > w - 70), fs = long ? 60 : 92; ctx.save(); ctx.globalAlpha = k; ctx.translate(cx, y + (long ? 110 : 92)); ctx.scale(sc, sc);
       ctx.fillStyle = a.col || ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `800 ${fs}px Bahnschrift, 'Segoe UI', sans-serif`;
       const ws = long ? wrapT(ctx, p.full, w - 60) : [p.full]; ws.forEach((ln, j) => ctx.fillText(ln, 0, (j - (ws.length - 1) / 2) * fs * 1.1, w - 50)); ctx.restore(); }
+    ctx.restore();
+  }
+  // ревью 2 #300 (финал): значки окон сплитов гл. 7–10 — у каждого сплита свой рисунок под словом окна. a.icon — вид, S — размер, u — время от слова окна
+  function paneIcon(ctx, a, cx, ay, S, u, on, ink) {
+    const rr = (x, y, w, h, r, f) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); if (f) { ctx.fillStyle = f; ctx.fill(); } ctx.stroke(); };
+    const pop = on ? outBack(clamp(u / .35)) : 0;   // «оживление» значка на слове окна
+    ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.strokeStyle = ink; ctx.lineWidth = 6;
+    const ic = a.icon;
+    if (ic === 'flagDE' || ic === 'flagPL') {
+      const fw = S * 1.15, fh = S * .7, x0 = cx - fw / 2 + 20, y0 = ay - fh / 2 - 20, wv = q => Math.sin(q * 6 + u * 4) * 8 * (on ? 1 : .4);
+      ctx.fillStyle = '#5a4a3a'; ctx.fillRect(x0 - 26, y0 - 20, 14, fh + 170); ctx.strokeRect(x0 - 26, y0 - 20, 14, fh + 170);
+      const cols = ic === 'flagDE' ? ['#1c1a1a', '#d0262a', '#f0c030'] : ['#f6f4ee', '#d0262a'], n = cols.length;
+      const band = (ya, yb) => { ctx.beginPath(); ctx.moveTo(x0, ya + wv(0)); for (let k = 1; k <= 10; k++) ctx.lineTo(x0 + fw * k / 10, ya + wv(k / 10)); for (let k = 10; k >= 0; k--) ctx.lineTo(x0 + fw * k / 10, yb + wv(k / 10)); ctx.closePath(); };
+      cols.forEach((c, i) => { band(y0 + fh * i / n, y0 + fh * (i + 1) / n); ctx.fillStyle = c; ctx.fill(); });
+      band(y0, y0 + fh); ctx.stroke();
+    } else if (ic === 'chat') {
+      const b = (x, y, w, h, f, tail) => { rr(x, y, w, h, 26, f); ctx.beginPath(); ctx.moveTo(x + w * (tail > 0 ? .2 : .8), y + h - 3); ctx.lineTo(x + w * (tail > 0 ? .12 : .88), y + h + 40); ctx.lineTo(x + w * (tail > 0 ? .36 : .64), y + h - 3); ctx.fillStyle = f; ctx.fill(); ctx.stroke(); };
+      b(cx - S * .62, ay - S * .5, S * .9, S * .4, '#f6f1e4', 1); b(cx - S * .25, ay + S * .05, S * .85, S * .36, '#9ecbff', -1);
+      ctx.fillStyle = ink; for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.arc(cx - S * .3 + k * S * .14, ay - S * .3, 11, 0, 6.283); ctx.fill(); }
+      for (let k = 0; k < 2; k++) ctx.fillRect(cx - S * .12, ay + S * .14 + k * S * .12, S * (k ? .4 : .6), 12);
+    } else if (ic === 'tasks') {
+      const bw = S * .95, bh = S * 1.1, x0 = cx - bw / 2, y0 = ay - bh / 2 + 10; rr(x0, y0, bw, bh, 14, '#c99a4e'); rr(x0 + 22, y0 + 34, bw - 44, bh - 56, 6, '#f6f1e4'); rr(cx - 60, y0 - 16, 120, 44, 10, '#8a8e96');
+      for (let k = 0; k < 3; k++) { const yy = y0 + 80 + k * (bh - 130) / 3, done = on && u > .15 + k * .2; rr(x0 + 50, yy, 46, 46, 6, '#fff');
+        if (done) { ctx.save(); ctx.strokeStyle = '#2f8a3c'; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(x0 + 56, yy + 22); ctx.lineTo(x0 + 72, yy + 40); ctx.lineTo(x0 + 104, yy - 6); ctx.stroke(); ctx.restore(); }
+        ctx.fillStyle = 'rgba(35,26,20,.55)'; ctx.fillRect(x0 + 120, yy + 16, bw * (k === 1 ? .38 : .5), 14); }
+    } else if (ic === 'apple') {
+      const R = S * .42; ctx.fillStyle = '#d0362a'; ctx.beginPath(); ctx.moveTo(cx, ay - R * .7); ctx.bezierCurveTo(cx + R * 1.3, ay - R * 1.25, cx + R * 1.35, ay + R * .9, cx + R * .3, ay + R * 1.05); ctx.quadraticCurveTo(cx, ay + R * .9, cx - R * .3, ay + R * 1.05);
+      ctx.bezierCurveTo(cx - R * 1.35, ay + R * .9, cx - R * 1.3, ay - R * 1.25, cx, ay - R * .7); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.ellipse(cx - R * .5, ay - R * .25, R * .14, R * .3, -.4, 0, 6.283); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(cx, ay - R * .7); ctx.quadraticCurveTo(cx - 6, ay - R * 1.1, cx + 14, ay - R * 1.3); ctx.stroke();
+      ctx.fillStyle = '#4a9a3a'; ctx.beginPath(); ctx.ellipse(cx + R * .32, ay - R * 1.08, R * .3, R * .13, -.5, 0, 6.283); ctx.fill(); ctx.stroke();
+    } else if (ic === 'chip' || ic === 'nvchip') {
+      const cw = S * .8, x0 = cx - cw / 2, y0 = ay - cw / 2, body = ic === 'nvchip' ? '#2f5a20' : '#1e3c6a', core = ic === 'nvchip' ? '#76b900' : '#5aa8f0';
+      ctx.fillStyle = '#c9a24a'; for (let k = 0; k < 5; k++) { const q = x0 + cw * (.16 + k * .17), qy = y0 + cw * (.16 + k * .17); for (const [px, py, qw, qh] of [[q - 8, y0 - 30, 16, 30], [q - 8, y0 + cw, 16, 30], [x0 - 30, qy - 8, 30, 16], [x0 + cw, qy - 8, 30, 16]]) { ctx.fillRect(px, py, qw, qh); ctx.strokeRect(px, py, qw, qh); } }
+      rr(x0, y0, cw, cw, 10, body); ctx.save(); ctx.globalAlpha = .55 + .45 * pop; rr(x0 + cw * .22, y0 + cw * .22, cw * .56, cw * .56, 6, core); ctx.restore();
+    } else if (ic === 'money') {
+      const R = S * .46; ctx.fillStyle = '#b8955a'; ctx.beginPath(); ctx.moveTo(cx - R * .3, ay - R * .75); ctx.quadraticCurveTo(cx - R * 1.2, ay - R * .1, cx - R * .9, ay + R * .8); ctx.quadraticCurveTo(cx, ay + R * 1.05, cx + R * .9, ay + R * .8); ctx.quadraticCurveTo(cx + R * 1.2, ay - R * .1, cx + R * .3, ay - R * .75); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx - R * .42, ay - R * .78); ctx.lineTo(cx + R * .42, ay - R * .78); ctx.lineTo(cx + R * .2, ay - R * 1.05); ctx.lineTo(cx - R * .2, ay - R * 1.05); ctx.closePath(); ctx.fillStyle = '#b8955a'; ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#2f6a3c'; ctx.font = `900 ${Math.round(R * .95)}px Bahnschrift, 'Segoe UI', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('$', cx, ay + R * .2);
+    } else if (ic === 'gears') {
+      const gear = (x, y, r, n, rot, f) => { ctx.beginPath(); for (let k = 0; k < n * 2; k++) { const q = rot + k * Math.PI / n, r2 = k % 2 ? r : r * 1.22; ctx.lineTo(x + Math.cos(q - .12) * r2, y + Math.sin(q - .12) * r2); ctx.lineTo(x + Math.cos(q + .12) * r2, y + Math.sin(q + .12) * r2); } ctx.closePath(); ctx.fillStyle = f; ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#ece2c6'; ctx.beginPath(); ctx.arc(x, y, r * .35, 0, 6.283); ctx.fill(); ctx.stroke(); };
+      const sp = on ? u * 2.2 : 0; gear(cx - S * .2, ay - S * .08, S * .3, 8, sp, '#56627a'); gear(cx + S * .27, ay + S * .3, S * .2, 6, -sp * 1.5 + .3, '#8a7a5a');
+    } else if (ic === 'door') {
+      const dw = S * .62, dh = S * 1.05, x0 = cx - dw / 2, y0 = ay - dh / 2, op = .25 + .45 * pop;
+      ctx.save(); ctx.globalAlpha = .45 * pop; ctx.fillStyle = '#ffe9a8'; ctx.beginPath(); ctx.moveTo(x0, y0 + dh); ctx.lineTo(x0 + dw, y0 + dh); ctx.lineTo(x0 + dw + S * .4, y0 + dh + 90); ctx.lineTo(x0 - S * .3, y0 + dh + 90); ctx.closePath(); ctx.fill(); ctx.restore();
+      ctx.fillStyle = '#ffe9a8'; ctx.fillRect(x0, y0, dw, dh); ctx.strokeRect(x0, y0, dw, dh);
+      ctx.fillStyle = '#7a4e2c'; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + dw * (1 - op), y0 + 30); ctx.lineTo(x0 + dw * (1 - op), y0 + dh - 30); ctx.lineTo(x0, y0 + dh); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#d4a548'; ctx.beginPath(); ctx.arc(x0 + dw * (1 - op) - 22, ay, 9, 0, 6.283); ctx.fill();
+    } else if (ic === 'iphone') {
+      const pw = S * .5, ph = S * .98, x0 = cx - pw / 2, y0 = ay - ph / 2; rr(x0, y0, pw, ph, 30, '#16161c'); ctx.fillStyle = '#2a5aa8'; ctx.fillRect(x0 + 16, y0 + 50, pw - 32, ph - 110);
+      const cs = ['#5dd05a', '#f0c040', '#e05a4a', '#4aa8f0', '#c87af0', '#f08a3a'], g = (pw - 60) / 3;
+      for (let k = 0; k < 9; k++) { ctx.fillStyle = cs[k % 6]; ctx.beginPath(); ctx.roundRect(x0 + 30 + (k % 3) * g + 4, y0 + 70 + Math.floor(k / 3) * (g + 8), g - 12, g - 12, 8); ctx.fill(); }
+      ctx.strokeStyle = '#8a8a96'; ctx.beginPath(); ctx.arc(cx, y0 + ph - 30, 14, 0, 6.283); ctx.stroke();
+    } else if (ic === 'coin0') {
+      const R = S * .42; ctx.fillStyle = '#a8a29a'; ctx.beginPath(); ctx.ellipse(cx, ay + 18, R, R, 0, 0, 6.283); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#d8d2c6'; ctx.beginPath(); ctx.ellipse(cx, ay, R, R, 0, 0, 6.283); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, ay, R * .8, 0, 6.283); ctx.stroke(); ctx.fillStyle = '#6a645c'; ctx.font = `900 ${Math.round(R * 1.1)}px Bahnschrift, 'Segoe UI', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('0', cx, ay + 6);
+    } else if (ic === 'coins') {
+      const R = S * .2; for (const [dx, nn] of [[-1.25, 3], [0, 6], [1.25, 4]]) for (let k = 0; k < Math.round(nn * (on ? .4 + .6 * clamp(pop) : .4)); k++) { const x = cx + dx * R * 1.15, y = ay + S * .42 - k * R * .42;
+        ctx.fillStyle = '#c99a2a'; ctx.beginPath(); ctx.ellipse(x, y + 10, R, R * .4, 0, 0, 6.283); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#f0c850'; ctx.beginPath(); ctx.ellipse(x, y, R, R * .4, 0, 0, 6.283); ctx.fill(); ctx.stroke(); }
+    }
     ctx.restore();
   }
   // финал: рисунок на листе сплита (#199): crane — кран над недостроенной стойкой, rack — стойка с огнями

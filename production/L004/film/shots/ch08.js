@@ -76,13 +76,17 @@ export const SHOTS = {
   '8|AIDE: What changed?': x => { const { ctx, t } = x, A0 = [1180, 960], f = TRD.fsAt(960), sc = t > .15 ? Math.sin((t - .15) * 16) : 0, up = ease(u01(t, 0, .25));   // КРУПНО помощник: чешет затылок (question)
     const v = V(x, { cx: 1175, cy: 600, k: 2.6 }, .1, .4);
     stage(x, TRD.L, v, { blur: 3, cast: [{ C: C.AI, at: A0, fs: f, view: 'threeQuarter', facing: -1, keys: [[0, 'question']], look: [-.4, -.1], R: { k: up, to: [A0[0] + 70 * f + 10 * sc * f, A0[1] - 765 * f] }, tilt: .08 }] }); },
-  '8|INVESTOR: The chart!': x => { const { ctx, t } = x, A0 = [1395, 990], f = TRD.fsAt(990), jab = t > .2 ? Math.max(0, Math.sin((t - .2) * 14)) : 0, up = ease(u01(t, 0, .2));   // ВСТАВКА табло: инвестор тычет в монитор «INTC ▲▲▲» (smile: глаза открыты, смотрит на табло)
-    const v = V(x, { cx: 1440, cy: 610, k: 2 }, .15, .4), MQ = [[1614, 512], [1756, 505], [1756, 598], [1614, 603]];
-    stage(x, TRD.L, v, { back: c => { A.quad(c, v, MQ, 160, 100, (q, w, h) => { q.fillStyle = '#06160c'; q.fillRect(0, 0, w, h); intc(q, 6, h * .38, w - 12, h * .56, 'ралли', clamp(t / .6), { lw: 4, glow: 'rgba(93,255,154,.8)' });
+  '8|INVESTOR: The chart!': x => { const { ctx, t } = x, d = x.d;   // ВСТАВКА табло: палец инвестора тычет в монитор «INTC ▲▲▲»
+    // ревью 2: на среднем плане рука не доставала до табло («взмах») -> крупно монитор, рука инвестора (клетчатый рукав) входит снизу-слева,
+    //   указательный палец два раза тычет в линию графика; в точке касания — кольцо-всплеск. Голос «The chart!» — за кадром
+    const v = V(x, { cx: 1660, cy: 558, k: 3.8 }, .1, .15), MQ = [[1614, 512], [1756, 505], [1756, 598], [1614, 603]], TP = S(v, [1690, 552]);
+    const jab = q => Math.max(0, Math.sin(Math.PI * clamp((t - q) / .22))), taps = [.28, .62], push = Math.max(...taps.map(jab)), come = ease(u01(t, 0, .26));
+    const off = [-150, 95], HP = [lerp(TP[0] - 520, TP[0] + off[0], come) + 40 * push, lerp(H + 260, TP[1] + off[1], come) - 26 * push];   // кисть (палец — к TP)
+    stage(x, TRD.L, v, { blur: 3, back: c => { A.quad(c, v, MQ, 160, 100, (q, w, h) => { q.fillStyle = '#06160c'; q.fillRect(0, 0, w, h); intc(q, 6, h * .38, w - 12, h * .56, 'ралли', clamp(t / .6), { lw: 4, glow: 'rgba(93,255,154,.8)' });
         txt(q, 'INTC ▲▲▲', w / 2, h * .24, h * .28, { col: '#b8ffd0', glow: 'rgba(93,255,154,.8)' }); }, { glow: '93,255,154', glowA: .3 }); },
-      // ревью 1: стоит ближе к табло, рука вытянута к краю монитора (цель — левая кромка табло), тычки к нему; взгляд на табло
-      cast: [{ C: C.INV, at: A0, fs: f, view: 'threeQuarter', facing: 1, keys: [[0, 'smile']], look: [.85, -.55], R: { k: up, to: aim(A0, f, [1620, 560], 205) }, pose: { lean: .05 * jab },
-        after: (c, o) => { if (up > .5) { const a = Math.atan2(S(v, [1620, 560])[1] - o.hr[1], S(v, [1620, 560])[0] - o.hr[0]), L = (26 + 10 * jab) * o.s; c.save(); c.strokeStyle = INK; c.lineCap = 'round'; c.lineWidth = 7 * o.s; c.beginPath(); c.moveTo(o.hr[0], o.hr[1]); c.lineTo(o.hr[0] + Math.cos(a) * L, o.hr[1] + Math.sin(a) * L); c.stroke(); c.restore(); } } }] }); },   // указательный палец к табло
+      over: c => { for (const q of taps) { const u = (t - q - .11) / .4; if (u > 0 && u < 1) { c.save(); c.strokeStyle = `rgba(150,255,190,${(1 - u).toFixed(3)})`; c.lineWidth = 8; c.beginPath(); c.arc(TP[0], TP[1], 20 + 90 * u, 0, 7); c.stroke(); c.restore(); } }
+        const r = A.insertArm(c, { C: C.INV, sh: [HP[0] - 360, HP[1] + 640], hand: HP, k: 4.2, cuff: '#e8e4da', grip: 'pointF', a: Math.atan2(TP[1] - HP[1], TP[0] - HP[0]) });
+        A.track(c, 'finger', r.hand, 'held'); } }); },
 };
 export const OVER = {};
 const ALL = /^(?!lower:)/;
