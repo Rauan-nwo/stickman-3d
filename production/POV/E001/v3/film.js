@@ -293,6 +293,7 @@ function hudAt(t) {
 }
 const inFreezer = t => { const c = F.camAt(t); return c.x > 6.2 && c.x < 10.9 && c.z < -31.6; };
 
+const CLEAN = location.search.includes('clean');
 function frame(f) {
   const t = Math.min(DUR - 1e-3, f / FPS);
   phoneAt(t); eyesAt(t); setAt(t); S.update(t);
@@ -312,7 +313,8 @@ function frame(f) {
   else if (t >= E.syrup + .4 && t < E.load_sled) F.left.reach(.0, -.1, { glove: true });
   else if (t >= E.grab_bags + .5 && t < E.grab_bags + 5.6) F.left.reach(.03 * Math.sin(t * 5), .05, { glove: true });
   else F.left.hide();
-  hudAt(t); F.render(t);
+  if (CLEAN) { F.phone.pose('hidden'); F.left.hide(); F.eyes({}); F.hud(t, { noSubs: true }); } else hudAt(t);   // ?clean=1 — чистый кадр без плашек, телефона и рук (обложки, баннер)
+  F.render(t);
 }
 window.FPS = FPS; window.FRAMES = Math.round(DUR * FPS); window.CUES = CUTS; window.draw = frame;
 window.QA = () => { for (const f of [30, 900, 3000]) frame(f); return runQA({ dur: DUR, cuts: CUTS, camRun: [[E.door_out6, E.slip + 1], [E.h10, E.pulled_in]], obstacles: S.obstacles.filter(o => !o.movable && !/charcoal bag at door|charcoal pan corner|doors \(closed\) L/.test(o.name)), camAt: F.camAt, actors: [RAY, DEE, TOM], texts: FIT_LOG, lieSpots: S.lieSpots.map(q => (q.name === 'sled' ? { ...q, at: sledAt, head: sledHead } : q)) }); };
