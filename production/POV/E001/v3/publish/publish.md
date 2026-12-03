@@ -16,6 +16,8 @@ New survival story every week. Tell us which disaster to lock you in next.
 
 ## Ролик
 - Название: **−148°F: 12 Hours Locked Inside a Supermarket**
+- Для теста YouTube (название + обложка): 1) это название + `thumb/thumb_2_split.jpg`; 2) **It's −148°F Outside. Would You Open the Door?** + `thumb/thumb_3_face.jpg`; 3) **A Stranger Is Freezing at −148°F. Do You Let Him In?** + `thumb/thumb_1_door.jpg`
+- Категория: Film & Animation; не для детей; изменённый контент — нет
 - Описание:
 
 It's −148°F outside. The power is dying. Four strangers, one walk-in freezer, twelve hours until morning. You are the cashier — and every choice is yours.
