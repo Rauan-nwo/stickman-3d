@@ -461,3 +461,6 @@ touched: production/POV/kit/actor.js, production/POV/kit/qa.js, production/POV/k
 
 ## [2026-12-04 18:30] setup | POV: правки после рендера — только кусками (kit/patch.mjs), шаг добавлен в процесс
 touched: wiki/craft/pov-production-workflow.md, production/POV/kit/patch.mjs
+
+## [2026-12-04 19:40] video | POV E001 v3 — звук: метель на улице низкая и тише после удара, короткие звуки (дыхание, шаги) выровнены по громкости, звонок спринклера уходит на фон
+touched: production/POV/E001/v3/sound_v3.py

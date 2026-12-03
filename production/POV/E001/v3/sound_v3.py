@@ -16,7 +16,9 @@ ls = lambda n: LN[f'l{n:03d}']['t']; le = lambda n: LN[f'l{n:03d}']['t'] + LN[f'
 
 def st(x): return np.vstack([x, x]) if x.ndim == 1 else x
 def lufs(x):
-    try: return METER.integrated_loudness(st(x).T.astype(np.float64))
+    x = st(x)
+    if x.shape[1] < SR: x = np.tile(x, (1, int(np.ceil(SR / max(1, x.shape[1]))) + 1))   # короткий звук (< 0.4 с) измеритель не берёт и он шёл без выравнивания, на сырой громкости (ошибка 2026-12-04) — меряем на повторе
+    try: return METER.integrated_loudness(x.T.astype(np.float64))
     except Exception: return -70
 def pan(x, p): x = st(np.asarray(x, np.float32)); return x * np.array([[np.cos((p + 1) * np.pi / 4) * 1.414], [np.sin((p + 1) * np.pi / 4) * 1.414]], np.float32)
 def put(b, x, t0, db=None, lu=None, p=0.0):
@@ -74,12 +76,18 @@ put(amb, fridge * env([(0, 0), (E['title_end'], 0), (E['h0'], 1), (E['lights_hal
 # ветер: за стеклом глухой, на улице — в лицо; растёт всю ночь
 wn = np.cumsum(w) * .01; wn = wn - lp(wn, 3)
 wind_in = lp(bp(wn, 120, 700) * (1 + .6 * np.sin(2 * np.pi * .11 * t) * np.sin(2 * np.pi * .07 * t + 1)), 900)
-wind_out = bp(wn, 200, 2600) * (1 + .7 * np.sin(2 * np.pi * .23 * t)) + hp(w, 3000) * .05
+# метель на улице (правка Рауана 2026-12-04: прежний шум 200–2600 Гц был самым громким местом ролика и резал слух):
+# низкое тело ветра + вой на трёх узких полосах, которые дышат порывами; верхов почти нет (шарф на лице)
+def lfo(f, ph): return .5 + .5 * np.sin(2 * np.pi * f * t + ph)
+gust = np.clip(.35 + .65 * lfo(.13, 0) * lfo(.31, 1.7) + .25 * lfo(.07, 3.1), 0, 1.2)
+wind_out = lp(bp(wn, 60, 420), 500) * (.6 + .6 * gust)
+for f0, lf, ph, g in [(310, .09, 0, .5), (470, .17, 2.1, .38), (690, .12, 4.0, .22)]: wind_out = wind_out + bp(w, f0 * .94, f0 * 1.06, 2) * lfo(lf, ph) ** 2 * gust * g * (np.abs(wn).mean() / .012)
+wind_out = lp(wind_out + hp(w, 5000) * .004 * gust * (np.abs(wn).mean() / .012), 2200)
 grow = env([(0, .7), (E['hook_cut'], .7), (E['title_end'], .06), (E['frost_sound'], .12), (E['h2'], .45), (E['h5'], .7), (E['h9'], 1), (DUR, .8)])
 frz_m = np.array([.28 if inside(x, FRZ) else 1 for x in t[::4800]]).repeat(4800)[:N]
-outm = env([(0, 0), (OUT[0], 0), (OUT[0] + .4, 1), (OUT[1], 1), (OUT[1] + .15, 0), (DUR, 0)]) + .16 * (env([(0, 0), (E['door_rip'], 0), (E['door_rip'] + .3, 1), (E['pulled_in'], .6), (E['door_shut10'] + .2, 0), (DUR, 0)]))
+outm = env([(0, 0), (OUT[0], 0), (OUT[0] + .35, 1), (OUT[0] + 1.6, 1), (OUT[0] + 4.5, .42), (E['drag_back'], .42), (E['drag_back'] + 1.5, .55), (OUT[1], .5), (OUT[1] + .15, 0), (DUR, 0)])   # удар метели на выходе, через 4 с слух привыкает — тише + .16 * (env([(0, 0), (E['door_rip'], 0), (E['door_rip'] + .3, 1), (E['pulled_in'], .6), (E['door_shut10'] + .2, 0), (DUR, 0)]))
 put(amb, wind_in * grow * frz_m * (1 - np.clip(outm, 0, 1)), 0, lu=-37)
-put(amb, wind_out * outm, 0, lu=-21)
+put(amb, wind_out * outm, 0, lu=-27)
 # комната-коробка: очень тихий тон + потрескивание свечей
 candles = env([(0, 1), (E['hook_cut'], 1), (E['hook_cut'] + .05, 0), (E['lighter'] + 1.2, 0), (E['candles'] + 2, 1), (E['door_out6'], 1), (E['door_out6'] + .5, 0), (E['in_box8'], 0), (E['in_box8'] + .5, 1), (E['door_rip'], 1), (E['door_rip'] + .3, .2), (E['pulled_in'], .2), (E['door_shut10'], 1), (DUR, .6)])
 crk = np.zeros(N)
@@ -108,7 +116,7 @@ def breath(d, k=1.0): n = int(d * SR); return (hp(lp(rng.standard_normal(n), 190
 def breaths(a, b, period, lu, d=.42):
     for x in np.arange(a, b, period): put(fx, breath(d * (.9 + .2 * rng.random())), x + rng.random() * .1, lu=lu)
 breaths(0, E['hook_cut'], 1.5, -31); breaths(E['h0'], E['frost_sound'], 3.6, -44); breaths(E['frost_sound'], E['wind'], 3.0, -40)
-breaths(E['wind'], E['door_shut'], .85, -24, .36); breaths(E['door_shut'], E['exhale1'] + 8, 1.0, -25, .5); breaths(E['lights_half'], E['h5'], 2.6, -36); breaths(E['h5'], E['pop'], 3.8, -40)
+breaths(E['wind'], E['door_shut'], .95, -29, .36); breaths(E['door_shut'], E['exhale1'] + 8, 1.0, -25, .5); breaths(E['lights_half'], E['h5'], 2.6, -36); breaths(E['h5'], E['pop'], 3.8, -40)
 breaths(E['pop'], E['h7'], 1.3, -30); breaths(E['h7'], E['knock1'], 3.2, -37); breaths(E['knock1'], E['door_rip'], 2.4, -27, .7); breaths(E['door_rip'], E['h10'], 1.2, -27)
 breaths(E['h10'], E['dark'], .7, -22, .34); breaths(E['dark'], E['pulled_in'], .9, -26, .4); breaths(E['pulled_in'], E['blink_morning'], 1.2, -28); breaths(E['blink_morning'], E['phone_dark'], 3.6, -40)
 def step(kind='tile'):
@@ -119,7 +127,7 @@ def step(kind='tile'):
 def steps(a, b, period=.56, kind='tile', lu=-36):
     for k, x in enumerate(np.arange(a, b, period)): put(fx, step(kind), x, lu=lu, p=(-.12 if k % 2 else .12))
 steps(E['go_window'], E['go_window'] + 5.0); steps(E['to_door'], E['to_door'] + 1.1); steps(E['door_open'] + .4, E['run_out'] + .1, .5)
-steps(E['run_out'], E['run_out'] + 3.0, .34, 'snow', -24); steps(E['drag_back'], E['drag_back'] + 3.2, .5, 'snow', -25); steps(E['drag_back'] + 3.2, E['drag_back'] + 4.5, .5)
+steps(E['run_out'], E['run_out'] + 3.0, .34, 'snow', -28); steps(E['drag_back'], E['drag_back'] + 3.2, .5, 'snow', -29); steps(E['drag_back'] + 3.2, E['drag_back'] + 4.5, .5)
 steps(E['walk_freezer'], E['walk_freezer'] + 2.9); steps(E['h4'], E['walk_water'] + 3.4, .62); steps(E['push_cart'], E['push_cart'] + 3.0, .6)
 steps(E['door_out6'], E['see_sprinkler'] + 2.2, .36, 'tile', -30); steps(E['see_sprinkler'] + 2.2, E['slip'], .32, 'tile', -28); steps(E['choice2_out'], E['take_bag'] + 2.2)
 steps(E['step_out'], E['cross_ice'], .45, 'tile', -30); steps(E['cross_ice'], E['slip2'], .5, 'ice', -27); steps(E['slip2'] + 1.2, E['to_aisle9'] + 3.6, .46, 'ice', -27); steps(E['dark'] + 2, E['see_candle'] + 3.6, .82, 'ice', -30)
@@ -166,10 +174,11 @@ for t0 in [E['lighter'] + 1.2, E['lighter'] + 2.1, E['lighter'] + 3.0]: put(fx, 
 b1 = burst(.8, 40, 900, .16) * 3; b2 = np.pad(burst(.25, 1500, 7000, .05), (0, len(b1) - int(.25 * SR)))
 put(fx, lp(b1 + b2, 1400), E['pop'], db=-1)
 al = (np.sign(np.sin(2 * np.pi * 24 * t)) > 0) * (np.sin(2 * np.pi * 2350 * t) * .6 + np.sin(2 * np.pi * 2900 * t) * .4)                # пожарный звонок
-alg = env([(0, 0), (E['alarm'], 0), (E['alarm'] + .1, 1), (E['exhale6'], 1), (E['exhale6'] + .15, 0), (DUR, 0)]) * np.array([.25 if inside(x, FRZ) else 1 for x in t[::4800]]).repeat(4800)[:N]
-put(amb, lp(al, 5000) * alg, 0, lu=-24)
+alg = env([(0, 0), (E['alarm'], 0), (E['alarm'] + .1, 1), (E['alarm'] + 2.5, 1), (E['alarm'] + 5, .35), (E['exhale6'], .3),   # звонок бьёт 2.5 с и уходит на фон — иначе 20 с резкого звона
+             (E['exhale6'] + .15, 0), (DUR, 0)]) * np.array([.25 if inside(x, FRZ) else 1 for x in t[::4800]]).repeat(4800)[:N]
+put(amb, lp(al, 3600) * alg, 0, lu=-27)
 hiss = hp(w, 1500) * env([(0, 0), (E['pop'], 0), (E['pop'] + .3, 1), (E['thermo_36'], .7), (E['h7'], 0), (DUR, 0)]) * np.array([.2 if inside(x, FRZ) else .5 if x < E['see_sprinkler'] else 1 for x in t[::4800]]).repeat(4800)[:N]
-put(amb, hiss, 0, lu=-27)
+put(amb, lp(hiss, 5500), 0, lu=-31)
 n = int(.8 * SR); put(fx, hp(rng.standard_normal(n), 1800) * np.linspace(1, 0, n) ** 2 + burst(.8, 80, 400, .1) * 2, E['slip'] + .1, db=-13)   # скольжение, удар о стеллаж
 for k in range(6): put(fx, burst(.15, 400, 3000, .04), E['slip'] + .5 + k * .12 + rng.random() * .05, db=-22, p=.4)                    # банки сыплются
 for k in range(2): put(fx, lp(tone(1700 + 300 * k, .35), 3000) * .3 + burst(.35, 900, 2500, .1), E['valve'] + .4 + k * .7, db=-27)      # вентиль
@@ -205,9 +214,9 @@ put(mus, music(theme(E['hook_cut'] + .3) + theme(E['end_cards'] + .6, 36), wet=.
 put(mus, music([(E['frost_look'], 'piano', 74, 3, 30), (E['app'], 'piano', 73, 3, 30), (E['alert'] + 9, 'piano', 69, 4, 28), (E['starter2'], 'cellos', 50, 5, 34), (E['tom_falls'], 'cellos', 48, 6, 38)], wet=.5), 0, db=-20)
 # пробежка: пульс (литавры тихо) + тремоло, обрыв на двери
 pu = [(x, 'timp', 38, .35, 50 + i) for i, x in enumerate(np.arange(E['door_open'], E['door_shut'], 60 / 96))]
-put(mus, music(pu, wet=.2), 0, db=-15)
+put(mus, music(pu, wet=.2), 0, db=-19)
 tr = music([(E['wind'], 'ctrem', 50, E['door_shut'] - E['wind'], 46), (E['at_tom'], 'trem', 74, E['door_shut'] - E['at_tom'], 40)], wet=.3) * env([(0, 0), (E['wind'], 0), (E['door_shut'] - .3, 1), (E['door_shut'] + 1.3, 0), (DUR, 0)])[None]
-put(mus, tr, 0, db=-19)
+put(mus, tr, 0, db=-22)
 # вода: пульс возвращается, ступень вверх
 pu2 = [(x, 'pizz', 38 + (2 if x > E['load_water'] else 0), .3, 46) for x in np.arange(E['h4'] + 1, E['push_cart'] + 3, 60 / 84)]
 put(mus, music(pu2, wet=.25), 0, db=-22)
@@ -250,3 +259,6 @@ for nm, a, b in [('хук', 0, E['hook_cut']), ('смена', E['h0'], E['h1']),
                  ('долина', E['h5'], E['pop']), ('спринклер', E['pop'], E['pop'] + 2), ('пропан', E['h7'], E['choice2_in']), ('ожидание', E['h8'], E['knock1']), ('ПОЧТИ ТИШИНА', E['silence'] + .8, E['silence'] + 5.4),
                  ('дверь', E['door_rip'], E['door_rip'] + 2), ('кульминация', E['h10'], E['phone_off']), ('темнота', E['dark'] + 2, E['see_candle']), ('утро', E['grey_light'], E['tom_sits']), ('финал', E['end_cards'], DUR)]:
     print(f'  {nm:16s}{rms(a, b):6.1f} dB')
+
+for nm, bb in [('amb', amb), ('fx', fx), ('mus', mus), ('vox', vox)]:
+    a, b = int(190 * SR), int(195 * SR); print('  3:10, слой', nm, round(20 * np.log10(np.sqrt((bb[:, a:b] ** 2).mean()) + 1e-9) + g, 1), 'dB')
