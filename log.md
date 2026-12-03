@@ -455,3 +455,6 @@ touched: raw/research/2026-12-04-pov-idea-research-brainstorm.md, raw/research/2
 
 ## [2026-12-04 17:40] video | POV E001 v3 «−148°F: 12 Hours Locked Inside a Supermarket» — первая полная сборка 12:02 (kit: pov.js, PovActor; QA чисто; звук −14 LUFS)
 touched: production/POV/E001/v3/, production/POV/kit/, production/POV/E001/set_store.js, engine/src/chars/presetsPOV.js
+
+## [2026-12-04 19:10] video | POV E001 v3 — правки по замечаниям: как лежат и сидят герои (кровать, санки, пол, ящик), мерцание руки у телефона; новые проверки в kit
+touched: production/POV/kit/actor.js, production/POV/kit/qa.js, production/POV/kit/pov.js, production/POV/E001/set_store.js, production/POV/E001/v3/film.js, engine/src/chars/presetsPOV.js, wiki/craft/pov-production-workflow.md

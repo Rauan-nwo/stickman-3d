@@ -8,7 +8,9 @@
 //     { t0: 0,  t1: 4,  stand: [x, z], look: 'camera' },
 //     { t0: 4,  t1: 9,  walk: [[x, z], [x, z], ...] },          // по ломаной с постоянной скоростью, шаг без скольжения
 //     { t0: 9,  t1: 20, sit: [x, z], seatY: .5, look: [x, z] }, // сидит на высоте сиденья
-//     { t0: 20, t1: 30, lie: [x, z] | t => [x, z], head: рад, awake: false },   // лежит (под одеялом, на санках); hidden: true — героя нет
+//     { t0: 20, t1: 30, lie: [x, z] | t => [x, z], head: рад | t => рад, len: 1.8, awake: false },   // лежит: lie — ЦЕНТР опоры (лежак, санки), len — её длина,
+//                              head — куда головой (0 = к −z); макушка ставится у края опоры. Опоры сверяет qa.js (lieSpots). hidden: true — героя нет
+//     сидит с seatY < .35 (пол, лежак) — поза «на полу» сама; ящик (front: м) — герой у переднего края, ноги перед ящиком
 //   ]);
 //   ray.say(words)            // [{ start, end }] — интервалы речи героя: рот двигается только на своих словах
 //   ray.emote([[t, { eyes, brows, mouth }], ...])   ray.arms([[t0, t1, { L: [x,y]|'rest', R: ... , prop }], ...])
@@ -47,6 +49,7 @@ export class PovActor {
     this.shadow = new THREE.Mesh(new THREE.CircleGeometry(.32, 24), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .28, depthWrite: false }));
     this.shadow.rotation.x = -Math.PI / 2; scene.add(this.shadow);
     this.lastView = null; this.viewT = -9;
+    this.figTop = -this.S.pins.head[1] + this.S.head.ry + 24;                          // рост рисунка, ед. (макушка с причёской)
   }
   glow(k) { this.mesh.material.emissiveIntensity = k; return this; }
   track(segs) { this.segs = segs.map(s => (s.walk ? { ...s, len: polyLen(s.walk) } : s)); return this; }
@@ -59,19 +62,23 @@ export class PovActor {
     const s = this.seg(t); if (!s) return { x: 0, z: 0, hidden: true };
     if (s.hidden) return { x: 0, z: 0, hidden: true, seg: s };
     if (s.walk) { const k = clamp((t - s.t0) / Math.max(.01, s.t1 - s.t0)), p = polyAt(s.walk, s.len * k); return { ...p, moving: k > 0 && k < 1, dist: s.len * k, speed: s.len / Math.max(.01, s.t1 - s.t0), seg: s }; }
-    if (s.lie) { const at = typeof s.lie === 'function' ? s.lie(t) : s.lie; return { x: at[0], z: at[1], moving: false, speed: 0, seg: s, lying: true, sitting: true }; }   // lie: [x, z] или t => [x, z] (едет на санках)
-    const at = s.stand || s.sit; return { x: at[0], z: at[1], moving: false, speed: 0, seg: s, sitting: !!s.sit };
+    if (s.lie) { const at = typeof s.lie === 'function' ? s.lie(t) : s.lie; return { x: at[0], z: at[1], moving: false, speed: 0, seg: s, lying: true, sitting: true, head: typeof s.head === 'function' ? s.head(t) : (s.head ?? 0), figLen: this.figTop * this.S.unit, len: s.len ?? 1.8 }; }   // lie: [x, z] или t => [x, z] (едет на санках)
+    const at = s.stand || s.sit; return { x: at[0], z: at[1], moving: false, speed: 0, seg: s, sitting: !!s.sit, floor: !!s.sit && (s.seatY ?? .5) < .35 };
   }
   update(t, cam) {
     const p = this.pos(t), S = this.S, u = S.unit, s = p.seg;
     this.mesh.visible = this.shadow.visible = !p.hidden; if (p.hidden) return;
-    if (p.lying) {   // лежит: плоскость почти на полу, головой по s.head (рад, 0 = к −z); глаза закрыты, пока s.awake не true
-      this.mesh.rotation.set(-Math.PI / 2 + .1, s.head ?? 0, 0, 'YXZ'); this.mesh.position.set(p.x, (s.y ?? .14), p.z); this.shadow.visible = false;
+    if (p.lying) {   // лежит лицом вверх на опоре длиной len с центром в p: макушка у края опоры со стороны head, ноги к другому краю; глаза закрыты, пока s.awake не true
+      const off = p.len / 2 - .03 - (this.figTop - (FEET_Y - CH / 2)) * u;             // от центра опоры до центра плоскости вдоль «к голове»
+      this.mesh.rotation.set(-Math.PI / 2 + .05, p.head, 0, 'YXZ'); this.mesh.position.set(p.x - Math.sin(p.head) * off, (typeof s.y === 'function' ? s.y(t) : (s.y ?? .12)), p.z - Math.cos(p.head) * off); this.shadow.visible = false;
       const pose = { ...gait(this.char, 'stand', 0, { view: 'front', facing: 1 }), eyes: s.awake ? 'rest' : 'closed', mouth: 'flat', ...(s.pose || {}) };
       for (const [te, v] of this.emo) if (t >= te) Object.assign(pose, v);
+      if (!s.awake) pose.eyes = 'closed';                                              // спит/без сознания — глаза закрыты, что бы ни стояло в эмоциях
       const x = this.ctx; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, CW, CH); x.translate(CW / 2, FEET_Y); this.char.draw(x, pose); this.tex.needsUpdate = true; this.state = { view: 'lie' }; return; }
-    const y0 = s.sit ? (s.seatY ?? .5) + S.pins.seat[1] * u : 0;                     // сидя: точка сиденья рига на высоте ящика
-    this.mesh.position.set(p.x, (FEET_Y - CH / 2) * u + y0, p.z); this.mesh.rotation.set(0, Math.atan2(cam.position.x - p.x, cam.position.z - p.z), 0);
+    const floorSit = p.floor && S.stances.floorR;                                    // сиденье ниже .35 м — поза «на полу» (ноги не уходят под пол)
+    const y0 = s.sit ? (floorSit ? (s.seatY ?? .5) + S.pins.seat[1] * u : Math.max(0, (s.seatY ?? .5) + S.pins.seat[1] * u)) : 0;   // сидя: точка сиденья рига на высоте ящика; ступни не ниже пола
+    const fr = s.sit && s.front ? s.front / (Math.hypot(cam.position.x - p.x, cam.position.z - p.z) || 1) : 0;   // у переднего края ящика: ноги перед ящиком, а не внутри
+    this.mesh.position.set(p.x + (cam.position.x - p.x) * fr, (FEET_Y - CH / 2) * u + y0, p.z + (cam.position.z - p.z) * fr); this.mesh.rotation.set(0, Math.atan2(cam.position.x - p.x, cam.position.z - p.z), 0);
     this.shadow.position.set(p.x, .012, p.z);
     // куда смотрит герой: при ходьбе — по курсу; стоя/сидя — look: 'camera' | [x, z] | undefined (как пришёл)
     const toCam = new THREE.Vector3(cam.position.x - p.x, 0, cam.position.z - p.z).normalize(), right = new THREE.Vector3(1, 0, 0).applyQuaternion(cam.quaternion).setY(0).normalize();
@@ -86,7 +93,8 @@ export class PovActor {
     if (p.moving) { const st = stepPose(this.char, 0, { view, facing, stride: s.stride ?? 210 }), cyc = st.adv * u;   // длина цикла шага в метрах
       const sp = stepPose(this.char, p.dist / cyc, { view, facing, stride: s.stride ?? 210 }), g = gait(this.char, 'walk', p.dist / cyc, { view, facing });
       pose = { view, facing, ...sp.pose, arms: g.arms }; }
-    else if (s.sit) { const f = facing || 1; pose = { view: view === 'front' || view === 'back' ? 'threeQuarter' : view, facing: f, stance: f > 0 ? 'sitR' : 'sitL', arms: [{ to: [-70 * f, S.rig.hipY - 20] }, { to: [130 * f, S.rig.hipY - 14] }] }; }
+    else if (s.sit) { const f = facing || 1, hy = S.rig.hipY, hx = (floorSit ? [40 * f, 168 * f] : [-70 * f, 130 * f]).sort((a, b) => a - b);   // кисти: левому плечу — левая цель (иначе руки крест-накрест)
+      pose = { view: view === 'front' || view === 'back' ? 'threeQuarter' : view, facing: f, stance: (floorSit ? 'floor' : 'sit') + (f > 0 ? 'R' : 'L'), arms: floorSit ? [{ to: [hx[0], hy - 60] }, { to: [hx[1], hy - 66] }] : [{ to: [hx[0], hy - 20] }, { to: [hx[1], hy - 14] }] }; }
     else pose = { ...gait(this.char, 'stand', t * .25 + this.seed, { view, facing }), sq: turnSq };
     // руки/предмет по ключам (обе руки всегда остаются; null запрещён)
     for (const [a, b, o] of this.armKeys) if (t >= a && t < b) { const k = ease((t - a) / .35) * (1 - ease((t - (b - .3)) / .3)), base = pose.arms || [{}, {}];

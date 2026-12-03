@@ -27,7 +27,7 @@ RAY.say(wordsOf('RAY')); DEE.say(wordsOf('DEE')); TOM.say(wordsOf('TOM'));
 const FZ = { seat: [9.4, -35.3], rory: [9.75, -32.75], door: [7.3, -32.4], bed1: [7.38, -33.5], bed3: [8.48, -33.5], handle: [7.7, -31.84] };
 const HOOK0 = 0, HOOK1 = E.hook_cut;
 RAY.track([
-  { t0: 0, t1: HOOK1, sit: FZ.seat, seatY: .5, look: [7.9, -32.6] },
+  { t0: 0, t1: HOOK1, sit: FZ.seat, seatY: .5, front: .36, look: [7.9, -32.6] },
   { t0: HOOK1, t1: E.h0 - 2, hidden: true, cut: true },
   { t0: E.h0 - 2, t1: E.h0 + 3.5, walk: [[-3.6, -8.5], [-3.6, -5.0], [-4.25, -4.3], [-4.25, -2.0], [-1.4, -1.7]], cut: true },
   { t0: E.h0 + 3.5, t1: E.frost_sound, stand: [-1.4, -1.7], look: 'camera' },
@@ -45,20 +45,20 @@ RAY.track([
   { t0: E.chain_boxes, t1: E.chain_boxes + .1, hidden: true },
   { t0: E.chain_boxes + .1, t1: E.h4, stand: [9.4, -29.6], look: 'camera', cut: true },
   { t0: E.h4, t1: E.h5, stand: [1.9, -12.6], look: 'camera', cut: true },
-  { t0: E.h5, t1: E.pop + .6, sit: FZ.seat, seatY: .5, look: FZ.rory, cut: true },
+  { t0: E.h5, t1: E.pop + .6, sit: FZ.seat, seatY: .5, front: .36, look: FZ.rory, cut: true },
   { t0: E.pop + .6, t1: E.slip, walk: [[8.2, -32.9], [7.3, -32.3], [7.3, -31.0], [6.0, -27.0], [6.0, -23.0], [3.0, -20.6], [1.9, -19.6], [1.9, -10.2]], cut: true, run: true },
   { t0: E.slip, t1: E.h7, stand: [1.9, -10.2], look: [0, -2] },
   { t0: E.h7, t1: E.choice2_out, stand: [5.4, -27.2], look: 'camera', cut: true },
-  { t0: E.choice2_out, t1: E.knock1, sit: FZ.seat, seatY: .5, look: FZ.rory, cut: true },
-  { t0: E.knock1, t1: E.choice3_out, sit: FZ.seat, seatY: .5, look: [7.9, -32.6] },
-  { t0: E.choice3_out, t1: E.pulled_in, sit: FZ.seat, seatY: .5, look: [7.3, -31.6] },
-  { t0: E.pulled_in, t1: E.ray_opens, sit: FZ.seat, seatY: .5, look: FZ.rory },
+  { t0: E.choice2_out, t1: E.knock1, sit: FZ.seat, seatY: .5, front: .36, look: FZ.rory, cut: true },
+  { t0: E.knock1, t1: E.choice3_out, sit: FZ.seat, seatY: .5, front: .36, look: [7.9, -32.6] },
+  { t0: E.choice3_out, t1: E.pulled_in, sit: FZ.seat, seatY: .5, front: .36, look: [7.3, -31.6] },
+  { t0: E.pulled_in, t1: E.ray_opens, sit: FZ.seat, seatY: .5, front: .36, look: FZ.rory },
   { t0: E.ray_opens, t1: E.ray_opens + 1.6, walk: [[9.1, -34.4], [8.9, -33.0], [7.85, -32.3]], cut: true, close: true },
   { t0: E.ray_opens + 1.6, t1: E.tom_sits, stand: [7.85, -32.3], look: 'camera' },
-  { t0: E.tom_sits, t1: DUR, sit: FZ.seat, seatY: .5, look: FZ.rory, cut: true },
+  { t0: E.tom_sits, t1: DUR, sit: FZ.seat, seatY: .5, front: .36, look: FZ.rory, cut: true },
 ]);
 DEE.track([
-  { t0: 0, t1: HOOK1, lie: FZ.bed3, head: Math.PI },
+  { t0: 0, t1: HOOK1, lie: FZ.bed3, head: 0, len: 1.8 },
   { t0: HOOK1, t1: E.h0 - 3, hidden: true, cut: true },
   { t0: E.h0 - 3, t1: E.h0, walk: [[-.5, -5.5], [-.5, -2.0], [1.75, -2.05]], cut: true },
   { t0: E.h0, t1: E.go_window, stand: [1.75, -2.05], look: 'camera' },
@@ -77,14 +77,17 @@ DEE.track([
   { t0: E.choice2_out, t1: E.dee_leaves, sit: [8.48, -34.4], seatY: .12, look: FZ.rory, cut: true },
   { t0: E.dee_leaves, t1: E.dee_leaves + 2.2, walk: [[8.48, -34.3], [8.2, -33.0], [7.3, -32.2]], cut: true },
   { t0: E.dee_leaves + 2.2, t1: E.blink3, hidden: true },
-  { t0: E.blink3, t1: E.dee_coughs + 1.4, lie: FZ.bed3, head: Math.PI, cut: true },
-  { t0: E.dee_coughs + 1.4, t1: E.choice3_out, lie: FZ.bed3, head: Math.PI, awake: true },
+  { t0: E.blink3, t1: E.dee_coughs + 1.4, lie: FZ.bed3, head: 0, len: 1.8, cut: true },
+  { t0: E.dee_coughs + 1.4, t1: E.choice3_out, lie: FZ.bed3, head: 0, len: 1.8, awake: true },
   { t0: E.choice3_out, t1: E.pulled_in, sit: [8.48, -34.4], seatY: .12, look: [7.3, -31.6], cut: true },
   { t0: E.pulled_in, t1: E.pulled_in + .01, hidden: true },
   { t0: E.pulled_in + .01, t1: E.blink_morning, sit: [8.48, -34.4], seatY: .12, look: FZ.rory, cut: true },
   { t0: E.blink_morning, t1: DUR, sit: [8.48, -34.4], seatY: .12, look: FZ.rory, cut: true },
 ]);
 const sledAt = t => { const k = sp(t, E.drag_back + .9, E.drag_back + 5.3), P = [[-1.5, 6.3], [-.4, 2.6], [-.35, -.9]], n = P.length - 1, u = Math.min(n - 1e-4, k * n), i = Math.floor(u), f = u - i; return [P[i][0] + (P[i + 1][0] - P[i][0]) * f, P[i][1] + (P[i + 1][1] - P[i][1]) * f]; };
+// санки едут носом вперёд по пути; Том лежит вдоль них головой к носу
+const sledDir = t => { const a0 = E.drag_back + .9, b0 = E.drag_back + 5.3, tt = Math.max(a0 + .3, Math.min(b0 - .3, t)), a = sledAt(tt - .3), b = sledAt(tt + .3); return [b[0] - a[0], b[1] - a[1]]; };
+const sledHead = t => { const d = sledDir(t); return Math.atan2(-d[0], -d[1]); };
 TOM.track([
   { t0: 0, t1: HOOK1, sit: [7.38, -33.5], seatY: .12, look: FZ.handle },
   { t0: HOOK1, t1: E.tom_enters, hidden: true, cut: true },
@@ -96,10 +99,9 @@ TOM.track([
   { t0: E.tom_out, t1: E.tom_handle, walk: [[-5.15, 7.4], [-5.2, 4.55], [-1.5, 4.55]], cut: true },
   { t0: E.tom_handle, t1: E.tom_runs, stand: [-1.5, 4.55], look: [-1.9, 6] },
   { t0: E.tom_runs, t1: E.tom_falls, walk: [[-1.5, 4.55], [-1.2, 5.3], [-1.5, 6.3]], stride: 250, run: true },
-  { t0: E.tom_falls, t1: E.glove + 2.6, sit: [-1.5, 6.3], seatY: .05, look: [-.3, 0] },
-  { t0: E.glove + 2.6, t1: E.drag_back + 5.3, lie: sledAt, head: 0, y: .22 },
-  { t0: E.drag_back + 5.3, t1: E.tom_in, lie: [-.35, -.9], head: 0, y: .22 },
-  { t0: E.tom_in, t1: E.knock1, lie: FZ.bed1, head: Math.PI, cut: true },
+  { t0: E.tom_falls, t1: E.to_door + .5, sit: [-1.5, 6.3], seatY: .08, look: [-.3, 0] },                                             // сел в снег («Why is he just sitting down?»)
+  { t0: E.to_door + .5, t1: E.tom_in, lie: sledAt, head: sledHead, len: 1.7, y: t => .07 + .1 * sp(t, E.syrup - .3, E.syrup + .2) },   // повалился (вне кадра); Рори приподнимает его, санки заходят под него
+  { t0: E.tom_in, t1: E.knock1, lie: FZ.bed1, head: 0, len: 1.8, cut: true },
   { t0: E.knock1, t1: E.tom_sits, sit: [7.38, -33.5], seatY: .12, look: FZ.handle, cut: true },
   { t0: E.tom_sits, t1: DUR, sit: [7.38, -33.4], seatY: .12, look: FZ.rory, cut: true },
 ]);
@@ -252,7 +254,8 @@ function setAt(t) {
   S.setCharcoalBagAtDoor(!hook && t >= E.take_bag + 2 && t < E.blink3); S.setCharcoalPan(hook ? .9 : t >= E.blink3 && t < E.door_rip + .6 ? .9 : 0);
   S.setFreezerDoor(hook ? 0 : t < E.chain_boxes ? 0 : t < E.shelter0 + 1 ? 1 : t >= E.h4 && t < E.h4 + 2 ? 1 : t >= E.door_out6 && t < E.door_out6 + 3 ? 1 : (t >= E.take_bag + 1 && t < E.in_box8) ? 1 : (t >= E.dee_leaves + 1.2 && t < E.dee_leaves + 2.6) ? 1 : (t >= E.door_rip && t < E.pulled_in + 1.4) ? 1 : (t >= E.ray_opens + 1.2 ? .35 : 0));
   // движимое: санки, тележка Ди, тележка с водой
-  const sl = t < E.h2 ? [8.4, -24.8] : t < E.glove + 2.6 ? (t < E.run_out + 2.8 ? [cam.position.x + .5, cam.position.z + .9] : [-1.5, 6.9]) : t < E.tom_in ? sledAt(t) : [9.9, -30.8]; S.sled.position.set(sl[0], 0, sl[1]); S.sled.rotation.y = t >= E.h2 && t < E.tom_in ? Math.PI / 2 : 0;
+  const sl = t < E.h2 ? [8.4, -24.8] : t < E.glove + 2.6 ? (k => [cam.position.x + .5 + (-1.5 - cam.position.x - .5) * k, cam.position.z + .9 + (6.3 - cam.position.z - .9) * k])(sp(t, E.syrup, E.load_sled)) : t < E.tom_in ? sledAt(t) : [9.9, -30.8]; S.sled.position.set(sl[0], 0, sl[1]); { const d = sledDir(t); S.sled.rotation.y = t >= E.syrup && t < E.tom_in ? Math.PI / 2 + (Math.atan2(d[0], d[1]) - Math.PI / 2) * sp(t, E.syrup, E.load_sled) : t >= E.h2 && t < E.tom_in ? Math.PI / 2 : 0; }
+  S.setBedBodies([...(TOM.pos(t).lying && t >= E.tom_in ? [0] : []), ...(DEE.pos(t).lying ? [2] : [])]);
   const dl = DEE.pos(t); S.dolly.position.set(t < E.go_window ? (t < E.h0 ? dl.x + .0 : 2.5) : 11.4, 0, t < E.go_window ? (t < E.h0 ? dl.z + .9 : -2.2) : -25); S.dolly.visible = !hook;
   const cz = t >= E.h4 && t < E.h5; S.cart.position.set(cz ? cam.position.x + .0 : 10.3, 0, cz ? cam.position.z - .95 : -25); S.cart.rotation.y = 0;
   // монитор охраны: мы со стороны
@@ -312,5 +315,5 @@ function frame(f) {
   hudAt(t); F.render(t);
 }
 window.FPS = FPS; window.FRAMES = Math.round(DUR * FPS); window.CUES = CUTS; window.draw = frame;
-window.QA = () => { for (const f of [30, 900, 3000]) frame(f); return runQA({ dur: DUR, cuts: CUTS, camRun: [[E.door_out6, E.slip + 1], [E.h10, E.pulled_in]], obstacles: S.obstacles.filter(o => !o.movable && !/charcoal bag at door|charcoal pan corner|doors \(closed\) L/.test(o.name)), camAt: F.camAt, actors: [RAY, DEE, TOM], texts: FIT_LOG }); };
+window.QA = () => { for (const f of [30, 900, 3000]) frame(f); return runQA({ dur: DUR, cuts: CUTS, camRun: [[E.door_out6, E.slip + 1], [E.h10, E.pulled_in]], obstacles: S.obstacles.filter(o => !o.movable && !/charcoal bag at door|charcoal pan corner|doors \(closed\) L/.test(o.name)), camAt: F.camAt, actors: [RAY, DEE, TOM], texts: FIT_LOG, lieSpots: S.lieSpots.map(q => (q.name === 'sled' ? { ...q, at: sledAt, head: sledHead } : q)) }); };
 if (!location.search.includes('render')) frame(Number(new URLSearchParams(location.search).get('f') || 600));

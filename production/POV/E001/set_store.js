@@ -485,8 +485,8 @@ export function buildStore(scene, renderer) {
   // подвижные предметы (Group, начало координат — на полу в центре предмета; «перёд» = локальная ось +z)
   // санки-волокуша: пластиковое корыто с верёвкой
   const sled = new THREE.Group(); sled.position.set(8.4, 0, -24.8); sled.rotation.y = Math.PI / 2; add(sled);
-  { const c = '#d9772f'; box(.52, .05, 1.3, c, 0, .03, 0, sled); for (const sx of [-1, 1]) box(.04, .13, 1.3, c, sx * .26, .1, 0, sled); box(.56, .13, .04, c, 0, .1, -.65, sled);
-    const nose = box(.56, .04, .3, c, 0, .13, .76, sled); nose.rotation.x = -.6; for (const sx of [-1, 1]) { const r = box(.02, .02, .62, '#3a3328', sx * .12, .1, 1.12, sled, false); r.rotation.y = -sx * .38; } box(.2, .03, .03, '#3a3328', 0, .1, 1.41, sled, false); }
+  { const c = '#d9772f'; box(.56, .05, 1.7, c, 0, .03, 0, sled); for (const sx of [-1, 1]) box(.04, .13, 1.7, c, sx * .3, .1, 0, sled); box(.64, .13, .04, c, 0, .1, -.85, sled);   // длина 1.7 м — человек помещается лёжа
+    const nose = box(.64, .04, .3, c, 0, .13, .96, sled); nose.rotation.x = -.6; for (const sx of [-1, 1]) { const r = box(.02, .02, .62, '#3a3328', sx * .12, .1, 1.32, sled, false); r.rotation.y = -sx * .38; } box(.2, .03, .03, '#3a3328', 0, .1, 1.61, sled, false); }
   OB('sled', 7.7, -25.1, 9.9, -24.5); obstacles[obstacles.length - 1].movable = true;
   // тележка покупателя
   const cart = new THREE.Group(); cart.position.set(10.3, 0, -25.0); add(cart);
@@ -577,10 +577,14 @@ export function buildStore(scene, renderer) {
   const BLANK = ['#7a5b9f', '#4f7f7a', '#b84a6a', '#3e5f7a'];
   const beds = [0, 1, 2, 3].map(i => { const g = new THREE.Group(); g.position.set(7.38 + i * .55, 0, -33.5); g.visible = false; add(g);
     box(.52, .02, 1.8, '#b9894f', 0, .025, 0, g);
-    const bl = new THREE.Group(); g.add(bl); box(.5, .05, 1.15, BLANK[i], 0, .06, .3, bl); box(.5, .07, .12, BLANK[i], 0, .07, -.3, bl); box(.34, .08, .24, '#d8d2c4', 0, .075, -.72, bl);
-    const sb = new THREE.Group(); g.add(sb); const cap = new THREE.Mesh(new THREE.CapsuleGeometry(.25, 1.22, 4, 12), M(BAGC[i])); cap.rotation.x = Math.PI / 2; cap.scale.set(1, 1, .42); cap.position.set(0, .14, 0); sb.add(cap);
-    cap.add(new THREE.LineSegments(new THREE.EdgesGeometry(cap.geometry, 50), inkLine)); box(.3, .012, .26, '#d8d2c4', 0, .249, -.6, sb, false);
-    return { g, bl, sb }; });
+    // изголовье к −z: подушка у края, одеяло/спальник — от плеч до ступней; тело героя лежит ПОД ними (бугор body виден, когда лежак занят)
+    const bl = new THREE.Group(); g.add(bl); box(.5, .05, 1.12, BLANK[i], 0, .06, .32, bl); box(.5, .07, .1, BLANK[i], 0, .07, -.24, bl); box(.42, .07, .34, '#d8d2c4', 0, .07, -.68, bl);
+    const body = new THREE.Mesh(new THREE.CapsuleGeometry(.23, .62, 4, 12), M(BLANK[i])); body.rotation.x = Math.PI / 2; body.scale.set(1.04, 1, .5); body.position.set(0, .13, .35); body.visible = false; bl.add(body);
+    const sb = new THREE.Group(); g.add(sb); const cap = new THREE.Mesh(new THREE.CapsuleGeometry(.25, .65, 4, 12), M(BAGC[i])); cap.rotation.x = Math.PI / 2; cap.scale.set(1, 1, .44); cap.position.set(0, .14, .33); sb.add(cap);
+    cap.add(new THREE.LineSegments(new THREE.EdgesGeometry(cap.geometry, 50), inkLine)); box(.42, .03, .34, '#d8d2c4', 0, .05, -.68, sb, false);
+    return { g, bl, sb, body }; });
+  const lieSpots = beds.map((b, i) => ({ name: 'bed ' + (i + 1), at: [7.38 + i * .55, -33.5], head: 0, len: 1.8 }));   // на чём можно лежать: центр, куда головой, длина
+  lieSpots.push({ name: 'sled', at: null, head: null, len: 1.7 });                                                   // санки двигает серия: at и head задаёт она
   // тёплая лампа в сетке
   const fLampM = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.0, 1.5, .8), toneMapped: false });
   const fLampOffM = M('#8a7a64');
@@ -901,7 +905,9 @@ export function buildStore(scene, renderer) {
     setCandles(n, jars = 3) { candleN = Math.max(0, Math.min(3, n | 0)); candles.forEach((c, i) => { c.g.visible = i < jars; c.fl.visible = c.halo.visible = i < candleN; }); },   // n горит из jars банок
     setCharcoalPan(k) { panK = clamp01(k); pan.visible = panK > .01; },
     setCharcoalBagAtDoor(v = true) { bagAtDoor.visible = !!v; },
-    setBedding(n, bags = 0) { beds.forEach((b, i) => { b.g.visible = i < n; b.sb.visible = i < bags; b.bl.visible = i >= bags; }); },   // n лежаков, из них первые bags — спальники
+    setBedding(n, bags = 0) { beds.forEach((b, i) => { b.g.visible = i < n; b.sb.visible = i < bags; b.bl.visible = i >= bags; }); },
+    setBedBodies(list = []) { beds.forEach((b, i) => { b.body.visible = list.includes(i); }); },   // кто лежит под одеялом: номера лежаков 0..3
+    lieSpots,   // n лежаков, из них первые bags — спальники
     setDoorOpen(k) { doorOpen = clamp01(k); doorObL.max[0] = -DOOR_GAP * doorOpen; FS.door = doorOpen; if (FS.p > 0 || frostKey) drawFrost(); },   // левая створка вручную, щель до 0.7 м
     setDoorLever(k) { doorLever.rotation.x = -clamp01(k) * 1.1; },
     setFrostBreath(k) { FS.breath = clamp01(k); drawFrost(); },

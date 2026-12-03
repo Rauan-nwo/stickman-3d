@@ -4,13 +4,14 @@
 //   1. герой внутри предмета («проходит сквозь стойку»)            5. рывок героя/камеры без склейки
 //   2. камера (герой-зритель) внутри предмета                       6. два героя в одной точке
 //   3. камера ближе 0.8 м к герою (лицо на весь кадр, пересвет)      7. надпись не влезла в плашку (hud.fitText)
+//   9. лежит: только на опоре из lieSpots, головой к изголовью, рост ≤ длины опоры; сидит ниже .35 м — поза «на полу»
 //   4. герой идёт быстрее 2.2 м/с (run: true — до 4.5) или «шагает» на месте         8. дыра/наложение в дорожке героя
 // Возвращает массив строк; пустой массив = можно рендерить. tools: node kit/qa.mjs <page.html>
 const R_ACTOR = .24, R_CAM = .16, NEAR = .8, V_ACTOR = 2.2, V_CAM = 3.2;
 const inRect = (x, z, o, r) => x > o.min[0] - r && x < o.max[0] + r && z > o.min[1] - r && z < o.max[1] + r;
 const tc = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
 
-export function runQA({ dur, cuts = [], obstacles = [], camAt, actors = [], texts = [], step = .1, camRun = [] }) {   // camRun: [[t0, t1]] — где герой-зритель бежит (предел 6 м/с)
+export function runQA({ dur, cuts = [], obstacles = [], camAt, actors = [], texts = [], step = .1, camRun = [], lieSpots = [] }) {   // lieSpots: [{ name, at: [x,z] | t => [x,z], head: рад | t => рад, len }] — на чём можно лежать   // camRun: [[t0, t1]] — где герой-зритель бежит (предел 6 м/с)
   const issues = new Map(), add = (key, t) => { const a = issues.get(key) || []; a.push(t); issues.set(key, a); };
   const isCut = (a, b) => cuts.some(c => c > a - 1e-6 && c <= b + 1e-6);
   let prevCam = null; const prev = new Map();
@@ -22,6 +23,14 @@ export function runQA({ dur, cuts = [], obstacles = [], camAt, actors = [], text
     const live = [];
     for (const a of actors) { const p = a.pos(t); if (p.hidden) { prev.delete(a); continue; } live.push([a, p]);
       for (const o of obstacles) if (!o.pass && !(p.sitting && o.seat) && inRect(p.x, p.z, o, R_ACTOR)) add(`${a.name} внутри «${o.name}»`, t);
+      if (p.lying) {   // 9. лежит только на опоре, головой к изголовью, и помещается (ошибка 2026-12-04: ногами на подушке, поперёк санок)
+        const f = v => (typeof v === 'function' ? v(t) : v), sp = lieSpots.find(q => { const at = f(q.at); return Math.hypot(at[0] - p.x, at[1] - p.z) < .12; });
+        if (!sp) add(`${a.name} лежит не на опоре (нет lieSpot рядом)`, t);
+        else { let da = Math.abs(f(sp.head) - p.head) % (2 * Math.PI); if (da > Math.PI) da = 2 * Math.PI - da;
+          if (da > .2) add(`${a.name} лежит на «${sp.name}» головой не туда (на ${Math.round(da * 57.3)}° от изголовья)`, t);
+          if (Math.abs(sp.len - p.len) > .02) add(`${a.name}: len отрезка (${p.len}) ≠ длине «${sp.name}» (${sp.len})`, t);
+          if (p.figLen > sp.len + .02) add(`${a.name} длиннее опоры «${sp.name}» (${p.figLen.toFixed(2)} > ${sp.len} м)`, t); } }
+      if (p.sitting && !p.lying && p.floor && !a.S.stances.floorR) add(`${a.name} сидит на полу, а позы «на полу» у рига нет — ноги уйдут под пол`, t);
       const near = p.sitting || p.lying ? .45 : (p.seg.close ? NEAR : 1.3);   // стоящий ближе 1.3 м — голова на весь кадр (ревью 2026-12-04); close: true — задуманный крупный план                       // сидящие/лежащие рядом (тесное укрытие) — допустимо ближе
       const d = Math.hypot(c.x - p.x, c.z - p.z);
       // в кадре ли герой: угол между взглядом камеры и направлением на героя < 42° (если серия отдаёт lx, lz)

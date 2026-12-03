@@ -36,7 +36,7 @@ export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines 
   // ---- холсты у камеры: телефон (правая рука), предмет (левая), HUD
   const mkPlane = (cw, ch, w, h, order) => { const c = document.createElement('canvas'); c.width = cw; c.height = ch; const g = c.getContext('2d'), tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthTest: false, toneMapped: false })); m.renderOrder = order; cam.add(m); return { c, g, tex, m }; };
-  const PH = mkPlane(600, 1000, .21, .35, 10), LF = mkPlane(500, 700, .2, .28, 10);
+  const PH = mkPlane(600, 1000, .21, .35, 10), LF = mkPlane(500, 700, .2, .28, 11);   // рука поверх телефона всегда: одинаковый порядок на одной глубине = мерцание (ошибка 2026-12-04)
   const fh = 2 * Math.tan(THREE.MathUtils.degToRad(fov / 2)) * .5, HUD = mkPlane(W, H, fh * W / H, fh, 30); HUD.m.position.z = -.5;
   let phPose = 'hidden', phKey = '', lfOn = false;
   const ink = '#231a20';
@@ -98,7 +98,8 @@ export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines 
     cam.position.set(p.x + sway, p.y + bob, p.z); cam.lookAt(l.x + wz * nz(t, .2, 2), l.y + bob * .3 + wz * nz(t, .17, 5), l.z); cam.rotateZ(wz * .6 * nz(t, .13, 9));
     const up = phPose === 'up', tor = phPose === 'torch';
     PH.m.visible = phPose !== 'hidden'; PH.m.position.set(up ? .03 : .17, (up ? -.13 : -.24) + .004 * nz(t, .5, 7) + EY.cold * .003 * nz(t, 7, 1), -.42); PH.m.rotation.set(up ? -.15 : 0, 0, up ? .02 : -.12);
-    LF.m.visible = lfOn; LF.m.position.set(lfPos[0], lfPos[1] + .004 * nz(t, .45, 3), -.42); LF.m.scale.setScalar(lfPos[2]);
+    LF.m.visible = lfOn; const lfx = PH.m.visible ? Math.min(lfPos[0], PH.m.position.x - .1 - .07 * lfPos[2]) : lfPos[0];   // левая рука не закрывает экран телефона — сдвигается левее
+    LF.m.position.set(lfx, lfPos[1] + .004 * nz(t, .45, 3), -.42); LF.m.scale.setScalar(lfPos[2]);
     fin.uniforms.uT.value = t * fps; fin.uniforms.uCold.value = EY.cold; fin.uniforms.uBlink.value = EY.blink; fin.uniforms.uWoozy.value = EY.woozy; fin.uniforms.uFrost.value = EY.frost;
     comp.render();
   }

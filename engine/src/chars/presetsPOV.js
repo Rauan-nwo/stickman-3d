@@ -134,6 +134,10 @@ function toon({ name, unit, skin, hair, top, pants, shoes, hat, inside = [], out
   const sit = f => ({ arms: 'auto', limbs: [
     { layer: 'back', pts: [[-f * 18, hipY + 6], [f * 120, hipY + 18]], col: pants }, { layer: 'back', pts: [[f * 120, hipY + 18], [f * 130, -14]], col: pants }, { layer: 'back', pts: [[f * 128, -12], [f * 162, -10]], w: 40, col: shoes },
     { layer: 'mid', pts: [[f * 18, hipY + 2], [f * 150, hipY + 14]], col: pants }, { layer: 'mid', pts: [[f * 150, hipY + 14], [f * 162, -8]], col: pants }, { layer: 'mid', pts: [[f * 160, -6], [f * 196, -4]], w: 40, col: shoes } ] });
+  // сидит на полу/лежаке: колени вверх, ступни на уровне сиденья — ничего ниже сиденья нет (ошибка 2026-12-04: ноги уходили под пол)
+  const floorSit = f => ({ arms: 'auto', limbs: [
+    { layer: 'back', pts: [[-f * 18, hipY + 6], [f * 112, hipY - 128]], col: pants }, { layer: 'back', pts: [[f * 112, hipY - 128], [f * 200, hipY - 6]], col: pants }, { layer: 'back', pts: [[f * 198, hipY - 8], [f * 236, hipY - 10]], w: 40, col: shoes },
+    { layer: 'mid', pts: [[f * 18, hipY + 2], [f * 146, hipY - 118]], col: pants }, { layer: 'mid', pts: [[f * 146, hipY - 118], [f * 236, hipY - 2]], col: pants }, { layer: 'mid', pts: [[f * 234, hipY - 4], [f * 272, hipY - 6]], w: 40, col: shoes } ] });
   const r = P.hr;
   return new Stickman({
     name, armStyle: 'elbow', legStyle: 'natural', limbLook: 'toon', armCol: top, legCol: pants, shoeCol: shoes, footW: 40, unit, u: 1, lw: 7, toonLw: 6, limbW: 52,
@@ -148,7 +152,7 @@ function toon({ name, unit, skin, hair, top, pants, shoes, hat, inside = [], out
     rig: { hipY, sh: [[-92, by - 112], [92, by - 112]], armL: 250, sag: 1, armLayer: 'mid', hipX: 36, groundY: -12, legL: 345, plantLegs: .02, footL: 34 },
     hand: { r: 26, fill: skin },
     stance: 'stand',
-    stances: { stand: { arms: 'auto', limbs: [...leg(-1), ...leg(1)] }, sitR: sit(1), sitL: sit(-1) },
+    stances: { stand: { arms: 'auto', limbs: [...leg(-1), ...leg(1)] }, sitR: sit(1), sitL: sit(-1), floorR: floorSit(1), floorL: floorSit(-1) },
     shade: noirShade([-1, -.6]),
     ...extra,
   });
