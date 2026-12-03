@@ -1,0 +1,278 @@
+// E002 — декорация башни CALDER TOWER: этаж офиса (один план на 80/70/65), лестничная клетка (3 этажа, номера меняются),
+// выгоревший 60-й за дверью лестницы, улица. Только код: three.js + канвас-текстуры. Стиль и утилиты — как в E001/set_store.js.
+// Зоны разнесены по x: этаж — у нуля, лестница — x = 60…62.6, улица — x = −120. Метры, y вверх.
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+export function buildTower(scene, renderer) {
+  // ---------- rng, утилиты ----------
+  let seed = 1; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const rs = s => { seed = s; };
+  const INK = 0x1e1519;
+  const grad = (() => { const t = new THREE.DataTexture(new Uint8Array([120, 255]), 2, 1, THREE.RedFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
+  const cTex = (w, h, fn, rep) => { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); } return t; };
+  const glow = cTex(64, 64, (c) => { const r = c.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.4, 'rgba(255,255,255,.35)'); r.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = r; c.fillRect(0, 0, 64, 64); });
+  const paper = cTex(256, 256, (g) => { g.fillStyle = '#fff'; g.fillRect(0, 0, 256, 256); rs(5); for (let i = 0; i < 4000; i++) { const v = 215 + rnd() * 40; g.fillStyle = `rgba(${v},${v},${v},.5)`; g.fillRect(rnd() * 256, rnd() * 256, 1 + rnd() * 3, 1 + rnd() * 3); } }, [1, 1]);
+  const matCache = new Map();
+  const M = (c, map, extra) => { const k = c + '|' + (map ? map.uuid : '') + (extra ? JSON.stringify(extra) : ''); if (!matCache.has(k)) matCache.set(k, new THREE.MeshToonMaterial({ color: new THREE.Color(c), gradientMap: grad, map: map || paper, ...(extra || {}) })); return matCache.get(k); };
+  const inkLine = new THREE.LineBasicMaterial({ color: INK, fog: true });
+
+  // текст на плашке: размер шрифта подбирается measureText так, чтобы строка влезла с полями
+  const FIT_LOG = [];
+  function label(wm, hm, lines, bg, opts = {}) {
+    const ppm = opts.ppm || 200, W = Math.round(wm * ppm), H = Math.round(hm * ppm);
+    return cTex(W, H, (g) => {
+      if (bg) { g.fillStyle = bg; g.fillRect(0, 0, W, H); } else g.clearRect(0, 0, W, H);
+      if (opts.border) { g.strokeStyle = opts.border; g.lineWidth = Math.max(3, H * .04); g.strokeRect(g.lineWidth, g.lineWidth, W - 2 * g.lineWidth, H - 2 * g.lineWidth); }
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      for (const L of lines) {
+        let px = L.size * H; const maxW = W * (L.maxW || .86);
+        const font = s => `${L.weight || 'bold'} ${s}px ${L.font || '"Segoe UI", Arial, sans-serif'}`;
+        g.font = font(px); while (g.measureText(L.t).width > maxW && px > 6) { px *= .95; g.font = font(px); }
+        const m = g.measureText(L.t); FIT_LOG.push({ t: L.t, w: m.width, max: maxW, ok: m.width <= maxW && px <= H });
+        g.fillStyle = L.color; g.fillText(L.t, W * (L.x ?? .5), H * L.y);
+      }
+      if (opts.after) opts.after(g, W, H);
+    });
+  }
+
+  // ---------- статическая сборка: геометрии сливаются по материалу ----------
+  const buckets = new Map(), inkPos = [];
+  const tmpM = new THREE.Matrix4(), tmpQ = new THREE.Quaternion(), tmpE = new THREE.Euler(), tmpS = new THREE.Vector3(1, 1, 1), tmpP = new THREE.Vector3();
+  function addStatic(geo, mat, x, y, z, rx = 0, ry = 0, rz = 0, ink = true, inkAngle = 25) {
+    tmpM.compose(tmpP.set(x, y, z), tmpQ.setFromEuler(tmpE.set(rx, ry, rz)), tmpS);
+    const g = geo.clone().applyMatrix4(tmpM); if (!g.index) g.setIndex([...Array(g.attributes.position.count).keys()]);
+    for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k);
+    if (!buckets.has(mat)) buckets.set(mat, []); buckets.get(mat).push(g);
+    if (ink) { const e = new THREE.EdgesGeometry(geo, inkAngle).applyMatrix4(tmpM); inkPos.push(e.attributes.position.array); }
+  }
+  const B = (w, h, d, c, x, y, z, ry = 0, ink = true) => addStatic(new THREE.BoxGeometry(w, h, d), typeof c === 'string' ? M(c) : c, x, y, z, 0, ry, 0, ink);
+  const CY = (r, h, c, x, y, z, seg = 14, ink = true, r2) => addStatic(new THREE.CylinderGeometry(r2 ?? r, r, h, seg), typeof c === 'string' ? M(c) : c, x, y, z, 0, 0, 0, ink, 40);
+  // в группу (для подвижных частей)
+  function box(w, h, d, mat, x, y, z, parent, ink = true) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), typeof mat === 'string' ? M(mat) : mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m);
+    if (ink) m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), inkLine)); return m;
+  }
+  function plane(w, h, mat, x, y, z, rx = 0, ry = 0, parent = scene) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.position.set(x, y, z); m.rotation.set(rx, ry, 0); m.receiveShadow = true; parent.add(m); return m; }
+  const obstacles = []; const OB = (name, x0, z0, x1, z1) => obstacles.push({ name, min: [Math.min(x0, x1), Math.min(z0, z1)], max: [Math.max(x0, x1), Math.max(z0, z1)] });
+  const add = o => (scene.add(o), o);
+  const clamp01 = v => Math.max(0, Math.min(1, v)), sstep = (a, b, v) => { const t = clamp01((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+  // цилиндр в группу (ось y), с контуром
+  function cyl(r, h, mat, x, y, z, parent, seg = 12, rTop) { const m = new THREE.Mesh(new THREE.CylinderGeometry(rTop ?? r, r, h, seg), typeof mat === 'string' ? M(mat) : mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 40), inkLine)); return m; }
+  function dynCanvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return { c, g: c.getContext('2d'), t }; }
+  const H = 3.0, SX = 60, FH = 3.6, STX = -120;                    // высота потолка, x лестницы, высота этажа, x улицы
+  const basicM = (c, map, o = {}) => new THREE.MeshBasicMaterial({ color: new THREE.Color(c), map: map || null, ...o });
+  const dynPlate = (wm, hm, cw, ch, x, y, z, ry = 0, parent = scene) => { const d = dynCanvas(cw, ch); const m = new THREE.Mesh(new THREE.PlaneGeometry(wm, hm), new THREE.MeshBasicMaterial({ map: d.t, toneMapped: false })); m.position.set(x, y, z); m.rotation.y = ry; parent.add(m); return { ...d, m }; };
+  const fitText = (g, text, x, y, maxW, px, color, weight = 'bold') => { const font = s => `${weight} ${s}px "Segoe UI", Arial, sans-serif`; g.font = font(px); while (g.measureText(text).width > maxW && px > 6) { px *= .95; g.font = font(px); }
+    FIT_LOG.push({ t: text, w: g.measureText(text).width, max: maxW, ok: g.measureText(text).width <= maxW }); g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, x, y); };
+
+  // =====================================================================================================================
+  // ЭТАЖ: x −18…18, z −12 (стекло, север) … 6. Открытый офис z −12…−3, коридор z −3…−1, ядро z −1…5.
+  // =====================================================================================================================
+  const carpet = cTex(256, 256, (g) => { g.fillStyle = '#56607a'; g.fillRect(0, 0, 256, 256); rs(11); for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(${rnd() > .5 ? '255,255,255' : '0,0,0'},.05)`; g.fillRect(rnd() * 256, rnd() * 256, 3, 3); } g.strokeStyle = 'rgba(0,0,0,.12)'; g.lineWidth = 2; g.strokeRect(0, 0, 256, 256); }, [18, 9]);
+  B(36, .1, 18, M('#ffffff', carpet), 0, -.05, -3, 0, false);
+  const ceilT = cTex(256, 256, (g) => { g.fillStyle = '#d5d8de'; g.fillRect(0, 0, 256, 256); g.strokeStyle = 'rgba(60,70,90,.35)'; g.lineWidth = 3; g.strokeRect(0, 0, 256, 256); }, [30, 15]);
+  B(36, .1, 18, M('#ffffff', ceilT), 0, H + .05, -3, 0, false);
+  const WALL = '#cfd3da', WALL2 = '#aab2c2', DOORC = '#6f7d96', STEEL = '#aeb6c2';
+  const wallX = (x0, x1, z, h = H, y0 = 0, c = WALL) => { B(Math.abs(x1 - x0), h, .16, c, (x0 + x1) / 2, y0 + h / 2, z); if (y0 === 0 && h > 2) OB('wall', x0, z - .1, x1, z + .1); };
+  const wallZ = (z0, z1, x, h = H, y0 = 0, c = WALL) => { B(.16, h, Math.abs(z1 - z0), c, x, y0 + h / 2, (z0 + z1) / 2); if (y0 === 0 && h > 2) OB('wall', x - .1, z0, x + .1, z1); };
+  // наружные стены
+  wallZ(-12, 6, 18); wallZ(-12, -2.6, -18); wallZ(-1.4, 6, -18); wallZ(-2.6, -1.4, -18, H - 2.1, 2.1);                 // запад: проём двери лестницы B (z −2.6…−1.4)
+  wallX(-18, 18, 6);
+  // южная стена коридора (z = −1): архив x −7.6…−6.4, холл лифтов x −2…4, лестница A x 6…7.2
+  wallX(-18, -7.6, -1); wallX(-6.4, -2, -1); wallX(4, 6, -1); wallX(7.2, 18, -1);
+  wallX(-7.6, -6.4, -1, H - 2.1, 2.1); wallX(6, 7.2, -1, H - 2.1, 2.1); wallX(-2, 4, -1, H - 2.5, 2.5);
+  // холл лифтов
+  wallZ(-1, 5, -2, H, 0, WALL2); wallZ(-1, 5, 4, H, 0, WALL2); wallX(-2, 4, 5, H, 0, WALL2);
+  const elevDisp = [];
+  for (const [x, ry] of [[-1.9, Math.PI / 2], [3.9, -Math.PI / 2]]) for (const z of [.9, 3.3]) {
+    B(.06, 2.15, 1.3, '#8f97a4', x, 1.075, z); B(.08, 2.1, .56, STEEL, x + (x < 0 ? .02 : -.02), 1.05, z - .29); B(.08, 2.1, .56, STEEL, x + (x < 0 ? .02 : -.02), 1.05, z + .29);
+    elevDisp.push(dynPlate(.9, .2, 360, 80, x + (x < 0 ? .06 : -.06), 2.36, z, ry)); }
+  for (const x of [-1.9, 3.9]) { B(.05, .3, .14, '#3a4150', x + (x < 0 ? .04 : -.04), 1.15, 2.1); const b = new THREE.Mesh(new THREE.CircleGeometry(.035, 12), basicM('#ffb347')); b.position.set(x + (x < 0 ? .075 : -.075), 1.2, 2.1); b.rotation.y = x < 0 ? Math.PI / 2 : -Math.PI / 2; add(b); }
+  // архив
+  wallZ(-1, 5, -10); wallZ(-1, 5, -4); wallX(-10, -4, 5);
+  for (const [x, z, w, d] of [[-9.6, 2, .5, 5], [-4.4, 3, .5, 3.4], [-7, 4.6, 4, .5]]) { B(w, 2.2, d, '#8b93a3', x, 1.1, z); OB('archive shelf', x - w / 2, z - d / 2, x + w / 2, z + d / 2); }
+  rs(21); for (let i = 0; i < 46; i++) { const side = i % 3, y = .25 + Math.floor(rnd() * 4) * .52; const c = ['#c9a36a', '#b98a55', '#d8b98a', '#a97c4f'][i % 4];
+    if (side === 0) B(.42, .3, .5, c, -9.6, y, -.4 + rnd() * 4.6); else if (side === 1) B(.42, .3, .5, c, -4.4, y, 1.6 + rnd() * 3); else B(.5, .3, .42, c, -8.7 + rnd() * 3.4, y, 4.6); }
+  const fallen = new THREE.Group(); add(fallen); { const s = box(1.4, 2.0, .45, '#8b93a3', -7, 1.0, -.45, fallen); s.rotation.x = -.42; for (let i = 0; i < 5; i++) box(.42, .3, .5, ['#c9a36a', '#b98a55', '#d8b98a'][i % 3], -7.6 + i * .32, .16, .2 + (i % 2) * .5, fallen).rotation.y = i * .7; }
+  // переговорка в северо-восточном углу: x 12…18, z −12…−6; дверь в западной стене z −8.6…−7.4
+  wallZ(-12, -8.6, 12); wallZ(-7.4, -6, 12); wallZ(-8.6, -7.4, 12, H - 2.1, 2.1); wallX(12, 18, -6);
+  B(2.6, .08, 1.3, '#7a5a3e', 15, .74, -9.2); B(.2, .72, .2, '#3a4150', 15, .36, -9.2); OB('meeting table', 13.7, -9.85, 16.3, -8.55);
+  for (const [x, z] of [[14.2, -10.2], [15.8, -10.2], [14.2, -8.2], [15.8, -8.2]]) { B(.46, .08, .46, '#2f3a52', x, .46, z); B(.46, .5, .07, '#2f3a52', x, .74, z + (z < -9 ? -.2 : .2)); }
+  B(.36, 1.0, .36, '#e3e7ee', 17.3, .5, -6.5); OB('water cooler', 17.05, -6.75, 17.55, -6.25);
+  const coolerBottle = new THREE.Mesh(new THREE.CylinderGeometry(.15, .15, .42, 14), new THREE.MeshToonMaterial({ color: 0x8fc4ee, gradientMap: grad, transparent: true, opacity: .75 })); coolerBottle.position.set(17.3, 1.22, -6.5); add(coolerBottle);
+  B(.5, .04, .5, '#9aa3b2', 13.2, H - .01, -10.6);                                                                      // вент-решётка в переговорке
+  // открытый офис: столы
+  const desks = new THREE.Group(), racks = new THREE.Group(); add(desks); add(racks);
+  const deskOb = [];
+  for (let ix = 0; ix < 7; ix++) for (const z of [-9.6, -5.6]) { const x = -15 + ix * 3.6; if (x > 9.5) continue;
+    box(1.7, .05, .8, '#d9d2c4', x, .74, z, desks); for (const sx of [-.78, .78]) box(.05, .72, .7, '#8f97a4', x + sx, .36, z, desks, false);
+    box(.6, .38, .04, '#1b2030', x, 1.1, z - .2, desks); box(.08, .14, .08, '#3a4150', x, .84, z - .2, desks, false);
+    const sc = new THREE.Mesh(new THREE.PlaneGeometry(.54, .32), basicM(ix % 3 ? '#27324d' : '#6f9ad8')); sc.position.set(x, 1.1, z - .178); desks.add(sc);
+    box(.46, .08, .46, '#2f3a52', x, .46, z + .75, desks); box(.46, .5, .07, '#2f3a52', x, .74, z + .98, desks, false);
+    deskOb.push({ name: 'desk', min: [x - .9, z - .45], max: [x + .9, z + .45], desk: true }); }
+  obstacles.push(...deskOb);
+  for (let ix = 0; ix < 6; ix++) for (const z of [-9.6, -5.8]) { const x = -15 + ix * 4.2; if (x > 9.5) continue; box(1.8, 2.1, .6, '#8b93a3', x, 1.05, z, racks); for (let k = 0; k < 6; k++) box(.5, .32, .5, ['#c9a36a', '#b98a55', '#d8b98a'][k % 3], x - .55 + (k % 3) * .55, .5 + Math.floor(k / 3) * .9, z, racks, false); }
+  rs(101); for (const o of deskOb) { const x = (o.min[0] + o.max[0]) / 2, z = (o.min[1] + o.max[1]) / 2; box(.44, .02, .15, '#2a2f3d', x, .775, z + .12, desks, false); if (rnd() > .4) box(.22, .02 + rnd() * .05, .3, '#f1eee6', x - .55, .78, z + .05, desks, false).rotation.y = rnd() * .5; if (rnd() > .6) box(.1, .16, .1, ['#c9473b', '#3f6fb0', '#d9b24a'][Math.floor(rnd() * 3)], x + .6, .84, z - .1, desks, false); }
+  for (const [x, z] of [[-17.3, -11.3], [11.4, -11.3], [-17.3, -3.6], [3.4, -3.4], [8.6, -3.4]]) { CY(.2, .36, '#7a6a5a', x, .18, z, 12, true, .26); for (let i = 0; i < 5; i++) { const a = i * 1.26; B(.06, .7 + (i % 2) * .25, .22, '#3f8a5a', x + Math.cos(a) * .1, .7, z + Math.sin(a) * .1, a, false); } OB('plant', x - .25, z - .25, x + .25, z + .25); }
+  for (let x = -12; x <= 12; x += 12) { B(.5, H, .5, '#bfc5cf', x, H / 2, -3.3); OB('column', x - .3, -3.6, x + .3, -3.0); }
+  { const lg = new THREE.Mesh(new THREE.PlaneGeometry(2.6, .56), basicM('#ffffff', label(2.6, .56, [{ t: 'CALDER & WREN', size: .52, y: .42, color: '#2a3142' }, { t: 'FLOOR SERVICES', size: .2, y: .82, color: '#6f7d96', weight: '600' }], '#e9ecf1', { ppm: 180 }))); lg.position.set(1, 1.9, 4.91); lg.rotation.y = Math.PI; add(lg); }
+  B(1.0, .9, .6, '#d9dce2', -13.5, .45, -3.5); B(.8, .12, .5, '#3a4150', -13.5, .96, -3.5); OB('printer', -14.05, -3.85, -12.95, -3.15);
+  { const wb = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.1), basicM('#ffffff', cTex(440, 220, (g) => { g.fillStyle = '#f7f7f4'; g.fillRect(0, 0, 440, 220); g.strokeStyle = '#8f97a4'; g.lineWidth = 8; g.strokeRect(4, 4, 432, 212); g.strokeStyle = '#3f6fb0'; g.lineWidth = 4; g.beginPath(); g.moveTo(40, 160); g.lineTo(120, 110); g.lineTo(200, 130); g.lineTo(290, 60); g.lineTo(390, 80); g.stroke(); g.fillStyle = '#c9473b'; g.fillRect(40, 30, 120, 10); g.fillRect(40, 52, 80, 10); }))); wb.position.set(15, 1.5, -6.1); wb.rotation.y = Math.PI; add(wb); }
+  const mug = new THREE.Group(); add(mug); cyl(.045, .1, '#c9473b', 0, .05, 0, mug, 12); mug.position.set(-.35, .765, -9.5);
+  // стекло фасада (север) и переплёты
+  const glassM = new THREE.MeshPhongMaterial({ color: 0x9fc0e8, transparent: true, opacity: .16, shininess: 90, specular: 0x8899bb, side: THREE.DoubleSide, depthWrite: false });
+  plane(36, H, glassM, 0, H / 2, -12); for (let x = -18; x <= 18; x += 3) B(.09, H, .09, '#2a3142', x, H / 2, -12); B(36, .09, .09, '#2a3142', 0, .045, -12); B(36, .12, .09, '#2a3142', 0, H - .06, -12);
+  plane(6, H, glassM, 18 - .09, H / 2, -9, 0, -Math.PI / 2);
+  OB('north glass', -18, -12.1, 18, -11.9);
+  // двери: лестница A (в южной стене коридора), лестница B (запад), архив, переговорка — подвижные
+  const mkDoor = (w, col, hx, hz, ry, glassInsert) => { const piv = new THREE.Group(); piv.position.set(hx, 0, hz); piv.rotation.y = ry; add(piv); const d = box(w, 2.08, .06, col, w / 2, 1.04, 0, piv);
+    box(.04, .16, .1, '#d8dbe2', w - .12, 1.05, .06, piv, false); box(.04, .16, .1, '#d8dbe2', w - .12, 1.05, -.06, piv, false);
+    if (glassInsert) { const g = new THREE.Mesh(new THREE.PlaneGeometry(.36, .9), new THREE.MeshBasicMaterial({ color: 0x9fb8d8, transparent: true, opacity: .35, side: THREE.DoubleSide })); g.position.set(w / 2, 1.45, .035); piv.add(g); const g2 = g.clone(); g2.position.z = -.035; piv.add(g2); }
+    return { piv, base: ry, set(k, dir = 1) { piv.rotation.y = ry + dir * k * 1.5; } }; };
+  const doorA = mkDoor(1.2, DOORC, 6, -1, 0), doorB = mkDoor(1.2, DOORC, -18, -1.4, Math.PI / 2), doorArch = mkDoor(1.2, '#8a7a66', -7.6, -1, 0), doorRoom = mkDoor(1.2, '#8a7a66', 12, -7.4, Math.PI / 2, true);
+  const plateA = dynPlate(.7, .34, 280, 136, 6.6, 2.32, -1.09, Math.PI), plateB = dynPlate(.7, .34, 280, 136, -17.91, 2.32, -2, Math.PI / 2), plateRoom = dynPlate(.34, .2, 204, 120, 11.91, 1.6, -7.05, -Math.PI / 2);
+  const plateArch = new THREE.Mesh(new THREE.PlaneGeometry(.7, .2), basicM('#ffffff', label(.7, .2, [{ t: 'ARCHIVE', size: .62, y: .52, color: '#f4efe4' }], '#3a4150', { ppm: 400 }))); plateArch.position.set(-7, 2.3, -1.09); plateArch.rotation.y = Math.PI; add(plateArch);
+  // за дверями лестниц — тёмный тамбур (сама лестница стоит отдельно)
+  B(1.6, H, 1.6, '#3b3f48', 6.6, H / 2, -.1 + .95, 0, false); B(1.6, H, 1.6, '#3b3f48', -18.9, H / 2, -2, 0, false);
+  // план эвакуации у лестницы A
+  const planT = cTex(640, 440, (g, W2, H2) => { g.fillStyle = '#f4f1e6'; g.fillRect(0, 0, W2, H2); g.strokeStyle = '#3a4150'; g.lineWidth = 8; g.strokeRect(4, 4, W2 - 8, H2 - 8); g.fillStyle = '#b7312c'; g.fillRect(0, 0, W2, 70);
+    fitText(g, 'EVACUATION PLAN', W2 / 2, 36, W2 * .8, 40, '#fff'); g.strokeStyle = '#3a4150'; g.lineWidth = 5; g.strokeRect(60, 110, 520, 250); g.strokeRect(60, 250, 520, 30);
+    g.fillStyle = '#2f8f4a'; g.fillRect(400, 285, 60, 60); g.fillRect(64, 255, 44, 22); fitText(g, 'A', 430, 316, 50, 40, '#fff'); fitText(g, 'B', 86, 266, 30, 20, '#fff');
+    g.fillStyle = '#b7312c'; g.beginPath(); g.arc(330, 265, 12, 0, 7); g.fill(); fitText(g, 'YOU ARE HERE', 330, 225, 200, 22, '#b7312c'); fitText(g, 'STAIR A', 430, 385, 150, 24, '#2f8f4a'); fitText(g, 'STAIR B', 110, 385, 150, 24, '#2f8f4a'); });
+  { const m = new THREE.Mesh(new THREE.PlaneGeometry(.9, .62), basicM('#ffffff', planT)); m.position.set(5, 1.55, -1.09); m.rotation.y = Math.PI; add(m); }
+  // указатель ARCHIVE → (только на 65-м), вент-решётки коридора, динамик, огнетушитель
+  const archSign = new THREE.Mesh(new THREE.PlaneGeometry(1.5, .32), basicM('#ffffff', label(1.5, .32, [{ t: '←  ARCHIVE', size: .6, y: .52, color: '#f4efe4' }], '#2f6f73', { ppm: 260 }))); archSign.position.set(1, 2.62, -2); archSign.rotation.y = Math.PI / 2; add(archSign);
+  const vents = [[-7, -2], [1, -2], [9.5, -2]]; for (const [x, z] of vents) { B(.6, .04, .6, '#9aa3b2', x, H - .01, z); for (let i = -2; i <= 2; i++) B(.56, .012, .03, '#5d6675', x, H - .035, z + i * .11, 0, false); }
+  CY(.14, .06, '#e8e6e0', -3, H - .03, -7, 14);
+  const ext = new THREE.Group(); add(ext); cyl(.07, .42, '#c8322e', 0, .21, 0, ext, 12); cyl(.03, .1, '#2a2b33', 0, .47, 0, ext, 8); ext.position.set(-5.6, .9, -1.2); B(.3, .6, .12, '#8d2a26', -5.6, 1.15, -1.06);
+  // лента-подсветка «EXIT» над дверями лестниц
+  for (const [x, y, z, ry] of [[6.6, 2.62, -1.1, Math.PI], [-17.9, 2.62, -2, Math.PI / 2]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(.5, .2), basicM('#ffffff', label(.5, .2, [{ t: 'EXIT', size: .7, y: .54, color: '#eafff0' }], '#1f8f4a', { ppm: 400 }), { toneMapped: false })); m.position.set(x, y, z); m.rotation.y = ry; add(m); }
+  // заделка двери переговорки: мокрые куртки под дверью, скотч по косяку, папка на решётке
+  const seal = new THREE.Group(); add(seal); const sealJ = box(.3, .16, 1.3, '#2f4a6a', 12.2, .08, -8, seal), sealJ2 = box(.26, .14, .6, '#2f6f73', 12.26, .1, -7.75, seal);
+  const tapes = [box(.02, 2.1, .11, '#e3c84a', 12.1, 1.05, -8.62, seal, false), box(.02, 2.1, .11, '#e3c84a', 12.1, 1.05, -7.38, seal, false), box(.02, .11, 1.3, '#e3c84a', 12.1, 2.1, -8, seal, false)];   // малярный скотч: жёлтый, чтобы читался на светлой стене
+  const ventCover = box(.56, .02, .56, '#d9b24a', 13.2, H - .04, -10.6, seal, false);
+  // свет этажа
+  const panelM = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.5, 1.5, 1.45), toneMapped: false }); const panels = new THREE.Group(); add(panels); const fl = [];
+  for (let x = -15; x <= 15; x += 6) for (const z of [-9, -5, -2]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(z === -2 ? 1.2 : 2.2, .5), panelM); m.rotation.x = Math.PI / 2; m.position.set(x, H - .005, z); panels.add(m); }
+  for (const [x, z] of [[-12, -7], [0, -7], [12, -7], [-9, -2], [3, -2], [14, -9], [1, 2], [-7, 2]]) { const p = new THREE.PointLight(0xf4f1ff, 3.2, 14, 1.5); p.position.set(x, H - .25, z); add(p); fl.push(p); }
+  const emL = [[-16, -2], [8, -2], [1, 2.5], [14, -9], [-7, 2.5]].map(([x, z]) => { const p = new THREE.PointLight(0xffd9a8, 0, 9, 1.6); p.position.set(x, 2.5, z); add(p); B(.3, .1, .12, '#e8e2d0', x, 2.7, z === -2 ? -1.12 : z, 0, false); return p; });
+  const hemi = new THREE.HemisphereLight(0xcfd8ff, 0x2a2c38, .55); add(hemi);
+  const cityFill = new THREE.DirectionalLight(0x7f9bd8, .35); cityFill.position.set(0, 4, -20); add(cityFill);
+  const fireGlow = new THREE.PointLight(0xff7a2a, 0, 26, 1.4); fireGlow.position.set(0, -2, -14); add(fireGlow);
+  scene.fog = new THREE.FogExp2(0x0c1020, .012);
+
+  // ---------- вид из окна: ночной город далеко внизу, снег, дым вдоль стекла ----------
+  const cityT = cTex(128, 256, (g) => { g.fillStyle = '#0d1326'; g.fillRect(0, 0, 128, 256); rs(31); for (let y = 6; y < 250; y += 10) for (let x = 6; x < 122; x += 12) if (rnd() > .55) { g.fillStyle = rnd() > .8 ? '#ffe2a0' : '#8fa8d8'; g.globalAlpha = .5 + rnd() * .5; g.fillRect(x, y, 7, 5); } g.globalAlpha = 1; });
+  const cityM = new THREE.MeshBasicMaterial({ map: cityT, fog: false });
+  { rs(41); const N = 150, im = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), cityM, N), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3();
+    for (let i = 0; i < N; i++) { const x = -260 + rnd() * 520, z = -40 - rnd() * 380, h = 40 + rnd() * rnd() * 230; p.set(x, -288 + h / 2, z); s.set(18 + rnd() * 26, h, 18 + rnd() * 26); m4.compose(p, q, s); im.setMatrixAt(i, m4); } im.frustumCulled = false; add(im);
+    const gr = new THREE.Mesh(new THREE.PlaneGeometry(900, 600), new THREE.MeshBasicMaterial({ color: 0x070a14, fog: false })); gr.rotation.x = -Math.PI / 2; gr.position.set(0, -288, -200); add(gr); }
+  const snowN = 500, snowG = new THREE.BufferGeometry(), snowP = new Float32Array(snowN * 3); rs(51); for (let i = 0; i < snowN; i++) { snowP[i * 3] = -20 + rnd() * 40; snowP[i * 3 + 1] = -3 + rnd() * 9; snowP[i * 3 + 2] = -12.4 - rnd() * 9; } snowG.setAttribute('position', new THREE.BufferAttribute(snowP, 3));
+  const snow = new THREE.Points(snowG, new THREE.PointsMaterial({ color: 0xdfe8ff, size: .06, transparent: true, opacity: .8, fog: false })); snow.frustumCulled = false; add(snow);
+  const puffT = cTex(128, 128, (g) => { const r = g.createRadialGradient(64, 64, 4, 64, 64, 62); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.55, 'rgba(255,255,255,.55)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); });
+  const mkPuffs = (n, col, parent = scene) => { const a = []; for (let i = 0; i < n; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffT, color: col, transparent: true, opacity: 0, depthWrite: false, fog: false })); parent.add(s); a.push(s); } return a; };
+  const plume = mkPuffs(34, 0x5a544e), plumeGlow = mkPuffs(8, 0xff7a2a); let plumeK = 0;
+
+  // ---------- дым внутри: слой под потолком + струйки из решёток и лифтовых щелей ----------
+  const smokeT = cTex(256, 256, (g) => { g.fillStyle = '#7d7872'; g.fillRect(0, 0, 256, 256); rs(61); for (let i = 0; i < 130; i++) { const x = rnd() * 256, y = rnd() * 256, r = 20 + rnd() * 50, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${rnd() > .5 ? '38,35,32' : '176,170,160'},.55)`); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); } }, [6, 3]);
+  const smokeLayers = [0, 1, 2, 3, 4].map(i => { const m = new THREE.Mesh(new THREE.PlaneGeometry(36, 18), new THREE.MeshBasicMaterial({ map: smokeT.clone(), color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, fog: false })); m.material.map.needsUpdate = true; m.rotation.x = Math.PI / 2; m.position.set(0, H, -3); m.renderOrder = 5; add(m); return m; });
+  const wisps = mkPuffs(30, 0x4a4743); let wispSrc = [], smokeY = H + 1, smokeK = 0;
+
+  // =====================================================================================================================
+  // ЛЕСТНИЦА: шахта x SX…SX+2.6, z 0…5.8; 4 площадки с дверями (y = 0, −3.6, −7.2, −10.8), между ними по два марша.
+  // Западная полоса (x SX…+1.2) идёт вниз от двери к югу, восточная (x +1.4…+2.6) — обратно к северу.
+  // =====================================================================================================================
+  const CON = '#8c8f96', CON2 = '#6f737b', LV = 4, RISE = FH / 22, RUN = .28;
+  const stairT = cTex(128, 128, (g) => { g.fillStyle = '#8c8f96'; g.fillRect(0, 0, 128, 128); rs(71); for (let i = 0; i < 500; i++) { g.fillStyle = `rgba(0,0,0,${rnd() * .08})`; g.fillRect(rnd() * 128, rnd() * 128, 2 + rnd() * 5, 2 + rnd() * 3); } }, [2, 6]);
+  const conM = M('#ffffff', stairT);
+  const yTop = 1.5 * FH, yBot = -(LV - 1) * FH - 1.9 * FH, sh = yTop - yBot;
+  B(.2, sh, 6.2, conM, SX - .1, (yTop + yBot) / 2, 2.9, 0, false); B(.2, sh, 6.2, conM, SX + 2.7, (yTop + yBot) / 2, 2.9, 0, false); B(3, sh, .2, conM, SX + 1.3, (yTop + yBot) / 2, 5.9, 0, false);
+  B(.2, sh, 3.08, CON2, SX + 1.3, (yTop + yBot) / 2, 2.94, 0, false);                                                        // стенка между маршами
+  const stairDoors = [], stairPlates = [], stairLamps = [];
+  for (let k = -1; k <= LV; k++) { const y = -k * FH;
+    B(2.6, .16, 1.4, CON, SX + 1.3, y - .08, .7); B(2.6, .16, 1.32, CON, SX + 1.3, y - FH / 2 - .08, 5.14);                // площадка у двери и промежуточная
+    for (let i = 0; i < 11; i++) { B(1.2, RISE, RUN, CON, SX + .6, y - (i + 1) * RISE + RISE / 2, 1.4 + i * RUN + RUN / 2, 0, i % 2 === 0); B(1.2, RISE, RUN, CON, SX + 2.0, y - FH / 2 - (i + 1) * RISE + RISE / 2, 4.48 - i * RUN - RUN / 2, 0, i % 2 === 0); }
+    B(.05, .05, 3.2, '#c8322e', SX + 1.16, y - FH / 4 + .95, 2.94, 0, false); B(.05, .05, 3.2, '#c8322e', SX + 1.44, y - FH * .75 + .95, 2.94, 0, false);
+    // северная стена с проёмом двери x SX+1.5…+2.5
+    B(1.5, FH, .2, conM, SX + .75, y + FH / 2, -.1, 0, false); B(.1, FH, .2, conM, SX + 2.55, y + FH / 2, -.1, 0, false); B(1.0, FH - 2.1, .2, conM, SX + 2.0, y + 2.1 + (FH - 2.1) / 2, -.1, 0, false);
+    if (k >= 0 && k < LV) { const piv = new THREE.Group(); piv.position.set(SX + 1.5, y, -.02); add(piv); box(1.0, 2.08, .06, '#566079', .5, 1.04, 0, piv); box(.3, .05, .1, '#d8dbe2', .7, 1.05, .07, piv, false);
+      stairDoors.push({ piv, set(v) { piv.rotation.y = -v * 1.45; } }); stairPlates.push(dynPlate(.62, .62, 248, 248, SX + .75, y + 1.75, .005, 0));
+      const lp = new THREE.PointLight(0xfff0d0, 2.2, 7, 1.6); lp.position.set(SX + 1.3, y + 2.6, 1.2); add(lp); stairLamps.push(lp); B(.3, .1, .16, '#e8e2d0', SX + 1.3, y + 2.75, .1, 0, false); }
+    B(.09, FH, .09, '#b7312c', SX + .1, y + FH / 2, .12, 0, false); if (k >= 0) { B(.2, .2, .16, '#b7312c', SX + .12, y + .95, .2, 0, false); } }
+  // выгоревший 60-й за дверью площадки (ставится к нужной площадке)
+  const burnt = new THREE.Group(); add(burnt); burnt.visible = false; { const char = new THREE.MeshToonMaterial({ color: 0x2a2523, gradientMap: grad }), char2 = new THREE.MeshToonMaterial({ color: 0x3a322d, gradientMap: grad }), ember = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, .7, .15), toneMapped: false });
+    const r = new THREE.Mesh(new THREE.BoxGeometry(7, 3, 8), new THREE.MeshToonMaterial({ color: 0x241f1d, gradientMap: grad, side: THREE.BackSide })); r.position.set(0, 1.5, -4.1); burnt.add(r);
+    for (let i = 0; i < 9; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(.6 + (i % 3) * .5, .25 + (i % 2) * .55, .6), i % 2 ? char : char2); b.position.set(-2.6 + i * .65, .2 + (i % 2) * .2, -1.8 - (i % 4) * 1.2); b.rotation.set(0, i * .9, (i % 3 - 1) * .2); burnt.add(b); b.add(new THREE.LineSegments(new THREE.EdgesGeometry(b.geometry), inkLine));
+      const e = new THREE.Mesh(new THREE.BoxGeometry(.18, .04, .12), ember); e.position.set(b.position.x + .1, b.position.y + .3, b.position.z + .2); burnt.add(e); }
+    for (let i = 0; i < 5; i++) { const c = new THREE.Mesh(new THREE.BoxGeometry(2.2, .06, .3), char2); c.position.set(-1.6 + i * .8, 2.5 - i * .32, -1.2 - i * .9); c.rotation.set(.2, i * .4, .35 * (i % 2 ? 1 : -1)); burnt.add(c); }
+    const hose = new THREE.Mesh(new THREE.TorusGeometry(.8, .05, 6, 24, 4.4), new THREE.MeshToonMaterial({ color: 0xd9c9a0, gradientMap: grad })); hose.rotation.x = Math.PI / 2; hose.position.set(.1, .06, -1.5); burnt.add(hose);
+    const gl = new THREE.PointLight(0xff6a2a, 6, 9, 1.4); gl.position.set(0, .8, -3.2); burnt.add(gl); const gl2 = new THREE.PointLight(0xfff0d8, 3, 6, 1.6); gl2.position.set(0, 2.2, -.8); burnt.add(gl2); burnt.userData.glow = gl; }
+  const stairWater = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 5.8), new THREE.MeshPhongMaterial({ color: 0x0b0b0e, shininess: 120, specular: 0x8a8a96, transparent: true, opacity: 0 })); stairWater.rotation.x = -Math.PI / 2; add(stairWater);
+  const shoe = new THREE.Group(); add(shoe); shoe.visible = false; box(.24, .05, .09, '#b3262e', 0, .03, 0, shoe); box(.03, .1, .03, '#b3262e', -.1, .07, 0, shoe, false);
+  const stairPuffs = mkPuffs(48, 0x7a746c); let stairSmokeK = 0, stairSmokeY = -100;
+  // путь по лестнице между площадками k0 → k1 (k1 > k0 — вниз): точки [x, z, y]
+  const flightDown = k => { const y = -k * FH; return [[SX + 2.0, .7, y], [SX + .6, .7, y], [SX + .6, 1.4, y], [SX + .6, 4.48, y - FH / 2], [SX + .6, 5.14, y - FH / 2], [SX + 2.0, 5.14, y - FH / 2], [SX + 2.0, 4.48, y - FH / 2], [SX + 2.0, 1.4, y - FH], [SX + 2.0, .7, y - FH]]; };
+  const stairPath = (k0, k1) => { let p = []; if (k1 > k0) for (let k = k0; k < k1; k++) p = p.concat(flightDown(k).slice(p.length ? 1 : 0)); else for (let k = k0 - 1; k >= k1; k--) p = p.concat(flightDown(k).reverse().slice(p.length ? 1 : 0)); return p; };
+  const stairY = (x, z, kNear) => { const y = -kNear * FH, west = x < SX + 1.3, t = Math.max(0, Math.min(1, (z - 1.4) / 3.08)); return west ? y - t * FH / 2 : y - FH / 2 - (1 - t) * FH / 2; };   // высота ступени под точкой: kNear — площадка выше
+
+  // =====================================================================================================================
+  // УЛИЦА: x = STX. Земля, основание башни, машины с мигалками, снег.
+  // =====================================================================================================================
+  { const gm = new THREE.Mesh(new THREE.PlaneGeometry(90, 70), new THREE.MeshToonMaterial({ color: 0xcfd8e8, gradientMap: grad })); gm.rotation.x = -Math.PI / 2; gm.position.set(STX, 0, 0); add(gm);
+    const fT = cTex(512, 2048, (g, W2, H2) => { g.fillStyle = '#141a2c'; g.fillRect(0, 0, W2, H2); rs(81); for (let r = 0; r < 90; r++) for (let c = 0; c < 14; c++) { const y = H2 - 40 - r * 22, burntRow = r >= 59 && r <= 61; g.fillStyle = burntRow ? '#050505' : (rnd() > .62 ? (rnd() > .7 ? '#ffe2a0' : '#9fb8e8') : '#1d2740'); g.fillRect(20 + c * 34, y, 26, 14); }
+      const sm = g.createLinearGradient(0, H2 - 40 - 61 * 22, 0, H2 - 40 - 86 * 22); sm.addColorStop(0, 'rgba(8,8,8,.9)'); sm.addColorStop(1, 'rgba(8,8,8,0)'); g.fillStyle = sm; g.fillRect(60, H2 - 40 - 86 * 22, 300, 25 * 22); });
+    const f = new THREE.Mesh(new THREE.PlaneGeometry(40, 160), new THREE.MeshBasicMaterial({ map: fT, fog: false })); f.position.set(STX, 80, -18); add(f);
+    B(44, 5, .6, '#2a3142', STX, 2.5, -17.6, 0, false); for (let i = -3; i <= 3; i++) B(.5, 5, .7, '#3a4256', STX + i * 6, 2.5, -17.3); }
+  const trucks = [[STX - 7, -8, .25], [STX + 6, -9.5, -.2], [STX + 13, -5, .5]].map(([x, z, ry], i) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; add(g); box(2.4, 2.2, 6.2, i === 2 ? '#e8e8ea' : '#c8322e', 0, 1.5, 0, g); box(2.3, 1.2, 1.8, i === 2 ? '#e8e8ea' : '#c8322e', 0, 2.0, 3.6, g); box(2.2, .7, .1, '#9fc0e8', 0, 2.2, 4.52, g, false);
+    for (const [wx, wz] of [[-1.1, -2], [1.1, -2], [-1.1, 2.6], [1.1, 2.6]]) { const w = cyl(.5, .3, '#1a1a1e', wx, .5, wz, g, 12); w.rotation.z = Math.PI / 2; }
+    const l1 = new THREE.PointLight(0xff2a2a, 0, 16, 1.4), l2 = new THREE.PointLight(0x2a5aff, 0, 16, 1.4); l1.position.set(-.7, 3.1, 3.4); l2.position.set(.7, 3.1, 3.4); g.add(l1); g.add(l2);
+    const b1 = box(.4, .18, .3, new THREE.MeshBasicMaterial({ color: 0xff3030 }), -.6, 2.72, 3.4, g, false), b2 = box(.4, .18, .3, new THREE.MeshBasicMaterial({ color: 0x3060ff }), .6, 2.72, 3.4, g, false); return { g, l1, l2, b1, b2 }; });
+  const stLamp = new THREE.PointLight(0xffd9a0, 5, 30, 1.3); stLamp.position.set(STX + 2, 7, 2); add(stLamp);
+  const stSnowG = new THREE.BufferGeometry(), stSnowP = new Float32Array(600 * 3); rs(91); for (let i = 0; i < 600; i++) { stSnowP[i * 3] = STX - 22 + rnd() * 44; stSnowP[i * 3 + 1] = rnd() * 16; stSnowP[i * 3 + 2] = -16 + rnd() * 26; } stSnowG.setAttribute('position', new THREE.BufferAttribute(stSnowP, 3));
+  const stSnow = new THREE.Points(stSnowG, new THREE.PointsMaterial({ color: 0xffffff, size: .09, transparent: true, opacity: .85 })); stSnow.frustumCulled = false; add(stSnow);
+
+  // ---------- сборка статики ----------
+  const statics = new THREE.Group(); statics.name = 'tower-static'; add(statics);
+  for (const [mat, list] of buckets) { const m = new THREE.Mesh(mergeGeometries(list, false), mat); m.castShadow = m.receiveShadow = true; statics.add(m); }
+  { let n = 0; for (const a of inkPos) n += a.length; const arr = new Float32Array(n); let o = 0; for (const a of inkPos) { arr.set(a, o); o += a.length; } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(arr, 3)); statics.add(new THREE.LineSegments(g, inkLine)); }
+
+  // ---------- состояние ----------
+  let floorN = 80, power = 1, T = 0;
+  const drawPlate = (d, lines, bg = '#2f8f4a') => { const g = d.g, W2 = d.c.width, H2 = d.c.height; g.fillStyle = bg; g.fillRect(0, 0, W2, H2); g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 6; g.strokeRect(6, 6, W2 - 12, H2 - 12); lines.forEach(([t, y, px, c]) => fitText(g, t, W2 / 2, H2 * y, W2 * .84, px, c || '#fff')); d.t.needsUpdate = true; };
+  function setFloor(n, { elevators = 'OUT OF SERVICE' } = {}) { floorN = n; drawPlate(plateA, [['STAIR A', .34, 50], ['FLOOR ' + n, .72, 40]]); drawPlate(plateB, [['STAIR B', .34, 50], ['FLOOR ' + n, .72, 40]]); drawPlate(plateRoom, [[n + '12', .52, 76]], '#3a4150');
+    for (const d of elevDisp) { const g = d.g; g.fillStyle = '#0c0d12'; g.fillRect(0, 0, 360, 80); fitText(g, elevators || String(n), 180, 42, 320, 44, elevators ? '#ff5a4d' : '#ffb347'); d.t.needsUpdate = true; }
+    desks.visible = n !== 65; racks.visible = n === 65; archSign.visible = n === 65; mug.visible = n === 80; for (const o of deskOb) o.pass = n === 65; }
+  function setStairTop(n, { reentry = f => f % 5 === 0 } = {}) { stairPlates.forEach((d, k) => { const f = n - k, re = reentry(f); drawPlate(d, [[String(f), .4, 150], [re ? 'RE-ENTRY' : 'NO RE-ENTRY', .82, 34, re ? '#eafff0' : '#ffd0c8']], re ? '#1f6f3f' : '#3a4150'); }); }
+  function applyLight() { panelM.color.setRGB(1.5 * power + .04, 1.5 * power + .04, 1.45 * power + .05); fl.forEach(p => { p.intensity = 3.2 * power; }); emL.forEach(p => { p.intensity = (1 - power) * 2.4; }); hemi.intensity = .2 + .35 * power; }
+  const api = {
+    obstacles, fitLog: FIT_LOG, H, FH, SX, STX,
+    points: { desk_sam: [-.35, -8.6], window: [0, -11.2], lobby: [1, 1.5], plan: [5, -1.9], stairA: [6.6, -1.8], stairB: [-17, -2], archive: [-7, -1.9], room_door: [11.2, -8], room: [15, -7.2], cooler: [16.7, -6.6], room_window: [15, -11.3], street: [STX, 4] },
+    doors: { A: doorA, B: doorB, archive: doorArch, room: doorRoom, stair: stairDoors },
+    mug, ext, shoe, fallen, burnt, trucks, coolerBottle,
+    setFloor, setStairTop, stairPath, stairY,
+    setPower(k) { power = clamp01(k); applyLight(); },                                   // 1 — обычный свет, 0 — только аварийные лампы
+    setPlume(k) { plumeK = clamp01(k); fireGlow.intensity = 14 * plumeK; },               // дым и зарево за окном (горит 60-й)
+    setSmoke(k, y = H - .5, src = vents.map(([x, z]) => [x, H - .1, z])) { smokeK = clamp01(k); smokeY = y; wispSrc = src; },   // слой дыма: плотность 0…1 и высота нижней кромки; src — откуда идут струйки
+    get smokeY() { return smokeK > .02 ? smokeY : 99; },
+    setStairSmoke(k, y = -100) { stairSmokeK = clamp01(k); stairSmokeY = y; },            // дым в шахте: плотность и верхняя кромка (поднимается снизу)
+    setStairLight(k) { stairLamps.forEach(l => { l.intensity = 2.2 * k; }); },
+    setStairWater(k, level = 0) { stairWater.material.opacity = .55 * clamp01(k); stairWater.position.set(SX + 1.3, -level * FH + .004, 2.9); },
+    setBurnt(level) { burnt.visible = level !== null && level !== undefined; if (burnt.visible) burnt.position.set(SX + 2.0, -level * FH, -.2); },
+    setSeal(jackets, tape, vent) { sealJ.visible = jackets > .3; sealJ2.visible = jackets > .8; tapes.forEach((m, i) => { m.visible = tape > (i + .5) / 3; }); ventCover.visible = !!vent; },
+    setArchiveBlocked(v) { fallen.visible = !!v; },
+    setFog(color, density) { scene.fog.color.set(color); scene.fog.density = density; },
+    update(t) { T = t;
+      for (let i = 0; i < snowN; i++) { let y = snowP[i * 3 + 1] - .012 - (i % 5) * .002; if (y < -3) y = 6; snowP[i * 3 + 1] = y; snowP[i * 3] += Math.sin(t * .7 + i) * .003; } snowG.attributes.position.needsUpdate = true;
+      for (let i = 0; i < 600; i++) { let y = stSnowP[i * 3 + 1] - .02 - (i % 4) * .004; if (y < 0) y = 16; stSnowP[i * 3 + 1] = y; } stSnowG.attributes.position.needsUpdate = true;
+      plume.forEach((s, i) => { const ph = ((t * .16 + i / plume.length) % 1), x = -7 + ((i * 37) % 14) + Math.sin(t * .4 + i) * .6; s.position.set(x, -6 + ph * 12, -12.9 - (i % 3) * .5); s.scale.setScalar(3.2 + ph * 3 + (i % 4) * .5); s.material.opacity = plumeK * .85 * Math.sin(ph * Math.PI); s.material.color.setRGB(.36 + .5 * (1 - ph) * (.6 + .4 * Math.sin(t * 5 + i)), .32 + .16 * (1 - ph), .3); });
+      plumeGlow.forEach((s, i) => { s.position.set(-6 + i * 1.7 + Math.sin(t * 2 + i) * .4, -5.2 + Math.sin(t * 3 + i * 2) * .5, -13.4); s.scale.setScalar(5 + Math.sin(t * 6 + i) * .8); s.material.opacity = plumeK * (.5 + .2 * Math.sin(t * 9 + i * 3)); });
+      smokeLayers.forEach((m, i) => { m.position.y = Math.min(H - .02, smokeY + i * .14); m.material.opacity = smokeK * (.22 + i * .13); m.material.map.offset.set(t * .012 * (i % 2 ? 1 : -1) + i * .13, t * .008 + i * .21); });
+      wisps.forEach((s, i) => { if (!wispSrc.length || smokeK < .02) { s.material.opacity = 0; return; } const src = wispSrc[i % wispSrc.length], ph = ((t * .35 + i * .137) % 1); s.position.set(src[0] + Math.sin(i * 2.3 + t) * .12 * ph, src[1] - ph * .5 * (src[3] ?? 1), src[2] + Math.cos(i * 1.7 + t * .8) * .15 * ph + (src[4] ?? 0) * ph); s.scale.setScalar(.25 + ph * .7); s.material.opacity = Math.min(1, smokeK * 2.5) * .5 * Math.sin(ph * Math.PI); });
+      stairPuffs.forEach((s, i) => { const ph = ((t * .22 + i / stairPuffs.length) % 1), y = stairSmokeY - 5 + ph * 5.4; s.position.set(SX + .3 + ((i * 13) % 20) / 10, y, .6 + ((i * 7) % 48) / 10); s.scale.setScalar(2.0 + ph * 2.0); s.material.opacity = stairSmokeK * .8 * Math.min(1, ph * 3) * Math.min(1, (1 - ph) * 2.2 + .1); });
+      trucks.forEach((tr, i) => { const a = Math.sin(t * 9 + i * 2) > 0; tr.l1.intensity = a ? 9 : 0; tr.l2.intensity = a ? 0 : 9; tr.b1.material.color.setRGB(a ? 2.2 : .4, .1, .1); tr.b2.material.color.setRGB(.1, .2, a ? .5 : 2.4); });
+      if (burnt.visible) burnt.userData.glow.intensity = 5.5 + Math.sin(t * 7) * 1.2 + Math.sin(t * 13) * .6; },
+  };
+  setFloor(80); setStairTop(79); applyLight(); api.setSeal(0, 0, false); api.setArchiveBlocked(false);
+  return api;
+}
