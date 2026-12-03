@@ -1,0 +1,26 @@
+[
+ {
+  "out": "bg_1_door.png",
+  "refs": [
+   "refs/ray_dee.png"
+  ],
+  "refMode": "match",
+  "prompt": "YouTube thumbnail illustration, 16:9. Flat 2D cartoon in the exact character style of the attached reference frames: big round heads, very large round white eyes with small black pupils, tiny simple mouths, thick dark outlines, simple flat-colored clothes; backgrounds painted bolder and more dramatic than the references. Very high contrast, saturated colors, strong rim light, extremely simple composition that reads instantly at tiny size, exaggerated emotion. No blood, no gore. Absolutely no letters, no words, no numbers, no signs with text, no logos, no watermark anywhere. Scene, strict first-person view from inside a supermarket entrance at night: the viewer's own two bare cartoon hands are pressed flat on a frost-covered glass door in the lower center. Through a clear patch in the frost, outside in a violent white blizzard, a man in a green jacket lies collapsed in deep snow a few steps away, one arm reaching toward the door, next to a snow-buried red pickup truck with its headlights on. On the right edge of the frame, close to the camera, the old security guard from the reference (navy uniform, peaked cap, grey hair, big round eyes) leans in with a terrified face, mouth open, shouting, one hand raised as if to stop the viewer. Inside light is warm amber, outside is icy blue-white. Keep the top left quarter of the image as plain blizzard sky with no detail, for a title."
+ },
+ {
+  "out": "bg_2_split.png",
+  "refs": [
+   "refs/ray_dee.png"
+  ],
+  "refMode": "match",
+  "prompt": "YouTube thumbnail illustration, 16:9. Flat 2D cartoon in the exact character style of the attached reference frames: big round heads, very large round white eyes with small black pupils, tiny simple mouths, thick dark outlines, simple flat-colored clothes; backgrounds painted bolder and more dramatic than the references. Very high contrast, saturated colors, strong rim light, extremely simple composition that reads instantly at tiny size, exaggerated emotion. No blood, no gore. Absolutely no letters, no words, no numbers, no signs with text, no logos, no watermark anywhere. Scene: a split-screen image divided by a sharp diagonal line from top center to bottom center. LEFT half, tinted warm amber-yellow: inside a small storage freezer room, the old security guard and the young woman in an orange hoodie from the reference sit huddled close together around three lit candles, breath visible, scared faces lit from below. RIGHT half, tinted icy blue: outside in a howling night blizzard, seen from behind, a small lone figure in a red jacket drags an orange plastic sled through deep snow toward a dark shape lying in the snow, wind tearing at them, a street lamp glowing. Both halves equally bold. Keep a clean band across the very top of the image with little detail, for a title."
+ },
+ {
+  "out": "bg_3_face.png",
+  "refs": [
+   "refs/ray_dee.png"
+  ],
+  "refMode": "match",
+  "prompt": "YouTube thumbnail illustration, 16:9. Flat 2D cartoon in the exact character style of the attached reference frames: big round heads, very large round white eyes with small black pupils, tiny simple mouths, thick dark outlines, simple flat-colored clothes; backgrounds painted bolder and more dramatic than the references. Very high contrast, saturated colors, strong rim light, extremely simple composition that reads instantly at tiny size, exaggerated emotion. No blood, no gore. Absolutely no letters, no words, no numbers, no signs with text, no logos, no watermark anywhere. Scene: extreme close-up of the old security guard from the reference on the right half of the image, facing the viewer, face half frozen: frost and tiny icicles on his grey eyebrows, cap and moustache, cheeks blue-pale, eyes huge and terrified, mouth open shouting, visible breath cloud. With one arm he blocks a heavy steel freezer door behind him that has a big round red push button. Behind the door's small window: pure white blizzard. Dramatic warm candle light from below on his face against cold blue shadows. The left half of the image is a dark, simple, out-of-focus freezer wall with almost no detail, for a title."
+ }
+]
