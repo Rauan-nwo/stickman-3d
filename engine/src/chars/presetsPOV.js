@@ -101,6 +101,58 @@ HATS.P_short = (x, H, S, VW, p = {}) => {
   if (G.back) { poly(x, [[-r * 1.0, r * .1], [-r * 1.1, -r * 1.2, 0, -r * 1.16], [r * 1.1, -r * 1.2, r * 1.0, r * .1], [0, r * .3, -r * 1.0, r * .1]], hc, ink, S.lw); return; }
   poly(x, [[-r * 1.02, -r * .1], [-r * 1.1, -r * 1.2, o * .3, -r * 1.14], [r * 1.1, -r * 1.2, r * 1.02, -r * .1], [r * .7 + o, -r * .6, o, -r * .66], [o - r * .7, -r * .6, -r * 1.02, -r * .1]], hc, ink, S.lw);
 };
+// ---------- E002: офис и пожарный ----------
+// лысина с сединой по бокам (Тео)
+HATS.P_theo = (x, H, S, VW, p = {}) => {
+  const G = geo(S, VW, p), r = G.r, ink = S.colors.ink;
+  x.save(); x.beginPath(); x.ellipse(0, 0, S.head.rx - 3, r - 3, 0, 0, TAU); x.clip();
+  if (G.back) poly(x, [[-r * 1.1, r * .12], [0, -r * .12, r * 1.1, r * .12], [r * 1.1, r * 1.1], [-r * 1.1, r * 1.1]], S.colors.hair, ink, S.lw * .6);   // венчик на затылке, макушка лысая
+  else for (const sd of [-1, 1]) { const k = Math.cos(sd * 1.25 + Math.asin(Math.max(-1, Math.min(1, G.off / (r * .62))))); if (k > -.2) ell(x, sd * r * .98 - G.off * .25, -r * .1, r * .22, r * .42, S.colors.hair, ink, S.lw * .6); }
+  x.restore();
+  if (!G.back) path(x, [[-r * .5 + G.off * .4, -r * .86], [-r * .1 + G.off * .4, -r * .96]], 6, 'rgba(255,255,255,.35)');   // блик на лысине
+};
+// каре до подбородка (Дана)
+HATS.P_bob = (x, H, S, VW, p = {}) => {
+  const G = geo(S, VW, p), r = G.r, ink = S.colors.ink, hc = S.colors.hair, o = G.off * .5;
+  if (G.back) { poly(x, [[-r * 1.1, r * .6], [-r * 1.16, -r * 1.25, 0, -r * 1.18], [r * 1.16, -r * 1.25, r * 1.1, r * .6], [0, r * .78, -r * 1.1, r * .6]], hc, ink, S.lw); return; }
+  poly(x, [[-r * 1.1, r * .55], [-r * 1.16, -r * 1.25, o * .3, -r * 1.18], [r * 1.16, -r * 1.25, r * 1.1, r * .55], [r * .88 + o * .3, r * .5], [r * .98 + o, -r * .45, o + r * .15, -r * .6], [o - r * .8, -r * .5, -r * .88 + o * .3, r * .5]], hc, ink, S.lw);
+  path(x, [[-r * .55 + o, -r * .92], [-r * .15 + o, -r * 1.04]], 5, 'rgba(255,255,255,.2)');
+};
+// кудри (Марко)
+HATS.P_curly = (x, H, S, VW, p = {}) => {
+  const G = geo(S, VW, p), r = G.r, ink = S.colors.ink, hc = S.colors.hair, o = G.off * .4;
+  const a0 = G.back ? -200 : -172, a1 = G.back ? 20 : -8;
+  for (let a = a0; a <= a1; a += 24) { const q = a * Math.PI / 180; ell(x, Math.cos(q) * r * .98 + o * .3, Math.sin(q) * r * .98, r * .3, r * .3, hc, ink, S.lw); }
+  if (G.back) poly(x, [[-r * 1.0, r * .2], [-r * 1.08, -r * 1.15, 0, -r * 1.1], [r * 1.08, -r * 1.15, r * 1.0, r * .2], [0, r * .4, -r * 1.0, r * .2]], hc, null);
+  else poly(x, [[-r * .98, -r * .2], [-r * 1.04, -r * 1.1, o * .3, -r * 1.06], [r * 1.04, -r * 1.1, r * .98, -r * .2], [r * .6 + o, -r * .66, o, -r * .6], [o - r * .6, -r * .66, -r * .98, -r * .2]], hc, null);
+  for (const [a, b] of [[-.45, -.92], [.05, -1.0], [.5, -.88]]) ell(x, a * r + o, b * r, r * .2, r * .17, hc, ink, S.lw * .7);
+};
+// пожарная каска с козырьком и щитком (Рейес)
+HATS.P_helmet = (x, H, S, VW, p = {}) => {
+  const G = geo(S, VW, p), r = G.r, ink = S.colors.ink, o = G.off * .4, f = G.facing || 1;
+  poly(x, [[-r * 1.3 + (G.back ? 0 : -f * r * .12), -r * .36], [0, -r * .12, r * 1.3 + (G.back ? 0 : -f * r * .12), -r * .36], [0, -r * .62, -r * 1.3 + (G.back ? 0 : -f * r * .12), -r * .36]], '#1d1e25', ink, S.lw);   // поля
+  poly(x, [[-r * 1.06, -r * .42], [-r * 1.1, -r * 1.42, 0, -r * 1.4], [r * 1.1, -r * 1.42, r * 1.06, -r * .42]], '#e2b21f', ink, S.lw);                                                      // купол
+  path(x, [[0 + o * .3, -r * 1.38], [0 + o * .3, -r * .46]], 9, '#b98a12');                                                                                                                  // гребень
+  if (!G.back) poly(x, [[o - r * .26, -r * .5], [o - r * .3, -r * .98], [o, -r * 1.12], [o + r * .3, -r * .98], [o + r * .26, -r * .5]], '#c8322e', ink, S.lw * .8);                           // щиток
+};
+// рубашка с галстуком и бейджем на шнурке
+const shirtTie = tie => (x, B, S, VW) => { if (VW && VW.view === 'back') return; const sh = VW ? (VW.facing || 1) * B.rx * (VW.view === 'side' ? .3 : .12) : 0, cx = B.cx + sh, top = B.cy - B.ry;
+  poly(x, [[cx - 44, top + 4], [cx, top + 46], [cx + 44, top + 4], [cx + 30, top - 6], [cx, top + 22], [cx - 30, top - 6]], '#f4f1ea', S.colors.ink, 3.5);     // воротник
+  poly(x, [[cx - 13, top + 30], [cx + 13, top + 30], [cx + 20, top + 170], [cx, top + 200], [cx - 20, top + 170]], tie, S.colors.ink, 3.5); };
+const lanyard = col => (x, B, S, VW) => { if (VW && VW.view === 'back') return; const sh = VW ? (VW.facing || 1) * B.rx * (VW.view === 'side' ? .3 : .12) : 0, cx = B.cx + sh, top = B.cy - B.ry;
+  path(x, [[cx - 40, top + 6], [cx + 34, top + 150]], 5, col); path(x, [[cx + 44, top + 6], [cx + 34, top + 150]], 5, col);
+  poly(x, [[cx + 10, top + 146], [cx + 60, top + 146], [cx + 60, top + 214], [cx + 10, top + 214]], '#f4f1ea', S.colors.ink, 3.5); ell(x, cx + 35, top + 172, 11, 11, '#8fa3c0', null); };
+// жилет ответственного за этаж: оранжевый со светоотражающей полосой
+const wardenVest = (x, B, S, VW) => { const back = VW && VW.view === 'back', sh = !back && VW ? (VW.facing || 1) * B.rx * (VW.view === 'side' ? .3 : .12) : 0, cx = B.cx + sh, t = B.cy - B.ry * .96, b = B.cy + B.ry * .82, w = B.rx * 1.02;
+  if (back) { poly(x, [[B.cx - w, t], [B.cx + w, t], [B.cx + w, b], [B.cx - w, b]], '#f07f1e', S.colors.ink, 4); poly(x, [[B.cx - w, B.cy + 10], [B.cx + w, B.cy + 10], [B.cx + w, B.cy + 44], [B.cx - w, B.cy + 44]], '#f6eaa0', null); return; }
+  for (const sd of [-1, 1]) { poly(x, [[cx + sd * 26, t], [B.cx + sd * w, t + 20], [B.cx + sd * w, b], [cx + sd * 30, b]], '#f07f1e', S.colors.ink, 4);
+    poly(x, [[cx + sd * 29, B.cy + 10], [B.cx + sd * w, B.cy + 10], [B.cx + sd * w, B.cy + 44], [cx + sd * 30, B.cy + 44]], '#f6eaa0', null); } };
+// боёвка пожарного: полосы и лямки баллона
+const turnout = (x, B, S, VW) => { const back = VW && VW.view === 'back', sh = !back && VW ? (VW.facing || 1) * B.rx * (VW.view === 'side' ? .3 : .12) : 0, cx = B.cx + sh, w = B.rx * 1.04;
+  for (const yy of [B.cy + B.ry * .1, B.cy + B.ry * .68]) { poly(x, [[B.cx - w, yy], [B.cx + w, yy], [B.cx + w, yy + 34], [B.cx - w, yy + 34]], '#f2e36a', null); poly(x, [[B.cx - w, yy + 11], [B.cx + w, yy + 11], [B.cx + w, yy + 23], [B.cx - w, yy + 23]], '#d9dde2', null); }
+  if (back) { poly(x, [[B.cx - 46, B.cy - B.ry * .8], [B.cx + 46, B.cy - B.ry * .8], [B.cx + 46, B.cy + B.ry * .7], [B.cx - 46, B.cy + B.ry * .7]], '#2b2e36', S.colors.ink, 4); ell(x, B.cx, B.cy - B.ry * .8, 46, 22, '#3a3e48', S.colors.ink, 4); return; }   // баллон
+  path(x, [[cx, B.cy - B.ry], [cx, B.cy + B.ry]], 4, 'rgba(0,0,0,.45)');
+  for (const sd of [-1, 1]) path(x, [[cx + sd * 62, B.cy - B.ry * .98], [cx + sd * 54, B.cy + B.ry * .6]], 15, '#2b2e36'); };
 // расстёгнутая куртка: тёмная внутренняя полоса (футболка) и борта
 const jacket = inner => (x, B, S, VW) => { if (VW && VW.view === 'back') return; const sh = VW ? (VW.facing || 1) * B.rx * (VW.view === 'side' ? .3 : .12) : 0;
   poly(x, [[B.cx + sh - 30, B.cy - B.ry], [B.cx + sh + 30, B.cy - B.ry], [B.cx + sh + 22, B.cy + B.ry], [B.cx + sh - 22, B.cy + B.ry]], inner, null);
@@ -165,6 +217,17 @@ export function dee(over = {}) { return toon({ name: 'dee', unit: .00154, skin: 
   inside: [hoodie('#e07a2f')], ...over }); }
 export function tom(over = {}) { return toon({ name: 'tom', unit: .00166, skin: '#e8b996', hair: '#2e2420', top: '#55683f', pants: '#3a4660', shoes: '#4a3a2c', hat: 'P_short',
   inside: [jacket('#d9d2c2')], face: { restMouth: 'flat' }, ...over }); }
+// E002 «80-й этаж»: Тео (ответственный за этаж), Дана, Марко, пожарный Рейес; варианты — Тео в жилете, Дана босиком
+export function theo(over = {}) { return toon({ name: 'theo', unit: .00166, skin: '#e3b48f', hair: '#a9a59d', top: '#dfe3ea', pants: '#3a3f4d', shoes: '#2a2422', hat: 'P_theo',
+  inside: [shirtTie('#8c2f39')], outside: [lanyard('#3f6fb0')], face: { stache: true, restMouth: 'flat' }, colors: { stache: '#a9a59d' }, ...over }); }
+export function theoVest(over = {}) { return theo({ inside: [shirtTie('#8c2f39'), wardenVest], outside: [], ...over }); }   // жилет в inside: outside со спины не рисуется
+export function dana(over = {}) { return toon({ name: 'dana', unit: .00158, skin: '#c98f6a', hair: '#1f1a22', top: '#2f6f73', pants: '#2c2f3a', shoes: '#b3262e', hat: 'P_bob',
+  inside: [jacket('#f4f0e6')], ...over }); }
+export function danaBare(over = {}) { return dana({ shoes: '#c98f6a', ...over }); }
+export function marco(over = {}) { return toon({ name: 'marco', unit: .00160, skin: '#d9a273', hair: '#241a16', top: '#d1a23a', pants: '#4a5670', shoes: '#f0ece2', hat: 'P_curly',
+  outside: [lanyard('#c0563f')], ...over }); }
+export function reyes(over = {}) { return toon({ name: 'reyes', unit: .00172, skin: '#b9825c', hair: '#1d1a1a', top: '#b89a55', pants: '#b89a55', shoes: '#1d1d22', hat: 'P_helmet',
+  inside: [turnout], face: { restMouth: 'flat' }, ...over }); }
 // мимик: та же фигура, но выше на 5 %, без бликов-зрачков (узкий зрачок), зеркальная причёска, рот покоя — слишком широкая улыбка
 export function mimicOf(make) { const C = make(); const S = C.spec; S.unit *= 1.05; S.mirror = true; S.noBlush = true; S.face = { ...S.face, restEye: 'slit', restMouth: 'grin' }; S.name += '_mimic'; return C; }
-export const POV_PRESETS = { rory, ray, dee, tom };
+export const POV_PRESETS = { rory, ray, dee, tom, theo, theoVest, dana, danaBare, marco, reyes };

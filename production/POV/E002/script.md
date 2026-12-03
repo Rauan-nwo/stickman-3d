@@ -1,6 +1,6 @@
 ---
 type: script
-status: draft
+status: approved  # Рауан, 2026-12-04: «делай»
 channel: Make It Out (EN)
 episode: E002
 title: "You're on the 80th Floor. The Fire Is on the 60th."
