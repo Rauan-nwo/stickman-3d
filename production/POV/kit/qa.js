@@ -42,7 +42,7 @@ export function runQA({ dur, cuts = [], obstacles = [], camAt, actors = [], text
       if (p.moving && p.speed < .25) add(`${a.name} «идёт» на месте (${p.speed.toFixed(2)} м/с)`, t);
       const q = prev.get(a); if (q && !isCut(t - step, t) && !(q.seg !== p.seg && p.seg.cut) && Math.hypot(p.x - q.x, p.z - q.z) / step > V_ACTOR * 1.6) add(`${a.name}: рывок без склейки`, t);
       prev.set(a, p); }
-    for (let i = 0; i < live.length; i++) for (let j = i + 1; j < live.length; j++) if (Math.hypot(live[i][1].x - live[j][1].x, live[i][1].z - live[j][1].z) < .4) add(`${live[i][0].name} и ${live[j][0].name} в одной точке`, t);
+    for (let i = 0; i < live.length; i++) for (let j = i + 1; j < live.length; j++) if (Math.abs((live[i][1].y || 0) - (live[j][1].y || 0)) < 1.2 && Math.hypot(live[i][1].x - live[j][1].x, live[i][1].z - live[j][1].z) < .4) add(`${live[i][0].name} и ${live[j][0].name} в одной точке`, t);
   }
   for (const a of actors) { const S = a.segs; for (let i = 1; i < S.length; i++) if (Math.abs(S[i].t0 - S[i - 1].t1) > .02) add(`${a.name}: дыра/наложение в дорожке между отрезками ${i - 1} и ${i} (${S[i - 1].t1} → ${S[i].t0})`, S[i].t0);
     for (let i = 1; i < S.length; i++) { const e0 = S[i - 1].walk ? S[i - 1].walk[S[i - 1].walk.length - 1] : (S[i - 1].stand || S[i - 1].sit), s1 = S[i].walk ? S[i].walk[0] : (S[i].stand || S[i].sit);

@@ -1,6 +1,14 @@
 # Монтажная лента E002: реплики (номера из voice/lines.json) + паузы-события -> timeline.json { lines:{lNNN:{t,dur,who,text,words}}, ev:{name:t}, dur }
 import json
-L = {int(l['id'][1:]): l for l in json.load(open('voice/lines.json', encoding='utf-8'))}
+import os, re
+if os.path.exists('voice/lines.json'): L = {int(l['id'][1:]): l for l in json.load(open('voice/lines.json', encoding='utf-8'))}
+else:   # озвучка ещё идёт: прикидка длительностей по числу слов, чтобы ставить сцены уже сейчас
+    L, n = {}, 0; print('ВНИМАНИЕ: voice/lines.json нет — длительности реплик прикинуты по словам')
+    for ln in open('script.md', encoding='utf-8'):
+        ln = ln.strip()
+        if ln.startswith('## Проверка'): break
+        m = re.match(r'^(SAM \(YOU\)|THEO|DANA|MARCO|911|REYES): (.+)$', ln)
+        if m: n += 1; L[n] = {'id': f'l{n:03d}', 'who': m.group(1).split()[0], 'text': m.group(2), 'dur': round(.5 + .4 * len(m.group(2).split()), 2), 'words': []}
 P = lambda s, name: ('p', s, name); l = lambda n, gap=.35: ('l', n, gap)
 S = [
  # --- ХУК (31-я минута, дверь архива)
@@ -25,7 +33,7 @@ S = [
  P(.8, 'f67'), P(1.2, 'glass'), P(1.8, 'heat'), l(63, .2), P(1.2, 'door_slam'), P(2.2, 'smoke_rises'), l(64, .1), l(65, .3), P(1.4, 'try67'), l(66, .1), l(67, .3), l(68, .3),
  P(.8, 'choice2_in'), P(5.0, 'choice2'), P(.5, 'choice2_out'),
  # --- спуск вслепую одним куском 67 → 65
- P(1.0, 'blind'), P(1.2, 'collar'), l(69, 0), l(70, .3), P(2.0, 'steps1'), l(71, .2), P(1.6, 'cough'), P(1.0, 'shoe_drop'), l(72, 0), l(73, .1), P(3.0, 'landing66'), P(2.0, 'woozy'), l(74, .2), l(75, .3), P(2.4, 'steps2'), l(76, .2), P(1.2, 'slap'), P(1.6, 'door65'),
+ P(1.0, 'blind'), P(1.2, 'collar'), l(69, 0), l(70, .3), P(2.0, 'steps1'), l(71, .2), P(1.6, 'cough'), P(1.0, 'shoe_drop'), l(72, 0), l(73, .1), P(3.0, 'landing66'), P(2.0, 'woozy'), l(74, .2), l(75, .3), P(3.4, 'steps2'), l(76, .2), P(1.6, 'slap'), P(1.6, 'door65'),
  # --- 65: ложная победа
  P(.8, 'f65'), P(3.6, 'breathe'), l(77, 0), l(78, .4), P(1.4, 'dana_feet'), l(79, .2), l(80, .6), P(2.0, 'silence65'), P(2.2, 'vent_wisp'), l(81, .2), l(82, .3), P(2.6, 'to_archive'),
  # --- дверь из хука
@@ -34,10 +42,10 @@ S = [
  P(1.2, 'lost'), P(1.4, 'dial2'), l(90, 0), l(91, .3), l(92, .3), l(93, .3), l(94, .3), l(95, .3), l(96, .3),
  P(.8, 'choice3_in'), P(5.0, 'choice3'), P(.5, 'choice3_out'),
  # --- кульминация одним куском
- P(.8, 'room'), l(97, 0), P(2.4, 'into_room'), P(1.0, 'door_close'), l(98, .1), P(3.4, 'cooler'), l(99, .1), P(3.6, 'under_door'), l(100, .1), l(101, .2), P(2.6, 'tape'), P(1.6, 'vent'), l(102, .1), l(103, .3), l(104, .25), l(105, .3), l(106, .3),
+ P(.8, 'room'), l(97, 0), P(4.4, 'into_room'), P(1.0, 'door_close'), l(98, .1), P(3.4, 'cooler'), l(99, .1), P(3.6, 'under_door'), l(100, .1), l(101, .2), P(2.6, 'tape'), P(1.6, 'vent'), l(102, .1), l(103, .3), l(104, .25), l(105, .3), l(106, .3),
  P(3.6, 'window'), P(1.6, 'phone_dies'), P(6.0, 'silence'), P(1.4, 'knock'), l(107, .1), l(108, .2), P(2.4, 'rescued'),
  # --- мимо 60-го
- P(1.2, 'f60'), P(2.6, 'down_b'), P(2.4, 'see60'), P(1.4, 'see_shoe'), l(109, .1), l(110, .5), l(111, .3), P(1.4, 'pause60'), l(112, .2), l(113, .5), l(114, .5), l(115, .3), P(1.6, 'f60_end'),
+ P(1.2, 'f60'), P(3.6, 'down_b'), P(2.4, 'see60'), P(1.4, 'see_shoe'), l(109, .1), l(110, .5), l(111, .3), P(1.4, 'pause60'), l(112, .2), l(113, .5), l(114, .5), l(115, .3), P(1.6, 'f60_end'),
  # --- улица
  P(1.2, 'street'), P(3.0, 'look_up'), P(1.6, 'marco_bag'), l(116, 0), P(2.2, 'vest'), l(117, .2), l(118, .6), l(119, .3), P(2.6, 'street_end'),
  # --- вопрос

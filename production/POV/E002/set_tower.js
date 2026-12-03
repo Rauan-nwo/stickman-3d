@@ -101,7 +101,7 @@ export function buildTower(scene, renderer) {
   for (const [x, z] of [[14.2, -10.2], [15.8, -10.2], [14.2, -8.2], [15.8, -8.2]]) { B(.46, .08, .46, '#2f3a52', x, .46, z); B(.46, .5, .07, '#2f3a52', x, .74, z + (z < -9 ? -.2 : .2)); }
   B(.36, 1.0, .36, '#e3e7ee', 17.3, .5, -6.5); OB('water cooler', 17.05, -6.75, 17.55, -6.25);
   const coolerBottle = new THREE.Mesh(new THREE.CylinderGeometry(.15, .15, .42, 14), new THREE.MeshToonMaterial({ color: 0x8fc4ee, gradientMap: grad, transparent: true, opacity: .75 })); coolerBottle.position.set(17.3, 1.22, -6.5); add(coolerBottle);
-  B(.5, .04, .5, '#9aa3b2', 13.2, H - .01, -10.6);                                                                      // вент-решётка в переговорке
+  B(.5, .04, .5, '#9aa3b2', 17.2, H - .01, -8.3); B(.46, .08, .46, '#2f3a52', 17.2, .46, -8.3);   // вент-решётка и стул под ней                                                                      // вент-решётка в переговорке
   // открытый офис: столы
   const desks = new THREE.Group(), racks = new THREE.Group(); add(desks); add(racks);
   const deskOb = [];
@@ -143,7 +143,7 @@ export function buildTower(scene, renderer) {
   { const m = new THREE.Mesh(new THREE.PlaneGeometry(.9, .62), basicM('#ffffff', planT)); m.position.set(5, 1.55, -1.09); m.rotation.y = Math.PI; add(m); }
   // указатель ARCHIVE → (только на 65-м), вент-решётки коридора, динамик, огнетушитель
   const archSign = new THREE.Mesh(new THREE.PlaneGeometry(1.5, .32), basicM('#ffffff', label(1.5, .32, [{ t: '←  ARCHIVE', size: .6, y: .52, color: '#f4efe4' }], '#2f6f73', { ppm: 260 }))); archSign.position.set(1, 2.62, -2); archSign.rotation.y = Math.PI / 2; add(archSign);
-  const vents = [[-7, -2], [1, -2], [9.5, -2]]; for (const [x, z] of vents) { B(.6, .04, .6, '#9aa3b2', x, H - .01, z); for (let i = -2; i <= 2; i++) B(.56, .012, .03, '#5d6675', x, H - .035, z + i * .11, 0, false); }
+  const vents = [[-13, -2], [-7, -2], [1, -2], [9.5, -2]]; for (const [x, z] of vents) { B(.6, .04, .6, '#9aa3b2', x, H - .01, z); for (let i = -2; i <= 2; i++) B(.56, .012, .03, '#5d6675', x, H - .035, z + i * .11, 0, false); }
   CY(.14, .06, '#e8e6e0', -3, H - .03, -7, 14);
   const ext = new THREE.Group(); add(ext); cyl(.07, .42, '#c8322e', 0, .21, 0, ext, 12); cyl(.03, .1, '#2a2b33', 0, .47, 0, ext, 8); ext.position.set(-5.6, .9, -1.2); B(.3, .6, .12, '#8d2a26', -5.6, 1.15, -1.06);
   // лента-подсветка «EXIT» над дверями лестниц
@@ -151,7 +151,7 @@ export function buildTower(scene, renderer) {
   // заделка двери переговорки: мокрые куртки под дверью, скотч по косяку, папка на решётке
   const seal = new THREE.Group(); add(seal); const sealJ = box(.3, .16, 1.3, '#2f4a6a', 12.2, .08, -8, seal), sealJ2 = box(.26, .14, .6, '#2f6f73', 12.26, .1, -7.75, seal);
   const tapes = [box(.02, 2.1, .11, '#e3c84a', 12.1, 1.05, -8.62, seal, false), box(.02, 2.1, .11, '#e3c84a', 12.1, 1.05, -7.38, seal, false), box(.02, .11, 1.3, '#e3c84a', 12.1, 2.1, -8, seal, false)];   // малярный скотч: жёлтый, чтобы читался на светлой стене
-  const ventCover = box(.56, .02, .56, '#d9b24a', 13.2, H - .04, -10.6, seal, false);
+  const ventCover = box(.56, .02, .56, '#d9b24a', 17.2, H - .04, -8.3, seal, false);
   // свет этажа
   const panelM = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.5, 1.5, 1.45), toneMapped: false }); const panels = new THREE.Group(); add(panels); const fl = [];
   for (let x = -15; x <= 15; x += 6) for (const z of [-9, -5, -2]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(z === -2 ? 1.2 : 2.2, .5), panelM); m.rotation.x = Math.PI / 2; m.position.set(x, H - .005, z); panels.add(m); }
@@ -265,8 +265,8 @@ export function buildTower(scene, renderer) {
     update(t) { T = t;
       for (let i = 0; i < snowN; i++) { let y = snowP[i * 3 + 1] - .012 - (i % 5) * .002; if (y < -3) y = 6; snowP[i * 3 + 1] = y; snowP[i * 3] += Math.sin(t * .7 + i) * .003; } snowG.attributes.position.needsUpdate = true;
       for (let i = 0; i < 600; i++) { let y = stSnowP[i * 3 + 1] - .02 - (i % 4) * .004; if (y < 0) y = 16; stSnowP[i * 3 + 1] = y; } stSnowG.attributes.position.needsUpdate = true;
-      plume.forEach((s, i) => { const ph = ((t * .16 + i / plume.length) % 1), x = -7 + ((i * 37) % 14) + Math.sin(t * .4 + i) * .6; s.position.set(x, -6 + ph * 12, -12.9 - (i % 3) * .5); s.scale.setScalar(3.2 + ph * 3 + (i % 4) * .5); s.material.opacity = plumeK * .85 * Math.sin(ph * Math.PI); s.material.color.setRGB(.36 + .5 * (1 - ph) * (.6 + .4 * Math.sin(t * 5 + i)), .32 + .16 * (1 - ph), .3); });
-      plumeGlow.forEach((s, i) => { s.position.set(-6 + i * 1.7 + Math.sin(t * 2 + i) * .4, -5.2 + Math.sin(t * 3 + i * 2) * .5, -13.4); s.scale.setScalar(5 + Math.sin(t * 6 + i) * .8); s.material.opacity = plumeK * (.5 + .2 * Math.sin(t * 9 + i * 3)); });
+      plume.forEach((s, i) => { const ph = ((t * .16 + i / plume.length) % 1), x = -7 + ((i * 37) % 14) + Math.sin(t * .4 + i) * .6; s.position.set(x * 1.6, -16 + ph * 22, -14.5 - (i % 3) * 1.2); s.scale.setScalar(4 + ph * 4 + (i % 4) * .6); s.material.opacity = plumeK * .6 * Math.sin(ph * Math.PI); s.material.color.setRGB(.36 + .5 * (1 - ph) * (.6 + .4 * Math.sin(t * 5 + i)), .32 + .16 * (1 - ph), .3); });
+      plumeGlow.forEach((s, i) => { s.position.set(-9 + i * 2.6 + Math.sin(t * 2 + i) * .5, -19 + Math.sin(t * 3 + i * 2) * .8, -16); s.scale.setScalar(8 + Math.sin(t * 6 + i) * 1.2); s.material.opacity = plumeK * (.32 + .12 * Math.sin(t * 9 + i * 3)); });
       smokeLayers.forEach((m, i) => { m.position.y = Math.min(H - .02, smokeY + i * .14); m.material.opacity = smokeK * (.22 + i * .13); m.material.map.offset.set(t * .012 * (i % 2 ? 1 : -1) + i * .13, t * .008 + i * .21); });
       wisps.forEach((s, i) => { if (!wispSrc.length || smokeK < .02) { s.material.opacity = 0; return; } const src = wispSrc[i % wispSrc.length], ph = ((t * .35 + i * .137) % 1); s.position.set(src[0] + Math.sin(i * 2.3 + t) * .12 * ph, src[1] - ph * .5 * (src[3] ?? 1), src[2] + Math.cos(i * 1.7 + t * .8) * .15 * ph + (src[4] ?? 0) * ph); s.scale.setScalar(.25 + ph * .7); s.material.opacity = Math.min(1, smokeK * 2.5) * .5 * Math.sin(ph * Math.PI); });
       stairPuffs.forEach((s, i) => { const ph = ((t * .22 + i / stairPuffs.length) % 1), y = stairSmokeY - 5 + ph * 5.4; s.position.set(SX + .3 + ((i * 13) % 20) / 10, y, .6 + ((i * 7) % 48) / 10); s.scale.setScalar(2.0 + ph * 2.0); s.material.opacity = stairSmokeK * .8 * Math.min(1, ph * 3) * Math.min(1, (1 - ph) * 2.2 + .1); });

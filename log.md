@@ -476,3 +476,6 @@ touched: wiki/videos/E001-minus-148-supermarket.md, wiki/videos/E002-80th-floor-
 
 ## [2026-12-04 23:20] video | POV E002 — ресёрч (основа, факты) и черновик сценария; статус scripting, ждёт утверждения текста
 touched: production/POV/E002/script.md, wiki/videos/E002-80th-floor-fire.md, raw/research/2026-12-04-e002-highrise-fire-basis-breakdown.md, raw/research/2026-12-04-e002-highrise-fire-factcheck.md
+
+## [2026-12-05 03:10] video | POV E002 — герои приняты, голоса выбраны и озвучены (119 реплик, 327 с), лента 9:42, декорация башни и первая постановка всего ролика; QA чисто; статус production
+touched: production/POV/E002/, production/POV/kit/, engine/src/chars/presetsPOV.js, wiki/videos/E002-80th-floor-fire.md
