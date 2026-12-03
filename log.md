@@ -473,3 +473,6 @@ touched: wiki/channel/pov-channel.md, production/POV/E001/v3/publish/publish.md,
 
 ## [2026-12-04 22:10] video | POV E002 «You're on the 80th Floor. The Fire Is on the 60th.» — тема утверждена, статус idea; запущены разбор ролика-основы и проверка фактов; карточки E001 и E002 в wiki
 touched: wiki/videos/E001-minus-148-supermarket.md, wiki/videos/E002-80th-floor-fire.md, index.md, production/POV/E001/v3/publish/publish.md
+
+## [2026-12-04 23:20] video | POV E002 — ресёрч (основа, факты) и черновик сценария; статус scripting, ждёт утверждения текста
+touched: production/POV/E002/script.md, wiki/videos/E002-80th-floor-fire.md, raw/research/2026-12-04-e002-highrise-fire-basis-breakdown.md, raw/research/2026-12-04-e002-highrise-fire-factcheck.md
