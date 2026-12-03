@@ -6,7 +6,7 @@
 //   F.phone.screen(fn(g, w, h)) — нарисовать экран телефона; F.phone.pose('up' | 'down' | 'hidden' | 'torch')
 //   F.left.show(fn(g)) / F.left.hide() — предмет в левой руке (холст 500×700)
 //   F.hud(t, { plate: { hour, temp, note }, shelter: '+45°F', card: { title, a, b, k }, title: {...}, black: 0..1, endCards: [...] })
-//   F.eyes({ blink: 0..1 (веки), woozy: 0..1 (плывёт), frost: 0..1 (иней по краям), scarf: 0..1 (шарф снизу), breath: 0..1 (пар), cold: 0..1 })
+//   F.eyes({ smoke: 0..1 (дым перед глазами), scarfColor: '#…' (цвет шарфа/воротника), blink: 0..1 (веки), woozy: 0..1 (плывёт), frost: 0..1 (иней по краям), scarf: 0..1 (шарф снизу), breath: 0..1 (пар), cold: 0..1 })
 //   F.torch(k) — фонарик телефона;  F.render(t) — кадр;  F.camAt(t) -> { x, y, z } для qa.js
 // Правила формата — wiki/channel/pov-channel.md: выходов из глаз героя нет; голова поворачивается по причине; покачивание шага мало.
 import * as THREE from 'three';
@@ -69,12 +69,14 @@ export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines 
         float lid=smoothstep(0.,.08,abs(vUv.y-.5)-(.5-uBlink*.52)); c*=1.-lid; gl_FragColor=vec4(c,1.); }` });
   const rt = new THREE.WebGLRenderTarget(W, H, { samples: 4, type: THREE.HalfFloatType });
   const comp = new EffectComposer(renderer, rt); comp.setSize(W, H); comp.addPass(new RenderPass(scene, cam)); comp.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), .35, .4, .96)); comp.addPass(new OutputPass()); comp.addPass(fin);
-  let EY = { blink: 0, woozy: 0, frost: 0, scarf: 0, breath: 0, cold: 0 };
+  let EY = { blink: 0, woozy: 0, frost: 0, scarf: 0, breath: 0, cold: 0, smoke: 0, scarfColor: '#7d3a34' };   // smoke: 0..1 — дым перед глазами (сверху гуще, у пола просвет)
   // ---- HUD
   function hud(t, o = {}) {
     const g = HUD.g; g.clearRect(0, 0, W, H); g.textBaseline = 'alphabetic';
     if (EY.breath > .02) { const ph = (t * .42) % 1, a = Math.sin(ph * Math.PI) * .22 * EY.breath; const gr = g.createRadialGradient(W / 2, H * (.86 - ph * .2), 10, W / 2, H * (.86 - ph * .2), 260 + ph * 240); gr.addColorStop(0, `rgba(235,242,250,${a})`); gr.addColorStop(1, 'rgba(235,242,250,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
-    if (EY.scarf > .02) { const y = H * (1 - .2 * EY.scarf); g.fillStyle = '#7d3a34'; g.beginPath(); g.moveTo(0, H); g.lineTo(0, y + 30); g.bezierCurveTo(W * .25, y - 30, W * .75, y + 40, W, y); g.lineTo(W, H); g.closePath(); g.fill(); g.strokeStyle = ink; g.lineWidth = 8; g.stroke();
+    if (EY.smoke > .02) { const k = EY.smoke, gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, `rgba(58,54,50,${Math.min(.985, k * 1.05)})`); gr.addColorStop(.62, `rgba(70,66,61,${Math.min(.97, k * .98)})`); gr.addColorStop(1, `rgba(86,82,76,${k * k * .86})`); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      for (let i = 0; i < 9; i++) { const x = ((i * 397 + t * (26 + i * 7)) % (W + 600)) - 300, y = H * (.12 + .09 * i) + Math.sin(t * .6 + i) * 40, r = 260 + (i % 3) * 120, b = g.createRadialGradient(x, y, 0, x, y, r); b.addColorStop(0, `rgba(${i % 2 ? '120,114,106' : '34,31,29'},${.3 * k})`); b.addColorStop(1, 'rgba(60,56,52,0)'); g.fillStyle = b; g.fillRect(x - r, y - r, r * 2, r * 2); } }
+    if (EY.scarf > .02) { const y = H * (1 - .2 * EY.scarf); g.fillStyle = EY.scarfColor; g.beginPath(); g.moveTo(0, H); g.lineTo(0, y + 30); g.bezierCurveTo(W * .25, y - 30, W * .75, y + 40, W, y); g.lineTo(W, H); g.closePath(); g.fill(); g.strokeStyle = ink; g.lineWidth = 8; g.stroke();
       g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = 5; for (let i = 0; i < 26; i++) { g.beginPath(); g.moveTo(i * 78, H); g.lineTo(i * 78 + 40, y + 40); g.stroke(); } }
     if (o.black) { g.fillStyle = `rgba(5,6,11,${o.black})`; g.fillRect(0, 0, W, H); }
     if (o.plate) { const P = o.plate, txt = `HOUR ${P.hour} · ${P.temp}°F`; const { size } = fitText(g, txt, { maxW: 560, size: 54, where: 'плашка часа' }); g.font = `bold ${size}px "Segoe UI", Arial`; const w = g.measureText(txt).width + 56, a = P.k ?? 1;

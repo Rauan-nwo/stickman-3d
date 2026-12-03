@@ -31,11 +31,12 @@ export function runQA({ dur, cuts = [], obstacles = [], camAt, actors = [], text
           if (Math.abs(sp.len - p.len) > .02) add(`${a.name}: len отрезка (${p.len}) ≠ длине «${sp.name}» (${sp.len})`, t);
           if (p.figLen > sp.len + .02) add(`${a.name} длиннее опоры «${sp.name}» (${p.figLen.toFixed(2)} > ${sp.len} м)`, t); } }
       if (p.sitting && !p.lying && p.floor && !a.S.stances.floorR) add(`${a.name} сидит на полу, а позы «на полу» у рига нет — ноги уйдут под пол`, t);
+      const sameLevel = Math.abs((c.y - 1.55) - (p.y || 0)) <= 1.6;   // герой на другом уровне (лестница, этаж выше/ниже) — близость к камере не считаем
       const near = p.sitting || p.lying ? .45 : (p.seg.close ? NEAR : 1.3);   // стоящий ближе 1.3 м — голова на весь кадр (ревью 2026-12-04); close: true — задуманный крупный план                       // сидящие/лежащие рядом (тесное укрытие) — допустимо ближе
       const d = Math.hypot(c.x - p.x, c.z - p.z);
       // в кадре ли герой: угол между взглядом камеры и направлением на героя < 42° (если серия отдаёт lx, lz)
       let inView = true; if (c.lx !== undefined) { const vx = c.lx - c.x, vz = c.lz - c.z, ax = p.x - c.x, az = p.z - c.z, cs = (vx * ax + vz * az) / ((Math.hypot(vx, vz) * Math.hypot(ax, az)) || 1); inView = cs > .74; }
-      if (d < .45 || (d < NEAR && !(p.sitting || p.lying)) ) add(`КАМЕРА вплотную к ${a.name} (< ${p.sitting || p.lying ? .45 : NEAR} м)`, t);
+      if (!sameLevel) { /* другой уровень */ } else if (d < .45 || (d < NEAR && !(p.sitting || p.lying)) ) add(`КАМЕРА вплотную к ${a.name} (< ${p.sitting || p.lying ? .45 : NEAR} м)`, t);
       else if (d < near && inView) add(`${a.name} в кадре ближе ${near} м — голова на весь кадр`, t);
       if (p.moving && p.speed > (p.seg.run ? 4.5 : V_ACTOR)) add(`${a.name} идёт ${p.speed.toFixed(1)} м/с (> ${V_ACTOR})`, t);
       if (p.moving && p.speed < .25) add(`${a.name} «идёт» на месте (${p.speed.toFixed(2)} м/с)`, t);

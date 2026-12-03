@@ -7,6 +7,7 @@
 //   ray.track([                                   // дорожка: отрезки по времени, без дыр
 //     { t0: 0,  t1: 4,  stand: [x, z], look: 'camera' },
 //     { t0: 4,  t1: 9,  walk: [[x, z], [x, z], ...] },          // по ломаной с постоянной скоростью, шаг без скольжения
+//        точки могут быть [x, z, y] — высота пола (лестница, другой этаж); stand/sit/lie тоже [x, z, y]
 //     { t0: 9,  t1: 20, sit: [x, z], seatY: .5, look: [x, z] }, // сидит на высоте сиденья
 //     { t0: 20, t1: 30, lie: [x, z] | t => [x, z], head: рад | t => рад, len: 1.8, awake: false },   // лежит: lie — ЦЕНТР опоры (лежак, санки), len — её длина,
 //                              head — куда головой (0 = к −z); макушка ставится у края опоры. Опоры сверяет qa.js (lieSpots). hidden: true — героя нет
@@ -34,7 +35,7 @@ export function viewFor(faceDir, toCam, camRight) {
   return { view: a < .42 ? 'front' : a < 1.15 ? 'threeQuarter' : a < 2.2 ? 'side' : 'back', facing };
 }
 const polyLen = P => { let L = 0; for (let i = 1; i < P.length; i++) L += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); return L; };
-function polyAt(P, d) { for (let i = 1; i < P.length; i++) { const s = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); if (d <= s || i === P.length - 1) { const k = s ? clamp(d / s) : 0; return { x: P[i - 1][0] + (P[i][0] - P[i - 1][0]) * k, z: P[i - 1][1] + (P[i][1] - P[i - 1][1]) * k, dx: (P[i][0] - P[i - 1][0]) / (s || 1), dz: (P[i][1] - P[i - 1][1]) / (s || 1) }; } d -= s; } }
+function polyAt(P, d) { for (let i = 1; i < P.length; i++) { const s = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); if (d <= s || i === P.length - 1) { const k = s ? clamp(d / s) : 0; return { x: P[i - 1][0] + (P[i][0] - P[i - 1][0]) * k, z: P[i - 1][1] + (P[i][1] - P[i - 1][1]) * k, y: (P[i - 1][2] ?? 0) + ((P[i][2] ?? 0) - (P[i - 1][2] ?? 0)) * k, dx: (P[i][0] - P[i - 1][0]) / (s || 1), dz: (P[i][1] - P[i - 1][1]) / (s || 1) }; } d -= s; } }
 
 export class PovActor {
   constructor(scene, char, { name = char.spec.name, seed = 1 } = {}) {
@@ -62,15 +63,15 @@ export class PovActor {
     const s = this.seg(t); if (!s) return { x: 0, z: 0, hidden: true };
     if (s.hidden) return { x: 0, z: 0, hidden: true, seg: s };
     if (s.walk) { const k = clamp((t - s.t0) / Math.max(.01, s.t1 - s.t0)), p = polyAt(s.walk, s.len * k); return { ...p, moving: k > 0 && k < 1, dist: s.len * k, speed: s.len / Math.max(.01, s.t1 - s.t0), seg: s }; }
-    if (s.lie) { const at = typeof s.lie === 'function' ? s.lie(t) : s.lie; return { x: at[0], z: at[1], moving: false, speed: 0, seg: s, lying: true, sitting: true, head: typeof s.head === 'function' ? s.head(t) : (s.head ?? 0), figLen: this.figTop * this.S.unit, len: s.len ?? 1.8 }; }   // lie: [x, z] или t => [x, z] (едет на санках)
-    const at = s.stand || s.sit; return { x: at[0], z: at[1], moving: false, speed: 0, seg: s, sitting: !!s.sit, floor: !!s.sit && (s.seatY ?? .5) < .35 };
+    if (s.lie) { const at = typeof s.lie === 'function' ? s.lie(t) : s.lie; return { x: at[0], z: at[1], y: at[2] ?? 0, moving: false, speed: 0, seg: s, lying: true, sitting: true, head: typeof s.head === 'function' ? s.head(t) : (s.head ?? 0), figLen: this.figTop * this.S.unit, len: s.len ?? 1.8 }; }   // lie: [x, z] или t => [x, z] (едет на санках)
+    const at = s.stand || s.sit; return { x: at[0], z: at[1], y: at[2] ?? 0, moving: false, speed: 0, seg: s, sitting: !!s.sit, floor: !!s.sit && (s.seatY ?? .5) < .35 };
   }
   update(t, cam) {
     const p = this.pos(t), S = this.S, u = S.unit, s = p.seg;
     this.mesh.visible = this.shadow.visible = !p.hidden; if (p.hidden) return;
     if (p.lying) {   // лежит лицом вверх на опоре длиной len с центром в p: макушка у края опоры со стороны head, ноги к другому краю; глаза закрыты, пока s.awake не true
       const off = p.len / 2 - .03 - (this.figTop - (FEET_Y - CH / 2)) * u;             // от центра опоры до центра плоскости вдоль «к голове»
-      this.mesh.rotation.set(-Math.PI / 2 + .05, p.head, 0, 'YXZ'); this.mesh.position.set(p.x - Math.sin(p.head) * off, (typeof s.y === 'function' ? s.y(t) : (s.y ?? .12)), p.z - Math.cos(p.head) * off); this.shadow.visible = false;
+      this.mesh.rotation.set(-Math.PI / 2 + .05, p.head, 0, 'YXZ'); this.mesh.position.set(p.x - Math.sin(p.head) * off, (p.y || 0) + (typeof s.y === 'function' ? s.y(t) : (s.y ?? .12)), p.z - Math.cos(p.head) * off); this.shadow.visible = false;
       const pose = { ...gait(this.char, 'stand', 0, { view: 'front', facing: 1 }), eyes: s.awake ? 'rest' : 'closed', mouth: 'flat', ...(s.pose || {}) };
       for (const [te, v] of this.emo) if (t >= te) Object.assign(pose, v);
       if (!s.awake) pose.eyes = 'closed';                                              // спит/без сознания — глаза закрыты, что бы ни стояло в эмоциях
@@ -78,8 +79,8 @@ export class PovActor {
     const floorSit = p.floor && S.stances.floorR;                                    // сиденье ниже .35 м — поза «на полу» (ноги не уходят под пол)
     const y0 = s.sit ? (floorSit ? (s.seatY ?? .5) + S.pins.seat[1] * u : Math.max(0, (s.seatY ?? .5) + S.pins.seat[1] * u)) : 0;   // сидя: точка сиденья рига на высоте ящика; ступни не ниже пола
     const fr = s.sit && s.front ? s.front / (Math.hypot(cam.position.x - p.x, cam.position.z - p.z) || 1) : 0;   // у переднего края ящика: ноги перед ящиком, а не внутри
-    this.mesh.position.set(p.x + (cam.position.x - p.x) * fr, (FEET_Y - CH / 2) * u + y0, p.z + (cam.position.z - p.z) * fr); this.mesh.rotation.set(0, Math.atan2(cam.position.x - p.x, cam.position.z - p.z), 0);
-    this.shadow.position.set(p.x, .012, p.z);
+    this.mesh.position.set(p.x + (cam.position.x - p.x) * fr, (FEET_Y - CH / 2) * u + y0 + (p.y || 0), p.z + (cam.position.z - p.z) * fr); this.mesh.rotation.set(0, Math.atan2(cam.position.x - p.x, cam.position.z - p.z), 0);
+    this.shadow.position.set(p.x, .012 + (p.y || 0), p.z); if (s.walk && s.walk.some(q => q.length > 2 && q[2] !== s.walk[0][2])) this.shadow.visible = false;   // на лестнице плоская тень не ложится на ступени
     // куда смотрит герой: при ходьбе — по курсу; стоя/сидя — look: 'camera' | [x, z] | undefined (как пришёл)
     const toCam = new THREE.Vector3(cam.position.x - p.x, 0, cam.position.z - p.z).normalize(), right = new THREE.Vector3(1, 0, 0).applyQuaternion(cam.quaternion).setY(0).normalize();
     let face;
