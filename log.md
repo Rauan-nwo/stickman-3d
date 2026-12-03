@@ -464,3 +464,6 @@ touched: wiki/craft/pov-production-workflow.md, production/POV/kit/patch.mjs
 
 ## [2026-12-04 19:40] video | POV E001 v3 — звук: метель на улице низкая и тише после удара, короткие звуки (дыхание, шаги) выровнены по громкости, звонок спринклера уходит на фон
 touched: production/POV/E001/v3/sound_v3.py
+
+## [2026-12-04 20:10] setup | POV-канал: название Holdout утверждено; баннер, аватарка, тексты публикации E001
+touched: wiki/channel/pov-channel.md, production/POV/E001/v3/publish/publish.md, production/POV/channel/make.mjs
