@@ -446,3 +446,6 @@ touched: engine/src/chars/presetsPOV.js, engine/src/chars/stickman.js, engine/sr
 
 ## [2026-12-04 03:10] video | POV E001 v2: разбор ролика-основы (Headlamp Guy), проверка физики холода, сценарий «The Temperature Won't Stop Dropping» (чистое выживание) — на утверждение
 touched: raw/research/2026-12-03-basis-headlamp-guy-breakdown.md, raw/research/2026-12-04-e001-cold-physics-factcheck.md, production/POV/E001/script_v2.md
+
+## [2026-12-04 04:20] setup | POV-канал: wiki-страницы формата и процесса (pov-channel, pov-production-workflow), проверка рига rigcheck
+touched: wiki/channel/pov-channel.md, wiki/craft/pov-production-workflow.md, index.md, production/POV/kit/
