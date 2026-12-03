@@ -1,13 +1,14 @@
 # E001 — публикация
 
 ## Канал
-- Название: **Holdout** (утверждено Рауаном 2026-12-04)
-- Псевдоним: **@holdoutpov** (на 2026-12-04 свободен; запасные @madeitoutpov, @sealedinpov)
+- Название: **Make It Out** (утверждено Рауаном 2026-12-04; Holdout отклонён)
+- Псевдоним: **@makeitout** (на 2026-12-04 страницы с таким адресом нет; запасной @makeitoutpov)
+- Баннер и аватарка: `production/POV/channel/FINAL/`
 - Описание:
 
 You're trapped. The clock is running. Every choice is yours.
 
-Holdout puts you inside the worst night of someone's life — first person, start to finish. A blizzard, a fire, a flood, a locked door. No narrator, no superpowers, just ordinary people and real survival physics.
+Make It Out puts you inside the worst night of someone's life — first person, start to finish. A blizzard, a fire, a flood, a locked door. No narrator, no superpowers, just ordinary people and real survival physics.
 
 At every turning point the story stops and asks: what would YOU do? Comment A or B — then see what it costs.
 

@@ -467,3 +467,6 @@ touched: production/POV/E001/v3/sound_v3.py
 
 ## [2026-12-04 20:10] setup | POV-канал: название Holdout утверждено; баннер, аватарка, тексты публикации E001
 touched: wiki/channel/pov-channel.md, production/POV/E001/v3/publish/publish.md, production/POV/channel/make.mjs
+
+## [2026-12-04 21:30] setup | POV-канал: название Make It Out вместо Holdout; выбраны аватарка (глаз-скважина) и баннер (две двери)
+touched: wiki/channel/pov-channel.md, production/POV/E001/v3/publish/publish.md, production/POV/channel/
