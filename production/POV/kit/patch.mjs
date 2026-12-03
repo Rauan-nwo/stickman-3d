@@ -41,8 +41,9 @@ const differs = (a, b) => { if (!a || !b || a.length !== b.length) return true; 
 let todo = [];
 if (opt('--import')) {
   console.log(`режу ${opt('--import')} на куски по ${man.chunk} с…`);
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', String(opt('--import')), '-an', '-c:v', 'libx264', '-crf', '19', '-pix_fmt', 'yuv420p', '-force_key_frames', `expr:gte(t,n_forced*${man.chunk})`,
-    '-f', 'segment', '-segment_time', String(man.chunk), '-reset_timestamps', '1', join(dir, 'c%04d.mp4')], { stdio: 'inherit' });
+  // каждый кусок режется отдельно и ровно по кадрам (сегментатор ffmpeg режет по своим ключевым кадрам — границы плывут)
+  for (let i = 0; i < n; i++) { const a = i * per, len = Math.min(per, info.FRAMES - a);
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', (a / info.FPS).toFixed(4), '-i', String(opt('--import')), '-frames:v', String(len), '-an', '-c:v', 'libx264', '-crf', '19', '-pix_fmt', 'yuv420p', name(i)], { stdio: 'inherit' }); }
   for (let i = 0; i < n; i++) { man.hashes[i] = await prints(i); if (i % 10 === 0) console.log(`отпечатки ${i}/${n}`); }
 } else if (opt('--all')) { todo = [...Array(n).keys()]; man.hashes = {}; }
 else {
