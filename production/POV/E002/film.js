@@ -161,15 +161,17 @@ DANA.emote([[0, { eyes: 'wideS', mouth: 'o', brows: [18, .5] }], [E.hook_cut, { 
 MARCO.emote([[0, { eyes: 'lid', mouth: 'flat', brows: [8, .3] }], [E.street, { eyes: 'rest', mouth: 'smile', brows: [0, 0] }]]);
 REYES.emote([[0, { mouth: 'flat', brows: [8, -.3] }]]);
 THEO.arms([[ls(24), le(24), { R: [250, -640] }], [ls(27), le(27), { R: [220, -520] }], [ls(33), le(33), { R: [230, -520] }], [ls(49), le(49), { L: [-200, -720], R: [200, -720] }], [ls(97), le(97), { R: [260, -660] }], [ls(106), le(106), { R: [240, -620] }]]);
-DANA.arms([[E.dana_button, le(14), { R: [240, -560] }], [E.dana_handle, le(34), { L: [-150, -520], R: [150, -520] }], [E.dana_chair, le(48) + .6, { L: [-190, -830], R: [190, -830] }], [E.under_door + 1.4, E.tape + 2.4, { L: [-170, -800], R: [170, -800] }]]);
+DANA.arms([[E.dana_button, le(14), { R: [240, -560] }], [E.dana_handle, le(34), { L: [-150, -520], R: [150, -520] }], [E.dana_chair, le(48) + .6, { L: [-190, -830], R: [190, -830] }], [E.under_door + 1.4, E.tape + 3.8, { L: [-170, -800], R: [170, -800] }]]);
 MARCO.arms([[E.tape + .6, E.vent + 1.6, { L: [-150, -900], R: [150, -900] }], [E.marco_bag, le(116), { R: [250, -560] }]]);
 REYES.arms([[ls(43), le(43), { R: [240, -700] }]]);
 
 // ---------- камера-глаза: [t, позиция, взгляд] ----------
 const K = [], k = (t, p, l) => K.push([t, p, l]);
 // ключи вдоль пути по лестнице: камера идёт по точкам [x, z, y] от t0 до t1 и смотрит вперёд-вниз
-function along(t0, t1, pts, { ahead = 2, drop = .55 } = {}) { const L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], (pts[i][2] - pts[i - 1][2])));
-  pts.forEach((p, i) => { const q = pts[Math.min(pts.length - 1, i + ahead)], far = q === p ? [p[0] + (p[0] - pts[i - 1][0]), p[1] + (p[1] - pts[i - 1][1]), p[2]] : q; k(t0 + (t1 - t0) * L[i] / L[L.length - 1], [p[0], p[2] + EYE, p[1]], [far[0], far[2] + EYE - drop, far[1]]); }); }
+function along(t0, t1, pts, { ahead = 2.6, drop = .5, stepM = .7 } = {}) { const L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]));
+  const T = L[L.length - 1], at = d => { d = Math.max(0, Math.min(T, d)); let i = 1; while (i < L.length - 1 && L[i] < d) i++; const f = (d - L[i - 1]) / Math.max(1e-6, L[i] - L[i - 1]); return pts[i - 1].map((v, q) => v + (pts[i][q] - v) * f); };
+  const n = Math.max(2, Math.round(T / stepM)); for (let q = 0; q <= n; q++) { const d = T * q / n, p = at(d), a = d + ahead <= T ? at(d + ahead) : (() => { const e = at(T), b = at(T - .6); return [e[0] + (e[0] - b[0]) * 2, e[1] + (e[1] - b[1]) * 2, e[2]]; })();
+    k(t0 + (t1 - t0) * q / n, [p[0], p[2] + EYE, p[1]], [a[0], a[2] + EYE - drop, a[1]]); } }
 // хук: дверь архива на 65-м
 k(0, [ARCH_CAM[0], 1.5, ARCH_CAM[1]], [-7, 1.25, -1]); k(E.hook_hand, [ARCH_CAM[0], 1.5, ARCH_CAM[1]], [-7, 1.2, -1]); k(ls(2), [ARCH_CAM[0], 1.5, ARCH_CAM[1]], [-4.7, 1.5, -1.9]); k(ls(3), [ARCH_CAM[0], 1.5, ARCH_CAM[1]], [-5.6, 1.5, -2.6]); k(ls(4) - .2, [ARCH_CAM[0], 1.5, ARCH_CAM[1]], [-7, 1.2, -1]); k(E.hook_cut - .001, [ARCH_CAM[0], 1.5, ARCH_CAM[1]], [-7, 1.2, -1]);
 k(E.hook_cut, [-.6, 1.22, -8.72], [1.75, 1.4, -8.2]); k(E.title_end, [-.6, 1.22, -8.72], [1.75, 1.4, -8.2]);
@@ -177,7 +179,7 @@ k(E.hook_cut, [-.6, 1.22, -8.72], [1.75, 1.4, -8.2]); k(E.title_end, [-.6, 1.22,
 const DESK = [-.6, 1.22, -8.72];
 k(E.f80, DESK, [1.75, 1.4, -8.2]); k(le(7), DESK, [1.75, 1.4, -8.2]); k(E.theo_walks + 1.0, DESK, [-3.0, 1.45, -7.6]); k(le(8), DESK, [-2.4, 1.45, -7.6]); k(ls(9) + .3, DESK, [1.75, 1.4, -8.2]); k(ls(10) + .3, DESK, [-2.4, 1.45, -7.6]);
 k(E.marco_text + .5, DESK, [-.3, .95, -9.6]); k(E.thump, DESK, [-.3, .95, -9.6]); k(E.coffee + .3, DESK, [-.35, .78, -9.5]); k(E.chirp + .2, DESK, [-.35, .78, -9.5]); k(E.pa + .7, DESK, [-3, 3.0, -7]); k(ls(11), DESK, [-3, 3.0, -7]); k(E.to_window, DESK, [-2.4, 1.45, -7.6]);
-k(E.to_window + .9, [.7, EYE, -8.6], [.7, 1.3, -12]); k(E.to_window + 2.4, [.7, EYE, -11.1], [.7, 1.0, -13]); k(E.look_down + 1.0, [.7, EYE, -11.2], [1.6, -3.5, -13.6]); k(ls(12), [.7, EYE, -11.2], [1.6, -3.5, -13.6]); k(le(12), [.7, EYE, -11.2], [-2.4, 1.4, -11.1]); k(E.lobby - .001, [.7, EYE, -11.2], [-2.4, 1.4, -11.1]);
+k(E.to_window + .9, [.7, EYE, -8.6], [.7, 1.3, -12]); k(E.to_window + 2.6, [.7, EYE, -11.1], [.7, 1.2, -14]); k(E.look_down + 1.6, [.7, EYE, -11.45], [2.4, -2.2, -16]); k(ls(12), [.7, EYE, -11.2], [2.4, -2.2, -16]); k(le(12), [.7, EYE, -11.2], [-2.4, 1.4, -11.1]); k(E.lobby - .001, [.7, EYE, -11.2], [-2.4, 1.4, -11.1]);
 // лифтовый холл
 const LOB = [1.2, EYE, -.4];
 k(E.lobby, LOB, [3.6, 1.6, 2.1]); k(E.dana_button + 1.4, LOB, [3.7, 2.2, 3.3]); k(ls(13), LOB, [-.6, 1.5, 1.3]); k(ls(14) + .2, LOB, [3.3, 1.5, 2.1]); k(ls(15) + .2, LOB, [-.6, 1.5, 1.3]); k(E.dial + .4, LOB, [1.4, 1.1, 1.2]); k(le(21), LOB, [1.4, 1.1, 1.2]); k(ls(22) + .3, LOB, [3.3, 1.5, 2.1]); k(ls(23) + .3, LOB, [-.6, 1.5, 1.3]); k(E.to_plan - .001, LOB, [-.6, 1.5, 1.3]);
@@ -216,7 +218,7 @@ k(E.archive, AC, [-7, 1.25, -1]); k(le(83), AC, [-7, 1.2, -1]); k(le(84), AC, [-
 k(E.pull_out + .8, [-6.7, 1.5, -3.7], [-7, 1.2, -1.2]); k(E.pull_out + 2.5, [-6.7, 1.5, -3.7], [-7.6, 1.4, -2.75]); k(le(88), [-6.7, 1.5, -3.7], [-7.6, 1.4, -2.75]); k(ls(89) + .3, [-6.7, 1.5, -3.7], [-6.0, 1.5, -1.75]); k(E.thump2 + .4, [-6.7, 1.5, -3.7], [-10, 2.7, -2]); k(E.lost + .8, [-6.7, 1.5, -3.7], [-12, 2.2, -2.2]); k(E.dial2 + .5, [-6.7, 1.5, -3.7], [-6.6, 1.0, -2.0]); k(le(94), [-6.7, 1.5, -3.7], [-6.6, 1.0, -2.0]); k(ls(95) + .3, [-6.7, 1.5, -3.7], [-5.4, 1.5, -1.6]); k(ls(96) + .3, [-6.7, 1.5, -3.7], [-7.6, 1.5, -2.75]); k(E.choice3_in + .5, [-6.7, 1.5, -3.7], [0, 2.2, -2.2]); k(E.room - .001, [-6.7, 1.5, -3.7], [0, 2.2, -2.2]);
 // переговорка 6512: одним куском
 k(E.room, [7.0, EYE, -6.6], [11.3, 1.5, -7.0]); k(E.into_room, [8.6, EYE, -7.2], [11.6, 1.5, -7.6]); k(E.into_room + 2.0, [11.2, EYE, -8.0], [13.5, 1.4, -8.0]); k(E.into_room + 3.0, [13.4, EYE, -8.6], [15, 1.3, -8.4]); k(E.door_close + .6, [13.4, EYE, -8.6], [12.1, 1.2, -8.0]); k(ls(98) + .2, [13.4, EYE, -8.6], [14.9, 1.5, -6.6]);
-k(E.cooler + .6, [13.5, EYE, -7.9], [17.3, 1.05, -6.5]); k(E.cooler + 2.3, [16.55, EYE, -7.05], [17.3, 1.05, -6.5]); k(E.cooler + 3.3, [16.55, EYE, -7.05], [17.3, .95, -6.5]); k(E.under_door + 1.6, [12.8, .75, -8.0], [12.1, .08, -8.0]); k(le(99) + 1.6, [12.8, .75, -8.0], [12.1, .08, -8.0]); k(ls(100) + .3, [12.8, .9, -8.0], [12.1, 2.1, -8.0]); k(E.tape + 1.4, [12.8, 1.2, -8.1], [12.15, 1.9, -7.4]); k(E.vent + .6, [13.1, EYE, -8.9], [17.2, 2.9, -8.3]); k(E.vent + 1.4, [13.1, EYE, -8.9], [17.2, 2.9, -8.3]);
+k(E.cooler + .6, [13.5, EYE, -7.9], [17.3, 1.05, -6.5]); k(E.cooler + 2.3, [16.55, EYE, -7.05], [17.3, 1.05, -6.5]); k(E.cooler + 3.3, [16.55, EYE, -7.05], [17.3, .95, -6.5]); k(E.under_door + 1.6, [13.0, .8, -8.0], [12.15, .1, -8.0]); k(ls(100) - .1, [13.0, .8, -8.0], [12.15, .1, -8.0]); k(ls(100) + .4, [13.45, 1.4, -8.35], [12.1, 1.75, -7.8]); k(E.tape + 2.6, [13.45, 1.45, -8.35], [12.1, 1.6, -7.5]); k(E.vent + .6, [13.1, EYE, -8.9], [17.2, 2.9, -8.3]); k(E.vent + 1.4, [13.1, EYE, -8.9], [17.2, 2.9, -8.3]);
 k(ls(102) + .3, [13.1, EYE, -8.9], [12.9, 1.0, -8.3]); k(le(105), [13.1, EYE, -8.9], [12.9, 1.0, -8.3]); k(ls(106) + .3, [13.1, EYE, -8.9], [14.9, 1.5, -6.6]); k(E.window + 1.0, [13.1, EYE, -10.6], [15, 1.4, -12]); k(E.window + 2.2, [15.0, EYE, -11.25], [15.4, .6, -13]); k(E.phone_dies, [15.0, EYE, -11.25], [15.6, -2.5, -14]); k(E.phone_dies + 1.3, [15.0, EYE, -11.25], [15.2, 1.0, -11.9]);
 k(E.silence + 1.4, [15.0, .95, -11.2], [12.1, 1.6, -8.0]); k(E.silence + 4.2, [15.0, .95, -11.2], [12.1, 2.05, -8.0]); k(E.knock, [15.0, .95, -11.2], [12.1, 2.05, -8.0]); k(E.knock + .5, [15.0, 1.1, -11.2], [12.1, 1.5, -8.0]); k(ls(108), [15.0, EYE, -11.1], [12.1, 1.5, -8.0]); k(E.f60 - .001, [14.6, EYE, -10.6], [12.6, 1.5, -8.0]);
 // мимо 60-го
@@ -305,7 +307,7 @@ function setAt(t) {
   S.doors.B.set(z === 65 && !hook ? .8 * (1 - sp(t, E.f65 + .3, E.f65 + 1.6)) : 0);
   S.setArchiveBlocked(hook || (z === 65 && t < E.pull_out)); S.doors.archive.set(hook ? 0 : z === 65 ? lerpKeys(t, [[E.handle, 0], [E.stuck, .07], [E.push, .07], [E.gap, .2], [E.pull_out, .2], [E.pull_out + .8, .95]]) : 0);
   S.doors.room.set(z === 65 && t >= E.room && t < E.f60 ? (t < E.door_close + .2 ? .92 : t < E.rescued - .4 ? .92 * (1 - sp(t, E.door_close + .2, E.door_close + .9)) : .92 * sp(t, E.rescued - .4, E.rescued + .5)) : 0, -1);
-  S.setSeal(z === 65 && !hook ? sp(t, E.under_door + 1.2, E.under_door + 3.2) * (t < E.rescued - .4 ? 1 : 0) : 0, z === 65 && !hook && t < E.rescued - .4 ? sp(t, E.tape, E.tape + 2.4) : 0, z === 65 && !hook && t >= E.vent + .9);
+  S.setSeal(z === 65 && !hook ? sp(t, E.under_door + 1.8, E.under_door + 4.4) * (t < E.rescued - .4 ? 1 : 0) : 0, z === 65 && !hook && t < E.rescued - .4 ? sp(t, E.tape + .4, E.tape + 3.6) : 0, z === 65 && !hook && t >= E.vent + .9);
   S.coolerBottle.scale.y = 1 - .35 * sp(t, E.cooler + 2.3, E.cooler + 3.4);
   S.mug.position.y = .765 + (t >= E.thump && t < E.thump + 1.2 ? .004 * Math.sin((t - E.thump) * 40) * (1 - (t - E.thump) / 1.2) : 0);
   S.ext.visible = !(z === 65 && t >= ls(85) + 1.6 && !hook);
@@ -353,7 +355,7 @@ function frame(f) {
   else if (R(E.hand_door, E.stuck + .9)) F.left.reach(-.02, -.02);
   else if (R(E.push, E.gap + .5)) F.left.reach(-.03, -.12 + .01 * Math.sin(t * 16));
   else if (R(E.cooler + 2.3, E.cooler + 3.4)) F.left.reach(.02, -.12);
-  else if (R(E.under_door + 1.5, le(99) + 1.6)) F.left.reach(.0 + .03 * Math.sin(t * 6), -.16);
+  else if (R(E.under_door + 1.5, ls(100))) F.left.reach(.0 + .03 * Math.sin(t * 6), -.16);
   else F.left.hide();
   if (CLEAN) { F.phone.pose('hidden'); F.left.hide(); F.hud(t, { noSubs: true }); } else hudAt(t);
   F.render(t);
