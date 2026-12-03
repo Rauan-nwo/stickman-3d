@@ -61,7 +61,7 @@ export function rigPose(S, R, { view = 'front', facing = 1 } = {}) {
     const flip = dn < -20 * u ? -1 : 1, base = flat ? -(Math.sign(shx - g.cx) || sd) * flip : Math.sign(sp) * flip;
     P.hands.push(to);
     return { from, to, L: (A && A.L ? A.L : 1) * g.armL, bend: ((A && A.bend) ?? 1) * base, sag: A && A.sag,
-      hand: A && A.hand != null ? A.hand : g.hand, layer: flat ? (view === 'back' ? 'mid' : S.rig.armLayer || 'front') : depth > 0 ? 'front' : 'behind' };
+      hand: A && A.hand != null ? A.hand : g.hand, layer: flat ? (view === 'back' ? (S.rig.backArmLayer || 'mid') : S.rig.armLayer || 'front') : depth > 0 ? 'front' : 'behind' };
   });
   P.psi = psi;
   return P;

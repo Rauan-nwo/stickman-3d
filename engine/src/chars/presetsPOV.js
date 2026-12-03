@@ -111,21 +111,28 @@ HATS.P_theo = (x, H, S, VW, p = {}) => {
   x.restore();
   if (!G.back) path(x, [[-r * .5 + G.off * .4, -r * .86], [-r * .1 + G.off * .4, -r * .96]], 6, 'rgba(255,255,255,.35)');   // блик на лысине
 };
-// каре до подбородка (Дана)
+// каре до подбородка (Дана). Поворот головы: d = −1…1 — куда смотрит лицо. Со стороны лица прядь укорачивается и уходит за край,
+// со стороны затылка волосы закрывают ухо и пол-головы, вся шапка сдвигается к затылку (замечание Рауана 2026-12-04: причёска не шла за ракурсом)
 HATS.P_bob = (x, H, S, VW, p = {}) => {
   const G = geo(S, VW, p), r = G.r, ink = S.colors.ink, hc = S.colors.hair, o = G.off * .5;
   if (G.back) { poly(x, [[-r * 1.1, r * .6], [-r * 1.16, -r * 1.25, 0, -r * 1.18], [r * 1.16, -r * 1.25, r * 1.1, r * .6], [0, r * .78, -r * 1.1, r * .6]], hc, ink, S.lw); return; }
-  poly(x, [[-r * 1.1, r * .55], [-r * 1.16, -r * 1.25, o * .3, -r * 1.18], [r * 1.16, -r * 1.25, r * 1.1, r * .55], [r * .88 + o * .3, r * .5], [r * .98 + o, -r * .45, o + r * .15, -r * .6], [o - r * .8, -r * .5, -r * .88 + o * .3, r * .5]], hc, ink, S.lw);
-  path(x, [[-r * .55 + o, -r * .92], [-r * .15 + o, -r * 1.04]], 5, 'rgba(255,255,255,.2)');
+  const d = G.off / (r * .62), ad = Math.abs(d), bx = -d * r * .12, face = sd => sd * d > .05;
+  const inner = sd => (face(sd) ? sd * r * Math.min(1.07, .88 + .32 * ad) : sd * r * (.88 - .86 * ad)), bot = sd => (face(sd) ? r * (.5 - .95 * ad) : r * .58), outer = sd => (face(sd) ? sd * r * (1.1 - .04 * ad) : sd * r * 1.1 + bx);
+  poly(x, [[outer(-1), bot(-1)], [-r * 1.16 + bx, -r * 1.25, o * .3 + bx, -r * 1.18], [r * 1.16 + bx, -r * 1.25, outer(1), bot(1)], [inner(1), bot(1)], [inner(1) + r * .1, -r * .45, o + r * .15, -r * .6], [inner(-1) + r * .08, -r * .5, inner(-1), bot(-1)]], hc, ink, S.lw);
+  path(x, [[-r * .55 + o + bx, -r * .92], [-r * .15 + o + bx, -r * 1.04]], 5, 'rgba(255,255,255,.2)');
 };
-// кудри (Марко)
+// кудри (Марко): дуга завитков со стороны затылка спускается к шее, со стороны лица поднимается; затылок закрыт волосами
 HATS.P_curly = (x, H, S, VW, p = {}) => {
   const G = geo(S, VW, p), r = G.r, ink = S.colors.ink, hc = S.colors.hair, o = G.off * .4;
-  const a0 = G.back ? -200 : -172, a1 = G.back ? 20 : -8;
-  for (let a = a0; a <= a1; a += 24) { const q = a * Math.PI / 180; ell(x, Math.cos(q) * r * .98 + o * .3, Math.sin(q) * r * .98, r * .3, r * .3, hc, ink, S.lw); }
-  if (G.back) poly(x, [[-r * 1.0, r * .2], [-r * 1.08, -r * 1.15, 0, -r * 1.1], [r * 1.08, -r * 1.15, r * 1.0, r * .2], [0, r * .4, -r * 1.0, r * .2]], hc, null);
-  else poly(x, [[-r * .98, -r * .2], [-r * 1.04, -r * 1.1, o * .3, -r * 1.06], [r * 1.04, -r * 1.1, r * .98, -r * .2], [r * .6 + o, -r * .66, o, -r * .6], [o - r * .6, -r * .66, -r * .98, -r * .2]], hc, null);
-  for (const [a, b] of [[-.45, -.92], [.05, -1.0], [.5, -.88]]) ell(x, a * r + o, b * r, r * .2, r * .17, hc, ink, S.lw * .7);
+  if (G.back) { for (let a = -205; a <= 25; a += 23) { const q = a * Math.PI / 180; ell(x, Math.cos(q) * r * .98, Math.sin(q) * r * .98, r * .3, r * .3, hc, ink, S.lw); }
+    poly(x, [[-r * 1.0, r * .3], [-r * 1.08, -r * 1.15, 0, -r * 1.1], [r * 1.08, -r * 1.15, r * 1.0, r * .3], [0, r * .55, -r * 1.0, r * .3]], hc, null); return; }
+  const d = G.off / (r * .62), ad = Math.abs(d), sg = d >= 0 ? 1 : -1, bx = -d * r * .14;
+  const aFace = -8 - 46 * ad, aBack = -172 - 62 * ad;                                    // у лица дуга кончается выше, у затылка — ниже
+  const a0 = sg > 0 ? aBack : -180 - aFace, a1 = sg > 0 ? aFace : -180 - aBack;          // для взгляда влево дуга зеркальна
+  for (let a = a0; a <= a1 + .01; a += (a1 - a0) / Math.round((a1 - a0) / 23)) { const q = a * Math.PI / 180; ell(x, Math.cos(q) * r * .98 + bx, Math.sin(q) * r * .98, r * .3, r * .3, hc, ink, S.lw); }
+  if (ad > .1) ell(x, -sg * r * .5 + bx, -r * .12, r * .58 * ad, r * .82, hc, null);                                                  // затылок
+  poly(x, [[-r * .98 + bx, -r * .2], [-r * 1.04 + bx, -r * 1.1, o * .3 + bx, -r * 1.06], [r * 1.04 + bx, -r * 1.1, r * .98 + bx, -r * .2], [r * .6 + o, -r * .66, o, -r * .6], [o - r * .6, -r * .66, -r * .98 + bx, -r * .2]], hc, null);
+  for (const [a, b] of [[-.45, -.92], [.05, -1.0], [.5, -.88]]) ell(x, a * r + o * .6 + bx, b * r, r * .2, r * .17, hc, ink, S.lw * .7);
 };
 // пожарная каска с козырьком и щитком (Рейес)
 HATS.P_helmet = (x, H, S, VW, p = {}) => {
@@ -201,7 +208,8 @@ function toon({ name, unit, skin, hair, top, pants, shoes, hat, inside = [], out
     face: { draw: faceToon, mr: r, fs: 1.45, restEye: 'wide', restMouth: 'smile', brows: true, browCol: dark(hair, .85),
       eyes: [{ x: -58, y: -6, rx: 24, ry: 30, lw: 6, tilt: 0 }, { x: 58, y: -6, rx: 24, ry: 30, lw: 6, tilt: 0 }],
       mouth: [0, 92], mouthBig: [0, 96], ms: 1.05, ...face },
-    rig: { hipY, sh: [[-92, by - 112], [92, by - 112]], armL: 250, sag: 1, armLayer: 'mid', hipX: 36, groundY: -12, legL: 345, plantLegs: .02, footL: 34 },
+    rig: { hipY, sh: [[-92, by - 112], [92, by - 112]], armL: 250, sag: 1, armLayer: 'mid', backArmLayer: 'behind',   // со спины руки перед корпусом (за ним для зрителя)
+      hipX: 36, groundY: -12, legL: 345, plantLegs: .02, footL: 34 },
     hand: { r: 26, fill: skin },
     stance: 'stand',
     stances: { stand: { arms: 'auto', limbs: [...leg(-1), ...leg(1)] }, sitR: sit(1), sitL: sit(-1), floorR: floorSit(1), floorL: floorSit(-1) },
