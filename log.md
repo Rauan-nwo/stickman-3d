@@ -449,3 +449,6 @@ touched: raw/research/2026-12-03-basis-headlamp-guy-breakdown.md, raw/research/2
 
 ## [2026-12-04 04:20] setup | POV-канал: wiki-страницы формата и процесса (pov-channel, pov-production-workflow), проверка рига rigcheck
 touched: wiki/channel/pov-channel.md, wiki/craft/pov-production-workflow.md, index.md, production/POV/kit/
+
+## [2026-12-04 06:30] video | POV E001: исследования идей и ремесла (pov-idea-research-brainstorm, pov-survival-craft-study), сценарий v3 «−148°F: 12 Hours Locked Inside a Supermarket» (~13 мин, 156 реплик) — на утверждение
+touched: raw/research/2026-12-04-pov-idea-research-brainstorm.md, raw/research/2026-12-04-pov-survival-craft-study.md, production/POV/E001/script_v3.md
