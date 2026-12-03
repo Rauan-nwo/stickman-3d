@@ -479,3 +479,6 @@ touched: production/POV/E002/script.md, wiki/videos/E002-80th-floor-fire.md, raw
 
 ## [2026-12-05 03:10] video | POV E002 — герои приняты, голоса выбраны и озвучены (119 реплик, 327 с), лента 9:42, декорация башни и первая постановка всего ролика; QA чисто; статус production
 touched: production/POV/E002/, production/POV/kit/, engine/src/chars/presetsPOV.js, wiki/videos/E002-80th-floor-fire.md
+
+## [2026-12-04 00:20] video | POV E002 — первый полный рендер кусками (63 куска), 10:23, склеен со звуком: out/E002_v1.mp4
+touched: production/POV/E002/out/ (вне git)
