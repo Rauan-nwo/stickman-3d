@@ -23,6 +23,6 @@ const fh = 2 * Math.tan(THREE.MathUtils.degToRad(30)) * .5, ov = new THREE.Mesh(
 function frame(f) { const t = f / FPS, c = camAt(t), p = R.pos(t); cam.position.set(c.x, c.y, c.z); cam.lookAt(p.x * .8, 1.3, p.z * .6 - 1); S.update(t); R.update(t, cam);
   hg.clearRect(0, 0, W, H); if (t >= 10 && t < 12.8) subtitle(hg, W, H, { name: 'RAY', color: '#8fc3ff', text: 'Dee, come up front. Something is wrong with the parking lot lights.' }); hudT.needsUpdate = true;
   renderer.render(scene, cam); }
-window.OBST = S.obstacles; window.FPS = FPS; window.FRAMES = DUR * FPS; window.draw = frame;
+window.OBST = S.obstacles; window.PTS = S.points; window.FPS = FPS; window.FRAMES = DUR * FPS; window.draw = frame;
 window.QA = () => { for (let f = 300; f < 310; f++) frame(f); return runQA({ dur: DUR, obstacles: S.obstacles, camAt, actors: [R], texts: FIT_LOG }); };
 if (!location.search.includes('render')) frame(120);

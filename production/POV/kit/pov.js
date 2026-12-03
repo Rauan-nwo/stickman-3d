@@ -1,0 +1,108 @@
+// POV kit / pov.js — каркас ролика «от первого лица»: рендер, камера-глаза, рука с телефоном, плашки и подписи, эффекты взгляда.
+// Серия описывает ДАННЫЕ (ключи камеры, дорожки героев, состояния по времени), каркас делает остальное одинаково во всех роликах.
+//
+//   const F = createPov({ W, H, fps, dur, cuts, lines (timeline.lines), who: { RORY: ['RORY (YOU)', '#ffcf6b'], ... } });
+//   F.scene, F.cam — three.js; F.camKeys([[t, [x,y,z], [lx,ly,lz]], ...]) — ключи «глаз»; между ключами плавно, склейки — в cuts
+//   F.phone.screen(fn(g, w, h)) — нарисовать экран телефона; F.phone.pose('up' | 'down' | 'hidden' | 'torch')
+//   F.left.show(fn(g)) / F.left.hide() — предмет в левой руке (холст 500×700)
+//   F.hud(t, { plate: { hour, temp, note }, shelter: '+45°F', card: { title, a, b, k }, title: {...}, black: 0..1, endCards: [...] })
+//   F.eyes({ blink: 0..1 (веки), woozy: 0..1 (плывёт), frost: 0..1 (иней по краям), scarf: 0..1 (шарф снизу), breath: 0..1 (пар), cold: 0..1 })
+//   F.torch(k) — фонарик телефона;  F.render(t) — кадр;  F.camAt(t) -> { x, y, z } для qa.js
+// Правила формата — wiki/channel/pov-channel.md: выходов из глаз героя нет; голова поворачивается по причине; покачивание шага мало.
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { fitText, wrapText, subtitle } from './hud.js';
+
+const ease = x => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
+const nz = (t, f, s) => Math.sin(t * f * 6.283 + s) * .6 + Math.sin(t * f * 2.31 * 6.283 + s * 2.7) * .4;
+
+export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines = {}, who = {}, fov = 60, skin = '#f2c6a0', sleeve = '#c9473b' }) {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); renderer.setSize(W, H); renderer.setPixelRatio(1);
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .95;
+  document.body.style.margin = 0; document.body.appendChild(renderer.domElement);
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(fov, W / H, .03, 140); scene.add(cam);
+  // фонарик телефона
+  const torch = new THREE.SpotLight(0xfff0d2, 0, 24, .42, .7, 2); torch.castShadow = true; torch.shadow.mapSize.set(1024, 1024); torch.position.set(.25, -.3, -.1); cam.add(torch);
+  const tgt = new THREE.Object3D(); tgt.position.set(0, -.15, -5); cam.add(tgt); torch.target = tgt;
+  // ---- камера
+  let KEYS = [];
+  const V = a => new THREE.Vector3(...a);
+  function camRaw(t) { let i = 0; while (i < KEYS.length - 2 && KEYS[i + 1][0] <= t) i++; const [t0, p0, l0] = KEYS[i], [t1, p1, l1] = KEYS[i + 1] || KEYS[i], k = ease((t - t0) / Math.max(1e-3, t1 - t0));
+    return { p: V(p0).lerp(V(p1), k), l: V(l0).lerp(V(l1), k), speed: V(p0).distanceTo(V(p1)) / Math.max(.1, t1 - t0) * (k > 0 && k < 1 ? 1 : 0) }; }
+  // ---- холсты у камеры: телефон (правая рука), предмет (левая), HUD
+  const mkPlane = (cw, ch, w, h, order) => { const c = document.createElement('canvas'); c.width = cw; c.height = ch; const g = c.getContext('2d'), tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthTest: false, toneMapped: false })); m.renderOrder = order; cam.add(m); return { c, g, tex, m }; };
+  const PH = mkPlane(600, 1000, .21, .35, 10), LF = mkPlane(500, 700, .2, .28, 10);
+  const fh = 2 * Math.tan(THREE.MathUtils.degToRad(fov / 2)) * .5, HUD = mkPlane(W, H, fh * W / H, fh, 30); HUD.m.position.z = -.5;
+  let phPose = 'hidden', phKey = '', lfOn = false;
+  const ink = '#231a20';
+  const tube = (g, pts, w, col) => { const path = () => { g.beginPath(); g.moveTo(...pts[0]); g.quadraticCurveTo(...pts[1], ...pts[2]); }; g.lineCap = 'round'; path(); g.lineWidth = w + 12; g.strokeStyle = ink; g.stroke(); path(); g.lineWidth = w; g.strokeStyle = sleeve; g.stroke(); };
+  const blob = (g, x, y, rx, ry, rot = 0, col = skin) => { g.beginPath(); g.ellipse(x, y, rx, ry, rot, 0, 7); g.fillStyle = col; g.fill(); g.lineWidth = 6; g.strokeStyle = ink; g.stroke(); };
+  const phone = {
+    pose(p) { phPose = p; },
+    // key — строка состояния экрана (перерисовка только при смене); fn(g, x, y, w, h) рисует содержимое экрана
+    screen(key, fn, { glove = false } = {}) { if (key === phKey) return; phKey = key; const g = PH.g; g.clearRect(0, 0, 600, 1000);
+      tube(g, [[600, 1100], [520, 900], [430, 820]], 150); blob(g, 360, 860, 120, 100, -.3, glove ? '#5a6f8a' : skin);
+      g.beginPath(); g.roundRect(110, 60, 380, 760, 44); g.fillStyle = '#1d1f27'; g.fill(); g.lineWidth = 7; g.strokeStyle = ink; g.stroke();
+      g.save(); g.beginPath(); g.roundRect(130, 82, 340, 716, 30); g.clip(); fn(g, 130, 82, 340, 716); g.restore();
+      blob(g, 140, 520, 55, 120, .2, glove ? '#5a6f8a' : skin); PH.tex.needsUpdate = true; },
+  };
+  let lfPos = [-.19, -.23, 1];
+  const left = { show(key, fn) { lfOn = true; if (LF.key === key) return; LF.key = key; LF.g.clearRect(0, 0, 500, 700); fn(LF.g, { tube, blob, skin, ink }); LF.tex.needsUpdate = true; }, hide() { lfOn = false; },
+    at(x, y, s = 1) { lfPos = [x, y, s]; },
+    // рука героя тянется к предмету в центре кадра: x, y — где кисть (доли кадра от центра), glove — варежка, finger — вытянутый палец
+    reach(x = -.02, y = -.06, { glove = false, finger = false, s = 1.5 } = {}) { this.at(x, y - .14 * s, s); this.show('reach' + glove + finger, (g) => { const c = glove ? '#5a6f8a' : skin;
+      tube(g, [[330, 760], [300, 520], [262, 330]], 120); blob(g, 255, 250, 78, 92, -.1, c); if (finger) blob(g, 236, 150, 22, 62, -.05, c); else { for (let i = 0; i < 3; i++) blob(g, 205 + i * 46, 176, 24, 44, -.2 + i * .15, c); } blob(g, 330, 262, 26, 50, .7, c); }); } };
+  // ---- пост: виньетка, зерно, холодный тон, веки, «плывёт», иней по краям
+  const fin = new ShaderPass({ uniforms: { tDiffuse: { value: null }, uT: { value: 0 }, uCold: { value: 0 }, uBlink: { value: 0 }, uWoozy: { value: 0 }, uFrost: { value: 0 } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float uT, uCold, uBlink, uWoozy, uFrost; varying vec2 vUv; float h(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
+      void main(){ vec2 uv=vUv; uv += uWoozy*vec2(sin(uv.y*9.+uT*.11), cos(uv.x*7.+uT*.09))*.012; vec3 c=texture2D(tDiffuse,uv).rgb;
+        if(uWoozy>0.){ c=mix(c,(texture2D(tDiffuse,uv+vec2(.006*uWoozy,0.)).rgb+texture2D(tDiffuse,uv-vec2(.006*uWoozy,0.)).rgb)*.5,.5*uWoozy); c*=1.-.25*uWoozy; }
+        vec2 q=vUv-.5; float r2=dot(q,q); c*=mix(.5,1.,1.-r2*1.5); c=mix(c,c*vec3(.86,.94,1.12),uCold);
+        float fr=smoothstep(.16,.5,r2+ (h(floor(vUv*90.))-.5)*.08)*uFrost; c=mix(c,vec3(.93,.96,1.),fr*.85);
+        c+=(h(gl_FragCoord.xy+uT)-.5)*.04;
+        float lid=smoothstep(0.,.08,abs(vUv.y-.5)-(.5-uBlink*.52)); c*=1.-lid; gl_FragColor=vec4(c,1.); }` });
+  const rt = new THREE.WebGLRenderTarget(W, H, { samples: 4, type: THREE.HalfFloatType });
+  const comp = new EffectComposer(renderer, rt); comp.setSize(W, H); comp.addPass(new RenderPass(scene, cam)); comp.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), .35, .4, .96)); comp.addPass(new OutputPass()); comp.addPass(fin);
+  let EY = { blink: 0, woozy: 0, frost: 0, scarf: 0, breath: 0, cold: 0 };
+  // ---- HUD
+  function hud(t, o = {}) {
+    const g = HUD.g; g.clearRect(0, 0, W, H); g.textBaseline = 'alphabetic';
+    if (EY.breath > .02) { const ph = (t * .42) % 1, a = Math.sin(ph * Math.PI) * .22 * EY.breath; const gr = g.createRadialGradient(W / 2, H * (.86 - ph * .2), 10, W / 2, H * (.86 - ph * .2), 260 + ph * 240); gr.addColorStop(0, `rgba(235,242,250,${a})`); gr.addColorStop(1, 'rgba(235,242,250,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
+    if (EY.scarf > .02) { const y = H * (1 - .2 * EY.scarf); g.fillStyle = '#7d3a34'; g.beginPath(); g.moveTo(0, H); g.lineTo(0, y + 30); g.bezierCurveTo(W * .25, y - 30, W * .75, y + 40, W, y); g.lineTo(W, H); g.closePath(); g.fill(); g.strokeStyle = ink; g.lineWidth = 8; g.stroke();
+      g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = 5; for (let i = 0; i < 26; i++) { g.beginPath(); g.moveTo(i * 78, H); g.lineTo(i * 78 + 40, y + 40); g.stroke(); } }
+    if (o.black) { g.fillStyle = `rgba(5,6,11,${o.black})`; g.fillRect(0, 0, W, H); }
+    if (o.plate) { const P = o.plate, txt = `HOUR ${P.hour} · ${P.temp}°F`; const { size } = fitText(g, txt, { maxW: 560, size: 54, where: 'плашка часа' }); g.font = `bold ${size}px "Segoe UI", Arial`; const w = g.measureText(txt).width + 56, a = P.k ?? 1;
+      g.globalAlpha = a; g.fillStyle = 'rgba(8,10,18,.72)'; g.beginPath(); g.roundRect(60, 54, w, P.note ? 124 : 84, 14); g.fill(); g.fillStyle = '#eaf2ff'; g.textAlign = 'left'; g.fillText(txt, 88, 54 + 58);
+      if (P.note) { const n = fitText(g, P.note, { maxW: w - 56, size: 28, weight: '600', where: 'подпись плашки' }); g.font = `600 ${n.size}px "Segoe UI", Arial`; g.fillStyle = '#9fc0e8'; g.fillText(P.note, 88, 54 + 100); } g.globalAlpha = 1; }
+    if (o.shelter) { const txt = `SHELTER ${o.shelter}`; g.font = 'bold 40px "Segoe UI", Arial'; const w = g.measureText(txt).width + 44; g.fillStyle = 'rgba(8,10,18,.72)'; g.beginPath(); g.roundRect(W - 60 - w, 54, w, 70, 14); g.fill(); g.fillStyle = o.shelterColor || '#ffd9a0'; g.textAlign = 'left'; g.fillText(txt, W - 60 - w + 22, 54 + 49); }
+    if (o.title) { g.globalAlpha = o.title.k ?? 1; g.textAlign = 'center'; g.fillStyle = '#e8f1ff'; const f = fitText(g, o.title.text, { maxW: W - 300, size: 170, where: 'титр' }); g.font = `bold ${f.size}px "Segoe UI", Arial`; g.shadowColor = '#9cc4ff'; g.shadowBlur = 30; g.fillText(o.title.text, W / 2, H / 2 + 50); g.shadowBlur = 0;
+      if (o.title.sub) { g.font = '600 40px "Segoe UI", Arial'; g.fillStyle = '#8ea6c8'; g.fillText(o.title.sub, W / 2, H / 2 + 130); } g.globalAlpha = 1; }
+    if (o.card) { const C = o.card; g.fillStyle = 'rgba(5,6,11,.62)'; g.fillRect(0, 0, W, H); g.textAlign = 'center'; g.fillStyle = '#f1ead8'; g.font = 'bold 84px "Segoe UI", Arial'; g.fillText(C.title || 'WHAT WOULD YOU DO?', W / 2, 330);
+      const row = (y, s, col) => { const f = wrapText(g, s, { maxW: W - 420, size: 56, minSize: 42, maxLines: 2, where: 'карточка выбора' }); g.font = `bold ${f.size}px "Segoe UI", Arial`; g.fillStyle = col; f.lines.forEach((l, i) => g.fillText(l, W / 2, y + i * f.size * 1.2)); };
+      row(480, C.a, '#ffcf6b'); row(640, C.b, '#8fc3ff'); g.fillStyle = '#9a93a6'; g.font = '34px "Segoe UI", Arial'; g.fillText(C.foot || 'Comment A or B', W / 2, 830);
+      g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(W / 2 - 300, 880, 600, 10); g.fillStyle = '#f1ead8'; g.fillRect(W / 2 - 300, 880, 600 * Math.max(0, 1 - (C.k ?? 0)), 10); }
+    if (o.endCards) { g.fillStyle = '#05060b'; g.fillRect(0, 0, W, H); g.textAlign = 'center'; g.fillStyle = '#f1ead8'; g.font = 'bold 76px "Segoe UI", Arial'; g.fillText(o.endCards.title, W / 2, 300);
+      o.endCards.items.forEach((s, i) => { const f = fitText(g, s, { maxW: W - 500, size: 52, where: 'финальные карточки' }); g.font = `bold ${f.size}px "Segoe UI", Arial`; g.fillStyle = ['#ffcf6b', '#8fc3ff', '#ff9b6b'][i % 3]; g.fillText(s, W / 2, 460 + i * 110); }); }
+    if (!o.noSubs) { let cur = null; for (const l of Object.values(lines)) if (t >= l.t - .05 && t < l.t + l.dur + .2) cur = l; if (cur && who[cur.who]) subtitle(g, W, H, { name: who[cur.who][0], color: who[cur.who][1], text: cur.text }); }
+    HUD.tex.needsUpdate = true;
+  }
+  function render(t) {
+    const { p, l, speed } = camRaw(t), walk = Math.min(1, speed / 1.2);
+    const bob = .018 * walk * Math.sin(t * 9.5) + .005 * nz(t, .3, 1), sway = .008 * walk * Math.sin(t * 4.75) + .004 * nz(t, .23, 4), wz = EY.woozy * .05;
+    cam.position.set(p.x + sway, p.y + bob, p.z); cam.lookAt(l.x + wz * nz(t, .2, 2), l.y + bob * .3 + wz * nz(t, .17, 5), l.z); cam.rotateZ(wz * .6 * nz(t, .13, 9));
+    const up = phPose === 'up', tor = phPose === 'torch';
+    PH.m.visible = phPose !== 'hidden'; PH.m.position.set(up ? .03 : .17, (up ? -.13 : -.24) + .004 * nz(t, .5, 7) + EY.cold * .003 * nz(t, 7, 1), -.42); PH.m.rotation.set(up ? -.15 : 0, 0, up ? .02 : -.12);
+    LF.m.visible = lfOn; LF.m.position.set(lfPos[0], lfPos[1] + .004 * nz(t, .45, 3), -.42); LF.m.scale.setScalar(lfPos[2]);
+    fin.uniforms.uT.value = t * fps; fin.uniforms.uCold.value = EY.cold; fin.uniforms.uBlink.value = EY.blink; fin.uniforms.uWoozy.value = EY.woozy; fin.uniforms.uFrost.value = EY.frost;
+    comp.render();
+  }
+  return { W, H, fps, dur, cuts, renderer, scene, cam, phone, left, hud, render,
+    camKeys(k) { KEYS = k; }, camAt(t) { const { p, l } = camRaw(t); return { x: p.x, y: p.y, z: p.z, lx: l.x, lz: l.z }; },   // lx, lz — куда смотрит (для qa: кто в кадре)
+    eyes(o) { EY = { ...EY, ...o }; }, torch(k) { torch.intensity = k; }, ease };
+}

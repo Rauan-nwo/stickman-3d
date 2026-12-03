@@ -4,28 +4,33 @@
 //   1. герой внутри предмета («проходит сквозь стойку»)            5. рывок героя/камеры без склейки
 //   2. камера (герой-зритель) внутри предмета                       6. два героя в одной точке
 //   3. камера ближе 0.8 м к герою (лицо на весь кадр, пересвет)      7. надпись не влезла в плашку (hud.fitText)
-//   4. герой идёт быстрее 2.2 м/с или стоит на месте «шагая»         8. дыра/наложение в дорожке героя
+//   4. герой идёт быстрее 2.2 м/с (run: true — до 4.5) или «шагает» на месте         8. дыра/наложение в дорожке героя
 // Возвращает массив строк; пустой массив = можно рендерить. tools: node kit/qa.mjs <page.html>
 const R_ACTOR = .24, R_CAM = .16, NEAR = .8, V_ACTOR = 2.2, V_CAM = 3.2;
 const inRect = (x, z, o, r) => x > o.min[0] - r && x < o.max[0] + r && z > o.min[1] - r && z < o.max[1] + r;
 const tc = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
 
-export function runQA({ dur, cuts = [], obstacles = [], camAt, actors = [], texts = [], step = .1 }) {
+export function runQA({ dur, cuts = [], obstacles = [], camAt, actors = [], texts = [], step = .1, camRun = [] }) {   // camRun: [[t0, t1]] — где герой-зритель бежит (предел 6 м/с)
   const issues = new Map(), add = (key, t) => { const a = issues.get(key) || []; a.push(t); issues.set(key, a); };
   const isCut = (a, b) => cuts.some(c => c > a - 1e-6 && c <= b + 1e-6);
   let prevCam = null; const prev = new Map();
   for (let t = 0; t <= dur; t += step) {
     const c = camAt(t);
     for (const o of obstacles) if (!o.pass && inRect(c.x, c.z, o, R_CAM)) add(`КАМЕРА внутри «${o.name}»`, t);
-    if (prevCam && !isCut(t - step, t) && Math.hypot(c.x - prevCam.x, c.z - prevCam.z) / step > V_CAM) add('КАМЕРА: рывок без склейки', t);
+    if (prevCam && !isCut(t - step, t) && Math.hypot(c.x - prevCam.x, c.z - prevCam.z) / step > (camRun.some(([a, b]) => t >= a && t <= b) ? 6 : V_CAM)) add('КАМЕРА: рывок без склейки', t);
     prevCam = c;
     const live = [];
     for (const a of actors) { const p = a.pos(t); if (p.hidden) { prev.delete(a); continue; } live.push([a, p]);
       for (const o of obstacles) if (!o.pass && !(p.sitting && o.seat) && inRect(p.x, p.z, o, R_ACTOR)) add(`${a.name} внутри «${o.name}»`, t);
-      if (Math.hypot(c.x - p.x, c.z - p.z) < NEAR) add(`КАМЕРА вплотную к ${a.name} (< ${NEAR} м)`, t);
-      if (p.moving && p.speed > V_ACTOR) add(`${a.name} идёт ${p.speed.toFixed(1)} м/с (> ${V_ACTOR})`, t);
+      const near = p.sitting || p.lying ? .45 : (p.seg.close ? NEAR : 1.3);   // стоящий ближе 1.3 м — голова на весь кадр (ревью 2026-12-04); close: true — задуманный крупный план                       // сидящие/лежащие рядом (тесное укрытие) — допустимо ближе
+      const d = Math.hypot(c.x - p.x, c.z - p.z);
+      // в кадре ли герой: угол между взглядом камеры и направлением на героя < 42° (если серия отдаёт lx, lz)
+      let inView = true; if (c.lx !== undefined) { const vx = c.lx - c.x, vz = c.lz - c.z, ax = p.x - c.x, az = p.z - c.z, cs = (vx * ax + vz * az) / ((Math.hypot(vx, vz) * Math.hypot(ax, az)) || 1); inView = cs > .74; }
+      if (d < .45 || (d < NEAR && !(p.sitting || p.lying)) ) add(`КАМЕРА вплотную к ${a.name} (< ${p.sitting || p.lying ? .45 : NEAR} м)`, t);
+      else if (d < near && inView) add(`${a.name} в кадре ближе ${near} м — голова на весь кадр`, t);
+      if (p.moving && p.speed > (p.seg.run ? 4.5 : V_ACTOR)) add(`${a.name} идёт ${p.speed.toFixed(1)} м/с (> ${V_ACTOR})`, t);
       if (p.moving && p.speed < .25) add(`${a.name} «идёт» на месте (${p.speed.toFixed(2)} м/с)`, t);
-      const q = prev.get(a); if (q && !isCut(t - step, t) && Math.hypot(p.x - q.x, p.z - q.z) / step > V_ACTOR * 1.6) add(`${a.name}: рывок без склейки`, t);
+      const q = prev.get(a); if (q && !isCut(t - step, t) && !(q.seg !== p.seg && p.seg.cut) && Math.hypot(p.x - q.x, p.z - q.z) / step > V_ACTOR * 1.6) add(`${a.name}: рывок без склейки`, t);
       prev.set(a, p); }
     for (let i = 0; i < live.length; i++) for (let j = i + 1; j < live.length; j++) if (Math.hypot(live[i][1].x - live[j][1].x, live[i][1].z - live[j][1].z) < .4) add(`${live[i][0].name} и ${live[j][0].name} в одной точке`, t);
   }

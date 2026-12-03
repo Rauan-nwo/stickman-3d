@@ -8,6 +8,7 @@
 //     { t0: 0,  t1: 4,  stand: [x, z], look: 'camera' },
 //     { t0: 4,  t1: 9,  walk: [[x, z], [x, z], ...] },          // по ломаной с постоянной скоростью, шаг без скольжения
 //     { t0: 9,  t1: 20, sit: [x, z], seatY: .5, look: [x, z] }, // сидит на высоте сиденья
+//     { t0: 20, t1: 30, lie: [x, z] | t => [x, z], head: рад, awake: false },   // лежит (под одеялом, на санках); hidden: true — героя нет
 //   ]);
 //   ray.say(words)            // [{ start, end }] — интервалы речи героя: рот двигается только на своих словах
 //   ray.emote([[t, { eyes, brows, mouth }], ...])   ray.arms([[t0, t1, { L: [x,y]|'rest', R: ... , prop }], ...])
@@ -58,11 +59,17 @@ export class PovActor {
     const s = this.seg(t); if (!s) return { x: 0, z: 0, hidden: true };
     if (s.hidden) return { x: 0, z: 0, hidden: true, seg: s };
     if (s.walk) { const k = clamp((t - s.t0) / Math.max(.01, s.t1 - s.t0)), p = polyAt(s.walk, s.len * k); return { ...p, moving: k > 0 && k < 1, dist: s.len * k, speed: s.len / Math.max(.01, s.t1 - s.t0), seg: s }; }
+    if (s.lie) { const at = typeof s.lie === 'function' ? s.lie(t) : s.lie; return { x: at[0], z: at[1], moving: false, speed: 0, seg: s, lying: true, sitting: true }; }   // lie: [x, z] или t => [x, z] (едет на санках)
     const at = s.stand || s.sit; return { x: at[0], z: at[1], moving: false, speed: 0, seg: s, sitting: !!s.sit };
   }
   update(t, cam) {
     const p = this.pos(t), S = this.S, u = S.unit, s = p.seg;
     this.mesh.visible = this.shadow.visible = !p.hidden; if (p.hidden) return;
+    if (p.lying) {   // лежит: плоскость почти на полу, головой по s.head (рад, 0 = к −z); глаза закрыты, пока s.awake не true
+      this.mesh.rotation.set(-Math.PI / 2 + .1, s.head ?? 0, 0, 'YXZ'); this.mesh.position.set(p.x, (s.y ?? .14), p.z); this.shadow.visible = false;
+      const pose = { ...gait(this.char, 'stand', 0, { view: 'front', facing: 1 }), eyes: s.awake ? 'rest' : 'closed', mouth: 'flat', ...(s.pose || {}) };
+      for (const [te, v] of this.emo) if (t >= te) Object.assign(pose, v);
+      const x = this.ctx; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, CW, CH); x.translate(CW / 2, FEET_Y); this.char.draw(x, pose); this.tex.needsUpdate = true; this.state = { view: 'lie' }; return; }
     const y0 = s.sit ? (s.seatY ?? .5) + S.pins.seat[1] * u : 0;                     // сидя: точка сиденья рига на высоте ящика
     this.mesh.position.set(p.x, (FEET_Y - CH / 2) * u + y0, p.z); this.mesh.rotation.set(0, Math.atan2(cam.position.x - p.x, cam.position.z - p.z), 0);
     this.shadow.position.set(p.x, .012, p.z);

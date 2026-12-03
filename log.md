@@ -452,3 +452,6 @@ touched: wiki/channel/pov-channel.md, wiki/craft/pov-production-workflow.md, ind
 
 ## [2026-12-04 06:30] video | POV E001: исследования идей и ремесла (pov-idea-research-brainstorm, pov-survival-craft-study), сценарий v3 «−148°F: 12 Hours Locked Inside a Supermarket» (~13 мин, 156 реплик) — на утверждение
 touched: raw/research/2026-12-04-pov-idea-research-brainstorm.md, raw/research/2026-12-04-pov-survival-craft-study.md, production/POV/E001/script_v3.md
+
+## [2026-12-04 17:40] video | POV E001 v3 «−148°F: 12 Hours Locked Inside a Supermarket» — первая полная сборка 12:02 (kit: pov.js, PovActor; QA чисто; звук −14 LUFS)
+touched: production/POV/E001/v3/, production/POV/kit/, production/POV/E001/set_store.js, engine/src/chars/presetsPOV.js

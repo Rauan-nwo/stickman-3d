@@ -1,13 +1,13 @@
 // Лист приёмки героев POV на штатном риге: f=0 — виды/стойки/эмоции; f>=1 — движение (шаг, поворот всем телом, жест, садится с рацией).
 // Стойка в любом виде — gait(C, 'stand', …, { view, facing }) движка: ноги и руки строятся под вид (дальняя рука за корпусом, носки по ходу).
-import { rory, ray, dee, mimicOf, talkMouth, blinkAt } from 'engine';
+import { rory, ray, dee, tom, mimicOf, talkMouth, blinkAt } from 'engine';
 import { gait } from 'engine/chars/gaits.js';
 import { stepPose } from '../kit/step.js';
 import { rigCheck, RADIO_AT } from '../kit/rigcheck.js';
 
 const W = 1920, H = 1080, cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.style.margin = 0; document.body.appendChild(cv);
 const x = cv.getContext('2d');
-const HEROES = [['RORY', rory()], ['RAY', ray()], ['DEE', dee()]];
+const HEROES = [['RORY', rory()], ['RAY', ray()], ['DEE', dee()]], TOM = tom();
 const MIMIC = mimicOf(dee);
 const HEAD_Y = -790, HIP_Y = -355;
 function bg(a = '#efe4cf', b = '#d6c4a4') { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, a); g.addColorStop(1, b); x.fillStyle = g; x.fillRect(0, 0, W, H); }
@@ -26,7 +26,8 @@ function sheet0() {
     ['речь', C => stand(C, 'threeQuarter', -1, 0, { mouth: 'open', brows: [8, 0] })]];
   cols.forEach(([n], i) => txt(n, 175 + i * 232, 92, 22, '#6d5a52'));
   HEROES.forEach(([name, C], r) => { const Y = 400 + r * 300, sc = name === 'RAY' ? .27 : .28; txt(name, 52, Y - 120, 26); cols.forEach(([, fn], i) => put(C, 175 + i * 232, Y, sc, fn(C))); });
-  x.fillStyle = 'rgba(40,20,40,.1)'; x.fillRect(W - 170, 720, 160, 330); put(MIMIC, W - 90, 1000, .28, stand(MIMIC, 'front')); txt('МИМИК-ДИ', W - 90, 1040, 18, '#7a1f2a');
+  put(TOM, W - 90, 400, .28, stand(TOM, 'front')); txt('TOM', W - 90, 440, 18); put(TOM, W - 90, 700, .28, stand(TOM, 'side', -1)); txt('TOM профиль', W - 90, 716, 16);
+  x.fillStyle = 'rgba(40,20,40,.1)'; x.fillRect(W - 170, 760, 160, 300); put(MIMIC, W - 90, 1000, .28, stand(MIMIC, 'front')); txt('МИМИК-ДИ', W - 90, 1040, 18, '#7a1f2a');
 }
 function anim(f) {
   const t = (f - 1) / 30; bg('#e9eef0', '#c9d3d6'); txt('ДВИЖЕНИЕ: ШАГ · ПОВОРОТ ВСЕМ ТЕЛОМ · ЖЕСТ · САДИТСЯ И БЕРЁТ РАЦИЮ', W / 2, 44, 28);
@@ -55,7 +56,7 @@ function anim(f) {
   put(C, 1300, 760, .3, pose); txt('садится, берёт рацию с пояса, говорит', 1300, 800, 20, '#6d5a52');
   C.spec.radioOut = false;
 }
-window.QA = () => rigCheck([...HEROES, ['MIMIC', MIMIC]]);   // node ../kit/qa.mjs out/sheet.html
+window.QA = () => rigCheck([...HEROES, ['TOM', TOM], ['MIMIC', MIMIC]]);   // node ../kit/qa.mjs out/sheet.html
 // отрицательный тест проверок: испорченный герой (встроенное лицо движка, встроенные усы, короткая рука) — rigCheck обязан ругаться
 window.QA_NEG = () => { const B = ray(); B.spec.face = { ...B.spec.face, draw: null, moustache: true }; B.spec.rig = { ...B.spec.rig, armL: 120 }; return rigCheck([['BROKEN', B]]); };
 window.FPS = 30; window.FRAMES = 1 + 180;

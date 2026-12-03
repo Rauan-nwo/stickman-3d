@@ -95,6 +95,17 @@ HATS.P_dee = (x, H, S, VW, p = {}) => {
   poly(x, [[-r * 1.02, -r * .05], [-r * 1.1, -r * 1.2, o * .3, -r * 1.16], [r * 1.1, -r * 1.2, r * 1.02, -r * .05], [r * .6 + o, -r * .62, o - r * .1, -r * .58], [o - r * .7, -r * .5, -r * 1.02, -r * .05]], hc, ink, S.lw);
 };
 
+// короткая стрижка без чуба (Том и статисты)
+HATS.P_short = (x, H, S, VW, p = {}) => {
+  const G = geo(S, VW, p), r = G.r, ink = S.colors.ink, hc = S.colors.hair, o = G.off * .5;
+  if (G.back) { poly(x, [[-r * 1.0, r * .1], [-r * 1.1, -r * 1.2, 0, -r * 1.16], [r * 1.1, -r * 1.2, r * 1.0, r * .1], [0, r * .3, -r * 1.0, r * .1]], hc, ink, S.lw); return; }
+  poly(x, [[-r * 1.02, -r * .1], [-r * 1.1, -r * 1.2, o * .3, -r * 1.14], [r * 1.1, -r * 1.2, r * 1.02, -r * .1], [r * .7 + o, -r * .6, o, -r * .66], [o - r * .7, -r * .6, -r * 1.02, -r * .1]], hc, ink, S.lw);
+};
+// расстёгнутая куртка: тёмная внутренняя полоса (футболка) и борта
+const jacket = inner => (x, B, S, VW) => { if (VW && VW.view === 'back') return; const sh = VW ? (VW.facing || 1) * B.rx * (VW.view === 'side' ? .3 : .12) : 0;
+  poly(x, [[B.cx + sh - 30, B.cy - B.ry], [B.cx + sh + 30, B.cy - B.ry], [B.cx + sh + 22, B.cy + B.ry], [B.cx + sh - 22, B.cy + B.ry]], inner, null);
+  for (const sd of [-1, 1]) path(x, [[B.cx + sh + sd * 30, B.cy - B.ry], [B.cx + sh + sd * 22, B.cy + B.ry]], 5, S.colors.ink); };
+
 // ---------- одежда ----------
 const hoodie = col => (x, B, S, VW) => {
   const back = VW && VW.view === 'back', sh = VW && VW.view !== 'back' ? (VW.facing || 1) * B.rx * (VW.view === 'side' ? .3 : .14) : 0;
@@ -148,6 +159,8 @@ export function ray(over = {}) { return toon({ name: 'ray', unit: .00169, skin: 
   inside: [uniform], outside: [badge, holster], face: { stache: true, restMouth: 'flat' }, colors: { stache: '#b9b4ac' }, ...over }); }
 export function dee(over = {}) { return toon({ name: 'dee', unit: .00154, skin: '#f0c7a8', hair: '#3a2418', top: '#e07a2f', pants: '#3b4660', shoes: '#f0ece2', hat: 'P_dee',
   inside: [hoodie('#e07a2f')], ...over }); }
+export function tom(over = {}) { return toon({ name: 'tom', unit: .00166, skin: '#e8b996', hair: '#2e2420', top: '#55683f', pants: '#3a4660', shoes: '#4a3a2c', hat: 'P_short',
+  inside: [jacket('#d9d2c2')], face: { restMouth: 'flat' }, ...over }); }
 // мимик: та же фигура, но выше на 5 %, без бликов-зрачков (узкий зрачок), зеркальная причёска, рот покоя — слишком широкая улыбка
 export function mimicOf(make) { const C = make(); const S = C.spec; S.unit *= 1.05; S.mirror = true; S.noBlush = true; S.face = { ...S.face, restEye: 'slit', restMouth: 'grin' }; S.name += '_mimic'; return C; }
-export const POV_PRESETS = { rory, ray, dee };
+export const POV_PRESETS = { rory, ray, dee, tom };
