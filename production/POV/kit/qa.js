@@ -1,0 +1,40 @@
+// POV kit / qa.js — автопроверки серии ДО рендера (в браузере, без отрисовки). Серия отдаёт:
+//   window.QA = () => runQA({ dur, cuts: [t,…], obstacles: [{ name, min:[x,z], max:[x,z] }], camAt: t => { x, y, z }, actors: [PovActor,…], texts: FIT_LOG })
+// Каждая ошибка Рауана = проверка здесь (а не строчка в памяти):
+//   1. герой внутри предмета («проходит сквозь стойку»)            5. рывок героя/камеры без склейки
+//   2. камера (герой-зритель) внутри предмета                       6. два героя в одной точке
+//   3. камера ближе 0.8 м к герою (лицо на весь кадр, пересвет)      7. надпись не влезла в плашку (hud.fitText)
+//   4. герой идёт быстрее 2.2 м/с или стоит на месте «шагая»         8. дыра/наложение в дорожке героя
+// Возвращает массив строк; пустой массив = можно рендерить. tools: node kit/qa.mjs <page.html>
+const R_ACTOR = .24, R_CAM = .16, NEAR = .8, V_ACTOR = 2.2, V_CAM = 3.2;
+const inRect = (x, z, o, r) => x > o.min[0] - r && x < o.max[0] + r && z > o.min[1] - r && z < o.max[1] + r;
+const tc = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
+
+export function runQA({ dur, cuts = [], obstacles = [], camAt, actors = [], texts = [], step = .1 }) {
+  const issues = new Map(), add = (key, t) => { const a = issues.get(key) || []; a.push(t); issues.set(key, a); };
+  const isCut = (a, b) => cuts.some(c => c > a - 1e-6 && c <= b + 1e-6);
+  let prevCam = null; const prev = new Map();
+  for (let t = 0; t <= dur; t += step) {
+    const c = camAt(t);
+    for (const o of obstacles) if (!o.pass && inRect(c.x, c.z, o, R_CAM)) add(`КАМЕРА внутри «${o.name}»`, t);
+    if (prevCam && !isCut(t - step, t) && Math.hypot(c.x - prevCam.x, c.z - prevCam.z) / step > V_CAM) add('КАМЕРА: рывок без склейки', t);
+    prevCam = c;
+    const live = [];
+    for (const a of actors) { const p = a.pos(t); if (p.hidden) { prev.delete(a); continue; } live.push([a, p]);
+      for (const o of obstacles) if (!o.pass && !(p.sitting && o.seat) && inRect(p.x, p.z, o, R_ACTOR)) add(`${a.name} внутри «${o.name}»`, t);
+      if (Math.hypot(c.x - p.x, c.z - p.z) < NEAR) add(`КАМЕРА вплотную к ${a.name} (< ${NEAR} м)`, t);
+      if (p.moving && p.speed > V_ACTOR) add(`${a.name} идёт ${p.speed.toFixed(1)} м/с (> ${V_ACTOR})`, t);
+      if (p.moving && p.speed < .25) add(`${a.name} «идёт» на месте (${p.speed.toFixed(2)} м/с)`, t);
+      const q = prev.get(a); if (q && !isCut(t - step, t) && Math.hypot(p.x - q.x, p.z - q.z) / step > V_ACTOR * 1.6) add(`${a.name}: рывок без склейки`, t);
+      prev.set(a, p); }
+    for (let i = 0; i < live.length; i++) for (let j = i + 1; j < live.length; j++) if (Math.hypot(live[i][1].x - live[j][1].x, live[i][1].z - live[j][1].z) < .4) add(`${live[i][0].name} и ${live[j][0].name} в одной точке`, t);
+  }
+  for (const a of actors) { const S = a.segs; for (let i = 1; i < S.length; i++) if (Math.abs(S[i].t0 - S[i - 1].t1) > .02) add(`${a.name}: дыра/наложение в дорожке между отрезками ${i - 1} и ${i} (${S[i - 1].t1} → ${S[i].t0})`, S[i].t0);
+    for (let i = 1; i < S.length; i++) { const e0 = S[i - 1].walk ? S[i - 1].walk[S[i - 1].walk.length - 1] : (S[i - 1].stand || S[i - 1].sit), s1 = S[i].walk ? S[i].walk[0] : (S[i].stand || S[i].sit);
+      if (e0 && s1 && !S[i].cut && !S[i - 1].hidden && !S[i].hidden && Math.hypot(e0[0] - s1[0], e0[1] - s1[1]) > .05) add(`${a.name}: отрезок ${i} начинается не там, где кончился ${i - 1} (телепорт без cut)`, S[i].t0); } }
+  const out = [];
+  for (const [k, ts] of issues) { const rs = []; let a = ts[0], b = ts[0]; for (const t of ts.slice(1)) { if (t - b < step * 1.6) b = t; else { rs.push([a, b]); a = b = t; } } rs.push([a, b]);
+    out.push(`${k}: ${rs.slice(0, 6).map(([x, y]) => (y - x < step ? tc(x) : `${tc(x)}–${tc(y)}`)).join(', ')}${rs.length > 6 ? ` … (+${rs.length - 6})` : ''}`); }
+  for (const f of texts) if (!f.ok) out.push(`НАДПИСЬ не влезла: «${f.text}» в «${f.where}» (${Math.round(f.w)} > ${Math.round(f.max)} px)`);
+  return out;
+}

@@ -193,3 +193,256 @@ touched: production/L004/assets_needed.md, production/L004/film/ (chars_L4.js, s
 
 ## [2026-11-24 13:20] video | L004 — раскадровка и аниматик: 322 плана, 29.5 склеек/мин, средний план 2.03 с, планов > 6 с — 0; разбор конкурента DODTTHzUp1U кадр в кадр и его динамика; аниматик 10:53 отрендерен, энергия по главам ≥ 1.1× его
 touched: production/L004/shotlist.md, production/L004/animatic/ (make_shotlist.py, make_timing.mjs, core.js, conf.js, energy.py, render_all.mjs, prep_assets.ps1, timing.json, words.json), production/L004/competitor/ (shot_for_shot.md, dynamics.md, dynamics/)
+
+## [2026-11-24 15:00] publish | L003 — пакет загрузки: 3 названия, описание с главами, теги, настройки, закреп
+touched: production/L003/publish/{upload.md,description_en.txt}
+
+## [2026-11-24 16:00] ingest | поиск ниши по спросу: первый веб-проход, метод, чеклист VidIQ
+touched: raw/research/2026-11-24-niche-search-web-pass1.md, wiki/analyses/niche-selection.md, index.md
+
+## [2026-11-24 17:30] ingest | скан ниш на YouTube + VidIQ: 20 запросов, выскочки, рекомендации по входу
+touched: raw/research/2026-11-24-niche-scan-youtube-vidiq.md, wiki/analyses/niche-selection.md
+
+## [2026-11-24 18:30] ingest | скан 2: 55 поднишей + замер VidIQ по 13 лидерам
+touched: raw/research/2026-11-24-niche-scan-wave2-55.md, wiki/analyses/niche-selection.md
+
+## [2026-11-25 12:00] publish | L004 — пакет загрузки: 3 названия (оценка vidIQ 98/94/87), описание под широкую аудиторию с главами, дисклеймером, источниками и атрибуцией музыки, 30 тегов по нишам, 3 обложки GPT Image в стиле фильма для «Тест и сравнение»
+touched: production/L004/publish/upload.md, description_en.txt, tags.txt, gpt/*
+
+
+## [2026-11-25 15:00] ingest | скан 3: расширение ниши — преступления компаний, деньги в истории, what if, ограбления (vidIQ, 55 кредитов)
+touched: raw/research/2026-11-25-niche-scan-3-broaden.md
+
+## [2026-11-25 15:20] query | спрос на тему «братья Ханты»: hunt brothers 66k/мес, конк. 27; hunt brothers silver 53k, −58%
+touched: raw/research/2026-11-25-niche-scan-3-broaden.md
+
+## [2026-11-25 16:00] video | L005 — тема (братья Ханты), основа Investigate Money sAABDnmn29Y разобрана, режиссура утверждена: локации эпохи, 4 типа кадров, шкала эмоций, передышка с moneyman ~5:30 (не считается в пороге динамики)
+touched: production/L005/competitor/, production/L005/direction.md, wiki/analyses/niche-selection.md, wiki/channel/longform-channel.md
+
+## [2026-11-25 18:00] video | L005 — факт-чек (Ханты, SEC 1982, Minpeco 1988, CFTC 1989, серебро 2025–26) и сценарий v1 на утверждение: 1 747 слов (~10:45 + паузы), 3 названия, 30 тегов
+touched: raw/research/2026-11-25-l005-hunt-research.md, production/L005/script.md
+
+## [2026-11-25 18:30] video | L005 — по решению Рауана в текст возвращены неподтверждённые ходы конкурента (Мексика, Ilford, «$1 млн в минуту», «20+ встреч») с мягкой подачей + GameStop 2021
+touched: production/L005/script.md
+
+## [2026-11-25 19:00] video | L005 — сценарий утверждён (вариант а, ~1 877 слов); запущены озвучка EN (конвейер L004) и герои + плейты; список героев и локаций — assets_needed.md (~24 героя, ~20 GPT-плейтов, сквозной предмет — ложка)
+touched: production/L005/script.md, production/L005/assets_needed.md
+
+## [2026-11-25 20:30] video | L005 — озвучка EN готова: 11:34.7, 255 строк / 1 894 слова, 164 сл/мин; передышка moneyman 5:41–6:20 (одним дублем), тишина 4.8 с после краха; Bache → «Baytch» в режиссуре; 20 ролей
+touched: production/L005/make_narration.py, production/L005/narration.txt, production/L005/voice_fish/
+
+## [2026-11-25 21:00] video | L005 — герои и плейты до раскадровки (не закоммичено)
+touched: production/L005/film/ (каркас из L004, chars_L5.js, props_L5.js, lint_cast.mjs, staging/ — 20 GPT-плейтов + 3 варианта, разметка, слои параллакса, листы, entries/test), production/L005/assets_needed.md
+
+## [2026-11-25 22:30] video | L005 — герои и плейты до раскадровки: chars_L5.js (32 новых + 19 правок эпохи), 20 новых GPT-плейтов + 3 варианта, слои глубины (Техас, Ливия, хранилище, COMEX), листы и 28 тестовых кадров; на утверждение Рауану
+touched: production/L005/film/, production/L005/assets_needed.md
+
+## [2026-11-25 23:00] video | L005 — Рауан утвердил героев и локации с правками (Банкер крупнее, Волкер выше всех, флаг Мексики, тоба, самолёты 707, 3D-пролёт над вышками); Бриммер как есть; запущен разбор конкурента план за планом и динамика
+touched: production/L005/assets_needed.md
+
+## [2026-11-25 22:30] video | L005 — правки Рауана к героям и плейтам: Банкер, Волкер, тоба, флаг Мексики, 707 на аэродроме, 3D-derricks
+touched: production/L005/film/chars_L5.js, production/L005/film/staging/ (bg_mex_office, bg_airfield, листы, README), production/L005/scenes/derricks/, production/L005/film/out/, production/L005/assets_needed.md
+
+## [2026-11-26 00:30] video | L005 — разбор конкурента план за планом (387 планов, 25.7 склейки/мин, средний 2.33 с) и динамика, цели по главам — competitor/dynamics.md; запущена раскадровка и аниматик
+touched: production/L005/competitor/shot_for_shot.md, production/L005/competitor/dynamics.md, production/L005/competitor/dynamics/
+
+## [2026-11-26 01:00] setup | наш формат лонгов — чек-лист wiki/craft/longform-format.md (конкурент + Топлес + режиссура Рауана, своя волна динамики); L005 раскадровка — цели по главам по шкале эмоций
+touched: wiki/craft/longform-format.md, index.md
+
+## [2026-11-26 03:00] video | L005 — раскадровка v1 (383 плана, аниматик 11:37) — Рауан: «очень много ошибок визуально»; проход правок FIX_1 (обрезанный текст, заглушки, действия, карты, края кадра, шаблоны → в сцены ≤30 %, волна динамики, рывки 20–25/мин), затем 3 независимых ревью и FIX_2
+touched: production/L005/shotlist.md, production/L005/animatic/
+
+## [2026-11-26 04:00] video | L005 — решение Рауана: больше 3D-пространств — оба уровня: 2,5D (8 плейтов: офис Хантов, Bache, правление COMEX, Бока, городок, плавильня, гостиная-71, Конгресс) + полные 3D (зал COMEX, хранилище, ложка; вышки + Х. Л. Хант); чек-лист ошибок заранее — production/L005/QA_CHECKLIST.md
+touched: production/L005/QA_CHECKLIST.md
+
+## [2026-11-26 05:00] lint | L005 — Рауан: «не забывай своды правил с первого ролика»; в QA_CHECKLIST добавлены D2 (кадрирование фонов) и B2 (слои/позы/руки/ноги/свет); запущена сводка всех правил L001–L004 → wiki/craft/longform-rules-index.md
+touched: production/L005/QA_CHECKLIST.md
+
+## [2026-11-26 05:30] lint | свод правил лонгов L001–L004 — wiki/craft/longform-rules-index.md (559 правил, 178 от Рауана, по этапам); 50 недостающих правил добавлены в production/L005/QA_CHECKLIST.md (разд. F)
+touched: wiki/craft/longform-rules-index.md, index.md, production/L005/QA_CHECKLIST.md
+
+## [2026-11-26 06:30] video | L005 — 3D-пространства готовы (comex hook/crash/empty, vault aisle/crane/counter, spoon hook/all/finale/drawer/put, derricks + Х. Л. Хант), 2,5D для 8 плейтов (8 движений, пределы по D2); запущена постановка тремя группами (гл. 0–4, 5–9, 10–14)
+touched: production/L005/scenes/, production/L005/film/staging/
+
+## [2026-11-26 19:40] video | L005 — постановка гл. 10–14 готова (87 планов, check 0, qa motion 0, STAGE_ch10-14.md); гл. 0–4 и 5–9 ещё рендерятся; лимит использования — пауза
+touched: production/L005/film/shots/ch10-14, production/L005/film/STAGE_ch10-14.md
+
+## [2026-11-26 22:30] review | L005 — Рауан отклонил постановку гл. 0–4 (ложка, «сидят на столе», зал COMEX на плейте, обрезанные); ведущий сам просмотрел гл. 0–4 и 10–14 покадрово (шаг 2 с): REVIEW_LEAD_ch0-4.md, REVIEW_LEAD_ch10-14.md — 10 системных проблем (S1–S10) + ~45 по планам; правки розданы: 3D (ложка, весь зал COMEX в 3D), плейты (посадка за столами, швы), постановщики глав
+touched: production/L005/film/REVIEW_LEAD_ch0-4.md, production/L005/film/REVIEW_LEAD_ch10-14.md
+
+## [2026-11-26 23:30] review | L005 — постановка гл. 5–9 готова (134 плана); ведущий просмотрел покадрово: REVIEW_LEAD_ch5-9.md (посадка исправлена; остаются заглушки-сплиты, слайд-шоу в кульминации, руки-трубы, грубый 3D-ящик, вид за окном ведущего); независимое ревью гл. 0–4/10–14 — REVIEW_1_ch0-4_ch10-14.md (249 планов: 20 блокеров, 166 заметно); правки у всех исполнителей
+touched: production/L005/film/REVIEW_LEAD_ch5-9.md
+
+## [2026-11-27 02:45] video | L005 — лимит сброшен; возобновлены 3 исполнителя (3D, плейты/посадка, гл. 0–4) без своих подпомощников; гл. 5–9 и 10–14 — следующей волной
+touched: —
+
+## [2026-11-27 03:30] video | L005 — общие исправления готовы и проверены ведущим: настоящая 3D-ложка, весь зал COMEX в 3D (36 планов), события хранилища и вышек, посадка ЗА столами на 11 плейтах, шов COMEX убран, окно ведущего; запущены гл. 5–9 и 10–14
+touched: production/L005/scenes/, production/L005/film/staging/, production/L005/film/clips3d/
+
+## [2026-11-27 11:00] review | L005 — ведущий просмотрел новые рендеры всех глав: 0–4 (10:03), 5–9, 10–14 — большие улучшения; остатки: руки-трубы, ринг, BORROWED, Бриммер у края (5–9); телефон рукой-трубой, пустой кадр, финальный кадр (10–14); мерцание #108/#139 исправлено
+touched: production/L005/film/
+
+## [2026-11-27 11:40] video | L005 — черновой полный ролик L005_preview_v1.mp4 (11:37, голос); Рауан: «делай звук» — запущен звук (конвейер L004, подача Топлеса, передышка и пауза — тишина); 3D #294–#296 без пульсации, гл. 5–9 пересобираются
+touched: production/L005/film/out/L005_preview_v1.mp4
+
+## [2026-11-27 12:50] video | L005 — полный ролик со звуком: film/out/L005_full_sound.mp4 (11:37, −14.1 LUFS, TP −1.8 dBTP), 1415 эффектов, 24 куска музыки (MacLeod, CC BY 4.0), 8 стоп-тишин; на просмотр Рауану
+touched: production/L005/sound/, production/L005/film/out/L005_full_sound.mp4
+
+## [2026-11-27 13:10] publish | L005 — пакет загрузки: 3 названия, описание с главами, дисклеймером, источниками и атрибуцией музыки (23 трека MacLeod), 20 тегов
+touched: production/L005/publish/
+
+## [2026-11-28 11:45] publish | L005 — 3 варианта обложки через GPT Image (A «THEY BOUGHT ALL THE SILVER», B «-50% IN ONE DAY», C «MARGIN CALL»), референс — кадр фильма 0:08; на выбор Рауану
+touched: production/L005/publish/gpt/, production/L005/publish/frames/
+
+## [2026-11-30 10:30] video | L006 — проба облика «Garage 2005»: три стилла и ролик 27.5 с, шаблон плеера ytplayer.js, черновые герои chars_L6
+touched: production/L006/style-test/, production/L006/film/chars_L6.js, engine/src/templates/ytplayer.js
+
+## [2026-11-30 12:00] ingest | L006 — ресёрч основателей YouTube (152 строки, акт PayPal отдельно), скан спроса vidIQ, разбор кинодраматургии
+touched: raw/research/2026-11-30-l006-youtube-founders-research.md, raw/research/2026-11-30-l006-youtube-demand-scan.md, raw/research/2026-11-30-film-dramaturgy-study.md
+
+## [2026-11-30 12:10] video | L006 — карточка заведена (status: scripting), режиссура direction.md на утверждении Рауана
+touched: wiki/videos/L006-youtube-founders.md, production/L006/direction.md, index.md
+
+## [2026-11-30 10:59] video | L006 — этап «герои и локации»: каркас film/, герои и реквизит кодом, 15 новых плейтов + варианты, 2,5D-слои 4 мест, темы рамки плеера, листы на утверждение Рауана
+touched: production/L006/film/ (chars_L6.js, props_L6.js, act.js, staging/, tools/, entries/test), production/L006/assets_needed.md, engine/src/templates/ytplayer.js, log.md
+
+## [2026-11-30 11:28] video | L006 — английская озвучка VoiceGen (Wade 2.0): 195 строк, 15:49,8, 148 сл/мин, words.json; расход 17 267 символов, остаток 418 100
+touched: production/L006/voice_vg/ (narration.txt, make_narration.py, vg_voice.py, takes.json, zones.json), production/L006/out/ (voice_vg_en.mp3, voice_vg_en.wav, words.json, lines_vg.json — вне git)
+
+## [2026-11-30 11:41] video | L006 — доделка ассетов перед постановкой: кабинка (улица в дальнем слое, обратная точка, стол крупно), окна 2,5D без двоения, походка с коленом, 4 плейта GPT, экраны кодом, акцент и счётчик года, точки лестницы, затылки
+touched: production/L006/film/ (walk_L6.js, screens_L6.js, chars_L6.js, props_L6.js, staging/extras.js, staging/locs.js, staging/README.md, staging/plates/make_plates.py, make_25d.py, plates.json, 25d/, gpt/make_gaps.py, tools/sheets_gaps.js, sheets_page.js, sheets.mjs, out/sheets/gaps_1.png, walk.png, gaps_2.png — вне git), production/L006/assets_needed.md, log.md
+
+## [2026-11-30 13:10] video | L006 — аниматик и шотлист: 221 план по дорожке voice_vg (15:49.8), 13.9 склеек/мин, средний план 4.3 с, средних+крупных 34 %, черновой аниматик 960×540 и листы кадров (служебно)
+touched: production/L006/animatic/ (shots.py, make_timing.py, make_shotlist.py, render_all.py, timing.json, words.json, shotlist.md; out/ — вне git), log.md
+
+## [2026-11-30 15:10] video | L006 — дорисовано недостающее по шотлисту: 4 плейта (квартира женщины, квартира Стива, улица у бара, ночной гараж со слоями 2,5D), герои, реквизит, шаблоны кодом; листы extra_* просмотрены
+touched: production/L006/film/chars_L6x.js, production/L006/film/props_L6x.js, production/L006/film/screens_L6x.js, production/L006/film/chars_L6.js, production/L006/film/screens_L6.js, production/L006/film/staging/extras.js, production/L006/film/staging/locs.js, production/L006/film/staging/plates/make_plates.py, production/L006/film/staging/plates/plates.json, production/L006/film/staging/plates/gpt/make_extra.py, production/L006/film/tools/sheets_extra.js, production/L006/film/tools/sheets_page.js, production/L006/film/staging/README.md, production/L006/assets_needed.md
+
+## [2026-11-30 18:00] video | L006: постановка битов 10–14 (планы 164–221) на движке, рендер ch10_14.mp4
+touched: production/L006/film/shots/b10_14_lib.js, b10.js–b14.js, entries/ch10-14/film.js, tools/stills_b10_14.py, qa.py, flicker.py, verify3d.py, SHARED_CHANGES.md, STAGE_ch10-14.md
+
+## [2026-11-30 23:30] video | L006 — постановка битов 5–9 (планы №95–163) на движке, рендер ch5_9.mp4 без звука, QA
+touched: production/L006/film/shots/b05.js, b06.js, b07.js, b08.js, b09.js, b05_09_lib.js, production/L006/film/entries/ch5-9/film.js, production/L006/film/tools/frames59.py, contact59.py, production/L006/film/STAGE_ch5-9.md
+
+## [2026-11-30 23:50] video | L006 — постановка битов 0–4 (планы 1–94), рендер ch0_4.mp4 без звука, QA: glitch 0, мерцания нет, рты по голосам
+touched: production/L006/film/shots/b00_lib.js, b00.js–b04.js, entries/ch0_4/film.js, STAGE_ch0-4.md, out/ch0_4.mp4
+
+## [2026-11-30 21:00] video | L006: FIX_1 битов 10–14 по ревью 1 (поля за плейтом, №171, палочки, трубка, коробка, тексты, хобот), перерендер ch10_14.mp4
+touched: production/L006/film/shots/b10_14_lib.js, b10.js–b14.js, FIX_1_ch10-14.md
+
+## [2026-11-30 23:59] video | L006 — FIX_1 битов 0–4 по REVIEW_1: плашки к слову, 5 блокеров (#27, #30, #57, #72, #89), кадрирование, крупность, доигранные действия; перерендер ch0_4.mp4, мерцания нет, выбитых 0
+touched: production/L006/film/shots/b00_lib.js, b00.js–b04.js, FIX_1_ch0-4.md, out/ch0_4.mp4
+
+## [2026-11-30 23:59] video | L006 — FIX_1 битов 5–9 по ревью 1: плашки на слове, крупные счётчики, дверь гаража, сыгранные действия; перерендер ch5_9.mp4
+touched: production/L006/film/shots/b05_09_lib.js, b05.js, b06.js, b07.js, b08.js, b09.js, production/L006/film/tools/repl59.py, strips59.py, production/L006/film/FIX_1_ch5-9.md
+
+## [2026-12-01 01:30] video | L006 — FIX_2 битов 5–9 по ревью 2: плеер во весь кадр (#106–107), руки вверх #126, лампа #127, стопка #129, BANK #131, силуэт и кулак #144, ладонь #146, конверты #156; перерендер ch5_9.mp4
+touched: production/L006/film/shots/b06.js, b07.js, b08.js, b09.js, production/L006/film/FIX_2_ch5-9.md
+
+## [2026-11-30 23:30] video | L006: FIX_2 битов 10–14 по ревью 2 (175, 215–216, 171, 176, 185, 187, 219, 220 = хук), перерендер ch10_14.mp4
+touched: production/L006/film/shots/b10.js, b11.js, b12.js, b14.js, FIX_2_ch10-14.md
+
+## [2026-11-30 23:59] video | L006 — FIX_2 битов 0–4 по REVIEW_2: #30 Чад целиком и пицца на слове, плеер хука крупно, сплит во всю высоту, руки с кистями, #58/#69/#39, карточка цитаты #75 (Карим, script.md), zooHook для #220; перерендер ch0_4.mp4, мерцания нет, выбитых 0
+touched: production/L006/film/shots/b00_lib.js, b00.js–b04.js, FIX_2_ch0-4.md, SHARED_CHANGES.md, out/ch0_4.mp4
+
+## [2026-12-01 02:30] video | L006 — правки перед показом: передышка #106–107 тёплая и крупнее, юристы #141 целиком; перерендер ch5_9.mp4
+touched: production/L006/film/shots/b06.js, b09.js, production/L006/film/FIX_2_ch5-9.md
+
+## [2026-12-01 00:00] video | L006 — картинка после двух ревью и правок FIX_1/FIX_2, свой просмотр всех 221 плана; собран показ с голосом без музыки
+touched: production/L006/film/out/final/L006_picture_voice.mp4, production/L006/film/out/final/sheets/
+
+## [2026-12-01 04:00] video | L006 — звук: пилот 0:00–2:38 в двух вариантах (A своя тема синтезом, B MacLeod), конвейер на весь фильм, спека по битам
+touched: production/L006/sound/synth.py, cues.py, mix.py, spec.py, SPEC.md, PILOT_REPORT.md, CREDITS.md, out/pilot_A_own.mp4, out/pilot_B_macleod.mp4
+
+## [2026-12-01 05:00] video | L006 — звук всего фильма: своя тема живыми сэмплами (GeneralUser GS через FluidSynth), фоны и SFX по шотлисту, мастер −14 LUFS; L006_full_sound.mp4
+touched: production/L006/sound/live.py, cues_full.py, mix_full.py, report_full.py, REPORT.md, CREDITS.md, out/master.wav, production/L006/film/out/final/L006_full_sound.mp4
+
+## [2026-11-30 23:59] video | L006 — холодный хук 12.4 с (голос Wade/VoiceGen, 5 планов, звук в стиле микса) + склейка L006_full_sound_v2.mp4; −14 LUFS, стык +1.2 дБ, кадр стыка совпадает с кадром 0 фильма
+touched: production/L006/film/hook/hook_voice.py, hook_mix.py, hook_words.json, entries/hook/film.js, out/final/hook_cold.mp4, out/final/L006_full_sound_v2.mp4
+
+## [2026-11-30 23:59] video | L006 — хук v2 13.433 с: 3D-значок YouTube 2006 (кодом, решение владельца), 3D-ЭЛТ BANK с трещиной и искрами, 3D-деньги башней, whip-pan REW; −14 LUFS, голос +15.9 дБ, стык +1.4 дБ; L006_full_sound_v3.mp4
+touched: production/L006/film/entries/hook2/film.js, film/hook/hook_mix.py, out/final/hook_cold_v2.mp4, out/final/L006_full_sound_v3.mp4
+
+## [2026-11-30 19:59] video | L006 — субтитры EN: белые, Nunito Bold 50 (OFL), вжигание через subs/burn.py; хук отдельным файлом (whisper), подъём строк над плашками/плеером по кадрам
+touched: production/L006/subs/{make_subs.py,burn.py,L006_film_en.json,L006_hook_en.json,L006_en.srt,L006_en.ass,fonts/}, production/L006/film/out/final/L006_final_subs.mp4 (из L006_full_sound_v3 + hook_cold_v2 13.433 с; не в git)
+
+## [2026-11-30 23:59] video | L006 — хук v2 правка: квадратный значок You/Tube в две строки (читаем 1,25 с), подпись на капоте с наездом; 13.433 с, −14 LUFS; перезаписаны hook_cold_v2.mp4, L006_full_sound_v3.mp4
+touched: production/L006/film/entries/hook2/film.js, out/final/hook_cold_v2.mp4, out/final/L006_full_sound_v3.mp4
+
+## [2026-11-30 23:59] video | L006 — хук v2: убрана лишняя ручка на капоте, 13.433 с; перезаписаны hook_cold_v2.mp4, L006_full_sound_v3.mp4
+touched: production/L006/film/entries/hook2/film.js
+
+## [2026-11-30 20:43] video | L006 — субтитры v2: караоке-подсветка по словам (ASS, Nunito ExtraBold 53 px заглавные, без подложки), проба 0–20 с; полный прожиг ждёт команды
+touched: production/L006/subs/{make_subs.py,burn.py,fonts/Nunito-ExtraBold.ttf}, production/L006/film/out/final/subs_preview_20s.mp4 (не в git)
+
+## [2026-11-30 20:55] video | L006 — полный прожиг караоке-субтитров на v3; 74 фразы, уже написанные на экране, без субтитра (subs/SKIPPED.md); сдвиги вбок ≤200 px
+touched: production/L006/subs/{burn.py,SKIPPED.md,L006_en.srt,L006_en.ass}, production/L006/film/out/final/L006_final_subs.mp4 (не в git)
+
+## [2026-11-30 21:09] video | L006 — субтитры: правило пропуска ужесточено (27 фраз), зазоры у заголовка плеера и STEVE CHEN; пересожжено
+touched: production/L006/subs/{burn.py,SKIPPED.md,L006_en.ass}, production/L006/film/out/final/L006_final_subs.mp4 (не в git)
+
+## [2026-11-30 21:25] video | L006 — 3 обложки (gpt-image): A $1.65 BILLION, B ALMOST BROKE, C SOLD AT A DINER
+touched: production/L006/publish/frames/, production/L006/publish/gpt/
+
+## [2026-11-30 21:32] video | L006 — ещё 3 обложки D/E/F «THESE 3 GUYS CREATED YOUTUBE», mobile_preview на 6
+touched: production/L006/publish/gpt/
+
+## [2026-12-01 12:00] query | VidIQ-замер 20 идей следующего лонга
+touched: raw/research/2026-12-01-next-long-ideas-vidiq.md
+
+## [2026-12-01 13:00] video | L007 Гулд: ресёрч, скан спроса, режиссура на утверждение
+touched: wiki/videos/L007-jay-gould-gold-corner.md, production/L007/direction.md, raw/research/2026-12-01-l007-gould-research.md, raw/research/2026-12-01-l007-gould-demand-scan.md
+
+## [2026-12-01 15:00] video | L007 режиссура v2: приёмы триллеров/док-фильмов и звук триллера
+touched: production/L007/direction.md, raw/research/2026-12-01-thriller-doc-story-craft.md, raw/research/2026-12-01-thriller-sound-study.md
+
+## [2026-12-01 19:00] video | L007: проба облика «Gilded 1869» (раунды ревью), пилот звука A/B; Рауан выбрал звук A
+touched: production/L007/style-test/, production/L007/sound/, production/L007/direction_v1.md, engine/src/templates/gilded.js
+
+## [2026-12-01 22:00] video | L007: облик «Gilded 1869» и текст битов 0–1 утверждены Рауаном; раскадровка сцены 1; status → production
+touched: production/L007/script.md, production/L007/scene1/storyboard.md, wiki/videos/L007-jay-gould-gold-corner.md, production/L007/film/chars_L7.js
+
+## [2026-12-01 23:30] video | L007: каст голосов героев (VoiceGen/Cartesia) утверждён Рауаном; озвучка сцены 1 (Wade), ассеты сцены 1; постановка и звук в работе
+touched: production/L007/voice_cast/, production/L007/scene1/voice/, production/L007/scene1/assets/, production/L007/scene1/dialogue.md
+
+## [2026-12-02 01:00] video | L007: сцена 1 v2 (картинка+звук+голоса) показана; Рауан: «делай весь фильм»; сценарий битов 2–13 (2099 слов, 43 реплики), вычитан ведущим
+touched: production/L007/script.md, production/L007/scene1/out/scene1_v2.mp4
+
+## [2026-12-02 04:00] video | L007: озвучка битов 2–13 (16:36, Wade + каст), раскадровка 276 планов; Рауан: длину 17:50 оставить, текст не резать
+touched: production/L007/voice/, production/L007/film/storyboard.md
+
+## [2026-12-02 13:20] video | L001 ES: испанская версия (LatAm) без рендера — перевод под окна фраз, VoiceGen Cartesia, новый хук перестановкой кусков
+touched: production/L001/es/
+
+## [2026-12-03 11:10] query | Разбор ниши POV «What Would You Do?» (TRZ_FTB, Choose Wisely, Survive This, Your Call Stories) + идеи своего формата
+touched: raw/research/2026-12-03-pov-choice-horror-niche.md
+
+## [2026-12-03 13:30] video | Новый канал POV-хоррор: проба 4 стилей картинки (production/POV/style-test), исследование звука хоррора
+touched: production/POV/style-test/, raw/research/2026-12-03-horror-sound-study.md
+
+## [2026-12-03 15:10] video | POV-канал: выбран стиль 2 (тун+контур); концепты героев лепкой кодом A/B/C (production/POV/style-test/concepts.js)
+touched: production/POV/style-test/
+
+## [2026-12-03 16:20] video | POV-канал: 2D-проба в манере плоского мультсериала (toon2d.js): состав, мимика+мимик, ночной кадр
+touched: production/POV/style-test/
+
+## [2026-12-03 18:40] video | POV-канал: пробная сцена «Две Айви» 20 с (POV, 2D-герои на 3D-коридоре, голос Kira VoiceGen, звук по horror-sound-study)
+touched: production/POV/scene1/
+
+## [2026-12-03 20:10] video | POV scene1 v2: губы по голосу, моргание (мимик не моргает и не дышит), свет; запущено полное исследование ниш POV
+touched: production/POV/scene1/, production/POV/style-test/toon2d.js
+
+## [2026-12-03 13:00] video | ES-версии L002–L007 (LatAm): перевод под окна, VoiceGen, сведение без рендера; L006/L007 — Demucs + Whisper
+touched: production/_es/, production/L00{2..7}/es/
+
+## [2026-12-03 21:30] video | POV: ниша выбрана (выживание в ловушке POV), E001 «Locked In the Store When the Cold Hit» — сценарий-черновик, пробы голосов 14 шт.
+touched: production/POV/E001/, production/POV/research/
+
+## [2026-12-03 23:50] video | POV E001 «Locked In the Store When the Cold Hit» — первая сборка 5:08 (2D-герои в 3D-магазине, озвучка VoiceGen, звук по партитуре)
+touched: production/POV/E001/
+
+## [2026-12-04 01:30] video | POV: герои на штатном риге (presetsPOV, faceToon, toon-конечности), набор kit (actor, hud, qa) с автопроверками до рендера, детальный магазин set_store; запущен разбор ролика-основы Headlamp Guy
+touched: engine/src/chars/presetsPOV.js, engine/src/chars/stickman.js, engine/src/index.js, production/POV/kit/, production/POV/heroes/, production/POV/E001/set_store.js
+
+## [2026-12-04 03:10] video | POV E001 v2: разбор ролика-основы (Headlamp Guy), проверка физики холода, сценарий «The Temperature Won't Stop Dropping» (чистое выживание) — на утверждение
+touched: raw/research/2026-12-03-basis-headlamp-guy-breakdown.md, raw/research/2026-12-04-e001-cold-physics-factcheck.md, production/POV/E001/script_v2.md

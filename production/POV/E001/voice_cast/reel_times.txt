@@ -1,0 +1,14 @@
+0:00.8  rory__Corey.mp3         6.7s | No signal. That's… we're in town. There's always signal. Do not answer what?
+0:08.3  rory__Henry.mp3         6.3s | No signal. That's... we're in town. There's always signal. Do not answer what?
+0:15.4  rory__Keith.mp3         6.3s | No signal. That's... we're in town. There's always signal. Do not answer what?
+0:22.4  ray__Clint.mp3          6.7s | 23 years of night shifts. You know what never happens at midnight? Weather doesn't aim.
+0:29.9  ray__Griffin.mp3        6.7s | 23 years of night shifts. You know what never happens at midnight? Weather doesn't aim.
+0:37.4  ray__Harlan.mp3         5.7s | 23 years of night shifts. You know what never happens at midnight? Weather doesn't aim.
+0:43.9  dee__Kira.mp3           4.4s | Rory? It's me. Please. It's so cold. Let me in.
+0:49.2  dee__Jo.mp3             3.9s | Rory? It's me. Please. It's so cold. Let me in.
+0:53.8  dee__Madison.mp3        4.0s | Rory? It's me. Please. It's so cold. Let me in.
+0:58.6  mom__Rory-mother.mp3    6.0s | Listen to me. Stay where you are. Don't let anyone in, even if it sounds like me.
+1:05.4  mom__Janet.mp3          5.3s | Listen to me. Stay where you are. Don't let anyone in, even if it sounds like me.
+1:11.4  mom__Marian.mp3         6.1s | Listen to me stay where you are don't let anyone in even if it sounds like me
+1:18.3  alert__Allen.mp3        7.1s | Shelter in place. Do not open doors or windows. Do not go outside for any reason. Do not answer.
+1:26.2  alert__Eden.mp3         6.8s | Shelter in place. Do not open doors or windows. Do not go outside for any reason. Do not answer.

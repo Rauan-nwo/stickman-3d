@@ -1,0 +1,2342 @@
+[
+ {
+  "id": "h1",
+  "who": "RAY",
+  "text": "Forty seconds. After that it's ten degrees colder, and that door has cost us more heat than we can make back.",
+  "emo": "determined",
+  "file": "h1.mp3",
+  "dur": 7.24,
+  "words": [
+   [
+    "40",
+    0.0,
+    0.64
+   ],
+   [
+    "seconds",
+    0.64,
+    1.18
+   ],
+   [
+    "after",
+    1.18,
+    1.94
+   ],
+   [
+    "that",
+    1.94,
+    2.2
+   ],
+   [
+    "it's",
+    2.2,
+    2.54
+   ],
+   [
+    "10",
+    2.54,
+    2.86
+   ],
+   [
+    "degrees",
+    2.86,
+    3.16
+   ],
+   [
+    "colder",
+    3.16,
+    3.76
+   ],
+   [
+    "and",
+    3.76,
+    4.46
+   ],
+   [
+    "that",
+    4.46,
+    4.6
+   ],
+   [
+    "doors",
+    4.6,
+    4.86
+   ],
+   [
+    "cost",
+    4.86,
+    5.22
+   ],
+   [
+    "us",
+    5.22,
+    5.46
+   ],
+   [
+    "more",
+    5.46,
+    5.74
+   ],
+   [
+    "heat",
+    5.74,
+    6.0
+   ],
+   [
+    "than",
+    6.0,
+    6.18
+   ],
+   [
+    "we",
+    6.18,
+    6.28
+   ],
+   [
+    "can",
+    6.28,
+    6.4
+   ],
+   [
+    "make",
+    6.4,
+    6.6
+   ],
+   [
+    "back.",
+    6.6,
+    6.9
+   ]
+  ]
+ },
+ {
+  "id": "h2",
+  "who": "RORY",
+  "text": "And if it takes fifty?",
+  "emo": "anxious",
+  "file": "h2.mp3",
+  "dur": 1.41,
+  "words": [
+   [
+    "And",
+    0.0,
+    0.24
+   ],
+   [
+    "if",
+    0.24,
+    0.34
+   ],
+   [
+    "it",
+    0.34,
+    0.44
+   ],
+   [
+    "takes",
+    0.44,
+    0.64
+   ],
+   [
+    "50?",
+    0.64,
+    1.02
+   ]
+  ]
+ },
+ {
+  "id": "h3",
+  "who": "RAY",
+  "text": "Then I'm carrying two of you.",
+  "emo": "calm",
+  "file": "h3.mp3",
+  "dur": 1.8,
+  "words": [
+   [
+    "than",
+    0.0,
+    0.3
+   ],
+   [
+    "I'm",
+    0.3,
+    0.54
+   ],
+   [
+    "carrying",
+    0.54,
+    0.86
+   ],
+   [
+    "two",
+    0.86,
+    1.22
+   ],
+   [
+    "of",
+    1.22,
+    1.4
+   ],
+   [
+    "you.",
+    1.4,
+    1.56
+   ]
+  ]
+ },
+ {
+  "id": "a1",
+  "who": "DEE",
+  "text": "Ring it up. I've earned gum.",
+  "emo": "content",
+  "file": "a1.mp3",
+  "dur": 1.88,
+  "words": [
+   [
+    "Ring",
+    0.0,
+    0.32
+   ],
+   [
+    "it",
+    0.32,
+    0.42
+   ],
+   [
+    "up,",
+    0.42,
+    0.68
+   ],
+   [
+    "I've",
+    1.0,
+    1.16
+   ],
+   [
+    "earned",
+    1.16,
+    1.32
+   ],
+   [
+    "gum.",
+    1.32,
+    1.6
+   ]
+  ]
+ },
+ {
+  "id": "a2",
+  "who": "RAY",
+  "text": "You've earned a broom.",
+  "emo": "content",
+  "file": "a2.mp3",
+  "dur": 1.31,
+  "words": [
+   [
+    "You've",
+    0.0,
+    0.42
+   ],
+   [
+    "earned",
+    0.42,
+    0.56
+   ],
+   [
+    "a",
+    0.56,
+    0.7
+   ],
+   [
+    "broom.",
+    0.7,
+    0.96
+   ]
+  ]
+ },
+ {
+  "id": "a3",
+  "who": "RORY",
+  "text": "Dollar twenty-nine. No employee discount for attitude.",
+  "emo": "content",
+  "file": "a3.mp3",
+  "dur": 3.32,
+  "words": [
+   [
+    "$29.",
+    0.0,
+    0.84
+   ],
+   [
+    "No",
+    1.26,
+    1.5
+   ],
+   [
+    "employee",
+    1.5,
+    1.86
+   ],
+   [
+    "discount",
+    1.86,
+    2.34
+   ],
+   [
+    "for",
+    2.34,
+    2.58
+   ],
+   [
+    "attitude.",
+    2.58,
+    3.0
+   ]
+  ]
+ },
+ {
+  "id": "a4",
+  "who": "DEE",
+  "text": "Then I'm paying in attitude.",
+  "emo": "happy",
+  "file": "a4.mp3",
+  "dur": 1.41,
+  "words": [
+   [
+    "then",
+    0.0,
+    0.22
+   ],
+   [
+    "I'm",
+    0.22,
+    0.42
+   ],
+   [
+    "paying",
+    0.42,
+    0.58
+   ],
+   [
+    "an",
+    0.58,
+    0.76
+   ],
+   [
+    "attitude.",
+    0.76,
+    1.14
+   ]
+  ]
+ },
+ {
+  "id": "a5",
+  "who": "RAY",
+  "text": "Twenty-three years of night shifts. You know what never happens at midnight?",
+  "emo": "calm",
+  "file": "a5.mp3",
+  "dur": 4.91,
+  "words": [
+   [
+    "23",
+    0.0,
+    0.88
+   ],
+   [
+    "years",
+    0.88,
+    1.26
+   ],
+   [
+    "of",
+    1.26,
+    1.5
+   ],
+   [
+    "night",
+    1.5,
+    1.74
+   ],
+   [
+    "shifts.",
+    1.74,
+    2.22
+   ],
+   [
+    "You",
+    2.92,
+    3.04
+   ],
+   [
+    "know",
+    3.04,
+    3.12
+   ],
+   [
+    "what",
+    3.12,
+    3.24
+   ],
+   [
+    "never",
+    3.24,
+    3.6
+   ],
+   [
+    "happens",
+    3.6,
+    4.06
+   ],
+   [
+    "at",
+    4.06,
+    4.26
+   ],
+   [
+    "midnight?",
+    4.26,
+    4.52
+   ]
+  ]
+ },
+ {
+  "id": "a6",
+  "who": "RORY",
+  "text": "Customers.",
+  "emo": "content",
+  "file": "a6.mp3",
+  "dur": 0.99,
+  "words": [
+   [
+    "customers.",
+    0.0,
+    0.54
+   ]
+  ]
+ },
+ {
+  "id": "a7",
+  "who": "RAY",
+  "text": "I stand corrected.",
+  "emo": "content",
+  "file": "a7.mp3",
+  "dur": 1.49,
+  "words": [
+   [
+    "I",
+    0.0,
+    0.36
+   ],
+   [
+    "stand",
+    0.36,
+    0.64
+   ],
+   [
+    "corrected.",
+    0.64,
+    1.06
+   ]
+  ]
+ },
+ {
+  "id": "b1",
+  "who": "RAY",
+  "text": "Huh.",
+  "emo": "curious",
+  "file": "b1.mp3",
+  "dur": 0.76,
+  "words": [
+   [
+    "Huh.",
+    0.0,
+    0.44
+   ]
+  ]
+ },
+ {
+  "id": "b2",
+  "who": "RORY",
+  "text": "What?",
+  "emo": "curious",
+  "file": "b2.mp3",
+  "dur": 0.91,
+  "words": [
+   [
+    "What?",
+    0.0,
+    0.52
+   ]
+  ]
+ },
+ {
+  "id": "b3",
+  "who": "RAY",
+  "text": "It was four below when I clocked in.",
+  "emo": "curious",
+  "file": "b3.mp3",
+  "dur": 2.43,
+  "words": [
+   [
+    "It",
+    0.0,
+    0.26
+   ],
+   [
+    "was",
+    0.26,
+    0.42
+   ],
+   [
+    "four",
+    0.42,
+    0.86
+   ],
+   [
+    "below",
+    0.86,
+    1.22
+   ],
+   [
+    "when",
+    1.22,
+    1.44
+   ],
+   [
+    "I",
+    1.44,
+    1.6
+   ],
+   [
+    "clocked",
+    1.6,
+    1.94
+   ],
+   [
+    "in.",
+    1.94,
+    2.22
+   ]
+  ]
+ },
+ {
+  "id": "b4",
+  "who": "RORY",
+  "text": "Minus twenty-seven. The app's broken.",
+  "emo": "confused",
+  "file": "b4.mp3",
+  "dur": 2.35,
+  "words": [
+   [
+    "Minus",
+    0.0,
+    0.4
+   ],
+   [
+    "27.",
+    0.4,
+    0.8
+   ],
+   [
+    "The",
+    1.34,
+    1.42
+   ],
+   [
+    "app's",
+    1.42,
+    1.72
+   ],
+   [
+    "broken.",
+    1.72,
+    1.98
+   ]
+  ]
+ },
+ {
+  "id": "b5",
+  "who": "RAY",
+  "text": "Then so's the window.",
+  "emo": "calm",
+  "file": "b5.mp3",
+  "dur": 1.49,
+  "words": [
+   [
+    "Then",
+    0.0,
+    0.32
+   ],
+   [
+    "so",
+    0.32,
+    0.62
+   ],
+   [
+    "is",
+    0.62,
+    0.76
+   ],
+   [
+    "the",
+    0.76,
+    0.86
+   ],
+   [
+    "window.",
+    0.86,
+    1.12
+   ]
+  ]
+ },
+ {
+  "id": "b6",
+  "who": "DEE",
+  "text": "It's December in Hollis. It's supposed to be cold.",
+  "emo": "content",
+  "file": "b6.mp3",
+  "dur": 2.93,
+  "words": [
+   [
+    "It's",
+    0.0,
+    0.38
+   ],
+   [
+    "December",
+    0.38,
+    0.66
+   ],
+   [
+    "in",
+    0.66,
+    0.9
+   ],
+   [
+    "Hollis.",
+    0.9,
+    1.36
+   ],
+   [
+    "It's",
+    1.7,
+    1.86
+   ],
+   [
+    "supposed",
+    1.86,
+    2.04
+   ],
+   [
+    "to",
+    2.04,
+    2.22
+   ],
+   [
+    "be",
+    2.22,
+    2.3
+   ],
+   [
+    "cold.",
+    2.3,
+    2.54
+   ]
+  ]
+ },
+ {
+  "id": "b7",
+  "who": "RAY",
+  "text": "Cold, sure. Not falling. You can watch that number move.",
+  "emo": "anxious",
+  "file": "b7.mp3",
+  "dur": 4.68,
+  "words": [
+   [
+    "Cold,",
+    0.0,
+    0.5
+   ],
+   [
+    "sure.",
+    0.88,
+    1.06
+   ],
+   [
+    "Not",
+    1.68,
+    1.82
+   ],
+   [
+    "falling.",
+    1.82,
+    2.2
+   ],
+   [
+    "You",
+    3.08,
+    3.16
+   ],
+   [
+    "can",
+    3.16,
+    3.28
+   ],
+   [
+    "watch",
+    3.28,
+    3.5
+   ],
+   [
+    "that",
+    3.5,
+    3.72
+   ],
+   [
+    "number",
+    3.72,
+    3.94
+   ],
+   [
+    "move.",
+    3.94,
+    4.3
+   ]
+  ]
+ },
+ {
+  "id": "c1",
+  "who": "ALERT",
+  "text": "Emergency alert. Hollis County. Extreme cold. Temperatures may reach one hundred forty-eight below zero by morning. Go to the nearest public shelter now, or stay indoors. Do not travel",
+  "emo": "neutral",
+  "file": "c1.mp3",
+  "dur": 12.75,
+  "words": [
+   [
+    "Emergency",
+    0.0,
+    0.58
+   ],
+   [
+    "alert,",
+    0.58,
+    1.02
+   ],
+   [
+    "Hollis",
+    1.6,
+    1.82
+   ],
+   [
+    "County,",
+    1.82,
+    2.18
+   ],
+   [
+    "extreme",
+    2.82,
+    3.04
+   ],
+   [
+    "cold.",
+    3.04,
+    3.62
+   ],
+   [
+    "Temperatures",
+    4.16,
+    4.5
+   ],
+   [
+    "may",
+    4.5,
+    4.7
+   ],
+   [
+    "reach",
+    4.7,
+    5.0
+   ],
+   [
+    "148",
+    5.0,
+    5.86
+   ],
+   [
+    "below",
+    5.86,
+    6.38
+   ],
+   [
+    "zero",
+    6.38,
+    6.74
+   ],
+   [
+    "by",
+    6.74,
+    7.06
+   ],
+   [
+    "morning.",
+    7.06,
+    7.4
+   ],
+   [
+    "Go",
+    8.02,
+    8.16
+   ],
+   [
+    "to",
+    8.16,
+    8.3
+   ],
+   [
+    "the",
+    8.3,
+    8.42
+   ],
+   [
+    "nearest",
+    8.42,
+    8.64
+   ],
+   [
+    "public",
+    8.64,
+    8.96
+   ],
+   [
+    "shelter",
+    8.96,
+    9.38
+   ],
+   [
+    "now",
+    9.38,
+    9.78
+   ],
+   [
+    "or",
+    9.78,
+    10.26
+   ],
+   [
+    "stay",
+    10.26,
+    10.54
+   ],
+   [
+    "indoors.",
+    10.54,
+    10.98
+   ],
+   [
+    "Do",
+    11.46,
+    11.58
+   ],
+   [
+    "not",
+    11.58,
+    11.92
+   ],
+   [
+    "travel.",
+    11.92,
+    12.36
+   ]
+  ]
+ },
+ {
+  "id": "c2",
+  "who": "RORY",
+  "text": "A hundred forty-eight below. That's not a real number.",
+  "emo": "confused",
+  "file": "c2.mp3",
+  "dur": 3.16,
+  "words": [
+   [
+    "148",
+    0.0,
+    0.82
+   ],
+   [
+    "below.",
+    0.82,
+    1.46
+   ],
+   [
+    "That's",
+    1.9,
+    2.12
+   ],
+   [
+    "not",
+    2.12,
+    2.22
+   ],
+   [
+    "a",
+    2.22,
+    2.34
+   ],
+   [
+    "real",
+    2.34,
+    2.46
+   ],
+   [
+    "number.",
+    2.46,
+    2.8
+   ]
+  ]
+ },
+ {
+  "id": "c3",
+  "who": "RAY",
+  "text": "Coldest this country ever measured was eighty below. Alaska, nineteen seventy-one.",
+  "emo": "calm",
+  "file": "c3.mp3",
+  "dur": 6.11,
+  "words": [
+   [
+    "Coldest",
+    0.0,
+    0.66
+   ],
+   [
+    "this",
+    0.66,
+    0.84
+   ],
+   [
+    "country",
+    0.84,
+    1.16
+   ],
+   [
+    "ever",
+    1.16,
+    1.54
+   ],
+   [
+    "measured",
+    1.54,
+    1.98
+   ],
+   [
+    "was",
+    1.98,
+    2.36
+   ],
+   [
+    "80",
+    2.36,
+    2.84
+   ],
+   [
+    "below.",
+    2.84,
+    3.3
+   ],
+   [
+    "Alaska,",
+    4.26,
+    4.5
+   ],
+   [
+    "1971.",
+    4.82,
+    5.62
+   ]
+  ]
+ },
+ {
+  "id": "c4",
+  "who": "DEE",
+  "text": "Shelter's the high school. Ten minutes. I'm going.",
+  "emo": "determined",
+  "file": "c4.mp3",
+  "dur": 3.0,
+  "words": [
+   [
+    "Shelters",
+    0.0,
+    0.52
+   ],
+   [
+    "the",
+    0.52,
+    0.68
+   ],
+   [
+    "high",
+    0.68,
+    0.8
+   ],
+   [
+    "school.",
+    0.8,
+    1.1
+   ],
+   [
+    "Ten",
+    1.48,
+    1.62
+   ],
+   [
+    "minutes.",
+    1.62,
+    1.88
+   ],
+   [
+    "I'm",
+    2.32,
+    2.44
+   ],
+   [
+    "going.",
+    2.44,
+    2.6
+   ]
+  ]
+ },
+ {
+  "id": "c5",
+  "who": "RAY",
+  "text": "Ten minutes in what?",
+  "emo": "calm",
+  "file": "c5.mp3",
+  "dur": 1.49,
+  "words": [
+   [
+    "10",
+    0.0,
+    0.38
+   ],
+   [
+    "minutes",
+    0.38,
+    0.64
+   ],
+   [
+    "in",
+    0.64,
+    0.86
+   ],
+   [
+    "what?",
+    0.86,
+    1.18
+   ]
+  ]
+ },
+ {
+  "id": "c6",
+  "who": "DEE",
+  "text": "In my car, Ray.",
+  "emo": "angry",
+  "file": "c6.mp3",
+  "dur": 1.49,
+  "words": [
+   [
+    "In",
+    0.0,
+    0.26
+   ],
+   [
+    "my",
+    0.26,
+    0.42
+   ],
+   [
+    "car,",
+    0.42,
+    0.72
+   ],
+   [
+    "Ray.",
+    1.16,
+    1.18
+   ]
+  ]
+ },
+ {
+  "id": "c7",
+  "who": "RORY",
+  "text": "It won't go through. Everybody's calling everybody.",
+  "emo": "anxious",
+  "file": "c7.mp3",
+  "dur": 2.93,
+  "words": [
+   [
+    "It",
+    0.0,
+    0.26
+   ],
+   [
+    "won't",
+    0.26,
+    0.48
+   ],
+   [
+    "go",
+    0.48,
+    0.62
+   ],
+   [
+    "through.",
+    0.62,
+    0.92
+   ],
+   [
+    "Everybody's",
+    1.38,
+    1.82
+   ],
+   [
+    "calling",
+    1.82,
+    2.04
+   ],
+   [
+    "everybody.",
+    2.04,
+    2.48
+   ]
+  ]
+ },
+ {
+  "id": "d1",
+  "who": "RAY",
+  "text": "That's a diesel. It's turning to wax in the lines.",
+  "emo": "calm",
+  "file": "d1.mp3",
+  "dur": 3.32,
+  "words": [
+   [
+    "That's",
+    0.0,
+    0.48
+   ],
+   [
+    "a",
+    0.48,
+    0.58
+   ],
+   [
+    "diesel.",
+    0.58,
+    0.98
+   ],
+   [
+    "It's",
+    1.44,
+    1.6
+   ],
+   [
+    "turning",
+    1.6,
+    1.8
+   ],
+   [
+    "to",
+    1.8,
+    2.0
+   ],
+   [
+    "wax",
+    2.0,
+    2.28
+   ],
+   [
+    "in",
+    2.28,
+    2.48
+   ],
+   [
+    "the",
+    2.48,
+    2.58
+   ],
+   [
+    "lines.",
+    2.58,
+    2.9
+   ]
+  ]
+ },
+ {
+  "id": "d2",
+  "who": "RAY",
+  "text": "Don't run. Don't run, don't run.",
+  "emo": "anxious",
+  "file": "d2.mp3",
+  "dur": 2.77,
+  "words": [
+   [
+    "Don't",
+    0.0,
+    0.42
+   ],
+   [
+    "run,",
+    0.42,
+    0.62
+   ],
+   [
+    "don't",
+    1.1,
+    1.52
+   ],
+   [
+    "run,",
+    1.52,
+    1.76
+   ],
+   [
+    "don't",
+    2.08,
+    2.34
+   ],
+   [
+    "run.",
+    2.34,
+    2.56
+   ]
+  ]
+ },
+ {
+  "id": "d3",
+  "who": "RORY",
+  "text": "He's sitting down. Why is he just sitting down?",
+  "emo": "scared",
+  "file": "d3.mp3",
+  "dur": 3.24,
+  "words": [
+   [
+    "He's",
+    0.0,
+    0.38
+   ],
+   [
+    "sitting",
+    0.38,
+    0.52
+   ],
+   [
+    "down.",
+    0.52,
+    0.94
+   ],
+   [
+    "Why",
+    1.54,
+    1.7
+   ],
+   [
+    "is",
+    1.7,
+    1.88
+   ],
+   [
+    "he",
+    1.88,
+    2.0
+   ],
+   [
+    "just",
+    2.0,
+    2.14
+   ],
+   [
+    "sitting",
+    2.14,
+    2.42
+   ],
+   [
+    "down?",
+    2.42,
+    2.84
+   ]
+  ]
+ },
+ {
+  "id": "d4",
+  "who": "RAY",
+  "text": "The cold won't freeze your lungs. It makes you cough till you can't stand. Nose, not mouth. Slow.",
+  "emo": "calm",
+  "file": "d4.mp3",
+  "dur": 7.24,
+  "words": [
+   [
+    "The",
+    0.0,
+    0.2
+   ],
+   [
+    "cold",
+    0.2,
+    0.5
+   ],
+   [
+    "won't",
+    0.5,
+    0.88
+   ],
+   [
+    "freeze",
+    0.88,
+    1.08
+   ],
+   [
+    "your",
+    1.08,
+    1.3
+   ],
+   [
+    "lungs,",
+    1.3,
+    1.62
+   ],
+   [
+    "it",
+    2.2,
+    2.24
+   ],
+   [
+    "makes",
+    2.24,
+    2.38
+   ],
+   [
+    "you",
+    2.38,
+    2.58
+   ],
+   [
+    "cough",
+    2.58,
+    2.94
+   ],
+   [
+    "till",
+    2.94,
+    3.16
+   ],
+   [
+    "you",
+    3.16,
+    3.3
+   ],
+   [
+    "can't",
+    3.3,
+    3.56
+   ],
+   [
+    "stand.",
+    3.56,
+    4.1
+   ],
+   [
+    "Nose,",
+    4.86,
+    5.04
+   ],
+   [
+    "not",
+    5.6,
+    5.62
+   ],
+   [
+    "mouth,",
+    5.62,
+    6.08
+   ],
+   [
+    "slow.",
+    6.48,
+    6.86
+   ]
+  ]
+ },
+ {
+  "id": "d5",
+  "who": "DEE",
+  "text": "My car's the same age as his.",
+  "emo": "sad",
+  "file": "d5.mp3",
+  "dur": 1.88,
+  "words": [
+   [
+    "My",
+    0.0,
+    0.28
+   ],
+   [
+    "car",
+    0.28,
+    0.48
+   ],
+   [
+    "is",
+    0.48,
+    0.6
+   ],
+   [
+    "the",
+    0.6,
+    0.74
+   ],
+   [
+    "same",
+    0.74,
+    0.94
+   ],
+   [
+    "age",
+    0.94,
+    1.16
+   ],
+   [
+    "as",
+    1.16,
+    1.38
+   ],
+   [
+    "his.",
+    1.38,
+    1.54
+   ]
+  ]
+ },
+ {
+  "id": "e1",
+  "who": "RAY",
+  "text": "Wet glove on cold steel. It sticks. Don't touch that handle with anything you want to keep.",
+  "emo": "calm",
+  "file": "e1.mp3",
+  "dur": 5.8,
+  "words": [
+   [
+    "Wet",
+    0.0,
+    0.46
+   ],
+   [
+    "glove",
+    0.46,
+    0.88
+   ],
+   [
+    "on",
+    0.88,
+    1.2
+   ],
+   [
+    "cold",
+    1.2,
+    1.56
+   ],
+   [
+    "steel.",
+    1.56,
+    2.04
+   ],
+   [
+    "It",
+    2.44,
+    2.52
+   ],
+   [
+    "sticks.",
+    2.52,
+    2.82
+   ],
+   [
+    "Don't",
+    3.38,
+    3.6
+   ],
+   [
+    "touch",
+    3.6,
+    3.72
+   ],
+   [
+    "that",
+    3.72,
+    3.96
+   ],
+   [
+    "handle",
+    3.96,
+    4.28
+   ],
+   [
+    "with",
+    4.28,
+    4.46
+   ],
+   [
+    "anything",
+    4.46,
+    4.82
+   ],
+   [
+    "you",
+    4.82,
+    5.08
+   ],
+   [
+    "want",
+    5.08,
+    5.18
+   ],
+   [
+    "to",
+    5.18,
+    5.3
+   ],
+   [
+    "keep.",
+    5.3,
+    5.5
+   ]
+  ]
+ },
+ {
+  "id": "e2",
+  "who": "RORY",
+  "text": "Noted. Keeping my skin.",
+  "emo": "content",
+  "file": "e2.mp3",
+  "dur": 2.19,
+  "words": [
+   [
+    "Noted,",
+    0.0,
+    0.66
+   ],
+   [
+    "keeping",
+    1.06,
+    1.22
+   ],
+   [
+    "my",
+    1.22,
+    1.52
+   ],
+   [
+    "skin.",
+    1.52,
+    1.86
+   ]
+  ]
+ },
+ {
+  "id": "e3",
+  "who": "RAY",
+  "text": "Scarves. Aisle five. Two of everything. Walk, don't run.",
+  "emo": "determined",
+  "file": "e3.mp3",
+  "dur": 4.75,
+  "words": [
+   [
+    "Scarves,",
+    0.0,
+    0.82
+   ],
+   [
+    "Isle",
+    1.32,
+    1.32
+   ],
+   [
+    "5,",
+    1.32,
+    1.76
+   ],
+   [
+    "two",
+    2.3,
+    2.36
+   ],
+   [
+    "of",
+    2.36,
+    2.52
+   ],
+   [
+    "everything,",
+    2.52,
+    2.92
+   ],
+   [
+    "walk,",
+    3.44,
+    3.64
+   ],
+   [
+    "don't",
+    4.12,
+    4.3
+   ],
+   [
+    "run.",
+    4.3,
+    4.54
+   ]
+  ]
+ },
+ {
+  "id": "f1",
+  "who": "RAY",
+  "text": "In through the nose. Slow. And you count out loud, so I can hear you're still thinking.",
+  "emo": "calm",
+  "file": "f1.mp3",
+  "dur": 5.88,
+  "words": [
+   [
+    "In",
+    0.0,
+    0.32
+   ],
+   [
+    "through",
+    0.32,
+    0.54
+   ],
+   [
+    "the",
+    0.54,
+    0.7
+   ],
+   [
+    "nose,",
+    0.7,
+    1.14
+   ],
+   [
+    "slow,",
+    1.62,
+    2.0
+   ],
+   [
+    "and",
+    2.98,
+    3.04
+   ],
+   [
+    "you",
+    3.04,
+    3.16
+   ],
+   [
+    "count",
+    3.16,
+    3.38
+   ],
+   [
+    "out",
+    3.38,
+    3.6
+   ],
+   [
+    "loud",
+    3.6,
+    3.92
+   ],
+   [
+    "so",
+    3.92,
+    4.4
+   ],
+   [
+    "I",
+    4.4,
+    4.52
+   ],
+   [
+    "can",
+    4.52,
+    4.64
+   ],
+   [
+    "hear",
+    4.64,
+    4.82
+   ],
+   [
+    "you're",
+    4.82,
+    5.12
+   ],
+   [
+    "still",
+    5.12,
+    5.24
+   ],
+   [
+    "thinking.",
+    5.24,
+    5.54
+   ]
+  ]
+ },
+ {
+  "id": "f2",
+  "who": "DEE",
+  "text": "And if you two don't come back?",
+  "emo": "anxious",
+  "file": "f2.mp3",
+  "dur": 1.8,
+  "words": [
+   [
+    "And",
+    0.0,
+    0.28
+   ],
+   [
+    "if",
+    0.28,
+    0.42
+   ],
+   [
+    "you",
+    0.42,
+    0.56
+   ],
+   [
+    "two",
+    0.56,
+    0.76
+   ],
+   [
+    "don't",
+    0.76,
+    1.02
+   ],
+   [
+    "come",
+    1.02,
+    1.16
+   ],
+   [
+    "back?",
+    1.16,
+    1.42
+   ]
+  ]
+ },
+ {
+  "id": "f3",
+  "who": "RAY",
+  "text": "Then you close this door, and you keep what heat you've got.",
+  "emo": "calm",
+  "file": "f3.mp3",
+  "dur": 3.79,
+  "words": [
+   [
+    "Then",
+    0.0,
+    0.32
+   ],
+   [
+    "you",
+    0.32,
+    0.5
+   ],
+   [
+    "close",
+    0.5,
+    0.78
+   ],
+   [
+    "this",
+    0.78,
+    1.1
+   ],
+   [
+    "door",
+    1.1,
+    1.48
+   ],
+   [
+    "and",
+    1.48,
+    2.18
+   ],
+   [
+    "you",
+    2.18,
+    2.36
+   ],
+   [
+    "keep",
+    2.36,
+    2.62
+   ],
+   [
+    "what",
+    2.62,
+    2.84
+   ],
+   [
+    "heat",
+    2.84,
+    3.06
+   ],
+   [
+    "you've",
+    3.06,
+    3.34
+   ],
+   [
+    "got.",
+    3.34,
+    3.56
+   ]
+  ]
+ },
+ {
+  "id": "f4",
+  "who": "DEE",
+  "text": "That's a terrible plan.",
+  "emo": "angry",
+  "file": "f4.mp3",
+  "dur": 1.65,
+  "words": [
+   [
+    "That's",
+    0.0,
+    0.4
+   ],
+   [
+    "a",
+    0.4,
+    0.52
+   ],
+   [
+    "terrible",
+    0.52,
+    0.88
+   ],
+   [
+    "plan.",
+    0.88,
+    1.32
+   ]
+  ]
+ },
+ {
+  "id": "f5",
+  "who": "RAY",
+  "text": "Thirty winters pulling people off a mountain. Every plan is terrible. You pick the one you can do twice.",
+  "emo": "tired",
+  "file": "f5.mp3",
+  "dur": 7.0,
+  "words": [
+   [
+    "30",
+    0.0,
+    0.62
+   ],
+   [
+    "winters",
+    0.62,
+    1.08
+   ],
+   [
+    "pulling",
+    1.08,
+    1.5
+   ],
+   [
+    "people",
+    1.5,
+    1.86
+   ],
+   [
+    "off",
+    1.86,
+    2.12
+   ],
+   [
+    "a",
+    2.12,
+    2.3
+   ],
+   [
+    "mountain",
+    2.3,
+    2.6
+   ],
+   [
+    "every",
+    2.6,
+    3.68
+   ],
+   [
+    "plan",
+    3.68,
+    4.02
+   ],
+   [
+    "is",
+    4.02,
+    4.2
+   ],
+   [
+    "terrible",
+    4.2,
+    4.66
+   ],
+   [
+    "you",
+    4.66,
+    5.4
+   ],
+   [
+    "pick",
+    5.4,
+    5.54
+   ],
+   [
+    "the",
+    5.54,
+    5.7
+   ],
+   [
+    "one",
+    5.7,
+    5.82
+   ],
+   [
+    "you",
+    5.82,
+    5.94
+   ],
+   [
+    "can",
+    5.94,
+    6.08
+   ],
+   [
+    "do",
+    6.08,
+    6.22
+   ],
+   [
+    "twice",
+    6.22,
+    6.52
+   ]
+  ]
+ },
+ {
+  "id": "g1",
+  "who": "DEE",
+  "text": "That's the roof units. Power's dropping. The heat just died.",
+  "emo": "anxious",
+  "file": "g1.mp3",
+  "dur": 3.63,
+  "words": [
+   [
+    "That's",
+    0.0,
+    0.42
+   ],
+   [
+    "the",
+    0.42,
+    0.5
+   ],
+   [
+    "roof",
+    0.5,
+    0.68
+   ],
+   [
+    "units.",
+    0.68,
+    1.06
+   ],
+   [
+    "Power's",
+    1.44,
+    1.88
+   ],
+   [
+    "dropping.",
+    1.88,
+    2.16
+   ],
+   [
+    "The",
+    2.6,
+    2.7
+   ],
+   [
+    "heat",
+    2.7,
+    2.84
+   ],
+   [
+    "just",
+    2.84,
+    3.02
+   ],
+   [
+    "died.",
+    3.02,
+    3.32
+   ]
+  ]
+ },
+ {
+  "id": "g2",
+  "who": "RAY",
+  "text": "She's right. Every second that door's open, we lose what's left.",
+  "emo": "calm",
+  "file": "g2.mp3",
+  "dur": 4.83,
+  "words": [
+   [
+    "She's",
+    0.0,
+    0.44
+   ],
+   [
+    "right",
+    0.44,
+    0.76
+   ],
+   [
+    "every",
+    0.76,
+    1.78
+   ],
+   [
+    "second",
+    1.78,
+    2.14
+   ],
+   [
+    "that",
+    2.14,
+    2.38
+   ],
+   [
+    "doors",
+    2.38,
+    2.64
+   ],
+   [
+    "open",
+    2.64,
+    3.06
+   ],
+   [
+    "we",
+    3.06,
+    3.6
+   ],
+   [
+    "lose",
+    3.6,
+    3.86
+   ],
+   [
+    "what's",
+    3.86,
+    4.14
+   ],
+   [
+    "left.",
+    4.14,
+    4.4
+   ]
+  ]
+ },
+ {
+  "id": "g3",
+  "who": "RORY",
+  "text": "He's moving, Ray.",
+  "emo": "anxious",
+  "file": "g3.mp3",
+  "dur": 1.15,
+  "words": [
+   [
+    "He's",
+    0.0,
+    0.32
+   ],
+   [
+    "moving,",
+    0.32,
+    0.6
+   ],
+   [
+    "Ray.",
+    0.84,
+    0.86
+   ]
+  ]
+ },
+ {
+  "id": "g4",
+  "who": "RAY",
+  "text": "He is.",
+  "emo": "sad",
+  "file": "g4.mp3",
+  "dur": 0.99,
+  "words": [
+   [
+    "He",
+    0.0,
+    0.48
+   ],
+   [
+    "is.",
+    0.48,
+    0.66
+   ]
+  ]
+ },
+ {
+  "id": "g5",
+  "who": "RAY",
+  "text": "Forty seconds. After that it's ten degrees colder, and that door has cost us more heat than we can make back.",
+  "emo": "determined",
+  "file": "g5.mp3",
+  "dur": 7.24,
+  "words": [
+   [
+    "40",
+    0.0,
+    0.64
+   ],
+   [
+    "seconds",
+    0.64,
+    1.18
+   ],
+   [
+    "after",
+    1.18,
+    1.94
+   ],
+   [
+    "that",
+    1.94,
+    2.2
+   ],
+   [
+    "it's",
+    2.2,
+    2.54
+   ],
+   [
+    "10",
+    2.54,
+    2.86
+   ],
+   [
+    "degrees",
+    2.86,
+    3.16
+   ],
+   [
+    "colder",
+    3.16,
+    3.76
+   ],
+   [
+    "and",
+    3.76,
+    4.46
+   ],
+   [
+    "that",
+    4.46,
+    4.6
+   ],
+   [
+    "doors",
+    4.6,
+    4.86
+   ],
+   [
+    "cost",
+    4.86,
+    5.22
+   ],
+   [
+    "us",
+    5.22,
+    5.46
+   ],
+   [
+    "more",
+    5.46,
+    5.74
+   ],
+   [
+    "heat",
+    5.74,
+    6.0
+   ],
+   [
+    "than",
+    6.0,
+    6.18
+   ],
+   [
+    "we",
+    6.18,
+    6.28
+   ],
+   [
+    "can",
+    6.28,
+    6.4
+   ],
+   [
+    "make",
+    6.4,
+    6.6
+   ],
+   [
+    "back.",
+    6.6,
+    6.9
+   ]
+  ]
+ },
+ {
+  "id": "g6",
+  "who": "RORY",
+  "text": "And if it takes fifty?",
+  "emo": "anxious",
+  "file": "g6.mp3",
+  "dur": 1.41,
+  "words": [
+   [
+    "And",
+    0.0,
+    0.24
+   ],
+   [
+    "if",
+    0.24,
+    0.34
+   ],
+   [
+    "it",
+    0.34,
+    0.44
+   ],
+   [
+    "takes",
+    0.44,
+    0.64
+   ],
+   [
+    "50?",
+    0.64,
+    1.02
+   ]
+  ]
+ },
+ {
+  "id": "g7",
+  "who": "RAY",
+  "text": "Then I'm carrying two of you. Your call, kid. I'm not making it for you.",
+  "emo": "calm",
+  "file": "g7.mp3",
+  "dur": 4.68,
+  "words": [
+   [
+    "Then",
+    0.0,
+    0.24
+   ],
+   [
+    "I'm",
+    0.24,
+    0.46
+   ],
+   [
+    "carrying",
+    0.46,
+    0.74
+   ],
+   [
+    "two",
+    0.74,
+    1.06
+   ],
+   [
+    "of",
+    1.06,
+    1.22
+   ],
+   [
+    "you.",
+    1.22,
+    1.56
+   ],
+   [
+    "Your",
+    2.06,
+    2.2
+   ],
+   [
+    "call,",
+    2.2,
+    2.48
+   ],
+   [
+    "kid.",
+    2.7,
+    2.78
+   ],
+   [
+    "I'm",
+    3.44,
+    3.58
+   ],
+   [
+    "not",
+    3.58,
+    3.7
+   ],
+   [
+    "making",
+    3.7,
+    3.92
+   ],
+   [
+    "it",
+    3.92,
+    4.14
+   ],
+   [
+    "for",
+    4.14,
+    4.32
+   ],
+   [
+    "you.",
+    4.32,
+    4.5
+   ]
+  ]
+ }
+]

@@ -280,6 +280,7 @@ function eye(x, kind, cx, cy, rx, ry, look, tilt, lw, ink, sd = 1) {
   if (kind === 'flat') { line(x, [[cx - rx * 1.9, cy], [cx + rx * 1.9, cy + rx * .1]], lw, ink); return; }
   if (kind === 'dot') { ell(x, cx + lx, cy + ly, rx, ry, ink, null); return; }
   if (kind === 'down') { const py = cy + ry * .6; ell(x, cx + lx, py, rx, ry * .8, ink, null); line(x, [[cx - rx * 2.1, py - ry * .95 - tilt], [cx + rx * 2.1, py - ry * .95 + tilt]], lw, ink); return; }   // L002 ревью 3 (#227): взгляд вниз — зрачок опущен, тяжёлое веко сразу над ним (новый вид, остальные не меняются)
+  if (kind === 'slit') { ell(x, cx, cy - ry * .2, rx * 2.5, ry * 2.25, '#FFFFFF', ink, lw * .75); ell(x, cx + lx * 2.2, cy + ly * 1.6, rx * .28, ry * 1.1, ink, null); return; }   // POV: мимик — узкий зрачок, без блика
   if (kind === 'wide') { ell(x, cx, cy - ry * .2, rx * 2.5, ry * 2.25, '#FFFFFF', ink, lw * .75); ell(x, cx + lx * 2.2, cy + ly * 1.6, rx * .9, ry * .75, ink, null); return; }
   const ly0 = cy - ry * .8;
   x.save(); x.beginPath(); x.rect(cx - rx * 3, ly0, rx * 6, ry * 4); x.clip();
@@ -295,7 +296,7 @@ export const SMALL_MOUTHS = ['o', 'oSmall', 'flatS', 'smirkS', 'smileS', 'chew']
 export const BIG_MOUTHS = ['flat', 'smile', 'smirk', 'O', 'open', 'laugh', 'laughBig', 'teeth', 'teethOpen'];
 export const MOUTHS = [...BIG_MOUTHS, ...SMALL_MOUTHS];
 // дополнительные большие рты (армия V002): оскал-улыбка, крик с двумя рядами зубов, отвисшая челюсть, свист, дуга вниз, волна
-export const EXTRA_MOUTHS = ['grin', 'roar', 'jawDrop', 'whistle', 'frown', 'wavy'];
+export const EXTRA_MOUTHS = ['grin', 'roar', 'jawDrop', 'whistle', 'frown', 'wavy', 'shout', 'shoutB'];
 function smallMouth(x, m, r, cx, cy, C, p) {
   switch (m) {
     case 'o': ell(x, cx, cy, r * .075, r * .05, C.mouth, null, 0, -.25); break;
@@ -344,6 +345,10 @@ function bigMouth(x, m, C, lw) {
       x.lineWidth = 3.2; x.strokeStyle = C.ink; x.beginPath(); x.moveTo(-60, y - 2); x.quadraticCurveTo(0, y + 6, 60, y - 2); for (let k = -3; k <= 3; k++) { x.moveTo(k * 14, y - 26); x.lineTo(k * 14, y + 3); } x.stroke();
       x.restore(); path(); x.lineWidth = lw; x.strokeStyle = C.ink; x.lineJoin = 'round'; x.stroke(); break;
     }
+    case 'shout': case 'shoutB': {                                                            // L007: крик — вертикальный овал, тёмная полость, язык, без зубов-улыбки (shoutB — шире, на пике)
+      const k = m === 'shoutB' ? 1.18 : 1; ell(x, 0, y + 16 * k, 24 * k, 34 * k, C.mouthIn || '#5B1E28', C.ink, lw); x.save(); x.beginPath(); x.ellipse(0, y + 16 * k, 24 * k, 34 * k, 0, 0, Math.PI * 2); x.clip();
+      ell(x, 0, y + 44 * k, 18 * k, 13 * k, C.tongue || '#E8737F', null); x.restore(); break;
+    }
     case 'jawDrop': {                                                                         // челюсть отвисла ниже подбородка
       const path = () => { x.beginPath(); x.moveTo(-30, y - 8); x.quadraticCurveTo(0, y - 14, 30, y - 8); x.bezierCurveTo(42, y + 40, 46, y + 118, 0, y + 124); x.bezierCurveTo(-46, y + 118, -42, y + 40, -30, y - 8); x.closePath(); };
       path(); x.fillStyle = C.mouthIn || '#5B1E28'; x.fill(); x.save(); x.clip();
@@ -359,7 +364,7 @@ function bigMouth(x, m, C, lw) {
     case 'wavy': { x.beginPath(); x.moveTo(-32, y + 4); x.bezierCurveTo(-22, y - 12, -12, y - 12, -2, y + 3); x.bezierCurveTo(8, y + 16, 20, y + 16, 32, y - 2); x.lineWidth = 6; x.lineCap = 'round'; x.strokeStyle = C.ink; x.stroke(); break; }
   }
 }
-const OPEN_MOUTHS = ['O', 'open', 'laugh', 'laughBig', 'teethOpen', 'roar', 'jawDrop'];
+const OPEN_MOUTHS = ['O', 'open', 'laugh', 'laughBig', 'teethOpen', 'roar', 'jawDrop', 'shout', 'shoutB'];
 function moustache(x, lift, open, C) {
   const y0 = 22 + open * 2, e = lift;                                  // концы усов поднимаются вместе с lift
   x.fillStyle = C.stache; x.strokeStyle = C.ink; x.lineWidth = 3.5; x.lineJoin = 'round';
@@ -437,10 +442,28 @@ function limbsFor(S, p) {
   }
   return out;
 }
+// POV-канал (spec.limbLook = 'toon'): конечность — цветная трубка (рукав/штанина) с тёмным контуром и одной тенью вдоль
+// дальнего от света края; сустав (локоть/колено) — IK как у лонгов. Цвет: L.col или spec.armCol / spec.legCol. Другие герои не меняются.
+function toonLimb(x, pts, w, col, ink, lw) {
+  const path = () => { x.beginPath(); x.moveTo(pts[0][0], pts[0][1]); if (pts.length === 3) x.arcTo(pts[1][0], pts[1][1], pts[2][0], pts[2][1], w * .45); x.lineTo(pts[pts.length - 1][0], pts[pts.length - 1][1]); };
+  x.save(); x.lineCap = 'round'; x.lineJoin = 'round';
+  path(); x.lineWidth = w + lw * 2; x.strokeStyle = ink; x.stroke();
+  path(); x.lineWidth = w; x.strokeStyle = col; x.stroke();
+  x.globalAlpha = .26; x.translate(w * .2, w * .12); path(); x.lineWidth = w * .4; x.strokeStyle = '#000'; x.stroke();
+  x.restore();
+}
 function drawLimbs(x, limbs, layer, S, hipDy) {
   const ink = S.colors.ink; let any = false;
   for (const L of limbs) {
     if ((L.layer || 'back') !== layer) continue; any = true;
+    if (S.limbLook === 'toon') {   // локоть — по штатному правилу elbowIK «вниз и наружу»; L.bend туда не подставлять: рука у головы складывалась «шлангом» (приёмка 2026-12-04)
+      const w = L.w ?? S.limbW, lw = S.toonLw ?? S.lw * .8;
+      if (L.pts) { const foot = L.pts.length === 2 && !L.hip && !L.col && S.shoeCol; toonLimb(x, L.hip && hipDy ? [[L.pts[0][0], L.pts[0][1] + hipDy], ...L.pts.slice(1)] : L.pts, foot ? (S.footW ?? w) : w, foot ? S.shoeCol : (L.col || S.legCol || ink), ink, lw); continue; }
+      if (L.ik) { const r = L.via ? { b: L.b, e: L.via } : elbowIK(L.a, L.b, L.L, Math.sign(L.a[0] - S.body.x) || L.side, L.elbow);   /* «наружу» — от фактического плеча: со спины плечи зеркальны */ toonLimb(x, [L.a, r.e, r.b], w, L.col || S.armCol || ink, ink, lw); L.b = r.b; continue; }
+      const a = L.hip && hipDy ? [L.a[0], L.a[1] + hipDy] : L.a, pk = S.rig && S.rig.plantLegs, d = Math.hypot(L.b[0] - a[0], L.b[1] - a[1]);
+      const LL = pk != null ? 2 * Math.hypot(d / 2, d * pk) : Math.max(L.L, d * 1.001), r = elbowIK(a, L.b, LL, 0, (Math.sign(L.bend ?? 1) || 1) * (pk != null ? -1 : 1));
+      toonLimb(x, [a, r.e, r.b], w, L.col || S.legCol || ink, ink, lw); continue;
+    }
     const w = L.w ?? S.limbW, col = L.col || ink;
     if (L.pts && S.limbLook === 'tube' && !L.col) drawTube(x, L.hip && hipDy ? [[L.pts[0][0], L.pts[0][1] + hipDy], ...L.pts.slice(1)] : L.pts, w, col, ink, S.shade && S.shade.dir);
     else if (L.pts) line(x, L.hip && hipDy ? [[L.pts[0][0], L.pts[0][1] + hipDy], ...L.pts.slice(1)] : L.pts, w, col);
@@ -537,7 +560,8 @@ function drawHead(x, S, p, VW) {
   // вид сбоку и в 3/4: лицо съезжает к краю головы на vfx, глаза сближаются (comp); анфас — vfx = 0, глаза на месте
   const vfx = VW ? VW.facing * VIEWS[VW.view].turn * (f.mr || h.ry) : 0, ecx = (f.eyes[0].x + f.eyes[1].x) / 2;
   const ex = e => (VW ? (e.x - ecx) * VIEWS[VW.view].comp + ecx : e.x);
-  if (!back) {
+  if (f.draw) f.draw(x, S, p, VW);                     // POV: своё построение лица по углу поворота (presetsPOV.js); остальные герои — как прежде
+  else if (!back) {
   if (p.blush > .02) for (const sd of [-1, 1]) { const bx = sd * 82 * fs + (f.cx || 0) + vfx, by = 18 * fs, gb = x.createRadialGradient(bx, by, 2, bx, by, 28 * fs); gb.addColorStop(0, 'rgba(242,120,135,' + (.55 * p.blush) + ')'); gb.addColorStop(1, 'rgba(242,120,135,0)'); x.fillStyle = gb; x.beginPath(); x.ellipse(bx, by, 30 * fs, 20 * fs, 0, 0, TAU); x.fill(); }
   // глаза
   const kinds = Array.isArray(p.eyes) ? p.eyes : [p.eyes || 'rest', p.eyes || 'rest'], look = p.look || f.look || [0, 0];

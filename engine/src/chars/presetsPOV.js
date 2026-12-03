@@ -1,0 +1,153 @@
+// presetsPOV.js: герои канала POV (WHITEOUT) — штатный Stickman-риг движка (виды, ходьба с коленом, локоть, сидя, речь)
+// в облике плоского мультсериала: большая голова кожи, крупные белые глаза со зрачком, брови, цветные рукава/штанины
+// с контуром (spec.limbLook = 'toon', stickman.js), плоская заливка + одна тень (noirShade). Детали встроены в риг: причёски
+// и кепка — записи HATS (тип 'P_<имя>'), одежда — слои body.inside/outside, усы — face.moustache. Накладок поверх рига нет.
+//   rory  — главный герой (камера — его глаза; на экране только для листов и отражений): каштановый чуб, красное худи, веснушки
+//   ray   — охранник за шестьдесят: фуражка с кокардой, седые виски, усы, тёмно-синяя форма, значок, рация на поясе
+//   dee   — грузчица: тёмный хвост, оранжевое худи, светлые кроссовки
+//   mimicOf(make) — копия героя с «ошибками»: без бликов в глазах (глаз 'slit'), чуть выше, слишком широкая улыбка
+// Единицы: начало — земля между ступнями, y вверх отрицательный, фигура ~1000 ед.; pins: feet, chest, seat, head.
+import { Stickman, HATS, ell } from './stickman.js';
+import { noirShade } from './presetsLong.js';
+
+const TAU = Math.PI * 2;
+const YAW = { front: 0, threeQuarter: .58, side: 1.05, back: Math.PI };
+export const POV_YAW = YAW, POV_EYE = { th: .37, y: -8, rx: 54, ry: 64 };   // для kit/rigcheck.js
+const yawOf = (VW, p) => (VW ? (VW.view === 'back' ? Math.PI : YAW[VW.view] * (VW.facing || 1)) : 0) + ((p && p.turn) || 0) * .9;
+const P = { headY: -790, hr: 168, by: -475, rx: 112, ry: 140, hipY: -355, seatY: -337 };   // ноги длиннее (приёмка 2026-12-03): бедро выше на 55 ед.
+export const POV_DIMS = P;
+const poly = (x, pts, fill, stroke, lw) => { x.beginPath(); x.moveTo(pts[0][0], pts[0][1]); for (const p of pts.slice(1)) p.length === 4 ? x.quadraticCurveTo(p[0], p[1], p[2], p[3]) : x.lineTo(p[0], p[1]); x.closePath(); if (fill) { x.fillStyle = fill; x.fill(); } if (stroke) { x.lineWidth = stroke && lw; x.strokeStyle = stroke; x.lineJoin = 'round'; x.stroke(); } };
+const path = (x, pts, w, col) => { x.beginPath(); x.moveTo(pts[0][0], pts[0][1]); for (const p of pts.slice(1)) p.length === 4 ? x.quadraticCurveTo(p[0], p[1], p[2], p[3]) : x.lineTo(p[0], p[1]); x.lineWidth = w; x.lineCap = 'round'; x.lineJoin = 'round'; x.strokeStyle = col; x.stroke(); };
+const dark = (hex, k) => { const n = parseInt(hex.slice(1), 16); const f = v => Math.max(0, Math.min(255, Math.round(v * k))); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; };
+// вид: сдвиг лица к краю головы (в ед. головы); back — затылок
+const geo = (S, VW, p) => { const r = S.head.ry, a = yawOf(VW, p), off = (VW && VW.view === 'back') ? 0 : Math.sin(a) * r * .62;
+  return { r, off, back: !!VW && VW.view === 'back', side: !!VW && VW.view === 'side', facing: VW ? VW.facing : 0 }; };
+
+// ---------- лицо: все черты стоят на «шаре» головы и поворачиваются одним углом a (анфас 0, 3/4 0.62, профиль 1.32) ----------
+// черта на долготе th: x = R·sin(th + a), ширина × cos(th + a); за краем (cos < .12) не рисуется. Нос в профиль выходит за контур.
+function faceToon(x, S, p, VW) {
+  const h = S.head, f = S.face, C = S.colors, ink = C.ink, R = h.rx, Ry = h.ry, a = yawOf(VW, p), back = !!VW && VW.view === 'back', lw = S.lw * .8;
+  const at = th => ({ x: Math.sin(th + a) * R * .96, k: Math.cos(th + a) });
+  // уши: на долготе ±90°; ближнее ухо в профиль — на голове, дальнее скрыто
+  for (const sd of [-1, 1]) { const e = at(sd * Math.PI / 2); if (back ? false : e.k < -.35) continue; const ex = back ? sd * R * .98 : e.x, w = back ? 1 : .45 + .55 * Math.abs(Math.sin(sd * Math.PI / 2 + a));
+    ell(x, ex, 14, 24 * w + 4, 34, h.fill, ink, lw); x.beginPath(); x.arc(ex, 14, 13 * w + 2, Math.PI * .7, Math.PI * 1.7); x.lineWidth = 3.5; x.strokeStyle = 'rgba(90,50,40,.45)'; x.stroke(); }
+  if (back) return;
+  const E = f.eye || POV_EYE, kind = Array.isArray(p.eyes) ? p.eyes[0] : (p.eyes || 'rest'), k0 = kind === 'rest' ? (f.restEye || 'wide') : kind;
+  const big = k0 === 'wideS' ? 1.14 : 1, look = p.look || [0, 0], br = p.brows || [0, 0];
+  x.save(); x.beginPath(); x.ellipse(0, 0, R - 2, Ry - 2, 0, 0, TAU); x.clip();
+  if (!S.noBlush) for (const sd of [-1, 1]) { const c = at(sd * .78); if (c.k > .2) { x.fillStyle = 'rgba(239,125,125,.33)'; x.beginPath(); x.ellipse(c.x, 62, 30 * c.k, 17, 0, 0, TAU); x.fill(); } }
+  if (f.freckles) for (const sd of [-1, 1]) for (let i = 0; i < 4; i++) { const c = at(sd * (.62 + (i % 2) * .16)); if (c.k > .25) { x.fillStyle = '#a8603e'; x.beginPath(); x.arc(c.x + (i > 1 ? 8 : -6) * c.k, 44 + (i % 3) * 9, 3.6, 0, TAU); x.fill(); } }
+  for (const sd of [-1, 1]) {
+    const c = at(sd * E.th); if (c.k < .3) continue; const rx = E.rx * Math.max(.2, c.k) * big, ry = E.ry * big, cx = c.x, cy = E.y;
+    const blink = p.blink && k0 !== 'closed', shut = blink || k0 === 'flat' || k0 === 'closed';
+    if (shut) { x.beginPath(); x.moveTo(cx - rx, cy + 4); x.quadraticCurveTo(cx, cy + (k0 === 'closed' ? -14 : 12), cx + rx, cy + 4); x.lineWidth = lw; x.strokeStyle = ink; x.lineCap = 'round'; x.stroke(); }
+    else { ell(x, cx, cy, rx, ry, '#fbf8f1', ink, lw);
+      const pr = k0 === 'wideS' ? .2 : .3, px = cx + (look[0] * .4 + Math.sin(a) * .28) * rx, py = cy + 6 + look[1] * ry * .3;
+      x.save(); x.beginPath(); x.ellipse(cx, cy, rx - 2, ry - 2, 0, 0, TAU); x.clip();
+      if (k0 === 'slit') ell(x, px, py, rx * .1, ry * .46, ink, null); else { ell(x, px, py, E.rx * pr * Math.max(.45, c.k), E.rx * pr, ink, null); ell(x, px + 5 * c.k, py - 7, 5.5 * c.k, 5.5, '#fff', null); }
+      if (k0 === 'lid') { x.fillStyle = h.fill; x.fillRect(cx - rx - 4, cy - ry - 4, rx * 2 + 8, ry * .8); x.beginPath(); x.moveTo(cx - rx, cy - ry * .25); x.lineTo(cx + rx, cy - ry * .25); x.lineWidth = lw; x.strokeStyle = ink; x.stroke(); }
+      x.restore(); ell(x, cx, cy, rx, ry, null, ink, lw); }
+    // бровь: br[0] — подъём, br[1] — угол (+ тревога: внутренний край вверх)
+    const by = cy - ry - 16 - br[0] * 1.2, d = br[1] * 26, s1 = sd * Math.sign(c.k || 1);
+    x.beginPath(); x.moveTo(cx - s1 * rx * .9, by - d); x.lineTo(cx + s1 * rx * .9, by + d * .4 - 4); x.lineWidth = 11; x.lineCap = 'round'; x.strokeStyle = f.browCol || C.hair; x.stroke();
+  }
+  x.restore();
+  // нос: маленькая дуга по центру; чем больше поворот, тем дальше к краю и за контур
+  const sa = Math.sin(a), n = at(0), nx = n.x * 1.04 + sa * 22, ny = 38; x.beginPath(); x.moveTo(nx - sa * 10, ny - 18); x.quadraticCurveTo(nx + 26 * (sa || .6) + 10 * Math.cos(a), ny + 2, nx - 4 * (sa || 1), ny + 16); x.lineWidth = lw; x.lineCap = 'round'; x.strokeStyle = ink; x.stroke();
+  // рот: один, по позе; ширина сжимается к краю
+  const m = at(0), mk = Math.max(.35, m.k), mx = m.x * .92, my = 96, name = p.mouth || f.restMouth || 'smile', w = 46 * mk;
+  x.save(); x.beginPath(); x.ellipse(0, 0, R - 2, Ry - 2, 0, 0, TAU); x.clip(); x.lineCap = 'round'; x.lineJoin = 'round';
+  const open = (hgt, wd = 1, teeth = true, tongue = true) => { x.beginPath(); x.moveTo(mx - w * wd, my - 6); x.quadraticCurveTo(mx, my - 12, mx + w * wd, my - 6); x.quadraticCurveTo(mx + w * wd * .8, my + hgt, mx, my + hgt * 1.05); x.quadraticCurveTo(mx - w * wd * .8, my + hgt, mx - w * wd, my - 6); x.closePath();
+    x.fillStyle = C.mouthIn; x.fill(); x.save(); x.clip(); if (tongue) ell(x, mx, my + hgt * .9, w * wd * .55, hgt * .35, C.tongue, null); if (teeth) { x.fillStyle = C.teeth; x.fillRect(mx - w * wd, my - 14, w * wd * 2, 13); } x.restore(); x.lineWidth = lw; x.strokeStyle = ink; x.stroke(); };
+  if (name === 'open' || name === 'teethOpen' || name === 'laugh') open(40);
+  else if (name === 'O' || name === 'o' || name === 'oSmall') { ell(x, mx, my + 8, 17 * mk + 4, name === 'O' ? 26 : 16, C.mouthIn, ink, lw); }
+  else if (name === 'shout' || name === 'jawDrop') open(66, .9);
+  else if (name === 'grin') { open(30, 2.0, false, false); x.fillStyle = C.teeth; for (let i = -5; i <= 5; i++) x.fillRect(mx + i * w * .34 - w * .12, my - 4 + Math.abs(i) * -1.5, w * .24, 13); }
+  else if (name === 'flat' || name === 'flatS') { x.beginPath(); x.moveTo(mx - w * .8, my + 4); x.lineTo(mx + w * .8, my + 2); x.lineWidth = lw; x.strokeStyle = ink; x.stroke(); }
+  else if (name === 'frown' || name === 'wavy') { x.beginPath(); x.moveTo(mx - w * .9, my + 8); x.lineTo(mx - w * .45, my - 2); x.lineTo(mx, my + 8); x.lineTo(mx + w * .45, my - 2); x.lineTo(mx + w * .9, my + 8); x.lineWidth = lw; x.strokeStyle = ink; x.stroke(); }
+  else { x.beginPath(); x.moveTo(mx - w, my - 2); x.quadraticCurveTo(mx, my + 22, mx + w * 1.02, my - 6); x.lineWidth = lw; x.strokeStyle = ink; x.stroke(); }   // smile, smirk и прочее
+  // усы — над ртом, закрывают верхнюю губу; при открытом рте рот остаётся под усами
+  if (f.stache) { x.beginPath(); x.moveTo(mx - w * 1.15, my - 2); x.quadraticCurveTo(mx - w * .6, my - 30, mx, my - 16); x.quadraticCurveTo(mx + w * .6, my - 30, mx + w * 1.15, my - 2); x.quadraticCurveTo(mx, my - 6, mx - w * 1.15, my - 2); x.closePath(); x.fillStyle = C.stache; x.fill(); x.lineWidth = lw * .8; x.strokeStyle = ink; x.stroke(); }
+  x.restore();
+}
+
+// ---------- причёски и головные уборы (в координатах головы: центр 0,0, радиус ~168) ----------
+HATS.P_rory = (x, H, S, VW, p = {}) => {
+  const G = geo(S, VW, p), r = G.r, ink = S.colors.ink, hc = S.colors.hair, o = G.off * .55, mir = S.mirror ? -1 : 1;
+  if (G.back) { poly(x, [[-r * 1.02, r * .25], [-r * 1.1, -r * 1.2, 0, -r * 1.16], [r * 1.1, -r * 1.2, r * 1.02, r * .25], [0, r * .55, -r * 1.02, r * .25]], hc, ink, S.lw); return; }
+  const z = [[.75, -.38], [.55, -.55], [.35, -.36], [.12, -.56], [-.1, -.34], [-.32, -.55], [-.55, -.36], [-.78, -.48]];
+  poly(x, [[-r * 1.02, -r * .02], [-r * 1.1, -r * 1.2, o * .3, -r * 1.16], [r * 1.1, -r * 1.2, r * 1.02, -r * .08], ...z.map(([a, b]) => [o + mir * a * r, b * r])], hc, ink, S.lw);
+  poly(x, [[o * .4 - mir * r * .1, -r * .96], [o * .4 - mir * r * .05, -r * 1.42, o * .4 + mir * r * .34, -r * 1.33], [o * .4 + mir * r * .1, -r * 1.22, o * .4 + mir * r * .18, -r * .96]], hc, ink, S.lw);
+  path(x, [[-r * .6 + o, -r * .9], [-r * .2 + o, -r * 1.05]], 5, 'rgba(255,255,255,.22)');
+};
+HATS.P_ray = (x, H, S, VW, p = {}) => {
+  const G = geo(S, VW, p), r = G.r, ink = S.colors.ink, o = G.off * .4;
+  x.save(); x.beginPath(); x.ellipse(0, 0, S.head.rx - 3, r - 3, 0, 0, TAU); x.clip(); for (const sd of [-1, 1]) { const k = Math.cos(sd * 1.25 + (G.back ? 0 : Math.asin(Math.max(-1, Math.min(1, G.off / (r * .62)))))); if (G.back || k > -.2) ell(x, sd * r * .97 - (G.back ? 0 : G.off * .25), -r * .18, r * .2, r * .34, S.colors.hair, ink, S.lw * .6); } x.restore();   // седина под фуражкой, внутри контура
+  poly(x, [[-r * 1.04, -r * .42], [-r * 1.08, -r * 1.3, 0, -r * 1.28], [r * 1.08, -r * 1.3, r * 1.04, -r * .42]], '#22304d', ink, S.lw);                                                           // тулья
+  if (!G.back) { poly(x, [[-r * 1.06 + o * .2, -r * .42], [o, -r * .18, r * 1.06 + o * .2, -r * .42], [o, -r * .3, -r * 1.06 + o * .2, -r * .42]], '#14141a', ink, S.lw * .9);     // козырёк
+    ell(x, o * .6, -r * .8, r * .14, r * .11, '#d9b24a', ink, S.lw * .6); }
+};
+HATS.P_dee = (x, H, S, VW, p = {}) => {
+  const G = geo(S, VW, p), r = G.r, ink = S.colors.ink, hc = S.colors.hair, o = G.off * .5, f = G.facing || 1;
+  const tailX = G.back ? 0 : -f * r * .7;
+  if (G.back || G.facing) poly(x, [[tailX - f * r * .05, -r * .7], [tailX - f * r * .75, -r * .45, tailX - f * r * .55, r * .75], [tailX - f * r * .15, r * .2, tailX + f * r * .2, -r * .55]], hc, ink, S.lw);   // хвост (анфас — за головой, не виден)
+  if (G.back) { poly(x, [[-r * 1.0, r * .15], [-r * 1.1, -r * 1.2, 0, -r * 1.16], [r * 1.1, -r * 1.2, r * 1.0, r * .15], [0, r * .2, -r * 1.0, r * .15]], hc, ink, S.lw); return; }
+  poly(x, [[-r * 1.02, -r * .05], [-r * 1.1, -r * 1.2, o * .3, -r * 1.16], [r * 1.1, -r * 1.2, r * 1.02, -r * .05], [r * .6 + o, -r * .62, o - r * .1, -r * .58], [o - r * .7, -r * .5, -r * 1.02, -r * .05]], hc, ink, S.lw);
+};
+
+// ---------- одежда ----------
+const hoodie = col => (x, B, S, VW) => {
+  const back = VW && VW.view === 'back', sh = VW && VW.view !== 'back' ? (VW.facing || 1) * B.rx * (VW.view === 'side' ? .3 : .14) : 0;
+  poly(x, [[B.cx - B.rx * 1.1, B.cy + B.ry * .78], [B.cx + B.rx * 1.1, B.cy + B.ry * .78], [B.cx + B.rx * 1.1, B.cy + B.ry * 1.2], [B.cx - B.rx * 1.1, B.cy + B.ry * 1.2]], dark(col, .8), null);   // резинка
+  if (!back) { poly(x, [[B.cx + sh - B.rx * .5, B.cy + B.ry * .2], [B.cx + sh + B.rx * .5, B.cy + B.ry * .2], [B.cx + sh + B.rx * .6, B.cy + B.ry * .66], [B.cx + sh - B.rx * .6, B.cy + B.ry * .66]], dark(col, .86), S.colors.ink, 3.5);   // карман
+    for (const sd of [-1, 1]) path(x, [[B.cx + sh + sd * 22, B.cy - B.ry * .82], [B.cx + sh + sd * 24, B.cy - B.ry * .42]], 6, '#f4f0e6'); }
+};
+const uniform = (x, B, S, VW) => {
+  const back = VW && VW.view === 'back', sh = VW && VW.view !== 'back' ? (VW.facing || 1) * B.rx * (VW.view === 'side' ? .3 : .12) : 0;
+  poly(x, [[B.cx - B.rx * 1.1, B.cy + B.ry * .62], [B.cx + B.rx * 1.1, B.cy + B.ry * .62], [B.cx + B.rx * 1.1, B.cy + B.ry * .8], [B.cx - B.rx * 1.1, B.cy + B.ry * .8]], '#16161c', null);   // ремень
+  if (!back) { path(x, [[B.cx + sh, B.cy - B.ry], [B.cx + sh, B.cy + B.ry * .62]], 3, 'rgba(0,0,0,.4)');
+    for (let i = 0; i < 4; i++) ell(x, B.cx + sh + 10, B.cy - B.ry * .6 + i * 52, 6, 6, '#d9b24a', null);
+    poly(x, [[B.cx + sh - 76, B.cy - B.ry * .62], [B.cx + sh - 30, B.cy - B.ry * .62], [B.cx + sh - 30, B.cy - B.ry * .3], [B.cx + sh - 76, B.cy - B.ry * .3]], '#26355a', S.colors.ink, 3); }   // карман
+};
+const badge = (x, B, S, VW) => { if (VW && VW.view === 'back') return; const sh = VW ? (VW.facing || 1) * B.rx * (VW.view === 'side' ? .3 : .12) : 0;
+  poly(x, [[B.cx + sh - 64, B.cy - B.ry * .72], [B.cx + sh - 44, B.cy - B.ry * .78], [B.cx + sh - 34, B.cy - B.ry * .56], [B.cx + sh - 54, B.cy - B.ry * .46], [B.cx + sh - 70, B.cy - B.ry * .56]], '#e2bb4e', S.colors.ink, 3); };
+// рация на поясе (в кобуре); когда Рэй держит её в руке — поза held с radioInHand, кобура пустая
+const holster = (x, B, S, VW, p) => { const f = VW && VW.view !== 'back' ? (VW.facing || 1) : 1, hx = B.cx + f * B.rx * .78, hy = B.cy + B.ry * .62;
+  poly(x, [[hx - 18, hy - 6], [hx + 18, hy - 6], [hx + 16, hy + 64], [hx - 16, hy + 64]], '#1a1a20', S.colors.ink, 3);
+  if (!S.radioOut) { poly(x, [[hx - 14, hy - 40], [hx + 14, hy - 40], [hx + 14, hy + 30], [hx - 14, hy + 30]], '#2a2b33', S.colors.ink, 3); path(x, [[hx + 8, hy - 40], [hx + 8, hy - 78]], 6, '#2a2b33'); ell(x, hx - 2, hy - 22, 7, 5, '#58c08a', null); } };
+
+// ---------- каркас ----------
+function toon({ name, unit, skin, hair, top, pants, shoes, hat, inside = [], outside = [], face = {}, colors = {}, extra = {} }) {
+  const by = P.by, hipY = P.hipY, ink = '#231a20';
+  const leg = sd => [{ layer: 'back', hip: true, a: [sd * 36, hipY], b: [sd * 42, -16], L: 345, bend: sd, sag: 1, min: 1 }, { layer: 'back', pts: [[sd * 40, -12], [sd * 70, -10]], w: 40, col: shoes }];
+  const sit = f => ({ arms: 'auto', limbs: [
+    { layer: 'back', pts: [[-f * 18, hipY + 6], [f * 120, hipY + 18]], col: pants }, { layer: 'back', pts: [[f * 120, hipY + 18], [f * 130, -14]], col: pants }, { layer: 'back', pts: [[f * 128, -12], [f * 162, -10]], w: 40, col: shoes },
+    { layer: 'mid', pts: [[f * 18, hipY + 2], [f * 150, hipY + 14]], col: pants }, { layer: 'mid', pts: [[f * 150, hipY + 14], [f * 162, -8]], col: pants }, { layer: 'mid', pts: [[f * 160, -6], [f * 196, -4]], w: 40, col: shoes } ] });
+  const r = P.hr;
+  return new Stickman({
+    name, armStyle: 'elbow', legStyle: 'natural', limbLook: 'toon', armCol: top, legCol: pants, shoeCol: shoes, footW: 40, unit, u: 1, lw: 7, toonLw: 6, limbW: 52,
+    pins: { feet: [0, 0], chest: [0, by], seat: [0, P.seatY], head: [0, P.headY] },
+    colors: { ink, hand: skin, mouth: '#4a1b26', hair, stache: hair, mouthIn: '#4a1b26', tongue: '#d76a7a', teeth: '#fbf8f1', ...colors },
+    head: { x: 0, y: P.headY, rx: r * 1.02, ry: r, pivot: 120, fill: skin, shade: dark(skin, .86), grad: [-40, -46, 40, r * 1.1, .8], back: false },
+    body: { x: 0, y: by, rx: P.rx, ry: P.ry, n: 2.6, topK: .84, fill: top, inside, outside, sideK: .82, tqK: .94 },
+    hat: { type: hat },
+    face: { draw: faceToon, mr: r, fs: 1.45, restEye: 'wide', restMouth: 'smile', brows: true, browCol: dark(hair, .85),
+      eyes: [{ x: -58, y: -6, rx: 24, ry: 30, lw: 6, tilt: 0 }, { x: 58, y: -6, rx: 24, ry: 30, lw: 6, tilt: 0 }],
+      mouth: [0, 92], mouthBig: [0, 96], ms: 1.05, ...face },
+    rig: { hipY, sh: [[-92, by - 112], [92, by - 112]], armL: 250, sag: 1, armLayer: 'mid', hipX: 36, groundY: -12, legL: 345, plantLegs: .02, footL: 34 },
+    hand: { r: 26, fill: skin },
+    stance: 'stand',
+    stances: { stand: { arms: 'auto', limbs: [...leg(-1), ...leg(1)] }, sitR: sit(1), sitL: sit(-1) },
+    shade: noirShade([-1, -.6]),
+    ...extra,
+  });
+}
+export function rory(over = {}) { return toon({ name: 'rory', unit: .00150, skin: '#f2c6a0', hair: '#6e4127', top: '#c9473b', pants: '#5d6b45', shoes: '#6b4a33', hat: 'P_rory',
+  inside: [hoodie('#c9473b')], face: { freckles: true }, ...over }); }
+export function ray(over = {}) { return toon({ name: 'ray', unit: .00169, skin: '#e2b08c', hair: '#b9b4ac', top: '#2f3d5c', pants: '#2a2f3d', shoes: '#1d1d22', hat: 'P_ray',
+  inside: [uniform], outside: [badge, holster], face: { stache: true, restMouth: 'flat' }, colors: { stache: '#b9b4ac' }, ...over }); }
+export function dee(over = {}) { return toon({ name: 'dee', unit: .00154, skin: '#f0c7a8', hair: '#3a2418', top: '#e07a2f', pants: '#3b4660', shoes: '#f0ece2', hat: 'P_dee',
+  inside: [hoodie('#e07a2f')], ...over }); }
+// мимик: та же фигура, но выше на 5 %, без бликов-зрачков (узкий зрачок), зеркальная причёска, рот покоя — слишком широкая улыбка
+export function mimicOf(make) { const C = make(); const S = C.spec; S.unit *= 1.05; S.mirror = true; S.noBlush = true; S.face = { ...S.face, restEye: 'slit', restMouth: 'grin' }; S.name += '_mimic'; return C; }
+export const POV_PRESETS = { rory, ray, dee };
