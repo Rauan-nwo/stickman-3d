@@ -458,3 +458,6 @@ touched: production/POV/E001/v3/, production/POV/kit/, production/POV/E001/set_s
 
 ## [2026-12-04 19:10] video | POV E001 v3 — правки по замечаниям: как лежат и сидят герои (кровать, санки, пол, ящик), мерцание руки у телефона; новые проверки в kit
 touched: production/POV/kit/actor.js, production/POV/kit/qa.js, production/POV/kit/pov.js, production/POV/E001/set_store.js, production/POV/E001/v3/film.js, engine/src/chars/presetsPOV.js, wiki/craft/pov-production-workflow.md
+
+## [2026-12-04 18:30] setup | POV: правки после рендера — только кусками (kit/patch.mjs), шаг добавлен в процесс
+touched: wiki/craft/pov-production-workflow.md, production/POV/kit/patch.mjs
