@@ -128,10 +128,14 @@ DANA.emote([[0, { mouth: 'smile', brows: [0, 0] }], [E.thump, { eyes: 'wideS', m
 MIA.emote([[0, { mouth: 'smile' }], [ls(100), { mouth: 'flat', brows: [8, .4] }], [E.rescued, { mouth: 'smile' }], [E.street, { eyes: 'wideS', mouth: 'O' }], [E.mia_runs, { mouth: 'smile', eyes: 'lid' }]]);
 ROSA.emote([[0, { eyes: 'wideS', mouth: 'O', brows: [16, .5] }], [E.mia_runs, { eyes: 'closed', mouth: 'smile' }]]);
 REYES.emote([[0, { mouth: 'flat', brows: [8, -.3] }]]);
-const HANDSET = (c, S2, h) => { c.save(); c.translate(h[0], h[1]); c.rotate(-.4); c.fillStyle = '#2a2f3d'; c.strokeStyle = S2.colors.ink; c.lineWidth = 6; c.beginPath(); c.roundRect(-22, -120, 44, 150, 18); c.fill(); c.stroke(); c.restore(); };
-const BOX = (c, S2, h) => { c.save(); c.translate(h[0], h[1]); c.fillStyle = '#f4f1ea'; c.strokeStyle = S2.colors.ink; c.lineWidth = 6; c.beginPath(); c.roundRect(-70, -60, 140, 70, 10); c.fill(); c.stroke(); c.fillStyle = '#8fc3ff'; c.fillRect(-70, -60, 140, 16); c.restore(); };
+const HANDSET = (c, S2, h) => { c.save(); c.translate(h[0], h[1]); c.rotate(-.4); c.fillStyle = '#2a2f3d'; c.strokeStyle = S2.colors.ink; c.lineWidth = 6; c.beginPath(); c.roundRect(-26, -140, 52, 180, 20); c.fill(); c.stroke();
+  c.strokeStyle = '#2a2f3d'; c.lineWidth = 5; c.beginPath(); c.moveTo(0, 40); for (let q = 0; q < 14; q++) c.arc(0 + (q % 2 ? 6 : -6), 50 + q * 14, 9, 0, Math.PI * 1.6); c.stroke(); c.restore(); };   // трубка с витым проводом вниз, к аппарату
+const BOX = (c, S2, h) => { c.save(); c.translate(h[0], h[1]); c.lineWidth = 7; c.strokeStyle = S2.colors.ink;   // контейнер с пельменями: открыт, крышка сдвинута, пельмени видны
+  c.fillStyle = '#f4f1ea'; c.beginPath(); c.roundRect(-110, -70, 220, 95, 14); c.fill(); c.stroke();
+  for (let q = 0; q < 6; q++) { const x = -75 + (q % 3) * 75, y = -40 + Math.floor(q / 3) * 38; c.fillStyle = '#f6e7c4'; c.beginPath(); c.ellipse(x, y, 30, 18, 0, 0, 7); c.fill(); c.lineWidth = 4; c.stroke(); c.beginPath(); c.moveTo(x - 20, y - 6); c.quadraticCurveTo(x, y - 20, x + 20, y - 6); c.stroke(); }
+  c.lineWidth = 7; c.fillStyle = 'rgba(143,195,255,.85)'; c.beginPath(); c.roundRect(-130, -98, 150, 26, 10); c.fill(); c.stroke(); c.restore(); };
 THEO.arms([[E.card_pocket, E.card_pocket + 1.6, { R: [230, -560] }], [E.pickup, E.theo_stare + 2, { R: [200, -760], prop: HANDSET }], [ls(35), le(35), { R: [240, -640] }], [ls(37), le(37), { R: [220, -560] }],
-  [E.theo_turns, le(54), { R: [180, -520], prop: BOX }], [ls(51), le(51), { L: [-220, -640], R: [220, -640] }], [E.f67 + .5, E.theo_cough, { R: [150, -380] }]]);
+  [E.theo_turns, le(54), { R: [180, -520], prop: BOX }], [ls(51), le(51), { L: [-220, -640], R: [220, -640] }], [E.f67 + .5, E.theo_cough, { R: [150, -380] }], [E.descend + .4, ls(41) - .2, { R: [70, -720] }]]);   // Тео прикрывает рот рукой на спуске
 THEOV.arms([[E.container, E.eat + 1.4, { R: [170, -430], prop: BOX }]]);
 DANA.arms([[E.dana_button, le(10), { R: [240, -560] }], [ls(33), le(33), { L: [-160, -520], R: [160, -520] }]]);
 MIA.arms([[E.mia_tape + 1.4, E.mia_tape + 3.8, { L: [-150, -760], R: [150, -760] }], [ls(99), le(99) + .6, { L: [-160, -860], R: [160, -860] }], [E.mia_shows, E.mia_shows + 3.6, { R: [230, -640] }]]);
@@ -218,7 +222,7 @@ k(ls(118), [STX + 8.7, 1.15, -4.5], [STX + 10.4, .95, -6.3]); k(E.pocket + .6, [
 F.camKeys(K.sort((a, b) => a[0] - b[0]));
 
 // ---------- телефон ----------
-const clockMin = t => lerpKeys(t, [[0, 0], [E.lobby, 1.5], [E.landline_ring, 2.6], [E.doorA, 4], [E.f72, 7.3], [E.f70, 9], [E.stairB, 10.5], [E.f67, 14.2], [E.choice2_end, 15], [E.door65, 18], [E.climax, 20], [E.silence, 23], [E.rescued, 24.5], [E.f60, 48], [E.street, 55]]);
+const clockMin = t => lerpKeys(t, [[0, 0], [E.lobby, 1.5], [E.landline_ring, 2.6], [E.doorA, 4], [E.f72, 7.3], [E.f70, 9], [E.stairB, 10.5], [E.f67, 14.2], [E.choice2_end, 15], [E.door65, 18], [E.climax, 20], [E.silence, 23], [E.rescued, 24.5], [E.f60, 31], [E.street, 38]]);
 const tStamp = t => { const s = Math.floor(clockMin(t) * 60); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
 const wall = t => { const m = 19 * 60 + 2 + clockMin(t); return Math.floor(m / 60) + ':' + String(Math.floor(m % 60)).padStart(2, '0'); };
 const batt = t => Math.round(lerpKeys(t, [[0, 31], [E.f72, 24], [E.f67, 17], [E.door65, 11], [E.climax, 7], [E.window, 4], [E.phone_dies - .2, 1]]));
@@ -343,7 +347,8 @@ function handsAt(t) {
   else if (R(t, E.coffee, E.coffee + 1.4)) h.L = { pose: 'relax', at: [.36, 1.0] };
   else if (R(t, E.lean, E.look_down_well + 2.8)) { h.L = { pose: 'grip', at: [.3, .96] }; h.R = { pose: 'grip', at: [.7, .96] }; }
   else if (R(t, E.catch, E.catch + 1.6)) h.L = { pose: 'grip', at: [.45, .82] };
-  else if (R(t, E.descend, E.silence_steps) || R(t, E.down_fast, E.theo_turns)) h.L = { pose: 'grip', at: [.18, .96] };
+  else if (R(t, E.descend, E.silence_steps)) { h.L = { pose: 'grip', at: [.18, .96] }; }   // левая на перилах; рот Сэм прикрывает вне кадра — видно по Тео
+  else if (R(t, E.down_fast, E.theo_turns)) h.L = { pose: 'grip', at: [.18, .96] };
   else if (R(t, E.sam_eats - .2, E.sam_eats + 1.4)) h.L = { pose: 'pinch', at: [.47, .78] };
   else if (R(t, E.try67, le(59) + 1.4)) h.L = { pose: 'grip', at: [.47, .84], tremble: .6 };
   else if (R(t, E.tie, E.tie + 1.4)) h.L = { pose: 'grip', at: [.52, .86] };

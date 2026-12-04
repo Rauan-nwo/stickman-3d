@@ -143,7 +143,7 @@ export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines 
       g.fillStyle = '#fff'; g.font = 'bold 34px "Segoe UI", Arial'; g.textAlign = 'left'; g.fillText(R.head || 'RULE', 26, 44); g.fillStyle = '#231a20'; g.font = `bold ${f.size}px "Segoe UI", Arial`;
       f.lines.forEach((l, i) => g.fillText(l, 28, 62 + 22 + (i + .8) * f.size * 1.18)); g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(w - 120, 6, 90, 8); g.restore(); }
     // выбор без остановки (E002): две плашки над субтитрами и полоса времени. o.choice = { a, b, k: 0…1 прошло, pick: 'a' | 'b' — подсветить выбранный }
-    if (o.choice) { const C = o.choice, y = H - 330, w = 760, gap = 40, k = Math.max(0, Math.min(1, C.k ?? 0));
+    if (o.choice) { const C = o.choice, y = 190, w = 760, gap = 40, k = Math.max(0, Math.min(1, C.k ?? 0));
       g.textAlign = 'center'; g.fillStyle = '#f1ead8'; g.font = 'bold 44px "Segoe UI", Arial'; g.shadowColor = '#000'; g.shadowBlur = 12; g.fillText(C.title || 'WHAT WOULD YOU DO?', W / 2, y - 26); g.shadowBlur = 0;
       [['a', C.a, '#ffcf6b', W / 2 - gap / 2 - w], ['b', C.b, '#8fc3ff', W / 2 + gap / 2]].forEach(([key, s, col, x]) => { const on = C.pick === key, f = wrapText(g, s, { maxW: w - 50, size: 38, minSize: 28, maxLines: 2, where: 'выбор в действии' });
         g.fillStyle = on ? 'rgba(20,22,32,.92)' : 'rgba(8,10,18,.74)'; g.beginPath(); g.roundRect(x, y, w, 120, 18); g.fill(); g.lineWidth = on ? 7 : 4; g.strokeStyle = col; g.stroke();
