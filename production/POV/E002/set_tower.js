@@ -111,7 +111,7 @@ export function buildTower(scene, renderer) {
     const bk = box(.42, .26, .03, col, 0, .78, .2, g); bk.rotation.x = -.1; return g; };
   const BR = new THREE.Group(); add(BR);
   B(1.6, .06, .9, '#d9d2c4', -7, .74, 2.3); for (const [x, z] of [[-7.7, 1.95], [-6.3, 1.95], [-7.7, 2.65], [-6.3, 2.65]]) B(.05, .72, .05, '#5d6675', x, .36, z); OB('break table', -7.85, 1.8, -6.15, 2.8); obstacles[obstacles.length - 1].seat = true;
-  for (const [x, z, r] of [[-7.4, 1.4, Math.PI], [-6.5, 3.2, 0], [-8.2, 2.4, -Math.PI / 2]]) CHAIR(x, z, r);
+  for (const [x, z, r] of [[-8.7, 1.5, Math.PI * .8], [-6.5, 3.2, 0], [-8.2, 2.4, -Math.PI / 2]]) CHAIR(x, z, r);
   B(.7, 1.8, .66, '#e8ebef', -9.55, .9, 4.4); B(.04, .6, .04, '#9aa3b2', -9.17, 1.2, 4.1); OB('fridge', -9.9, 4.05, -9.2, 4.75);
   B(2.4, .9, .6, '#7a5a3e', -6.4, .45, 4.65); B(2.4, .05, .64, '#d9d2c4', -6.4, .92, 4.65); OB('counter', -7.6, 4.35, -5.2, 4.95);
   B(.5, .3, .36, '#3a4150', -5.8, 1.1, 4.62); B(.3, .2, .02, '#1b2030', -5.85, 1.1, 4.43);                                   // микроволновка

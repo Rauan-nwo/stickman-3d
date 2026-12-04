@@ -24,7 +24,7 @@ const R = (t, a, b) => t >= a && t < b;
 // ---------- реквизит фильма ----------
 const tie = new THREE.Mesh(new THREE.BoxGeometry(.5, .02, .08), new THREE.MeshToonMaterial({ color: 0x8c2f39 })); tie.rotation.y = .7; scene.add(tie); tie.visible = false;
 const bumper = new THREE.Mesh(new THREE.BoxGeometry(1.6, .45, .5), new THREE.MeshToonMaterial({ color: 0x9aa3b2 })); bumper.position.set(STX + 10.4, .22, -6.3); bumper.rotation.y = .5; scene.add(bumper);
-const answer = new THREE.Sprite(new THREE.SpriteMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, fog: false })); answer.position.set(19, -120, -150); answer.scale.setScalar(9); scene.add(answer);
+const answer = new THREE.Sprite(new THREE.SpriteMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, fog: false })); answer.position.set(39, -59, -81); answer.scale.setScalar(16); { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, '#fff'); gr.addColorStop(.25, 'rgba(255,240,200,.9)'); gr.addColorStop(1, 'rgba(255,220,160,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); answer.material.map = new THREE.CanvasTexture(c); }   // ответный фонарь пожарных на крыше соседнего дома, по линии взгляда scene.add(answer);
 
 // ---------- герои ----------
 const THEO = new PovActor(scene, theoPreset(), { name: 'THEO', seed: 3 }), THEOV = new PovActor(scene, theoVest(), { name: 'THEO', seed: 3 }), DANA = new PovActor(scene, danaPreset(), { name: 'DANA', seed: 5 }),
@@ -313,7 +313,7 @@ function setAt(t) {
   S.mug.position.y = .765 + (t >= E.thump && t < E.thump + 1.4 ? .004 * Math.sin((t - E.thump) * 40) * (1 - (t - E.thump) / 1.4) : 0);
   S.handset.visible = !(t >= E.pickup && t < E.theo_stare + 2);
   const ringing = t >= E.landline_ring && t < E.pickup; S.landline.position.y = .765 + (ringing ? .003 * Math.sin(t * 60) : 0);
-  answer.material.opacity = t >= E.answer_light && t < E.answer_light + 2.2 ? ((Math.floor((t - E.answer_light) / .35) % 2) === 0 && t < E.answer_light + 2.1 ? 1 : 0) : 0;
+  answer.material.opacity = t >= E.answer_light && t < le(99) + 1.5 ? ((Math.floor((t - E.answer_light) / .4) % 2) === 0 ? 1 : .15) : 0;
 }
 function eyesAt(t) {
   const z = zone(t), blind = blindT(t);
@@ -382,7 +382,7 @@ function frame(f) {
 }
 window.FPS = FPS; window.FRAMES = Math.round(DUR * FPS); window.CUES = CUTS; window.draw = frame;
 // взгляд на говорящего там, где камера смотрела мимо (QA п. 10); сознательные исключения: l009 окно, l037 «не смотри вниз», l058 огонь по фасаду, l099 свет в окне
-const FACE = [16, 29, 30, 35, 39, 41, 44, 45, 54, 56, 57, 59, 60, 109].map(n => { const l = LN['l' + String(n).padStart(3, '0')]; return [l.t - .3, l.t + l.dur, ({ THEO: THEO, DANA: DANA, REYES: REYES })[l.who]]; });
+const FACE = [16, 29, 30, 35, 39, 41, 44, 45, 54, 56, 57, 59, 60, 109].map(n => { const l = LN['l' + String(n).padStart(3, '0')]; return [l.t - .3, l.t + l.dur, ({ THEO: THEO, DANA: DANA, REYES: REYES })[l.who]]; }).concat([[E.reyes_up + .2, E.reyes_up + 2.8, REYES]]);   // проводить взглядом Рейеса вверх по маршу
 F.lookHook((t, P) => { for (const [a, b, A] of FACE) if (t > a - .6 && t < b + .6) { const p = A.pos(t); if (p.hidden) return null; return [p.x, (p.y || 0) + (p.sitting ? .9 : 1.4), p.z, sp(t, a - .6, a) * (1 - sp(t, b, b + .6))]; } return null; });
 const SPK = { THEO: t => (t >= E.street ? THEOV : THEO), DANA: () => DANA, MIA: () => MIA, ROSA: () => ROSA, REYES: () => REYES };
 window.QA = () => { for (const f of [30, 900, 3000]) frame(f); return runQA({ dur: DUR, cuts: CUTS, camRun: [[E.choice1_end, E.doorA], [E.descend, E.f72], [E.f70_cross, E.stairB], [E.search, E.find_dad], [E.taps, E.find_theo], [E.go_down, E.door65], [E.to_break, E.hand_door]], obstacles: S.obstacles, camAt: F.camAt, actors: [THEO, THEOV, DANA, MIA, ROSA, REYES, X1, X2], speakers: Object.entries(LN).filter(([id, l]) => SPK[l.who] && !['l009', 'l037', 'l058', 'l099'].includes(id)).map(([, l]) => l).map(l => ({ t0: l.t, t1: l.t + l.dur, who: l.who, actor: SPK[l.who](l.t) })), texts: [...FIT_LOG, ...S.fitLog.map(q => ({ ok: q.ok, text: q.t, where: 'декорация', w: q.w, max: q.max }))] }); };
