@@ -9,9 +9,23 @@ V = {'SAM': '87286a8d-7ea7-4235-a41a-dd9fa6630feb', 'THEO': '0ad65e7f-006c-47cf-
 EL = {'SAM': 'bIHbv24MWmeRgasZH58o', 'THEO': 'pqHfZKP75CvOlQylNhV4', 'DANA': 'EXAVITQu4vr4xnSDxMaL', '911': 'hpp4J3VqNfWAUOO0d1Us', 'REYES': 'nPczCjzI2devNBz1zQrb', 'MIA': 'cgSgspJ2msm6clMCkdW9', 'ROSA': 'XrExE9yKIg1WjnnlVkGX'}
 TAG = {'content': 'warmly', 'anxious': 'nervously', 'calm': 'calmly', 'determined': 'firmly', 'angry': 'angry', 'scared': 'scared', 'tired': 'tired', 'sad': 'sad', 'excited': 'excited', 'neutral': ''}
 import urllib.request
-def el_synth(text, who, e, dst):
+# режиссура голоса (ElevenLabs v3): номер реплики -> (пометки, текст для исполнения или None). Субтитры остаются по сценарию.
+PERF = {4: ('[teasing]', None), 7: ('[annoyed sigh]', "Dad... Nobody cares."), 8: ('[quietly, hurt]', None), 9: ('[horrified whisper]', "Sixty... That's floor sixty."),
+ 12: ('[panicked, fast]', "Calder Tower! Fire on sixty. We're on eighty!"), 14: ('[nervous]', None), 17: ('[frustrated]', "We just... sit here?!"), 20: ('[small scared voice]', None),
+ 23: ('[sniffles]', None), 26: ('[angry]', "When is that?!"), 28: ('[shouting, angry]', "Dad! She's a KID!"), 29: ('[quietly, ashamed]', None), 31: ('[determined]', None), 32: ('[firm]', None),
+ 33: ('[bitter, shouting after them]', "Call me when you're both DEAD!"), 36: ('[breathless, scared]', None), 37: ('[breathless, firm]', None), 38: ('[breathless, angry]', None),
+ 40: ('[angry, breathless]', None), 41: ('[breathless, tired]', None), 42: ('[shouting]', "Yeah?! Did any of them have a kid on sixty-five?!"), 43: ('[urgent, muffled]', None), 46: ('[urgent]', None),
+ 47: ('[shouting, outraged]', "He's going UP?! What the hell?!"), 53: ('[laughs in disbelief]', "You brought the dumplings? Into a FIRE? Are you out of your mind?!"), 54: ('[chuckles warmly]', None),
+ 57: ('[softly, emotional]', None), 58: ('[panicked]', "Windows! It's climbing the outside!"), 59: ('[coughing, scared]', None), 60: ('[coughing, tired]', None), 61: ('[coughing, firm]', None),
+ 62: ('[muffled, coughing]', None), 63: ('[coughing, whispering]', None), 64: ('[scared, calling out]', "Dad?"), 65: ('[screaming]', "DAAAD!"), 66: ('[weak, coughing]', None),
+ 67: ('[crying, panicked]', None), 69: ('[weak, gentle]', None), 70: ('[crying]', "No... No! I'm not leaving you here!"), 71: ('[weak, smiling]', None), 72: ('[crying]', None), 73: ('[softly]', None),
+ 74: ('[crying, whispering]', "Right behind me... You promised."), 75: ('[shouting]', "Mia?! MIAAA!"), 76: ('[timid]', None), 85: ('[crying, panicked]', "I don't! I never listened!"), 86: ('[weak, gentle]', None),
+ 91: ('[steady, breathless]', None), 93: ('[clear, urgent]', None), 96: ('[voice breaking]', None), 99: ('[excited, shouting]', "They see us! They SEE us!"), 100: ('[softly]', None),
+ 101: ('[holding back tears]', None), 102: ('[shouting through a door]', "Fire department! Sixty-five twelve! How many?!"), 103: ('[shouting, relieved]', "Two! TWO of us!"), 104: ('[desperate, fast]', None),
+ 105: ('[gently]', None), 110: ('[screaming, crying]', "MIAAA!"), 111: ('[stunned, crying]', None), 112: ('[tired, warm]', None), 113: ('[laughing through tears]', None), 119: ('[chuckles]', None), 120: ('[warm, smiling]', None)}
+def el_synth(text, who, e, dst, n=0):
     key = open(r'C:/dev/projects/youtube-video/raw/_secrets/voice-api-key.txt').read().strip()
-    body = json.dumps({'text': (f'[{TAG[e]}] ' if TAG.get(e) else '') + text, 'model_id': 'eleven_v3', 'voice_settings': {'stability': .5}}).encode()
+    body = json.dumps({'text': (PERF[n][0] + ' ' + (PERF[n][1] or text)) if n in PERF else ((f'[{TAG[e]}] ' if TAG.get(e) else '') + text), 'model_id': 'eleven_v3', 'voice_settings': {'stability': .5}}).encode()
     rq = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{EL[who]}?output_format=mp3_44100_128', body, {'xi-api-key': key, 'Content-Type': 'application/json'})
     open(dst, 'wb').write(urllib.request.urlopen(rq, timeout=120).read())
 CHILD = 1.19   # +4 полутона вместе с формантами: взрослый голос -> ребёнок
@@ -46,7 +60,7 @@ m = WhisperModel('small.en', device='cpu', compute_type='int8'); out = []; bad =
 for lid, who, text, sec in L:
     e = emo(who, text, sec); dst = f'{lid}.mp3'
     if not os.path.exists(dst):
-        p = f'_raw_{lid}.mp3'; el_synth(text, who, e, p)
+        p = f'_raw_{lid}.mp3'; el_synth(text, who, e, p, int(lid[1:]))
         if who == 'MIA': child(p, dst)
         else: shutil.copy(p, dst)
         os.remove(p)
