@@ -199,8 +199,8 @@ k(E.vent_wisp + .8, [-16.3, EYE, -2.1], [-13, 2.95, -2]); along(E.to_break, E.to
 k(E.see_mia + .8, [-7.0, 1.0, .9], [-7.0, .45, 2.3]); k(le(79), [-7.0, 1.0, .9], [-7.0, .45, 2.3]); k(E.call_dad + .4, [-7.0, 1.0, .9], [-7.0, .6, 1.5]); k(le(86), [-7.0, 1.0, .9], [-7.0, .6, 1.5]); k(E.look_card + 1.0, [-7.0, 1.0, .9], [-7.0, .4, 1.1]); k(E.climax + .3 - .001, [-7.0, 1.0, .9], [-7.0, .4, 1.1]);
 // кульминация одним куском (переговорка 6512)
 k(E.climax + .3, [8.4, EYE, -7.3], [11.3, 1.5, -7.6]); k(E.to_room + 2.2, [11.2, EYE, -8.0], [13.5, 1.4, -8.0]); k(E.room_in + 1.2, [13.4, EYE, -8.4], [12.1, 1.2, -8.0]); k(ls(88) + .2, [13.4, EYE, -8.4], [17.2, 1.1, -6.6]);
-k(E.cooler + .8, [16.55, EYE, -7.05], [17.3, 1.05, -6.5]); k(E.cooler + 2.8, [16.55, EYE, -7.05], [17.3, .95, -6.5]); k(ls(89), [16.55, EYE, -7.05], [16.7, 1.0, -8.9]); k(le(90), [16.55, EYE, -7.05], [16.7, 1.0, -8.9]); along(le(90) + .2, E.under_door + 1.8, [[16.55, -7.05, 0], [13.0, -7.6, 0]], { drop: .4 });
-k(E.under_door + 2.4, [13.0, .8, -8.0], [12.15, .1, -8.0]); k(E.mia_tape + .3, [13.0, .9, -8.0], [12.15, 1.5, -7.6]); k(E.mia_tape + 2.6, [13.2, 1.3, -8.2], [12.6, 1.4, -7.1]); k(E.dial911 + .4, [13.4, EYE, -8.6], [13.0, 1.1, -8.4]); k(le(97), [13.4, EYE, -8.6], [13.0, 1.1, -8.4]);
+k(E.cooler + .8, [16.55, EYE, -7.05], [17.3, 1.05, -6.5]); k(E.cooler + 2.8, [16.55, EYE, -7.05], [17.3, .95, -6.5]); k(ls(89), [16.55, EYE, -7.05], [16.7, 1.0, -8.9]); k(le(90), [16.55, EYE, -7.05], [16.7, 1.0, -8.9]); along(le(90) + .2, E.under_door + 2.4, [[16.55, -7.05, 0], [13.0, -7.6, 0]], { drop: .4 });
+k(E.under_door + 3.5, [13.0, .8, -8.0], [12.15, .1, -8.0]); k(E.mia_tape + .3, [13.0, .9, -8.0], [12.15, 1.5, -7.6]); k(E.mia_tape + 2.6, [13.2, 1.3, -8.2], [12.6, 1.4, -7.1]); k(E.dial911 + .4, [13.4, EYE, -8.6], [13.0, 1.1, -8.4]); k(le(97), [13.4, EYE, -8.6], [13.0, 1.1, -8.4]);
 k(E.window + 1.0, [13.3, EYE, -10.4], [15, 1.3, -12]); k(E.window + 2.6, [15.0, EYE, -11.25], [16, -.5, -14]); k(E.answer_light + .4, [15.0, EYE, -11.25], [18, -6, -20]); k(le(99) + .3, [15.0, EYE, -11.25], [14.0, .7, -11.0]); k(E.no_answer + .6, [15.0, EYE, -11.25], [15.1, 1.0, -11.8]);
 k(E.silence + 1.2, [15.0, .95, -11.2], [12.1, 1.6, -8.0]); k(ls(100), [15.0, .95, -11.2], [14.0, .55, -11.0]); k(le(101), [15.0, .95, -11.2], [14.0, .55, -11.0]); k(E.song + 2.4, [15.0, .95, -11.2], [12.1, 2.05, -8.0]);
 k(E.knock + .6, [15.0, 1.1, -11.2], [12.1, 1.5, -8.0]); k(E.rescued + .4, [15.0, EYE, -11.1], [12.7, 1.6, -8.0]); k(E.beat2, [15.0, EYE, -11.1], [12.7, 1.6, -8.0]); k(E.f60 - .001, [15.3, EYE, -10.3], [12.6, 1.5, -8.0]);
@@ -302,7 +302,7 @@ function setAt(t) {
   S.doors.B.set(z === 65 ? .8 * (1 - sp(t, E.door65 + .3, E.door65 + 1.4)) : 0);
   S.setArchiveBlocked(false); S.doors.archive.set(z === 65 ? .92 * sp(t, E.open_break, E.open_break + .9) : 0);
   S.doors.room.set(z === 65 && t >= E.climax ? (t < E.door_close + .2 ? .92 : t < E.rescued - .4 ? .92 * (1 - sp(t, E.door_close + .2, E.door_close + .9)) : .92 * sp(t, E.rescued - .4, E.rescued + .5)) : 0, -1);
-  S.setSeal(z === 65 && t < E.rescued - .4 ? sp(t, E.under_door + 1.8, E.under_door + 3.4) : 0, z === 65 && t < E.rescued - .4 ? sp(t, E.mia_tape + .4, E.mia_tape + 2.8) : 0, false);
+  S.setSeal(z === 65 && t < E.rescued - .4 ? sp(t, E.under_door + 3.0, E.under_door + 4.4) : 0, z === 65 && t < E.rescued - .4 ? sp(t, E.mia_tape + .4, E.mia_tape + 2.8) : 0, false);
   S.coolerBottle.scale.y = 1 - .35 * sp(t, E.cooler + 2.0, E.cooler + 3.0);
   S.mug.position.y = .765 + (t >= E.thump && t < E.thump + 1.4 ? .004 * Math.sin((t - E.thump) * 40) * (1 - (t - E.thump) / 1.4) : 0);
   S.handset.visible = !(t >= E.pickup && t < E.theo_stare + 2);
@@ -354,7 +354,7 @@ function handsAt(t) {
   else if (R(t, E.hand_door, E.open_break + .8)) h.L = { pose: 'palm', at: [.48, .86] };
   else if (R(t, E.look_card, E.climax + .3)) h.L = { pose: 'pinch', at: [.5, .8] };
   else if (R(t, E.cooler + 2.0, E.cooler + 3.2)) { h.L = { pose: 'grip', at: [.42, .9] }; h.R = { pose: 'grip', at: [.58, .9] }; }
-  else if (R(t, E.under_door + 1.5, E.mia_tape)) { h.L = { pose: 'open', at: [.4 + .03 * Math.sin(t * 6), .9] }; h.R = { pose: 'grip', at: [.6, .92] }; }
+  else if (R(t, E.under_door + 2.8, E.mia_tape)) { h.L = { pose: 'open', at: [.4 + .03 * Math.sin(t * 6), .9] }; h.R = { pose: 'grip', at: [.6, .92] }; }
   else if (R(t, E.headphone, E.song + 1)) h.L = { pose: 'relax', at: [.32, .98] };
   else if (R(t, E.eat, E.eat + 1.4)) h.L = { pose: 'pinch', at: [.46, .86] };
   else if (R(t, E.pocket, E.pocket + 1.4)) h.L = { pose: 'pinch', at: [.4, .9] };

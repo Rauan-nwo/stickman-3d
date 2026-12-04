@@ -5,7 +5,16 @@ sys.path.insert(0, r'C:/dev/projects/youtube-video/production/L007/voice_cast');
 from faster_whisper import WhisperModel
 V = {'SAM': '87286a8d-7ea7-4235-a41a-dd9fa6630feb', 'THEO': '0ad65e7f-006c-47cf-bd31-52279d487913', 'DANA': '9626c31c-bec5-4cca-baa8-f8ba9e84c8bc',
      '911': '86faee7e-bf54-4293-bd90-076138544609', 'REYES': 'f96dc0b1-7900-4894-a339-81fb46d515a7', 'MIA': '8d8ce8c9-44a4-46c4-b10f-9a927b99a853', 'ROSA': '57dcab65-68ac-45a6-8480-6c4c52ec1cd1'}
-CHILD = 1.26   # +4 полутона вместе с формантами: взрослый голос -> ребёнок
+# ElevenLabs (с 2026-12-04, VoiceGen лежал): готовые голоса каталога, модель eleven_v3 с тегами эмоций
+EL = {'SAM': 'bIHbv24MWmeRgasZH58o', 'THEO': 'pqHfZKP75CvOlQylNhV4', 'DANA': 'EXAVITQu4vr4xnSDxMaL', '911': 'hpp4J3VqNfWAUOO0d1Us', 'REYES': 'nPczCjzI2devNBz1zQrb', 'MIA': 'cgSgspJ2msm6clMCkdW9', 'ROSA': 'XrExE9yKIg1WjnnlVkGX'}
+TAG = {'content': 'warmly', 'anxious': 'nervously', 'calm': 'calmly', 'determined': 'firmly', 'angry': 'angry', 'scared': 'scared', 'tired': 'tired', 'sad': 'sad', 'excited': 'excited', 'neutral': ''}
+import urllib.request
+def el_synth(text, who, e, dst):
+    key = open(r'C:/dev/projects/youtube-video/raw/_secrets/voice-api-key.txt').read().strip()
+    body = json.dumps({'text': (f'[{TAG[e]}] ' if TAG.get(e) else '') + text, 'model_id': 'eleven_v3', 'voice_settings': {'stability': .5}}).encode()
+    rq = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{EL[who]}?output_format=mp3_44100_128', body, {'xi-api-key': key, 'Content-Type': 'application/json'})
+    open(dst, 'wb').write(urllib.request.urlopen(rq, timeout=120).read())
+CHILD = 1.19   # +4 полутона вместе с формантами: взрослый голос -> ребёнок
 L, sec, n = [], '', 0
 for ln in open('../script_v2.md', encoding='utf-8'):
     ln = ln.strip()
@@ -37,9 +46,10 @@ m = WhisperModel('small.en', device='cpu', compute_type='int8'); out = []; bad =
 for lid, who, text, sec in L:
     e = emo(who, text, sec); dst = f'{lid}.mp3'
     if not os.path.exists(dst):
-        p = vglib.synth(f'<emotion value="{e}"/>' + text, V[who], 96 if who in ('911', 'THEO') else 100)
+        p = f'_raw_{lid}.mp3'; el_synth(text, who, e, p)
         if who == 'MIA': child(p, dst)
         else: shutil.copy(p, dst)
+        os.remove(p)
     d = float(subprocess.check_output(['ffprobe', '-v', '0', '-show_entries', 'format=duration', '-of', 'csv=p=0', dst]))
     s, _ = m.transcribe(dst, word_timestamps=True); ws = [w for x in s for w in x.words]; hyp = ' '.join(w.word.strip() for w in ws)
     nw = len(re.findall(r"[A-Za-z0-9']+", text)); hw = len(re.findall(r"[A-Za-z0-9']+", hyp))

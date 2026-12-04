@@ -199,7 +199,9 @@ mus *= lp(duck, 2)[None]
 endm = env([(0, 1), (E['end_q'], 1), (E['end_q'] + .3, .2), (DUR, .2)]); amb *= endm[None]
 mix = amb + fx + mus + vox
 mix = Pedalboard([Limiter(threshold_db=-1.5, release_ms=120)])(mix, SR)
-mix = mix[:, :int(DUR * SR)]; mix = mix * 10 ** ((-14 - lufs(mix)) / 20); mix = mix * min(1, 10 ** (-1.0 / 20) / np.abs(mix).max())
+mix = mix[:, :int(DUR * SR)]
+for _ in range(3): mix = mix * 10 ** ((-14 - lufs(mix)) / 20); mix = Pedalboard([Limiter(threshold_db=-1.6, release_ms=80)])(mix.astype(np.float32), SR)
+mix = mix * 10 ** ((-14 - lufs(mix)) / 20); mix = mix * min(1, 10 ** (-1.0 / 20) / np.abs(mix).max())
 os.makedirs(os.path.join(HERE, 'out'), exist_ok=True); sf.write(os.path.join(HERE, 'out', 'sound_v2.wav'), mix.T, SR, subtype='PCM_24')
 rms = lambda a, b: 20 * np.log10(np.sqrt((mix[:, int(a * SR):int(b * SR)] ** 2).mean()) + 1e-9)
 print('LUFS', round(lufs(mix), 1), 'peak', round(20 * np.log10(np.abs(mix).max()), 2), '| голоса:', sum(os.path.exists(os.path.join(VOX_DIR, f'l{i:03d}.mp3')) for i in range(1, len(LN) + 1)), 'из', len(LN))
