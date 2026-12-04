@@ -14,7 +14,7 @@ const E = TL.ev, LN = TL.lines, DUR = TL.dur, FPS = 30;
 const ls = n => LN['l' + String(n).padStart(3, '0')].t, le = n => { const l = LN['l' + String(n).padStart(3, '0')]; return l.t + l.dur; };
 const WHO = { SAM: ['SAM (YOU)', '#ffcf6b'], THEO: ['THEO', '#8fc3ff'], DANA: ['DANA', '#7fd8c8'], MARCO: ['MARCO', '#ffd27a'], 911: ['911', '#ff8a8a'], REYES: ['REYES', '#ffb36b'] };
 const CUTS = [E.hook_cut, E.title_end, E.lobby, E.to_plan, E.choice1_out, E.crowd, E.f72, E.f70, E.stairB, E.choice2_out, E.f65, E.archive, E.room, E.f60, E.see60, E.street, E.end_cards];
-const F = createPov({ dur: DUR, fps: FPS, cuts: CUTS, lines: LN, who: WHO }), { scene, cam } = F, ease = F.ease;
+const F = createPov({ dur: DUR, fps: FPS, cuts: CUTS, lines: LN, who: WHO, sleeve: '#e8731c', skin: '#f4a868' }), { scene, cam } = F, ease = F.ease;
 cam.far = 900; cam.updateProjectionMatrix(); scene.background = new THREE.Color('#070a16');
 const S = buildTower(scene, F.renderer), SX = S.SX, FH = S.FH, STX = S.STX, EYE = 1.58;
 const sp = (t, a, b) => ease((t - a) / Math.max(1e-3, b - a));
@@ -316,7 +316,7 @@ function setAt(t) {
 function eyesAt(t) {
   const blind = t >= E.choice2_out && t < E.f65, z = zone(t);
   const sm = blind ? lerpKeys(t, [[E.choice2_out, .12], [E.steps1 + 1.5, .7], [E.landing66, .9], [E.slap, .93], [E.door65 + .6, .45]]) : z === 'sB' && t >= E.smoke_rises ? .1 * sp(t, E.smoke_rises, E.choice2_in) : z === 65 && t >= E.lost && t < E.room ? .1 : 0;
-  F.eyes({ smoke: sm, scarf: blind ? sp(t, E.collar, E.collar + .9) * (1 - sp(t, E.door65 + .4, E.door65 + 1.2)) : 0, scarfColor: '#b4423a', woozy: blind ? sp(t, E.landing66 + 1, E.woozy + 1.5) * (1 - sp(t, E.door65, E.door65 + 1)) * .85 : 0,
+  F.eyes({ smoke: sm, scarf: blind ? sp(t, E.collar, E.collar + .9) * (1 - sp(t, E.door65 + .4, E.door65 + 1.2)) : 0, scarfColor: '#e8731c', woozy: blind ? sp(t, E.landing66 + 1, E.woozy + 1.5) * (1 - sp(t, E.door65, E.door65 + 1)) * .85 : 0,
     blink: t >= E.silence && t < E.knock ? .1 + .08 * Math.sin((t - E.silence) * 1.2) : blind ? .12 * sp(t, E.woozy, E.woozy + 1.5) * (1 - sp(t, E.door65, E.door65 + .6)) : 0, frost: 0, breath: z === 'st' ? .6 : 0, cold: z === 'st' ? .4 : 0 });
   const dark = z === 70 || (z === 'sB' && blind);
   F.torch(z === 70 ? 6 : z === 65 && t >= E.window + 1.6 && t < E.phone_dies ? 5 : 0);
@@ -348,14 +348,14 @@ function frame(f) {
   const R = (a, b) => t >= a && t < b;
   if (t < E.hook_cut - .2 && t >= E.hook_hand) F.left.reach(-.02, -.02);
   else if (R(E.to_doorA + 1.6, E.doorA_open + 1.2)) F.left.reach(-.02, -.03);
-  else if (R(E.catch, E.catch + 1.5)) F.left.reach(.02, -.1);
-  else if (R(E.try67 + .3, le(66))) F.left.reach(.0, -.04 + .012 * Math.sin(t * 20));
-  else if (R(E.steps1, E.landing66 + .8) || R(ls(74) + .6, E.slap)) F.left.reach(-.2, -.06);
+  else if (R(E.catch, E.catch + 1.5)) F.left.reach(.02, -.1, { pose: 'grip' });
+  else if (R(E.try67 + .3, le(66))) F.left.reach(.0, -.04 + .012 * Math.sin(t * 20), { pose: 'grip' });
+  else if (R(E.steps1, E.landing66 + .8) || R(ls(74) + .6, E.slap)) F.left.reach(-.2, -.06, { pose: 'grip' });
   else if (R(E.landing66 + 1.2, E.woozy + .8) || R(E.slap, E.door65 + .8)) F.left.reach(.0, .02);
   else if (R(E.hand_door, E.stuck + .9)) F.left.reach(-.02, -.02);
-  else if (R(E.push, E.gap + .5)) F.left.reach(-.03, -.12 + .01 * Math.sin(t * 16));
-  else if (R(E.cooler + 2.3, E.cooler + 3.4)) F.left.reach(.02, -.12);
-  else if (R(E.under_door + 1.5, ls(100))) F.left.reach(.0 + .03 * Math.sin(t * 6), -.16);
+  else if (R(E.push, E.gap + .5)) F.left.reach(-.13, -.02 + .01 * Math.sin(t * 16), { both: true });
+  else if (R(E.cooler + 2.3, E.cooler + 3.4)) F.left.reach(-.13, -.05, { pose: 'grip', both: true });
+  else if (R(E.under_door + 1.5, ls(100))) F.left.reach(-.13 + .02 * Math.sin(t * 6), -.07, { pose: 'grip', both: true });
   else F.left.hide();
   if (CLEAN) { F.phone.pose('hidden'); F.left.hide(); F.hud(t, { noSubs: true }); } else hudAt(t);
   F.render(t);
