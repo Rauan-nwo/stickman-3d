@@ -114,6 +114,7 @@ def _segs(x, rel=18, mn=.25, mx=1.6):
         else: i += 1
     return out
 _BM = _segs(hp(_load('breath_male.wav'), 110)); _BR += [b * np.minimum(1, np.minimum(np.arange(len(b)), np.arange(len(b))[::-1]) / (.03 * SR)) for b in _BM]
+_CY = [_load(f'cough_y{i}.wav') for i in range(1, 4)]
 _STEPS = [_load(f'step_hard{i}.wav') for i in range(1, 5)]; _syn_step = step
 def step(kind='tile'):   # живые шаги по бетону/плитке (CC0), снег и лёд — прежние
     if kind in ('snow', 'ice'): return _syn_step(kind)
@@ -169,14 +170,12 @@ def real_cough(t, lu, pitch=1.0, k=None, muffle=None, pan=0):
 _free = lambda t, d=1.4: not any(x - .1 <= t <= y and True for x, y in [(l['t'], l['t'] + l['dur']) for l in LN.values()] if x - d < t < y)
 _tc = E['descend'] + 2.0
 while _tc < E['silence_steps'] - 1:
-    if _free(_tc): real_cough(_tc, -27, pitch=1.12, k=1, muffle=1600)          # Сэм кашляет в рукав на лестнице A
+    pass   # (убрано по Рауану: №2 только у Тео на 67-м)
     _tc += 4.2 + 2.0 * rng.random()
-for t0 in [E['descend'] + 5.5, E['descend'] + 13.0]:
-    if _free(t0): real_cough(t0, -31, k=1, pan=-.2)                       # Тео впереди, тоже кашляет
 real_cough(E['theo_cough'], -22, k=0, pan=.15); real_cough(E['theo_cough'] + 1.45, -24, k=1, pan=.15)   # Тео на 67-м
 _tc = E['tie'] + 3.0
 while _tc < E['door65'] - 1:
-    if _free(_tc): real_cough(_tc, -25, pitch=1.1, muffle=1400)                # вслепую в дыму, сквозь галстук
+    if _free(_tc): put(fx, lp(_CY[int(rng.integers(3))], 1400).astype(np.float32), _tc, lu=-25)   # вслепую в дыму, сквозь галстук — молодой кашель №3–5
     _tc += 5.0 + 2.5 * rng.random()
 # вслепую: вода на галстук, стук карточкой по перилам (тук… тук…), сердце, звон в ушах
 for k_ in range(6): put(fx, burst(.08, 1500, 6000, .02), E['tie'] + .2 + k_ * .07, db=-30)
@@ -286,7 +285,6 @@ ve = np.abs(vox).max(0); ve = lp(ve, 8); duck = 1 - .44 * np.clip(ve / (np.perce
 mus *= lp(duck, 2)[None]
 endm = env([(0, 1), (E['end_q'], 1), (E['end_q'] + .3, .2), (DUR, .2)]); amb *= endm[None]
 # ---------- живые звуки (CC0, production/POV/sfx/LICENSES.txt) ----------
-_CY = [_load(f'cough_y{i}.wav') for i in range(1, 4)]
 _tc = E['descend'] + 3.3                                                                  # Сэм: молодой кашель в рукав (поверх прежнего)
 while _tc < E['silence_steps'] - 1:
     if _free(_tc): put(fx, lp(_CY[int(rng.integers(3))], 1800).astype(np.float32), _tc, lu=-28)
