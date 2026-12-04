@@ -44,7 +44,7 @@ export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines 
   // ---- камера
   let KEYS = [];
   const V = a => new THREE.Vector3(...a);
-  let LOOKHOOK = null, CAMCUTS = [], DOWNOK = () => false;
+  let LOOKHOOK = null, CAMCUTS = [], DOWNOK = () => false, UPOK = () => false;
   // взгляд «как у человека» (приёмка 2026-12-04): направление сглажено по 0.5 с (без рывков и «через голову»), после склейки — с нуля;
   // наклон не круче 35° вниз и 40° вверх; глубже вниз — только в разрешённых местах (DOWNOK: «смотрит в пролёт», «рука на ручке»)
   // голова не крутится быстрее MAXW (рад/с): таблица направлений с шагом 1/60 с, считается один раз; на склейке — сразу новое направление
@@ -54,8 +54,8 @@ export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines 
       if (!cur || cut) { cur = want.clone(); w = 0; } else { const ang = cur.angleTo(want); const wNeed = Math.min(MAXW, Math.sqrt(2 * MAXA * ang)); w = Math.min(wNeed, w + MAXA * STEP); const st = Math.min(ang, w * STEP);
         if (ang > 1e-5) { const ax = cur.clone().cross(want); if (ax.lengthSq() < 1e-10) ax.set(0, 1, 0); cur.applyAxisAngle(ax.normalize(), st).normalize(); } else w = 0; }
       out[i] = cur.clone(); } DT = out; }
-  function clampPitch(d, t) { const h = Math.hypot(d.x, d.z) || 1e-4, dk = [-.9, -.6, -.3, 0, .3, .6, .9].reduce((q, o) => q + (DOWNOK(t + o) ? 1 : 0), 0) / 7, maxDown = .61 + (1.2 - .61) * dk * dk * (3 - 2 * dk);
-    const pitch = Math.max(-maxDown, Math.min(.7, Math.atan2(d.y, h))); return new THREE.Vector3(d.x / h * Math.cos(pitch), Math.sin(pitch), d.z / h * Math.cos(pitch)); }
+  function clampPitch(d, t) { const h = Math.hypot(d.x, d.z) || 1e-4, dk = [-.9, -.6, -.3, 0, .3, .6, .9].reduce((q, o) => q + (DOWNOK(t + o) ? 1 : 0), 0) / 7, maxDown = .38 + (1.2 - .38) * dk * dk * (3 - 2 * dk), uk = [-.6, -.3, 0, .3, .6].reduce((q, o) => q + (UPOK(t + o) ? 1 : 0), 0) / 5, maxUp = .21 + .5 * uk;
+    const pitch = Math.max(-maxDown, Math.min(maxUp, Math.atan2(d.y, h))); return new THREE.Vector3(d.x / h * Math.cos(pitch), Math.sin(pitch), d.z / h * Math.cos(pitch)); }
   function camRaw(t) { const r = camKey(t); if (!DT) buildDT(); const i = Math.max(0, Math.min(DT.length - 2, Math.floor(t / STEP))), f = t / STEP - i, d = DT[i].clone().lerp(DT[i + 1], Math.max(0, Math.min(1, f))).normalize();
     const dist = r.l.distanceTo(r.p) || 1, nd = d;
     return { p: r.p, l: r.p.clone().addScaledVector(nd, dist), speed: r.speed }; }
@@ -200,6 +200,6 @@ export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines 
     comp.render();
   }
   return { W, H, fps, dur, cuts, renderer, scene, cam, phone, left, hud, render, ready,
-    camKeys(k) { KEYS = k.slice().sort((a, b) => a[0] - b[0]); DT = null; }, lookHook(fn) { LOOKHOOK = fn; }, camCuts(c) { CAMCUTS = c.slice(); DT = null; }, downOK(fn) { DOWNOK = fn; }, /* ключи сортируются */ camAt(t) { const { p, l } = camRaw(t); return { x: p.x, y: p.y, z: p.z, lx: l.x, ly: l.y, lz: l.z }; },   // lx, lz — куда смотрит (для qa: кто в кадре)
+    camKeys(k) { KEYS = k.slice().sort((a, b) => a[0] - b[0]); DT = null; }, lookHook(fn) { LOOKHOOK = fn; }, camCuts(c) { CAMCUTS = c.slice(); DT = null; }, downOK(fn) { DOWNOK = fn; DT = null; }, upOK(fn) { UPOK = fn; DT = null; }, camKeyRaw: t => camKey(t), /* ключи сортируются */ camAt(t) { const { p, l } = camRaw(t); return { x: p.x, y: p.y, z: p.z, lx: l.x, ly: l.y, lz: l.z }; },   // lx, lz — куда смотрит (для qa: кто в кадре)
     eyes(o) { EY = { ...EY, ...o }; }, handKeys(k) { handKeys = k; }, hands(st) { handNow = st || {}; }, torch(k) { torch.intensity = k; }, ease };
 }

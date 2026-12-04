@@ -491,3 +491,6 @@ touched: production/POV/E002/script_v2.md, production/POV/kit/hands.js, wiki/vid
 
 ## [2026-12-04 15:30] video | POV E002 v2: озвучка ElevenLabs с эмоциями, правки фраз Рауана, перестройка мира (город, офис, комнаты, лестница, двери), уроки дня
 touched: production/POV/E002/*, production/POV/kit/pov.js, wiki/craft/pov-production-workflow.md
+
+## [2026-12-04 21:00] video | POV E002 — взгляд по причине (QA п.11–13), руки, поза Мии; разбор Hardcore Henry + Choose Wisely
+touched: production/POV/kit/{pov,qa,actor}.js, production/POV/E002/film_v2.js, wiki/craft/pov-first-person-body.md
