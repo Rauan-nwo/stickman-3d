@@ -179,8 +179,9 @@ k(E.f70_cross + .9, [3.6, EYE, -1.9], [-10, 1.5, -2.2]); along(E.f70_cross + 1.0
 k(E.stairB, [SX + 2.8, EYE, 1.0], [SX + 2.8, 1.3, -.1]); k(E.doorB_pull + 1.4, [SX + 2.8, EYE, 1.0], [SX + 1.6, 1.5, .5]); k(le(51), [SX + 2.8, EYE, 1.0], [SX + 1.6, 1.5, .5]); k(E.down_fast + .6, [SX + 2.8, EYE, 1.0], [SX + .6, .8, 2.6]);
 along(E.down_fast + .8, E.theo_turns + .6, [[SX + 2.8, 1.0, 0], [SX + .6, .7, 0], ...B1.slice(2, 4)]);
 const CT = [SX + .6, -FH / 2 + .55 + EYE, 3.3];
-k(E.theo_turns + 1.2, CT, [SX + 2.8, -FH / 2 - .2 + 1.4, 4.7]); k(le(54), CT, [SX + 2.8, -FH / 2 - .2 + 1.4, 4.7]); // Сэм подходит к отцу и берёт пельмень из контейнера
-const NEAR = [SX + 2.0, -FH / 2 - .05 + EYE, 4.0]; k(E.sam_eats + .8, NEAR, [SX + 2.8, -FH / 2 + .95, 4.7]); k(E.sam_eats + 1.8, NEAR, [SX + 2.8, -FH / 2 + .95, 4.7]); k(ls(55) + .6, NEAR, [SX + 2.8, -FH / 2 - .05 + 1.35, 4.7]); k(E.dana_text + .3, CT, [SX + .7, -FH / 2 + 1.0, 2.6]); k(E.dana_text_end, CT, [SX + .7, -FH / 2 + 1.0, 2.6]);
+k(E.theo_turns + 1.2, CT, [SX + 2.8, -FH / 2 - .2 + 1.4, 4.7]); // Сэм подходит к отцу и берёт пельмень из контейнера
+const NEAR = [SX + 1.95, -FH / 2 - .05 + EYE, 4.72]; along(E.sam_eats - 3.2 + .001, E.sam_eats - .8, [[SX + .6, 3.3, -FH / 2 + .55], [SX + .6, 4.0, -FH / 2 + .1], [SX + .6, 4.7, -FH / 2 - .05], [SX + 1.4, 4.75, -FH / 2 - .05], [SX + 1.95, 4.72, -FH / 2 - .05]], { ahead: 1.0, drop: .2 });   // шагом по ступеням и площадке
+k(E.sam_eats + .6, NEAR, [SX + 2.8, -FH / 2 + 1.0, 4.62]); k(E.sam_eats + 1.8, NEAR, [SX + 2.8, -FH / 2 + 1.0, 4.62]); k(ls(55) + .6, NEAR, [SX + 2.8, -FH / 2 - .05 + 1.35, 4.7]); k(E.dana_text + .3, CT, [SX + .7, -FH / 2 + 1.0, 2.6]); k(E.dana_text_end, CT, [SX + .7, -FH / 2 + 1.0, 2.6]);
 const C67 = [SX + 2.8, Lk(3) + EYE, 1.1];
 k(E.f67, C67, [SX + 1.9, Lk(3) + 1.3, .45]);
 k(E.glass + .4, C67, [SX + 1.7, Lk(3) - 1.5, 3.0]); k(E.heat + 1.6, C67, [SX + 1.7, Lk(3) - 2, 3.2]); k(ls(58) + .4, C67, [SX + 1.9, Lk(3) + 1.3, .45]); k(E.door_slam + .4, C67, [SX + 1.7, Lk(3) - 1.5, 3.6]); k(E.smoke_rises + 1.8, C67, [SX + 1.7, Lk(3) - 1, 3.4]);
@@ -353,7 +354,7 @@ function handsAt(t) {
   else if (R(t, E.catch, E.catch + 1.6)) h.L = { pose: 'grip', at: [.45, .82] };
   else if (R(t, E.descend, E.silence_steps)) { h.L = { pose: 'grip', at: [.18, .96] }; }   // левая на перилах; рот Сэм прикрывает вне кадра — видно по Тео
   else if (R(t, E.down_fast, E.theo_turns)) h.L = { pose: 'grip', at: [.18, .96] };
-  else if (R(t, E.sam_eats + .7, E.sam_eats + 2.0)) h.R = { pose: 'pinch', at: [.66 - .14 * sp(t, E.sam_eats + 1.2, E.sam_eats + 2.0), .46 + .5 * sp(t, E.sam_eats + 1.2, E.sam_eats + 2.0)] };   // рука тянется в контейнер и несёт пельмень ко рту
+  else if (R(t, E.sam_eats + .7, E.sam_eats + 1.9)) h.R = { pose: 'pinch', at: [.72 - .18 * sp(t, E.sam_eats + 1.4, E.sam_eats + 1.9), 1.15 - .3 * sp(t, E.sam_eats + .7, E.sam_eats + 1.1) + .3 * sp(t, E.sam_eats + 1.4, E.sam_eats + 1.9)]   /* снизу к контейнеру, взял, ко рту */ };   // рука тянется в контейнер и несёт пельмень ко рту
   else if (R(t, E.try67, le(59) + 1.4)) h.L = { pose: 'grip', at: [.47, .84], tremble: .6 };
   else if (R(t, E.tie, E.tie + 1.4)) h.L = { pose: 'grip', at: [.52, .86] };
   else if (blindT(t) && R(t, E.taps, E.find_theo)) h.L = { pose: 'grip', at: [.16, .95], tremble: .4 };
