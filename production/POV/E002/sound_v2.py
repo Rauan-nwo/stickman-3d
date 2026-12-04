@@ -94,11 +94,31 @@ def real_breaths(a, b, period, lu):
     t, last = a, -1
     while t < b:
         if not any(x <= t <= y for x, y in _SAM):
-            k = int(rng.integers(3))
-            if k == last: k = (k + 1) % 3
+            k = int(rng.integers(len(_BR)))
+            if k == last: k = (k + 1) % len(_BR)
             last = k; r = .94 + .12 * rng.random(); seg = _BR[k]; seg = np.interp(np.arange(0, len(seg), r), np.arange(len(seg)), seg)
             put(fx, seg.astype(np.float32), t, lu=lu + rng.uniform(-2, 2))
         t += period * (.88 + .24 * rng.random())
+SFX = os.path.join(HERE, '..', 'sfx')
+def _load(name):
+    x, sr = _sf.read(os.path.join(SFX, name)); x = x.mean(1) if x.ndim > 1 else x
+    x = np.interp(np.arange(0, len(x) * SR / sr) * sr / SR, np.arange(len(x)), x); return x / (np.abs(x).max() + 1e-9)
+def _segs(x, rel=18, mn=.25, mx=1.6):
+    w = int(.02 * SR); e = np.sqrt(np.convolve(x ** 2, np.ones(w) / w, 'same')); d = 20 * np.log10(e + 1e-9); on = d > d.max() - rel; out = []; i = 0
+    while i < len(on):
+        if on[i]:
+            j = i
+            while j < len(on) and on[min(len(on) - 1, j):min(len(on), j + int(.15 * SR))].any(): j += 1
+            if mn * SR < j - i < mx * SR: out.append(x[max(0, i - int(.05 * SR)):j])
+            i = j
+        else: i += 1
+    return out
+_BM = _segs(hp(_load('breath_male.wav'), 110)); _BR += [b * np.minimum(1, np.minimum(np.arange(len(b)), np.arange(len(b))[::-1]) / (.03 * SR)) for b in _BM]
+_STEPS = [_load(f'step_hard{i}.wav') for i in range(1, 5)]; _syn_step = step
+def step(kind='tile'):   # живые шаги по бетону/плитке (CC0), снег и лёд — прежние
+    if kind in ('snow', 'ice'): return _syn_step(kind)
+    x = _STEPS[int(rng.integers(4))]; r = .94 + .12 * rng.random(); x = np.interp(np.arange(0, len(x), r), np.arange(len(x)), x)
+    return (x * (.75 + .25 * rng.random())).astype(np.float32)
 breaths(E['thump'], E['doorA'], 2.6, -38); real_breaths(E['doorA'], E['f72'], 1.15, -27); breaths(E['f72'], E['stairB'], 1.6, -33); real_breaths(E['stairB'] + 2, E['glass'], 1.4, -30); real_breaths(E['glass'], E['tie'], 1.15, -28)
 real_breaths(E['tie'], E['door65'], 1.05, -24); breaths(E['door65'], E['vent_wisp'], .8, -23, .5); breaths(E['vent_wisp'], E['climax'], 2.2, -33); breaths(E['climax'], E['phone_dies'], .95, -28, .36); breaths(E['phone_dies'], E['knock'], 2.6, -32, .6)
 def carpet(a, b, period=.55, lu=-40):
@@ -235,6 +255,23 @@ a, b = int(BLIND[0] * SR), int(BLIND[1] * SR); amb[:, a:b] = lp(amb[:, a:b], 140
 ve = np.abs(vox).max(0); ve = lp(ve, 8); duck = 1 - .44 * np.clip(ve / (np.percentile(ve[ve > 1e-4], 70) if (ve > 1e-4).any() else 1), 0, 1)
 mus *= lp(duck, 2)[None]
 endm = env([(0, 1), (E['end_q'], 1), (E['end_q'] + .3, .2), (DUR, .2)]); amb *= endm[None]
+# ---------- живые звуки (CC0, production/POV/sfx/LICENSES.txt) ----------
+_CY = [_load(f'cough_y{i}.wav') for i in range(1, 4)]
+_tc = E['descend'] + 3.3                                                                  # Сэм: молодой кашель в рукав (поверх прежнего)
+while _tc < E['silence_steps'] - 1:
+    if _free(_tc): put(fx, lp(_CY[int(rng.integers(3))], 1800).astype(np.float32), _tc, lu=-28)
+    _tc += 6 + 3 * rng.random()
+_run = _load('crowd_run.wav')                                                             # соседи бегут по лестнице A — топот ниже, слева/справа
+for k, (pn, off) in enumerate([(-.5, 0), (.45, 4.3)]):
+    tt = E['descend'] + off
+    while tt < E['silence_steps'] - 2:
+        put(amb, lp(_run, 2500).astype(np.float32), tt, lu=-36, p=pn); tt += len(_run) / SR - .3
+_tap = _load('tap_water.wav'); put(fx, (_tap[int(2 * SR):int(3.2 * SR)] * np.minimum(1, np.minimum(np.arange(int(1.2 * SR)), np.arange(int(1.2 * SR))[::-1]) / (.08 * SR))).astype(np.float32), E['cooler'] + 2.0, lu=-27)   # кран кулера
+_DC = [_load(f'door_close{i}.ogg') for i in range(1, 5)]                                  # двери лестниц
+for ev, lu in [('lock_click', -20), ('door_slam', -16), ('door65', -20), ('theo_doors', -24), ('open_break', -25)]:
+    if ev in E: put(fx, _DC[int(rng.integers(4))].astype(np.float32), E[ev] + (.9 if ev == 'theo_doors' else 0), lu=lu)
+_sir = _load('siren.wav'); _sl = np.tile(_sir, int(np.ceil(len(t) / len(_sir))) + 1)[:len(t)]   # живая сирена: окно, 65-й, улица
+put(amb, lp(_sl, 3000) * env([(0, 0), (E['to_window'], 0), (E['look_down'], .7), (E['lobby'], .15), (E['doorA'], 0), (E['window'], 0), (E['window'] + 1, .6), (E['silence'], .7), (E['f60'], 0), (E['street'], 0), (E['street'] + .5, 1), (DUR, 1)]), 0, lu=-30, p=-.3)
 mix = amb + fx + mus + vox
 mix = Pedalboard([Limiter(threshold_db=-1.5, release_ms=120)])(mix, SR)
 mix = mix[:, :int(DUR * SR)]
