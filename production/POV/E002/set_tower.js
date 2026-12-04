@@ -338,7 +338,20 @@ export function buildTower(scene, renderer) {
       for (let q = 0; q < 5; q++) { const b = new THREE.Mesh(new THREE.BoxGeometry(.03, .92, .03), PM); b.position.set(SX + 1.2 + q * .25, yy + .46, hz); add(b); } }
     // северная стена с проёмом двери x SX+2.3…+3.3 (над восточным маршем)
     B(2.3, FH, .2, conM, SX + 1.15, y + FH / 2, -.1, 0, false); B(.2, FH, .2, conM, SX + 3.4, y + FH / 2, -.1, 0, false); B(1.0, FH - 2.1, .2, conM, SX + 2.8, y + 2.1 + (FH - 2.1) / 2, -.1, 0, false);
-    if (k >= 0 && k < LV) { const piv = new THREE.Group(); piv.position.set(SX + 2.3, y, -.02); add(piv); box(1.0, 2.08, .06, '#566079', .5, 1.04, 0, piv); box(.3, .05, .1, '#d8dbe2', .7, 1.05, .07, piv, false);
+    if (k >= 0 && k < LV) { const piv = new THREE.Group(); piv.position.set(SX + 2.3, y, -.02); add(piv); box(1.0, 2.08, .06, '#566079', .5, 1.04, 0, piv);
+      // со стороны лестницы — штанга «антипаника» на двух кронштейнах, с той стороны — нажимная ручка; доводчик сверху; узкое окно с армированным стеклом
+      box(.72, .05, .05, '#c9ccd2', .5, 1.0, .09, piv); for (const hx of [.16, .84]) box(.06, .1, .08, '#8f97a4', hx, 1.0, .06, piv, false);
+      box(.14, .03, .04, '#c9ccd2', .86, 1.02, -.06, piv, false); box(.04, .06, .04, '#8f97a4', .92, 1.02, -.04, piv, false);
+      box(.3, .06, .07, '#2a2f3d', .2, 2.0, .06, piv); { const arm = box(.32, .025, .025, '#2a2f3d', .38, 2.03, .12, piv, false); arm.rotation.y = .5; }
+      { const wg = new THREE.Mesh(new THREE.PlaneGeometry(.14, .7), new THREE.MeshBasicMaterial({ color: 0x9fb0c8, transparent: true, opacity: .45 })); wg.position.set(.78, 1.55, .035); piv.add(wg); }
+      // рама проёма
+      B(1.1, .06, .1, '#3a3f4a', SX + 2.8, y + 2.11, -.08, 0, true); for (const fx of [SX + 2.27, SX + 3.33]) B(.06, 2.1, .1, '#3a3f4a', fx, y + 1.05, -.08, 0, true);
+      // коридор этажа за дверью: аварийно освещённый, ковёр, стены, дальняя дверь — чтобы в проёме не было пустоты
+      { const cg = new THREE.Group(); cg.position.set(SX + 2.8, y, -.2); add(cg);
+        const cm = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.7, 5), new THREE.MeshToonMaterial({ color: 0xb8bcc6, gradientMap: grad, map: paper, side: THREE.BackSide })); cm.position.set(0, 1.35, -2.5); cg.add(cm);
+        const cf = new THREE.Mesh(new THREE.PlaneGeometry(2.18, 4.98), new THREE.MeshToonMaterial({ color: 0xffffff, map: carpet, gradientMap: grad })); cf.rotation.x = -Math.PI / 2; cf.position.set(0, .005, -2.5); cg.add(cf);
+        box(1.0, 2.1, .05, '#8a7a66', .3, 1.05, -4.97, cg, true); box(.04, .14, .06, '#d8dbe2', .7, 1.05, -4.94, cg, false); box(2.18, .1, .05, '#3a3f4a', 0, .05, -2.5, cg, false).rotation.y = Math.PI / 2;
+        const el = new THREE.PointLight(0xffd9a8, 1.6, 6, 1.6); el.position.set(0, 2.4, -2); cg.add(el); box(.3, .08, .12, '#e8e2d0', 0, 2.66, -2, cg, false); }
       stairDoors.push({ piv, set(v) { piv.rotation.y = -v * 1.45; } }); stairPlates.push(dynPlate(.62, .62, 248, 248, SX + 1.75, y + 1.75, .005, 0));
       const lp = new THREE.PointLight(0xfff0d0, 2.2, 7, 1.6); lp.position.set(SX + 1.7, y + 2.6, 1.2); add(lp); stairLamps.push(lp); B(.3, .1, .16, '#e8e2d0', SX + 1.7, y + 2.75, .1, 0, false); }
     B(.09, FH, .09, '#b7312c', SX + .1, y + FH / 2, .12, 0, false); if (k >= 0) { B(.2, .2, .16, '#b7312c', SX + .12, y + .95, .2, 0, false); } }
