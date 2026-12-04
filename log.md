@@ -482,3 +482,9 @@ touched: production/POV/E002/, production/POV/kit/, engine/src/chars/presetsPOV.
 
 ## [2026-12-04 00:20] video | POV E002 — первый полный рендер кусками (63 куска), 10:23, склеен со звуком: out/E002_v1.mp4
 touched: production/POV/E002/out/ (вне git)
+
+## [2026-12-04 04:30] ingest | Исследование хитов ниши «You…»: динамика, смысловая нагрузка, чем серии отличаются; E002 против E001
+touched: raw/research/2026-12-04-pov-hits-dynamics-study.md
+
+## [2026-12-04 04:40] video | POV E002 — первая версия отклонена Рауаном (похожа на E001, нет эмоций); сценарий v2 «отец и сын» на утверждении; руки героя-зрителя — новый модуль kit/hands.js
+touched: production/POV/E002/script_v2.md, production/POV/kit/hands.js, wiki/videos/E002-80th-floor-fire.md

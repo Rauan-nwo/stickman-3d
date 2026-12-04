@@ -1,6 +1,6 @@
 ---
 type: video
-status: production
+status: scripting
 tags: [pov, survival, make-it-out, fire, highrise]
 created: 2026-12-04
 updated: 2026-12-04
