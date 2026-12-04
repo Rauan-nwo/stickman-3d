@@ -203,25 +203,45 @@ export function buildTower(scene, renderer) {
   // ---------- вид из окна: ночной город далеко внизу, снег, дым вдоль стекла ----------
   // ГОРОД: сетка кварталов (64 м) с улицами, у каждого дома свой фасад и UV по реальным размерам (окно ≈ 1.6 × 3.6 м);
   // внизу — асфальт с натриевыми фонарями и фарами; небо — градиент с заревом города у горизонта.
-  const GY = -288, FAC = [0, 1, 2, 3].map(v => cTex(256, 512, (g, W2, H2) => {
-    const base = ['#10162a', '#151a24', '#0d1420', '#1a1820'][v], cw = [16, 12, 20, 14][v], chh = 16; g.fillStyle = base; g.fillRect(0, 0, W2, H2); rs(300 + v);
-    const lit = [.32, .22, .4, .28][v], warm = ['#ffd99a', '#ffe7b8', '#cfe0ff', '#ffc98a'][v];
-    for (let y = 0; y < H2; y += chh) { const floorLit = rnd() < .18; for (let x = 0; x < W2; x += cw) { const on = rnd() < (floorLit ? .85 : lit);
-      g.fillStyle = on ? (rnd() > .82 ? '#9fb8e8' : warm) : (rnd() > .5 ? '#1c2438' : '#121827'); g.globalAlpha = on ? .55 + rnd() * .45 : 1; g.fillRect(x + 2, y + 3, cw - 4, chh - 6);
-      if (on && rnd() > .7) { g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(x + 2, y + 3, (cw - 4) * rnd(), chh - 6); } } }
-    g.globalAlpha = 1; g.fillStyle = 'rgba(255,255,255,.05)'; for (let x = 0; x < W2; x += cw * 4) g.fillRect(x, 0, 2, H2); g.fillStyle = '#05070c'; g.fillRect(0, 0, 4, 4); }));
+  // 6 типов фасадов (512×1024, плитка = 16 окон × 32 этажа): 0 стеклянная башня, 1 офис с поясами, 2 кирпич, 3 жилой с балконами, 4 тёмное стекло, 5 бетонная сетка
+  const GY = -288, FAC = [0, 1, 2, 3, 4, 5].map(v => cTex(512, 1024, (g, W2, H2) => { rs(300 + v); const cw = W2 / 16, chh = H2 / 32;
+    const base = ['#0e1628', '#1b1f2a', '#2a1a16', '#1a1c24', '#080c16', '#22252c'][v]; g.fillStyle = base; g.fillRect(0, 0, W2, H2);
+    const warm = ['#cfe0ff', '#ffe2b0', '#ffc98a', '#ffd99a', '#a8c4ff', '#ffe7c0'][v], lit = [.3, .35, .4, .45, .18, .3][v];
+    for (let r = 0; r < 32; r++) { const y = r * chh, floorOn = rnd() < .15, office = v === 0 || v === 1 || v === 4;
+      for (let c = 0; c < 16; c++) { const x = c * cw, on = rnd() < (floorOn ? .9 : lit);
+        const wx = v === 2 ? x + cw * .22 : x + 2, ww = v === 2 ? cw * .56 : cw - 4, wy = y + (v === 1 ? chh * .32 : v === 2 ? chh * .2 : 3), wh = v === 1 ? chh * .55 : v === 2 ? chh * .6 : chh - 6;
+        if (on) { const gr = g.createLinearGradient(0, wy, 0, wy + wh); gr.addColorStop(0, warm); gr.addColorStop(1, office ? '#7f97c8' : '#c48a4a'); g.fillStyle = gr; g.globalAlpha = .55 + rnd() * .45; }
+        else { g.fillStyle = v === 0 || v === 4 ? `rgba(40,60,100,${.35 + rnd() * .3})` : '#0d111b'; g.globalAlpha = 1; }
+        g.fillRect(wx, wy, ww, wh); g.globalAlpha = 1;
+        if (on && rnd() > .6) { g.fillStyle = 'rgba(0,0,0,.4)'; g.fillRect(wx, wy, ww * (.2 + rnd() * .6), wh); }                     // жалюзи/шторы
+        if (on && rnd() > .85) { g.fillStyle = 'rgba(80,140,255,.5)'; g.fillRect(wx + ww * .3, wy + wh * .3, ww * .3, wh * .3); } }     // экран ТВ/монитора
+      if (v === 1) { g.fillStyle = '#2c313d'; g.fillRect(0, y, W2, chh * .3); g.fillStyle = 'rgba(255,255,255,.06)'; g.fillRect(0, y, W2, 2); }   // пояс перекрытия
+      if (v === 3 && r % 1 === 0) { g.fillStyle = '#2a2d36'; for (let c = 1; c < 16; c += 3) g.fillRect(c * cw - 2, y + chh - 6, cw * 2 + 4, 6); }  // балконы
+      if (v === 5) { g.fillStyle = '#3a3e48'; g.fillRect(0, y, W2, 3); } }
+    if (v === 2) { g.globalAlpha = .08; for (let q = 0; q < 4000; q++) { g.fillStyle = rnd() > .5 ? '#000' : '#a85a40'; g.fillRect(rnd() * W2, rnd() * H2, 6, 3); } g.globalAlpha = 1; }   // кирпичная фактура
+    if (v === 0 || v === 4) { g.fillStyle = 'rgba(160,190,255,.06)'; for (let c = 0; c <= 16; c++) g.fillRect(c * cw - 1, 0, 2, H2); const rf = g.createLinearGradient(0, 0, W2, H2); rf.addColorStop(0, 'rgba(120,140,200,.08)'); rf.addColorStop(.5, 'rgba(255,255,255,0)'); rf.addColorStop(1, 'rgba(255,170,120,.07)'); g.fillStyle = rf; g.fillRect(0, 0, W2, H2); }
+    else { g.fillStyle = 'rgba(0,0,0,.25)'; for (let c = 0; c <= 16; c += 4) g.fillRect(c * cw - 2, 0, 4, H2); }
+    g.fillStyle = '#05070c'; g.fillRect(0, 0, 6, 6); }));
+  const roofM = new THREE.MeshBasicMaterial({ color: 0x1a1e28, fog: false }), aviM = new THREE.MeshBasicMaterial({ color: new THREE.Color(3, .25, .2), toneMapped: false, fog: false });
   FAC.forEach(t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; });
-  { rs(41); const geos = [[], [], [], []], tw = 16 * 1.6, th = 32 * 3.6 / 1;   // одна плитка текстуры = 16 окон × 32 этажа
+  { rs(41); const geos = [[], [], [], [], [], []], roofs = [], avi = [], tw = 16 * 1.6, th = 32 * 3.6 / 1;   // одна плитка текстуры = 16 окон × 32 этажа
     for (let bx = -448; bx <= 448; bx += 64) for (let bz = -512; bz <= 256; bz += 64) {
       if (Math.abs(bx) < 70 && bz > -80 && bz < 70) continue;                                                    // сама башня и площадь
       const n = 1 + Math.floor(rnd() * 3), d = Math.hypot(bx, bz);
       for (let k = 0; k < n; k++) { const w = 14 + rnd() * 22, dd = 14 + rnd() * 22, h = (20 + rnd() * rnd() * (d < 200 ? 260 : 160)) * (d > 380 ? .6 : 1);
-        const x = bx + (n === 1 ? 0 : (k - (n - 1) / 2) * 24) + (rnd() - .5) * 6, z = bz + (rnd() - .5) * 16, v = Math.floor(rnd() * 4);
+        const x = bx + (n === 1 ? 0 : (k - (n - 1) / 2) * 24) + (rnd() - .5) * 6, z = bz + (rnd() - .5) * 16, v = h > 140 ? [0, 4, 1][Math.floor(rnd() * 3)] : [1, 2, 3, 5, 2, 3][Math.floor(rnd() * 6)];
         const gg = new THREE.BoxGeometry(w, h, dd), uv = gg.attributes.uv, nr = gg.attributes.normal;
         for (let q = 0; q < uv.count; q++) { const ny = Math.abs(nr.getY(q)) > .5, side = Math.abs(nr.getX(q)) > .5 ? dd : w;
           if (ny) uv.setXY(q, .001, .001); else uv.setXY(q, uv.getX(q) * side / tw + rnd() * 0, uv.getY(q) * h / th); }
         gg.translate(x, GY + h / 2, z); geos[v].push(gg);
-        if (h > 120 && rnd() > .5) { const a = new THREE.CylinderGeometry(.4, .4, 12, 4); a.translate(x, GY + h + 6, z); geos[v].push(a); } } }
+        let top = h;
+        if (h > 110) { const h2 = h * (.15 + rnd() * .25), g2 = new THREE.BoxGeometry(w * .65, h2, dd * .65), u2 = g2.attributes.uv, n2 = g2.attributes.normal;   // уступ
+          for (let q = 0; q < u2.count; q++) { if (Math.abs(n2.getY(q)) > .5) u2.setXY(q, .001, .001); else u2.setXY(q, u2.getX(q) * (Math.abs(n2.getX(q)) > .5 ? dd * .65 : w * .65) / tw, u2.getY(q) * h2 / th); }
+          g2.translate(x, GY + h + h2 / 2, z); geos[v].push(g2); top = h + h2; const sp = new THREE.CylinderGeometry(.3, .5, 14 + rnd() * 20, 6); sp.translate(x, GY + top + 10, z); roofs.push(sp); avi.push([x, GY + top + 20, z]); }
+        for (let q = 0; q < 2 + rnd() * 4; q++) { const rb = new THREE.BoxGeometry(2 + rnd() * 4, 1.5 + rnd() * 3, 2 + rnd() * 4); rb.translate(x + (rnd() - .5) * w * .5, GY + top + 1.5, z + (rnd() - .5) * dd * .5); roofs.push(rb); }
+        if (h < 110 && rnd() > .6) { const wt = new THREE.CylinderGeometry(2, 2, 4, 10); wt.translate(x + w * .25, GY + h + 4, z - dd * .2); roofs.push(wt); } } }
+    { const m = new THREE.Mesh(mergeGeometries(roofs), roofM); m.frustumCulled = false; add(m); }
+    for (const [x, y, z] of avi) { const b = new THREE.Mesh(new THREE.SphereGeometry(.9, 8, 6), aviM); b.position.set(x, y, z); add(b); const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: 0xff3020, transparent: true, depthWrite: false, fog: false, opacity: .8 })); sp.scale.set(9, 9, 1); sp.position.set(x, y, z); add(sp); }
     geos.forEach((a, v) => { if (!a.length) return; const m = new THREE.Mesh(mergeGeometries(a), new THREE.MeshBasicMaterial({ map: FAC[v], fog: false })); m.frustumCulled = false; add(m); });
     // асфальт: кварталы тёмные, улицы с натриевым светом и фарами
     const roadT = cTex(2048, 2048, (g, W2, H2) => { g.fillStyle = '#06080e'; g.fillRect(0, 0, W2, H2); const sc = W2 / 1024; rs(91);
