@@ -43,7 +43,7 @@ export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines 
   // ---- камера
   let KEYS = [];
   const V = a => new THREE.Vector3(...a);
-  function camRaw(t) { let i = 0; while (i < KEYS.length - 2 && KEYS[i + 1][0] <= t) i++; const [t0, p0, l0] = KEYS[i], [t1, p1, l1] = KEYS[i + 1] || KEYS[i], k = ease((t - t0) / Math.max(1e-3, t1 - t0));
+  function camRaw(t) { let i = 0; while (i < KEYS.length - 2 && KEYS[i + 1][0] <= t) i++; const [t0, p0, l0] = KEYS[i], [t1, p1, l1, mode] = KEYS[i + 1] || KEYS[i], u = Math.max(0, Math.min(1, (t - t0) / Math.max(1e-3, t1 - t0))), k = mode === 'lin' ? u : ease(u);   // 'lin' — ровный шаг без разгона (ключи вдоль пути)
     return { p: V(p0).lerp(V(p1), k), l: V(l0).lerp(V(l1), k), speed: V(p0).distanceTo(V(p1)) / Math.max(.1, t1 - t0) * (k > 0 && k < 1 ? 1 : 0) }; }
   // ---- холсты у камеры: телефон (правая рука), предмет (левая), HUD
   const mkPlane = (cw, ch, w, h, order) => { const c = document.createElement('canvas'); c.width = cw; c.height = ch; const g = c.getContext('2d'), tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;

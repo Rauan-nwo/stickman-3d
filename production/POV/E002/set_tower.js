@@ -195,25 +195,27 @@ export function buildTower(scene, renderer) {
   const wisps = mkPuffs(30, 0x4a4743); let wispSrc = [], smokeY = H + 1, smokeK = 0;
 
   // =====================================================================================================================
-  // ЛЕСТНИЦА: шахта x SX…SX+2.6, z 0…5.8; 4 площадки с дверями (y = 0, −3.6, −7.2, −10.8), между ними по два марша.
-  // Западная полоса (x SX…+1.2) идёт вниз от двери к югу, восточная (x +1.4…+2.6) — обратно к северу.
+  // ЛЕСТНИЦА: шахта x SX…SX+3.4, z 0…5.8; 4 площадки с дверями (y = 0, −3.6, −7.2, −10.8), между ними по два марша.
+  // Западный марш (x SX…+1.15) идёт вниз от площадки к югу, восточный (x +2.25…+3.35) — обратно к северу; между ними колодец 1.1 м — видно вниз на много этажей.
   // =====================================================================================================================
   const CON = '#8c8f96', CON2 = '#6f737b', LV = 4, RISE = FH / 22, RUN = .28;
   const stairT = cTex(128, 128, (g) => { g.fillStyle = '#8c8f96'; g.fillRect(0, 0, 128, 128); rs(71); for (let i = 0; i < 500; i++) { g.fillStyle = `rgba(0,0,0,${rnd() * .08})`; g.fillRect(rnd() * 128, rnd() * 128, 2 + rnd() * 5, 2 + rnd() * 3); } }, [2, 6]);
   const conM = M('#ffffff', stairT);
   const yTop = 1.5 * FH, yBot = -(LV - 1) * FH - 1.9 * FH, sh = yTop - yBot;
-  B(.2, sh, 6.2, conM, SX - .1, (yTop + yBot) / 2, 2.9, 0, false); B(.2, sh, 6.2, conM, SX + 2.7, (yTop + yBot) / 2, 2.9, 0, false); B(3, sh, .2, conM, SX + 1.3, (yTop + yBot) / 2, 5.9, 0, false);
-  B(.2, sh, 3.08, CON2, SX + 1.3, (yTop + yBot) / 2, 2.94, 0, false);                                                        // стенка между маршами
+  B(.2, sh, 6.2, conM, SX - .1, (yTop + yBot) / 2, 2.9, 0, false); B(.2, sh, 6.2, conM, SX + 3.5, (yTop + yBot) / 2, 2.9, 0, false); B(3.8, sh, .2, conM, SX + 1.7, (yTop + yBot) / 2, 5.9, 0, false);
+  // между маршами — открытый колодец (через перила видно вниз на десятки этажей, сценарий: «That's a long way down»): только наклонные парапеты по краю каждого марша
+  const wellGlow = new THREE.PointLight(0xff7a2a, 0, 40, 1.2); wellGlow.position.set(SX + 1.7, yBot + 1, 2.9); add(wellGlow);
   const stairDoors = [], stairPlates = [], stairLamps = [];
   for (let k = -1; k <= LV; k++) { const y = -k * FH;
-    B(2.6, .16, 1.4, CON, SX + 1.3, y - .08, .7); B(2.6, .16, 1.32, CON, SX + 1.3, y - FH / 2 - .08, 5.14);                // площадка у двери и промежуточная
-    for (let i = 0; i < 11; i++) { B(1.2, RISE, RUN, CON, SX + .6, y - (i + 1) * RISE + RISE / 2, 1.4 + i * RUN + RUN / 2, 0, i % 2 === 0); B(1.2, RISE, RUN, CON, SX + 2.0, y - FH / 2 - (i + 1) * RISE + RISE / 2, 4.48 - i * RUN - RUN / 2, 0, i % 2 === 0); }
-    B(.05, .05, 3.2, '#c8322e', SX + 1.16, y - FH / 4 + .95, 2.94, 0, false); B(.05, .05, 3.2, '#c8322e', SX + 1.44, y - FH * .75 + .95, 2.94, 0, false);
-    // северная стена с проёмом двери x SX+1.5…+2.5
-    B(1.5, FH, .2, conM, SX + .75, y + FH / 2, -.1, 0, false); B(.1, FH, .2, conM, SX + 2.55, y + FH / 2, -.1, 0, false); B(1.0, FH - 2.1, .2, conM, SX + 2.0, y + 2.1 + (FH - 2.1) / 2, -.1, 0, false);
-    if (k >= 0 && k < LV) { const piv = new THREE.Group(); piv.position.set(SX + 1.5, y, -.02); add(piv); box(1.0, 2.08, .06, '#566079', .5, 1.04, 0, piv); box(.3, .05, .1, '#d8dbe2', .7, 1.05, .07, piv, false);
-      stairDoors.push({ piv, set(v) { piv.rotation.y = -v * 1.45; } }); stairPlates.push(dynPlate(.62, .62, 248, 248, SX + .75, y + 1.75, .005, 0));
-      const lp = new THREE.PointLight(0xfff0d0, 2.2, 7, 1.6); lp.position.set(SX + 1.3, y + 2.6, 1.2); add(lp); stairLamps.push(lp); B(.3, .1, .16, '#e8e2d0', SX + 1.3, y + 2.75, .1, 0, false); }
+    B(3.4, .16, 1.4, CON, SX + 1.7, y - .08, .7); B(3.4, .16, 1.32, CON, SX + 1.7, y - FH / 2 - .08, 5.14);                // площадка у двери и промежуточная
+    for (let i = 0; i < 11; i++) { B(1.1, RISE, RUN, CON, SX + .6, y - (i + 1) * RISE + RISE / 2, 1.4 + i * RUN + RUN / 2, 0, i % 2 === 0); B(1.1, RISE, RUN, CON, SX + 2.8, y - FH / 2 - (i + 1) * RISE + RISE / 2, 4.48 - i * RUN - RUN / 2, 0, i % 2 === 0); }
+    for (const [px, y0] of [[SX + 1.18, y], [SX + 2.22, y - FH / 2]]) { const g = new THREE.BoxGeometry(.08, .9, 3.2); const m = new THREE.Mesh(g, M(CON2)); m.position.set(px, y0 - FH / 4 + .25, 2.94); m.rotation.x = Math.atan2(FH / 2, 3.08); add(m); m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g), inkLine));   // парапет марша
+      const r = new THREE.Mesh(new THREE.BoxGeometry(.06, .06, 3.3), M('#c8322e')); r.position.set(px, y0 - FH / 4 + .78, 2.94); r.rotation.x = m.rotation.x; add(r); }                              // поручень
+    // северная стена с проёмом двери x SX+2.3…+3.3 (над восточным маршем)
+    B(2.3, FH, .2, conM, SX + 1.15, y + FH / 2, -.1, 0, false); B(.2, FH, .2, conM, SX + 3.4, y + FH / 2, -.1, 0, false); B(1.0, FH - 2.1, .2, conM, SX + 2.8, y + 2.1 + (FH - 2.1) / 2, -.1, 0, false);
+    if (k >= 0 && k < LV) { const piv = new THREE.Group(); piv.position.set(SX + 2.3, y, -.02); add(piv); box(1.0, 2.08, .06, '#566079', .5, 1.04, 0, piv); box(.3, .05, .1, '#d8dbe2', .7, 1.05, .07, piv, false);
+      stairDoors.push({ piv, set(v) { piv.rotation.y = -v * 1.45; } }); stairPlates.push(dynPlate(.62, .62, 248, 248, SX + 1.75, y + 1.75, .005, 0));
+      const lp = new THREE.PointLight(0xfff0d0, 2.2, 7, 1.6); lp.position.set(SX + 1.7, y + 2.6, 1.2); add(lp); stairLamps.push(lp); B(.3, .1, .16, '#e8e2d0', SX + 1.7, y + 2.75, .1, 0, false); }
     B(.09, FH, .09, '#b7312c', SX + .1, y + FH / 2, .12, 0, false); if (k >= 0) { B(.2, .2, .16, '#b7312c', SX + .12, y + .95, .2, 0, false); } }
   // выгоревший 60-й за дверью площадки (ставится к нужной площадке)
   const burnt = new THREE.Group(); add(burnt); burnt.visible = false; { const char = new THREE.MeshToonMaterial({ color: 0x2a2523, gradientMap: grad }), char2 = new THREE.MeshToonMaterial({ color: 0x3a322d, gradientMap: grad }), ember = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, .7, .15), toneMapped: false });
@@ -223,13 +225,13 @@ export function buildTower(scene, renderer) {
     for (let i = 0; i < 5; i++) { const c = new THREE.Mesh(new THREE.BoxGeometry(2.2, .06, .3), char2); c.position.set(-1.6 + i * .8, 2.5 - i * .32, -1.2 - i * .9); c.rotation.set(.2, i * .4, .35 * (i % 2 ? 1 : -1)); burnt.add(c); }
     const hose = new THREE.Mesh(new THREE.TorusGeometry(.8, .05, 6, 24, 4.4), new THREE.MeshToonMaterial({ color: 0xd9c9a0, gradientMap: grad })); hose.rotation.x = Math.PI / 2; hose.position.set(.1, .06, -1.5); burnt.add(hose);
     const gl = new THREE.PointLight(0xff6a2a, 6, 9, 1.4); gl.position.set(0, .8, -3.2); burnt.add(gl); const gl2 = new THREE.PointLight(0xfff0d8, 3, 6, 1.6); gl2.position.set(0, 2.2, -.8); burnt.add(gl2); burnt.userData.glow = gl; }
-  const stairWater = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 5.8), new THREE.MeshPhongMaterial({ color: 0x0b0b0e, shininess: 120, specular: 0x8a8a96, transparent: true, opacity: 0 })); stairWater.rotation.x = -Math.PI / 2; add(stairWater);
+  const stairWater = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 5.8), new THREE.MeshPhongMaterial({ color: 0x0b0b0e, shininess: 120, specular: 0x8a8a96, transparent: true, opacity: 0 })); stairWater.rotation.x = -Math.PI / 2; add(stairWater);
   const shoe = new THREE.Group(); add(shoe); shoe.visible = false; box(.24, .05, .09, '#b3262e', 0, .03, 0, shoe); box(.03, .1, .03, '#b3262e', -.1, .07, 0, shoe, false);
   const stairPuffs = mkPuffs(48, 0x7a746c); let stairSmokeK = 0, stairSmokeY = -100;
   // путь по лестнице между площадками k0 → k1 (k1 > k0 — вниз): точки [x, z, y]
-  const flightDown = k => { const y = -k * FH; return [[SX + 2.0, .7, y], [SX + .6, .7, y], [SX + .6, 1.4, y], [SX + .6, 4.48, y - FH / 2], [SX + .6, 5.14, y - FH / 2], [SX + 2.0, 5.14, y - FH / 2], [SX + 2.0, 4.48, y - FH / 2], [SX + 2.0, 1.4, y - FH], [SX + 2.0, .7, y - FH]]; };
+  const flightDown = k => { const y = -k * FH; return [[SX + 2.8, .7, y], [SX + .6, .7, y], [SX + .6, 1.4, y], [SX + .6, 4.48, y - FH / 2], [SX + .6, 5.14, y - FH / 2], [SX + 2.8, 5.14, y - FH / 2], [SX + 2.8, 4.48, y - FH / 2], [SX + 2.8, 1.4, y - FH], [SX + 2.8, .7, y - FH]]; };
   const stairPath = (k0, k1) => { let p = []; if (k1 > k0) for (let k = k0; k < k1; k++) p = p.concat(flightDown(k).slice(p.length ? 1 : 0)); else for (let k = k0 - 1; k >= k1; k--) p = p.concat(flightDown(k).reverse().slice(p.length ? 1 : 0)); return p; };
-  const stairY = (x, z, kNear) => { const y = -kNear * FH, west = x < SX + 1.3, t = Math.max(0, Math.min(1, (z - 1.4) / 3.08)); return west ? y - t * FH / 2 : y - FH / 2 - (1 - t) * FH / 2; };   // высота ступени под точкой: kNear — площадка выше
+  const stairY = (x, z, kNear) => { const y = -kNear * FH, west = x < SX + 1.7, t = Math.max(0, Math.min(1, (z - 1.4) / 3.08)); return west ? y - t * FH / 2 : y - FH / 2 - (1 - t) * FH / 2; };   // высота ступени под точкой: kNear — площадка выше
 
   // =====================================================================================================================
   // УЛИЦА: x = STX. Земля, основание башни, машины с мигалками, снег.
@@ -272,8 +274,9 @@ export function buildTower(scene, renderer) {
     get smokeY() { return smokeK > .02 ? smokeY : 99; },
     setStairSmoke(k, y = -100) { stairSmokeK = clamp01(k); stairSmokeY = y; },            // дым в шахте: плотность и верхняя кромка (поднимается снизу)
     setStairLight(k) { stairLamps.forEach(l => { l.intensity = 2.2 * k; }); },
-    setStairWater(k, level = 0) { stairWater.material.opacity = .55 * clamp01(k); stairWater.position.set(SX + 1.3, -level * FH + .004, 2.9); },
-    setBurnt(level) { burnt.visible = level !== null && level !== undefined; if (burnt.visible) burnt.position.set(SX + 2.0, -level * FH, -.2); },
+    setWellGlow(k) { wellGlow.intensity = 30 * k; },
+    setStairWater(k, level = 0) { stairWater.material.opacity = .55 * clamp01(k); stairWater.position.set(SX + 1.7, -level * FH + .004, 2.9); },
+    setBurnt(level) { burnt.visible = level !== null && level !== undefined; if (burnt.visible) burnt.position.set(SX + 2.8, -level * FH, -.2); },
     setSeal(jackets, tape, vent) { sealJ.visible = jackets > .3; sealJ2.visible = jackets > .8; tapes.forEach((m, i) => { m.visible = tape > (i + .5) / 3; }); ventCover.visible = !!vent; },
     setArchiveBlocked(v) { fallen.visible = !!v; },
     setFog(color, density) { scene.fog.color.set(color); scene.fog.density = density; },
@@ -284,7 +287,7 @@ export function buildTower(scene, renderer) {
       plumeGlow.forEach((s, i) => { s.position.set(-9 + i * 2.6 + Math.sin(t * 2 + i) * .5, -19 + Math.sin(t * 3 + i * 2) * .8, -16); s.scale.setScalar(8 + Math.sin(t * 6 + i) * 1.2); s.material.opacity = plumeK * (.32 + .12 * Math.sin(t * 9 + i * 3)); });
       smokeLayers.forEach((m, i) => { m.position.y = Math.min(H - .02, smokeY + i * .14); m.material.opacity = smokeK * (.22 + i * .13); m.material.map.offset.set(t * .012 * (i % 2 ? 1 : -1) + i * .13, t * .008 + i * .21); });
       wisps.forEach((s, i) => { if (!wispSrc.length || smokeK < .02) { s.material.opacity = 0; return; } const src = wispSrc[i % wispSrc.length], ph = ((t * .35 + i * .137) % 1); s.position.set(src[0] + Math.sin(i * 2.3 + t) * .12 * ph, src[1] - ph * .5 * (src[3] ?? 1), src[2] + Math.cos(i * 1.7 + t * .8) * .15 * ph + (src[4] ?? 0) * ph); s.scale.setScalar(.25 + ph * .7); s.material.opacity = Math.min(1, smokeK * 2.5) * .5 * Math.sin(ph * Math.PI); });
-      stairPuffs.forEach((s, i) => { const ph = ((t * .22 + i / stairPuffs.length) % 1), y = stairSmokeY - 5 + ph * 5.4; s.position.set(SX + .3 + ((i * 13) % 20) / 10, y, .6 + ((i * 7) % 48) / 10); s.scale.setScalar(2.0 + ph * 2.0); s.material.opacity = stairSmokeK * .8 * Math.min(1, ph * 3) * Math.min(1, (1 - ph) * 2.2 + .1); });
+      stairPuffs.forEach((s, i) => { const ph = ((t * .22 + i / stairPuffs.length) % 1), y = stairSmokeY - 5 + ph * 5.4; s.position.set(SX + .3 + ((i * 13) % 28) / 10, y, .6 + ((i * 7) % 48) / 10); s.scale.setScalar(2.0 + ph * 2.0); s.material.opacity = stairSmokeK * .8 * Math.min(1, ph * 3) * Math.min(1, (1 - ph) * 2.2 + .1); });
       trucks.forEach((tr, i) => { const a = Math.sin(t * 9 + i * 2) > 0; tr.l1.intensity = a ? 9 : 0; tr.l2.intensity = a ? 0 : 9; tr.b1.material.color.setRGB(a ? 2.2 : .4, .1, .1); tr.b2.material.color.setRGB(.1, .2, a ? .5 : 2.4); });
       if (burnt.visible) burnt.userData.glow.intensity = 5.5 + Math.sin(t * 7) * 1.2 + Math.sin(t * 13) * .6; },
   };
