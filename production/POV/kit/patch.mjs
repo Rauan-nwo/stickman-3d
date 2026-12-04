@@ -26,6 +26,7 @@ const name = i => join(dir, `c${String(i).padStart(4, '0')}.mp4`);
 let b; try { b = await chromium.launch({ channel: 'chrome' }); } catch { b = await chromium.launch(); }
 const page = await b.newPage(); const errs = []; page.on('pageerror', e => errs.push(e.message));
 await page.goto(pathToFileURL(resolve(pagePath)).href + '?render', { timeout: 180000 });
+await page.evaluate(() => window.READY);
 const info = await page.evaluate(() => ({ FRAMES: window.FRAMES, FPS: window.FPS }));
 if (!info.FRAMES) { console.error('страница не дала FRAMES/FPS', errs); await b.close(); process.exit(1); }
 const per = Math.round(man.chunk * info.FPS), n = Math.ceil(info.FRAMES / per);

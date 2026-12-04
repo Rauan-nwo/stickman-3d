@@ -8,6 +8,7 @@ const page0 = process.argv[2]; if (!page0) { console.error('usage: node qa.mjs <
 let b; try { b = await chromium.launch({ channel: 'chrome' }); } catch { b = await chromium.launch(); }
 const p = await b.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
 await p.goto(pathToFileURL(resolve(page0)).href + '?render&qa', { timeout: 180000 });
+await p.evaluate(() => window.READY);
 const res = await p.evaluate(() => (typeof window.QA === 'function' ? window.QA() : ['страница не определила window.QA()']));
 await b.close();
 const all = [...errs.map(e => 'ОШИБКА СТРАНИЦЫ: ' + e), ...res];

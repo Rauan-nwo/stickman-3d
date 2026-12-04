@@ -32,6 +32,7 @@ const errors = [], warns = [];
 page.on('pageerror', e => errors.push(e.message));
 page.on('console', m => { if (m.type() === 'error') warns.push(m.text()); });
 await page.goto(pathToFileURL(resolve(pagePath)).href + '?render' + sets.map(s => '&' + s).join(''), { timeout: 180000 });   // большие страницы (150+ МБ) под нагрузкой грузятся дольше 30 с
+await page.evaluate(() => window.READY);   // страница может грузить модели асинхронно (руки POV) — ждём
 const info = await page.evaluate(() => {
   const c = document.querySelector('canvas');
   return { FRAMES: window.FRAMES, FPS: window.FPS, CUES: window.CUES, GL: window.GL_INFO, w: c?.width, h: c?.height, hasDraw: typeof window.draw === 'function' };

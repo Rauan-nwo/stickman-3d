@@ -10,7 +10,10 @@
 //   F.torch(k) — фонарик телефона;  F.render(t) — кадр;  F.camAt(t) -> { x, y, z } для qa.js
 // Правила формата — wiki/channel/pov-channel.md: выходов из глаз героя нет; голова поворачивается по причине; покачивание шага мало.
 import * as THREE from 'three';
-import { drawHands, handsAt } from './hands.js';
+import { handsAt } from './hands.js';
+import { loadHand, POSES3, mixPose } from './hand3d.js';
+import HAND_L from './assets/hands/left.glb';
+import HAND_R from './assets/hands/right.glb';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -21,12 +24,20 @@ import { fitText, wrapText, subtitle } from './hud.js';
 const ease = x => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 const nz = (t, f, s) => Math.sin(t * f * 6.283 + s) * .6 + Math.sin(t * f * 2.31 * 6.283 + s * 2.7) * .4;
 
+const PALM_TO_ME = new Set(['palm', 'cup', 'count1', 'count2', 'count3', 'count4', 'count5']);
+const palmK = p => (typeof p === 'string' ? (PALM_TO_ME.has(p) ? 1 : 0) : (p && p.view === 'palm' ? 1 : 0));
+const NAME3 = { palm: 'open', count5: 'open', count4: 'open', count1: 'point', count2: 'point', count3: 'point', thumbUp: 'fist', edge: 'relax', edgeGrip: 'grip' };
+function toPose3(p) { if (!p) return POSES3.relax; if (p.curl && p.thumb !== undefined && !Array.isArray(p.thumb)) return { curl: p.curl, spread: Math.max(0, (p.spread ?? .5) - .3), thumb: [Math.max(0, p.thumb) * .8, Math.max(0, p.thumb)] }; return POSES3[NAME3[p] || p] || POSES3.relax; }
 export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines = {}, who = {}, fov = 60, skin = '#f2c6a0', sleeve = '#c9473b' }) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); renderer.setSize(W, H); renderer.setPixelRatio(1);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .95;
   document.body.style.margin = 0; document.body.appendChild(renderer.domElement);
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(fov, W / H, .03, 140); scene.add(cam);
   // фонарик телефона
+  // ---- руки героя-зрителя: трёхмерные кисти с суставами (kit/hand3d.js), дети камеры. Пока не загрузились — не рисуются.
+  const H3 = {}; const handLight = new THREE.PointLight(0xfff2e0, 1.2, 1.2, 2); handLight.position.set(0, .15, .1); cam.add(handLight);
+  const ready = Promise.all([loadHand(HAND_L, 'left', { skin, sleeve }), loadHand(HAND_R, 'right', { skin, sleeve })]).then(([L, R]) => { H3.L = L; H3.R = R; for (const h of [L, R]) { h.group.visible = false; cam.add(h.group); h.group.traverse(o => { o.renderOrder = 9; }); } });
+  window.READY = Promise.all([window.READY, ready].filter(Boolean));
   const torch = new THREE.SpotLight(0xfff0d2, 0, 24, .42, .7, 2); torch.castShadow = true; torch.shadow.mapSize.set(1024, 1024); torch.position.set(.25, -.3, -.1); cam.add(torch);
   const tgt = new THREE.Object3D(); tgt.position.set(0, -.15, -5); cam.add(tgt); torch.target = tgt;
   // ---- камера
@@ -134,14 +145,20 @@ export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines 
     cam.position.set(p.x + sway, p.y + bob, p.z); cam.lookAt(l.x + wz * nz(t, .2, 2), l.y + bob * .3 + wz * nz(t, .17, 5), l.z); cam.rotateZ(wz * .6 * nz(t, .13, 9));
     const up = phPose === 'up', tor = phPose === 'torch';
     PH.m.visible = phPose !== 'hidden'; PH.m.position.set(up ? .03 : .17, (up ? -.13 : -.24) + .004 * nz(t, .5, 7) + EY.cold * .003 * nz(t, 7, 1), -.42); PH.m.rotation.set(up ? -.15 : 0, 0, up ? .02 : -.12);
-    LF.m.visible = false;
-    { const st0 = handKeys ? handsAt(handKeys, t) : handNow, st = { ...st0 }; if (PH.m.visible) delete st.R; const any = !!(st.L || st.R); HN.m.visible = any;
-      if (any) { const q = camRaw(Math.max(0, t - .12)), yaw = v => Math.atan2(v.l.x - v.p.x, v.l.z - v.p.z), now = { p, l }; let dy = yaw(now) - yaw(q); if (dy > Math.PI) dy -= 2 * Math.PI; if (dy < -Math.PI) dy += 2 * Math.PI;
-        const dp = (l.y - p.y) - (q.l.y - q.p.y); drawHands(HN.g, W, H, st, { skin: handNow.glove ? '#5a6f8a' : skin, sleeve, ink, t, breath: EY.exert || 0, sway: [Math.max(-.035, Math.min(.035, dy * .22)), Math.max(-.02, Math.min(.02, dp * .02))] }); HN.tex.needsUpdate = true; } }
+    LF.m.visible = false; HN.m.visible = false;
+    { const st0 = handKeys ? handsAt(handKeys, t) : handNow, st = { ...st0 }; if (PH.m.visible) delete st.R;
+      const q = camRaw(Math.max(0, t - .12)), yaw = v => Math.atan2(v.l.x - v.p.x, v.l.z - v.p.z); let dy = yaw({ p, l }) - yaw(q); if (dy > Math.PI) dy -= 2 * Math.PI; if (dy < -Math.PI) dy += 2 * Math.PI;
+      const swayX = Math.max(-.035, Math.min(.035, dy * .22)), th = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)), D = .34;
+      for (const sd of ['L', 'R']) { const h = H3[sd], s0 = st[sd]; if (!h) continue; h.group.visible = !!s0; if (!s0) continue;
+        h.pose(typeof s0.pose === 'string' ? toPose3(s0.pose) : (s0.pose && s0.pose.curl && Array.isArray(s0.pose.thumb) ? s0.pose : toPose3(s0.pose)));
+        const side = sd === 'L' ? -1 : 1, kp = palmK(s0.pose), br = Math.sin(t * Math.PI * 2 * .25 + side) * .003, tr = s0.tremble ? [Math.sin(t * 71 + side) * .0025 * s0.tremble, Math.sin(t * 83 + side) * .0025 * s0.tremble] : [0, 0];
+        const x = ((s0.at[0] + swayX) * 2 - 1) * th * cam.aspect * D + tr[0], y = -(s0.at[1] * 2 - 1) * th * D - .02 + br + tr[1];   // запястье чуть выше точки at: в кадре видна манжета   // at — запястье в долях кадра
+        const fwd = new THREE.Vector3(-side * .12 + (s0.rot || 0) * .6, .72 + .1 * kp, -.68 + .1 * kp), palm = new THREE.Vector3(side * (s0.pose === 'edge' || s0.pose === 'edgeGrip' ? -1 : 0), -.5 + .95 * kp, -1 + 2 * kp);
+        h.place(new THREE.Vector3(x, y, -D), fwd, palm); h.group.scale.setScalar(s0.s || 1); } }
     fin.uniforms.uT.value = t * fps; fin.uniforms.uCold.value = EY.cold; fin.uniforms.uBlink.value = EY.blink; fin.uniforms.uWoozy.value = EY.woozy; fin.uniforms.uFrost.value = EY.frost;
     comp.render();
   }
-  return { W, H, fps, dur, cuts, renderer, scene, cam, phone, left, hud, render,
+  return { W, H, fps, dur, cuts, renderer, scene, cam, phone, left, hud, render, ready,
     camKeys(k) { KEYS = k; }, camAt(t) { const { p, l } = camRaw(t); return { x: p.x, y: p.y, z: p.z, lx: l.x, lz: l.z }; },   // lx, lz — куда смотрит (для qa: кто в кадре)
     eyes(o) { EY = { ...EY, ...o }; }, handKeys(k) { handKeys = k; }, hands(st) { handNow = st || {}; }, torch(k) { torch.intensity = k; }, ease };
 }
