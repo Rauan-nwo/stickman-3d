@@ -12,7 +12,7 @@ import TL from './timeline_v2.json';
 const E = TL.ev, LN = TL.lines, DUR = TL.dur, FPS = 30;
 const ls = n => LN['l' + String(n).padStart(3, '0')].t, le = n => { const l = LN['l' + String(n).padStart(3, '0')]; return l.t + l.dur; };
 const WHO = { SAM: ['SAM (YOU)', '#ffcf6b'], THEO: ['DAD', '#8fc3ff'], DANA: ['DANA', '#7fd8c8'], MIA: ['MIA', '#f7a6c4'], 911: ['911', '#ff8a8a'], REYES: ['REYES', '#ffb36b'], ROSA: ['ROSA', '#c9e08a'] };
-const CUTS = [E.title_end, E.to_landline, E.doorA, E.descend, E.f72, E.f70, E.stairB, E.f67, E.choice2_end + .6, E.door65, E.climax + .3, E.f60, E.see60, E.street, E.find_dad, E.end_q];
+const CUTS = [E.title_end, E.to_landline, E.doorA, E.descend, E.f72, E.f70, E.stairB, E.f67, E.choice2_end + .6, E.find_theo, E.door65, E.climax + .3, E.f60, E.see60, E.street, E.find_dad, E.end_q];
 const F = createPov({ dur: DUR, fps: FPS, cuts: CUTS, lines: LN, who: WHO, sleeve: '#e8731c', skin: '#e9a477' }), { scene, cam } = F, ease = F.ease;
 cam.far = 900; cam.updateProjectionMatrix(); scene.background = new THREE.Color('#070a16');
 const S = buildTower(scene, F.renderer), SX = S.SX, FH = S.FH, STX = S.STX, EYE = 1.62;
@@ -135,7 +135,7 @@ const BOX = (c, S2, h) => { c.save(); c.translate(h[0], h[1]); c.lineWidth = 7; 
   for (let q = 0; q < 6; q++) { const x = -75 + (q % 3) * 75, y = -40 + Math.floor(q / 3) * 38; c.fillStyle = '#f6e7c4'; c.beginPath(); c.ellipse(x, y, 30, 18, 0, 0, 7); c.fill(); c.lineWidth = 4; c.stroke(); c.beginPath(); c.moveTo(x - 20, y - 6); c.quadraticCurveTo(x, y - 20, x + 20, y - 6); c.stroke(); }
   c.lineWidth = 7; c.fillStyle = 'rgba(143,195,255,.85)'; c.beginPath(); c.roundRect(-130, -98, 150, 26, 10); c.fill(); c.stroke(); c.restore(); };
 THEO.arms([[E.card_pocket, E.card_pocket + 1.6, { R: [230, -560] }], [E.pickup, E.theo_stare + 2, { R: [200, -760], prop: HANDSET }], [ls(35), le(35), { R: [240, -640] }], [ls(37), le(37), { R: [220, -560] }],
-  [E.theo_turns, E.sam_eats + 1.6, { R: [180, -520], prop: BOX }], [ls(51), le(51), { L: [-220, -640], R: [220, -640] }], [E.f67 + .5, E.theo_cough, { R: [150, -380] }], [E.descend + .4, ls(41) - .2, { R: [70, -720] }]]);   // Тео прикрывает рот рукой на спуске
+  [E.theo_turns, E.sam_eats + 2.4, { R: [180, -520], prop: BOX }], [ls(51), le(51), { L: [-220, -640], R: [220, -640] }], [E.f67 + .5, E.theo_cough, { R: [150, -380] }], [E.descend + .4, ls(41) - .2, { R: [70, -720] }]]);   // Тео прикрывает рот рукой на спуске
 THEOV.arms([[E.container, E.eat + 1.4, { R: [170, -430], prop: BOX }]]);
 DANA.arms([[E.dana_button, le(10), { R: [240, -560] }], [ls(33), le(33), { L: [-160, -520], R: [160, -520] }]]);
 MIA.arms([[E.mia_tape + 1.4, E.mia_tape + 3.8, { L: [-150, -760], R: [150, -760] }], [ls(99), le(99) + .6, { L: [-160, -860], R: [160, -860] }], [E.mia_shows, E.mia_shows + 3.6, { R: [230, -640] }]]);
@@ -179,8 +179,8 @@ k(E.f70_cross + .9, [3.6, EYE, -1.9], [-10, 1.5, -2.2]); along(E.f70_cross + 1.0
 k(E.stairB, [SX + 2.8, EYE, 1.0], [SX + 2.8, 1.3, -.1]); k(E.doorB_pull + 1.4, [SX + 2.8, EYE, 1.0], [SX + 1.6, 1.5, .5]); k(le(51), [SX + 2.8, EYE, 1.0], [SX + 1.6, 1.5, .5]); k(E.down_fast + .6, [SX + 2.8, EYE, 1.0], [SX + .6, .8, 2.6]);
 along(E.down_fast + .8, E.theo_turns + .6, [[SX + 2.8, 1.0, 0], [SX + .6, .7, 0], ...B1.slice(2, 4)]);
 const CT = [SX + .6, -FH / 2 + .55 + EYE, 3.3];
-k(E.theo_turns + 1.2, CT, [SX + 2.8, -FH / 2 - .2 + 1.4, 4.7]); k(le(54), CT, [SX + 2.8, -FH / 2 - .2 + 1.4, 4.7]); k(le(54) + .1, CT, [SX + 2.8, -FH / 2 - .2 + 1.4, 4.7]);   // Сэм подходит к отцу по площадке и берёт пельмень из контейнера
-const NEAR = [SX + 2.0, -FH / 2 - .05 + EYE, 4.0]; k(E.sam_eats - .2, NEAR, [SX + 2.8, -FH / 2 + .95, 4.7]); k(E.sam_eats + 1.3, NEAR, [SX + 2.8, -FH / 2 + .95, 4.7]); k(ls(55) + .6, NEAR, [SX + 2.8, -FH / 2 - .05 + 1.35, 4.7]); k(E.dana_text + .3, CT, [SX + .7, -FH / 2 + 1.0, 2.6]); k(E.dana_text_end, CT, [SX + .7, -FH / 2 + 1.0, 2.6]);
+k(E.theo_turns + 1.2, CT, [SX + 2.8, -FH / 2 - .2 + 1.4, 4.7]); k(le(54), CT, [SX + 2.8, -FH / 2 - .2 + 1.4, 4.7]); // Сэм подходит к отцу и берёт пельмень из контейнера
+const NEAR = [SX + 2.0, -FH / 2 - .05 + EYE, 4.0]; k(E.sam_eats + .8, NEAR, [SX + 2.8, -FH / 2 + .95, 4.7]); k(E.sam_eats + 1.8, NEAR, [SX + 2.8, -FH / 2 + .95, 4.7]); k(ls(55) + .6, NEAR, [SX + 2.8, -FH / 2 - .05 + 1.35, 4.7]); k(E.dana_text + .3, CT, [SX + .7, -FH / 2 + 1.0, 2.6]); k(E.dana_text_end, CT, [SX + .7, -FH / 2 + 1.0, 2.6]);
 const C67 = [SX + 2.8, Lk(3) + EYE, 1.1];
 k(E.f67, C67, [SX + 1.9, Lk(3) + 1.3, .45]);
 k(E.glass + .4, C67, [SX + 1.7, Lk(3) - 1.5, 3.0]); k(E.heat + 1.6, C67, [SX + 1.7, Lk(3) - 2, 3.2]); k(ls(58) + .4, C67, [SX + 1.9, Lk(3) + 1.3, .45]); k(E.door_slam + .4, C67, [SX + 1.7, Lk(3) - 1.5, 3.6]); k(E.smoke_rises + 1.8, C67, [SX + 1.7, Lk(3) - 1, 3.4]);
@@ -353,7 +353,7 @@ function handsAt(t) {
   else if (R(t, E.catch, E.catch + 1.6)) h.L = { pose: 'grip', at: [.45, .82] };
   else if (R(t, E.descend, E.silence_steps)) { h.L = { pose: 'grip', at: [.18, .96] }; }   // левая на перилах; рот Сэм прикрывает вне кадра — видно по Тео
   else if (R(t, E.down_fast, E.theo_turns)) h.L = { pose: 'grip', at: [.18, .96] };
-  else if (R(t, E.sam_eats, E.sam_eats + 1.2)) h.R = { pose: 'pinch', at: [.66 - .14 * sp(t, E.sam_eats + .5, E.sam_eats + 1.2), .46 + .5 * sp(t, E.sam_eats + .5, E.sam_eats + 1.2)] };   // рука тянется в контейнер и несёт пельмень ко рту
+  else if (R(t, E.sam_eats + .7, E.sam_eats + 2.0)) h.R = { pose: 'pinch', at: [.66 - .14 * sp(t, E.sam_eats + 1.2, E.sam_eats + 2.0), .46 + .5 * sp(t, E.sam_eats + 1.2, E.sam_eats + 2.0)] };   // рука тянется в контейнер и несёт пельмень ко рту
   else if (R(t, E.try67, le(59) + 1.4)) h.L = { pose: 'grip', at: [.47, .84], tremble: .6 };
   else if (R(t, E.tie, E.tie + 1.4)) h.L = { pose: 'grip', at: [.52, .86] };
   else if (blindT(t) && R(t, E.taps, E.find_theo)) h.L = { pose: 'grip', at: [.16, .95], tremble: .4 };
