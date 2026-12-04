@@ -10,9 +10,12 @@ export function buildTower(scene, renderer) {
   const rs = s => { seed = s; };
   const INK = 0x1e1519;
   const grad = (() => { const t = new THREE.DataTexture(new Uint8Array([120, 255]), 2, 1, THREE.RedFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
-  const cTex = (w, h, fn, rep) => { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); } return t; };
+  const cTex = (w, h, fn, rep) => { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); } return t; };
   const glow = cTex(64, 64, (c) => { const r = c.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.4, 'rgba(255,255,255,.35)'); r.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = r; c.fillRect(0, 0, 64, 64); });
-  const paper = cTex(256, 256, (g) => { g.fillStyle = '#fff'; g.fillRect(0, 0, 256, 256); rs(5); for (let i = 0; i < 4000; i++) { const v = 215 + rnd() * 40; g.fillStyle = `rgba(${v},${v},${v},.5)`; g.fillRect(rnd() * 256, rnd() * 256, 1 + rnd() * 3, 1 + rnd() * 3); } }, [1, 1]);
+  // крашеная штукатурка по умолчанию: крупные мягкие пятна тона + еле заметная фактура валика, без зернистого шума
+  const paper = cTex(1024, 1024, (g, W2) => { g.fillStyle = '#fff'; g.fillRect(0, 0, W2, W2); rs(5);
+    for (let i = 0; i < 60; i++) { const x = rnd() * W2, y = rnd() * W2, r = 80 + rnd() * 220, gr = g.createRadialGradient(x, y, 0, x, y, r); const v = rnd() > .5 ? '0,0,0' : '255,255,255'; gr.addColorStop(0, `rgba(${v},.035)`); gr.addColorStop(1, `rgba(${v},0)`); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+    for (let i = 0; i < 14000; i++) { g.fillStyle = `rgba(${rnd() > .5 ? '0,0,0' : '255,255,255'},${.015 + rnd() * .025})`; const x = rnd() * W2, y = rnd() * W2; g.fillRect(x, y, 2 + rnd() * 3, 1 + rnd() * 2); } }, [1, 1]);
   const matCache = new Map();
   const M = (c, map, extra) => { const k = c + '|' + (map ? map.uuid : '') + (extra ? JSON.stringify(extra) : ''); if (!matCache.has(k)) matCache.set(k, new THREE.MeshToonMaterial({ color: new THREE.Color(c), gradientMap: grad, map: map || paper, ...(extra || {}) })); return matCache.get(k); };
   const inkLine = new THREE.LineBasicMaterial({ color: INK, fog: true });
@@ -70,15 +73,15 @@ export function buildTower(scene, renderer) {
   // ЭТАЖ: x −18…18, z −12 (стекло, север) … 6. Открытый офис z −12…−3, коридор z −3…−1, ядро z −1…5.
   // =====================================================================================================================
   // ковровая плитка 50×50 см: плитки повёрнуты через одну (ворс ложится по-разному), лёгкий разнобой тона и протоптанная дорожка
-  const carpet = cTex(512, 512, (g, W2) => { rs(11); const n = 4, c = W2 / n;
+  const carpet = cTex(1024, 1024, (g, W2) => { rs(11); const n = 4, c = W2 / n;
     for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) { const v = (rnd() - .5) * 10, rot = (a + b) % 2; g.fillStyle = `rgb(${70 + v},${80 + v},${104 + v})`; g.fillRect(a * c, b * c, c, c);
-      for (let q = 0; q < 700; q++) { const x = a * c + rnd() * c, y = b * c + rnd() * c, l = 2 + rnd() * 4; g.strokeStyle = `rgba(${rnd() > .5 ? '200,210,235' : '20,24,36'},${.06 + rnd() * .08})`; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); rot ? g.lineTo(x + l, y) : g.lineTo(x, y + l); g.stroke(); }
+      for (let q = 0; q < 2600; q++) { const x = a * c + rnd() * c, y = b * c + rnd() * c, l = 2 + rnd() * 4; g.strokeStyle = `rgba(${rnd() > .5 ? '200,210,235' : '20,24,36'},${.06 + rnd() * .08})`; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); rot ? g.lineTo(x + l, y) : g.lineTo(x, y + l); g.stroke(); }
       g.strokeStyle = 'rgba(15,18,28,.35)'; g.lineWidth = 1.5; g.strokeRect(a * c + .5, b * c + .5, c - 1, c - 1); } }, [36, 18]);
   B(36, .1, 18, M('#ffffff', carpet), 0, -.05, -3, 0, false);
   // потолок «Армстронг» 60×60: пористая плита, металлическая решётка T-профиля
-  const ceilT = cTex(512, 512, (g, W2) => { g.fillStyle = '#d9dce1'; g.fillRect(0, 0, W2, W2); rs(12); for (let q = 0; q < 9000; q++) { g.fillStyle = `rgba(${rnd() > .5 ? '90,95,110' : '255,255,255'},${rnd() * .18})`; g.fillRect(rnd() * W2, rnd() * W2, 1 + rnd() * 2, 1 + rnd() * 2); }
+  const ceilT = cTex(1024, 1024, (g, W2) => { g.fillStyle = '#d9dce1'; g.fillRect(0, 0, W2, W2); rs(12); for (let q = 0; q < 36000; q++) { g.fillStyle = `rgba(${rnd() > .5 ? '90,95,110' : '255,255,255'},${rnd() * .18})`; g.fillRect(rnd() * W2, rnd() * W2, 1 + rnd() * 2, 1 + rnd() * 2); }
     for (let q = 0; q < 160; q++) { g.strokeStyle = 'rgba(80,85,100,.18)'; g.lineWidth = 1; const x = rnd() * W2, y = rnd() * W2; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (rnd() - .5) * 14, y + (rnd() - .5) * 14); g.stroke(); }
-    g.fillStyle = '#eef0f3'; g.fillRect(0, 0, W2, 6); g.fillRect(0, 0, 6, W2); g.fillStyle = 'rgba(60,66,80,.35)'; g.fillRect(0, 6, W2, 2); g.fillRect(6, 0, 2, W2); }, [60, 30]);
+    g.fillStyle = '#eef0f3'; g.fillRect(0, 0, W2, 12); g.fillRect(0, 0, 12, W2); g.fillStyle = 'rgba(60,66,80,.35)'; g.fillRect(0, 12, W2, 3); g.fillRect(12, 0, 3, W2); }, [60, 30]);
   B(36, .1, 18, M('#ffffff', ceilT), 0, H + .05, -3, 0, false);
   const WALL = '#cfd3da', WALL2 = '#aab2c2', DOORC = '#6f7d96', STEEL = '#aeb6c2';
   const wallX = (x0, x1, z, h = H, y0 = 0, c = WALL) => { B(Math.abs(x1 - x0), h, .16, c, (x0 + x1) / 2, y0 + h / 2, z); if (y0 === 0 && h > 2) B(Math.abs(x1 - x0), .1, .2, '#3a3f4a', (x0 + x1) / 2, .05, z, 0, false); if (y0 === 0 && h > 2) OB('wall', x0, z - .1, x1, z + .1); };
@@ -250,7 +253,11 @@ export function buildTower(scene, renderer) {
   // Западный марш (x SX…+1.15) идёт вниз от площадки к югу, восточный (x +2.25…+3.35) — обратно к северу; между ними колодец 1.1 м — видно вниз на много этажей.
   // =====================================================================================================================
   const CON = '#8c8f96', CON2 = '#6f737b', LV = 4, RISE = FH / 22, RUN = .28;
-  const stairT = cTex(128, 128, (g) => { g.fillStyle = '#8c8f96'; g.fillRect(0, 0, 128, 128); rs(71); for (let i = 0; i < 500; i++) { g.fillStyle = `rgba(0,0,0,${rnd() * .08})`; g.fillRect(rnd() * 128, rnd() * 128, 2 + rnd() * 5, 2 + rnd() * 3); } }, [2, 6]);
+  const stairT = cTex(1024, 1024, (g, W2) => { g.fillStyle = '#8c8f96'; g.fillRect(0, 0, W2, W2); rs(71);
+    for (let i = 0; i < 90; i++) { const x = rnd() * W2, y = rnd() * W2, r = 40 + rnd() * 160, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${rnd() > .6 ? '255,255,255' : '30,30,34'},.07)`); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+    for (let i = 0; i < 25; i++) { const x = rnd() * W2, y0 = rnd() * W2 * .5, l = 120 + rnd() * 400; const gr = g.createLinearGradient(0, y0, 0, y0 + l); gr.addColorStop(0, 'rgba(40,38,36,.16)'); gr.addColorStop(1, 'rgba(40,38,36,0)'); g.fillStyle = gr; g.fillRect(x, y0, 3 + rnd() * 6, l); }
+    for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(${rnd() > .5 ? '0,0,0' : '255,255,255'},${rnd() * .07})`; g.fillRect(rnd() * W2, rnd() * W2, 1 + rnd() * 3, 1 + rnd() * 2); }
+    for (let i = 0; i < 140; i++) { g.fillStyle = 'rgba(20,20,24,.35)'; g.beginPath(); g.arc(rnd() * W2, rnd() * W2, 1 + rnd() * 3, 0, 7); g.fill(); } }, [2, 6]);
   const conM = M('#ffffff', stairT);
   const yTop = 1.5 * FH, yBot = -(LV - 1) * FH - 1.9 * FH, sh = yTop - yBot;
   B(.2, sh, 6.2, conM, SX - .1, (yTop + yBot) / 2, 2.9, 0, false); B(.2, sh, 6.2, conM, SX + 3.5, (yTop + yBot) / 2, 2.9, 0, false); B(3.8, sh, .2, conM, SX + 1.7, (yTop + yBot) / 2, 5.9, 0, false);
