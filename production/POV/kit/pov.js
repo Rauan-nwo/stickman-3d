@@ -159,8 +159,9 @@ export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines 
     HUD.tex.needsUpdate = true;
   }
   function render(t) {
-    const { p, l, speed } = camRaw(t), walk = Math.min(1, speed / 1.2);
+    let { p, l, speed } = camRaw(t); const walk = Math.min(1, speed / 1.2);
     const bob = .018 * walk * Math.sin(t * 9.5) + .005 * nz(t, .3, 1), sway = .008 * walk * Math.sin(t * 4.75) + .004 * nz(t, .23, 4), wz = EY.woozy * .05;
+    { const hx = l.x - p.x, hz = l.z - p.z, hd = Math.hypot(hx, hz) || 1e-3, mx = Math.tan(50 * Math.PI / 180) * hd; if (l.y - p.y < -mx) l = { x: l.x, y: p.y - mx, z: l.z }; else if (l.y - p.y > mx) l = { x: l.x, y: p.y + mx, z: l.z }; }   // взгляд героя не круче 50° вверх/вниз — иначе «непонятно куда смотрит»
     cam.position.set(p.x + sway, p.y + bob, p.z); cam.lookAt(l.x + wz * nz(t, .2, 2), l.y + bob * .3 + wz * nz(t, .17, 5), l.z); cam.rotateZ(wz * .6 * nz(t, .13, 9));
     const up = phPose === 'up', tor = phPose === 'torch';
     PH.m.visible = phPose !== 'hidden'; PH.m.position.set(up ? .03 : .17, (up ? -.13 : -.24) + .004 * nz(t, .5, 7) + EY.cold * .003 * nz(t, 7, 1), -.42); PH.m.rotation.set(up ? -.15 : 0, 0, up ? .02 : -.12);

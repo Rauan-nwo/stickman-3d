@@ -135,7 +135,7 @@ const BOX = (c, S2, h) => { c.save(); c.translate(h[0], h[1]); c.lineWidth = 7; 
   for (let q = 0; q < 6; q++) { const x = -75 + (q % 3) * 75, y = -40 + Math.floor(q / 3) * 38; c.fillStyle = '#f6e7c4'; c.beginPath(); c.ellipse(x, y, 30, 18, 0, 0, 7); c.fill(); c.lineWidth = 4; c.stroke(); c.beginPath(); c.moveTo(x - 20, y - 6); c.quadraticCurveTo(x, y - 20, x + 20, y - 6); c.stroke(); }
   c.lineWidth = 7; c.fillStyle = 'rgba(143,195,255,.85)'; c.beginPath(); c.roundRect(-130, -98, 150, 26, 10); c.fill(); c.stroke(); c.restore(); };
 THEO.arms([[E.card_pocket, E.card_pocket + 1.6, { R: [230, -560] }], [E.pickup, E.theo_stare + 2, { R: [200, -760], prop: HANDSET }], [ls(35), le(35), { R: [240, -640] }], [ls(37), le(37), { R: [220, -560] }],
-  [E.theo_turns, le(54), { R: [180, -520], prop: BOX }], [ls(51), le(51), { L: [-220, -640], R: [220, -640] }], [E.f67 + .5, E.theo_cough, { R: [150, -380] }], [E.descend + .4, ls(41) - .2, { R: [70, -720] }]]);   // Тео прикрывает рот рукой на спуске
+  [E.theo_turns, E.sam_eats + 1.6, { R: [180, -520], prop: BOX }], [ls(51), le(51), { L: [-220, -640], R: [220, -640] }], [E.f67 + .5, E.theo_cough, { R: [150, -380] }], [E.descend + .4, ls(41) - .2, { R: [70, -720] }]]);   // Тео прикрывает рот рукой на спуске
 THEOV.arms([[E.container, E.eat + 1.4, { R: [170, -430], prop: BOX }]]);
 DANA.arms([[E.dana_button, le(10), { R: [240, -560] }], [ls(33), le(33), { L: [-160, -520], R: [160, -520] }]]);
 MIA.arms([[E.mia_tape + 1.4, E.mia_tape + 3.8, { L: [-150, -760], R: [150, -760] }], [ls(99), le(99) + .6, { L: [-160, -860], R: [160, -860] }], [E.mia_shows, E.mia_shows + 3.6, { R: [230, -640] }]]);
@@ -179,10 +179,11 @@ k(E.f70_cross + .9, [3.6, EYE, -1.9], [-10, 1.5, -2.2]); along(E.f70_cross + 1.0
 k(E.stairB, [SX + 2.8, EYE, 1.0], [SX + 2.8, 1.3, -.1]); k(E.doorB_pull + 1.4, [SX + 2.8, EYE, 1.0], [SX + 1.6, 1.5, .5]); k(le(51), [SX + 2.8, EYE, 1.0], [SX + 1.6, 1.5, .5]); k(E.down_fast + .6, [SX + 2.8, EYE, 1.0], [SX + .6, .8, 2.6]);
 along(E.down_fast + .8, E.theo_turns + .6, [[SX + 2.8, 1.0, 0], [SX + .6, .7, 0], ...B1.slice(2, 4)]);
 const CT = [SX + .6, -FH / 2 + .55 + EYE, 3.3];
-k(E.theo_turns + 1.2, CT, [SX + 2.8, -FH / 2 - .2 + 1.4, 4.7]); k(le(54), CT, [SX + 2.8, -FH / 2 - .2 + 1.4, 4.7]); k(E.sam_eats + .4, CT, [SX + .9, -FH / 2 + .9, 2.6]); k(ls(55), CT, [SX + 2.8, -FH / 2 - .2 + 1.4, 4.7]); k(E.dana_text + .3, CT, [SX + .7, -FH / 2 + 1.0, 2.6]); k(E.dana_text_end, CT, [SX + .7, -FH / 2 + 1.0, 2.6]);
+k(E.theo_turns + 1.2, CT, [SX + 2.8, -FH / 2 - .2 + 1.4, 4.7]); k(le(54), CT, [SX + 2.8, -FH / 2 - .2 + 1.4, 4.7]); k(le(54) + .1, CT, [SX + 2.8, -FH / 2 - .2 + 1.4, 4.7]);   // Сэм подходит к отцу по площадке и берёт пельмень из контейнера
+const NEAR = [SX + 2.0, -FH / 2 - .05 + EYE, 4.0]; k(E.sam_eats - .2, NEAR, [SX + 2.8, -FH / 2 + .95, 4.7]); k(E.sam_eats + 1.3, NEAR, [SX + 2.8, -FH / 2 + .95, 4.7]); k(ls(55) + .6, NEAR, [SX + 2.8, -FH / 2 - .05 + 1.35, 4.7]); k(E.dana_text + .3, CT, [SX + .7, -FH / 2 + 1.0, 2.6]); k(E.dana_text_end, CT, [SX + .7, -FH / 2 + 1.0, 2.6]);
 const C67 = [SX + 2.8, Lk(3) + EYE, 1.1];
 k(E.f67, C67, [SX + 1.9, Lk(3) + 1.3, .45]);
-k(E.glass + .4, C67, [SX + 1.7, Lk(3) - 6, 3.0]); k(E.heat + 1.6, C67, [SX + 1.7, Lk(3) - 8, 3.2]); k(ls(58) + .4, C67, [SX + 1.9, Lk(3) + 1.3, .45]); k(E.door_slam + .4, C67, [SX + 1.7, Lk(3) - 5, 3.6]); k(E.smoke_rises + 1.8, C67, [SX + 1.7, Lk(3) - 3, 3.4]);
+k(E.glass + .4, C67, [SX + 1.7, Lk(3) - 1.5, 3.0]); k(E.heat + 1.6, C67, [SX + 1.7, Lk(3) - 2, 3.2]); k(ls(58) + .4, C67, [SX + 1.9, Lk(3) + 1.3, .45]); k(E.door_slam + .4, C67, [SX + 1.7, Lk(3) - 1.5, 3.6]); k(E.smoke_rises + 1.8, C67, [SX + 1.7, Lk(3) - 1, 3.4]);
 k(E.try67 + .5, C67, [SX + 2.8, Lk(3) + 1.2, -.2]); k(E.theo_cough + .5, C67, [SX + 1.9, Lk(3) + .9, .45]); k(ls(60), C67, [SX + 1.9, Lk(3) + .9, .45]);
 // выбор 2: вверх (чистый воздух) / вниз (девочка)
 k(E.choice2 + .4, C67, [SX + .6, Lk(3) + 2.6, 4.0]); k(E.choice2 + 2.0, C67, [SX + 2.8, Lk(3) - 1.4, 4.2]); k(E.choice2 + 3.6, C67, [SX + .6, Lk(3) + 2.6, 4.0]); k(E.choice2 + 5.2, C67, [SX + 2.8, Lk(3) - 1.4, 4.2]); k(E.choice2_end + .6 - .001, C67, [SX + 1.9, Lk(3) + .9, .45]);
@@ -191,8 +192,8 @@ k(E.choice2_end + .6, [SX + 2.8, EYE, 1.0], [SX + 1.9, .9, .45]); k(E.tie + 1.0,
 along(E.taps + .4, E.taps_stop, [[SX + 2.6, .9, 0], ...B1.slice(1, 6)], { drop: .9 });
 k(ls(64), [SX + .6, -FH / 2 + .1 + EYE, 5.0], [SX + 2.8, -FH / 2 - 1, 4.2]); k(E.nothing + 1.4, [SX + .6, -FH / 2 + .1 + EYE, 5.0], [SX + 2.8, -FH, 2.6]);
 along(E.tap_near, E.find_theo - .001, [[SX + .6, 5.14, -FH / 2], [SX + 2.8, 5.14, -FH / 2], [SX + 2.8, 4.48, -FH / 2], [SX + 2.7, 1.3, -FH + .25]], { drop: 1.2 });
-const C66 = [SX + 2.7, Lk(1) + 1.25, 1.3];                                       // присел рядом с отцом
-k(E.find_theo, C66, [SX + 1.7, Lk(1) + .7, .45]); k(ls(70), C66, [SX + 1.7, Lk(1) + .75, .45]); k(E.card_give + .5, C66, [SX + 2.0, Lk(1) + .4, .9]); k(ls(69), C66, [SX + 1.7, Lk(1) + .75, .45]); k(le(73), C66, [SX + 1.7, Lk(1) + .75, .45]);
+const C66 = [SX + 2.6, Lk(1) + 1.1, .55];                                       // присел рядом с отцом
+k(E.find_theo, C66, [SX + 1.7, Lk(1) + .7, .45]); k(ls(70), C66, [SX + 1.7, Lk(1) + .75, .45]); k(E.card_give + .5, C66, [SX + 1.8, Lk(1) + .65, .45]); k(ls(69), C66, [SX + 1.7, Lk(1) + .75, .45]); k(le(73), C66, [SX + 1.7, Lk(1) + .75, .45]);
 // выбор 3: отец / вниз в дым
 k(E.choice3 + .6, C66, [SX + 1.7, Lk(1) + .75, .45]); k(E.choice3 + 2.2, C66, [SX + .6, Lk(1) - 1.6, 2.6]); k(E.choice3 + 3.8, C66, [SX + 1.7, Lk(1) + .75, .45]); k(E.choice3 + 5.2, C66, [SX + .6, Lk(1) - 1.6, 2.6]);
 k(E.stand_up + .7, [SX + 2.6, Lk(1) + EYE, 1.2], [SX + 1.7, Lk(1) + .8, .45]); k(le(74), [SX + 2.6, Lk(1) + EYE, 1.2], [SX + 1.7, Lk(1) + .8, .45]);
@@ -289,16 +290,16 @@ function setAt(t) {
     S.setSmoke(kk, yy, t >= E.silence - 1 ? [[12.15, 2.08, -8.3, .2, 0], [12.15, 2.08, -7.7, .2, 0], ...src65] : src65); }
   else S.setSmoke(0);
   const inB = z === 'sB', blind = blindT(t), afterStrike = t >= E.door_slam;
-  S.setStairSmoke(z === 'sA' ? (t >= E.f72 ? .3 : t >= E.look_down_well ? .5 : 0) : inB ? (blind ? 1 : afterStrike ? sp(t, E.door_slam, E.choice2) : 0) : z === 's60' ? .25 : 0,
+  S.setStairSmoke(z === 'sA' ? (t >= E.f72 ? .3 : t >= E.look_down_well ? .5 : 0) : inB ? (blind ? 0 : afterStrike ? sp(t, E.door_slam, E.choice2) : 0) : z === 's60' ? .25 : 0,
     z === 'sA' ? (t < E.descend ? -14 : -2.5) : blind ? lerpKeys(t, [[E.tie, -2], [E.deep_smoke, 1.5]]) : Lk(3) - 4 + 3.4 * sp(t, E.door_slam, E.choice2));
   S.setWellGlow(z === 'sA' && t < E.descend ? .8 : inB && t >= E.glass && !blind ? .6 + .4 * Math.sin(t * 7) * .2 : inB && blind ? .3 : 0);
-  S.setStairLight(blind ? .45 : z === 's60' ? .8 : 1); S.setBurnt(z === 's60' && t >= E.see60 ? 1 : null); S.setStairWater(z === 's60' ? 1 : 0, 1);
+  S.setStairLight(blind ? .7 : z === 's60' ? .8 : 1); S.setBurnt(z === 's60' && t >= E.see60 ? 1 : null); S.setStairWater(z === 's60' ? 1 : 0, 1);
   S.doors.stair.forEach((d, i) => { d.piv.visible = !(z === 's60' && t >= E.see60 && i === 1); d.set(0); });
   if (z === 'sA' && t < E.lock_click) S.doors.stair[0].set(.9 * (1 - sp(t, E.lock_click - .5, E.lock_click)));
   if (inB && t < E.down_fast) S.doors.stair[0].set(.9 * (1 - sp(t, E.doorB_pull, E.doorB_pull + 1.2)));
   if (inB && t >= E.go_down) S.doors.stair[2].set(sp(t, E.door65 - .8, E.door65 - .1));
   tie.visible = z === 's60' && t < E.see60; tie.position.set(SX + 2.3, Lk(0) + .02, .9);
-  if (inB && blind) S.setFog('#3a3632', lerpKeys(t, [[E.tie, .1], [E.deep_smoke, .5], [E.find_theo, .42], [E.go_down, .5], [E.door65 - .4, .3]]));
+  if (inB && blind) S.setFog('#6a625a', lerpKeys(t, [[E.tie, .08], [E.deep_smoke, .32], [E.find_theo, .26], [E.go_down, .3], [E.door65 - .4, .18]]));   // мягкий серо-бурый дым, без чёрных плоскостей
   else if (inB) S.setFog('#22201f', .02 + .1 * sp(t, E.door_slam, E.choice2)); else if (z === 'sA') S.setFog('#1a1a1c', t >= E.f72 ? .05 : .02);
   else if (z === 's60') S.setFog('#151312', .05); else if (z === 'st') S.setFog('#0a0e1a', .012); else if (z === 70) S.setFog('#0e0f14', .035);
   else if (z === 65) S.setFog('#2a2826', lerpKeys(t, [[E.door65, .012], [E.climax, .03], [E.silence, .05]])); else S.setFog('#0c1020', .012);
@@ -315,8 +316,8 @@ function setAt(t) {
 }
 function eyesAt(t) {
   const z = zone(t), blind = blindT(t);
-  const sm = blind ? lerpKeys(t, [[E.tie, .2], [E.taps, .45], [E.deep_smoke, .85], [E.find_theo, .7], [E.go_down, .8], [E.door65 - .3, .5]]) : z === 'sB' && t >= E.smoke_rises ? .12 * sp(t, E.smoke_rises, E.choice2) : 0;
-  F.eyes({ smoke: sm, scarf: blind ? sp(t, E.tie + .6, E.tie + 1.4) * (1 - sp(t, E.door65 - .4, E.door65 + .4)) : 0, scarfColor: '#8c2f39', woozy: blind ? .35 * sp(t, E.deep_smoke, E.taps_stop) * (1 - sp(t, E.find_theo, E.find_theo + 2)) : 0,
+  const sm = blind ? lerpKeys(t, [[E.tie, .2], [E.taps, .4], [E.deep_smoke, .6], [E.find_theo, .5], [E.go_down, .55], [E.door65 - .3, .35]]) : z === 'sB' && t >= E.smoke_rises ? .12 * sp(t, E.smoke_rises, E.choice2) : 0;
+  F.eyes({ smoke: sm, scarf: blind ? sp(t, E.tie + .6, E.tie + 1.4) * (1 - sp(t, E.tie + 3.2, E.tie + 4.2)) : 0, scarfColor: '#8c2f39', woozy: blind ? .35 * sp(t, E.deep_smoke, E.taps_stop) * (1 - sp(t, E.find_theo, E.find_theo + 2)) : 0,
     blink: t >= E.silence && t < E.knock ? .1 + .08 * Math.sin((t - E.silence) * 1.2) : 0, frost: 0, breath: z === 'st' ? .6 : 0, cold: z === 'st' ? .4 : 0, exert: z === 'sA' || (z === 'sB' && t > E.choice2) ? .8 : 0 });
   F.torch(z === 70 ? 6 : z === 65 && t >= E.window - .2 && t < E.call_theo ? 5 : 0);
   for (const A of ALL) A.glow(z === 70 ? .22 : blind ? .2 : z === 'sA' || z === 'sB' || z === 's60' ? .42 : z === 'st' ? .4 : z === 65 ? .5 : .62);
@@ -338,6 +339,9 @@ function hudAt(t) {
   ch(E.choice3, E.choice3_end, 'A — Stay with him. Both or nobody.', 'B — Go. The kid is alone.', 'b');
   if (t >= E.end_q) { o.endQ = { q: 'WOULD YOU HAVE STAYED ON 80?', foot: 'Comment STAY or GO', next: 'NEXT: Seat 23A. Both engines just died.' }; o.noSubs = true; delete o.corner; }
   if (t >= E.phone_dies + 1.6 && t < E.silence + 6) o.black = .35;
+  // переход на 67-й: затемнение, титр «позже», выход из чёрного
+  if (t >= E.f67 - 2.6 && t < E.f67 + .7) { const kin = Math.min(1, (t - (E.f67 - 2.6)) / .6), kout = Math.min(1, (E.f67 + .7 - t) / .7); o.black = Math.max(o.black || 0, Math.min(kin, kout));
+    if (t >= E.f67 - 2.0 && t < E.f67 - .3) o.title = { text: 'TWO MINUTES LATER', sub: 'STAIR B · FLOOR 67', k: Math.min(1, (t - E.f67 + 2.0) / .3, (E.f67 - .3 - t) / .3) }; }
   F.hud(t, o);
 }
 // ---------- руки героя-зрителя ----------
@@ -349,7 +353,7 @@ function handsAt(t) {
   else if (R(t, E.catch, E.catch + 1.6)) h.L = { pose: 'grip', at: [.45, .82] };
   else if (R(t, E.descend, E.silence_steps)) { h.L = { pose: 'grip', at: [.18, .96] }; }   // левая на перилах; рот Сэм прикрывает вне кадра — видно по Тео
   else if (R(t, E.down_fast, E.theo_turns)) h.L = { pose: 'grip', at: [.18, .96] };
-  else if (R(t, E.sam_eats - .2, E.sam_eats + 1.4)) h.L = { pose: 'pinch', at: [.47, .78] };
+  else if (R(t, E.sam_eats, E.sam_eats + 1.2)) h.R = { pose: 'pinch', at: [.66 - .14 * sp(t, E.sam_eats + .5, E.sam_eats + 1.2), .46 + .5 * sp(t, E.sam_eats + .5, E.sam_eats + 1.2)] };   // рука тянется в контейнер и несёт пельмень ко рту
   else if (R(t, E.try67, le(59) + 1.4)) h.L = { pose: 'grip', at: [.47, .84], tremble: .6 };
   else if (R(t, E.tie, E.tie + 1.4)) h.L = { pose: 'grip', at: [.52, .86] };
   else if (blindT(t) && R(t, E.taps, E.find_theo)) h.L = { pose: 'grip', at: [.16, .95], tremble: .4 };

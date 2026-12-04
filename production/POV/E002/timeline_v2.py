@@ -26,7 +26,7 @@ S = [
  # --- 70-й и лестница B
  P(.6, 'f70'), P(3.0, 'f70_walk'), P(1.0, 'theo_doors'), l(49, .2), l(50, .3), P(5.0, 'f70_cross'), P(.4, 'stairB'), P(2.0, 'doorB_pull'), l(51, .2), P(.2, 'rule4'), P(4.0, 'down_fast'),
  P(1.4, 'theo_turns'), l(52, 0), l(53, .3), l(54, .4), P(1.6, 'sam_eats'), l(55, .6), l(56, .5), l(57, .4), P(2.0, 'quiet'), P(1.0, 'dana_text'), P(2.4, 'dana_text_end'),
- P(.4, 'f67'), P(1.2, 'glass'), P(2.4, 'heat'), l(58, .3), P(1.4, 'door_slam'), P(2.4, 'smoke_rises'), l(59, .2), P(1.4, 'try67'), P(1.0, 'theo_cough'), P(2.2, 'cough_end'), l(60, .3),
+ P(2.8, 'f67'), P(1.2, 'glass'), P(2.4, 'heat'), l(58, .3), P(1.4, 'door_slam'), P(2.4, 'smoke_rises'), l(59, .2), P(1.4, 'try67'), P(1.0, 'theo_cough'), P(2.2, 'cough_end'), l(60, .3),
  # --- выбор 2 на ходу
  P(6.0, 'choice2'), P(.3, 'choice2_end'), l(61, 0), P(.6, 'blind'),
  # --- вслепую, на стук
