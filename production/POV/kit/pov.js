@@ -10,6 +10,7 @@
 //   F.torch(k) — фонарик телефона;  F.render(t) — кадр;  F.camAt(t) -> { x, y, z } для qa.js
 // Правила формата — wiki/channel/pov-channel.md: выходов из глаз героя нет; голова поворачивается по причине; покачивание шага мало.
 import * as THREE from 'three';
+import { drawHands, handsAt } from './hands.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -36,9 +37,9 @@ export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines 
   // ---- холсты у камеры: телефон (правая рука), предмет (левая), HUD
   const mkPlane = (cw, ch, w, h, order) => { const c = document.createElement('canvas'); c.width = cw; c.height = ch; const g = c.getContext('2d'), tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthTest: false, toneMapped: false })); m.renderOrder = order; cam.add(m); return { c, g, tex, m }; };
-  const PH = mkPlane(600, 1000, .21, .35, 10), LF = mkPlane(500, 700, .2, .28, 11), RF = mkPlane(4, 4, .2, .28, 11); RF.m.material.map = LF.tex; RF.m.material.side = THREE.DoubleSide;   // правая рука — та же картинка, отражённая   // рука поверх телефона всегда: одинаковый порядок на одной глубине = мерцание (ошибка 2026-12-04)
-  const fh = 2 * Math.tan(THREE.MathUtils.degToRad(fov / 2)) * .5, HUD = mkPlane(W, H, fh * W / H, fh, 30); HUD.m.position.z = -.5;
-  let phPose = 'hidden', phKey = '', lfOn = false, rfOn = false;
+  const PH = mkPlane(600, 1000, .21, .35, 10), LF = mkPlane(4, 4, .2, .28, 11);   // рука поверх телефона всегда: одинаковый порядок на одной глубине = мерцание (ошибка 2026-12-04)
+  const fh = 2 * Math.tan(THREE.MathUtils.degToRad(fov / 2)) * .5, HUD = mkPlane(W, H, fh * W / H, fh, 30), HN = mkPlane(W, H, fh * W / H, fh, 11); HUD.m.position.z = -.5; HN.m.position.z = -.5; HN.m.visible = false;
+  let phPose = 'hidden', phKey = '';
   const ink = '#231a20';
   const tube = (g, pts, w, col) => { const path = () => { g.beginPath(); g.moveTo(...pts[0]); g.quadraticCurveTo(...pts[1], ...pts[2]); }; g.lineCap = 'round'; path(); g.lineWidth = w + 12; g.strokeStyle = ink; g.stroke(); path(); g.lineWidth = w; g.strokeStyle = sleeve; g.stroke(); };
   const blob = (g, x, y, rx, ry, rot = 0, col = skin) => { g.beginPath(); g.ellipse(x, y, rx, ry, rot, 0, 7); g.fillStyle = col; g.fill(); g.lineWidth = 6; g.strokeStyle = ink; g.stroke(); };
@@ -80,13 +81,14 @@ export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines 
       g.lineCap = 'round'; for (const [w, c] of [[86, ink], [64, hc]]) { g.beginPath(); g.moveTo(70, 800); g.quadraticCurveTo(84, 690, 156, 590); g.lineWidth = w; g.strokeStyle = c; g.stroke(); }   // большой палец на экране
       PH.tex.needsUpdate = true; },
   };
-  let lfPos = [-.19, -.23, 1];
-  const left = { show(key, fn) { lfOn = true; if (LF.key === key) return; LF.key = key; LF.g.clearRect(0, 0, 500, 700); fn(LF.g, { tube, blob, skin, ink }); LF.tex.needsUpdate = true; }, hide() { lfOn = false; rfOn = false; },
-    at(x, y, s = 1) { lfPos = [x, y, s]; },
-    // рука героя тянется к предмету в центре кадра: x, y — где кисть (доли кадра от центра), glove — варежка, finger — вытянутый палец
-    // pose: 'open' | 'point' | 'grip'; both: true — вторая (правая) рука рядом, зеркально (когда телефон убран)
-    reach(x = -.02, y = -.06, { glove = false, finger = false, s = 1.5, pose = finger ? 'point' : 'open', both = false } = {}) { this.at(x, y - .14 * s, s); rfOn = both; this.show('reach' + glove + pose, (g) => { const c = glove ? '#5a6f8a' : skin;
-      drawSleeve(g, 330, 760, 258, 292, 150); drawHand(g, 250, 204, .78, { pose, col: c, rot: -.1, wrist: false }); }); } };
+  // ---- руки героя-зрителя (kit/hands.js): полноэкранный холст поверх сцены. Два способа задать:
+  //   F.handKeys([[t, { L: { pose, at: [x, y], rot, s, tremble } | null, R: … }], …])   — по времени, позы и места перетекают сами;
+  //   F.hands({ L: …, R: … })                                                          — прямо на этот кадр.
+  // at — запястье в долях кадра (0…1, y вниз). Пока телефон в руке, правая рука не рисуется (она держит телефон).
+  let handKeys = null, handNow = {}, handDrawn = false;
+  const left = { hide() { handNow = {}; },
+    // старый вызов (E001, E002 v1): кисть у центра кадра; x, y — смещение от центра
+    reach(x = -.02, y = -.06, { glove = false, finger = false, pose = finger ? 'point' : 'open', both = false } = {}) { const p = [.5 + x * 1.1 - (both ? .0 : .06), .9 - y * 1.5]; handNow = both ? { L: { pose, at: [p[0] - .05, p[1]] }, R: { pose, at: [1 - p[0] + .05, p[1]] } } : { L: { pose, at: p } }; handNow.glove = glove; } };
   // ---- пост: виньетка, зерно, холодный тон, веки, «плывёт», иней по краям
   const fin = new ShaderPass({ uniforms: { tDiffuse: { value: null }, uT: { value: 0 }, uCold: { value: 0 }, uBlink: { value: 0 }, uWoozy: { value: 0 }, uFrost: { value: 0 } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
@@ -132,13 +134,14 @@ export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines 
     cam.position.set(p.x + sway, p.y + bob, p.z); cam.lookAt(l.x + wz * nz(t, .2, 2), l.y + bob * .3 + wz * nz(t, .17, 5), l.z); cam.rotateZ(wz * .6 * nz(t, .13, 9));
     const up = phPose === 'up', tor = phPose === 'torch';
     PH.m.visible = phPose !== 'hidden'; PH.m.position.set(up ? .03 : .17, (up ? -.13 : -.24) + .004 * nz(t, .5, 7) + EY.cold * .003 * nz(t, 7, 1), -.42); PH.m.rotation.set(up ? -.15 : 0, 0, up ? .02 : -.12);
-    LF.m.visible = lfOn; const lfx = PH.m.visible ? Math.min(lfPos[0], PH.m.position.x - .1 - .07 * lfPos[2]) : lfPos[0];   // левая рука не закрывает экран телефона — сдвигается левее
-    LF.m.position.set(lfx, lfPos[1] + .004 * nz(t, .45, 3), -.42);
-    RF.m.visible = lfOn && rfOn && !PH.m.visible; RF.m.position.set(lfx + .17 * lfPos[2], lfPos[1] + .004 * nz(t, .5, 9), -.42); RF.m.scale.set(-lfPos[2], lfPos[2], lfPos[2]); LF.m.scale.setScalar(lfPos[2]);
+    LF.m.visible = false;
+    { const st0 = handKeys ? handsAt(handKeys, t) : handNow, st = { ...st0 }; if (PH.m.visible) delete st.R; const any = !!(st.L || st.R); HN.m.visible = any;
+      if (any) { const q = camRaw(Math.max(0, t - .12)), yaw = v => Math.atan2(v.l.x - v.p.x, v.l.z - v.p.z), now = { p, l }; let dy = yaw(now) - yaw(q); if (dy > Math.PI) dy -= 2 * Math.PI; if (dy < -Math.PI) dy += 2 * Math.PI;
+        const dp = (l.y - p.y) - (q.l.y - q.p.y); drawHands(HN.g, W, H, st, { skin: handNow.glove ? '#5a6f8a' : skin, sleeve, ink, t, breath: EY.exert || 0, sway: [Math.max(-.035, Math.min(.035, dy * .22)), Math.max(-.02, Math.min(.02, dp * .02))] }); HN.tex.needsUpdate = true; } }
     fin.uniforms.uT.value = t * fps; fin.uniforms.uCold.value = EY.cold; fin.uniforms.uBlink.value = EY.blink; fin.uniforms.uWoozy.value = EY.woozy; fin.uniforms.uFrost.value = EY.frost;
     comp.render();
   }
   return { W, H, fps, dur, cuts, renderer, scene, cam, phone, left, hud, render,
     camKeys(k) { KEYS = k; }, camAt(t) { const { p, l } = camRaw(t); return { x: p.x, y: p.y, z: p.z, lx: l.x, lz: l.z }; },   // lx, lz — куда смотрит (для qa: кто в кадре)
-    eyes(o) { EY = { ...EY, ...o }; }, torch(k) { torch.intensity = k; }, ease };
+    eyes(o) { EY = { ...EY, ...o }; }, handKeys(k) { handKeys = k; }, hands(st) { handNow = st || {}; }, torch(k) { torch.intensity = k; }, ease };
 }
