@@ -23,8 +23,8 @@ const R = (t, a, b) => t >= a && t < b;
 
 // ---------- реквизит фильма ----------
 const tie = new THREE.Mesh(new THREE.BoxGeometry(.5, .02, .08), new THREE.MeshToonMaterial({ color: 0x8c2f39 })); tie.rotation.y = .7; scene.add(tie); tie.visible = false;
-const bumper = new THREE.Mesh(new THREE.BoxGeometry(.01, .01, .01), new THREE.MeshToonMaterial({ color: 0x9aa3b2 })); bumper.visible = false;   // сиденье теперь — подножка скорой в декорации bumper.position.set(STX + 10.4, .22, -6.3); bumper.rotation.y = .5; scene.add(bumper);
-const answer = new THREE.Sprite(new THREE.SpriteMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, fog: false })); answer.position.set(39, -59, -81); answer.scale.setScalar(16); { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, '#fff'); gr.addColorStop(.25, 'rgba(255,240,200,.9)'); gr.addColorStop(1, 'rgba(255,220,160,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); answer.material.map = new THREE.CanvasTexture(c); }   // ответный фонарь пожарных на крыше соседнего дома, по линии взгляда scene.add(answer);
+const bumper = new THREE.Mesh(new THREE.BoxGeometry(.01, .01, .01), new THREE.MeshToonMaterial({ color: 0x9aa3b2 })); bumper.visible = false;   /* сиденье теперь — подножка скорой */ bumper.position.set(STX + 10.4, .22, -6.3); bumper.rotation.y = .5; scene.add(bumper);
+const answer = new THREE.Sprite(new THREE.SpriteMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, fog: false })); answer.position.set(39, -59, -81); answer.scale.setScalar(16); { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, '#fff'); gr.addColorStop(.25, 'rgba(255,240,200,.9)'); gr.addColorStop(1, 'rgba(255,220,160,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); answer.material.map = new THREE.CanvasTexture(c); } scene.add(answer);   // ответный фонарь пожарных на крыше соседнего дома, по линии взгляда
 
 // ---------- герои ----------
 const THEO = new PovActor(scene, theoPreset(), { name: 'THEO', seed: 3 }), THEOV = new PovActor(scene, theoVest(), { name: 'THEO', seed: 3 }), DANA = new PovActor(scene, danaPreset(), { name: 'DANA', seed: 5 }),
@@ -97,11 +97,11 @@ MIA.track([
   { t0: E.rescued, t1: E.f60, stand: [14.0, -11.0], look: [12, -8] },
   { t0: E.f60, t1: E.street, hidden: true, cut: true },
   { t0: E.street, t1: E.street + .6, stand: [STX + 1.2, 4.8], look: [STX + 4, 1.0], cut: true },
-  { t0: E.street + .6, t1: E.mia_runs, walk: [[STX + 1.2, 4.8], [STX + 3.6, 1.4]], run: true },
-  { t0: E.mia_runs, t1: E.mia_shows, stand: [STX + 3.6, 1.4], look: [STX + 4.4, .8] },
-  { t0: E.mia_shows, t1: DUR, stand: [STX + 3.6, 1.4], look: 'camera' },
+  { t0: E.street + .6, t1: E.mia_runs, walk: [[STX + 1.2, 4.8], [STX + 3.98, .56]], run: true },
+  { t0: E.mia_runs, t1: E.mia_shows, stand: [STX + 3.98, .56], look: [STX + 4.4, .8] },   // обнимает маму за шею
+  { t0: E.mia_shows, t1: DUR, stand: [STX + 3.98, .56], look: 'camera' },
 ]);
-ROSA.track([HID(0, E.street), { t0: E.street, t1: E.street + 2.4, walk: [[STX + 8, -4], [STX + 4.4, .8]], cut: true, run: true }, { t0: E.street + 2.4, t1: DUR, sit: [STX + 4.4, .8], seatY: .12, look: [STX + 3.6, 1.4] }]);
+ROSA.track([HID(0, E.street), { t0: E.street, t1: E.street + 2.4, walk: [[STX + 8, -4], [STX + 4.4, .8]], cut: true, run: true }, { t0: E.street + 2.4, t1: DUR, sit: [STX + 4.4, .8], seatY: .12, look: [STX + 3.98, .56] }   /* мама на коленях — голова на уровне дочки */]);
 // ---- РЕЙЕС ----
 REYES.track([
   HID(0, E.reyes_steps + .8),
@@ -138,8 +138,8 @@ THEO.arms([[E.card_pocket, E.card_pocket + 1.6, { R: [230, -560] }], [E.pickup, 
   [E.theo_turns, E.sam_eats + 2.4, { R: [180, -520], prop: BOX }], [ls(51), le(51), { L: [-220, -640], R: [220, -640] }], [E.f67 + .5, E.theo_cough, { R: [150, -380] }], [E.descend + .4, ls(41) - .2, { R: [70, -720] }]]);   // Тео прикрывает рот рукой на спуске
 THEOV.arms([[E.container, E.eat + 1.4, { R: [170, -430], prop: BOX }]]);
 DANA.arms([[E.dana_button, le(10), { R: [240, -560] }], [ls(33), le(33), { L: [-160, -520], R: [160, -520] }]]);
-MIA.arms([[E.mia_tape + 1.4, E.mia_tape + 3.8, { L: [-150, -760], R: [150, -760] }], [ls(99), le(99) + .6, { L: [-160, -860], R: [160, -860] }], [E.mia_shows, E.mia_shows + 3.6, { R: [230, -640] }]]);
-ROSA.arms([[E.street + 2.4, DUR, { L: [-210, -520], R: [210, -520] }]]);
+MIA.arms([[E.mia_tape + 1.4, E.mia_tape + 3.8, { L: [-150, -760], R: [150, -760] }], [ls(99), le(99) + .6, { L: [-160, -860], R: [160, -860] }], [E.mia_runs, E.mia_shows, { L: [150, -790], R: [230, -770] }], [E.mia_shows, E.mia_shows + 3.6, { R: [230, -640] }]]);   // руки вокруг маминой шеи
+ROSA.arms([[E.street + 2.4, E.mia_runs - .3, { L: [-240, -560], R: [-120, -600] }], [E.mia_runs - .3, E.mia_shows, { L: [-190, -470], R: [-140, -520] }], [E.mia_shows, DUR, { L: [80, -500], R: [180, -540] }]]);   // раскрыла руки → обняла за спину → придерживает
 REYES.arms([[ls(44), le(44), { R: [240, -700] }]]);
 
 // ---------- камера-глаза ----------
@@ -216,7 +216,8 @@ const C60 = [SX + 2.0, Lk(1) + EYE, 1.1];
 k(E.see60, C60, [SX + 2.8, Lk(1) + 1.1, -3]); k(ls(106), C60, [SX + .5, Lk(1) + .8, .45]); k(le(107), C60, [SX + 2.8, Lk(1) + 1.1, -3]); k(ls(108), C60, [SX + .5, Lk(1) + 1.5, .45]); k(E.count_landings + 2.4, C60, [SX + .6, Lk(1) - .6, 2.6]); k(E.street - .001, C60, [SX + .6, Lk(1) - .6, 2.6]);
 // улица
 const STC = [STX + 1.0, EYE, 6.4];
-k(E.street, STC, [STX + 3.6, 1.0, 1.4]); k(E.mia_runs + 1.6, STC, [STX + 4.2, .8, 1.0]); k(E.alone + 1.8, STC, [STX + 4.2, .8, 1.0]); along(E.search, E.search + 5.0, [[STX + 1.0, 6.4, 0], [STX + 5.6, 3.6, 0], [STX + 7.4, -2.6, 0]], { drop: .2 }); k(E.find_dad - .001, [STX + 7.4, EYE, -2.6], [STX + 13, 1.2, -5]);
+k(E.street, STC, [STX + 3.6, 1.0, 1.4]); k(E.mia_runs + .4, STC, [STX + 4.2, .8, 1.0]); along(E.mia_runs + .4 + .001, E.mia_runs + 2.4, [[STX + 1.0, 6.4, 0], [STX + 2.3, 4.0, 0]], { ahead: 1.0 }); k(E.mia_runs + 3.0, [STX + 2.3, EYE, 4.0], [STX + 4.2, 1.0, .7]); k(E.alone + 1.8, [STX + 2.3, EYE, 4.0], [STX + 4.2, 1.0, .7]);   /* подойти ближе к объятию */
+along(E.search, E.search + 5.0, [[STX + 2.3, 4.0, 0], [STX + 5.8, 3.4, 0], [STX + 7.4, -2.6, 0]], { drop: .2 }); k(E.find_dad - .001, [STX + 7.4, EYE, -2.6], [STX + 13, 1.2, -5]);
 const SD = [STX + 8.4, EYE, -4.2];
 k(E.find_dad, SD, [STX + 10.4, 1.0, -6.3]); k(E.sit + 1.0, [STX + 8.7, 1.15, -4.5], [STX + 10.4, .95, -6.3]); k(E.container + .6, [STX + 8.7, 1.15, -4.5], [STX + 9.8, .55, -5.8]); k(le(114), [STX + 8.7, 1.15, -4.5], [STX + 10.4, .95, -6.3]);
 k(E.dana_pass + 1.0, [STX + 8.7, 1.15, -4.5], [STX + 2.0, 1.3, 3.0]); k(le(115), [STX + 8.7, 1.15, -4.5], [STX + 3.0, 1.3, 3.6]); k(ls(116), [STX + 8.7, 1.15, -4.5], [STX + 10.4, .95, -6.3]); k(E.mia_shows + .8, [STX + 8.7, 1.15, -4.5], [STX + 3.6, .8, 1.4]);
