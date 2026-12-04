@@ -1,12 +1,12 @@
 // Лист приёмки героев E002 на штатном риге: f=0 — виды и позы; f>=1 — шаг и поворот. QA — rigCheck.
-import { theo, theoVest, dana, danaBare, marco, reyes, blinkAt } from 'engine';
+import { theo, theoVest, dana, danaBare, mia, rosa, reyes, blinkAt } from 'engine';
 import { gait } from 'engine/chars/gaits.js';
 import { stepPose } from '../../kit/step.js';
 import { rigCheck } from '../../kit/rigcheck.js';
 
 const W = 1920, H = 1080, cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.style.margin = 0; document.body.appendChild(cv);
 const x = cv.getContext('2d');
-const HEROES = [['THEO', theo()], ['DANA', dana()], ['MARCO', marco()], ['REYES', reyes()]], VEST = theoVest(), BARE = danaBare();
+const HEROES = [['THEO', theo()], ['DANA', dana()], ['MIA', mia()], ['ROSA', rosa()]], VEST = theoVest(), BARE = danaBare(), REY = reyes();
 const HEAD_Y = -790, HIP_Y = -355;
 function bg(a = '#e9eef0', b = '#c9d3d6') { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, a); g.addColorStop(1, b); x.fillStyle = g; x.fillRect(0, 0, W, H); }
 function txt(s, X, Y, size = 22, c = '#2a3340') { x.font = `bold ${size}px "Segoe UI", Arial`; x.textAlign = 'center'; x.fillStyle = c; x.fillText(s, X, Y); }
@@ -22,7 +22,7 @@ function sheet0() {
   cols.forEach(([n], i) => txt(n, 170 + i * 222, 78, 20, '#5a6470'));
   HEROES.forEach(([name, C], r) => { const Y = 310 + r * 250, sc = .225; txt(name, 50, Y - 110, 22); cols.forEach(([, fn], i) => put(C, 170 + i * 222, Y, sc, fn(C))); });
   put(VEST, W - 250, 310, .225, stand(VEST, 'front')); txt('ТЕО в жилете', W - 250, 340, 17); put(VEST, W - 90, 310, .225, stand(VEST, 'back')); txt('спина', W - 90, 340, 17);
-  put(BARE, W - 250, 560, .225, stand(BARE, 'threeQuarter', 1)); txt('ДАНА босиком', W - 250, 590, 17); put(BARE, W - 90, 560, .225, stand(BARE, 'side', -1)); txt('профиль', W - 90, 590, 17);
+  put(REY, W - 250, 560, .225, stand(REY, 'front')); txt('РЕЙЕС', W - 250, 590, 17); put(REY, W - 90, 560, .225, stand(REY, 'back')); txt('спина', W - 90, 590, 17);
 }
 function anim(f) {
   const t = (f - 1) / 30; bg(); txt('ДВИЖЕНИЕ: ШАГ · ПОВОРОТ ВСЕМ ТЕЛОМ', W / 2, 40, 28);
@@ -33,5 +33,5 @@ function anim(f) {
   HEROES.forEach(([name, C], i) => { put(C, 260 + i * 470, 900, .3, stand(C, V[k][0], V[k][1], t, { sq: q < .18 ? .05 * Math.sin(q / .18 * Math.PI) : 0 })); txt(name, 260 + i * 470, 940, 20); });
 }
 window.FPS = 30; window.FRAMES = 181; window.draw = f => (f === 0 ? sheet0() : anim(f));
-window.QA = () => rigCheck([...HEROES, ['THEO_VEST', VEST], ['DANA_BARE', BARE]]);
+window.QA = () => rigCheck([...HEROES, ['THEO_VEST', VEST], ['REYES', REY]]);
 if (!location.search.includes('render')) window.draw(Number(new URLSearchParams(location.search).get('f') || 0));

@@ -134,6 +134,24 @@ export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines 
       const row = (y, s, col) => { const f = wrapText(g, s, { maxW: W - 420, size: 56, minSize: 42, maxLines: 2, where: 'карточка выбора' }); g.font = `bold ${f.size}px "Segoe UI", Arial`; g.fillStyle = col; f.lines.forEach((l, i) => g.fillText(l, W / 2, y + i * f.size * 1.2)); };
       row(480, C.a, '#ffcf6b'); row(640, C.b, '#8fc3ff'); g.fillStyle = '#9a93a6'; g.font = '34px "Segoe UI", Arial'; g.fillText(C.foot || 'Comment A or B', W / 2, 830);
       g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(W / 2 - 300, 880, 600, 10); g.fillStyle = '#f1ead8'; g.fillRect(W / 2 - 300, 880, 600 * Math.max(0, 1 - (C.k ?? 0)), 10); }
+    // карточка правила (E002): ламинированная карточка выезжает слева под плашкой. o.rule = { head: "THEO'S RULE 1", text, k: 0…1 }
+    if (o.rule) { const R = o.rule, k = Math.max(0, Math.min(1, R.k ?? 1)), x0 = -620 + 680 * (1 - (1 - k) ** 3), y0 = 190, w = 600;
+      const f = wrapText(g, R.text, { maxW: w - 60, size: 40, minSize: 28, maxLines: 3, where: 'карточка правила' }), h = 96 + f.lines.length * f.size * 1.18;
+      g.save(); g.globalAlpha = Math.min(1, k * 2); g.translate(x0, y0); g.rotate(-.025); g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.roundRect(8, 10, w, h, 16); g.fill();
+      g.fillStyle = '#f7f4ea'; g.beginPath(); g.roundRect(0, 0, w, h, 16); g.fill(); g.strokeStyle = ink; g.lineWidth = 5; g.stroke(); g.fillStyle = '#c8322e'; g.beginPath(); g.roundRect(0, 0, w, 62, [16, 16, 0, 0]); g.fill();
+      g.fillStyle = '#fff'; g.font = 'bold 34px "Segoe UI", Arial'; g.textAlign = 'left'; g.fillText(R.head || 'RULE', 26, 44); g.fillStyle = '#231a20'; g.font = `bold ${f.size}px "Segoe UI", Arial`;
+      f.lines.forEach((l, i) => g.fillText(l, 28, 62 + 22 + (i + .8) * f.size * 1.18)); g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(w - 120, 6, 90, 8); g.restore(); }
+    // выбор без остановки (E002): две плашки над субтитрами и полоса времени. o.choice = { a, b, k: 0…1 прошло, pick: 'a' | 'b' — подсветить выбранный }
+    if (o.choice) { const C = o.choice, y = H - 330, w = 760, gap = 40, k = Math.max(0, Math.min(1, C.k ?? 0));
+      g.textAlign = 'center'; g.fillStyle = '#f1ead8'; g.font = 'bold 44px "Segoe UI", Arial'; g.shadowColor = '#000'; g.shadowBlur = 12; g.fillText(C.title || 'WHAT WOULD YOU DO?', W / 2, y - 26); g.shadowBlur = 0;
+      [['a', C.a, '#ffcf6b', W / 2 - gap / 2 - w], ['b', C.b, '#8fc3ff', W / 2 + gap / 2]].forEach(([key, s, col, x]) => { const on = C.pick === key, f = wrapText(g, s, { maxW: w - 50, size: 38, minSize: 28, maxLines: 2, where: 'выбор в действии' });
+        g.fillStyle = on ? 'rgba(20,22,32,.92)' : 'rgba(8,10,18,.74)'; g.beginPath(); g.roundRect(x, y, w, 120, 18); g.fill(); g.lineWidth = on ? 7 : 4; g.strokeStyle = col; g.stroke();
+        g.fillStyle = col; g.font = `bold ${f.size}px "Segoe UI", Arial`; f.lines.forEach((l, i) => g.fillText(l, x + w / 2, y + 60 - (f.lines.length - 1) * f.size * .6 + i * f.size * 1.2 + f.size * .35)); });
+      g.fillStyle = 'rgba(255,255,255,.2)'; g.fillRect(W / 2 - 400, y + 140, 800, 8); g.fillStyle = '#f1ead8'; g.fillRect(W / 2 - 400, y + 140, 800 * (1 - k), 8);
+      g.fillStyle = '#c9c3d6'; g.font = '30px "Segoe UI", Arial'; g.fillText(C.foot || 'Comment A or B', W / 2, y + 190); }
+    // финальный вопрос: o.endQ = { q, foot, next }
+    if (o.endQ) { const Q = o.endQ; g.fillStyle = '#05060b'; g.fillRect(0, 0, W, H); g.textAlign = 'center'; const f = fitText(g, Q.q, { maxW: W - 300, size: 96, where: 'финальный вопрос' }); g.font = `bold ${f.size}px "Segoe UI", Arial`; g.fillStyle = '#f1ead8'; g.fillText(Q.q, W / 2, 470);
+      g.font = '600 44px "Segoe UI", Arial'; g.fillStyle = '#ffcf6b'; g.fillText(Q.foot || '', W / 2, 580); if (Q.next) { const n = fitText(g, Q.next, { maxW: W - 400, size: 40, where: 'анонс' }); g.font = `600 ${n.size}px "Segoe UI", Arial`; g.fillStyle = '#8ea6c8'; g.fillText(Q.next, W / 2, 800); } }
     if (o.endCards) { g.fillStyle = '#05060b'; g.fillRect(0, 0, W, H); g.textAlign = 'center'; g.fillStyle = '#f1ead8'; g.font = 'bold 76px "Segoe UI", Arial'; g.fillText(o.endCards.title, W / 2, 300);
       o.endCards.items.forEach((s, i) => { const f = fitText(g, s, { maxW: W - 500, size: 52, where: 'финальные карточки' }); g.font = `bold ${f.size}px "Segoe UI", Arial`; g.fillStyle = ['#ffcf6b', '#8fc3ff', '#ff9b6b'][i % 3]; g.fillText(s, W / 2, 460 + i * 110); }); }
     if (!o.noSubs) { let cur = null; for (const l of Object.values(lines)) if (t >= l.t - .05 && t < l.t + l.dur + .2) cur = l; if (cur && who[cur.who]) subtitle(g, W, H, { name: who[cur.who][0], color: who[cur.who][1], text: cur.text }); }

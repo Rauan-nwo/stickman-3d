@@ -91,9 +91,17 @@ export function buildTower(scene, renderer) {
   for (const x of [-1.9, 3.9]) { B(.05, .3, .14, '#3a4150', x + (x < 0 ? .04 : -.04), 1.15, 2.1); const b = new THREE.Mesh(new THREE.CircleGeometry(.035, 12), basicM('#ffb347')); b.position.set(x + (x < 0 ? .075 : -.075), 1.2, 2.1); b.rotation.y = x < 0 ? Math.PI / 2 : -Math.PI / 2; add(b); }
   // архив
   wallZ(-1, 5, -10); wallZ(-1, 5, -4); wallX(-10, -4, 5);
-  for (const [x, z, w, d] of [[-9.6, 2, .5, 5], [-4.4, 3, .5, 3.4], [-7, 4.6, 4, .5]]) { B(w, 2.2, d, '#8b93a3', x, 1.1, z); OB('archive shelf', x - w / 2, z - d / 2, x + w / 2, z + d / 2); }
-  rs(21); for (let i = 0; i < 46; i++) { const side = i % 3, y = .25 + Math.floor(rnd() * 4) * .52; const c = ['#c9a36a', '#b98a55', '#d8b98a', '#a97c4f'][i % 4];
-    if (side === 0) B(.42, .3, .5, c, -9.6, y, -.4 + rnd() * 4.6); else if (side === 1) B(.42, .3, .5, c, -4.4, y, 1.6 + rnd() * 3); else B(.5, .3, .42, c, -8.7 + rnd() * 3.4, y, 4.6); }
+  // комната отдыха на 65-м (за дверью «BREAK ROOM», x −10…−4, z −1…5): стол со стульями, холодильник, стойка с микроволновкой и тостером, автомат с едой.
+  // Миа сидит под столом. На 80-м и 70-м эта же комната — тоже комната отдыха (планировка этажей одна).
+  const BR = new THREE.Group(); add(BR);
+  B(1.6, .06, .9, '#d9d2c4', -7, .74, 2.3); for (const [x, z] of [[-7.7, 1.95], [-6.3, 1.95], [-7.7, 2.65], [-6.3, 2.65]]) B(.05, .72, .05, '#5d6675', x, .36, z); OB('break table', -7.85, 1.8, -6.15, 2.8); obstacles[obstacles.length - 1].seat = true;
+  for (const [x, z, r] of [[-7.4, 1.4, 0], [-6.5, 3.2, Math.PI], [-8.2, 2.4, Math.PI / 2]]) { B(.42, .06, .42, '#c9473b', x, .45, z); B(.42, .44, .05, '#c9473b', x, .7, z + (r === 0 ? -.19 : r === Math.PI ? .19 : 0), 0, true); }
+  B(.7, 1.8, .66, '#e8ebef', -9.55, .9, 4.4); B(.04, .6, .04, '#9aa3b2', -9.17, 1.2, 4.1); OB('fridge', -9.9, 4.05, -9.2, 4.75);
+  B(2.4, .9, .6, '#7a5a3e', -6.4, .45, 4.65); B(2.4, .05, .64, '#d9d2c4', -6.4, .92, 4.65); OB('counter', -7.6, 4.35, -5.2, 4.95);
+  B(.5, .3, .36, '#3a4150', -5.8, 1.1, 4.62); B(.3, .2, .02, '#1b2030', -5.85, 1.1, 4.43);                                   // микроволновка
+  B(.3, .2, .2, '#c0c6d0', -6.9, 1.05, 4.6); B(.02, .05, .12, '#2a2f3d', -6.9, 1.17, 4.6);                                    // тостер (тот самый, «smells like a toaster»)
+  B(.9, 1.9, .7, '#2f6f73', -4.55, .95, .2); B(.6, 1.2, .02, '#9fc0e8', -4.55, 1.15, -.16); OB('vending', -5.0, -.15, -4.1, .55);
+  { const poster = new THREE.Mesh(new THREE.PlaneGeometry(.9, .6), basicM('#ffffff', label(.9, .6, [{ t: 'IN CASE OF FIRE', size: .2, y: .22, color: '#fff' }, { t: 'CALL EXT 8012', size: .2, y: .55, color: '#231a20' }, { t: '— THEO, FLOOR WARDEN', size: .11, y: .82, color: '#6f7d96', weight: '600' }], '#f7f4ea', { ppm: 400, after: (g, W2, H2) => { g.fillStyle = '#c8322e'; g.fillRect(0, 0, W2, H2 * .36); g.font = `bold ${H2 * .2}px "Segoe UI"`; g.fillStyle = '#fff'; g.textAlign = 'center'; g.fillText('IN CASE OF FIRE', W2 / 2, H2 * .24); } }))); poster.position.set(-9.91, 1.55, 1.6); poster.rotation.y = Math.PI / 2; BR.add(poster); }
   const fallen = new THREE.Group(); add(fallen); { const s = box(1.4, 2.0, .45, '#8b93a3', -7, 1.0, -.45, fallen); s.rotation.x = -.42; for (let i = 0; i < 5; i++) box(.42, .3, .5, ['#c9a36a', '#b98a55', '#d8b98a'][i % 3], -7.6 + i * .32, .16, .2 + (i % 2) * .5, fallen).rotation.y = i * .7; }
   // переговорка в северо-восточном углу: x 12…18, z −12…−6; дверь в западной стене z −8.6…−7.4
   wallZ(-12, -8.6, 12); wallZ(-7.4, -6, 12); wallZ(-8.6, -7.4, 12, H - 2.1, 2.1); wallX(12, 18, -6);
@@ -119,6 +127,13 @@ export function buildTower(scene, renderer) {
   { const lg = new THREE.Mesh(new THREE.PlaneGeometry(2.6, .56), basicM('#ffffff', label(2.6, .56, [{ t: 'CALDER & WREN', size: .52, y: .42, color: '#2a3142' }, { t: 'FLOOR SERVICES', size: .2, y: .82, color: '#6f7d96', weight: '600' }], '#e9ecf1', { ppm: 180 }))); lg.position.set(1, 1.9, 4.91); lg.rotation.y = Math.PI; add(lg); }
   B(1.0, .9, .6, '#d9dce2', -13.5, .45, -3.5); B(.8, .12, .5, '#3a4150', -13.5, .96, -3.5); OB('printer', -14.05, -3.85, -12.95, -3.15);
   { const wb = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.1), basicM('#ffffff', cTex(440, 220, (g) => { g.fillStyle = '#f7f7f4'; g.fillRect(0, 0, 440, 220); g.strokeStyle = '#8f97a4'; g.lineWidth = 8; g.strokeRect(4, 4, 432, 212); g.strokeStyle = '#3f6fb0'; g.lineWidth = 4; g.beginPath(); g.moveTo(40, 160); g.lineTo(120, 110); g.lineTo(200, 130); g.lineTo(290, 60); g.lineTo(390, 80); g.stroke(); g.fillStyle = '#c9473b'; g.fillRect(40, 30, 120, 10); g.fillRect(40, 52, 80, 10); }))); wb.position.set(15, 1.5, -6.1); wb.rotation.y = Math.PI; add(wb); }
+  // рабочее место Тео (стол у окна, x = −4.2): проводной телефон с номером 8012, стопка ламинированных карточек, жилет в ящике
+  const landline = new THREE.Group(); add(landline); box(.26, .08, .22, '#2a2f3d', 0, .04, 0, landline); const handset = box(.26, .06, .07, '#2a2f3d', 0, .11, -.05, landline); box(.1, .02, .08, '#9aa3b2', .06, .085, .06, landline, false); landline.position.set(-3.55, .765, -9.5);
+  const cardM = M('#f7f4ea'), cardRed = M('#c8322e'); const cards = new THREE.Group(); add(cards);
+  for (let i = 0; i < 6; i++) { box(.18, .006, .12, cardM, 0, i * .007, 0, cards, i === 5); } box(.18, .007, .04, cardRed, 0, .045, -.04, cards, false); cards.position.set(-4.75, .77, -9.42); cards.rotation.y = .2;
+  for (const o of deskOb) { const x = (o.min[0] + o.max[0]) / 2, z = (o.min[1] + o.max[1]) / 2; if (Math.abs(x + 4.2) < .1) continue;   // стол Тео — своя стопка box(.18, .006, .12, cardM, x + .45, .772, z + .18, desks, false); box(.18, .007, .04, cardRed, x + .45, .776, z + .14, desks, false); }
+  const vest = new THREE.Group(); add(vest); box(.42, .1, .3, '#f07f1e', 0, 0, 0, vest); box(.42, .02, .06, '#f6eaa0', 0, .05, 0, vest, false); vest.position.set(-4.2, .54, -8.86);
+  const dumplings = new THREE.Group(); add(dumplings); box(.2, .07, .14, '#f4f1ea', 0, .035, 0, dumplings); box(.21, .015, .15, '#8fc3ff', 0, .075, 0, dumplings, false); dumplings.position.set(-4.9, .77, -9.72);
   const mug = new THREE.Group(); add(mug); cyl(.045, .1, '#c9473b', 0, .05, 0, mug, 12); mug.position.set(-.35, .765, -9.5);
   // стекло фасада (север) и переплёты
   const glassM = new THREE.MeshPhongMaterial({ color: 0x9fc0e8, transparent: true, opacity: .16, shininess: 90, specular: 0x8899bb, side: THREE.DoubleSide, depthWrite: false });
@@ -132,7 +147,7 @@ export function buildTower(scene, renderer) {
     return { piv, base: ry, set(k, dir = 1) { piv.rotation.y = ry + dir * k * 1.5; } }; };
   const doorA = mkDoor(1.2, DOORC, 6, -1, 0), doorB = mkDoor(1.2, DOORC, -18, -1.4, Math.PI / 2), doorArch = mkDoor(1.2, '#8a7a66', -7.6, -1, 0), doorRoom = mkDoor(1.2, '#8a7a66', 12, -7.4, Math.PI / 2, true);
   const plateA = dynPlate(.7, .34, 280, 136, 6.6, 2.32, -1.09, Math.PI), plateB = dynPlate(.7, .34, 280, 136, -17.91, 2.32, -2, Math.PI / 2), plateRoom = dynPlate(.34, .2, 204, 120, 11.91, 1.6, -7.05, -Math.PI / 2);
-  const plateArch = new THREE.Mesh(new THREE.PlaneGeometry(.7, .2), basicM('#ffffff', label(.7, .2, [{ t: 'ARCHIVE', size: .62, y: .52, color: '#f4efe4' }], '#3a4150', { ppm: 400 }))); plateArch.position.set(-7, 2.3, -1.09); plateArch.rotation.y = Math.PI; add(plateArch);
+  const plateArch = new THREE.Mesh(new THREE.PlaneGeometry(.7, .2), basicM('#ffffff', label(.7, .2, [{ t: 'BREAK ROOM', size: .5, y: .52, color: '#f4efe4' }], '#3a4150', { ppm: 400 }))); plateArch.position.set(-7, 2.3, -1.09); plateArch.rotation.y = Math.PI; add(plateArch);
   // за дверями лестниц — тёмный тамбур (сама лестница стоит отдельно)
   B(1.6, H, 1.6, '#3b3f48', 6.6, H / 2, -.1 + .95, 0, false); B(1.6, H, 1.6, '#3b3f48', -18.9, H / 2, -2, 0, false);
   // план эвакуации у лестницы A
@@ -142,7 +157,7 @@ export function buildTower(scene, renderer) {
     g.fillStyle = '#b7312c'; g.beginPath(); g.arc(330, 265, 12, 0, 7); g.fill(); fitText(g, 'YOU ARE HERE', 330, 225, 200, 22, '#b7312c'); fitText(g, 'STAIR A', 430, 385, 150, 24, '#2f8f4a'); fitText(g, 'STAIR B', 110, 385, 150, 24, '#2f8f4a'); });
   { const m = new THREE.Mesh(new THREE.PlaneGeometry(.9, .62), basicM('#ffffff', planT)); m.position.set(5, 1.55, -1.09); m.rotation.y = Math.PI; add(m); }
   // указатель ARCHIVE → (только на 65-м), вент-решётки коридора, динамик, огнетушитель
-  const archSign = new THREE.Mesh(new THREE.PlaneGeometry(1.5, .32), basicM('#ffffff', label(1.5, .32, [{ t: '←  ARCHIVE', size: .6, y: .52, color: '#f4efe4' }], '#2f6f73', { ppm: 260 }))); archSign.position.set(1, 2.62, -2); archSign.rotation.y = Math.PI / 2; add(archSign);
+  const archSign = new THREE.Mesh(new THREE.PlaneGeometry(1.5, .32), basicM('#ffffff', label(1.5, .32, [{ t: 'BREAK ROOM  →', size: .56, y: .52, color: '#f4efe4' }], '#2f6f73', { ppm: 260 }))); archSign.position.set(1, 2.62, -2); archSign.rotation.y = Math.PI / 2; add(archSign);
   const vents = [[-13, -2], [-7, -2], [1, -2], [9.5, -2]]; for (const [x, z] of vents) { B(.6, .04, .6, '#9aa3b2', x, H - .01, z); for (let i = -2; i <= 2; i++) B(.56, .012, .03, '#5d6675', x, H - .035, z + i * .11, 0, false); }
   CY(.14, .06, '#e8e6e0', -3, H - .03, -7, 14);
   const ext = new THREE.Group(); add(ext); cyl(.07, .42, '#c8322e', 0, .21, 0, ext, 12); cyl(.03, .1, '#2a2b33', 0, .47, 0, ext, 8); ext.position.set(-5.6, .9, -1.2); B(.3, .6, .12, '#8d2a26', -5.6, 1.15, -1.06);
@@ -242,14 +257,14 @@ export function buildTower(scene, renderer) {
   const drawPlate = (d, lines, bg = '#2f8f4a') => { const g = d.g, W2 = d.c.width, H2 = d.c.height; g.fillStyle = bg; g.fillRect(0, 0, W2, H2); g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 6; g.strokeRect(6, 6, W2 - 12, H2 - 12); lines.forEach(([t, y, px, c]) => fitText(g, t, W2 / 2, H2 * y, W2 * .84, px, c || '#fff')); d.t.needsUpdate = true; };
   function setFloor(n, { elevators = 'OUT OF SERVICE' } = {}) { floorN = n; drawPlate(plateA, [['STAIR A', .34, 50], ['FLOOR ' + n, .72, 40]]); drawPlate(plateB, [['STAIR B', .34, 50], ['FLOOR ' + n, .72, 40]]); drawPlate(plateRoom, [[n + '12', .52, 76]], '#3a4150');
     for (const d of elevDisp) { const g = d.g; g.fillStyle = '#0c0d12'; g.fillRect(0, 0, 360, 80); fitText(g, elevators || String(n), 180, 42, 320, 44, elevators ? '#ff5a4d' : '#ffb347'); d.t.needsUpdate = true; }
-    desks.visible = n !== 65; racks.visible = n === 65; archSign.visible = n === 65; mug.visible = n === 80; for (const o of deskOb) o.pass = n === 65; }
+    desks.visible = n !== 65; racks.visible = false; archSign.visible = n === 65; mug.visible = n === 80; for (const o of [landline, cards, vest, dumplings]) o.visible = n === 80; for (const o of deskOb) o.pass = false; }
   function setStairTop(n, { reentry = f => f % 5 === 0 } = {}) { stairPlates.forEach((d, k) => { const f = n - k, re = reentry(f); drawPlate(d, [[String(f), .4, 150], [re ? 'RE-ENTRY' : 'NO RE-ENTRY', .82, 34, re ? '#eafff0' : '#ffd0c8']], re ? '#1f6f3f' : '#3a4150'); }); }
   function applyLight() { panelM.color.setRGB(1.5 * power + .04, 1.5 * power + .04, 1.45 * power + .05); fl.forEach(p => { p.intensity = 3.2 * power; }); emL.forEach(p => { p.intensity = (1 - power) * 2.4; }); hemi.intensity = .2 + .35 * power; }
   const api = {
     obstacles, fitLog: FIT_LOG, H, FH, SX, STX,
-    points: { desk_sam: [-.35, -8.6], window: [0, -11.2], lobby: [1, 1.5], plan: [5, -1.9], stairA: [6.6, -1.8], stairB: [-17, -2], archive: [-7, -1.9], room_door: [11.2, -8], room: [15, -7.2], cooler: [16.7, -6.6], room_window: [15, -11.3], street: [STX, 4] },
+    points: { desk_sam: [-.35, -8.6], window: [0, -11.2], lobby: [1, 1.5], plan: [5, -1.9], stairA: [6.6, -1.8], stairB: [-17, -2], archive: [-7, -1.9], break_under_table: [-7.0, 2.3], theo_desk: [-4.2, -8.55], landline: [-3.55, -9.5], room_door: [11.2, -8], room: [15, -7.2], cooler: [16.7, -6.6], room_window: [15, -11.3], street: [STX, 4] },
     doors: { A: doorA, B: doorB, archive: doorArch, room: doorRoom, stair: stairDoors },
-    mug, ext, shoe, fallen, burnt, trucks, coolerBottle,
+    mug, ext, shoe, fallen, burnt, trucks, coolerBottle, landline, handset, cards, vest, dumplings, breakRoom: BR,
     setFloor, setStairTop, stairPath, stairY,
     setPower(k) { power = clamp01(k); applyLight(); },                                   // 1 — обычный свет, 0 — только аварийные лампы
     setPlume(k) { plumeK = clamp01(k); fireGlow.intensity = 14 * plumeK; },               // дым и зарево за окном (горит 60-й)

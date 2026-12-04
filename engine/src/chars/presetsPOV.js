@@ -160,6 +160,26 @@ const turnout = (x, B, S, VW) => { const back = VW && VW.view === 'back', sh = !
   if (back) { poly(x, [[B.cx - 46, B.cy - B.ry * .8], [B.cx + 46, B.cy - B.ry * .8], [B.cx + 46, B.cy + B.ry * .7], [B.cx - 46, B.cy + B.ry * .7]], '#2b2e36', S.colors.ink, 4); ell(x, B.cx, B.cy - B.ry * .8, 46, 22, '#3a3e48', S.colors.ink, 4); return; }   // баллон
   path(x, [[cx, B.cy - B.ry], [cx, B.cy + B.ry]], 4, 'rgba(0,0,0,.45)');
   for (const sd of [-1, 1]) path(x, [[cx + sd * 62, B.cy - B.ry * .98], [cx + sd * 54, B.cy + B.ry * .6]], 15, '#2b2e36'); };
+// два хвостика и большие наушники (Миа, 8 лет)
+HATS.P_mia = (x, H, S, VW, p = {}) => {
+  const G = geo(S, VW, p), r = G.r, ink = S.colors.ink, hc = S.colors.hair, o = G.off * .5, f = G.facing || 1;
+  for (const sd of [-1, 1]) { if (!G.back && G.side && sd === f) continue; const bx = sd * r * 1.02 - (G.back ? 0 : G.off * .2); poly(x, [[bx, -r * .45], [bx + sd * r * .55, -r * .2, bx + sd * r * .42, r * .38], [bx + sd * r * .05, r * .05, bx, -r * .45]], hc, ink, S.lw); }   // хвостики
+  if (G.back) poly(x, [[-r * 1.0, r * .2], [-r * 1.1, -r * 1.2, 0, -r * 1.16], [r * 1.1, -r * 1.2, r * 1.0, r * .2], [0, r * .35, -r * 1.0, r * .2]], hc, ink, S.lw);
+  else poly(x, [[-r * 1.02, -r * .2], [-r * 1.1, -r * 1.2, o * .3, -r * 1.16], [r * 1.1, -r * 1.2, r * 1.02, -r * .2], [r * .55 + o, -r * .7, o, -r * .62], [o - r * .55, -r * .7, -r * 1.02, -r * .2]], hc, ink, S.lw);
+  path(x, [[-r * 1.04, -r * .1], [-r * 1.0, -r * 1.3, 0, -r * 1.3], [r * 1.0, -r * 1.3, r * 1.04, -r * .1]], 16, '#e85a8a');                   // дуга наушников
+  for (const sd of [-1, 1]) { if (!G.back && (G.side || Math.abs(G.off) > r * .2) && sd === f) continue; ell(x, sd * r * 1.02 - (G.back ? 0 : G.off * .3), -r * .05, r * .26, r * .34, '#e85a8a', ink, S.lw * .8); }   // дальняя чашка наушников в 3/4 и профиль скрыта головой
+};
+// пучок (Роза)
+HATS.P_bun = (x, H, S, VW, p = {}) => {
+  const G = geo(S, VW, p), r = G.r, ink = S.colors.ink, hc = S.colors.hair, o = G.off * .5;
+  ell(x, (G.back ? 0 : -G.off * .3), -r * 1.12, r * .38, r * .3, hc, ink, S.lw);
+  if (G.back) { poly(x, [[-r * 1.0, r * .1], [-r * 1.1, -r * 1.2, 0, -r * 1.16], [r * 1.1, -r * 1.2, r * 1.0, r * .1], [0, r * .25, -r * 1.0, r * .1]], hc, ink, S.lw); return; }
+  poly(x, [[-r * 1.02, -r * .1], [-r * 1.1, -r * 1.2, o * .3, -r * 1.16], [r * 1.1, -r * 1.2, r * 1.02, -r * .1], [r * .7 + o, -r * .66, o, -r * .7], [o - r * .7, -r * .66, -r * 1.02, -r * .1]], hc, ink, S.lw);
+};
+// фартук уборщицы
+const apron = (x, B, S, VW) => { if (VW && VW.view === 'back') return; const sh = VW ? (VW.facing || 1) * B.rx * (VW.view === 'side' ? .3 : .12) : 0, cx = B.cx + sh;
+  poly(x, [[cx - B.rx * .62, B.cy - B.ry * .2], [cx + B.rx * .62, B.cy - B.ry * .2], [cx + B.rx * .74, B.cy + B.ry * 1.05], [cx - B.rx * .74, B.cy + B.ry * 1.05]], '#dfe7e4', S.colors.ink, 3.5);
+  poly(x, [[cx - 30, B.cy + B.ry * .25], [cx + 30, B.cy + B.ry * .25], [cx + 30, B.cy + B.ry * .55], [cx - 30, B.cy + B.ry * .55]], '#c9d4d0', S.colors.ink, 3); };
 // расстёгнутая куртка: тёмная внутренняя полоса (футболка) и борта
 const jacket = inner => (x, B, S, VW) => { if (VW && VW.view === 'back') return; const sh = VW ? (VW.facing || 1) * B.rx * (VW.view === 'side' ? .3 : .12) : 0;
   poly(x, [[B.cx + sh - 30, B.cy - B.ry], [B.cx + sh + 30, B.cy - B.ry], [B.cx + sh + 22, B.cy + B.ry], [B.cx + sh - 22, B.cy + B.ry]], inner, null);
@@ -236,6 +256,10 @@ export function marco(over = {}) { return toon({ name: 'marco', unit: .00160, sk
   outside: [lanyard('#c0563f')], ...over }); }
 export function reyes(over = {}) { return toon({ name: 'reyes', unit: .00172, skin: '#b9825c', hair: '#1d1a1a', top: '#b89a55', pants: '#b89a55', shoes: '#1d1d22', hat: 'P_helmet',
   inside: [turnout], face: { restMouth: 'flat' }, ...over }); }
+export function mia(over = {}) { return toon({ name: 'mia', unit: .00108, skin: '#9a6744', hair: '#1c1412', top: '#f2c14e', pants: '#6a4c93', shoes: '#f0ece2', hat: 'P_mia',
+  inside: [hoodie('#f2c14e')], face: { restMouth: 'smile' }, ...over }); }
+export function rosa(over = {}) { return toon({ name: 'rosa', unit: .00156, skin: '#a8724f', hair: '#2a1a16', top: '#4f7d86', pants: '#2f3a45', shoes: '#1d1d22', hat: 'P_bun',
+  inside: [apron], ...over }); }
 // мимик: та же фигура, но выше на 5 %, без бликов-зрачков (узкий зрачок), зеркальная причёска, рот покоя — слишком широкая улыбка
 export function mimicOf(make) { const C = make(); const S = C.spec; S.unit *= 1.05; S.mirror = true; S.noBlush = true; S.face = { ...S.face, restEye: 'slit', restMouth: 'grin' }; S.name += '_mimic'; return C; }
-export const POV_PRESETS = { rory, ray, dee, tom, theo, theoVest, dana, danaBare, marco, reyes };
+export const POV_PRESETS = { rory, ray, dee, tom, theo, theoVest, dana, danaBare, marco, reyes, mia, rosa };
