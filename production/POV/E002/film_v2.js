@@ -198,10 +198,10 @@ k(E.find_theo, C66, [SX + 1.7, Lk(1) + .7, .45]); k(ls(70), C66, [SX + 1.7, Lk(1
 // выбор 3: отец / вниз в дым
 k(E.choice3 + .6, C66, [SX + 1.7, Lk(1) + .75, .45]); k(E.choice3 + 2.2, C66, [SX + .6, Lk(1) - 1.6, 2.6]); k(E.choice3 + 3.8, C66, [SX + 1.7, Lk(1) + .75, .45]); k(E.choice3 + 5.2, C66, [SX + .6, Lk(1) - 1.6, 2.6]);
 k(E.stand_up + .7, [SX + 2.6, Lk(1) + EYE, 1.2], [SX + 1.7, Lk(1) + .8, .45]); k(le(74), [SX + 2.6, Lk(1) + EYE, 1.2], [SX + 1.7, Lk(1) + .8, .45]);
-along(E.go_down, E.door65 - .001, [[SX + 2.4, 1.25, Lk(1)], [SX + .6, 1.25, Lk(1)], ...B2.slice(2)], { drop: .9 });
+along(E.go_down, E.door65 - .001, [[SX + 2.4, 1.0, Lk(1)], [SX + .6, 1.0, Lk(1)], ...B2.slice(2)], { drop: .9 });
 // 65: один
 k(E.door65, [-16.4, .95, -2.2], [-16.2, .5, -1.6]); k(E.kneel + 1.8, [-16.4, .95, -2.2], [-12, 1.0, -2.2]); k(E.look_back + 1.2, [-16.4, .95, -2.2], [-18, 1.2, -2.0]); k(E.f65 + .6, [-16.3, EYE, -2.1], [-10, 1.5, -2.2]);
-k(E.vent_wisp + .8, [-16.3, EYE, -2.1], [-13, 2.95, -2]); along(E.to_break, E.to_break + 3.4, [[-16.3, -2.1, 0], [-7.6, -2.4, 0]], { drop: .1 }); k(E.to_break + 3.5, [-7.6, EYE, -2.4], [-7.0, 1.4, -1.0]); k(E.hand_door + 1.2, [-7.3, EYE, -2.0], [-7.0, 1.4, -1.0]); k(E.open_break + 1.2, [-7.0, EYE, -1.6], [-7.0, .9, 1.0]);
+k(E.vent_wisp + .8, [-16.3, EYE, -2.1], [-13, 2.95, -2]); along(E.to_break, E.to_break + 3.4, [[-16.3, -2.1, 0], [-7.6, -2.4, 0]], { drop: .1 }); k(E.to_break + 3.5, [-7.6, EYE, -2.4], [-7.0, 1.4, -1.0]); k(E.hand_door + 1.2, [-7.3, EYE, -2.0], [-7.0, 1.4, -1.0]); k(E.open_break + .9, [-7.3, EYE, -2.0], [-7.0, 1.3, -.5]); k(E.open_break + 2.0, [-7.0, EYE, -1.6], [-7.0, .9, 1.0]);
 k(E.see_mia + .8, [-7.0, 1.0, .9], [-7.0, .45, 2.3]); k(le(79), [-7.0, 1.0, .9], [-7.0, .45, 2.3]); k(E.call_dad + .4, [-7.0, 1.0, .9], [-7.0, .6, 1.5]); k(le(86), [-7.0, 1.0, .9], [-7.0, .6, 1.5]); k(E.look_card + 1.0, [-7.0, 1.0, .9], [-7.0, .4, 1.1]); k(E.climax + .3 - .001, [-7.0, 1.0, .9], [-7.0, .4, 1.1]);
 // кульминация одним куском (переговорка 6512)
 k(E.climax + .3, [8.4, EYE, -7.3], [11.3, 1.5, -7.6]); k(E.to_room + 2.2, [11.2, EYE, -8.0], [13.5, 1.4, -8.0]); k(E.room_in + 1.2, [13.4, EYE, -8.4], [12.1, 1.2, -8.0]); k(ls(88) + .2, [13.4, EYE, -8.4], [17.2, 1.1, -6.6]);
@@ -381,5 +381,9 @@ function frame(f) {
   F.render(t);
 }
 window.FPS = FPS; window.FRAMES = Math.round(DUR * FPS); window.CUES = CUTS; window.draw = frame;
-window.QA = () => { for (const f of [30, 900, 3000]) frame(f); return runQA({ dur: DUR, cuts: CUTS, camRun: [[E.choice1_end, E.doorA], [E.descend, E.f72], [E.f70_cross, E.stairB], [E.search, E.find_dad], [E.taps, E.find_theo], [E.go_down, E.door65], [E.to_break, E.hand_door]], obstacles: S.obstacles, camAt: F.camAt, actors: [THEO, THEOV, DANA, MIA, ROSA, REYES, X1, X2], texts: [...FIT_LOG, ...S.fitLog.map(q => ({ ok: q.ok, text: q.t, where: 'декорация', w: q.w, max: q.max }))] }); };
+// взгляд на говорящего там, где камера смотрела мимо (QA п. 10); сознательные исключения: l009 окно, l037 «не смотри вниз», l058 огонь по фасаду, l099 свет в окне
+const FACE = [16, 29, 30, 35, 39, 41, 44, 45, 54, 56, 57, 59, 60, 109].map(n => { const l = LN['l' + String(n).padStart(3, '0')]; return [l.t - .3, l.t + l.dur, ({ THEO: THEO, DANA: DANA, REYES: REYES })[l.who]]; });
+F.lookHook((t, P) => { for (const [a, b, A] of FACE) if (t > a - .6 && t < b + .6) { const p = A.pos(t); if (p.hidden) return null; return [p.x, (p.y || 0) + (p.sitting ? .9 : 1.4), p.z, sp(t, a - .6, a) * (1 - sp(t, b, b + .6))]; } return null; });
+const SPK = { THEO: t => (t >= E.street ? THEOV : THEO), DANA: () => DANA, MIA: () => MIA, ROSA: () => ROSA, REYES: () => REYES };
+window.QA = () => { for (const f of [30, 900, 3000]) frame(f); return runQA({ dur: DUR, cuts: CUTS, camRun: [[E.choice1_end, E.doorA], [E.descend, E.f72], [E.f70_cross, E.stairB], [E.search, E.find_dad], [E.taps, E.find_theo], [E.go_down, E.door65], [E.to_break, E.hand_door]], obstacles: S.obstacles, camAt: F.camAt, actors: [THEO, THEOV, DANA, MIA, ROSA, REYES, X1, X2], speakers: Object.entries(LN).filter(([id, l]) => SPK[l.who] && !['l009', 'l037', 'l058', 'l099'].includes(id)).map(([, l]) => l).map(l => ({ t0: l.t, t1: l.t + l.dur, who: l.who, actor: SPK[l.who](l.t) })), texts: [...FIT_LOG, ...S.fitLog.map(q => ({ ok: q.ok, text: q.t, where: 'декорация', w: q.w, max: q.max }))] }); };
 if (!location.search.includes('render')) frame(Number(new URLSearchParams(location.search).get('f') || 600));

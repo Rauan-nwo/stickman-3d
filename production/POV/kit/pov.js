@@ -44,8 +44,10 @@ export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines 
   // ---- камера
   let KEYS = [];
   const V = a => new THREE.Vector3(...a);
+  let LOOKHOOK = null;
   function camRaw(t) { let i = 0; while (i < KEYS.length - 2 && KEYS[i + 1][0] <= t) i++; const [t0, p0, l0] = KEYS[i], [t1, p1, l1, mode] = KEYS[i + 1] || KEYS[i], u = Math.max(0, Math.min(1, (t - t0) / Math.max(1e-3, t1 - t0))), k = mode === 'lin' ? u : ease(u);   // 'lin' — ровный шаг без разгона (ключи вдоль пути)
-    return { p: V(p0).lerp(V(p1), k), l: V(l0).lerp(V(l1), k), speed: V(p0).distanceTo(V(p1)) / Math.max(.1, t1 - t0) * (k > 0 && k < 1 ? 1 : 0) }; }
+    const P = V(p0).lerp(V(p1), k); let L = V(l0).lerp(V(l1), k); if (LOOKHOOK) { const h = LOOKHOOK(t, P); if (h && h[3] > 0) L = L.lerp(V(h), Math.min(1, h[3])); }   // повернуть взгляд к говорящему
+    return { p: P, l: L, speed: V(p0).distanceTo(V(p1)) / Math.max(.1, t1 - t0) * (k > 0 && k < 1 ? 1 : 0) }; }
   // ---- холсты у камеры: телефон (правая рука), предмет (левая), HUD
   const mkPlane = (cw, ch, w, h, order) => { const c = document.createElement('canvas'); c.width = cw; c.height = ch; const g = c.getContext('2d'), tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthTest: false, toneMapped: false })); m.renderOrder = order; cam.add(m); return { c, g, tex, m }; };
@@ -112,7 +114,7 @@ export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines 
         c+=(h(gl_FragCoord.xy+uT)-.5)*.04;
         float lid=smoothstep(0.,.08,abs(vUv.y-.5)-(.5-uBlink*.52)); c*=1.-lid; gl_FragColor=vec4(c,1.); }` });
   const rt = new THREE.WebGLRenderTarget(W, H, { samples: 4, type: THREE.HalfFloatType });
-  const comp = new EffectComposer(renderer, rt); comp.setSize(W, H); comp.addPass(new RenderPass(scene, cam)); const ao = new GTAOPass(scene, cam, W, H); ao.updateGtaoMaterial({ radius: .6, distanceExponent: 1.4, thickness: 1.2, scale: 1.1, samples: 16 }); ao.blendIntensity = .9; comp.addPass(ao); comp.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), .35, .4, .96)); comp.addPass(new OutputPass()); comp.addPass(fin);
+  const comp = new EffectComposer(renderer, rt); comp.setSize(W, H); comp.addPass(new RenderPass(scene, cam)); const ao = new GTAOPass(scene, cam, W, H); ao.updateGtaoMaterial({ radius: .6, distanceExponent: 1.4, thickness: 1.2, scale: 1.1, samples: 16 }); ao.blendIntensity = .9; ao.enabled = false; comp.addPass(ao)   /* GTAO выключен 2026-12-04: у близких поверхностей давал чёрные клинья на пол-кадра */; comp.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), .35, .4, .96)); comp.addPass(new OutputPass()); comp.addPass(fin);
   let EY = { blink: 0, woozy: 0, frost: 0, scarf: 0, breath: 0, cold: 0, smoke: 0, scarfColor: '#7d3a34' };   // smoke: 0..1 — дым перед глазами (сверху гуще, у пола просвет)
   // ---- HUD
   function hud(t, o = {}) {
@@ -181,6 +183,6 @@ export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines 
     comp.render();
   }
   return { W, H, fps, dur, cuts, renderer, scene, cam, phone, left, hud, render, ready,
-    camKeys(k) { KEYS = k; }, camAt(t) { const { p, l } = camRaw(t); return { x: p.x, y: p.y, z: p.z, lx: l.x, lz: l.z }; },   // lx, lz — куда смотрит (для qa: кто в кадре)
+    camKeys(k) { KEYS = k.slice().sort((a, b) => a[0] - b[0]); }, lookHook(fn) { LOOKHOOK = fn; }, /* ключи сортируются */ camAt(t) { const { p, l } = camRaw(t); return { x: p.x, y: p.y, z: p.z, lx: l.x, ly: l.y, lz: l.z }; },   // lx, lz — куда смотрит (для qa: кто в кадре)
     eyes(o) { EY = { ...EY, ...o }; }, handKeys(k) { handKeys = k; }, hands(st) { handNow = st || {}; }, torch(k) { torch.intensity = k; }, ease };
 }

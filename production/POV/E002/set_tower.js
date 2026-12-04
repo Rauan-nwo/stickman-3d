@@ -235,7 +235,7 @@ export function buildTower(scene, renderer) {
   for (let x = -15; x <= 15; x += 6) for (const z of [-9, -5, -2]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(z === -2 ? 1.2 : 2.2, .5), panelM); m.rotation.x = Math.PI / 2; m.position.set(x, H - .005, z); panels.add(m); }
   for (const [x, z] of [[-12, -7], [0, -7], [12, -7], [-9, -2], [3, -2], [14, -9], [1, 2], [-7, 2]]) { const p = new THREE.PointLight(0xf4f1ff, 3.2, 14, 1.5); p.position.set(x, H - .25, z); add(p); fl.push(p); }
   const emL = [[-16, -2], [8, -2], [1, 2.5], [14, -9], [-7, 2.5]].map(([x, z]) => { const p = new THREE.PointLight(0xffd9a8, 0, 9, 1.6); p.position.set(x, 2.5, z); add(p); B(.3, .1, .12, '#e8e2d0', x, 2.7, z === -2 ? -1.12 : z, 0, false); return p; });
-  const hemi = new THREE.HemisphereLight(0xcfd8ff, 0x2a2c38, .55); add(hemi);
+  const hemi = new THREE.HemisphereLight(0xcfd8ff, 0x6a6460, .6); add(hemi);   // низ светлее: нижние стороны маршей не уходят в чёрное
   const cityFill = new THREE.DirectionalLight(0x7f9bd8, .35); cityFill.position.set(0, 4, -20); add(cityFill);
   const fireGlow = new THREE.PointLight(0xff7a2a, 0, 26, 1.4); fireGlow.position.set(0, -2, -14); add(fireGlow);
   scene.fog = new THREE.FogExp2(0x0c1020, .012);

@@ -11,7 +11,7 @@ const R_ACTOR = .24, R_CAM = .16, NEAR = .8, V_ACTOR = 2.2, V_CAM = 3.2;
 const inRect = (x, z, o, r) => x > o.min[0] - r && x < o.max[0] + r && z > o.min[1] - r && z < o.max[1] + r;
 const tc = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
 
-export function runQA({ dur, cuts = [], obstacles = [], camAt, actors = [], texts = [], step = .1, camRun = [], lieSpots = [] }) {   // lieSpots: [{ name, at: [x,z] | t => [x,z], head: рад | t => рад, len }] — на чём можно лежать   // camRun: [[t0, t1]] — где герой-зритель бежит (предел 6 м/с)
+export function runQA({ dur, cuts = [], obstacles = [], camAt, actors = [], texts = [], step = .1, camRun = [], lieSpots = [], speakers = [] }) {   // lieSpots: [{ name, at: [x,z] | t => [x,z], head: рад | t => рад, len }] — на чём можно лежать   // camRun: [[t0, t1]] — где герой-зритель бежит (предел 6 м/с)
   const issues = new Map(), add = (key, t) => { const a = issues.get(key) || []; a.push(t); issues.set(key, a); };
   const isCut = (a, b) => cuts.some(c => c > a - 1e-6 && c <= b + 1e-6);
   let prevCam = null; const prev = new Map();
@@ -47,9 +47,14 @@ export function runQA({ dur, cuts = [], obstacles = [], camAt, actors = [], text
   for (const a of actors) { const S = a.segs; for (let i = 1; i < S.length; i++) if (Math.abs(S[i].t0 - S[i - 1].t1) > .02) add(`${a.name}: дыра/наложение в дорожке между отрезками ${i - 1} и ${i} (${S[i - 1].t1} → ${S[i].t0})`, S[i].t0);
     for (let i = 1; i < S.length; i++) { const e0 = S[i - 1].walk ? S[i - 1].walk[S[i - 1].walk.length - 1] : (S[i - 1].stand || S[i - 1].sit), s1 = S[i].walk ? S[i].walk[0] : (S[i].stand || S[i].sit);
       if (e0 && s1 && !S[i].cut && !S[i - 1].hidden && !S[i].hidden && Math.hypot(e0[0] - s1[0], e0[1] - s1[1]) > .05) add(`${a.name}: отрезок ${i} начинается не там, где кончился ${i - 1} (телепорт без cut)`, S[i].t0); } }
+  // 10. говорит герой — камера смотрит на него (ревью 2026-12-04: «непонятно куда смотрит»). speakers: [{ t0, t1, actor, who }]
+  for (const L of speakers) { let off = 0, n = 0; for (let t = L.t0; t < L.t1; t += step) { const c = camAt(t), p = L.actor.pos(t); if (p.hidden || c.lx === undefined) continue; n++;
+      const hy = (p.y || 0) + (p.sitting ? .9 : 1.45), vx = c.lx - c.x, vy = (c.ly ?? c.y) - c.y, vz = c.lz - c.z, ax = p.x - c.x, ay = hy - c.y, az = p.z - c.z;
+      const cs = (vx * ax + vy * ay + vz * az) / ((Math.hypot(vx, vy, vz) * Math.hypot(ax, ay, az)) || 1); if (cs < .87) off++; }   // > 30° от лица
+    if (n && off / n > .5) add(`ВЗГЛЯД: говорит ${L.who}, а камера смотрит мимо`, L.t0); }
   const out = [];
   for (const [k, ts] of issues) { const rs = []; let a = ts[0], b = ts[0]; for (const t of ts.slice(1)) { if (t - b < step * 1.6) b = t; else { rs.push([a, b]); a = b = t; } } rs.push([a, b]);
-    out.push(`${k}: ${rs.slice(0, 6).map(([x, y]) => (y - x < step ? tc(x) : `${tc(x)}–${tc(y)}`)).join(', ')}${rs.length > 6 ? ` … (+${rs.length - 6})` : ''}`); }
+    out.push(`${k}: ${rs.slice(0, 40).map(([x, y]) => (y - x < step ? tc(x) : `${tc(x)}–${tc(y)}`)).join(', ')}${rs.length > 6 ? ` … (+${rs.length - 6})` : ''}`); }
   for (const f of texts) if (!f.ok) out.push(`НАДПИСЬ не влезла: «${f.text}» в «${f.where}» (${Math.round(f.w)} > ${Math.round(f.max)} px)`);
   return out;
 }
