@@ -53,6 +53,8 @@ for it in S:
     if it[0] == 'p': assert it[2] not in ev, it[2]; ev[it[2]] = round(t, 2); t += it[1]
     else: x = L[it[1]]; t += it[2]; lines[x['id']] = {'t': round(t, 2), 'dur': x['dur'], 'who': x['who'], 'text': x['text'].replace('... ', '…').strip(), 'words': x['words']}; t += x['dur']
 assert len(lines) == len(L), (len(lines), len(L))
+for _l in lines.values():
+    if _l['who'] == 'ROSA' and _l['text'].strip().upper().startswith('MIA'): _l['text'] = 'Mom!'   # субтитр по Рауану: крик читается как «Mom!»
 json.dump({'lines': lines, 'ev': ev, 'dur': round(t, 2)}, open('timeline_v2.json', 'w', encoding='utf-8'), ensure_ascii=False)
 mm = lambda s: f'{int(s // 60)}:{s % 60:04.1f}'
 print('длина', mm(t), '| речь', round(sum(v['dur'] for v in lines.values())), 'с')
