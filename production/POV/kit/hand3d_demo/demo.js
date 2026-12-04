@@ -12,6 +12,7 @@ const NAMES = Object.keys(POSES3); let hands = [];
 window.READY = Promise.all([loadHand(LB, 'left'), loadHand(RB, 'right')]).then(([L, R]) => {
   for (const n of NAMES) for (const h of [L, R]) { /* клоны нельзя (скелет) — рисуем по одному виду за кадр */ }
   hands = [L, R]; scene.add(L.group); scene.add(R.group); L.sign = { ...sg }; R.sign = { ...sg };
+  for (const h of [L, R]) for (const k of ['os', 'osL', 'fs', 'bs', 'oa', 'fa']) if (q.get(k)) h.th[k] = Number(q.get(k));
   window.INFO = { palmNL: L.palmN.toArray(), palmNR: R.palmN.toArray(), wrist: L.wrist.getWorldPosition(new THREE.Vector3()).toArray(), tip: L.bones['middle-finger-tip'].getWorldPosition(new THREE.Vector3()).toArray() }; });
 // вид от первого лица: камера в нуле смотрит в −Z. Нечётные кадры — ладони к себе, чётные — тыльной стороной (руки «от нас»)
 const V = (x, y, z) => new THREE.Vector3(x, y, z);

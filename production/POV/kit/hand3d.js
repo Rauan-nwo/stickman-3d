@@ -66,7 +66,12 @@ export function loadHand(buffer, side, { skin = '#f0a070', sleeve = '#e8731c', o
           const base = new THREE.Quaternion().copy(rest[ch[1]]).multiply(new THREE.Quaternion().setFromAxisAngle(sprAxis[ch[1]], m * S.spread * Pz.spread * (i - 1.3) * .14)).multiply(new THREE.Quaternion().setFromAxisAngle(axis[ch[1]], S.curl * c * 1.45)); B[ch[1]].quaternion.copy(base);
           setRot(ch[2], axis[ch[2]], S.curl * c * 1.7); setRot(ch[3], axis[ch[3]], S.curl * c * 1.15); });
         const [tc, ta] = Pz.thumb, th = FINGERS.thumb;
-        B[th[0]].quaternion.copy(rest[th[0]]).multiply(new THREE.Quaternion().setFromAxisAngle(sprAxis[th[0]], m * S.thumb * ta * (S.tk || .75))).multiply(new THREE.Quaternion().setFromAxisAngle(axis[th[0]], S.curl * ta * .35));
-        setRot(th[1], axis[th[1]], S.curl * tc * .9); setRot(th[2], axis[th[2]], S.curl * tc * 1.1); } };
+        // большой палец: пясть поворачивается к ладони (противопоставление) вокруг оси вдоль пясти указательного, фаланги сгибаются к ладони
+        const T = api.th; B[th[0]].quaternion.copy(rest[th[0]]).multiply(new THREE.Quaternion().setFromAxisAngle(T.oppAx, (side === 'left' ? T.osL ?? T.os : T.os) * ta * T.oa)).multiply(new THREE.Quaternion().setFromAxisAngle(axis[th[0]], T.fs * ta * T.fa));
+        setRot(th[1], T.bendAx1, T.bs * tc * .85); setRot(th[2], T.bendAx2, T.bs * tc * 1.0); } };
+    // оси большого пальца в локальных координатах его костей: сгиб фаланг — вокруг оси «направление пальца × нормаль ладони», как у остальных,
+    // противопоставление — вокруг направления пясти указательного. Знаки подбираются на листе приёмки (api.th), по умолчанию — проверенные.
+    const lq = n => B[n].getWorldQuaternion(new THREE.Quaternion()).invert(), idxDir = P('index-finger-phalanx-proximal').sub(P('index-finger-metacarpal')).normalize();
+    api.th = { oppAx: idxDir.clone().applyQuaternion(lq('thumb-metacarpal')).normalize(), bendAx1: axis['thumb-phalanx-proximal'], bendAx2: axis['thumb-phalanx-distal'], oa: .9, fs: 1, fa: .3, bs: 1, os: -1, osL: 1 };   // знаки проверены на листе приёмки 2026-12-04: щепоть — большой палец к указательному, кулак — палец поперёк
     res(api); }, rej));
 }
