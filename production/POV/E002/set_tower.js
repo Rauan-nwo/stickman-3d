@@ -118,13 +118,26 @@ export function buildTower(scene, renderer) {
   const coolerBottle = new THREE.Mesh(new THREE.CylinderGeometry(.15, .15, .42, 14), new THREE.MeshToonMaterial({ color: 0x8fc4ee, gradientMap: grad, transparent: true, opacity: .75 })); coolerBottle.position.set(17.3, 1.22, -6.5); add(coolerBottle);
   B(.5, .04, .5, '#9aa3b2', 17.2, H - .01, -8.3); B(.46, .08, .46, '#2f3a52', 17.2, .46, -8.3);   // вент-решётка и стул под ней                                                                      // вент-решётка в переговорке
   // открытый офис: столы
+  // заставки мониторов: почта, таблица, график, экран блокировки — у каждого стола своя
+  const SCR = [0, 1, 2, 3, 4, 5].map(v => cTex(232, 136, (g, W2, H2) => { rs(400 + v); const bg = ['#1e2c4a', '#f2f4f7', '#0f1a2e', '#2a3d5c', '#eef1f5', '#123'][v]; g.fillStyle = bg; g.fillRect(0, 0, W2, H2);
+    if (v === 1 || v === 4) { g.fillStyle = '#3a6fb0'; g.fillRect(0, 0, W2, 12); for (let r = 0; r < 9; r++) { g.fillStyle = r % 2 ? '#e3e7ee' : '#fff'; g.fillRect(4, 16 + r * 13, W2 - 8, 12); g.fillStyle = '#8a93a3'; g.fillRect(8, 20 + r * 13, 30 + rnd() * 60, 4); g.fillRect(110, 20 + r * 13, 20 + rnd() * 40, 4); } }
+    else if (v === 2) { g.strokeStyle = '#4fd1a5'; g.lineWidth = 2; g.beginPath(); for (let x = 0; x < W2; x += 8) g.lineTo(x, 90 - Math.sin(x * .05) * 20 - rnd() * 18); g.stroke(); g.fillStyle = '#4a7fd6'; for (let q = 0; q < 8; q++) g.fillRect(14 + q * 26, 130 - (h => h)(10 + rnd() * 30), 14, 40); }
+    else { const gr = g.createLinearGradient(0, 0, W2, H2); gr.addColorStop(0, ['#2a4a7a', '', '', '#4a6a9a', '', '#1d3557'][v] || '#2a4a7a'); gr.addColorStop(1, '#0b1222'); g.fillStyle = gr; g.fillRect(0, 0, W2, H2); g.fillStyle = 'rgba(255,255,255,.85)'; g.font = 'bold 30px Segoe UI'; g.textAlign = 'center'; g.fillText(v === 0 ? '19:02' : 'CALDER & WREN', W2 / 2, H2 / 2 + 10); } }));
   const desks = new THREE.Group(), racks = new THREE.Group(); add(desks); add(racks);
   const deskOb = [];
   for (let ix = 0; ix < 7; ix++) for (const z of [-9.6, -5.6]) { const x = -15 + ix * 3.6; if (x > 9.5) continue;
-    box(1.7, .05, .8, '#d9d2c4', x, .74, z, desks); for (const sx of [-.78, .78]) box(.05, .72, .7, '#8f97a4', x + sx, .36, z, desks, false);
-    box(.6, .38, .04, '#1b2030', x, 1.1, z - .2, desks); box(.08, .14, .08, '#3a4150', x, .84, z - .2, desks, false);
-    const sc = new THREE.Mesh(new THREE.PlaneGeometry(.54, .32), basicM(ix % 3 ? '#27324d' : '#6f9ad8')); sc.position.set(x, 1.1, z - .178); desks.add(sc);
-    box(.46, .08, .46, '#2f3a52', x, .46, z + .75, desks); box(.46, .5, .07, '#2f3a52', x, .74, z + .98, desks, false);
+    // стол: столешница с кромкой, металлическая рама-«П», перегородка из ткани, монитор на ножке с заставкой, клавиатура, мышь, кресло на пяти лучах
+    box(1.7, .03, .8, '#e4ddd0', x, .755, z, desks); box(1.7, .02, .8, '#9a8f80', x, .73, z, desks, false);
+    for (const sx of [-.8, .8]) { box(.05, .7, .05, '#5d6675', x + sx, .36, z - .32, desks, false); box(.05, .7, .05, '#5d6675', x + sx, .36, z + .32, desks, false); box(.05, .04, .7, '#5d6675', x + sx, .03, z, desks, false); }
+    box(1.6, .3, .02, '#6b7486', x, .58, z - .38, desks, false);
+    box(1.74, .48, .04, '#56627a', x, 1.0, z - .42, desks); box(1.76, .03, .06, '#3a4150', x, 1.25, z - .42, desks, false);
+    box(.62, .38, .025, '#15181f', x, 1.12, z - .2, desks); box(.04, .16, .04, '#2a2f3d', x, .86, z - .23, desks, false); box(.22, .012, .16, '#2a2f3d', x, .776, z - .22, desks, false);
+    const sc = new THREE.Mesh(new THREE.PlaneGeometry(.58, .34), new THREE.MeshBasicMaterial({ map: SCR[(ix * 2 + (z > -7 ? 1 : 0)) % SCR.length], toneMapped: false })); sc.position.set(x, 1.12, z - .186); desks.add(sc);
+    box(.44, .015, .14, '#2a2f3d', x, .777, z + .12, desks, false); box(.06, .02, .09, '#2a2f3d', x + .34, .778, z + .14, desks, false);
+    { const ch = new THREE.Group(); ch.position.set(x + (rnd() - .5) * .3, 0, z + .78 + rnd() * .15); ch.rotation.y = (rnd() - .5) * .9; desks.add(ch);
+      box(.5, .08, .48, '#1f2633', 0, .48, 0, ch); box(.48, .55, .06, '#1f2633', 0, .82, .24, ch).rotation.x = -.12; box(.06, .2, .06, '#9aa3b2', 0, .34, 0, ch, false);
+      for (let q = 0; q < 5; q++) { const a = q * 1.2566, l = box(.04, .03, .3, '#3a4150', Math.sin(a) * .15, .06, Math.cos(a) * .15, ch, false); l.rotation.y = a; box(.05, .05, .05, '#15181f', Math.sin(a) * .3, .03, Math.cos(a) * .3, ch, false); }
+      for (const sx of [-.27, .27]) box(.04, .04, .3, '#2a2f3d', sx, .66, -.02, ch, false); }
     deskOb.push({ name: 'desk', min: [x - .9, z - .45], max: [x + .9, z + .45], desk: true }); }
   obstacles.push(...deskOb);
   for (let ix = 0; ix < 6; ix++) for (const z of [-9.6, -5.8]) { const x = -15 + ix * 4.2; if (x > 9.5) continue; box(1.8, 2.1, .6, '#8b93a3', x, 1.05, z, racks); for (let k = 0; k < 6; k++) box(.5, .32, .5, ['#c9a36a', '#b98a55', '#d8b98a'][k % 3], x - .55 + (k % 3) * .55, .5 + Math.floor(k / 3) * .9, z, racks, false); }
