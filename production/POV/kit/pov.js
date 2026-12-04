@@ -17,6 +17,7 @@ import HAND_R from './assets/hands/right.glb';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { fitText, wrapText, subtitle } from './hud.js';
@@ -111,7 +112,7 @@ export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines 
         c+=(h(gl_FragCoord.xy+uT)-.5)*.04;
         float lid=smoothstep(0.,.08,abs(vUv.y-.5)-(.5-uBlink*.52)); c*=1.-lid; gl_FragColor=vec4(c,1.); }` });
   const rt = new THREE.WebGLRenderTarget(W, H, { samples: 4, type: THREE.HalfFloatType });
-  const comp = new EffectComposer(renderer, rt); comp.setSize(W, H); comp.addPass(new RenderPass(scene, cam)); comp.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), .35, .4, .96)); comp.addPass(new OutputPass()); comp.addPass(fin);
+  const comp = new EffectComposer(renderer, rt); comp.setSize(W, H); comp.addPass(new RenderPass(scene, cam)); const ao = new GTAOPass(scene, cam, W, H); ao.updateGtaoMaterial({ radius: .6, distanceExponent: 1.4, thickness: 1.2, scale: 1.1, samples: 16 }); ao.blendIntensity = .9; comp.addPass(ao); comp.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), .35, .4, .96)); comp.addPass(new OutputPass()); comp.addPass(fin);
   let EY = { blink: 0, woozy: 0, frost: 0, scarf: 0, breath: 0, cold: 0, smoke: 0, scarfColor: '#7d3a34' };   // smoke: 0..1 — дым перед глазами (сверху гуще, у пола просвет)
   // ---- HUD
   function hud(t, o = {}) {

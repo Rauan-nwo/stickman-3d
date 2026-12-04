@@ -27,7 +27,7 @@ SEC = {'0:00': {'*': 'content'}, '0:50': {'*': 'anxious', '911': 'calm', 'MIA': 
        '2:35': {'*': 'determined', 'SAM': 'angry'}, '4:10': {'*': 'content'}, '5:40': {'*': 'determined'}, '5:55': {'*': 'scared', 'THEO': 'tired'}, '7:05': {'*': 'sad'},
        '7:20': {'*': 'anxious', 'MIA': 'content', 'THEO': 'tired'}, '8:25': {'*': 'determined', 'MIA': 'content', '911': 'calm'}, '9:40': {'*': 'sad', 'MIA': 'content', 'REYES': 'calm'},
        '10:20': {'*': 'content', 'ROSA': 'scared', 'THEO': 'tired'}}
-OVR = {"Dad. Nobody cares.": 'angry', "Sixty. That's floor sixty.": 'scared', "The procedure says we stay.": 'tired', "Dad. She's a kid.": 'angry', "Then you carry one.": 'sad',
+OVR = {"Dad. Nobody cares.": 'angry', "He's going up. What the hell?!": 'angry', "You brought the dumplings? Into a fire? Are you out of your mind?!": 'excited', "Sixty. That's floor sixty.": 'scared', "The procedure says we stay.": 'tired', "Dad. She's a kid.": 'angry', "Then you carry one.": 'sad',
        "Windows. It's climbing the outside.": 'scared', "Somebody opened a door. The pressure's gone.": 'anxious', "Sixty-five is the next way in. Two flights.": 'tired',
        "That's all I ever wanted. One person. One thing.": 'sad', "They see us!": 'excited', "Two! Two of us!": 'excited', "They're cold.": 'sad', "...Dad.": 'sad', "Dad?": 'scared', "DAD!": 'scared',
        "There is now.": 'sad', "Right behind me. You promised.": 'sad', "...Yeah. He's right behind me.": 'sad', "I'll bring people.": 'content', "Call me when you're both dead.": 'angry'}

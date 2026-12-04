@@ -209,8 +209,15 @@ export function buildTower(scene, renderer) {
   for (let k = -1; k <= LV; k++) { const y = -k * FH;
     B(3.4, .16, 1.4, CON, SX + 1.7, y - .08, .7); B(3.4, .16, 1.32, CON, SX + 1.7, y - FH / 2 - .08, 5.14);                // площадка у двери и промежуточная
     for (let i = 0; i < 11; i++) { B(1.1, RISE, RUN, CON, SX + .6, y - (i + 1) * RISE + RISE / 2, 1.4 + i * RUN + RUN / 2, 0, i % 2 === 0); B(1.1, RISE, RUN, CON, SX + 2.8, y - FH / 2 - (i + 1) * RISE + RISE / 2, 4.48 - i * RUN - RUN / 2, 0, i % 2 === 0); }
-    for (const [px, y0] of [[SX + 1.18, y], [SX + 2.22, y - FH / 2]]) { const g = new THREE.BoxGeometry(.08, .9, 3.2); const m = new THREE.Mesh(g, M(CON2)); m.position.set(px, y0 - FH / 4 + .25, 2.94); m.rotation.x = Math.atan2(FH / 2, 3.08); add(m); m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g), inkLine));   // парапет марша
-      const r = new THREE.Mesh(new THREE.BoxGeometry(.06, .06, 3.3), M('#c8322e')); r.position.set(px, y0 - FH / 4 + .78, 2.94); r.rotation.x = m.rotation.x; add(r); }                              // поручень
+    // перила: косоур по краю марша, стойки на каждой второй ступени, поручень по уклону; на площадках — горизонтальное ограждение колодца
+    const RM = M('#c8322e'), PM = M('#3a3d44'), ang = Math.atan2(FH / 2, 3.08), L = Math.hypot(FH / 2, 3.08);
+    for (const [px, y0] of [[SX + 1.18, y], [SX + 2.22, y - FH / 2]]) {
+      const st = new THREE.Mesh(new THREE.BoxGeometry(.1, .22, L), M(CON2)); st.position.set(px, y0 - FH / 4 - .14, 2.94); st.rotation.x = ang; add(st); st.add(new THREE.LineSegments(new THREE.EdgesGeometry(st.geometry), inkLine));
+      const r = new THREE.Mesh(new THREE.BoxGeometry(.06, .06, L + .05), RM); r.position.set(px, y0 - FH / 4 + .92, 2.94); r.rotation.x = ang; add(r); r.add(new THREE.LineSegments(new THREE.EdgesGeometry(r.geometry), inkLine));
+      for (let i = 0; i <= 11; i += 2) { const zz = 1.4 + i * RUN + RUN / 2, yy = y0 - (i + 1) * RISE * (px < SX + 1.7 ? 1 : 1); const b = new THREE.Mesh(new THREE.BoxGeometry(.03, .92, .03), PM); b.position.set(px, yy + .46, px < SX + 1.7 ? zz : 4.48 - (zz - 1.4)); add(b); } }
+    for (const [zz, yy, z0, z1] of [[.7, y, 1.4, 1.4], [5.14, y - FH / 2, 4.48, 4.48]]) {
+      const hz = zz < 3 ? 1.4 : 4.48, r = new THREE.Mesh(new THREE.BoxGeometry(1.1, .06, .06), RM); r.position.set(SX + 1.7, yy + .92, hz); add(r); r.add(new THREE.LineSegments(new THREE.EdgesGeometry(r.geometry), inkLine));
+      for (let q = 0; q < 5; q++) { const b = new THREE.Mesh(new THREE.BoxGeometry(.03, .92, .03), PM); b.position.set(SX + 1.2 + q * .25, yy + .46, hz); add(b); } }
     // северная стена с проёмом двери x SX+2.3…+3.3 (над восточным маршем)
     B(2.3, FH, .2, conM, SX + 1.15, y + FH / 2, -.1, 0, false); B(.2, FH, .2, conM, SX + 3.4, y + FH / 2, -.1, 0, false); B(1.0, FH - 2.1, .2, conM, SX + 2.8, y + 2.1 + (FH - 2.1) / 2, -.1, 0, false);
     if (k >= 0 && k < LV) { const piv = new THREE.Group(); piv.position.set(SX + 2.3, y, -.02); add(piv); box(1.0, 2.08, .06, '#566079', .5, 1.04, 0, piv); box(.3, .05, .1, '#d8dbe2', .7, 1.05, .07, piv, false);

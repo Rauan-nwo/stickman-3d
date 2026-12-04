@@ -47,7 +47,7 @@ SAM (YOU): Five minutes. In and out.
 [Тео у стола раскладывает ламинированные карточки. На каждой крупно: `IN CASE OF FIRE` и номер `EXT 8012`. Оранжевый жилет торчит из ящика.]
 THEO: You brought the dumplings. Sit. Eat with me.
 SAM (YOU): Can't. People are waiting.
-DANA: Run, kid. He's laminating again.
+DANA: Run, kid. He's about to start with his rules again.
 THEO: Fire drill Thursday. Ten sharp. One card per desk.
 DANA: Eleven years. Not one person ever called that number.
 SAM (YOU): Dad. Nobody cares.
@@ -65,7 +65,7 @@ THEO: Sixty. That's floor sixty.
 
 [Плашка `FLOOR 80 · 01:30`. Угол: `FIRE: 60`. Лифтовый холл. Табло: `OUT OF SERVICE`. Ниже строка поменьше: `FL 60 CLOSED — RENOVATION`.]
 [Дана жмёт кнопку.]
-THEO: Never the elevator. It goes where the fire is.
+THEO: Do not take the elevator. Whatever happens. It goes where the fire is.
 [Карточка внизу кадра: `THEO'S RULE 1 · NEVER THE ELEVATOR`.]
 [Сэм набирает 911. Громкая связь.]
 911: Nine-one-one. What's your emergency?
@@ -76,7 +76,7 @@ SAM (YOU): No. Not yet.
 [Тео выдыхает. Он впервые выглядит спокойным.]
 THEO: You heard her. We stay. That's the procedure.
 SAM (YOU): We just sit here?
-THEO: Fire's twenty floors down. A closed door buys an hour.
+THEO: Fire's twenty floors down. A closed door helps us hold out longer.
 [Карточка: `RULE 2 · A CLOSED DOOR BUYS TIME`.]
 [Сэм фотографирует план эвакуации на стене. В телефоне план превращается в разрез башни: `YOU · 80`, красная точка `60`, две лестницы `A` и `B`.]
 
@@ -111,13 +111,14 @@ DANA: Call me when you're both dead.
 ## 2:35–4:10 · FLOOR 79 → 72 · 04:00 · Лестница A
 
 [Дверь захлопывается, щёлкает замок. Плашка считает этажи по табличкам.]
-THEO: Stair doors lock behind you. Every one.
-THEO: You get back in on every fifth floor. Seventy-five. Seventy. Sixty-five.
+THEO: Stair doors lock from the inside. You can't open them.
+THEO: You can only get back onto a floor on every fifth one. Seventy-five. Seventy. Sixty-five.
 [Карточка: `RULE 3 · RE-ENTRY EVERY FIFTH FLOOR`.]
 [Сэм перегибается через перила. Взгляд вниз: колодец на двадцать этажей, на дне дрожит рыжий свет, по нему поднимается серое.]
 SAM (YOU): …That's a long way down.
 THEO: Don't look. Hand on the rail. Count landings.
 [Сверху догоняют люди. Толкают. Женщина спотыкается — рука Сэма ловит её за локоть.]
+[Снизу тянет гарью. Тео и Сэм на ходу прикрывают рот и нос рукой — локтем, рукавом. Дальше так и спускаются.]
 [На ходу, на выдохе, не глядя друг на друга.]
 SAM (YOU): You were going to sit there.
 THEO: I was going to follow the rule.
@@ -132,7 +133,7 @@ REYES: Cross at seventy. Take B.
 THEO: There's a child on sixty-five. Break room.
 REYES: Sixty-five, break room. I'll call it. Don't go below it.
 [Пожарный уходит вверх. На разрезе в телефоне лестница A ниже 66-го заливается серым.]
-SAM (YOU): He's going up.
+SAM (YOU): He's going up. What the hell?!
 THEO: That's the job.
 
 ## 4:10–5:40 · FLOOR 70 → 67 · 10:30 · Чистая лестница
@@ -146,7 +147,7 @@ THEO: Feel that? Fans. They push air in. Keep smoke out.
 [Карточка: `RULE 4 · STAIR B IS PRESSURIZED — WHILE EVERY DOOR STAYS SHUT`.]
 [Идут вниз. Впервые тихо. Тео достаёт из кармана контейнер и протягивает через плечо.]
 THEO: Eat. You didn't eat.
-SAM (YOU): You brought the dumplings? Into a fire?
+SAM (YOU): You brought the dumplings? Into a fire? Are you out of your mind?!
 THEO: You brought them eighty floors. Seemed rude to leave them.
 [Сэм берёт один. Смеётся.]
 SAM (YOU): Why do you do it? The drills. The cards.
