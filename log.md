@@ -488,3 +488,6 @@ touched: raw/research/2026-12-04-pov-hits-dynamics-study.md
 
 ## [2026-12-04 04:40] video | POV E002 — первая версия отклонена Рауаном (похожа на E001, нет эмоций); сценарий v2 «отец и сын» на утверждении; руки героя-зрителя — новый модуль kit/hands.js
 touched: production/POV/E002/script_v2.md, production/POV/kit/hands.js, wiki/videos/E002-80th-floor-fire.md
+
+## [2026-12-04 15:30] video | POV E002 v2: озвучка ElevenLabs с эмоциями, правки фраз Рауана, перестройка мира (город, офис, комнаты, лестница, двери), уроки дня
+touched: production/POV/E002/*, production/POV/kit/pov.js, wiki/craft/pov-production-workflow.md
