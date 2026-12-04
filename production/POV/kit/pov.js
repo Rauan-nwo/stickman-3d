@@ -85,11 +85,11 @@ export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines 
     pose(p) { phPose = p; },
     // key — строка состояния экрана (перерисовка только при смене); fn(g, x, y, w, h) рисует содержимое экрана
     screen(key, fn, { glove = false } = {}) { if (key === phKey) return; phKey = key; const g = PH.g; g.clearRect(0, 0, 600, 1000);
-      const hc = glove ? '#5a6f8a' : skin; drawSleeve(g, 600, 1100, 440, 880, 170); blob(g, 350, 850, 130, 104, -.3, hc);
-      g.lineCap = 'round'; for (let i = 0; i < 4; i++) { const y = 380 + i * 96; for (const [w, c] of [[66, ink], [44, hc]]) { g.beginPath(); g.moveTo(520, y + 26); g.lineTo(486, y); g.lineWidth = w; g.strokeStyle = c; g.stroke(); } }   // пальцы обхватывают корпус справа
+      // рука, держащая телефон, — трёхмерная кисть (H3.R) позади экрана; на холсте только корпус телефона
+
       g.beginPath(); g.roundRect(110, 60, 380, 760, 44); g.fillStyle = '#1d1f27'; g.fill(); g.lineWidth = 7; g.strokeStyle = ink; g.stroke();
       g.save(); g.beginPath(); g.roundRect(130, 82, 340, 716, 30); g.clip(); fn(g, 130, 82, 340, 716); g.restore();
-      g.lineCap = 'round'; for (const [w, c] of [[86, ink], [64, hc]]) { g.beginPath(); g.moveTo(70, 800); g.quadraticCurveTo(84, 690, 156, 590); g.lineWidth = w; g.strokeStyle = c; g.stroke(); }   // большой палец на экране
+
       PH.tex.needsUpdate = true; },
   };
   // ---- руки героя-зрителя (kit/hands.js): полноэкранный холст поверх сцены. Два способа задать:
@@ -167,7 +167,9 @@ export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines 
     { const st0 = handKeys ? handsAt(handKeys, t) : handNow, st = { ...st0 }; if (PH.m.visible) delete st.R;
       const q = camRaw(Math.max(0, t - .12)), yaw = v => Math.atan2(v.l.x - v.p.x, v.l.z - v.p.z); let dy = yaw({ p, l }) - yaw(q); if (dy > Math.PI) dy -= 2 * Math.PI; if (dy < -Math.PI) dy += 2 * Math.PI;
       const swayX = Math.max(-.035, Math.min(.035, dy * .22)), th = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)), D = .34;
-      for (const sd of ['L', 'R']) { const h = H3[sd], s0 = st[sd]; if (!h) continue; h.group.visible = !!s0; if (!s0) continue;
+      if (PH.m.visible && H3.R) { const h = H3.R, pp = PH.m.position, up = phPose === 'up'; h.group.visible = true; h.pose(POSES3.grip);   // правая рука держит телефон: ладонь к себе, пальцы обхватывают корпус позади экрана
+        h.place(new THREE.Vector3(pp.x + .055, pp.y - .085, pp.z + .03), new THREE.Vector3(-.28, 1, up ? .15 : .05), new THREE.Vector3(.15, .1, 1)); h.group.scale.setScalar(.95); }
+      for (const sd of ['L', 'R']) { const h = H3[sd], s0 = st[sd]; if (!h) continue; if (sd === 'R' && PH.m.visible) continue; h.group.visible = !!s0; if (!s0) continue;
         h.pose(typeof s0.pose === 'string' ? toPose3(s0.pose) : (s0.pose && s0.pose.curl && Array.isArray(s0.pose.thumb) ? s0.pose : toPose3(s0.pose)));
         const side = sd === 'L' ? -1 : 1, kp = palmK(s0.pose), br = Math.sin(t * Math.PI * 2 * .25 + side) * .003, tr = s0.tremble ? [Math.sin(t * 71 + side) * .0025 * s0.tremble, Math.sin(t * 83 + side) * .0025 * s0.tremble] : [0, 0];
         const x = ((s0.at[0] + swayX) * 2 - 1) * th * cam.aspect * D + tr[0], y = -(s0.at[1] * 2 - 1) * th * D - .02 + br + tr[1];   // запястье чуть выше точки at: в кадре видна манжета   // at — запястье в долях кадра
