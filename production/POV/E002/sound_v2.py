@@ -71,8 +71,8 @@ put(amb, (bp(w, 150, 1400) * (1 + .12 * np.sin(2 * np.pi * 7.3 * t)) + np.sin(2 
 rumble = lp(w, 85) * (1 + .5 * np.sin(2 * np.pi * .37 * t) * np.sin(2 * np.pi * .13 * t + 1))
 put(amb, rumble * env([(0, 0), (E['thump'], 0), (E['thump'] + 2, .2), (E['doorA'], .3), (E['f72'], .4), (E['f70'], .3), (E['stairB'], .2), (E['heat'], .7), (E['tie'], .9), (E['door65'], .5), (E['climax'], .6), (E['silence'], .75), (E['f60'], .5), (E['street'], .1), (E['end_q'], 0), (DUR, 0)]), 0, lu=-27)
 ph = np.cumsum(2 * np.pi * (700 + 250 * np.sin(2 * np.pi * .33 * t)) / SR); siren = np.sin(ph) * .6 + np.sin(ph * 2) * .15
-put(amb, lp(siren, 900) * env([(0, 0), (E['to_window'], 0), (E['look_down'], 1), (E['lobby'], .25), (E['doorA'], 0), (E['climax'], 0), (E['window'], .8), (E['silence'], 1), (E['rescued'], .4), (E['f60'], 0), (DUR, 0)]), 0, lu=-40)
-put(amb, lp(siren, 2600) * zmask(('st',), .8), 0, lu=-31, p=.4)
+put(amb, lp(siren, 900) * env([(0, 0), (E['to_window'], 0), (E['look_down'], .6), (E['look_down'] + 6, .6), (E['look_down'] + 10, 0), (E['window'], 0), (E['window'] + 1, .5), (E['window'] + 9, 0), (DUR, 0)]), 0, lu=-46)   # сирена внизу — только когда смотрим в окно (приёмка: «надоедает»)
+put(amb, lp(siren, 2600) * env([(0, 0), (E['street'], 0), (E['street'] + 1, 1), (E['street'] + 14, 1), (E['street'] + 22, .25), (DUR, .25)]), 0, lu=-37, p=.4)
 put(amb, (lp(w, 140) * (1 + .5 * np.sin(2 * np.pi * 23 * t)) + np.sin(2 * np.pi * 46 * t) * .3) * zmask(('st',), .8), 0, lu=-33, p=-.3)
 wind = np.cumsum(w) * .01; wind = wind - lp(wind, 3); put(amb, lp(bp(wind, 80, 500), 600) * zmask(('st',), .8), 0, lu=-35)
 babble = bp(w, 300, 1800) * (.5 + .5 * np.abs(np.sin(2 * np.pi * 3.1 * t) * np.sin(2 * np.pi * 1.7 * t))) * env([(0, 0), (E['lock_click'], 0), (E['descend'], .7), (E['crowd'], 1), (E['silence_steps'], .3), (E['f72'], 0), (DUR, 0)])
@@ -252,6 +252,36 @@ vt = E['find_dad'] + .3; put(mus, music(fam(vt, step=.7, vel=40) + chords(vt, DM
 mute = np.ones(N); a, b = int(E['silence'] * SR), int(E['knock'] * SR); mute[a:b] = np.interp(np.arange(b - a) / SR, [0, .6, (b - a) / SR - .4, (b - a) / SR], [1, .14, .14, 1]); amb *= mute[None]; mus *= mute[None]   # «почти тишина»: room tone остаётся
 a, b = int(BLIND[0] * SR), int(BLIND[1] * SR); amb[:, a:b] = lp(amb[:, a:b], 1400)
 # мягкий дакинг музыки под речь: −5 дБ, атака ~100 мс, отпуск ~500 мс (по огибающей голосов)
+# ---------- сквозная музыка-сопровождение (приёмка 2026-12-04: «фоновая композиция, атмосфера, как в кино») ----------
+# по raw/research/2026-12-01-thriller-sound-study.md: ковёр струнных весь фильм; ужас «из низа» (педаль); остинато 1–2 ноты в напряжении,
+# ступени каждые ~20 с; долины 20–40 с одним инструментом; обрыв (не затухание) перед главными ударами; финал одним куском
+MINP = [(38, [53, 57, 62]), (34, [53, 58, 62]), (41, [53, 57, 60]), (36, [52, 55, 60])]   # Dm  Bb  F  C
+MAJP = [(38, [54, 57, 62]), (35, [54, 59, 62]), (43, [55, 59, 62]), (45, [54, 57, 61])]   # D  Bm  G  A
+WARM = [(E['stairB'] + 4, E['glass']), (E['rescued'], E['f60']), (E['street'], DUR)]
+warm = lambda x: any(a <= x < b for a, b in WARM)
+pad = []
+for i, x in enumerate(np.arange(0, DUR, 8.0)):
+    root, ch = (MAJP if warm(x) else MINP)[i % 4]
+    pad += [(x, 'cellos', root + 12, 8.6, 26)] + [(x + .15 * j, 'violas', m, 8.6 - .15 * j, 22) for j, m in enumerate(ch)]
+padlvl = env([(0, .35), (E['to_window'], .45), (E['look_down'], .8), (E['landline_ring'] - .6, .8), (E['landline_ring'] - .55, 0), (E['pickup'] + 2, 0), (E['pickup'] + 5, .55),
+              (E['choice1'], .9), (E['silence_steps'], 1), (E['silence_steps'] + .05, 0), (E['reyes_in'] + 6, 0), (E['reyes_in'] + 10, .4), (E['stairB'], .5), (E['stairB'] + 4, .55),
+              (E['glass'] - .05, .55), (E['glass'], 0), (E['heat'] + 2, 0), (E['heat'] + 5, .9), (E['taps_stop'], 1), (E['taps_stop'] + .05, 0), (E['find_theo'] + 2, 0), (E['find_theo'] + 5, .6),
+              (E['door65'], .5), (E['see_mia'], .45), (E['dad_ring'] - .5, .45), (E['dad_ring'] - .45, 0), (E['look_card'], 0), (E['look_card'] + 3, .6), (E['climax'], .9),
+              (E['phone_dies'], 1), (E['phone_dies'] + .05, 0), (E['knock'], 0), (E['rescued'], .2), (E['rescued'] + 4, .5), (E['f60'], .6), (E['see60'], .8),
+              (E['street'] - .05, .8), (E['street'], 0), (E['street'] + 3, .7), (E['end_q'], 1), (E['end_q'] + 6, 0), (DUR, 0)])
+put(mus, music(pad, wet=.6, lpf=5000) * padlvl[None], 0, db=-23)
+# низкая педаль D (контрабас) — опасность: лестница A, дым, вслепую, кульминация, 60-й
+DANGER = [(E['choice1'], E['silence_steps']), (E['heat'] + 2, E['taps_stop']), (E['climax'], E['phone_dies']), (E['f60'], E['street'] - .05)]
+ped = [(x, 'contrabass', 26, 6.4, 34) for a, b in DANGER for x in np.arange(a, b - 1, 6.0)]
+put(mus, music(ped, wet=.4) * env([(0, 0)] + sum([[(a, 0), (a + 2, 1), (b - .05, 1), (b, 0)] for a, b in DANGER], []) + [(DUR, 0)])[None], 0, db=-20)
+# остинато пианино: две ноты + «неправильная» (Eb над D), плотность растёт ступенями по 20 с
+ost = []
+for a, b in DANGER:
+    x, k = a + 1, 0
+    while x < b - .5:
+        stepn = int((x - a) // 20); dt = [.6, .45, .3, .3][min(3, stepn)]; m = [74, 69, 74, 75][k % 4] + (1 if stepn >= 3 and k % 8 == 7 else 0)
+        ost.append((x, 'piano', m, .5, 20 + 3 * min(3, stepn))); x += dt; k += 1
+put(mus, music(ost, wet=.45, lpf=3500), 0, db=-27)
 ve = np.abs(vox).max(0); ve = lp(ve, 8); duck = 1 - .44 * np.clip(ve / (np.percentile(ve[ve > 1e-4], 70) if (ve > 1e-4).any() else 1), 0, 1)
 mus *= lp(duck, 2)[None]
 endm = env([(0, 1), (E['end_q'], 1), (E['end_q'] + .3, .2), (DUR, .2)]); amb *= endm[None]
@@ -271,7 +301,7 @@ _DC = [_load(f'door_close{i}.ogg') for i in range(1, 5)]                        
 for ev, lu in [('lock_click', -20), ('door_slam', -16), ('door65', -20), ('theo_doors', -24), ('open_break', -25)]:
     if ev in E: put(fx, _DC[int(rng.integers(4))].astype(np.float32), E[ev] + (.9 if ev == 'theo_doors' else 0), lu=lu)
 _sir = _load('siren.wav'); _sl = np.tile(_sir, int(np.ceil(len(t) / len(_sir))) + 1)[:len(t)]   # живая сирена: окно, 65-й, улица
-put(amb, lp(_sl, 3000) * env([(0, 0), (E['to_window'], 0), (E['look_down'], .7), (E['lobby'], .15), (E['doorA'], 0), (E['window'], 0), (E['window'] + 1, .6), (E['silence'], .7), (E['f60'], 0), (E['street'], 0), (E['street'] + .5, 1), (DUR, 1)]), 0, lu=-30, p=-.3)
+put(amb, lp(_sl, 3000) * env([(0, 0), (E['to_window'], 0), (E['look_down'], .5), (E['look_down'] + 8, 0), (E['window'], 0), (E['window'] + 1, .5), (E['window'] + 10, 0), (E['street'], 0), (E['street'] + .5, 1), (E['street'] + 15, 1), (E['street'] + 24, .2), (DUR, .2)]), 0, lu=-36, p=-.3)
 mix = amb + fx + mus + vox
 mix = Pedalboard([Limiter(threshold_db=-1.5, release_ms=120)])(mix, SR)
 mix = mix[:, :int(DUR * SR)]

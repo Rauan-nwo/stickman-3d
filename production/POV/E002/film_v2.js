@@ -52,8 +52,8 @@ THEO.track([
   { t0: E.pickup, t1: E.to_doorA + 1.0, stand: [-3.0, -8.6], look: 'camera' },
   { t0: E.to_doorA + 1.0, t1: E.doorA, walk: [[-3.0, -8.6], [-2.4, -7.0], [1.2, -6.9], [1.4, -3.6], [3.0, -2.2]], run: true },
   { t0: E.doorA, t1: E.descend - 1.2, stand: [SX + .9, .5, 0], look: 'camera', cut: true, close: true },
-  { t0: E.descend - 1.2, t1: E.silence_steps, walk: [[SX + .9, .5, 0], ...A_DOWN.slice(2)], close: true },
-  HID(E.silence_steps, E.f72),
+  { t0: E.descend - 1.2, t1: E.f72 - .2, walk: [[SX + .9, .5, 0], ...A_DOWN.slice(2, -1)], close: true },   // на полмарша впереди, не на два (пропадал за лестницей, 3:29)
+  HID(E.f72 - .2, E.f72),
   { t0: E.f72, t1: E.f70, stand: [SX + 1.9, .45, 0], look: 'camera', cut: true, close: true },
   { t0: E.f70, t1: E.f70 + 2.4, walk: [[4.0, -2.2], [1.0, -2.2]], cut: true },
   { t0: E.f70 + 2.4, t1: E.f70_cross, stand: [1.0, -2.2], look: 'camera' },
