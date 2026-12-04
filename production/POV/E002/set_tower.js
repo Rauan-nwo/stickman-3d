@@ -374,15 +374,46 @@ export function buildTower(scene, renderer) {
   // =====================================================================================================================
   // УЛИЦА: x = STX. Земля, основание башни, машины с мигалками, снег.
   // =====================================================================================================================
-  { const gm = new THREE.Mesh(new THREE.PlaneGeometry(90, 70), new THREE.MeshToonMaterial({ color: 0xcfd8e8, gradientMap: grad })); gm.rotation.x = -Math.PI / 2; gm.position.set(STX, 0, 0); add(gm);
-    const fT = cTex(512, 2048, (g, W2, H2) => { g.fillStyle = '#141a2c'; g.fillRect(0, 0, W2, H2); rs(81); for (let r = 0; r < 90; r++) for (let c = 0; c < 14; c++) { const y = H2 - 40 - r * 22, burntRow = r >= 59 && r <= 61; g.fillStyle = burntRow ? '#050505' : (rnd() > .62 ? (rnd() > .7 ? '#ffe2a0' : '#9fb8e8') : '#1d2740'); g.fillRect(20 + c * 34, y, 26, 14); }
-      const sm = g.createLinearGradient(0, H2 - 40 - 61 * 22, 0, H2 - 40 - 86 * 22); sm.addColorStop(0, 'rgba(8,8,8,.9)'); sm.addColorStop(1, 'rgba(8,8,8,0)'); g.fillStyle = sm; g.fillRect(60, H2 - 40 - 86 * 22, 300, 25 * 22); });
+  { // земля: заснеженный асфальт с колеями, тротуар с бордюром, сугробы
+    const gT = cTex(1024, 1024, (g, W2) => { g.fillStyle = '#c9cfd8'; g.fillRect(0, 0, W2, W2); rs(71);
+      for (let q = 0; q < 70; q++) { const x = rnd() * W2, y = rnd() * W2, r = 30 + rnd() * 120, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(70,74,84,.35)'); gr.addColorStop(1, 'rgba(70,74,84,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+      g.strokeStyle = 'rgba(40,44,54,.5)'; for (let q = 0; q < 10; q++) { g.lineWidth = 10 + rnd() * 8; g.beginPath(); const x0 = rnd() * W2; g.moveTo(x0, 0); g.bezierCurveTo(x0 + 80, 300, x0 - 80, 700, x0 + 40 * (rnd() - .5), W2); g.stroke(); }
+      for (let q = 0; q < 9000; q++) { g.fillStyle = `rgba(255,255,255,${rnd() * .25})`; g.fillRect(rnd() * W2, rnd() * W2, 2, 2); } }, [5, 4]);
+    const gm = new THREE.Mesh(new THREE.PlaneGeometry(90, 70), new THREE.MeshToonMaterial({ color: 0xffffff, map: gT, gradientMap: grad })); gm.rotation.x = -Math.PI / 2; gm.position.set(STX, 0, 0); add(gm);
+    B(60, .16, 5, '#d8dde6', STX, .08, -14.8); B(60, .2, .25, '#8f97a4', STX, .1, -12.2, 0, false);                                      // тротуар у башни и бордюр
+    rs(72); for (let q = 0; q < 26; q++) { const d = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 8), new THREE.MeshToonMaterial({ color: 0xf2f5fa, gradientMap: grad })); const side = q % 2 ? 1 : -1; d.position.set(STX - 28 + q * 2.3, 0, side > 0 ? -12.6 + rnd() * .4 : 12 + rnd() * 3); d.scale.set(1.2 + rnd(), .3 + rnd() * .35, .8 + rnd() * .6); add(d); }
+    // башня: фасад с горящим 60-м, вход с козырьком и светлым лобби
+    const fT = cTex(512, 2048, (g, W2, H2) => { g.fillStyle = '#141a2c'; g.fillRect(0, 0, W2, H2); rs(81); for (let r = 0; r < 90; r++) for (let c = 0; c < 14; c++) { const y = H2 - 40 - r * 22, burntRow = r >= 59 && r <= 61; g.fillStyle = burntRow ? (rnd() > .5 ? '#ff8a2a' : '#2a0a04') : (rnd() > .62 ? (rnd() > .7 ? '#ffe2a0' : '#9fb8e8') : '#1d2740'); g.fillRect(20 + c * 34, y, 26, 14); }
+      for (let c = 0; c <= 14; c++) { g.fillStyle = '#0b0f1a'; g.fillRect(14 + c * 34, 0, 4, H2); }
+      const sm = g.createLinearGradient(0, H2 - 40 - 61 * 22, 0, H2 - 40 - 86 * 22); sm.addColorStop(0, 'rgba(20,16,14,.85)'); sm.addColorStop(1, 'rgba(20,16,14,0)'); g.fillStyle = sm; g.fillRect(40, H2 - 40 - 86 * 22, 380, 25 * 22); });
     const f = new THREE.Mesh(new THREE.PlaneGeometry(40, 160), new THREE.MeshBasicMaterial({ map: fT, fog: false })); f.position.set(STX, 80, -18); add(f);
-    B(44, 5, .6, '#2a3142', STX, 2.5, -17.6, 0, false); for (let i = -3; i <= 3; i++) B(.5, 5, .7, '#3a4256', STX + i * 6, 2.5, -17.3); }
-  const trucks = [[STX - 7, -8, .25], [STX + 6, -9.5, -.2], [STX + 13, -5, .5]].map(([x, z, ry], i) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; add(g); box(2.4, 2.2, 6.2, i === 2 ? '#e8e8ea' : '#c8322e', 0, 1.5, 0, g); box(2.3, 1.2, 1.8, i === 2 ? '#e8e8ea' : '#c8322e', 0, 2.0, 3.6, g); box(2.2, .7, .1, '#9fc0e8', 0, 2.2, 4.52, g, false);
-    for (const [wx, wz] of [[-1.1, -2], [1.1, -2], [-1.1, 2.6], [1.1, 2.6]]) { const w = cyl(.5, .3, '#1a1a1e', wx, .5, wz, g, 12); w.rotation.z = Math.PI / 2; }
-    const l1 = new THREE.PointLight(0xff2a2a, 0, 16, 1.4), l2 = new THREE.PointLight(0x2a5aff, 0, 16, 1.4); l1.position.set(-.7, 3.1, 3.4); l2.position.set(.7, 3.1, 3.4); g.add(l1); g.add(l2);
-    const b1 = box(.4, .18, .3, new THREE.MeshBasicMaterial({ color: 0xff3030 }), -.6, 2.72, 3.4, g, false), b2 = box(.4, .18, .3, new THREE.MeshBasicMaterial({ color: 0x3060ff }), .6, 2.72, 3.4, g, false); return { g, l1, l2, b1, b2 }; });
+    const lobT = cTex(512, 128, (g, W2, H2) => { g.fillStyle = '#ffe6b8'; g.fillRect(0, 0, W2, H2); for (let c = 0; c < 8; c++) { g.fillStyle = '#5a5040'; g.fillRect(c * 64, 0, 4, H2); } g.fillStyle = 'rgba(90,70,50,.5)'; g.fillRect(180, 40, 150, 88); });
+    const lob = new THREE.Mesh(new THREE.PlaneGeometry(24, 5), new THREE.MeshBasicMaterial({ map: lobT })); lob.position.set(STX, 2.5, -17.65); add(lob);
+    B(14, .3, 3.2, '#2a3142', STX, 5.2, -16.2); B(44, .6, .6, '#2a3142', STX, 5.6, -17.6, 0, false);
+    const lobL = new THREE.PointLight(0xffd7a0, 3, 14, 1.5); lobL.position.set(STX, 3, -14.5); add(lobL);
+    // соседние дома по бокам улицы
+    rs(73); for (const sd of [-1, 1]) for (let q = 0; q < 4; q++) { const h = 18 + rnd() * 30, w = 10 + rnd() * 6; const wT = cTex(256, 512, (g, W2, H2) => { g.fillStyle = '#161c2c'; g.fillRect(0, 0, W2, H2); for (let r = 0; r < 24; r++) for (let c = 0; c < 6; c++) { g.fillStyle = rnd() > .55 ? (rnd() > .6 ? '#ffd9a0' : '#8fa8d8') : '#20283c'; g.fillRect(14 + c * 40, 10 + r * 21, 26, 12); } });
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: wT, fog: false })); m.position.set(STX + sd * (30 + q * 12), h / 2, -20 + q * 4); m.rotation.y = -sd * .5; add(m); }
+    // оцепление: стойки, лента, конусы
+    for (let q = 0; q < 9; q++) { const x = STX - 16 + q * 4; CY(.04, 1.0, '#e8e8ea', x, .5, -10.6, 8, false); B(.3, .04, .3, '#222', x, .02, -10.6, 0, false); if (q) B(4, .06, .01, '#f2c230', x - 2, .95, -10.6, 0, false); }
+    for (const [x, z] of [[-4, -1], [-2.5, -1.4], [15, 2], [17, 1.2]]) { CY(.18, .55, '#ff6a1a', STX + x, .28, z, 10, false, .02); B(.4, .04, .4, '#222', STX + x, .02, z, 0, false); }
+    // фонари вдоль улицы
+    for (const x of [-18, -6, 6, 18]) { CY(.07, 6.5, '#3a3f4a', STX + x, 3.25, 9.5, 8, false); B(.9, .12, .3, '#3a3f4a', STX + x + .4, 6.5, 9.5, 0, false); B(.5, .06, .25, new THREE.MeshBasicMaterial({ color: 0xffe2b0 }), STX + x + .6, 6.42, 9.5, 0, false);
+      const L = new THREE.PointLight(0xffc888, 2.2, 16, 1.6); L.position.set(STX + x + .6, 6.2, 9.5); add(L); } }
+  // машины: пожарные с лестницей и кабиной, скорая открытыми задними дверями к камере (Тео сидит на подножке)
+  const trucks = [[STX - 7, -8, .25], [STX + 4, -7.5, -.2], [STX + 12.7, -8.7, 2.38]].map(([x, z, ry], i) => { const amb = i === 2, col = amb ? '#eef0f2' : '#c42a26', g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; add(g);
+    box(2.4, 2.3, 4.6, col, 0, 1.75, -.8, g); box(2.3, 1.9, 1.9, col, 0, 1.55, 2.5, g);                                             // кузов и кабина
+    box(2.32, .8, .05, '#9fc0e8', 0, 2.05, 3.46, g, false); for (const sx of [-1.16, 1.16]) box(.05, .7, 1.0, '#9fc0e8', sx, 2.05, 2.6, g, false);  // лобовое и боковые стёкла
+    box(2.42, .22, 6.6, amb ? '#e06a1a' : '#e8e2d0', 0, 1.2, 0, g, false); box(2.3, .25, .2, '#2a2f3d', 0, .6, 3.5, g, false);         // полоса, бампер
+    for (const [hx] of [[-.8], [.8]]) box(.35, .2, .05, new THREE.MeshBasicMaterial({ color: 0xfff4d0 }), hx, 1.05, 3.48, g, false);  // фары
+    if (!amb) { for (let q = 0; q < 3; q++) box(.05, .9, 1.2, '#8f97a4', 1.21, 1.6, -2.4 + q * 1.4, g, false);                       // отсеки
+      for (const sx of [-.45, .45]) box(.08, .08, 6.2, '#c9ccd2', sx, 3.08, -.6, g, false); for (let q = 0; q < 12; q++) box(.9, .05, .05, '#c9ccd2', 0, 3.08, -3.6 + q * .52, g, false); }   // лестница на крыше
+    else { const di = new THREE.PointLight(0xfff0d8, 2, 5, 1.5); di.position.set(0, 1.9, -2.6); g.add(di); box(2.2, 2.0, .05, '#fff7e8', 0, 1.75, -2.9, g, false);   // светлый салон
+      for (const sx of [-1, 1]) { const p = new THREE.Group(); p.position.set(sx * 1.2, 0, -3.1); p.rotation.y = sx * 1.9; g.add(p); box(1.1, 2.0, .06, col, -sx * .55, 1.75, 0, p, true); }
+      box(2.2, .14, .5, '#3a3f4a', 0, .42, -3.3, g, false); }                                                                         // подножка
+    for (const [wx, wz] of [[-1.15, -2.2], [1.15, -2.2], [-1.15, 2.4], [1.15, 2.4]]) { const w = cyl(.45, .3, '#1a1a1e', wx, .45, wz, g, 12); w.rotation.z = Math.PI / 2; const hub = cyl(.2, .32, '#8f97a4', wx, .45, wz, g, 10); hub.rotation.z = Math.PI / 2; }
+    const l1 = new THREE.PointLight(0xff2a2a, 0, 12, 1.6), l2 = new THREE.PointLight(0x2a5aff, 0, 12, 1.6); l1.position.set(-.7, 2.9, 2.6); l2.position.set(.7, 2.9, 2.6); g.add(l1); g.add(l2);
+    const b1 = box(.5, .16, .3, new THREE.MeshBasicMaterial({ color: 0xff3030 }), -.6, 2.6, 2.6, g, false), b2 = box(.5, .16, .3, new THREE.MeshBasicMaterial({ color: 0x3060ff }), .6, 2.6, 2.6, g, false); return { g, l1, l2, b1, b2 }; });
   const stLamp = new THREE.PointLight(0xffd9a0, 5, 30, 1.3); stLamp.position.set(STX + 2, 7, 2); add(stLamp);
   const stSnowG = new THREE.BufferGeometry(), stSnowP = new Float32Array(600 * 3); rs(91); for (let i = 0; i < 600; i++) { stSnowP[i * 3] = STX - 22 + rnd() * 44; stSnowP[i * 3 + 1] = rnd() * 16; stSnowP[i * 3 + 2] = -16 + rnd() * 26; } stSnowG.setAttribute('position', new THREE.BufferAttribute(stSnowP, 3));
   const stSnow = new THREE.Points(stSnowG, new THREE.PointsMaterial({ color: 0xffffff, size: .09, transparent: true, opacity: .85 })); stSnow.frustumCulled = false; add(stSnow);
@@ -426,7 +457,7 @@ export function buildTower(scene, renderer) {
       smokeLayers.forEach((m, i) => { m.position.y = Math.min(H - .02, smokeY + i * .14); m.material.opacity = smokeK * (.22 + i * .13); m.material.map.offset.set(t * .012 * (i % 2 ? 1 : -1) + i * .13, t * .008 + i * .21); });
       wisps.forEach((s, i) => { if (!wispSrc.length || smokeK < .02) { s.material.opacity = 0; return; } const src = wispSrc[i % wispSrc.length], ph = ((t * .35 + i * .137) % 1); s.position.set(src[0] + Math.sin(i * 2.3 + t) * .12 * ph, src[1] - ph * .5 * (src[3] ?? 1), src[2] + Math.cos(i * 1.7 + t * .8) * .15 * ph + (src[4] ?? 0) * ph); s.scale.setScalar(.25 + ph * .7); s.material.opacity = Math.min(1, smokeK * 2.5) * .5 * Math.sin(ph * Math.PI); });
       stairPuffs.forEach((s, i) => { const ph = ((t * .22 + i / stairPuffs.length) % 1), y = stairSmokeY - 5 + ph * 5.4; s.position.set(SX + .3 + ((i * 13) % 28) / 10, y, .6 + ((i * 7) % 48) / 10); s.scale.setScalar(2.0 + ph * 2.0); s.material.opacity = stairSmokeK * .8 * Math.min(1, ph * 3) * Math.min(1, (1 - ph) * 2.2 + .1); });
-      trucks.forEach((tr, i) => { const a = Math.sin(t * 9 + i * 2) > 0; tr.l1.intensity = a ? 9 : 0; tr.l2.intensity = a ? 0 : 9; tr.b1.material.color.setRGB(a ? 2.2 : .4, .1, .1); tr.b2.material.color.setRGB(.1, .2, a ? .5 : 2.4); });
+      trucks.forEach((tr, i) => { const a = Math.sin(t * 9 + i * 2) > 0; tr.l1.intensity = a ? 3.5 : 0; tr.l2.intensity = a ? 0 : 3.5; tr.b1.material.color.setRGB(a ? 2.2 : .4, .1, .1); tr.b2.material.color.setRGB(.1, .2, a ? .5 : 2.4); });
       if (burnt.visible) burnt.userData.glow.intensity = 5.5 + Math.sin(t * 7) * 1.2 + Math.sin(t * 13) * .6; },
   };
   setFloor(80); setStairTop(79); applyLight(); api.setSeal(0, 0, false); api.setArchiveBlocked(false);

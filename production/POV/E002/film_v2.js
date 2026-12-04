@@ -23,7 +23,7 @@ const R = (t, a, b) => t >= a && t < b;
 
 // ---------- реквизит фильма ----------
 const tie = new THREE.Mesh(new THREE.BoxGeometry(.5, .02, .08), new THREE.MeshToonMaterial({ color: 0x8c2f39 })); tie.rotation.y = .7; scene.add(tie); tie.visible = false;
-const bumper = new THREE.Mesh(new THREE.BoxGeometry(1.6, .45, .5), new THREE.MeshToonMaterial({ color: 0x9aa3b2 })); bumper.position.set(STX + 10.4, .22, -6.3); bumper.rotation.y = .5; scene.add(bumper);
+const bumper = new THREE.Mesh(new THREE.BoxGeometry(.01, .01, .01), new THREE.MeshToonMaterial({ color: 0x9aa3b2 })); bumper.visible = false;   // сиденье теперь — подножка скорой в декорации bumper.position.set(STX + 10.4, .22, -6.3); bumper.rotation.y = .5; scene.add(bumper);
 const answer = new THREE.Sprite(new THREE.SpriteMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, fog: false })); answer.position.set(39, -59, -81); answer.scale.setScalar(16); { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, '#fff'); gr.addColorStop(.25, 'rgba(255,240,200,.9)'); gr.addColorStop(1, 'rgba(255,220,160,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); answer.material.map = new THREE.CanvasTexture(c); }   // ответный фонарь пожарных на крыше соседнего дома, по линии взгляда scene.add(answer);
 
 // ---------- герои ----------
