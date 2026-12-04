@@ -44,9 +44,27 @@ export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines 
   // ---- камера
   let KEYS = [];
   const V = a => new THREE.Vector3(...a);
-  let LOOKHOOK = null;
-  function camRaw(t) { let i = 0; while (i < KEYS.length - 2 && KEYS[i + 1][0] <= t) i++; const [t0, p0, l0] = KEYS[i], [t1, p1, l1, mode] = KEYS[i + 1] || KEYS[i], u = Math.max(0, Math.min(1, (t - t0) / Math.max(1e-3, t1 - t0))), k = mode === 'lin' ? u : ease(u);   // 'lin' — ровный шаг без разгона (ключи вдоль пути)
-    const P = V(p0).lerp(V(p1), k); let L = V(l0).lerp(V(l1), k); if (LOOKHOOK) { const h = LOOKHOOK(t, P); if (h && h[3] > 0) L = L.lerp(V(h), Math.min(1, h[3])); }   // повернуть взгляд к говорящему
+  let LOOKHOOK = null, CAMCUTS = [], DOWNOK = () => false;
+  // взгляд «как у человека» (приёмка 2026-12-04): направление сглажено по 0.5 с (без рывков и «через голову»), после склейки — с нуля;
+  // наклон не круче 35° вниз и 40° вверх; глубже вниз — только в разрешённых местах (DOWNOK: «смотрит в пролёт», «рука на ручке»)
+  // голова не крутится быстрее MAXW (рад/с): таблица направлений с шагом 1/60 с, считается один раз; на склейке — сразу новое направление
+  let DT = null; const STEP = 1 / 60, MAXW = 2.0, MAXA = 7;
+  function buildDT() { const end = KEYS.length ? KEYS[KEYS.length - 1][0] + 2 : 1, n = Math.ceil(end / STEP) + 2, out = new Array(n); let cur = null, w = 0, ci = 0; const cuts = CAMCUTS.slice().sort((a, b) => a - b);
+    for (let i = 0; i < n; i++) { const t = i * STEP, r = camKey(t), want = clampPitch(r.l.clone().sub(r.p).normalize(), t); let cut = false; while (ci < cuts.length && cuts[ci] <= t + 1e-6) { cut = true; ci++; }
+      if (!cur || cut) { cur = want.clone(); w = 0; } else { const ang = cur.angleTo(want); const wNeed = Math.min(MAXW, Math.sqrt(2 * MAXA * ang)); w = Math.min(wNeed, w + MAXA * STEP); const st = Math.min(ang, w * STEP);
+        if (ang > 1e-5) { const ax = cur.clone().cross(want); if (ax.lengthSq() < 1e-10) ax.set(0, 1, 0); cur.applyAxisAngle(ax.normalize(), st).normalize(); } else w = 0; }
+      out[i] = cur.clone(); } DT = out; }
+  function clampPitch(d, t) { const h = Math.hypot(d.x, d.z) || 1e-4, dk = [-.9, -.6, -.3, 0, .3, .6, .9].reduce((q, o) => q + (DOWNOK(t + o) ? 1 : 0), 0) / 7, maxDown = .61 + (1.2 - .61) * dk * dk * (3 - 2 * dk);
+    const pitch = Math.max(-maxDown, Math.min(.7, Math.atan2(d.y, h))); return new THREE.Vector3(d.x / h * Math.cos(pitch), Math.sin(pitch), d.z / h * Math.cos(pitch)); }
+  function camRaw(t) { const r = camKey(t); if (!DT) buildDT(); const i = Math.max(0, Math.min(DT.length - 2, Math.floor(t / STEP))), f = t / STEP - i, d = DT[i].clone().lerp(DT[i + 1], Math.max(0, Math.min(1, f))).normalize();
+    const dist = r.l.distanceTo(r.p) || 1, nd = d;
+    return { p: r.p, l: r.p.clone().addScaledVector(nd, dist), speed: r.speed }; }
+  function camKey(t) { let i = 0; while (i < KEYS.length - 2 && KEYS[i + 1][0] <= t) i++; const [t0, p0, l0] = KEYS[i], [t1, p1, l1, mode] = KEYS[i + 1] || KEYS[i], u = Math.max(0, Math.min(1, (t - t0) / Math.max(1e-3, t1 - t0))), k = mode === 'lin' ? u : ease(u);   // 'lin' — ровный шаг без разгона (ключи вдоль пути)
+    const P = V(p0).lerp(V(p1), k), slerpDir = (a, b, f) => { const qa = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, -1), a), qb = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, -1), b); return new THREE.Vector3(0, 0, -1).applyQuaternion(qa.slerp(qb, f)); };
+    // направление взгляда поворачивается по дуге (точка взгляда по прямой проходила «сквозь голову» — переворот камеры)
+    const d0 = V(l0).sub(V(p0)), d1 = V(l1).sub(V(p1)), dl = d0.length() + (d1.length() - d0.length()) * k; let dir = slerpDir(d0.normalize(), d1.normalize(), k);
+    if (LOOKHOOK) { const h = LOOKHOOK(t, P); if (h && h[3] > 0) dir = slerpDir(dir, V(h).sub(P).normalize(), Math.min(1, h[3])); }
+    const L = P.clone().addScaledVector(dir, Math.max(.5, dl));   // повернуть взгляд к говорящему
     return { p: P, l: L, speed: V(p0).distanceTo(V(p1)) / Math.max(.1, t1 - t0) * (k > 0 && k < 1 ? 1 : 0) }; }
   // ---- холсты у камеры: телефон (правая рука), предмет (левая), HUD
   const mkPlane = (cw, ch, w, h, order) => { const c = document.createElement('canvas'); c.width = cw; c.height = ch; const g = c.getContext('2d'), tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
@@ -163,7 +181,6 @@ export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines 
   function render(t) {
     let { p, l, speed } = camRaw(t); const walk = Math.min(1, speed / 1.2);
     const bob = .018 * walk * Math.sin(t * 9.5) + .005 * nz(t, .3, 1), sway = .008 * walk * Math.sin(t * 4.75) + .004 * nz(t, .23, 4), wz = EY.woozy * .05;
-    { const hx = l.x - p.x, hz = l.z - p.z, hd = Math.hypot(hx, hz) || 1e-3, mx = Math.tan(50 * Math.PI / 180) * hd; if (l.y - p.y < -mx) l = { x: l.x, y: p.y - mx, z: l.z }; else if (l.y - p.y > mx) l = { x: l.x, y: p.y + mx, z: l.z }; }   // взгляд героя не круче 50° вверх/вниз — иначе «непонятно куда смотрит»
     cam.position.set(p.x + sway, p.y + bob, p.z); cam.lookAt(l.x + wz * nz(t, .2, 2), l.y + bob * .3 + wz * nz(t, .17, 5), l.z); cam.rotateZ(wz * .6 * nz(t, .13, 9));
     const up = phPose === 'up', tor = phPose === 'torch';
     PH.m.visible = phPose !== 'hidden'; PH.m.position.set(up ? .03 : .17, (up ? -.13 : -.24) + .004 * nz(t, .5, 7) + EY.cold * .003 * nz(t, 7, 1), -.42); PH.m.rotation.set(up ? -.15 : 0, 0, up ? .02 : -.12);
@@ -183,6 +200,6 @@ export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines 
     comp.render();
   }
   return { W, H, fps, dur, cuts, renderer, scene, cam, phone, left, hud, render, ready,
-    camKeys(k) { KEYS = k.slice().sort((a, b) => a[0] - b[0]); }, lookHook(fn) { LOOKHOOK = fn; }, /* ключи сортируются */ camAt(t) { const { p, l } = camRaw(t); return { x: p.x, y: p.y, z: p.z, lx: l.x, ly: l.y, lz: l.z }; },   // lx, lz — куда смотрит (для qa: кто в кадре)
+    camKeys(k) { KEYS = k.slice().sort((a, b) => a[0] - b[0]); DT = null; }, lookHook(fn) { LOOKHOOK = fn; }, camCuts(c) { CAMCUTS = c.slice(); DT = null; }, downOK(fn) { DOWNOK = fn; }, /* ключи сортируются */ camAt(t) { const { p, l } = camRaw(t); return { x: p.x, y: p.y, z: p.z, lx: l.x, ly: l.y, lz: l.z }; },   // lx, lz — куда смотрит (для qa: кто в кадре)
     eyes(o) { EY = { ...EY, ...o }; }, handKeys(k) { handKeys = k; }, hands(st) { handNow = st || {}; }, torch(k) { torch.intensity = k; }, ease };
 }

@@ -122,6 +122,7 @@ n = int(2.4 * SR); put(fx, lp(rng.standard_normal(n), 220) * np.sin(np.linspace(
 put(fx, burst(.5, 50, 500, .12) * 2, E['door_slam'], db=-15)
 for k_ in range(3): put(fx, burst(.1, 500, 3000, .02), E['try67'] + .4 + k_ * .3, db=-20, p=.2)
 def cough(): n = int(.22 * SR); return bp(rng.standard_normal(n), 300, 2200) * np.exp(-np.arange(n) / (SR * .05))
+for t0 in [E['descend'] + 1.5 + 3.1 * i for i in range(int((L['l041']['t'] - E['descend'] - 2) / 3.1))]: put(fx, lp(cough(), 1300), t0, db=-26, p=.1)   # Сэм покашливает в ладонь на лестнице A
 for t0 in [E['theo_cough'], E['theo_cough'] + .35, E['theo_cough'] + .8, E['theo_cough'] + 1.5, E['theo_cough'] + 1.9]: put(fx, lp(cough(), 1500), t0, db=-22, p=.2)
 # вслепую: вода на галстук, стук карточкой по перилам (тук… тук…), сердце, звон в ушах
 for k_ in range(6): put(fx, burst(.08, 1500, 6000, .02), E['tie'] + .2 + k_ * .07, db=-30)

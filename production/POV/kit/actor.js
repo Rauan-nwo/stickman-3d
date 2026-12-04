@@ -87,6 +87,8 @@ export class PovActor {
     if (p.moving) face = new THREE.Vector3(p.dx, 0, p.dz);
     else { const L = s.look ?? 'camera'; face = L === 'camera' ? toCam.clone() : new THREE.Vector3(L[0] - p.x, 0, L[1] - p.z).normalize(); }
     let { view, facing } = viewFor(face, toCam, right);
+    // гистерезис стороны (приёмка 2026-12-04: сидящий «дёргается то влево, то вправо»): сторону меняем, только если герой ясно повернулся (> 15° от камеры) и не раньше чем через 1.2 с
+    { const dr = face.x * right.x + face.z * right.z; if (this.lastFacing && (Math.abs(dr) < .26 || t - (this.facingT ?? -9) < 1.2) && !p.moving) facing = this.lastFacing; if (facing !== this.lastFacing) { this.lastFacing = facing; this.facingT = t; } }
     const key = view + facing; if (key !== this.lastView) { this.lastView = key; this.viewT = t; }
     const turnSq = .05 * Math.sin(clamp((t - this.viewT) / .18) * Math.PI);          // перенос веса при смене вида
     // поза тела

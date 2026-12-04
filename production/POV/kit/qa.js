@@ -11,7 +11,7 @@ const R_ACTOR = .24, R_CAM = .16, NEAR = .8, V_ACTOR = 2.2, V_CAM = 3.2;
 const inRect = (x, z, o, r) => x > o.min[0] - r && x < o.max[0] + r && z > o.min[1] - r && z < o.max[1] + r;
 const tc = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
 
-export function runQA({ dur, cuts = [], obstacles = [], camAt, actors = [], texts = [], step = .1, camRun = [], lieSpots = [], speakers = [] }) {   // lieSpots: [{ name, at: [x,z] | t => [x,z], head: рад | t => рад, len }] — на чём можно лежать   // camRun: [[t0, t1]] — где герой-зритель бежит (предел 6 м/с)
+export function runQA({ dur, cuts = [], obstacles = [], camAt, actors = [], texts = [], step = .1, camRun = [], lieSpots = [], speakers = [], looseDown = () => false }) {   // lieSpots: [{ name, at: [x,z] | t => [x,z], head: рад | t => рад, len }] — на чём можно лежать   // camRun: [[t0, t1]] — где герой-зритель бежит (предел 6 м/с)
   const issues = new Map(), add = (key, t) => { const a = issues.get(key) || []; a.push(t); issues.set(key, a); };
   const isCut = (a, b) => cuts.some(c => c > a - 1e-6 && c <= b + 1e-6);
   let prevCam = null; const prev = new Map();
@@ -47,6 +47,13 @@ export function runQA({ dur, cuts = [], obstacles = [], camAt, actors = [], text
   for (const a of actors) { const S = a.segs; for (let i = 1; i < S.length; i++) if (Math.abs(S[i].t0 - S[i - 1].t1) > .02) add(`${a.name}: дыра/наложение в дорожке между отрезками ${i - 1} и ${i} (${S[i - 1].t1} → ${S[i].t0})`, S[i].t0);
     for (let i = 1; i < S.length; i++) { const e0 = S[i - 1].walk ? S[i - 1].walk[S[i - 1].walk.length - 1] : (S[i - 1].stand || S[i - 1].sit), s1 = S[i].walk ? S[i].walk[0] : (S[i].stand || S[i].sit);
       if (e0 && s1 && !S[i].cut && !S[i - 1].hidden && !S[i].hidden && Math.hypot(e0[0] - s1[0], e0[1] - s1[1]) > .05) add(`${a.name}: отрезок ${i} начинается не там, где кончился ${i - 1} (телепорт без cut)`, S[i].t0); } }
+  // 11. камера: поворот взгляда быстрее 120°/с без склейки, взгляд в пол круче 40° дольше 1.5 с, «через голову» (взгляд почти вертикально) — ревью 2026-12-04
+  { let pv = null, down = 0; for (let t = 0; t <= dur; t += step) { const c = camAt(t); if (c.lx === undefined) break; const v = [c.lx - c.x, (c.ly ?? c.y) - c.y, c.lz - c.z], n = Math.hypot(...v) || 1, d = v.map(q => q / n);
+      if (pv && !isCut(t - step, t)) { const ang = Math.acos(Math.max(-1, Math.min(1, d[0] * pv[0] + d[1] * pv[1] + d[2] * pv[2]))) * 57.3 / step; if (ang > 120) add(`КАМЕРА: резкий поворот взгляда ${ang > 300 ? '(> 300°/с!)' : ang > 200 ? '(200–300°/с)' : '(120–200°/с)'}`, t); }
+      if (Math.abs(d[1]) > .94) add('КАМЕРА: взгляд почти вертикально — переворот через голову', t);
+      if (d[1] < -.64 && !looseDown(t)) { down += step; if (down > 1.5) add('КАМЕРА: долго смотрит в пол (> 40° вниз)', t); } else down = 0; pv = d; } }
+  // 12. герой появляется в кадре из ниоткуда (стал видимым без склейки, в поле зрения, ближе 10 м)
+  for (const a of actors) { let was = null; for (let t = 0; t <= dur; t += step) { const p = a.pos(t), vis = !p.hidden; if (was === false && vis && !isCut(t - step, t + step)) { const c = camAt(t); if (c.lx !== undefined) { const vx = c.lx - c.x, vz = c.lz - c.z, ax = p.x - c.x, az = p.z - c.z, d = Math.hypot(ax, az), cs = (vx * ax + vz * az) / ((Math.hypot(vx, vz) * d) || 1); if (cs > .6 && d < 10 && Math.abs((p.y || 0) - (c.y - 1.6)) < 2) add(`${a.name} появляется в кадре из ниоткуда`, t); } } was = vis; } }
   // 10. говорит герой — камера смотрит на него (ревью 2026-12-04: «непонятно куда смотрит»). speakers: [{ t0, t1, actor, who }]
   for (const L of speakers) { let off = 0, n = 0; for (let t = L.t0; t < L.t1; t += step) { const c = camAt(t), p = L.actor.pos(t); if (p.hidden || c.lx === undefined) continue; n++;
       const hy = (p.y || 0) + (p.sitting ? .9 : 1.45), vx = c.lx - c.x, vy = (c.ly ?? c.y) - c.y, vz = c.lz - c.z, ax = p.x - c.x, ay = hy - c.y, az = p.z - c.z;
