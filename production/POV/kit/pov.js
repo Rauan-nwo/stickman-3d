@@ -51,20 +51,24 @@ export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines 
     const caps = F.map(([bx, len, a]) => { const r = a * Math.PI / 180; return [[bx, -70], [bx + Math.sin(r) * len, -70 - Math.cos(r) * len], 58]; });
     const tl = pose === 'grip' ? 52 : 78, ta = (pose === 'grip' ? 42 : 56) * Math.PI / 180; caps.push([[thumb * 74, 10], [thumb * (74 + Math.sin(ta) * tl), 10 - Math.cos(ta) * tl], 60]);
     g.save(); g.translate(cx, cy); g.rotate(rot); g.scale(sc, sc); g.lineCap = 'round'; g.lineJoin = 'round';
-    if (wrist) { g.beginPath(); g.moveTo(-8, 60); g.lineTo(18, 190); g.lineWidth = 118; g.strokeStyle = ink; g.stroke(); }
-    const palm = () => { g.beginPath(); g.roundRect(-100, -92, 200, 190, 78); };
-    palm(); g.lineWidth = 22; g.strokeStyle = ink; g.stroke();
-    for (const [a, b, w] of caps) { g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.lineWidth = w + 22; g.strokeStyle = ink; g.stroke(); }
-    if (wrist) { g.beginPath(); g.moveTo(-8, 60); g.lineTo(18, 190); g.lineWidth = 96; g.strokeStyle = col; g.stroke(); }
-    for (const [a, b, w] of caps) { g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.lineWidth = w; g.strokeStyle = col; g.stroke(); }
-    palm(); g.fillStyle = col; g.fill();
-    g.strokeStyle = 'rgba(60,30,30,.28)'; g.lineWidth = 5; for (const [bx] of F.slice(0, 3)) { g.beginPath(); g.moveTo(bx + 22, -64); g.lineTo(bx + 22, -34); g.stroke(); }     // складки у пальцев
-    if (pose === 'grip') { g.strokeStyle = 'rgba(60,30,30,.3)'; g.beginPath(); g.moveTo(-84, -96); g.quadraticCurveTo(0, -128, 84, -96); g.stroke(); }
+    const OL = 20, palm = () => { g.beginPath(); g.roundRect(-102, -96, 204, 196, 80); }, seg = (a, b, w, c) => { g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.lineWidth = w; g.strokeStyle = c; g.stroke(); };
+    if (wrist) { seg([-8, 60], [18, 190], 118, ink); seg([-8, 60], [18, 190], 96, col); }
+    palm(); g.lineWidth = OL; g.strokeStyle = ink; g.stroke(); palm(); g.fillStyle = col; g.fill();
+    // каждый палец со своим контуром: между соседними пальцами остаётся тёмная линия до самой ладони, как на образце
+    const th = caps[caps.length - 1]; seg(th[0], th[1], th[2] + OL, ink); seg(th[0], th[1], th[2], col);
+    for (const [a, b, w] of caps.slice(0, 4)) { seg(a, b, w + OL, ink); seg(a, b, w, col); }
+    g.beginPath(); g.roundRect(-92, -58, 184, 150, 70); g.fillStyle = col; g.fill();                                          // ладонь закрывает основания пальцев
+    g.beginPath(); g.ellipse(thumb * 62, 22, 34, 40, 0, 0, 7); g.fill();                                                    // основание большого пальца
+    g.strokeStyle = dk(col.startsWith('#') ? col : '#f2c6a0', .78); g.lineWidth = 6;
+    for (const [bx] of F.slice(0, 3)) { g.beginPath(); g.moveTo(bx + 22, -62); g.lineTo(bx + 22, -40); g.stroke(); }          // складки между пальцами
+    g.beginPath(); g.moveTo(thumb * 40, 44); g.quadraticCurveTo(thumb * 8, 30, thumb * -6, -6); g.stroke();                 // линия ладони у большого пальца
+    for (const [a, b, w] of caps.slice(0, 4)) { g.beginPath(); g.ellipse(b[0] - 9, b[1] + 4, w * .16, w * .3, 0, 0, 7); g.fillStyle = 'rgba(255,255,255,.22)'; g.fill(); }   // блик на кончиках
     g.restore(); }
   // рукав с манжетой: от нижнего края к запястью
   function drawSleeve(g, x0, y0, x1, y1, w) { g.lineCap = 'butt'; const seg = (lw, c) => { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.lineWidth = lw; g.strokeStyle = c; g.stroke(); }; seg(w + 22, ink); seg(w, sleeve);
     const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, cx = x1 - ux * 6, cy = y1 - uy * 6; g.lineCap = 'round';
-    g.beginPath(); g.moveTo(cx - uy * w * .56, cy + ux * w * .56); g.lineTo(cx + uy * w * .56, cy - ux * w * .56); g.lineWidth = 46; g.strokeStyle = ink; g.stroke(); g.lineWidth = 26; g.strokeStyle = dk(sleeve, .82); g.stroke(); }
+    g.beginPath(); g.moveTo(cx - uy * w * .56, cy + ux * w * .56); g.lineTo(cx + uy * w * .56, cy - ux * w * .56); g.lineWidth = 50; g.strokeStyle = ink; g.stroke(); g.lineWidth = 30; g.strokeStyle = sleeve; g.stroke();
+    g.lineWidth = 6; g.strokeStyle = dk(sleeve, .72); for (const k of [-.3, 0, .3]) { g.beginPath(); g.moveTo(cx + uy * w * k - ux * 30, cy - ux * w * k - uy * 30); g.lineTo(cx + uy * w * k * 1.15 - ux * 110, cy - ux * w * k * 1.15 - uy * 110); g.stroke(); } }   // складки рукава
   const phone = {
     pose(p) { phPose = p; },
     // key — строка состояния экрана (перерисовка только при смене); fn(g, x, y, w, h) рисует содержимое экрана
