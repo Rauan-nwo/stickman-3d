@@ -11,7 +11,7 @@ const R_ACTOR = .24, R_CAM = .16, NEAR = .8, V_ACTOR = 2.2, V_CAM = 3.2;
 const inRect = (x, z, o, r) => x > o.min[0] - r && x < o.max[0] + r && z > o.min[1] - r && z < o.max[1] + r;
 const tc = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
 
-export function runQA({ dur, cuts = [], obstacles = [], camAt, actors = [], texts = [], step = .1, camRun = [], lieSpots = [], speakers = [], looseDown = () => false, upOK = () => false }) {   // lieSpots: [{ name, at: [x,z] | t => [x,z], head: рад | t => рад, len }] — на чём можно лежать   // camRun: [[t0, t1]] — где герой-зритель бежит (предел 6 м/с)
+export function runQA({ dur, cuts = [], obstacles = [], camAt, actors = [], texts = [], step = .1, camRun = [], lieSpots = [], speakers = [], looseDown = () => false, upOK = () => false, appearOK = [] }) {   // lieSpots: [{ name, at: [x,z] | t => [x,z], head: рад | t => рад, len }] — на чём можно лежать   // camRun: [[t0, t1]] — где герой-зритель бежит (предел 6 м/с)
   const issues = new Map(), add = (key, t) => { const a = issues.get(key) || []; a.push(t); issues.set(key, a); };
   const isCut = (a, b) => cuts.some(c => c > a - 1e-6 && c <= b + 1e-6);
   let prevCam = null; const prev = new Map();
@@ -58,7 +58,7 @@ export function runQA({ dur, cuts = [], obstacles = [], camAt, actors = [], text
       if (pit > 15 && !upOK(t) && !atPerson) { up += step; if (up > 1) add('ВЗГЛЯД в потолок без причины (> 15° вверх)', t); } else up = 0;
       if (pit < -28 && !looseDown(t) && !atPerson) { dn += step; if (dn > 1.2) add('ВЗГЛЯД в пол без причины (> 28° вниз)', t); } else dn = 0; } }
   // 12. герой появляется в кадре из ниоткуда (стал видимым без склейки, в поле зрения, ближе 10 м)
-  for (const a of actors) { let was = null; for (let t = 0; t <= dur; t += step) { const p = a.pos(t), vis = !p.hidden; if (was === false && vis && !isCut(t - step, t + step)) { const c = camAt(t); if (c.lx !== undefined) { const vx = c.lx - c.x, vz = c.lz - c.z, ax = p.x - c.x, az = p.z - c.z, d = Math.hypot(ax, az), cs = (vx * ax + vz * az) / ((Math.hypot(vx, vz) * d) || 1); if (cs > .6 && d < 10 && Math.abs((p.y || 0) - (c.y - 1.6)) < 2) add(`${a.name} появляется в кадре из ниоткуда`, t); } } was = vis; } }
+  for (const a of actors) { let was = null; for (let t = 0; t <= dur; t += step) { const p = a.pos(t), vis = !p.hidden; if (was === false && vis && !isCut(t - step, t + step)) { const c = camAt(t); if (c.lx !== undefined) { const vx = c.lx - c.x, vz = c.lz - c.z, ax = p.x - c.x, az = p.z - c.z, d = Math.hypot(ax, az), cs = (vx * ax + vz * az) / ((Math.hypot(vx, vz) * d) || 1); if (cs > .6 && d < 10 && Math.abs((p.y || 0) - (c.y - 1.6)) < 2 && !appearOK.some(([n, a0, b0]) => n === a.name && t >= a0 && t <= b0)) add(`${a.name} появляется в кадре из ниоткуда`, t); } } was = vis; } }
   // 10. говорит герой — камера смотрит на него (ревью 2026-12-04: «непонятно куда смотрит»). speakers: [{ t0, t1, actor, who }]
   for (const L of speakers) { let off = 0, n = 0; for (let t = L.t0; t < L.t1; t += step) { const c = camAt(t), p = L.actor.pos(t); if (p.hidden || c.lx === undefined) continue; n++;
       const hy = (p.y || 0) + (p.sitting ? .9 : 1.45), vx = c.lx - c.x, vy = (c.ly ?? c.y) - c.y, vz = c.lz - c.z, ax = p.x - c.x, ay = hy - c.y, az = p.z - c.z;
