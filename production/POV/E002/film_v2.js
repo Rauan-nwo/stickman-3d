@@ -337,7 +337,7 @@ function setAt(t) {
 function eyesAt(t) {
   const z = zone(t), blind = blindT(t);
   const sm = blind ? lerpKeys(t, [[E.tie, .2], [E.taps, .4], [E.deep_smoke, .6], [E.find_theo, .5], [E.go_down, .55], [E.door65 - .3, .35]]) : z === 'sB' && t >= E.smoke_rises ? .12 * sp(t, E.smoke_rises, E.choice2) : 0;
-  F.eyes({ smoke: sm, scarf: blind ? sp(t, E.tie + .6, E.tie + 1.4) * (1 - sp(t, E.tie + 3.2, E.tie + 4.2)) : 0, scarfColor: '#8c2f39', woozy: blind ? .35 * sp(t, E.deep_smoke, E.taps_stop) * (1 - sp(t, E.find_theo, E.find_theo + 2)) : 0,
+  F.eyes({ smoke: sm, scarf: blind ? sp(t, E.tie + .6, E.tie + 1.4) * (1 - .45 * sp(t, E.tie + 2.6, E.tie + 3.6)) * (1 + .06 * Math.sin(t * 5.2)) * (1 - sp(t, E.door65 - .8, E.door65 - .1)) : 0,   /* повязка остаётся у лица до 65-го (приёмка 5:52), узкой полосой */ scarfColor: '#8c2f39', woozy: blind ? .35 * sp(t, E.deep_smoke, E.taps_stop) * (1 - sp(t, E.find_theo, E.find_theo + 2)) : 0,
     blink: t >= E.silence && t < E.knock ? .1 + .08 * Math.sin((t - E.silence) * 1.2) : 0, frost: 0, breath: z === 'st' ? .6 : 0, cold: z === 'st' ? .4 : 0, exert: z === 'sA' || (z === 'sB' && t > E.choice2) ? .8 : 0 });
   F.torch(z === 70 ? 6 : z === 65 && t >= E.window - .2 && t < E.call_theo ? 5 : 0);
   for (const A of ALL) A.glow(z === 70 ? .22 : blind ? .2 : z === 'sA' || z === 'sB' || z === 's60' ? .42 : z === 'st' ? .4 : z === 65 ? .5 : .62);
