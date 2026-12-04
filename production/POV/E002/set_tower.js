@@ -131,7 +131,7 @@ export function buildTower(scene, renderer) {
   const landline = new THREE.Group(); add(landline); box(.26, .08, .22, '#2a2f3d', 0, .04, 0, landline); const handset = box(.26, .06, .07, '#2a2f3d', 0, .11, -.05, landline); box(.1, .02, .08, '#9aa3b2', .06, .085, .06, landline, false); landline.position.set(-3.55, .765, -9.5);
   const cardM = M('#f7f4ea'), cardRed = M('#c8322e'); const cards = new THREE.Group(); add(cards);
   for (let i = 0; i < 6; i++) { box(.18, .006, .12, cardM, 0, i * .007, 0, cards, i === 5); } box(.18, .007, .04, cardRed, 0, .045, -.04, cards, false); cards.position.set(-4.75, .77, -9.42); cards.rotation.y = .2;
-  for (const o of deskOb) { const x = (o.min[0] + o.max[0]) / 2, z = (o.min[1] + o.max[1]) / 2; if (Math.abs(x + 4.2) < .1) continue;   // стол Тео — своя стопка box(.18, .006, .12, cardM, x + .45, .772, z + .18, desks, false); box(.18, .007, .04, cardRed, x + .45, .776, z + .14, desks, false); }
+  for (const o of deskOb) { const x = (o.min[0] + o.max[0]) / 2, z = (o.min[1] + o.max[1]) / 2; if (Math.abs(x + 4.2) < .1) continue; box(.18, .006, .12, cardM, x + .45, .772, z + .18, desks, false); box(.18, .007, .04, cardRed, x + .45, .776, z + .14, desks, false); }
   const vest = new THREE.Group(); add(vest); box(.42, .1, .3, '#f07f1e', 0, 0, 0, vest); box(.42, .02, .06, '#f6eaa0', 0, .05, 0, vest, false); vest.position.set(-4.2, .54, -8.86);
   const dumplings = new THREE.Group(); add(dumplings); box(.2, .07, .14, '#f4f1ea', 0, .035, 0, dumplings); box(.21, .015, .15, '#8fc3ff', 0, .075, 0, dumplings, false); dumplings.position.set(-4.9, .77, -9.72);
   const mug = new THREE.Group(); add(mug); cyl(.045, .1, '#c9473b', 0, .05, 0, mug, 12); mug.position.set(-.35, .765, -9.5);
