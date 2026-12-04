@@ -83,8 +83,24 @@ for x in np.arange(E['f60'] + 1, E['street'] + 10, 3.3):
 put(amb, radio, 0, lu=-37, p=-.4)
 
 # ---------- голова героя: дыхание, шаги ----------
-breaths(E['thump'], E['doorA'], 2.6, -38); breaths(E['doorA'], E['f72'], .85, -28, .36); breaths(E['f72'], E['stairB'], 1.6, -33); breaths(E['glass'], E['tie'], 1.2, -30)
-breaths(E['tie'], E['door65'], 1.05, -25, .5); breaths(E['door65'], E['vent_wisp'], .8, -23, .5); breaths(E['vent_wisp'], E['climax'], 2.2, -33); breaths(E['climax'], E['phone_dies'], .95, -28, .36); breaths(E['phone_dies'], E['knock'], 2.6, -32, .6)
+# живая одышка на лестницах (приёмка 2026-12-04: «реальные звуки дыхания, отдышки») — запись CC0 OpenGameArt «Breathing Tired», production/POV/sfx/LICENSES.txt
+import soundfile as _sf
+_bx, _bsr = _sf.read(os.path.join(HERE, '..', 'sfx', 'breathing_tired_cc0.wav')); _bx = _bx.mean(1) if _bx.ndim > 1 else _bx
+_bx = np.interp(np.arange(0, len(_bx) * SR / _bsr) * _bsr / SR, np.arange(len(_bx)), _bx); _bx = hp(_bx, 110); _bx = _bx / (np.abs(_bx).max() + 1e-9)
+def _cut(a, b): seg = _bx[int(a * SR):int(b * SR)]; n = len(seg); i = np.arange(n); return seg * np.minimum(1, np.minimum(i, i[::-1]) / (.04 * SR))
+_BR = [_cut(a, b) for a, b in [(0.0, 1.2), (1.15, 2.4), (2.35, 3.17)]]
+_SAM = [(l['t'] - .2, l['t'] + l['dur'] + .1) for l in LN.values() if l['who'] == 'SAM']
+def real_breaths(a, b, period, lu):
+    t, last = a, -1
+    while t < b:
+        if not any(x <= t <= y for x, y in _SAM):
+            k = int(rng.integers(3))
+            if k == last: k = (k + 1) % 3
+            last = k; r = .94 + .12 * rng.random(); seg = _BR[k]; seg = np.interp(np.arange(0, len(seg), r), np.arange(len(seg)), seg)
+            put(fx, seg.astype(np.float32), t, lu=lu + rng.uniform(-2, 2))
+        t += period * (.88 + .24 * rng.random())
+breaths(E['thump'], E['doorA'], 2.6, -38); real_breaths(E['doorA'], E['f72'], 1.15, -27); breaths(E['f72'], E['stairB'], 1.6, -33); real_breaths(E['stairB'] + 2, E['glass'], 1.4, -30); real_breaths(E['glass'], E['tie'], 1.15, -28)
+real_breaths(E['tie'], E['door65'], 1.05, -24); breaths(E['door65'], E['vent_wisp'], .8, -23, .5); breaths(E['vent_wisp'], E['climax'], 2.2, -33); breaths(E['climax'], E['phone_dies'], .95, -28, .36); breaths(E['phone_dies'], E['knock'], 2.6, -32, .6)
 def carpet(a, b, period=.55, lu=-40):
     for k_, x in enumerate(np.arange(a, b, period)): n = int(.12 * SR); put(fx, lp(rng.standard_normal(n), 420) * np.exp(-np.arange(n) / (SR * .03)), x, lu=lu, p=(-.1 if k_ % 2 else .1))
 carpet(E['walk_in'], E['to_desk'] + 3.8); carpet(E['to_window'], E['to_window'] + 2.6); carpet(E['to_doorA'], E['doorA'], .4, -36); carpet(E['f70'], E['f70'] + 3); carpet(E['f70_cross'] + 1, E['stairB'], .34, -36)
@@ -121,9 +137,27 @@ put(fx, stair_rev(st(lp(burst(.9, 2500, 9000, .16) * 2, 5000).astype(np.float32)
 n = int(2.4 * SR); put(fx, lp(rng.standard_normal(n), 220) * np.sin(np.linspace(0, np.pi, n)) ** .6 * 3 + bp(rng.standard_normal(n), 200, 900) * np.sin(np.linspace(0, np.pi, n)) ** 2, E['heat'], db=-9)
 put(fx, burst(.5, 50, 500, .12) * 2, E['door_slam'], db=-15)
 for k_ in range(3): put(fx, burst(.1, 500, 3000, .02), E['try67'] + .4 + k_ * .3, db=-20, p=.2)
-def cough(): n = int(.22 * SR); return bp(rng.standard_normal(n), 300, 2200) * np.exp(-np.arange(n) / (SR * .05))
-for t0 in [E['descend'] + 1.5 + 3.1 * i for i in range(int((LN['l041']['t'] - E['descend'] - 2) / 3.1))]: put(fx, lp(cough(), 1300), t0, db=-26, p=.1)   # Сэм покашливает в ладонь на лестнице A
-for t0 in [E['theo_cough'], E['theo_cough'] + .35, E['theo_cough'] + .8, E['theo_cough'] + 1.5, E['theo_cough'] + 1.9]: put(fx, lp(cough(), 1500), t0, db=-22, p=.2)
+# живой кашель (запись CC0 OpenGameArt «Old Man Cough», production/POV/sfx/LICENSES.txt): у Тео как есть, у Сэма выше и в ладонь (глуше)
+_cx, _csr = _sf.read(os.path.join(HERE, '..', 'sfx', 'cough_cc0.ogg')); _cx = _cx.mean(1) if _cx.ndim > 1 else _cx
+_cx = np.interp(np.arange(0, len(_cx) * SR / _csr) * _csr / SR, np.arange(len(_cx)), _cx); _cx = _cx / (np.abs(_cx).max() + 1e-9)
+_CG = [_cut2 for _cut2 in [(_cx[int(a * SR):int(b * SR)]) for a, b in [(0.03, 1.36), (1.49, 2.19)]]]
+def real_cough(t, lu, pitch=1.0, k=None, muffle=None, pan=0):
+    seg = _CG[int(rng.integers(2)) if k is None else k]; seg = np.interp(np.arange(0, len(seg), pitch * (.97 + .06 * rng.random())), np.arange(len(seg)), seg)
+    n = len(seg); i = np.arange(n); seg = seg * np.minimum(1, np.minimum(i, i[::-1]) / (.02 * SR))
+    if muffle: seg = lp(seg, muffle)
+    put(fx, seg.astype(np.float32), t, lu=lu, p=pan)
+_free = lambda t, d=1.4: not any(x - .1 <= t <= y and True for x, y in [(l['t'], l['t'] + l['dur']) for l in LN.values()] if x - d < t < y)
+_tc = E['descend'] + 2.0
+while _tc < E['silence_steps'] - 1:
+    if _free(_tc): real_cough(_tc, -27, pitch=1.12, k=1, muffle=1600)          # Сэм кашляет в рукав на лестнице A
+    _tc += 4.2 + 2.0 * rng.random()
+for t0 in [E['descend'] + 5.5, E['descend'] + 13.0]:
+    if _free(t0): real_cough(t0, -31, k=1, pan=-.2)                       # Тео впереди, тоже кашляет
+real_cough(E['theo_cough'], -22, k=0, pan=.15); real_cough(E['theo_cough'] + 1.45, -24, k=1, pan=.15)   # Тео на 67-м
+_tc = E['tie'] + 3.0
+while _tc < E['door65'] - 1:
+    if _free(_tc): real_cough(_tc, -25, pitch=1.1, muffle=1400)                # вслепую в дыму, сквозь галстук
+    _tc += 5.0 + 2.5 * rng.random()
 # вслепую: вода на галстук, стук карточкой по перилам (тук… тук…), сердце, звон в ушах
 for k_ in range(6): put(fx, burst(.08, 1500, 6000, .02), E['tie'] + .2 + k_ * .07, db=-30)
 tapsnd = (tone(2350, .09, .001, .07) * .6 + tone(3520, .06, .001, .05) * .3 + burst(.04, 2000, 7000, .006))
@@ -171,6 +205,9 @@ put(mus, music([(E['look_down'] + .6, 'cellos', 50, 5, 34), (E['theo_relief'], '
 pu = [(x, 'timp', 38, .35, 46 + i // 5) for i, x in enumerate(np.arange(E['choice1'], E['silence_steps'], 60 / 100))]
 put(mus, music(pu, wet=.2) * env([(0, 0), (E['choice1'], 0), (E['choice1'] + 1, 1), (E['lean'], .4), (E['descend'], 1), (E['silence_steps'], 1), (E['silence_steps'] + .05, 0), (DUR, 0)])[None], 0, db=-19)
 put(mus, music([(x, 'pizz', 62 + (4 if i % 2 else 0), .3, 40) for i, x in enumerate(np.arange(E['descend'], E['silence_steps'], 60 / 100))], wet=.25), 0, db=-24)
+# 72-й и 70-й (Рейес, пустой этаж): тихая тревога вместо 40 с пустоты — две долгие ноты виолончелей + редкие высокие ноты, глохнет к лестнице B
+put(mus, music([(E['reyes_in'] - .5, 'cellos', 43, 18, 26), (E['reyes_up'] - 1, 'cellos', 41, 14, 26), (E['f70'] + .5, 'cellos', 38, 14, 24), (E['reyes_in'] + 6, 'trem', 79, 8, 20), (E['f70_walk'] + 3, 'piano', 74, 3, 18)], wet=.6)
+    * env([(0, 0), (E['reyes_in'] - .5, 0), (E['reyes_in'] + 3, 1), (E['f70_cross'], .8), (E['stairB'] + 2, 0), (DUR, 0)])[None], 0, db=-24)
 # (в) тепло на чистой лестнице: тема целиком, пиано + мягкие аккорды (пельмени)
 vl = E['down_fast'] + 1; put(mus, music(chords(vl, DMAJ * 3) + fam(E['theo_turns'] + 1.0, vel=32) + fam(ls(56) - .4, vel=30), wet=.4) * env([(0, 0), (vl, 0), (vl + 1.5, 1), (E['quiet'] + 2, 1), (E['glass'] - .05, 1), (E['glass'], 0), (DUR, 0)])[None], 0, db=-20)   # обрыв на стекле
 # дым и стук: гул и тремоло, растёт к «Dad?» и обрывается — тишина; после находки — тема в миноре (горе)
@@ -203,6 +240,7 @@ mix = Pedalboard([Limiter(threshold_db=-1.5, release_ms=120)])(mix, SR)
 mix = mix[:, :int(DUR * SR)]
 for _ in range(3): mix = mix * 10 ** ((-14 - lufs(mix)) / 20); mix = Pedalboard([Limiter(threshold_db=-1.6, release_ms=80)])(mix.astype(np.float32), SR)
 mix = mix * 10 ** ((-14 - lufs(mix)) / 20); mix = mix * min(1, 10 ** (-1.0 / 20) / np.abs(mix).max())
+np.save(os.path.join(HERE, 'out', 'mus.npy'), np.asarray(mus, dtype=np.float32)[:, ::480]); np.save(os.path.join(HERE, 'out', 'vox.npy'), np.asarray(vox, dtype=np.float32)[:, ::480]) if 'vox' in dir() else None
 os.makedirs(os.path.join(HERE, 'out'), exist_ok=True); sf.write(os.path.join(HERE, 'out', 'sound_v2.wav'), mix.T, SR, subtype='PCM_24')
 rms = lambda a, b: 20 * np.log10(np.sqrt((mix[:, int(a * SR):int(b * SR)] ** 2).mean()) + 1e-9)
 print('LUFS', round(lufs(mix), 1), 'peak', round(20 * np.log10(np.abs(mix).max()), 2), '| голоса:', sum(os.path.exists(os.path.join(VOX_DIR, f'l{i:03d}.mp3')) for i in range(1, len(LN) + 1)), 'из', len(LN))
