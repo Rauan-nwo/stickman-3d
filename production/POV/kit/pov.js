@@ -20,7 +20,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { fitText, wrapText, subtitle } from './hud.js';
+import { fitText, wrapText, subtitle, bigSub, chunkOf, nameTag } from './hud.js';
 
 const ease = x => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 const nz = (t, f, s) => Math.sin(t * f * 6.283 + s) * .6 + Math.sin(t * f * 2.31 * 6.283 + s * 2.7) * .4;
@@ -44,7 +44,7 @@ export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines 
   // ---- камера
   let KEYS = [];
   const V = a => new THREE.Vector3(...a);
-  let LOOKHOOK = null, CAMCUTS = [], DOWNOK = () => false, UPOK = () => false;
+  let SPEAKERPOS = null, LOOKHOOK = null, CAMCUTS = [], DOWNOK = () => false, UPOK = () => false;
   // взгляд «как у человека» (приёмка 2026-12-04): направление сглажено по 0.5 с (без рывков и «через голову»), после склейки — с нуля;
   // наклон не круче 35° вниз и 40° вверх; глубже вниз — только в разрешённых местах (DOWNOK: «смотрит в пролёт», «рука на ручке»)
   // голова не крутится быстрее MAXW (рад/с): таблица направлений с шагом 1/60 с, считается один раз; на склейке — сразу новое направление
@@ -175,7 +175,10 @@ export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines 
       g.font = '600 44px "Segoe UI", Arial'; g.fillStyle = '#ffcf6b'; g.fillText(Q.foot || '', W / 2, 580); if (Q.next) { const n = fitText(g, Q.next, { maxW: W - 400, size: 40, where: 'анонс' }); g.font = `600 ${n.size}px "Segoe UI", Arial`; g.fillStyle = '#8ea6c8'; g.fillText(Q.next, W / 2, 800); } }
     if (o.endCards) { g.fillStyle = '#05060b'; g.fillRect(0, 0, W, H); g.textAlign = 'center'; g.fillStyle = '#f1ead8'; g.font = 'bold 76px "Segoe UI", Arial'; g.fillText(o.endCards.title, W / 2, 300);
       o.endCards.items.forEach((s, i) => { const f = fitText(g, s, { maxW: W - 500, size: 52, where: 'финальные карточки' }); g.font = `bold ${f.size}px "Segoe UI", Arial`; g.fillStyle = ['#ffcf6b', '#8fc3ff', '#ff9b6b'][i % 3]; g.fillText(s, W / 2, 460 + i * 110); }); }
-    if (!o.noSubs) { let cur = null; for (const l of Object.values(lines)) if (t >= l.t - .05 && t < l.t + l.dur + .2) cur = l; if (cur && who[cur.who]) subtitle(g, W, H, { name: who[cur.who][0], color: who[cur.who][1], text: cur.text }); }
+    if (!o.noSubs) { let cur = null; for (const l of Object.values(lines)) if (t >= l.t - .05 && t < l.t + l.dur + .2) cur = l; if (cur && who[cur.who]) { const [name, color] = who[cur.who], u = Math.max(0, Math.min(.999, (t - cur.t) / Math.max(.3, cur.dur))); let tagged = false;
+      const hp = SPEAKERPOS ? SPEAKERPOS(cur.who, t) : null;   // голова говорящего в мире → плашка имени над ней
+      if (hp) { const cc = cam.clone(), ca = (() => { const { p, l } = camRaw(t); return { x: p.x, y: p.y, z: p.z, lx: l.x, ly: l.y, lz: l.z }; })(); cc.position.set(ca.x, ca.y, ca.z); cc.lookAt(ca.lx, ca.ly ?? ca.y, ca.lz); cc.updateMatrixWorld(); cc.updateProjectionMatrix(); const v = new THREE.Vector3(hp[0], hp[1] + .08, hp[2]).project(cc); if (v.z < 1 && Math.abs(v.x) < .85 && v.y < .9 && v.y > -.5) { nameTag(g, (v.x + 1) / 2 * W, Math.max(70, (1 - v.y) / 2 * H), name.replace(' (YOU)', ''), color, 1.45); tagged = true; } }
+      bigSub(g, W, H, { name, color, text: chunkOf(cur.text, u), showName: !tagged }); } }
     HUD.tex.needsUpdate = true;
   }
   function render(t) {
@@ -200,6 +203,6 @@ export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines 
     comp.render();
   }
   return { W, H, fps, dur, cuts, renderer, scene, cam, phone, left, hud, render, ready,
-    camKeys(k) { KEYS = k.slice().sort((a, b) => a[0] - b[0]); DT = null; }, lookHook(fn) { LOOKHOOK = fn; }, camCuts(c) { CAMCUTS = c.slice(); DT = null; }, downOK(fn) { DOWNOK = fn; DT = null; }, upOK(fn) { UPOK = fn; DT = null; }, camKeyRaw: t => camKey(t), /* ключи сортируются */ camAt(t) { const { p, l } = camRaw(t); return { x: p.x, y: p.y, z: p.z, lx: l.x, ly: l.y, lz: l.z }; },   // lx, lz — куда смотрит (для qa: кто в кадре)
+    camKeys(k) { KEYS = k.slice().sort((a, b) => a[0] - b[0]); DT = null; }, lookHook(fn) { LOOKHOOK = fn; }, speakerPos(fn) { SPEAKERPOS = fn; }, camCuts(c) { CAMCUTS = c.slice(); DT = null; }, downOK(fn) { DOWNOK = fn; DT = null; }, upOK(fn) { UPOK = fn; DT = null; }, camKeyRaw: t => camKey(t), /* ключи сортируются */ camAt(t) { const { p, l } = camRaw(t); return { x: p.x, y: p.y, z: p.z, lx: l.x, ly: l.y, lz: l.z }; },   // lx, lz — куда смотрит (для qa: кто в кадре)
     eyes(o) { EY = { ...EY, ...o }; }, handKeys(k) { handKeys = k; }, hands(st) { handNow = st || {}; }, torch(k) { torch.intensity = k; }, ease };
 }

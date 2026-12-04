@@ -23,3 +23,22 @@ export function subtitle(g, W, H, { name, color, text }) {
   g.textAlign = 'center'; g.fillStyle = color; g.font = 'bold 26px "Segoe UI", Arial'; g.fillText(name, W / 2, by + 36);
   g.fillStyle = '#fff'; g.font = `bold ${size}px "Segoe UI", Arial`; lines.forEach((l, i) => g.fillText(l, W / 2, by + 36 + lh * (i + 1) - 4));
 }
+
+// субтитр «как у Choose Wisely» (2026-12-04): кусок реплики 2–4 слова, крупно, цветом говорящего, с чёрной обводкой, без плашки
+export function chunkOf(text, u) {   // u — доля прошедшей реплики 0..1; куски по 2–4 слова, граница — знаки препинания
+  const w = text.split(/\s+/).filter(Boolean), ch = []; let cur = [];
+  for (const x of w) { cur.push(x); if (cur.length >= 4 || (cur.length >= 2 && /[.,!?;:—-]$/.test(x))) { ch.push(cur); cur = []; } }
+  if (cur.length) { if (cur.length === 1 && ch.length) ch[ch.length - 1].push(...cur); else ch.push(cur); }
+  const tot = w.length; let acc = 0; for (const c of ch) { acc += c.length; if (u * tot < acc) return c.join(' '); } return ch[ch.length - 1].join(' ');
+}
+export function bigSub(g, W, H, { name, color, text, showName }) {
+  g.textAlign = 'center'; g.lineJoin = 'round'; let size = 76; g.font = `900 ${size}px "Segoe UI Black", "Segoe UI", Arial`;
+  while (g.measureText(text).width > W - 260 && size > 48) { size -= 4; g.font = `900 ${size}px "Segoe UI Black", "Segoe UI", Arial`; }
+  const y = H - 120; g.lineWidth = size * .2; g.strokeStyle = '#000'; g.strokeText(text, W / 2, y); g.fillStyle = color; g.fillText(text, W / 2, y);
+  if (showName) nameTag(g, W / 2, y - size - 6, name, color, 1.15);
+}
+export function nameTag(g, x, y, name, color, sc = 1) {
+  g.font = `900 ${Math.round(30 * sc)}px "Segoe UI Black", "Segoe UI", Arial`; g.textAlign = 'center'; const tw = g.measureText(name).width, h = 44 * sc;
+  g.fillStyle = '#111'; g.beginPath(); g.roundRect(x - tw / 2 - 18 * sc, y - h + 8 * sc, tw + 36 * sc, h, h / 2); g.fill();
+  g.fillStyle = color; g.fillText(name, x, y - 6 * sc);
+}

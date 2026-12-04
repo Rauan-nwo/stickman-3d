@@ -29,8 +29,9 @@ const answer = new THREE.Sprite(new THREE.SpriteMaterial({ color: 0xffffff, tran
 // ---------- герои ----------
 const THEO = new PovActor(scene, theoPreset(), { name: 'THEO', seed: 3 }), THEOV = new PovActor(scene, theoVest(), { name: 'THEO', seed: 3 }), DANA = new PovActor(scene, danaPreset(), { name: 'DANA', seed: 5 }),
   MIA = new PovActor(scene, miaPreset(), { name: 'MIA', seed: 8 }), ROSA = new PovActor(scene, rosaPreset(), { name: 'ROSA', seed: 9 }), REYES = new PovActor(scene, reyesPreset(), { name: 'REYES', seed: 11 }),
-  X1 = new PovActor(scene, tomPreset({ top: '#6a4f7a', hair: '#8a5a3a' }), { name: 'X1', seed: 13 }), X2 = new PovActor(scene, deePreset({ top: '#7a8a3f', hair: '#b9b4ac' }), { name: 'X2', seed: 17 });
-const ALL = [THEO, THEOV, DANA, MIA, ROSA, REYES, X1, X2];
+  X1 = new PovActor(scene, tomPreset({ top: '#6a4f7a', hair: '#8a5a3a' }), { name: 'X1', seed: 13 }), X2 = new PovActor(scene, deePreset({ top: '#7a8a3f', hair: '#b9b4ac' }), { name: 'X2', seed: 17 }),
+  X3 = new PovActor(scene, tomPreset({ top: '#3f6a8a', hair: '#2a2420' }), { name: 'X3', seed: 19 }), X4 = new PovActor(scene, deePreset({ top: '#a0503a', hair: '#3a2a20' }), { name: 'X4', seed: 23 }), X5 = new PovActor(scene, tomPreset({ top: '#5a5a5a', hair: '#9a9a9a' }), { name: 'X5', seed: 29 });
+const ALL = [THEO, THEOV, DANA, MIA, ROSA, REYES, X1, X2, X3, X4, X5];
 const wordsOf = who => Object.values(LN).filter(l => l.who === who).flatMap(l => l.words.length ? l.words.map(w => ({ start: l.t + w[1], end: l.t + w[2] })) : [{ start: l.t, end: l.t + l.dur }]);
 for (const [A, w] of [[THEO, 'THEO'], [THEOV, 'THEO'], [DANA, 'DANA'], [MIA, 'MIA'], [ROSA, 'ROSA'], [REYES, 'REYES']]) A.say(wordsOf(w));
 const HID = (a, b) => ({ t0: a, t1: b, hidden: true });
@@ -119,7 +120,10 @@ REYES.track([
 ]);
 // ---- встречные на лестнице A (впереди камеры) ----
 const crowd = (lead, from) => [HID(0, E.descend), { t0: E.descend, t1: E.silence_steps - lead, walk: A_DOWN.slice(from), cut: true, close: true }, HID(E.silence_steps - lead, DUR)];
-X1.track(crowd(2, 6)); X2.track(crowd(1, 5));   // соседи идут впереди, видны через перила (приёмка: «людей на лестнице не видел»)
+X1.track(crowd(2, 6)); X2.track(crowd(1, 5));
+// ещё трое соседей: двое ниже по лестнице, один догоняет сверху позже и идёт впереди (видны через перила, разный темп)
+const crowd2 = (t0, from, lead) => [HID(0, t0), { t0, t1: E.silence_steps - lead, walk: A_DOWN.slice(from), cut: t0 === E.descend, close: true }, HID(E.silence_steps - lead, DUR)];
+X3.track(crowd2(E.descend, 8, 3)); X4.track(crowd2(E.descend, 10, 4)); X5.track(crowd2(E.descend, 4, .5));   // соседи идут впереди, видны через перила (приёмка: «людей на лестнице не видел»)
 
 THEO.emote([[0, { mouth: 'smile', brows: [0, 0] }], [E.theo_freeze, { mouth: 'flat', brows: [-6, .3], eyes: 'lid' }], [E.thump, { eyes: 'wideS', mouth: 'flat', brows: [14, .5] }], [E.theo_relief, { mouth: 'smile', brows: [0, 0] }], [E.pickup, { eyes: 'wideS', mouth: 'O', brows: [16, .5] }],
   [E.theo_stare, { mouth: 'flat', brows: [10, .4], eyes: 'lid' }], [E.doorA, { mouth: 'flat', brows: [6, .2] }], [ls(39), { mouth: 'flat', brows: [-8, .3] }], [E.theo_turns, { mouth: 'smile', brows: [0, 0] }], [ls(56), { mouth: 'smile', eyes: 'lid', brows: [4, .2] }],
@@ -408,5 +412,6 @@ F.lookHook((t, P) => { for (const [a, b, A] of FACE) if (t > a - .6 && t < b + .
     return best ? [...best, w] : null; }
   return null; });
 const SPK = { THEO: t => (t >= E.street ? THEOV : THEO), DANA: () => DANA, MIA: () => MIA, ROSA: () => ROSA, REYES: () => REYES };
+F.speakerPos((who, t) => { if (!SPK[who] || (blindT(t) && who === 'THEO')) return null; const A = SPK[who](t), p = A.pos(t); if (p.hidden) return null; const top = (who === 'MIA' ? 1.18 : 1.8) * (p.sitting || p.sit ? (p.floor ? .45 : .7) : 1), h = [p.x, (p.y || 0) + top, p.z]; return Math.hypot(h[0] - F.camAt(t).x, h[2] - F.camAt(t).z) < 12 ? h : null; });   // плашка имени над головой говорящего
 window.QA = () => { for (const f of [30, 900, 3000]) frame(f); return runQA({ dur: DUR, cuts: CUTS, camRun: [[E.choice1_end, E.doorA], [E.descend, E.f72], [E.f70_cross, E.stairB], [E.search, E.find_dad], [E.taps, E.find_theo], [E.go_down, E.door65], [E.to_break, E.hand_door]], obstacles: S.obstacles, camAt: F.camAt, actors: [THEO, THEOV, DANA, MIA, ROSA, REYES, X1, X2], looseDown: DOWN_OK, upOK: UP_OK, appearOK: [['REYES', E.knock - 1.6, E.knock - 1.2]] /* за закрытой дверью переговорки, стену QA не видит */, speakers: Object.entries(LN).filter(([id, l]) => SPK[l.who] && !['l009', 'l032', 'l037', 'l058', 'l099'].includes(id)).map(([, l]) => l).map(l => ({ t0: l.t, t1: l.t + l.dur, who: l.who, actor: SPK[l.who](l.t) })), texts: [...FIT_LOG, ...S.fitLog.map(q => ({ ok: q.ok, text: q.t, where: 'декорация', w: q.w, max: q.max }))] }); };
 if (!location.search.includes('render')) frame(Number(new URLSearchParams(location.search).get('f') || 600));
