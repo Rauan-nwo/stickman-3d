@@ -54,7 +54,7 @@ THEO.track([
   { t0: E.descend - 1.2, t1: E.silence_steps, walk: [[SX + .9, .5, 0], ...A_DOWN.slice(2)], close: true },
   HID(E.silence_steps, E.f72),
   { t0: E.f72, t1: E.f70, stand: [SX + 1.9, .45, 0], look: 'camera', cut: true, close: true },
-  { t0: E.f70, t1: E.f70 + 2.4, walk: [[5.0, -2.2], [1.0, -2.2]], cut: true },
+  { t0: E.f70, t1: E.f70 + 2.4, walk: [[4.0, -2.2], [1.0, -2.2]], cut: true },
   { t0: E.f70 + 2.4, t1: E.f70_cross, stand: [1.0, -2.2], look: 'camera' },
   { t0: E.f70_cross, t1: E.stairB, walk: [[1.0, -2.2], [-15, -2.3]], run: true },
   { t0: E.stairB, t1: le(51) + .2, stand: [SX + 1.6, .5, 0], look: 'camera', cut: true, close: true },
@@ -173,7 +173,7 @@ along(E.descend, E.f72 - .001, [[SX + 1.8, .9, 0], ...A_DOWN.slice(1, -2)]);
 const C72 = [SX + .4, EYE, .42];
 k(E.f72, C72, [SX + .6, .2, 3.2]); k(E.reyes_in + 1.2, C72, [SX + .6, .9, 2.4]); k(ls(45), C72, [SX + 1.9, 1.5, .45]); k(ls(46), C72, [SX + .6, .95, 2.4]); k(E.reyes_up + 1.4, C72, [SX + 2.8, 1.9, 2.2]); k(ls(47), C72, [SX + 2.8, 3.6, 4.4]); k(ls(48), C72, [SX + 1.9, 1.5, .45]); k(E.f70 - .001, C72, [SX + 1.9, 1.5, .45]);
 // 70: тёмный этаж, двери
-k(E.f70, [6.6, EYE, -1.9], [0, 1.4, -3]); k(E.f70_walk + 2.4, [3.6, EYE, -1.9], [-6, 1.5, -2.2]); k(E.theo_doors + .4, [3.6, EYE, -1.9], [1.0, 1.5, -2.2]); k(ls(50), [3.6, EYE, -1.9], [1.0, 1.5, -2.2]);
+k(E.f70, [5.8, EYE, -1.9], [0, 1.4, -3]); k(E.f70_walk + 2.4, [3.6, EYE, -1.9], [-6, 1.5, -2.2]); k(E.theo_doors + .4, [3.6, EYE, -1.9], [1.0, 1.5, -2.2]); k(ls(50), [3.6, EYE, -1.9], [1.0, 1.5, -2.2]);
 k(E.f70_cross + .9, [3.6, EYE, -1.9], [-10, 1.5, -2.2]); along(E.f70_cross + 1.0, E.stairB - .001, [[3.6, -1.9, 0], [-12.5, -2.05, 0]], { drop: .1 });
 // лестница B: чистая, пельмени, удар
 k(E.stairB, [SX + 2.8, EYE, 1.0], [SX + 2.8, 1.3, -.1]); k(E.doorB_pull + 1.4, [SX + 2.8, EYE, 1.0], [SX + 1.6, 1.5, .5]); k(le(51), [SX + 2.8, EYE, 1.0], [SX + 1.6, 1.5, .5]); k(E.down_fast + .6, [SX + 2.8, EYE, 1.0], [SX + .6, .8, 2.6]);
@@ -292,7 +292,7 @@ function setAt(t) {
     S.setSmoke(kk, yy, t >= E.silence - 1 ? [[12.15, 2.08, -8.3, .2, 0], [12.15, 2.08, -7.7, .2, 0], ...src65] : src65); }
   else S.setSmoke(0);
   const inB = z === 'sB', blind = blindT(t), afterStrike = t >= E.door_slam;
-  S.setStairSmoke(z === 'sA' ? (t >= E.f72 ? .3 : t >= E.look_down_well ? .5 : 0) : inB ? (blind ? 0 : afterStrike ? sp(t, E.door_slam, E.choice2) : 0) : z === 's60' ? .25 : 0,
+  S.setStairSmoke(z === 'sA' ? (t >= E.f72 ? .2 : t >= E.look_down_well ? .12 : 0) : inB ? (blind ? 0 : afterStrike ? sp(t, E.door_slam, E.choice2) : 0) : z === 's60' ? .25 : 0,
     z === 'sA' ? (t < E.descend ? -14 : -2.5) : blind ? lerpKeys(t, [[E.tie, -2], [E.deep_smoke, 1.5]]) : Lk(3) - 4 + 3.4 * sp(t, E.door_slam, E.choice2));
   S.setWellGlow(z === 'sA' && t < E.descend ? .8 : inB && t >= E.glass && !blind ? .6 + .4 * Math.sin(t * 7) * .2 : inB && blind ? .3 : 0);
   S.setStairLight(blind ? .7 : z === 's60' ? .8 : 1); S.setBurnt(z === 's60' && t >= E.see60 ? 1 : null); S.setStairWater(z === 's60' ? 1 : 0, 1);
