@@ -125,6 +125,10 @@ export function buildTower(scene, renderer) {
   for (const [x, z] of [[14.2, -10.2], [15.8, -10.2], [14.2, -8.2], [15.8, -8.2]]) CHAIR(x, z, z < -9 ? Math.PI : 0, '#2f3a52', '#8f97a4');
   B(.36, 1.0, .36, '#e3e7ee', 17.3, .5, -6.5); OB('water cooler', 17.05, -6.75, 17.55, -6.25);
   const coolerBottle = new THREE.Mesh(new THREE.CylinderGeometry(.15, .15, .42, 14), new THREE.MeshToonMaterial({ color: 0x8fc4ee, gradientMap: grad, transparent: true, opacity: .75 })); coolerBottle.position.set(17.3, 1.22, -6.5); add(coolerBottle);
+  // кулер: кран, струя и мокрая тряпка (Сэм мочит ткань — правило 6)
+  B(.05, .05, .07, '#3a6fb0', 17.1, .93, -6.5); B(.12, .02, .16, '#9aa3b2', 17.06, .62, -6.5);
+  const coolerStream = new THREE.Mesh(new THREE.CylinderGeometry(.008, .008, .16, 6), new THREE.MeshBasicMaterial({ color: 0xbfe3ff, transparent: true, opacity: .8 })); coolerStream.position.set(17.08, .83, -6.5); coolerStream.visible = false; add(coolerStream);
+  const cloth = new THREE.Mesh(new THREE.BoxGeometry(.18, .05, .14), new THREE.MeshToonMaterial({ color: 0xe8e4da, gradientMap: grad })); cloth.position.set(17.06, .74, -6.5); cloth.rotation.z = .15; cloth.visible = false; add(cloth);
   B(.5, .04, .5, '#9aa3b2', 17.2, H - .01, -8.3); B(.46, .08, .46, '#2f3a52', 17.2, .46, -8.3);   // вент-решётка и стул под ней                                                                      // вент-решётка в переговорке
   // открытый офис: столы
   // заставки мониторов: почта, таблица, график, экран блокировки — у каждого стола своя
@@ -226,7 +230,7 @@ export function buildTower(scene, renderer) {
     CY(.17, .5, '#5d6675', -9.6, .25, 3.4, 14, true, .19); }
   // ---- переговорка: телевизор на стене, картина, нормальные кресла, растение
   { const tvT = cTex(480, 270, (g, W2, H2) => { g.fillStyle = '#0b0f18'; g.fillRect(0, 0, W2, H2); g.fillStyle = '#1d3557'; g.fillRect(20, 20, W2 - 40, H2 - 40); g.fillStyle = 'rgba(255,255,255,.85)'; g.font = 'bold 30px Segoe UI'; g.textAlign = 'center'; g.fillText('Q4 REVIEW', W2 / 2, H2 / 2); g.font = '18px Segoe UI'; g.fillText('CALDER & WREN', W2 / 2, H2 / 2 + 34); });
-    B(1.5, .86, .06, '#111', 17.9, 1.6, -9.2, 0, true); const tv = new THREE.Mesh(new THREE.PlaneGeometry(1.42, .8), new THREE.MeshBasicMaterial({ map: tvT })); tv.position.set(17.86, 1.6, -9.2); tv.rotation.y = -Math.PI / 2; add(tv);
+    B(.06, .86, 1.5, '#111', 17.9, 1.6, -9.2, 0, true);   /* рамка ТВ вдоль стены (была поперёк — «штука торчит», 8:13) */ const tv = new THREE.Mesh(new THREE.PlaneGeometry(1.42, .8), new THREE.MeshBasicMaterial({ map: tvT })); tv.position.set(17.86, 1.6, -9.2); tv.rotation.y = -Math.PI / 2; add(tv);
     const artT = cTex(400, 300, (g, W2, H2) => { const gr = g.createLinearGradient(0, 0, W2, H2); gr.addColorStop(0, '#2a4a7a'); gr.addColorStop(1, '#c97a4a'); g.fillStyle = gr; g.fillRect(0, 0, W2, H2); g.fillStyle = 'rgba(255,255,255,.25)'; g.beginPath(); g.arc(280, 110, 60, 0, 7); g.fill(); g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(0, 200, W2, 100); g.strokeStyle = '#e8e2d0'; g.lineWidth = 16; g.strokeRect(0, 0, W2, H2); });
     const art = new THREE.Mesh(new THREE.PlaneGeometry(1.2, .9), new THREE.MeshBasicMaterial({ map: artT })); art.position.set(15, 1.6, -6.12); art.rotation.y = Math.PI; add(art);
     PLANT(12.5, -11.4, .9); }
@@ -435,7 +439,7 @@ export function buildTower(scene, renderer) {
     obstacles, fitLog: FIT_LOG, H, FH, SX, STX,
     points: { desk_sam: [-.35, -8.6], window: [0, -11.2], lobby: [1, 1.5], plan: [5, -1.9], stairA: [6.6, -1.8], stairB: [-17, -2], archive: [-7, -1.9], break_under_table: [-7.0, 2.3], theo_desk: [-4.2, -8.55], landline: [-3.55, -9.5], room_door: [11.2, -8], room: [15, -7.2], cooler: [16.7, -6.6], room_window: [15, -11.3], street: [STX, 4] },
     doors: { A: doorA, B: doorB, archive: doorArch, room: doorRoom, stair: stairDoors },
-    mug, ext, shoe, fallen, burnt, trucks, coolerBottle, landline, handset, cards, vest, dumplings, breakRoom: BR,
+    mug, ext, shoe, fallen, burnt, trucks, coolerBottle, coolerStream, cloth, landline, handset, cards, vest, dumplings, breakRoom: BR,
     setFloor, setStairTop, stairPath, stairY,
     setPower(k) { power = clamp01(k); applyLight(); },                                   // 1 — обычный свет, 0 — только аварийные лампы
     setPlume(k) { plumeK = clamp01(k); fireGlow.intensity = 14 * plumeK; },               // дым и зарево за окном (горит 60-й)

@@ -118,8 +118,8 @@ REYES.track([
   HID(E.street, DUR),
 ]);
 // ---- встречные на лестнице A (впереди камеры) ----
-const crowd = (lead, from) => [HID(0, E.descend), { t0: E.descend, t1: E.silence_steps - lead, walk: A_DOWN.slice(from), cut: true, run: true, close: true }, HID(E.silence_steps - lead, DUR)];
-X1.track(crowd(6, 13)); X2.track(crowd(4, 11));
+const crowd = (lead, from) => [HID(0, E.descend), { t0: E.descend, t1: E.silence_steps - lead, walk: A_DOWN.slice(from), cut: true, close: true }, HID(E.silence_steps - lead, DUR)];
+X1.track(crowd(2, 6)); X2.track(crowd(1, 5));   // соседи идут впереди, видны через перила (приёмка: «людей на лестнице не видел»)
 
 THEO.emote([[0, { mouth: 'smile', brows: [0, 0] }], [E.theo_freeze, { mouth: 'flat', brows: [-6, .3], eyes: 'lid' }], [E.thump, { eyes: 'wideS', mouth: 'flat', brows: [14, .5] }], [E.theo_relief, { mouth: 'smile', brows: [0, 0] }], [E.pickup, { eyes: 'wideS', mouth: 'O', brows: [16, .5] }],
   [E.theo_stare, { mouth: 'flat', brows: [10, .4], eyes: 'lid' }], [E.doorA, { mouth: 'flat', brows: [6, .2] }], [ls(39), { mouth: 'flat', brows: [-8, .3] }], [E.theo_turns, { mouth: 'smile', brows: [0, 0] }], [ls(56), { mouth: 'smile', eyes: 'lid', brows: [4, .2] }],
@@ -185,7 +185,7 @@ along(E.down_fast + .8, E.theo_turns + .6, [[SX + 2.8, 1.0, 0], [SX + .6, .7, 0]
 const CT = [SX + .6, -FH / 2 + .55 + EYE, 3.3];
 k(E.theo_turns + 1.2, CT, [SX + 2.8, -FH / 2 - .2 + 1.4, 4.7]); // Сэм подходит к отцу и берёт пельмень из контейнера
 const NEAR = [SX + 1.95, -FH / 2 - .05 + EYE, 4.72]; along(E.sam_eats - 3.2 + .001, E.sam_eats - .8, [[SX + .6, 3.3, -FH / 2 + .55], [SX + .6, 4.0, -FH / 2 + .1], [SX + .6, 4.7, -FH / 2 - .05], [SX + 1.4, 4.75, -FH / 2 - .05], [SX + 1.95, 4.72, -FH / 2 - .05]], { ahead: 1.0, drop: .2 });   // шагом по ступеням и площадке
-k(E.sam_eats + .6, NEAR, [SX + 2.8, -FH / 2 + 1.0, 4.62]); k(E.sam_eats + 1.8, NEAR, [SX + 2.8, -FH / 2 + 1.0, 4.62]); k(ls(55) + .6, NEAR, [SX + 2.8, -FH / 2 - .05 + 1.35, 4.7]); k(E.dana_text + .3, CT, [SX + .7, -FH / 2 + 1.0, 2.6]); k(E.dana_text_end, CT, [SX + .7, -FH / 2 + 1.0, 2.6]);
+k(E.sam_eats + .6, NEAR, [SX + 2.8, -FH / 2 + 1.0, 4.62]); k(E.sam_eats + 1.8, NEAR, [SX + 2.8, -FH / 2 + 1.0, 4.62]); k(ls(55) + .6, NEAR, [SX + 2.8, -FH / 2 - .05 + 1.35, 4.7]); k(E.dana_text + .3, NEAR, [SX + 2.6, -FH / 2 + .9, 4.3]); k(E.dana_text_end, NEAR, [SX + 2.6, -FH / 2 + .9, 4.3]);   /* остаётся там, где взял пельмень */
 const C67 = [SX + 2.8, Lk(3) + EYE, 1.1];
 k(E.f67, C67, [SX + 1.9, Lk(3) + 1.3, .45]);
 k(E.glass + .4, C67, [SX + 1.7, Lk(3) - 1.5, 3.0]); k(E.heat + 1.6, C67, [SX + 1.7, Lk(3) - 2, 3.2]); k(ls(58) + .4, C67, [SX + 1.9, Lk(3) + 1.3, .45]); k(E.door_slam + .4, C67, [SX + 1.7, Lk(3) - 1.5, 3.6]); k(E.smoke_rises + 1.8, C67, [SX + 1.7, Lk(3) - 1, 3.4]);
@@ -209,7 +209,7 @@ k(E.vent_wisp + .8, [-16.3, EYE, -2.1], [-13, 2.95, -2]); along(E.to_break, E.to
 k(E.see_mia + 2.0, [-7.0, .72, 1.0], [-7.0, .45, 2.3]); k(le(79), [-7.0, .72, 1.0], [-7.0, .45, 2.3]); k(E.call_dad + .4, [-7.0, .72, 1.0], [-7.0, .6, 1.5]); k(le(86), [-7.0, .72, 1.0], [-7.0, .6, 1.5]); k(E.look_card + 1.0, [-7.0, .72, 1.0], [-7.0, .4, 1.1]); k(E.climax + .3 - .001, [-7.0, .72, 1.0], [-7.0, .4, 1.1]);
 // кульминация одним куском (переговорка 6512)
 k(E.climax + .3, [8.4, EYE, -7.3], [11.3, 1.5, -7.6]); k(E.to_room + 2.2, [11.2, EYE, -8.0], [13.5, 1.4, -8.0]); k(E.room_in + 1.2, [13.4, EYE, -8.4], [12.1, 1.2, -8.0]); k(ls(88) + .2, [13.4, EYE, -8.4], [17.2, 1.1, -6.6]);
-k(E.cooler + .8, [16.55, EYE, -7.05], [17.3, 1.05, -6.5]); k(E.cooler + 2.8, [16.55, EYE, -7.05], [17.3, .95, -6.5]); k(ls(89), [16.55, EYE, -7.05], [16.7, 1.0, -8.9]); k(le(90), [16.55, EYE, -7.05], [16.7, 1.0, -8.9]); along(le(90) + .2, E.under_door + 2.4, [[16.55, -7.05, 0], [13.0, -7.6, 0]], { drop: .4 });
+k(E.cooler + .8, [16.55, EYE, -7.05], [17.3, 1.05, -6.5]); k(E.cooler + 1.8, [16.6, EYE - .15, -6.95], [17.08, .78, -6.5]); k(E.cooler + 3.2, [16.6, EYE - .15, -6.95], [17.08, .78, -6.5]); k(ls(89), [16.55, EYE, -7.05], [16.7, 1.0, -8.9]); k(le(90), [16.55, EYE, -7.05], [16.7, 1.0, -8.9]); along(le(90) + .2, E.under_door + 2.4, [[16.55, -7.05, 0], [13.0, -7.6, 0]], { drop: .4 });
 k(E.under_door + 3.5, [13.0, .8, -8.0], [12.15, .1, -8.0]); k(E.mia_tape + .3, [13.0, .9, -8.0], [12.15, 1.5, -7.6]); k(E.mia_tape + 2.6, [13.2, 1.3, -8.2], [12.6, 1.4, -7.1]); k(E.dial911 + .4, [13.4, EYE, -8.6], [13.0, 1.1, -8.4]); k(le(97), [13.4, EYE, -8.6], [13.0, 1.1, -8.4]);
 k(E.window + 1.0, [13.3, EYE, -10.4], [15, 1.3, -12]); k(E.window + 2.6, [15.0, EYE, -11.25], [16, -.5, -14]); k(E.answer_light + .4, [15.0, EYE, -11.25], [18, -6, -20]); k(le(99) + .3, [15.0, EYE, -11.25], [14.0, .7, -11.0]); k(E.no_answer + .6, [15.0, EYE, -11.25], [15.1, 1.0, -11.8]);
 k(E.silence + 1.2, [15.0, .95, -11.2], [12.1, 1.6, -8.0]); k(ls(100), [15.0, .95, -11.2], [14.0, .55, -11.0]); k(le(101), [15.0, .95, -11.2], [14.0, .55, -11.0]); k(E.song + 2.4, [15.0, .95, -11.2], [12.1, 2.05, -8.0]);
@@ -324,6 +324,7 @@ function setAt(t) {
   S.doors.room.set(z === 65 && t >= E.climax ? (t < E.door_close + .2 ? .92 : t < E.rescued - .4 ? .92 * (1 - sp(t, E.door_close + .2, E.door_close + .9)) : .92 * sp(t, E.rescued - .4, E.rescued + .5)) : 0, -1);
   S.setSeal(z === 65 && t < E.rescued - .4 ? sp(t, E.under_door + 3.0, E.under_door + 4.4) : 0, z === 65 && t < E.rescued - .4 ? sp(t, E.mia_tape + .4, E.mia_tape + 2.8) : 0, false);
   S.coolerBottle.scale.y = 1 - .35 * sp(t, E.cooler + 2.0, E.cooler + 3.0);
+  S.coolerStream.visible = t > E.cooler + 2.0 && t < E.cooler + 3.0; S.cloth.visible = t > E.cooler + 1.4 && t < E.cooler + 3.4; { const k = sp(t, E.cooler + 1.4, E.cooler + 2.0); S.cloth.position.set(16.8 + .26 * k, .62 + .12 * k, -6.62 + .12 * k); }
   S.mug.position.y = .765 + (t >= E.thump && t < E.thump + 1.4 ? .004 * Math.sin((t - E.thump) * 40) * (1 - (t - E.thump) / 1.4) : 0);
   S.handset.visible = !(t >= E.pickup && t < E.theo_stare + 2);
   const ringing = t >= E.landline_ring && t < E.pickup; S.landline.position.y = .765 + (ringing ? .003 * Math.sin(t * 60) : 0);
@@ -340,7 +341,7 @@ function eyesAt(t) {
 // ---------- HUD ----------
 const PLATES = [[E.walk_in, 80], [E.title_end, 80], [E.doorA, 80], [E.descend + 1, 77], [E.f72, 72], [E.f70, 70], [E.stairB, 70], [E.f67, 67], [E.choice2_end + .6, 67], [E.find_theo, 66], [E.door65 + 1.2, 65], [E.climax + .3, 65], [E.f60, 65], [E.see60, 60]];
 const RULES = [[E.rule1, "THEO'S RULE 1", 'Never the elevator.'], [E.rule2, 'RULE 2', 'A closed door buys time.'], [E.rule3, 'RULE 3', 'Stair doors lock. Re-entry every fifth floor.'], [E.rule4, 'RULE 4', 'Stair B is pressurized — while every door stays shut.'],
-  [E.rule5, 'RULE 5', 'One room. A door and a window.'], [ls(88), 'RULE 6', 'Wet cloth. Every gap.'], [ls(91), 'RULE 7', 'Tell them exactly where you are.'], [ls(98), 'RULE 8', 'Light in the window.']];
+  [E.rule5, 'ONE · RULE 5', 'One room. A door and a window.'], [ls(88), 'TWO · RULE 6', 'Wet cloth. Every gap.'], [ls(91), 'THREE · RULE 7', 'Tell them exactly where you are.'], [ls(98), 'FOUR · RULE 8', 'Light in the window.']];
 function hudAt(t) {
   const o = {};
   for (const [a, f] of PLATES) if (t >= a && t < a + 4.4) o.plate = { text: `FLOOR ${f} · ${tStamp(t)}`, k: Math.min(1, (t - a) / .3, (a + 4.4 - t) / .4) };
@@ -377,7 +378,7 @@ function handsAt(t) {
   else if (R(t, E.door65, E.kneel + 2.0)) { h.L = { pose: 'open', at: [.36, .98] }; h.R = { pose: 'open', at: [.64, .98] }; }
   else if (R(t, E.hand_door, E.open_break + .8)) h.L = { pose: 'palm', at: [.48, .86] };
   else if (R(t, E.look_card, E.climax + .3)) h.L = { pose: 'pinch', at: [.5, .8] };
-  else if (R(t, E.cooler + 2.0, E.cooler + 3.2)) { h.L = { pose: 'grip', at: [.42, .9] }; h.R = { pose: 'grip', at: [.58, .9] }; }
+  else if (R(t, E.cooler + 1.4, E.cooler + 3.4)) { h.L = { pose: 'grip', at: [.43, .76] }; if (t > E.cooler + 1.9 && t < E.cooler + 3.1) h.R = { pose: 'pinch', at: [.6, .4] }; }   /* левая держит ткань под краном, правая жмёт кран */
   else if (R(t, E.under_door + 2.8, E.mia_tape)) { h.L = { pose: 'open', at: [.4 + .03 * Math.sin(t * 6), .9] }; h.R = { pose: 'grip', at: [.6, .92] }; }
   else if (R(t, E.headphone, E.song + 1)) h.L = { pose: 'relax', at: [.32, .98] };
   else if (R(t, E.eat, E.eat + 1.4)) h.L = { pose: 'pinch', at: [.46, .86] };
