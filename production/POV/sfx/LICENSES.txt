@@ -1,5 +1,5 @@
 breathing_tired_cc0.wav — "Breathing Tired", OpenGameArt, CC0 (public domain). https://opengameart.org/content/breathing-tired — скачано 2026-12-04.
 cough_cc0.ogg — "Old Man Cough", OpenGameArt, CC0 (public domain). https://opengameart.org/content/old-man-cough — скачано 2026-12-04.
-step_hard1-4.wav, step_reverb.wav, crowd_run.wav, breath_male.wav, cough_y1-3.wav, tap_water.wav — Owlish Media Sound Effects pack, OpenGameArt, CC0. https://opengameart.org/content/sound-effects-pack — 2026-12-04.
+gasp.wav, step_hard1-4.wav, step_reverb.wav, crowd_run.wav, breath_male.wav, cough_y1-3.wav, tap_water.wav — Owlish Media Sound Effects pack, OpenGameArt, CC0. https://opengameart.org/content/sound-effects-pack — 2026-12-04.
 door_close1-4.ogg — "4 Door Closes" (starninjas), OpenGameArt, CC0. https://opengameart.org/content/4-door-closes — 2026-12-04.
 siren.wav (из siren.mp3) — "Sirens and alarm noise", OpenGameArt, CC0. https://opengameart.org/content/sirens-and-alarm-noise — 2026-12-04.

@@ -217,9 +217,9 @@ k(E.cooler + .8, [16.55, EYE, -7.05], [17.3, 1.05, -6.5]); k(E.cooler + 1.8, [16
 k(E.under_door + 3.5, [13.0, .8, -8.0], [12.15, .1, -8.0]); k(E.mia_tape + .3, [13.0, .9, -8.0], [12.15, 1.5, -7.6]); k(E.mia_tape + 2.6, [13.2, 1.3, -8.2], [12.6, 1.4, -7.1]); k(E.dial911 + .4, [13.4, EYE, -8.6], [13.0, 1.1, -8.4]); k(le(97), [13.4, EYE, -8.6], [13.0, 1.1, -8.4]);
 k(E.window + 1.0, [13.3, EYE, -10.4], [15, 1.3, -12]); k(E.window + 2.6, [15.0, EYE, -11.25], [16, -.5, -14]); k(E.answer_light + .4, [15.0, EYE, -11.25], [18, -6, -20]); k(le(99) + .3, [15.0, EYE, -11.25], [14.0, .7, -11.0]); k(E.no_answer + .6, [15.0, EYE, -11.25], [15.1, 1.0, -11.8]);
 k(E.silence + 1.2, [15.0, .95, -11.2], [12.1, 1.6, -8.0]); k(ls(100), [15.0, .95, -11.2], [14.0, .55, -11.0]); k(le(101), [15.0, .95, -11.2], [14.0, .55, -11.0]); k(E.song + 2.4, [15.0, .95, -11.2], [12.1, 2.05, -8.0]);
-k(E.knock + .6, [15.0, 1.1, -11.2], [12.1, 1.5, -8.0]); k(E.rescued + .4, [15.0, EYE, -11.1], [12.7, 1.6, -8.0]); k(E.beat2, [15.0, EYE, -11.1], [12.7, 1.6, -8.0]); k(E.f60 - .001, [15.3, EYE, -10.3], [12.6, 1.5, -8.0]);
+k(E.knock + .6, [15.0, 1.1, -11.2], [12.1, 1.5, -8.0]); k(E.rescued + .4, [15.0, EYE, -11.1], [12.7, 1.6, -8.0]); k(E.sam_shock, [15.0, EYE, -11.1], [12.7, 1.6, -8.0]); k(ls(201) + 1.0, [14.9, EYE, -10.1], [10.5, 1.5, -7.4]); k(E.beat2, [14.9, EYE, -10.1], [10.5, 1.5, -7.4]);   /* «No… DAD!» — шаг к двери, взгляд мимо Рейеса в коридор, к лестнице */ k(E.f60 - .001, [15.3, EYE, -10.3], [12.6, 1.5, -8.0]);
 // лестница B: 65 → взгляд на пустую 66 → вниз к 60
-k(E.f60, [SX + 1.0, Lk(1) + EYE, 1.0], [SX + 2.8, Lk(0) + .4, 4.2]); k(E.landing66 + 1.4, [SX + 1.0, Lk(1) + EYE, 1.0], [SX + 2.3, Lk(0) + .2, .9]); k(E.tie_floor + 1.6, [SX + 1.0, Lk(1) + EYE, 1.0], [SX + 2.3, Lk(0) + .05, .9]); k(E.see60 - .001, [SX + 1.0, Lk(1) + EYE, 1.0], [SX + 1.0, Lk(1) + .8, 3.0]);
+k(E.f60, [SX + 1.0, Lk(1) + EYE, 1.0], [SX + 2.8, Lk(0) + .4, 4.2]); k(E.landing66 + .3, [SX + 1.0, Lk(1) + EYE, 1.0], [SX + 1.8, Lk(1) + EYE + 2.6, 2.8]); k(le(202) + .2, [SX + 1.0, Lk(1) + EYE, 1.0], [SX + 1.8, Lk(1) + EYE + 2.6, 2.8]); k(le(202) + 1.4, [SX + 1.0, Lk(1) + EYE, 1.0], [SX + 2.3, Lk(0) + .2, .9]);   /* кричит вверх в пролёт: «Daaad! If you can hear us…» */ k(E.tie_floor + 1.6, [SX + 1.0, Lk(1) + EYE, 1.0], [SX + 2.3, Lk(0) + .05, .9]); k(E.see60 - .001, [SX + 1.0, Lk(1) + EYE, 1.0], [SX + 1.0, Lk(1) + .8, 3.0]);
 const C60 = [SX + 2.0, Lk(1) + EYE, 1.1];
 k(E.see60, C60, [SX + 2.8, Lk(1) + 1.1, -3]); k(ls(106), C60, [SX + .5, Lk(1) + .8, .45]); k(le(107), C60, [SX + 2.8, Lk(1) + 1.1, -3]); k(ls(108), C60, [SX + .5, Lk(1) + 1.5, .45]); k(E.count_landings + 2.4, C60, [SX + .6, Lk(1) - .6, 2.6]); k(E.street - .001, C60, [SX + .6, Lk(1) - .6, 2.6]);
 // улица
@@ -236,7 +236,7 @@ const ACTS = [THEO, DANA, MIA, ROSA, REYES];
 const lookAtPerson = (t, below) => { const r = F.camKeyRaw(t), g = r.l.clone().sub(r.p).normalize(); return ACTS.some(a => { const q = a.pos(t); if (q.hidden) return false; const v = new THREE.Vector3(q.x - r.p.x, (q.y || 0) + (q.sit ? .6 : 1.1) - r.p.y, q.z - r.p.z), dd = v.length(); return dd < 9 && (below ? v.y < 0 : v.y > 0) && v.normalize().dot(g) > .95; }); };
 const HANDS_BUSY = [[E.sam_eats + .5, E.sam_eats + 2], [E.hand_door - .3, E.open_break + .8], [E.cooler + 1.5, E.cooler + 3.4], [E.under_door + 2.5, E.mia_tape], [E.look_card - .3, E.look_card + 2], [E.card_pocket + .4, E.card_pocket + 2], [E.eat - .3, E.eat + 1.5], [E.pocket - .3, E.pocket + 1.5], [E.tie - .3, E.tie + 1.5]];
 const DOWN_OK = t => (t > E.look_down_well - 1 && t < E.descend) || (t > E.glass && t < E.heat + 2) || HANDS_BUSY.some(([a, b]) => t > a && t < b) || lookAtPerson(t, true);
-const UP_OK = t => lookAtPerson(t, false);   // сценарий: смотрит в пролёт; вспышка стекла внизу
+const UP_OK = t => lookAtPerson(t, false) || (t > E.landing66 && t < le(202) + 1);   /* кричит вверх отцу */   // сценарий: смотрит в пролёт; вспышка стекла внизу
 for (let i = 1; i < K.length; i++) if (K[i][0] - K[i - 1][0] < .02 && Math.hypot(K[i][1][0] - K[i - 1][1][0], K[i][1][2] - K[i - 1][1][2]) > .5) CUTS.push(K[i][0]);   // ключи «-.001» = задуманная склейка
 CUTS.sort((a, b) => a - b);
 F.upOK(UP_OK); F.camCuts(CUTS); window.F_ = F; window.K_ = K; window.ACT_ = { THEO, DANA, MIA, REYES }; F.downOK(DOWN_OK);
@@ -403,7 +403,7 @@ window.FPS = FPS; window.FRAMES = Math.round(DUR * FPS); window.CUES = CUTS; win
 // взгляд на говорящего там, где камера смотрела мимо (QA п. 10); сознательные исключения: l009 окно, l037 «не смотри вниз», l058 огонь по фасаду, l099 свет в окне
 const FACE = [10, 16, 19, 29, 30, 35, 39, 41, 44, 45, 54, 56, 57, 59, 60, 109].map(n => { const l = LN['l' + String(n).padStart(3, '0')]; return [l.t - .3, l.t + l.dur, ({ THEO: THEO, DANA: DANA, REYES: REYES })[l.who]]; }).concat([[E.reyes_up + .2, E.reyes_up + 2.8, REYES]]);   // проводить взглядом Рейеса вверх по маршу
 // разговор (правило 2026-12-04): кто говорит рядом — на того и смотрим; Сэм говорит — смотрит на ближайшего собеседника (до 4.5 м, перед собой). Исключения — задуманные взгляды мимо.
-const TALK_SKIP = ['l009', 'l032', 'l037', 'l058', 'l099'], TALK = Object.entries(LN).filter(([id]) => !TALK_SKIP.includes(id)).map(([id, l]) => [l.t - .3, l.t + l.dur, l.who]);
+const TALK_SKIP = ['l009', 'l032', 'l037', 'l058', 'l099', 'l201', 'l202'], TALK = Object.entries(LN).filter(([id]) => !TALK_SKIP.includes(id)).map(([id, l]) => [l.t - .3, l.t + l.dur, l.who]);
 const headOf = (A, t) => { const p = A.pos(t); return p.hidden ? null : [p.x, (p.y || 0) + (p.sitting || p.sit ? .9 : 1.4), p.z]; };
 F.lookHook((t, P) => { for (const [a, b, A] of FACE) if (t > a - .6 && t < b + .6) { const h = headOf(A, t); if (!h) return null; return [...h, sp(t, a - .6, a) * (1 - sp(t, b, b + .6))]; }
   if (blindT(t) || (t > E.lean - .5 && t < E.descend)) return null;

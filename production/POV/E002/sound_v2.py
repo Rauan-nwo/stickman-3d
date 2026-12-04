@@ -254,6 +254,7 @@ a, b = int(BLIND[0] * SR), int(BLIND[1] * SR); amb[:, a:b] = lp(amb[:, a:b], 140
 # ---------- сквозная музыка-сопровождение (приёмка 2026-12-04: «фоновая композиция, атмосфера, как в кино») ----------
 # по raw/research/2026-12-01-thriller-sound-study.md: ковёр струнных весь фильм; ужас «из низа» (педаль); остинато 1–2 ноты в напряжении,
 # ступени каждые ~20 с; долины 20–40 с одним инструментом; обрыв (не затухание) перед главными ударами; финал одним куском
+_w = [x for x in LN['l105']['words'] if 'obody' in x[0]]; NOBODY = LN['l105']['t'] + (_w[0][1] if _w else 1.6)   # музыка обрывается на «nobody»
 MINP = [(38, [53, 57, 62]), (34, [53, 58, 62]), (41, [53, 57, 60]), (36, [52, 55, 60])]   # Dm  Bb  F  C
 MAJP = [(38, [54, 57, 62]), (35, [54, 59, 62]), (43, [55, 59, 62]), (45, [54, 57, 61])]   # D  Bm  G  A
 WARM = [(E['stairB'] + 4, E['glass']), (E['rescued'], E['f60']), (E['street'], DUR)]
@@ -266,7 +267,7 @@ padlvl = env([(0, .35), (E['to_window'], .45), (E['look_down'], .8), (E['landlin
               (E['choice1'], .9), (E['silence_steps'], 1), (E['silence_steps'] + .05, 0), (E['reyes_in'] + 6, 0), (E['reyes_in'] + 10, .4), (E['stairB'], .5), (E['stairB'] + 4, .55),
               (E['glass'] - .05, .55), (E['glass'], 0), (E['heat'] + 2, 0), (E['heat'] + 5, .9), (E['taps_stop'], 1), (E['taps_stop'] + .05, 0), (E['find_theo'] + 2, 0), (E['find_theo'] + 5, .6),
               (E['door65'], .5), (E['see_mia'], .45), (E['dad_ring'] - .5, .45), (E['dad_ring'] - .45, 0), (E['look_card'], 0), (E['look_card'] + 3, .6), (E['climax'], .9),
-              (E['phone_dies'], 1), (E['phone_dies'] + .05, 0), (E['knock'], 0), (E['rescued'], .2), (E['rescued'] + 4, .5), (E['f60'], .6), (E['see60'], .8),
+              (E['phone_dies'], 1), (E['phone_dies'] + .05, 0), (E['knock'], 0), (E['rescued'], .2), (E['rescued'] + 4, .5), (NOBODY, .5), (NOBODY + .04, 0), (E['f60'] + 1.5, 0), (E['f60'] + 4, .6), (E['see60'], .8),
               (E['street'] - .05, .8), (E['street'], 0), (E['street'] + 3, .7), (E['end_q'], 1), (E['end_q'] + 6, 0), (DUR, 0)])
 put(mus, music(pad, wet=.6, lpf=5000) * padlvl[None], 0, db=-23)
 # низкая педаль D (контрабас) — опасность: лестница A, дым, вслепую, кульминация, 60-й
@@ -300,6 +301,11 @@ for ev, lu in [('lock_click', -20), ('door_slam', -16), ('door65', -20), ('theo_
     if ev in E: put(fx, _DC[int(rng.integers(4))].astype(np.float32), E[ev] + (.9 if ev == 'theo_doors' else 0), lu=lu)
 _sir = _load('siren.wav'); _sl = np.tile(_sir, int(np.ceil(len(t) / len(_sir))) + 1)[:len(t)]   # живая сирена: окно, 65-й, улица
 put(amb, lp(_sl, 3000) * env([(0, 0), (E['to_window'], 0), (E['look_down'], .5), (E['look_down'] + 8, 0), (E['window'], 0), (E['window'] + 1, .5), (E['window'] + 10, 0), (E['street'], 0), (E['street'] + .5, 1), (E['street'] + 15, 1), (E['street'] + 24, .2), (DUR, .2)]), 0, lu=-36, p=-.3)
+# реакция Сэма «No… DAD!»: резкий вдох, сердце, звон в ушах (мир отдалился)
+put(fx, hp(_load('gasp.wav'), 150).astype(np.float32), NOBODY + .25, lu=-22)
+for k_, x_ in enumerate([.5, .78, 1.35, 1.63, 2.2, 2.48]):
+    n_ = int(.16 * SR); hb = lp(rng.standard_normal(n_), 70) * np.exp(-np.arange(n_) / (SR * .035)) * (1 if k_ % 2 == 0 else .6); put(fx, hb.astype(np.float32), NOBODY + x_, lu=-20 - k_)
+n_ = int(3.2 * SR); put(fx, (np.sin(2 * np.pi * 4300 * np.arange(n_) / SR) * np.linspace(1, 0, n_) ** 2 * .3).astype(np.float32), NOBODY + .3, lu=-40)
 mix = amb + fx + mus + vox
 mix = Pedalboard([Limiter(threshold_db=-1.5, release_ms=120)])(mix, SR)
 mix = mix[:, :int(DUR * SR)]

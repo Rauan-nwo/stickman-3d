@@ -39,9 +39,9 @@ S = [
  # --- кульминация одним куском
  P(.4, 'climax'), l(87, 0), P(.3, 'rule5'), P(2.4, 'to_room'), P(1.4, 'room_in'), P(1.0, 'door_close'), l(88, .2), P(3.0, 'cooler'), l(89, .3), l(90, .3), P(4.6, 'under_door'), P(3.0, 'mia_tape'), l(91, .3), P(.8, 'dial911'),
  l(92, 0), l(93, .2), l(94, .3), l(95, .3), l(96, .3), l(97, .3), l(98, .4), P(3.0, 'window'), P(1.6, 'answer_light'), l(99, .1), P(1.0, 'call_theo'), P(4.0, 'no_answer'), P(.8, 'phone_dies'),
- P(6.0, 'silence'), l(100, .2), l(101, .5), P(1.2, 'headphone'), P(3.0, 'song'), P(1.4, 'knock'), l(102, .1), l(103, .2), P(1.4, 'rescued'), l(104, .3), l(105, .3), P(1.6, 'beat2'),
+ P(6.0, 'silence'), l(100, .2), l(101, .5), P(1.2, 'headphone'), P(3.0, 'song'), P(1.4, 'knock'), l(102, .1), l(103, .2), P(1.4, 'rescued'), l(104, .3), l(105, .1), P(.5, 'sam_shock'), l(201, .3), P(1.4, 'beat2'),
  # --- мимо 60-го
- P(.6, 'f60'), P(2.0, 'down_b'), P(2.4, 'landing66'), P(2.0, 'tie_floor'), P(1.4, 'see60'), l(106, .4), l(107, .4), l(108, .5), l(109, .3), P(2.6, 'count_landings'),
+ P(.6, 'f60'), P(2.0, 'down_b'), P(.5, 'landing66'), l(202, .5), P(2.0, 'tie_floor'), P(1.4, 'see60'), l(106, .4), l(107, .4), l(108, .5), l(109, .3), P(2.6, 'count_landings'),
  # --- улица
  P(.6, 'street'), l(110, .6), P(3.4, 'mia_runs'), P(2.4, 'alone'), P(5.6, 'search'), P(1.6, 'find_dad'), l(111, .3), P(1.0, 'mask_off'), l(112, .3), P(1.4, 'sit'), P(1.4, 'container'), l(113, .4), l(114, .4), P(1.4, 'eat'),
  P(.6, 'dana_pass'), l(115, .2), P(1.0, 'pause'), l(116, .3), l(117, .4), P(1.0, 'mia_shows'), l(118, .6), l(119, .4), l(120, .5), P(1.6, 'pocket'), P(1.4, 'street_end'),
