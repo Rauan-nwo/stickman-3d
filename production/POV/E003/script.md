@@ -1,279 +1,113 @@
 ---
 type: script
-status: draft  # ждёт утверждения Рауана
+status: draft  # v2, ждёт утверждения Рауана
 channel: Make It Out (EN)
 episode: E003
 title: "2,300 Feet Down. The Tunnel Behind You Just Collapsed."
-target: ~11:30
+target: ~11:05
 created: 2026-12-05
-sources: [2026-12-05-1917-film-study.md, 2026-12-05-e003-mine-factcheck.md, 2026-12-05-e003-mine-basis.md, 2026-12-05-pov-next-episode-research.md]
+updated: 2026-12-05
+sources: [2026-12-05-1917-film-study.md, 2026-12-05-e003-mine-factcheck.md, 2026-12-05-e003-mine-basis.md]
 ---
 
-# 2,300 Feet Down. The Tunnel Behind You Just Collapsed.
+# E003 v2 — 2,300 Feet Down
 
-## Замысел
+Русский шот-лист с режиссурой, смыслом и звуком: `E003_shotlist_ru.pdf` (источник `shotlist_ru.html`). Прошлая версия — `script_v1.md`.
+Здесь — английский текст реплик по сценам.
 
-**Модель — «1917»:** миссия с маршрутом и сроком. Дойти одному по тёмному тоннелю до телефона в камере-убежище и передать наверх одно сообщение: «Трое живы. Двое — в забое 23-4». Пока ты идёшь, двое остаются за завалом.
+**Theme (said once, late):** "You mark it for the next one." Somebody walked this dark before you and left a sign; you do the same.
+**Arc:** Cal is afraid of the dark → alone in total dark → finds Hank's 1991 mark → gives his own air → in the last scene he teaches a new kid.
 
-**Драматический вопрос.** Дойдёт ли новичок, который месяц в шахте, по тросу в темноте, пока у него кончается воздух, — и услышат ли наверху, где остались двое?
+## 0 · HOOK (0:00–0:10)
+[black · breath through valve · chemlight snaps green · hand on rope, water to the waist · AIR 0:04 · far away through the pipe: knock… knock… knock… — silence]
+TITLE: 2,300 FEET DOWN. → black → THAT MORNING
 
-**Герои.**
-- **YOU (Кэл)** — 19 лет, четвёртая неделя под землёй. Боится темноты и не признаётся.
-- **HANK** — 61 год, бурильщик, **последняя смена** после 41 года. Учит между делом — правилами, которые кажутся болтовнёй и потом спасают.
-- **DEV** — друг Кэла со школы, устроились вместе. Шутник. В завале ему придавило ногу.
-- **TOPSIDE** — диспетчер наверху (голос по телефону), **RESCUE** — бригада спасателей (финал).
-
-**Правила Хэнка (сеются шуткой, срабатывают в беде):**
-1. «Wide end of the cone points out.» — по конусам на тросе выход нащупывается в темноте.
-2. «Mouthpiece in. Don't take it out to talk.» — самоспасатель.
-3. «Three knocks means still breathing.» — старая бригада Хэнка стучала по трубе.
-4. «Rock's been on him an hour? Don't yank it off.» — придавленная нога.
-
-**Заряжено в начале — стреляет в конце:** жетон-«брасс» Хэнка (последний раз повесил на доску внизу) · торт на пенсию наверху · мел, которым Дев рисует на стене · воздушная труба вдоль всего тоннеля.
-
-**Счётчик:** плашка `LEVEL 23 · 700 m` и `AIR 0:58` — минуты самоспасателя (тает быстрее, когда Кэл бежит). В конце — `DAY 1…DAY 5`.
-
-**Музыка (по разбору «1917»):** низкая педаль в опасности; убирается в самых сильных местах (тросовая темнота, тишина в камере перед стуком, встреча на поверхности); немой кусок ~70 с в темноте; вместо оркестра в нежный момент — стук по трубе и голос Хэнка, напевающий по телефону; финал на поверхности без баса.
-
-**Цвет:** тёплый жёлтый свет ламп в начале → серая пыль → полная тьма с одним пятном лампы → холодная вода → зелёный свет камеры → белый день наверху.
-
----
-
-## 0:00–0:45 · LEVEL 23 · Последняя смена
-
-[Тёплый свет ламп, гул вентилятора. Клеть опускается, решётка, сквозь неё — проходят этажи. Хэнк вешает жетон на доску у ствола.]
-
+## 1 · Last shift (0:10–0:50)
 HANK: Forty-one years. Last tag I'll ever hang.
-DEV: They got you a cake up top, Hank. Chocolate. I saw it.
+DEV: They got you a cake up top. Chocolate.
 HANK: You weren't supposed to see it.
-DEV: I'm a miner. I see everything in the dark.
+DEV: Cal still sleeps with the light on, so we all got secrets.
+YOU: One time.
+HANK: [touches a cone on the rope] Wide end points out. Not for today. For one day.
+HANK: [slaps the air pipe] And that's our lungs. Fan pushes, pipe breathes. Chamber valve feeds every face on twenty-three.
+DEV: [chalk on the wall: smiley, HANK 41 YRS] For the museum.
 
-[Идут по тоннелю 23-4. Вдоль стены — воздушная труба и жёлтый трос с конусами. Хэнк на ходу касается конуса.]
-
-HANK: Wide end points out. Remember that, Cal. Not for today. For one day.
-YOU: You say that every shift.
-HANK: And one day you'll thank me, and I'll be fishing.
-
-[Забой. Дев мелом рисует на стене рожицу и «HANK 41 YRS».]
-
-DEV: For the museum.
-
-## 0:45–1:30 · Крыша говорит
-
-[Тишина. С потолка сыплется струйка пыли — мелочь, в углу кадра. Хэнк замирает. Ты смотришь на него, не на потолок.]
-
+## 2 · The roof talks (0:50–1:25)
 HANK: Hear that?
 YOU: Hear what?
 HANK: Roof's talking.
 DEV: Roof's saying "happy retirement."
-
-[Треск. Хэнк уже тянет тебя за ворот.]
-
 HANK: Back. Back! Now!
+[collapse · 3 s black and silence · ringing · Hank's lamp appears]
 
-[Грохот за спиной — тоннель к стволу закрыт. Пыль, лампы — только конусы света в сером. Тишина звенит.]
-
-[Титр: **2,300 FEET DOWN.** / `LEVEL 23 · 700 m`]
-
-## 1:30–2:40 · Что у нас есть
-
-[Пыль оседает. Дев лежит, нога под плитой.]
-
-DEV: I'm fine. I'm fine. I can't feel my foot, but I'm fine.
+## 3 · What we have (1:25–2:30)
+DEV: I'm fine. Can't feel my foot, but I'm fine.
 YOU: We pull it off—
-HANK: Don't. Don't touch that rock.
-YOU: He's stuck!
-HANK: If it sits long, you yank it, the poison hits his heart. We leave it till the medics.
-
-[Хэнк снимает трубку телефона на стене. Гудка нет.]
-
-HANK: Line's cut. They don't know where we are.
-YOU: They know we're on twenty-three.
-HANK: Twenty-three is six miles of tunnel, son.
-
-[Хэнк считает на пальцах, руки в кадре.]
-
-HANK: Three self-rescuers. One hour each. Walking hard, less.
-YOU: And the refuge chamber?
-HANK: Chamber seven. Past the old workings. Twenty minutes, if the drift's dry. It's got a phone.
-DEV: So somebody goes and calls.
-
-[Плашка: `AIR 0:58`]
-
-## 2:40–2:55 · ВЫБОР 1 (время идёт)
-
-`WAIT AT THE FACE FOR RESCUE` / `GO FOR THE PHONE IN CHAMBER 7`
-
-[Таймер не останавливается. Хэнк уже решил.]
-
-HANK: I'm not leaving him. And my legs aren't twenty.
+HANK: Don't touch that rock. Sat on him this long, you yank it — the poison hits his heart.
+HANK: [phone, no tone] Line's cut.
+HANK: [looks up, dust hangs still] Air's not moving. Fan's gone. Hours, not days.
+HANK: Three rescuers. One hour each. Walking hard, less. Chamber seven has a phone. Twenty minutes, if the drift's dry.
+HANK: [pushes two into your hands] One to wear, one to swap.
+YOU: That leaves you one. Between two.
+HANK: So walk fast.
+CHOICE 1: STAY WITH THEM / GO FOR THE PHONE
 YOU: Me? Alone?
 HANK: You follow the rope. That's all walking out is.
 
-## 2:55–3:40 · Перед уходом
-
-[Хэнк надевает на тебя самоспасатель — руки крупно: защёлки, загубник, зажим на нос, очки.]
-
-HANK: Mouthpiece in. Nose clip on. It gets hot — hot means it's working.
-HANK: Don't take it out to talk. That's how Sago got guys.
-
-[Хэнк кладёт тебе в карман свой мел.]
-
-HANK: Mark every turn. If you come back, you'll need it. If they come for us, they'll need it.
-DEV: Tell them chocolate. They'll come faster.
-HANK: Three knocks on the pipe, you hear me? My old crew. Three knocks means still breathing.
+## 4 · Leaving (2:30–3:15)
+HANK: Mouthpiece in. Nose clip on. Gets hot — hot means it's working. Don't take it out to talk.
+HANK: [chalk into your pocket] Mark every turn.
+HANK: Three knocks on the pipe — still breathing.
 DEV: And four?
 HANK: Four means bring beer.
 
-[Он стучит кулаком по воздушной трубе: тук. тук. тук. Звук уходит по трубе в темноту.]
+## 5 · The rope (3:15–4:50) — no dialogue
+[cart across the path · cold water · a second, smaller fall behind · AIR 0:41 · fork: OLD WORKINGS — NO ENTRY]
+CHOICE 2: SHORTCUT THROUGH THE FLOODED WORKINGS / FOLLOW THE ROPE
+HANK (memory): You follow the rope.
 
-[Ты уходишь. Оглядываешься — две лампы в пыли, маленькие. Дальше — только твоя.]
+## 6 · Dark (4:50–6:05) — silent, ~70 s, no music
+[lamp dies · hands read the cones · wrong way · right way · diamond · cache · chemlight → green]
 
-## 3:40–5:00 · По тросу (один)
+## 7 · The mark (6:05–7:00)
+[swap rescuer, AIR 0:59 · old chalk: C7 → H.B. 1991]
+YOU: [mouthpiece out for one second] Hank…
+[far down the tunnel, through the doorframe — the white light of the chamber]
 
-[Своё дыхание через загубник, щелчки клапана. Трос под левой рукой. Мелом — стрелка на стене.]
-
-[Пустая вагонетка поперёк пути. Обойти — на секунду отпустить трос.]
-
-[Капает вода. Под ногами — сначала мокро, потом по щиколотку. Ледяная.]
-
-[Треск сзади — ещё раз сыплется с потолка. Ты замираешь. Тишина.]
-
-[Плашка: `AIR 0:44` — ты шёл быстро.]
-
-[Развилка. Старая выработка налево — табличка `OLD WORKINGS — NO ENTRY`, вода оттуда течёт. Трос идёт направо, длинным кругом.]
-
-## 5:00–5:15 · ВЫБОР 2 (на ходу)
-
-`SHORTCUT THROUGH THE FLOODED OLD WORKINGS` / `FOLLOW THE ROPE THE LONG WAY`
-
-[Ты делаешь шаг налево — вспоминаешь Хэнка: «You follow the rope. That's all walking out is.» — и берёшься за трос. Стрелка мелом направо.]
-
-## 5:15–6:30 · Темнота (немой кусок, ~70 с)
-
-[Вода по колено. Лампа мигает, тускнеет. Гаснет.]
-
-[Полная тьма. Только звук: дыхание, клапан, вода, сердце. Ни слова. Музыки нет.]
-
-[Рука на тросе. Пальцы находят конус — широкий конец… Пальцы ощупывают в темноте (рука видна едва-едва — блик воды). Конус в другую сторону. Ты повернул не туда? Пальцы снова: широкий конец — туда. Вперёд.]
-
-[Ещё конус. Ещё. Два конуса вместе — ромб. Пальцы нащупывают ящик на стене.]
-
-[Щелчок — ящик открыт. Внутри — фонарь-шашка (химсвет). Хруст — зелёный свет. Ромб — склад самоспасателей.]
-
-## 6:30–7:20 · Склад и запасной воздух
-
-[Зелёный свет. Ты меняешь самоспасатель: старый хрипит, новый горячий. Руки дрожат.]
-
-[Плашка: `AIR 0:59`]
-
-[На стене — старая надпись мелом: `C7 →` и чьи-то инициалы, `H.B. 1991`.]
-
-YOU: [шёпотом, сняв загубник на секунду — и тут же вставив обратно] Hank…
-
-[Ты понимаешь: он сам когда-то отметил эту дорогу. Ставишь свою стрелку рядом.]
-
-## 7:20–8:20 · Камера 7
-
-[Стальная дверь в зелёном свете, надпись `REFUGE CHAMBER 7`. Затворы, шипение — внутри воздух, лавки, вода, аптечка. Телефон на стене.]
-
-[Ты снимаешь трубку.]
-
-TOPSIDE: [треск] —seven, who's on?
-YOU: Cal Mercer! Level twenty-three! The roof came down at the four face!
-TOPSIDE: Cal. Okay. Okay. Who's with you?
-YOU: I'm alone. Hank and Dev are at twenty-three four. Behind the fall. Dev's leg's pinned. They're alive. Three of us alive.
+## 8 · Chamber 7 (7:00–8:15)
+TOPSIDE: —seven, who's on?
+YOU: Cal Mercer! Twenty-three! Roof came down at the four face! Hank and Dev are behind it, Dev's leg is pinned, the fan's dead — they've got one rescuer between two!
 TOPSIDE: Twenty-three four. Copy. We're—
-
-[Треск. Тишина. Линия мертва.]
-
+[line dies]
 YOU: Hello? Hello?!
 
-[Ты не знаешь, услышали ли. Тишина камеры. Музыка уходит.]
+## 9 · The valve (8:15–8:40)
+[gauge: CHAMBER AIR RESERVE · the pipe that goes back to 23-4]
+CHOICE 3: KEEP THE AIR FOR YOURSELF / SEND IT TO THEM
+[you open the valve · hiss into the pipe · gauge needle starts to fall]
 
-## 8:20–8:35 · ВЫБОР 3 (время идёт)
+## 10 · Three knocks (8:40–9:20)
+[you knock three times · long silence · knock knock knock — and a fourth, crooked]
+YOU: [laughing, crying] Four means bring beer, Hank.
 
-`WAIT IN THE CHAMBER` / `GO BACK TO HANK AND DEV`
-
-[Ты встаёшь к двери. Взгляд — на воздушную трубу, которая входит в камеру из тоннеля.]
-
-## 8:35–9:20 · Три стука
-
-[Тишина. Ты кладёшь ладонь на трубу. Холодная. Ничего.]
-
-[Ты стучишь: тук. тук. тук.]
-
-[Тишина. Долго. Дыхание.]
-
-[И из трубы — далеко, слабо: тук. тук. тук.]
-
-[Ты прижимаешь ухо к трубе. Ещё раз: тук. тук. тук. Потом — четвёртый, кривой, быстрый.]
-
-YOU: [смеётся сквозь слёзы] Four means bring beer, Hank.
-
-[Четвёртый стук — это Дев. Шутка из забоя вернулась.]
-
-## 9:20–10:20 · Дни
-
-[Плашка: `DAY 2`. Ты на лавке. Мелом на стене камеры — палочки. Утром и вечером — три стука по трубе. Каждый раз ответ.]
-
-[`DAY 4`. Гул — сверху, в скале. Бур. Пыль с потолка камеры — но это хорошая пыль.]
-
-[`DAY 5`. Буровая штанга пробивает потолок в углу. Ты стучишь по ней: тук. тук. тук.]
-
-[Ты пишешь мелом на клочке аптечной бумаги и приматываешь к штанге:]
-
-`3 ALIVE. 2 AT 23-4 FACE. DEV LEG PINNED — DON'T LIFT ROCK. CAL IN C7.`
-
-[Штанга уходит вверх. Тишина. И через трубку в скважине — далёкий, чужой голос:]
-
+## 11 · Days (9:20–10:00)
+[DAY 2 knocks morning and evening · DAY 3 gauge low, you breathe slow · DAY 4 drill hum · DAY 5 drill breaks through]
+NOTE: 3 ALIVE. 2 AT 23-4 FACE. DEV LEG PINNED — DON'T LIFT ROCK. CAL IN C7.
 RESCUE: We got your note, Cal. We're coming for all three.
 
-## 10:20–11:10 · Наверх
-
-[Капсула. Ты в ней один, клетка-цилиндр. Подъём: скала, скала, скала. Шум. Свет сверху — белый. Музыка без низа.]
-
-[Наверху — люди, одеяла, прожекторы, утро. Ты ищешь глазами.]
-
-[Носилки — Дев, нога в шине, показывает тебе большой палец. За ним — Хэнк, сам, на ногах, серый от пыли.]
-
+## 12 · Up (10:00–10:45)
 DEV: Told you. Chocolate.
-
-[Хэнк подходит к доске у ствола. Снимает свой жетон. Держит.]
-
-HANK: Forty-one years and one day.
+HANK: [takes his tag off the board] Forty-one years and one day.
 HANK: You followed the rope.
 YOU: You marked it. In ninety-one.
-HANK: [пауза] Somebody had to.
+HANK: Somebody marked it for me, too. That's the job. You mark it for the next one.
+[he gives you the chalk]
 
-[Он протягивает тебе мел. Белый день.]
+## 13 · Rhyme (10:45–11:05)
+[months later · the cage goes down · a new kid beside you · you touch a cone]
+YOU: Wide end points out. Not for today. For one day.
+[black · three knocks]
+END CARD: WOULD YOU HAVE SENT THEM YOUR AIR? — comment KEEP or SEND
 
-## 11:10–11:30 · Вопрос зрителю
-
-[Чёрный экран. Три стука.]
-
-`WOULD YOU HAVE LEFT THEM TO GET HELP — OR STAYED?`
-[Мелко: `Comment STAY or GO`.]
-`NEXT: …` (по выбору Рауана)
-
----
-
-## Что взято из «1917» и откуда
-- Миссия-доставка с маршрутом и сроком; правило между делом → срабатывает в кульминации (свидетели у Макензи → три стука, конусы).
-- Спокойный мир 45 с до удара; шутка прямо перед обвалом (торт).
-- Угроза следом и звуком (струйка пыли, «roof's talking»), обвал не каскадом.
-- Немой кусок в темноте ~70 с; в камере перед стуком — тишина без музыки.
-- Эхо: мел Дева → мел Хэнка → `H.B. 1991` → мел обратно Кэлу; жетон «последний раз» → снят в конце; три стука в начале → в камере → в чёрном экране.
-- Цвет как надежда: тёплый → серый → тьма → зелёный → белый.
-
-## Факты (из `raw/research/2026-12-05-e003-mine-factcheck.md`)
-- Самоспасатель: «час» по закону, при тяжёлой ходьбе меньше; горячий — работает; загубник не вынимать (Сего 2006).
-- Конусы на тросе широким концом к выходу; ромб из двух пар — склад самоспасателей.
-- Камера-убежище: воздух, вода, телефон; бурение с поверхности — дни (Сан-Хосе: записка на 17-й день; у нас 5 дней — укладываемся в пределы; «(оценка)»).
-- Стук по штанге — Квикрик 2002 (9 стуков = 9 живых). «Три стука» — правило бригады Хэнка, не всеобщий сигнал.
-- Придавленная долго нога — не сдёргивать (crush).
-- Шахта рудная (глубина 700 м реальна для рудных, как Сан-Хосе); метан не обсуждаем; лампы электрические; огня нет.
-
-## Нужно от Рауана
-- Утвердить сценарий или указать, что менять.
-- Что не понравилось в E001/E002 — чтобы не повторить.
+## Facts
+См. `raw/research/2026-12-05-e003-mine-factcheck.md`. Допущения (фантазия разрешена): вентиляция встала после обвала; клапан камеры подаёт сжатый воздух по трубе в забои (упрощение; в реальных рудниках камеры часто питаются от линии сжатого воздуха); спасение за 5 дней (оценка).

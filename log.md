@@ -500,3 +500,6 @@ touched: raw/research/2026-12-05-1917-film-study.md, raw/research/2026-12-05-191
 
 ## [2026-12-05 18:00] video | E003 шахта: ресёрч, основа, факт-чек, черновик сценария по модели «1917»
 touched: production/POV/E003/script.md, wiki/videos/E003-2300-feet-down-mine.md, raw/research/2026-12-05-e003-*.md, index.md
+
+## [2026-12-05 20:00] video | E003 v2: хук-флешфорвард, смысл и арка, кульминация-клапан, режиссёрский шот-лист PDF
+touched: production/POV/E003/script.md, shotlist_ru.html, E003_shotlist_ru.pdf
