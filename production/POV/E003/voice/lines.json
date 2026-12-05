@@ -1,51 +1,51 @@
 {
  "l001": {
   "who": "HANK",
-  "text": "Forty-one years. Last tag I'll ever hang.",
-  "dur": 3.06,
+  "text": "Forty-one years... Last tag I'll ever hang.",
+  "dur": 3.72,
   "words": [
    {
     "w": "41",
     "s": 0.0,
-    "e": 0.46
+    "e": 0.52
    },
    {
-    "w": "years.",
-    "s": 0.46,
-    "e": 0.92
+    "w": "years,",
+    "s": 0.52,
+    "e": 1.3
    },
    {
-    "w": "Last",
-    "s": 1.42,
-    "e": 1.76
+    "w": "last",
+    "s": 1.82,
+    "e": 2.22
    },
    {
     "w": "tag",
-    "s": 1.76,
-    "e": 2.1
+    "s": 2.22,
+    "e": 2.64
    },
    {
     "w": "I'll",
-    "s": 2.1,
-    "e": 2.4
+    "s": 2.64,
+    "e": 2.94
    },
    {
     "w": "ever",
-    "s": 2.4,
-    "e": 2.56
+    "s": 2.94,
+    "e": 3.1
    },
    {
     "w": "hang.",
-    "s": 2.56,
-    "e": 2.9
+    "s": 3.1,
+    "e": 3.46
    }
   ],
-  "heard": "41 years. Last tag I'll ever hang."
+  "heard": "41 years, last tag I'll ever hang."
  },
  "l002": {
   "who": "DEV",
-  "text": "They got you a cake up top. Chocolate.",
-  "dur": 1.96,
+  "text": "They got you a cake up top! Chocolate.",
+  "dur": 1.86,
   "words": [
    {
     "w": "They",
@@ -55,16 +55,16 @@
    {
     "w": "got",
     "s": 0.06,
-    "e": 0.18
+    "e": 0.2
    },
    {
     "w": "you",
-    "s": 0.18,
-    "e": 0.3
+    "s": 0.2,
+    "e": 0.32
    },
    {
     "w": "a",
-    "s": 0.3,
+    "s": 0.32,
     "e": 0.4
    },
    {
@@ -75,17 +75,17 @@
    {
     "w": "up",
     "s": 0.58,
-    "e": 0.78
+    "e": 0.76
    },
    {
     "w": "top.",
-    "s": 0.78,
-    "e": 1.06
+    "s": 0.76,
+    "e": 1.02
    },
    {
     "w": "Chocolate.",
-    "s": 1.46,
-    "e": 1.72
+    "s": 1.36,
+    "e": 1.56
    }
   ],
   "heard": "They got you a cake up top. Chocolate."
@@ -93,37 +93,37 @@
  "l003": {
   "who": "HANK",
   "text": "You weren't supposed to see it.",
-  "dur": 1.23,
+  "dur": 1.85,
   "words": [
    {
     "w": "You",
     "s": 0.0,
-    "e": 0.12
+    "e": 0.68
    },
    {
     "w": "weren't",
-    "s": 0.12,
-    "e": 0.36
+    "s": 0.68,
+    "e": 0.98
    },
    {
     "w": "supposed",
-    "s": 0.36,
-    "e": 0.58
+    "s": 0.98,
+    "e": 1.18
    },
    {
     "w": "to",
-    "s": 0.58,
-    "e": 0.82
+    "s": 1.18,
+    "e": 1.44
    },
    {
     "w": "see",
-    "s": 0.82,
-    "e": 1.04
+    "s": 1.44,
+    "e": 1.68
    },
    {
     "w": "it.",
-    "s": 1.04,
-    "e": 1.2
+    "s": 1.68,
+    "e": 1.82
    }
   ],
   "heard": "You weren't supposed to see it."
@@ -131,80 +131,75 @@
  "l004": {
   "who": "DEV",
   "text": "Cal still sleeps with the light on, so we all got secrets.",
-  "dur": 3.05,
+  "dur": 3.37,
   "words": [
    {
-    "w": "The",
+    "w": "Cal",
     "s": 0.0,
-    "e": 0.0
-   },
-   {
-    "w": "cow",
-    "s": 0.0,
-    "e": 0.18
+    "e": 0.16
    },
    {
     "w": "still",
-    "s": 0.18,
-    "e": 0.46
+    "s": 0.16,
+    "e": 0.4
    },
    {
     "w": "sleeps",
-    "s": 0.46,
-    "e": 0.74
+    "s": 0.4,
+    "e": 0.72
    },
    {
     "w": "with",
-    "s": 0.74,
-    "e": 0.94
+    "s": 0.72,
+    "e": 0.92
    },
    {
     "w": "the",
-    "s": 0.94,
-    "e": 1.06
+    "s": 0.92,
+    "e": 1.02
    },
    {
     "w": "light",
-    "s": 1.06,
-    "e": 1.26
+    "s": 1.02,
+    "e": 1.22
    },
    {
     "w": "on,",
-    "s": 1.26,
-    "e": 1.48
+    "s": 1.22,
+    "e": 1.46
    },
    {
     "w": "so",
-    "s": 1.78,
-    "e": 1.98
+    "s": 1.72,
+    "e": 2.26
    },
    {
     "w": "we",
-    "s": 1.98,
-    "e": 2.1
+    "s": 2.26,
+    "e": 2.44
    },
    {
     "w": "all",
-    "s": 2.1,
-    "e": 2.24
+    "s": 2.44,
+    "e": 2.6
    },
    {
     "w": "got",
-    "s": 2.24,
-    "e": 2.4
+    "s": 2.6,
+    "e": 2.76
    },
    {
     "w": "secrets.",
-    "s": 2.4,
-    "e": 2.74
+    "s": 2.76,
+    "e": 3.08
    }
   ],
-  "heard": "The cow still sleeps with the light on, so we all got secrets."
+  "heard": "Cal still sleeps with the light on, so we all got secrets."
  },
  "l005": {
   "who": "YOU",
-  "text": "One time.",
-  "dur": 0.73,
+  "text": "One time!",
+  "dur": 0.78,
   "words": [
    {
     "w": "one",
@@ -214,73 +209,73 @@
    {
     "w": "time.",
     "s": 0.22,
-    "e": 0.52
+    "e": 0.54
    }
   ],
   "heard": "one time."
  },
  "l006": {
   "who": "HANK",
-  "text": "Wide end points out. Not for today. For one day.",
-  "dur": 3.95,
+  "text": "Wide end points out. Not for today... For one day.",
+  "dur": 4.3,
   "words": [
    {
     "w": "Wide",
     "s": 0.0,
-    "e": 0.44
+    "e": 0.28
    },
    {
-    "w": "End",
-    "s": 0.44,
-    "e": 0.7
+    "w": "end",
+    "s": 0.28,
+    "e": 0.64
    },
    {
     "w": "points",
-    "s": 0.7,
-    "e": 1.0
+    "s": 0.64,
+    "e": 0.98
    },
    {
     "w": "out,",
-    "s": 1.0,
-    "e": 1.44
+    "s": 0.98,
+    "e": 1.42
    },
    {
     "w": "not",
-    "s": 2.0,
-    "e": 2.14
+    "s": 1.92,
+    "e": 2.16
    },
    {
     "w": "for",
-    "s": 2.14,
-    "e": 2.32
+    "s": 2.16,
+    "e": 2.36
    },
    {
     "w": "today,",
-    "s": 2.32,
-    "e": 2.62
+    "s": 2.36,
+    "e": 2.68
    },
    {
     "w": "for",
-    "s": 3.08,
-    "e": 3.3
+    "s": 3.18,
+    "e": 3.5
    },
    {
     "w": "one",
-    "s": 3.3,
-    "e": 3.56
+    "s": 3.5,
+    "e": 3.84
    },
    {
     "w": "day.",
-    "s": 3.56,
-    "e": 3.82
+    "s": 3.84,
+    "e": 4.18
    }
   ],
-  "heard": "Wide End points out, not for today, for one day."
+  "heard": "Wide end points out, not for today, for one day."
  },
  "l007": {
   "who": "HANK",
   "text": "And that's our lungs. Fan pushes, pipe breathes. Chamber valve feeds every face on twenty-three.",
-  "dur": 6.86,
+  "dur": 6.56,
   "words": [
    {
     "w": "And",
@@ -290,95 +285,95 @@
    {
     "w": "that's",
     "s": 0.1,
-    "e": 0.44
+    "e": 0.38
    },
    {
     "w": "our",
-    "s": 0.44,
-    "e": 0.58
+    "s": 0.38,
+    "e": 0.48
    },
    {
-    "w": "lungs.",
-    "s": 0.58,
-    "e": 0.96
+    "w": "lungs,",
+    "s": 0.48,
+    "e": 0.86
    },
    {
-    "w": "Fan",
-    "s": 1.4,
-    "e": 1.72
+    "w": "fan",
+    "s": 1.3,
+    "e": 1.58
    },
    {
     "w": "pushes,",
-    "s": 1.72,
-    "e": 2.14
+    "s": 1.58,
+    "e": 1.96
    },
    {
     "w": "pipe",
-    "s": 2.6,
-    "e": 2.86
+    "s": 2.4,
+    "e": 2.64
    },
    {
     "w": "breathes.",
-    "s": 2.86,
-    "e": 3.8
+    "s": 2.64,
+    "e": 3.58
    },
    {
     "w": "Chamber",
-    "s": 3.84,
-    "e": 4.16
+    "s": 3.66,
+    "e": 3.94
    },
    {
     "w": "valve",
-    "s": 4.16,
-    "e": 4.52
+    "s": 3.94,
+    "e": 4.3
    },
    {
     "w": "feeds",
-    "s": 4.52,
-    "e": 4.88
+    "s": 4.3,
+    "e": 4.68
    },
    {
     "w": "every",
-    "s": 4.88,
-    "e": 5.4
+    "s": 4.68,
+    "e": 5.18
    },
    {
     "w": "face",
-    "s": 5.4,
-    "e": 5.76
+    "s": 5.18,
+    "e": 5.54
    },
    {
     "w": "on",
-    "s": 5.76,
-    "e": 6.04
+    "s": 5.54,
+    "e": 5.78
    },
    {
     "w": "23.",
-    "s": 6.04,
-    "e": 6.46
+    "s": 5.78,
+    "e": 6.16
    }
   ],
-  "heard": "And that's our lungs. Fan pushes, pipe breathes. Chamber valve feeds every face on 23."
+  "heard": "And that's our lungs, fan pushes, pipe breathes. Chamber valve feeds every face on 23."
  },
  "l008": {
   "who": "DEV",
   "text": "For the museum.",
-  "dur": 0.75,
+  "dur": 1.95,
   "words": [
    {
     "w": "for",
     "s": 0.0,
-    "e": 0.08
+    "e": 0.1
    },
    {
     "w": "the",
-    "s": 0.08,
-    "e": 0.16
+    "s": 0.1,
+    "e": 0.22
    },
    {
     "w": "museum.",
-    "s": 0.16,
-    "e": 0.38
+    "s": 0.22,
+    "e": 0.68
    }
   ],
   "heard": "for the museum."
@@ -386,7 +381,7 @@
  "l009": {
   "who": "HANK",
   "text": "Hear that?",
-  "dur": 0.44,
+  "dur": 0.51,
   "words": [
    {
     "w": "Hear",
@@ -396,7 +391,7 @@
    {
     "w": "that?",
     "s": 0.1,
-    "e": 0.3
+    "e": 0.28
    }
   ],
   "heard": "Hear that?"
@@ -404,7 +399,7 @@
  "l010": {
   "who": "YOU",
   "text": "Hear what?",
-  "dur": 0.44,
+  "dur": 0.43,
   "words": [
    {
     "w": "Hear",
@@ -414,7 +409,7 @@
    {
     "w": "what?",
     "s": 0.1,
-    "e": 0.3
+    "e": 0.34
    }
   ],
   "heard": "Hear what?"
@@ -422,176 +417,176 @@
  "l011": {
   "who": "HANK",
   "text": "Roof's talking.",
-  "dur": 0.85,
+  "dur": 0.92,
   "words": [
    {
-    "w": "ROOF'S",
+    "w": "Roof's",
     "s": 0.0,
-    "e": 0.34
+    "e": 0.36
    },
    {
-    "w": "TALKING",
-    "s": 0.34,
-    "e": 0.82
+    "w": "talking.",
+    "s": 0.36,
+    "e": 0.7
    }
   ],
-  "heard": "ROOF'S TALKING"
+  "heard": "Roof's talking."
  },
  "l012": {
   "who": "DEV",
   "text": "Roof's saying happy retirement.",
-  "dur": 1.63,
+  "dur": 2.24,
   "words": [
    {
-    "w": "Roof",
+    "w": "roof",
     "s": 0.0,
-    "e": 0.28
+    "e": 0.94
    },
    {
     "w": "saying",
-    "s": 0.28,
-    "e": 0.6
+    "s": 0.94,
+    "e": 1.28
    },
    {
     "w": "happy",
-    "s": 0.6,
-    "e": 0.98
+    "s": 1.28,
+    "e": 1.58
    },
    {
-    "w": "retirement.",
-    "s": 0.98,
-    "e": 1.4
+    "w": "retirement",
+    "s": 1.58,
+    "e": 2.02
    }
   ],
-  "heard": "Roof saying happy retirement."
+  "heard": "roof saying happy retirement"
  },
  "l013": {
   "who": "HANK",
-  "text": "Back. Back! Now!",
-  "dur": 1.64,
+  "text": "Back! BACK! NOW!",
+  "dur": 1.78,
   "words": [
    {
     "w": "Back!",
     "s": 0.0,
-    "e": 0.24
+    "e": 0.36
    },
    {
     "w": "Back!",
-    "s": 0.6,
-    "e": 0.86
+    "s": 0.64,
+    "e": 0.92
    },
    {
     "w": "Now!",
-    "s": 1.22,
-    "e": 1.34
+    "s": 1.24,
+    "e": 1.46
    }
   ],
   "heard": "Back! Back! Now!"
  },
  "l014": {
   "who": "HANK",
-  "text": "Cal. Cal!",
-  "dur": 1.26,
+  "text": "Cal! CAL!",
+  "dur": 1.33,
   "words": [
    {
     "w": "Cal!",
     "s": 0.0,
-    "e": 0.3
+    "e": 0.36
    },
    {
     "w": "Cal!",
-    "s": 0.6,
-    "e": 0.92
+    "s": 0.66,
+    "e": 0.94
    }
   ],
   "heard": "Cal! Cal!"
  },
  "l015": {
   "who": "DEV",
-  "text": "I'm fine. I'm fine. Can't feel my foot... but I'm fine.",
-  "dur": 4.37,
+  "text": "I'm fine... I'm fine. Can't feel my foot... but I'm fine.",
+  "dur": 4.65,
   "words": [
    {
     "w": "I'm",
     "s": 0.0,
-    "e": 0.14
-   },
-   {
-    "w": "fine,",
-    "s": 0.14,
-    "e": 0.5
-   },
-   {
-    "w": "I'm",
-    "s": 1.1,
-    "e": 1.28
+    "e": 0.16
    },
    {
     "w": "fine.",
-    "s": 1.28,
-    "e": 1.6
+    "s": 0.16,
+    "e": 0.52
+   },
+   {
+    "w": "I'm",
+    "s": 1.38,
+    "e": 1.5
+   },
+   {
+    "w": "fine.",
+    "s": 1.5,
+    "e": 1.82
    },
    {
     "w": "Can't",
-    "s": 2.24,
-    "e": 2.72
+    "s": 2.54,
+    "e": 2.92
    },
    {
     "w": "feel",
-    "s": 2.72,
-    "e": 2.84
+    "s": 2.92,
+    "e": 3.02
    },
    {
     "w": "my",
-    "s": 2.84,
-    "e": 3.0
+    "s": 3.02,
+    "e": 3.2
    },
    {
     "w": "foot,",
-    "s": 3.0,
-    "e": 3.36
+    "s": 3.2,
+    "e": 3.54
    },
    {
     "w": "but",
-    "s": 3.68,
-    "e": 3.82
+    "s": 3.8,
+    "e": 4.02
    },
    {
     "w": "I'm",
-    "s": 3.82,
-    "e": 3.96
+    "s": 4.02,
+    "e": 4.2
    },
    {
     "w": "fine.",
-    "s": 3.96,
-    "e": 4.2
+    "s": 4.2,
+    "e": 4.44
    }
   ],
-  "heard": "I'm fine, I'm fine. Can't feel my foot, but I'm fine."
+  "heard": "I'm fine. I'm fine. Can't feel my foot, but I'm fine."
  },
  "l016": {
   "who": "YOU",
   "text": "We pull it off—",
-  "dur": 0.59,
+  "dur": 0.78,
   "words": [
    {
     "w": "we",
     "s": 0.0,
-    "e": 0.08
+    "e": 0.06
    },
    {
     "w": "pull",
-    "s": 0.08,
-    "e": 0.28
+    "s": 0.06,
+    "e": 0.3
    },
    {
     "w": "it",
-    "s": 0.28,
-    "e": 0.38
+    "s": 0.3,
+    "e": 0.42
    },
    {
     "w": "off.",
-    "s": 0.38,
+    "s": 0.42,
     "e": 0.56
    }
   ],
@@ -599,167 +594,167 @@
  },
  "l017": {
   "who": "HANK",
-  "text": "Don't touch that rock. Sat on him this long, you yank it, the poison hits his heart.",
-  "dur": 5.15,
+  "text": "Don't touch that rock! Sat on him this long, you yank it, the poison hits his heart.",
+  "dur": 5.29,
   "words": [
    {
     "w": "Don't",
     "s": 0.0,
-    "e": 0.36
+    "e": 0.2
    },
    {
     "w": "touch",
-    "s": 0.36,
-    "e": 0.58
+    "s": 0.2,
+    "e": 0.42
    },
    {
     "w": "that",
-    "s": 0.58,
-    "e": 0.82
+    "s": 0.42,
+    "e": 0.64
    },
    {
-    "w": "rock.",
-    "s": 0.82,
-    "e": 1.12
+    "w": "rock,",
+    "s": 0.64,
+    "e": 0.96
    },
    {
-    "w": "Set",
-    "s": 1.58,
-    "e": 1.88
+    "w": "sat",
+    "s": 1.42,
+    "e": 1.7
    },
    {
     "w": "on",
-    "s": 1.88,
-    "e": 2.06
+    "s": 1.7,
+    "e": 1.88
    },
    {
     "w": "him",
-    "s": 2.06,
-    "e": 2.18
+    "s": 1.88,
+    "e": 2.02
    },
    {
     "w": "this",
-    "s": 2.18,
-    "e": 2.36
+    "s": 2.02,
+    "e": 2.2
    },
    {
     "w": "long,",
-    "s": 2.36,
-    "e": 2.7
+    "s": 2.2,
+    "e": 2.54
    },
    {
     "w": "you",
-    "s": 3.0,
-    "e": 3.12
+    "s": 2.92,
+    "e": 3.0
    },
    {
     "w": "yank",
-    "s": 3.12,
-    "e": 3.48
+    "s": 3.0,
+    "e": 3.42
    },
    {
     "w": "it,",
-    "s": 3.48,
-    "e": 3.64
+    "s": 3.42,
+    "e": 3.6
    },
    {
     "w": "the",
-    "s": 3.92,
-    "e": 4.0
+    "s": 3.88,
+    "e": 3.96
    },
    {
     "w": "poison",
-    "s": 4.0,
-    "e": 4.4
+    "s": 3.96,
+    "e": 4.34
    },
    {
     "w": "hits",
-    "s": 4.4,
-    "e": 4.68
+    "s": 4.34,
+    "e": 4.6
    },
    {
     "w": "his",
-    "s": 4.68,
-    "e": 4.86
+    "s": 4.6,
+    "e": 4.8
    },
    {
     "w": "heart.",
-    "s": 4.86,
+    "s": 4.8,
     "e": 5.08
    }
   ],
-  "heard": "Don't touch that rock. Set on him this long, you yank it, the poison hits his heart."
+  "heard": "Don't touch that rock, sat on him this long, you yank it, the poison hits his heart."
  },
  "l018": {
   "who": "HANK",
   "text": "Line's cut.",
-  "dur": 0.64,
+  "dur": 0.65,
   "words": [
    {
     "w": "Lines",
     "s": 0.0,
-    "e": 0.3
+    "e": 0.32
    },
    {
     "w": "cut.",
-    "s": 0.3,
-    "e": 0.5
+    "s": 0.32,
+    "e": 0.54
    }
   ],
   "heard": "Lines cut."
  },
  "l019": {
   "who": "HANK",
-  "text": "Air's not moving. Fan's gone. Hours, not days.",
-  "dur": 4.18,
+  "text": "Air's not moving. Fan's gone... Hours, not days.",
+  "dur": 4.64,
   "words": [
    {
-    "w": "Air's",
+    "w": "air's",
     "s": 0.0,
-    "e": 0.26
+    "e": 0.28
    },
    {
     "w": "not",
-    "s": 0.26,
-    "e": 0.42
+    "s": 0.28,
+    "e": 0.46
    },
    {
     "w": "moving,",
-    "s": 0.42,
-    "e": 0.78
+    "s": 0.46,
+    "e": 0.88
    },
    {
-    "w": "fans",
-    "s": 1.2,
-    "e": 1.52
+    "w": "fan's",
+    "s": 1.24,
+    "e": 1.88
    },
    {
     "w": "gone,",
-    "s": 1.52,
-    "e": 1.98
+    "s": 1.88,
+    "e": 2.22
    },
    {
     "w": "hours,",
-    "s": 2.5,
-    "e": 2.92
+    "s": 2.86,
+    "e": 3.34
    },
    {
     "w": "not",
-    "s": 3.46,
-    "e": 3.56
+    "s": 3.88,
+    "e": 3.94
    },
    {
     "w": "days.",
-    "s": 3.56,
-    "e": 3.92
+    "s": 3.94,
+    "e": 4.32
    }
   ],
-  "heard": "Air's not moving, fans gone, hours, not days."
+  "heard": "air's not moving, fan's gone, hours, not days."
  },
  "l020": {
   "who": "HANK",
   "text": "Three rescuers. One hour each. Walking hard, less. Chamber seven has a phone. Twenty minutes, if the drift's dry.",
-  "dur": 8.74,
+  "dur": 8.32,
   "words": [
    {
     "w": "Three",
@@ -769,196 +764,191 @@
    {
     "w": "rescuers,",
     "s": 0.18,
-    "e": 0.84
+    "e": 0.86
    },
    {
     "w": "one",
-    "s": 1.28,
-    "e": 1.54
+    "s": 1.22,
+    "e": 1.42
    },
    {
     "w": "hour",
-    "s": 1.54,
-    "e": 1.76
+    "s": 1.42,
+    "e": 1.6
    },
    {
-    "w": "each.",
-    "s": 1.76,
-    "e": 2.16
+    "w": "each,",
+    "s": 1.6,
+    "e": 1.98
    },
    {
-    "w": "Walking",
-    "s": 2.76,
-    "e": 2.98
+    "w": "walking",
+    "s": 2.44,
+    "e": 2.8
    },
    {
     "w": "hard,",
-    "s": 2.98,
-    "e": 3.44
+    "s": 2.8,
+    "e": 3.26
    },
    {
     "w": "less.",
-    "s": 3.7,
-    "e": 4.06
+    "s": 3.52,
+    "e": 3.86
    },
    {
     "w": "Chamber",
-    "s": 4.74,
-    "e": 4.96
+    "s": 4.8,
+    "e": 5.0
    },
    {
-    "w": "seven",
-    "s": 4.96,
-    "e": 5.3
+    "w": "7",
+    "s": 5.0,
+    "e": 5.32
    },
    {
     "w": "has",
-    "s": 5.3,
-    "e": 5.52
+    "s": 5.32,
+    "e": 5.54
    },
    {
     "w": "a",
-    "s": 5.52,
-    "e": 5.66
+    "s": 5.54,
+    "e": 5.64
    },
    {
-    "w": "phone.",
-    "s": 5.66,
-    "e": 5.94
+    "w": "phone,",
+    "s": 5.64,
+    "e": 5.9
    },
    {
     "w": "20",
-    "s": 6.7,
-    "e": 6.94
+    "s": 6.4,
+    "e": 6.6
    },
    {
-    "w": "minutes,",
-    "s": 6.94,
-    "e": 7.32
+    "w": "minutes",
+    "s": 6.6,
+    "e": 6.92
    },
    {
     "w": "if",
-    "s": 7.64,
-    "e": 7.82
+    "s": 6.92,
+    "e": 7.44
    },
    {
     "w": "the",
-    "s": 7.82,
-    "e": 7.96
+    "s": 7.44,
+    "e": 7.6
    },
    {
     "w": "drifts",
-    "s": 7.96,
-    "e": 8.24
+    "s": 7.6,
+    "e": 7.88
    },
    {
     "w": "dry.",
-    "s": 8.24,
-    "e": 8.6
+    "s": 7.88,
+    "e": 8.2
    }
   ],
-  "heard": "Three rescuers, one hour each. Walking hard, less. Chamber seven has a phone. 20 minutes, if the drifts dry."
+  "heard": "Three rescuers, one hour each, walking hard, less. Chamber 7 has a phone, 20 minutes if the drifts dry."
  },
  "l021": {
   "who": "HANK",
   "text": "One to wear. One to swap.",
-  "dur": 2.06,
+  "dur": 2.13,
   "words": [
    {
     "w": "One",
     "s": 0.0,
-    "e": 0.2
+    "e": 0.24
    },
    {
     "w": "to",
-    "s": 0.2,
-    "e": 0.4
+    "s": 0.24,
+    "e": 0.46
    },
    {
-    "w": "wear.",
-    "s": 0.4,
-    "e": 0.72
-   },
-   {
-    "w": "One",
-    "s": 1.22,
-    "e": 1.54
-   },
-   {
-    "w": "to",
-    "s": 1.54,
-    "e": 1.72
-   },
-   {
-    "w": "swap.",
-    "s": 1.72,
-    "e": 1.92
-   }
-  ],
-  "heard": "One to wear. One to swap."
- },
- "l022": {
-  "who": "YOU",
-  "text": "That leaves you one. Between two.",
-  "dur": 2.02,
-  "words": [
-   {
-    "w": "And",
-    "s": 0.0,
-    "e": 0.0
-   },
-   {
-    "w": "that",
-    "s": 0.0,
-    "e": 0.1
-   },
-   {
-    "w": "leaves",
-    "s": 0.1,
-    "e": 0.34
-   },
-   {
-    "w": "you",
-    "s": 0.34,
-    "e": 0.5
+    "w": "wear,",
+    "s": 0.46,
+    "e": 0.76
    },
    {
     "w": "one",
-    "s": 0.5,
-    "e": 0.8
+    "s": 1.24,
+    "e": 1.44
+   },
+   {
+    "w": "to",
+    "s": 1.44,
+    "e": 1.64
+   },
+   {
+    "w": "swap.",
+    "s": 1.64,
+    "e": 1.86
+   }
+  ],
+  "heard": "One to wear, one to swap."
+ },
+ "l022": {
+  "who": "YOU",
+  "text": "That leaves you one... Between two.",
+  "dur": 2.89,
+  "words": [
+   {
+    "w": "That",
+    "s": 0.0,
+    "e": 0.12
+   },
+   {
+    "w": "leaves",
+    "s": 0.12,
+    "e": 0.4
+   },
+   {
+    "w": "you",
+    "s": 0.4,
+    "e": 0.62
+   },
+   {
+    "w": "one",
+    "s": 0.62,
+    "e": 1.18
    },
    {
     "w": "between",
-    "s": 0.8,
-    "e": 1.48
+    "s": 1.18,
+    "e": 1.98
    },
    {
     "w": "two.",
-    "s": 1.48,
-    "e": 1.82
+    "s": 1.98,
+    "e": 2.66
    }
   ],
-  "heard": "And that leaves you one between two."
+  "heard": "That leaves you one between two."
  },
  "l023": {
   "who": "HANK",
   "text": "So walk fast.",
-  "dur": 0.95,
+  "dur": 1.06,
   "words": [
    {
     "w": "So",
     "s": 0.0,
-    "e": 0.14
+    "e": 0.16
    },
    {
     "w": "walk",
-    "s": 0.14,
-    "e": 0.34
+    "s": 0.16,
+    "e": 0.42
    },
    {
     "w": "fast.",
-    "s": 0.34,
-    "e": 0.68
+    "s": 0.42,
+    "e": 0.76
    }
   ],
   "heard": "So walk fast."
@@ -966,17 +956,17 @@
  "l024": {
   "who": "YOU",
   "text": "Me? ... Alone?",
-  "dur": 1.63,
+  "dur": 1.7,
   "words": [
    {
     "w": "me",
     "s": 0.0,
-    "e": 0.36
+    "e": 0.44
    },
    {
     "w": "alone?",
-    "s": 0.36,
-    "e": 1.36
+    "s": 0.44,
+    "e": 1.4
    }
   ],
   "heard": "me alone?"
@@ -984,52 +974,52 @@
  "l025": {
   "who": "HANK",
   "text": "You follow the rope. That's all walking out is.",
-  "dur": 2.65,
+  "dur": 2.76,
   "words": [
    {
     "w": "You",
     "s": 0.0,
-    "e": 0.08
+    "e": 0.1
    },
    {
     "w": "follow",
-    "s": 0.08,
-    "e": 0.34
+    "s": 0.1,
+    "e": 0.38
    },
    {
     "w": "the",
-    "s": 0.34,
-    "e": 0.52
+    "s": 0.38,
+    "e": 0.56
    },
    {
     "w": "rope.",
-    "s": 0.52,
-    "e": 0.76
+    "s": 0.56,
+    "e": 0.82
    },
    {
     "w": "That's",
-    "s": 1.22,
-    "e": 1.46
+    "s": 1.24,
+    "e": 1.5
    },
    {
     "w": "all",
-    "s": 1.46,
-    "e": 1.58
+    "s": 1.5,
+    "e": 1.62
    },
    {
     "w": "walking",
-    "s": 1.58,
-    "e": 1.9
+    "s": 1.62,
+    "e": 1.96
    },
    {
     "w": "out",
-    "s": 1.9,
-    "e": 2.16
+    "s": 1.96,
+    "e": 2.26
    },
    {
     "w": "is.",
-    "s": 2.16,
-    "e": 2.4
+    "s": 2.26,
+    "e": 2.5
    }
   ],
   "heard": "You follow the rope. That's all walking out is."

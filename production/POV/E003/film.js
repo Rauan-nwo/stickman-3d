@@ -32,23 +32,23 @@ const HID = (a, b) => ({ t0: a, t1: b, hidden: true });
 const BOARD = [2.1, 26], CONE = [-1.9, 14], PIPE = [1.75, 13.6], CHALK = [2.1, 3], PHONE = [-2.05, 6.3], SLAB = [.6, 2.2];
 HK.track([
   HID(0, E.cage),
-  { t0: E.cage, t1: E.cage_open + .4, stand: [1.25, 26.4], look: BOARD, cut: true },
-  { t0: E.cage_open + .4, t1: E.walk2 + .6, walk: [[1.25, 26.4], [.4, 24.5], [-.6, 19], [-1.25, 14.6]] },
+  { t0: E.cage, t1: E.cage_open + 1.8, stand: [1.25, 26.4], look: BOARD, cut: true },
+  { t0: E.cage_open + 1.8, t1: E.walk2 + .6, walk: [[1.25, 26.4], [.4, 24.5], [-.6, 19], [-1.25, 14.6]] },
   { t0: E.walk2 + .6, t1: ls(6) + 2.2, stand: [-1.25, 14.6], look: CONE },
   { t0: ls(6) + 2.2, t1: E.pipe + .3, stand: [-1.25, 14.6], look: 'camera' },
   { t0: E.pipe + .3, t1: le(7) - 1.0, stand: [-1.25, 14.6], look: PIPE },
   { t0: le(7) - 1.0, t1: E.chalk - 2.2, walk: [[-1.25, 14.6], [-.9, 9], [-.6, 4.6]] },
   { t0: E.chalk - 2.2, t1: E.dust, stand: [-.6, 4.6], look: CHALK },
   { t0: E.dust, t1: E.crack + .3, stand: [-.6, 4.6], look: 'camera' },
-  { t0: E.crack + .3, t1: E.fall, walk: [[-.6, 4.6], [-.45, 5.05]], run: true, close: true },
+  { t0: E.crack + .3, t1: E.fall, stand: [-.6, 4.6], look: 'camera', close: true },
   HID(E.fall, E.ring),
   { t0: E.ring, t1: E.see_dev, stand: [-.1, 2.6], look: 'camera', cut: true, close: true },
   { t0: E.see_dev, t1: E.see_dev + 1.0, walk: [[-.1, 2.6], [-.9, 2.9]] },
   { t0: E.see_dev + 1.0, t1: le(17) + .2, stand: [-.9, 2.9], look: [.6, 3.1] },
   { t0: le(17) + .2, t1: E.phone, walk: [[-.9, 2.9], [-1.6, 6.4]], close: true },
   { t0: E.phone, t1: le(18) + .3, stand: [-1.6, 6.4], look: PHONE, close: true },
-  { t0: le(18) + .3, t1: E.count, stand: [-1.6, 6.4], look: [-.4, 4.4], close: true },
-  { t0: E.count, t1: E.count + 1.0, walk: [[-1.6, 6.4], [-.75, 3.9]], close: true },
+  { t0: le(18) + .3, t1: E.count - .6, stand: [-1.6, 6.4], look: [-.4, 4.4], close: true },
+  { t0: E.count - .6, t1: E.count + 1.0, walk: [[-1.6, 6.4], [-.75, 3.9]], close: true },
   { t0: E.count + 1.0, t1: DUR, stand: [-.75, 3.9], look: 'camera', close: true },
 ]);
 DV.track([

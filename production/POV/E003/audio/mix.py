@@ -84,9 +84,18 @@ HS = A('old_handset'); put(E['phone'] - .1, hit(HS, 0, .05, 1.2), -24, pan=-.3);
 put(E['give'] - .2, hit(A('plastic_cases'), 0, .03, 1.0), -27); put(E['give'] + .5, hit(A('plastic_cases'), 1, .03, .8), -29)
 # ---------- музыка ----------
 mu, _ = sf.read('audio/music.wav', always_2d=True); n = min(len(mu), N); mix[:n] += mu[:n] * 10 ** ((-26 - rms_db(mu[int(12 * SR):int(40 * SR)])) / 20)
-# ---------- голоса ----------
+# ---------- голоса: свой уровень у каждой реплики по эмоциональной шкале; музыка и фон уступают голосу ----------
+# база −17 дБ; шёпот −23; крик −9 (крик перекрывает обвал); паника/резко −13; тихая боль/сдача −19 (замечание Рауана 2026-12-05: голоса тихие, эмоции не слышны)
+LV = {9: -23, 11: -23, 10: -20, 13: -9, 14: -12, 16: -13, 17: -14, 5: -16, 15: -19, 18: -20, 19: -19, 24: -21, 22: -19}
+vox = np.zeros_like(mix)
 for k, l in LN.items():
-    v = load(f'voice/{k}.mp3')
-    if l['who'] == 'YOU': put(l['t'], v, gain=1.0)
-    else: put(l['t'], verb(np.concatenate([v, np.zeros((SR // 2, 2))]), .16), gain=.95, pan=-.12 if l['who'] == 'HANK' else .15)
+    n = int(k[1:]); v = load(f'voice/{k}.mp3'); tgt = LV.get(n, -17)
+    g = 10 ** ((tgt - rms_db(v)) / 20)
+    if l['who'] != 'YOU': v = verb(np.concatenate([v, np.zeros((SR // 2, 2))]), .14)   # собеседник в выработке; свой голос — сухой, близко
+    v = v * g * (np.array([np.sqrt(1 + .12), np.sqrt(1 - .12)]) if l['who'] == 'HANK' else np.array([np.sqrt(1 - .15), np.sqrt(1 + .15)]) if l['who'] == 'DEV' else 1)
+    i = int(l['t'] * SR); m = min(len(v), N - i); vox[i:i + m] += v[:m]
+env = np.convolve(np.abs(vox).max(1), np.ones(int(.03 * SR)) / int(.03 * SR), 'same'); act = (env > 10 ** (-40 / 20)).astype(float)
+k = int(.45 * SR); act = np.convolve(act, np.ones(k) / k, 'same').clip(0, 1) ** .5   # атака ~.1 с, отпускание ~.45 с
+duck = 10 ** (-7 * act / 20); clp = (np.arange(N) / SR > E['crack'] - .1) & (np.arange(N) / SR < E['black']); duck[clp] = 10 ** (-3 * act[clp] / 20)   # в обвале — уступает меньше: крик сквозь грохот
+mix = mix * duck[:, None] + vox
 sf.write('audio/part1_raw.wav', mix, SR); print('ok')
