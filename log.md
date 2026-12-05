@@ -503,3 +503,6 @@ touched: production/POV/E003/script.md, wiki/videos/E003-2300-feet-down-mine.md,
 
 ## [2026-12-05 20:00] video | E003 v2: хук-флешфорвард, смысл и арка, кульминация-клапан, режиссёрский шот-лист PDF
 touched: production/POV/E003/script.md, shotlist_ru.html, E003_shotlist_ru.pdf
+
+## [2026-12-05 22:00] video | E003 каст (Darius/Corey/Allen/Dalton, спасатель Harlan) и озвучка 43 реплик VoiceGen
+touched: production/POV/E003/voice/

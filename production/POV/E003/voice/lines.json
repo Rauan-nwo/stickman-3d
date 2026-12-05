@@ -1,0 +1,1831 @@
+{
+ "l001": {
+  "who": "HANK",
+  "text": "Forty-one years. Last tag I'll ever hang.",
+  "dur": 3.06,
+  "words": [
+   {
+    "w": "41",
+    "s": 0.0,
+    "e": 0.46
+   },
+   {
+    "w": "years.",
+    "s": 0.46,
+    "e": 0.92
+   },
+   {
+    "w": "Last",
+    "s": 1.42,
+    "e": 1.76
+   },
+   {
+    "w": "tag",
+    "s": 1.76,
+    "e": 2.1
+   },
+   {
+    "w": "I'll",
+    "s": 2.1,
+    "e": 2.4
+   },
+   {
+    "w": "ever",
+    "s": 2.4,
+    "e": 2.56
+   },
+   {
+    "w": "hang.",
+    "s": 2.56,
+    "e": 2.9
+   }
+  ],
+  "heard": "41 years. Last tag I'll ever hang."
+ },
+ "l002": {
+  "who": "DEV",
+  "text": "They got you a cake up top. Chocolate.",
+  "dur": 1.96,
+  "words": [
+   {
+    "w": "They",
+    "s": 0.0,
+    "e": 0.06
+   },
+   {
+    "w": "got",
+    "s": 0.06,
+    "e": 0.18
+   },
+   {
+    "w": "you",
+    "s": 0.18,
+    "e": 0.3
+   },
+   {
+    "w": "a",
+    "s": 0.3,
+    "e": 0.4
+   },
+   {
+    "w": "cake",
+    "s": 0.4,
+    "e": 0.58
+   },
+   {
+    "w": "up",
+    "s": 0.58,
+    "e": 0.78
+   },
+   {
+    "w": "top.",
+    "s": 0.78,
+    "e": 1.06
+   },
+   {
+    "w": "Chocolate.",
+    "s": 1.46,
+    "e": 1.72
+   }
+  ],
+  "heard": "They got you a cake up top. Chocolate."
+ },
+ "l003": {
+  "who": "HANK",
+  "text": "You weren't supposed to see it.",
+  "dur": 1.23,
+  "words": [
+   {
+    "w": "You",
+    "s": 0.0,
+    "e": 0.12
+   },
+   {
+    "w": "weren't",
+    "s": 0.12,
+    "e": 0.36
+   },
+   {
+    "w": "supposed",
+    "s": 0.36,
+    "e": 0.58
+   },
+   {
+    "w": "to",
+    "s": 0.58,
+    "e": 0.82
+   },
+   {
+    "w": "see",
+    "s": 0.82,
+    "e": 1.04
+   },
+   {
+    "w": "it.",
+    "s": 1.04,
+    "e": 1.2
+   }
+  ],
+  "heard": "You weren't supposed to see it."
+ },
+ "l004": {
+  "who": "DEV",
+  "text": "Cal still sleeps with the light on, so we all got secrets.",
+  "dur": 3.05,
+  "words": [
+   {
+    "w": "The",
+    "s": 0.0,
+    "e": 0.0
+   },
+   {
+    "w": "cow",
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "w": "still",
+    "s": 0.18,
+    "e": 0.46
+   },
+   {
+    "w": "sleeps",
+    "s": 0.46,
+    "e": 0.74
+   },
+   {
+    "w": "with",
+    "s": 0.74,
+    "e": 0.94
+   },
+   {
+    "w": "the",
+    "s": 0.94,
+    "e": 1.06
+   },
+   {
+    "w": "light",
+    "s": 1.06,
+    "e": 1.26
+   },
+   {
+    "w": "on,",
+    "s": 1.26,
+    "e": 1.48
+   },
+   {
+    "w": "so",
+    "s": 1.78,
+    "e": 1.98
+   },
+   {
+    "w": "we",
+    "s": 1.98,
+    "e": 2.1
+   },
+   {
+    "w": "all",
+    "s": 2.1,
+    "e": 2.24
+   },
+   {
+    "w": "got",
+    "s": 2.24,
+    "e": 2.4
+   },
+   {
+    "w": "secrets.",
+    "s": 2.4,
+    "e": 2.74
+   }
+  ],
+  "heard": "The cow still sleeps with the light on, so we all got secrets."
+ },
+ "l005": {
+  "who": "YOU",
+  "text": "One time.",
+  "dur": 0.73,
+  "words": [
+   {
+    "w": "one",
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "w": "time.",
+    "s": 0.22,
+    "e": 0.52
+   }
+  ],
+  "heard": "one time."
+ },
+ "l006": {
+  "who": "HANK",
+  "text": "Wide end points out. Not for today. For one day.",
+  "dur": 3.95,
+  "words": [
+   {
+    "w": "Wide",
+    "s": 0.0,
+    "e": 0.44
+   },
+   {
+    "w": "End",
+    "s": 0.44,
+    "e": 0.7
+   },
+   {
+    "w": "points",
+    "s": 0.7,
+    "e": 1.0
+   },
+   {
+    "w": "out,",
+    "s": 1.0,
+    "e": 1.44
+   },
+   {
+    "w": "not",
+    "s": 2.0,
+    "e": 2.14
+   },
+   {
+    "w": "for",
+    "s": 2.14,
+    "e": 2.32
+   },
+   {
+    "w": "today,",
+    "s": 2.32,
+    "e": 2.62
+   },
+   {
+    "w": "for",
+    "s": 3.08,
+    "e": 3.3
+   },
+   {
+    "w": "one",
+    "s": 3.3,
+    "e": 3.56
+   },
+   {
+    "w": "day.",
+    "s": 3.56,
+    "e": 3.82
+   }
+  ],
+  "heard": "Wide End points out, not for today, for one day."
+ },
+ "l007": {
+  "who": "HANK",
+  "text": "And that's our lungs. Fan pushes, pipe breathes. Chamber valve feeds every face on twenty-three.",
+  "dur": 6.86,
+  "words": [
+   {
+    "w": "And",
+    "s": 0.0,
+    "e": 0.1
+   },
+   {
+    "w": "that's",
+    "s": 0.1,
+    "e": 0.44
+   },
+   {
+    "w": "our",
+    "s": 0.44,
+    "e": 0.58
+   },
+   {
+    "w": "lungs.",
+    "s": 0.58,
+    "e": 0.96
+   },
+   {
+    "w": "Fan",
+    "s": 1.4,
+    "e": 1.72
+   },
+   {
+    "w": "pushes,",
+    "s": 1.72,
+    "e": 2.14
+   },
+   {
+    "w": "pipe",
+    "s": 2.6,
+    "e": 2.86
+   },
+   {
+    "w": "breathes.",
+    "s": 2.86,
+    "e": 3.8
+   },
+   {
+    "w": "Chamber",
+    "s": 3.84,
+    "e": 4.16
+   },
+   {
+    "w": "valve",
+    "s": 4.16,
+    "e": 4.52
+   },
+   {
+    "w": "feeds",
+    "s": 4.52,
+    "e": 4.88
+   },
+   {
+    "w": "every",
+    "s": 4.88,
+    "e": 5.4
+   },
+   {
+    "w": "face",
+    "s": 5.4,
+    "e": 5.76
+   },
+   {
+    "w": "on",
+    "s": 5.76,
+    "e": 6.04
+   },
+   {
+    "w": "23.",
+    "s": 6.04,
+    "e": 6.46
+   }
+  ],
+  "heard": "And that's our lungs. Fan pushes, pipe breathes. Chamber valve feeds every face on 23."
+ },
+ "l008": {
+  "who": "DEV",
+  "text": "For the museum.",
+  "dur": 0.75,
+  "words": [
+   {
+    "w": "for",
+    "s": 0.0,
+    "e": 0.08
+   },
+   {
+    "w": "the",
+    "s": 0.08,
+    "e": 0.16
+   },
+   {
+    "w": "museum.",
+    "s": 0.16,
+    "e": 0.38
+   }
+  ],
+  "heard": "for the museum."
+ },
+ "l009": {
+  "who": "HANK",
+  "text": "Hear that?",
+  "dur": 0.44,
+  "words": [
+   {
+    "w": "Hear",
+    "s": 0.0,
+    "e": 0.1
+   },
+   {
+    "w": "that?",
+    "s": 0.1,
+    "e": 0.3
+   }
+  ],
+  "heard": "Hear that?"
+ },
+ "l010": {
+  "who": "YOU",
+  "text": "Hear what?",
+  "dur": 0.44,
+  "words": [
+   {
+    "w": "Hear",
+    "s": 0.0,
+    "e": 0.1
+   },
+   {
+    "w": "what?",
+    "s": 0.1,
+    "e": 0.3
+   }
+  ],
+  "heard": "Hear what?"
+ },
+ "l011": {
+  "who": "HANK",
+  "text": "Roof's talking.",
+  "dur": 0.85,
+  "words": [
+   {
+    "w": "ROOF'S",
+    "s": 0.0,
+    "e": 0.34
+   },
+   {
+    "w": "TALKING",
+    "s": 0.34,
+    "e": 0.82
+   }
+  ],
+  "heard": "ROOF'S TALKING"
+ },
+ "l012": {
+  "who": "DEV",
+  "text": "Roof's saying happy retirement.",
+  "dur": 1.63,
+  "words": [
+   {
+    "w": "Roof",
+    "s": 0.0,
+    "e": 0.28
+   },
+   {
+    "w": "saying",
+    "s": 0.28,
+    "e": 0.6
+   },
+   {
+    "w": "happy",
+    "s": 0.6,
+    "e": 0.98
+   },
+   {
+    "w": "retirement.",
+    "s": 0.98,
+    "e": 1.4
+   }
+  ],
+  "heard": "Roof saying happy retirement."
+ },
+ "l013": {
+  "who": "HANK",
+  "text": "Back. Back! Now!",
+  "dur": 1.64,
+  "words": [
+   {
+    "w": "Back!",
+    "s": 0.0,
+    "e": 0.24
+   },
+   {
+    "w": "Back!",
+    "s": 0.6,
+    "e": 0.86
+   },
+   {
+    "w": "Now!",
+    "s": 1.22,
+    "e": 1.34
+   }
+  ],
+  "heard": "Back! Back! Now!"
+ },
+ "l014": {
+  "who": "HANK",
+  "text": "Cal. Cal!",
+  "dur": 1.26,
+  "words": [
+   {
+    "w": "Cal!",
+    "s": 0.0,
+    "e": 0.3
+   },
+   {
+    "w": "Cal!",
+    "s": 0.6,
+    "e": 0.92
+   }
+  ],
+  "heard": "Cal! Cal!"
+ },
+ "l015": {
+  "who": "DEV",
+  "text": "I'm fine. I'm fine. Can't feel my foot... but I'm fine.",
+  "dur": 4.37,
+  "words": [
+   {
+    "w": "I'm",
+    "s": 0.0,
+    "e": 0.14
+   },
+   {
+    "w": "fine,",
+    "s": 0.14,
+    "e": 0.5
+   },
+   {
+    "w": "I'm",
+    "s": 1.1,
+    "e": 1.28
+   },
+   {
+    "w": "fine.",
+    "s": 1.28,
+    "e": 1.6
+   },
+   {
+    "w": "Can't",
+    "s": 2.24,
+    "e": 2.72
+   },
+   {
+    "w": "feel",
+    "s": 2.72,
+    "e": 2.84
+   },
+   {
+    "w": "my",
+    "s": 2.84,
+    "e": 3.0
+   },
+   {
+    "w": "foot,",
+    "s": 3.0,
+    "e": 3.36
+   },
+   {
+    "w": "but",
+    "s": 3.68,
+    "e": 3.82
+   },
+   {
+    "w": "I'm",
+    "s": 3.82,
+    "e": 3.96
+   },
+   {
+    "w": "fine.",
+    "s": 3.96,
+    "e": 4.2
+   }
+  ],
+  "heard": "I'm fine, I'm fine. Can't feel my foot, but I'm fine."
+ },
+ "l016": {
+  "who": "YOU",
+  "text": "We pull it off—",
+  "dur": 0.59,
+  "words": [
+   {
+    "w": "we",
+    "s": 0.0,
+    "e": 0.08
+   },
+   {
+    "w": "pull",
+    "s": 0.08,
+    "e": 0.28
+   },
+   {
+    "w": "it",
+    "s": 0.28,
+    "e": 0.38
+   },
+   {
+    "w": "off.",
+    "s": 0.38,
+    "e": 0.56
+   }
+  ],
+  "heard": "we pull it off."
+ },
+ "l017": {
+  "who": "HANK",
+  "text": "Don't touch that rock. Sat on him this long, you yank it, the poison hits his heart.",
+  "dur": 5.15,
+  "words": [
+   {
+    "w": "Don't",
+    "s": 0.0,
+    "e": 0.36
+   },
+   {
+    "w": "touch",
+    "s": 0.36,
+    "e": 0.58
+   },
+   {
+    "w": "that",
+    "s": 0.58,
+    "e": 0.82
+   },
+   {
+    "w": "rock.",
+    "s": 0.82,
+    "e": 1.12
+   },
+   {
+    "w": "Set",
+    "s": 1.58,
+    "e": 1.88
+   },
+   {
+    "w": "on",
+    "s": 1.88,
+    "e": 2.06
+   },
+   {
+    "w": "him",
+    "s": 2.06,
+    "e": 2.18
+   },
+   {
+    "w": "this",
+    "s": 2.18,
+    "e": 2.36
+   },
+   {
+    "w": "long,",
+    "s": 2.36,
+    "e": 2.7
+   },
+   {
+    "w": "you",
+    "s": 3.0,
+    "e": 3.12
+   },
+   {
+    "w": "yank",
+    "s": 3.12,
+    "e": 3.48
+   },
+   {
+    "w": "it,",
+    "s": 3.48,
+    "e": 3.64
+   },
+   {
+    "w": "the",
+    "s": 3.92,
+    "e": 4.0
+   },
+   {
+    "w": "poison",
+    "s": 4.0,
+    "e": 4.4
+   },
+   {
+    "w": "hits",
+    "s": 4.4,
+    "e": 4.68
+   },
+   {
+    "w": "his",
+    "s": 4.68,
+    "e": 4.86
+   },
+   {
+    "w": "heart.",
+    "s": 4.86,
+    "e": 5.08
+   }
+  ],
+  "heard": "Don't touch that rock. Set on him this long, you yank it, the poison hits his heart."
+ },
+ "l018": {
+  "who": "HANK",
+  "text": "Line's cut.",
+  "dur": 0.64,
+  "words": [
+   {
+    "w": "Lines",
+    "s": 0.0,
+    "e": 0.3
+   },
+   {
+    "w": "cut.",
+    "s": 0.3,
+    "e": 0.5
+   }
+  ],
+  "heard": "Lines cut."
+ },
+ "l019": {
+  "who": "HANK",
+  "text": "Air's not moving. Fan's gone. Hours, not days.",
+  "dur": 4.18,
+  "words": [
+   {
+    "w": "Air's",
+    "s": 0.0,
+    "e": 0.26
+   },
+   {
+    "w": "not",
+    "s": 0.26,
+    "e": 0.42
+   },
+   {
+    "w": "moving,",
+    "s": 0.42,
+    "e": 0.78
+   },
+   {
+    "w": "fans",
+    "s": 1.2,
+    "e": 1.52
+   },
+   {
+    "w": "gone,",
+    "s": 1.52,
+    "e": 1.98
+   },
+   {
+    "w": "hours,",
+    "s": 2.5,
+    "e": 2.92
+   },
+   {
+    "w": "not",
+    "s": 3.46,
+    "e": 3.56
+   },
+   {
+    "w": "days.",
+    "s": 3.56,
+    "e": 3.92
+   }
+  ],
+  "heard": "Air's not moving, fans gone, hours, not days."
+ },
+ "l020": {
+  "who": "HANK",
+  "text": "Three rescuers. One hour each. Walking hard, less. Chamber seven has a phone. Twenty minutes, if the drift's dry.",
+  "dur": 8.74,
+  "words": [
+   {
+    "w": "Three",
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "w": "rescuers,",
+    "s": 0.18,
+    "e": 0.84
+   },
+   {
+    "w": "one",
+    "s": 1.28,
+    "e": 1.54
+   },
+   {
+    "w": "hour",
+    "s": 1.54,
+    "e": 1.76
+   },
+   {
+    "w": "each.",
+    "s": 1.76,
+    "e": 2.16
+   },
+   {
+    "w": "Walking",
+    "s": 2.76,
+    "e": 2.98
+   },
+   {
+    "w": "hard,",
+    "s": 2.98,
+    "e": 3.44
+   },
+   {
+    "w": "less.",
+    "s": 3.7,
+    "e": 4.06
+   },
+   {
+    "w": "Chamber",
+    "s": 4.74,
+    "e": 4.96
+   },
+   {
+    "w": "seven",
+    "s": 4.96,
+    "e": 5.3
+   },
+   {
+    "w": "has",
+    "s": 5.3,
+    "e": 5.52
+   },
+   {
+    "w": "a",
+    "s": 5.52,
+    "e": 5.66
+   },
+   {
+    "w": "phone.",
+    "s": 5.66,
+    "e": 5.94
+   },
+   {
+    "w": "20",
+    "s": 6.7,
+    "e": 6.94
+   },
+   {
+    "w": "minutes,",
+    "s": 6.94,
+    "e": 7.32
+   },
+   {
+    "w": "if",
+    "s": 7.64,
+    "e": 7.82
+   },
+   {
+    "w": "the",
+    "s": 7.82,
+    "e": 7.96
+   },
+   {
+    "w": "drifts",
+    "s": 7.96,
+    "e": 8.24
+   },
+   {
+    "w": "dry.",
+    "s": 8.24,
+    "e": 8.6
+   }
+  ],
+  "heard": "Three rescuers, one hour each. Walking hard, less. Chamber seven has a phone. 20 minutes, if the drifts dry."
+ },
+ "l021": {
+  "who": "HANK",
+  "text": "One to wear. One to swap.",
+  "dur": 2.06,
+  "words": [
+   {
+    "w": "One",
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "w": "to",
+    "s": 0.2,
+    "e": 0.4
+   },
+   {
+    "w": "wear.",
+    "s": 0.4,
+    "e": 0.72
+   },
+   {
+    "w": "One",
+    "s": 1.22,
+    "e": 1.54
+   },
+   {
+    "w": "to",
+    "s": 1.54,
+    "e": 1.72
+   },
+   {
+    "w": "swap.",
+    "s": 1.72,
+    "e": 1.92
+   }
+  ],
+  "heard": "One to wear. One to swap."
+ },
+ "l022": {
+  "who": "YOU",
+  "text": "That leaves you one. Between two.",
+  "dur": 2.02,
+  "words": [
+   {
+    "w": "And",
+    "s": 0.0,
+    "e": 0.0
+   },
+   {
+    "w": "that",
+    "s": 0.0,
+    "e": 0.1
+   },
+   {
+    "w": "leaves",
+    "s": 0.1,
+    "e": 0.34
+   },
+   {
+    "w": "you",
+    "s": 0.34,
+    "e": 0.5
+   },
+   {
+    "w": "one",
+    "s": 0.5,
+    "e": 0.8
+   },
+   {
+    "w": "between",
+    "s": 0.8,
+    "e": 1.48
+   },
+   {
+    "w": "two.",
+    "s": 1.48,
+    "e": 1.82
+   }
+  ],
+  "heard": "And that leaves you one between two."
+ },
+ "l023": {
+  "who": "HANK",
+  "text": "So walk fast.",
+  "dur": 0.95,
+  "words": [
+   {
+    "w": "So",
+    "s": 0.0,
+    "e": 0.14
+   },
+   {
+    "w": "walk",
+    "s": 0.14,
+    "e": 0.34
+   },
+   {
+    "w": "fast.",
+    "s": 0.34,
+    "e": 0.68
+   }
+  ],
+  "heard": "So walk fast."
+ },
+ "l024": {
+  "who": "YOU",
+  "text": "Me? ... Alone?",
+  "dur": 1.63,
+  "words": [
+   {
+    "w": "me",
+    "s": 0.0,
+    "e": 0.36
+   },
+   {
+    "w": "alone?",
+    "s": 0.36,
+    "e": 1.36
+   }
+  ],
+  "heard": "me alone?"
+ },
+ "l025": {
+  "who": "HANK",
+  "text": "You follow the rope. That's all walking out is.",
+  "dur": 2.65,
+  "words": [
+   {
+    "w": "You",
+    "s": 0.0,
+    "e": 0.08
+   },
+   {
+    "w": "follow",
+    "s": 0.08,
+    "e": 0.34
+   },
+   {
+    "w": "the",
+    "s": 0.34,
+    "e": 0.52
+   },
+   {
+    "w": "rope.",
+    "s": 0.52,
+    "e": 0.76
+   },
+   {
+    "w": "That's",
+    "s": 1.22,
+    "e": 1.46
+   },
+   {
+    "w": "all",
+    "s": 1.46,
+    "e": 1.58
+   },
+   {
+    "w": "walking",
+    "s": 1.58,
+    "e": 1.9
+   },
+   {
+    "w": "out",
+    "s": 1.9,
+    "e": 2.16
+   },
+   {
+    "w": "is.",
+    "s": 2.16,
+    "e": 2.4
+   }
+  ],
+  "heard": "You follow the rope. That's all walking out is."
+ },
+ "l026": {
+  "who": "HANK",
+  "text": "Mouthpiece in. Nose clip on. Gets hot, hot means it's working. Don't take it out to talk.",
+  "dur": 5.4,
+  "words": [
+   {
+    "w": "mouthpiece",
+    "s": 0.0,
+    "e": 0.46
+   },
+   {
+    "w": "in,",
+    "s": 0.46,
+    "e": 0.78
+   },
+   {
+    "w": "nose",
+    "s": 1.08,
+    "e": 1.34
+   },
+   {
+    "w": "clip",
+    "s": 1.34,
+    "e": 1.6
+   },
+   {
+    "w": "on,",
+    "s": 1.6,
+    "e": 1.94
+   },
+   {
+    "w": "gets",
+    "s": 2.24,
+    "e": 2.46
+   },
+   {
+    "w": "hot.",
+    "s": 2.46,
+    "e": 2.8
+   },
+   {
+    "w": "Hot",
+    "s": 3.06,
+    "e": 3.24
+   },
+   {
+    "w": "means",
+    "s": 3.24,
+    "e": 3.4
+   },
+   {
+    "w": "it's",
+    "s": 3.4,
+    "e": 3.66
+   },
+   {
+    "w": "working.",
+    "s": 3.66,
+    "e": 3.94
+   },
+   {
+    "w": "Don't",
+    "s": 4.3,
+    "e": 4.5
+   },
+   {
+    "w": "take",
+    "s": 4.5,
+    "e": 4.6
+   },
+   {
+    "w": "it",
+    "s": 4.6,
+    "e": 4.7
+   },
+   {
+    "w": "out",
+    "s": 4.7,
+    "e": 4.82
+   },
+   {
+    "w": "to",
+    "s": 4.82,
+    "e": 4.96
+   },
+   {
+    "w": "talk.",
+    "s": 4.96,
+    "e": 5.22
+   }
+  ],
+  "heard": "mouthpiece in, nose clip on, gets hot. Hot means it's working. Don't take it out to talk."
+ },
+ "l027": {
+  "who": "HANK",
+  "text": "Mark every turn.",
+  "dur": 1.11,
+  "words": [
+   {
+    "w": "Mark",
+    "s": 0.0,
+    "e": 0.24
+   },
+   {
+    "w": "every",
+    "s": 0.24,
+    "e": 0.54
+   },
+   {
+    "w": "turn.",
+    "s": 0.54,
+    "e": 0.86
+   }
+  ],
+  "heard": "Mark every turn."
+ },
+ "l028": {
+  "who": "HANK",
+  "text": "Three knocks on the pipe. Still breathing.",
+  "dur": 2.53,
+  "words": [
+   {
+    "w": "Three",
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "w": "knocks",
+    "s": 0.2,
+    "e": 0.48
+   },
+   {
+    "w": "on",
+    "s": 0.48,
+    "e": 0.7
+   },
+   {
+    "w": "the",
+    "s": 0.7,
+    "e": 0.82
+   },
+   {
+    "w": "pipe.",
+    "s": 0.82,
+    "e": 1.08
+   },
+   {
+    "w": "Still",
+    "s": 1.54,
+    "e": 1.94
+   },
+   {
+    "w": "breathing.",
+    "s": 1.94,
+    "e": 2.26
+   }
+  ],
+  "heard": "Three knocks on the pipe. Still breathing."
+ },
+ "l029": {
+  "who": "DEV",
+  "text": "And four?",
+  "dur": 1.09,
+  "words": [
+   {
+    "w": "And",
+    "s": 0.0,
+    "e": 0.3
+   },
+   {
+    "w": "four?",
+    "s": 0.3,
+    "e": 0.8
+   }
+  ],
+  "heard": "And four?"
+ },
+ "l030": {
+  "who": "HANK",
+  "text": "Four means bring beer.",
+  "dur": 1.89,
+  "words": [
+   {
+    "w": "Four",
+    "s": 0.0,
+    "e": 0.34
+   },
+   {
+    "w": "means",
+    "s": 0.34,
+    "e": 0.82
+   },
+   {
+    "w": "bring",
+    "s": 0.82,
+    "e": 1.34
+   },
+   {
+    "w": "beer.",
+    "s": 1.34,
+    "e": 1.66
+   }
+  ],
+  "heard": "Four means bring beer."
+ },
+ "l031": {
+  "who": "YOU",
+  "text": "Hank...",
+  "dur": 0.38,
+  "words": [
+   {
+    "w": "Hank?",
+    "s": 0.0,
+    "e": 0.18
+   }
+  ],
+  "heard": "Hank?"
+ },
+ "l032": {
+  "who": "TOPSIDE",
+  "text": "Seven, who's on?",
+  "dur": 1.34,
+  "words": [
+   {
+    "w": "7",
+    "s": 0.0,
+    "e": 0.34
+   },
+   {
+    "w": "who's",
+    "s": 0.34,
+    "e": 0.94
+   },
+   {
+    "w": "on",
+    "s": 0.94,
+    "e": 1.12
+   }
+  ],
+  "heard": "7 who's on"
+ },
+ "l033": {
+  "who": "YOU",
+  "text": "Cal Mercer! Twenty-three! Roof came down at the four face! Hank and Dev are behind it, Dev's leg is pinned, the fan's dead, they've got one rescuer between two!",
+  "dur": 8.63,
+  "words": [
+   {
+    "w": "Cal",
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "w": "Mercer,",
+    "s": 0.2,
+    "e": 0.64
+   },
+   {
+    "w": "23!",
+    "s": 0.8,
+    "e": 1.26
+   },
+   {
+    "w": "Roof",
+    "s": 1.66,
+    "e": 1.9
+   },
+   {
+    "w": "came",
+    "s": 1.9,
+    "e": 2.06
+   },
+   {
+    "w": "down",
+    "s": 2.06,
+    "e": 2.24
+   },
+   {
+    "w": "at",
+    "s": 2.24,
+    "e": 2.36
+   },
+   {
+    "w": "the",
+    "s": 2.36,
+    "e": 2.44
+   },
+   {
+    "w": "foreface.",
+    "s": 2.44,
+    "e": 2.94
+   },
+   {
+    "w": "Hank",
+    "s": 3.2,
+    "e": 3.48
+   },
+   {
+    "w": "and",
+    "s": 3.48,
+    "e": 3.62
+   },
+   {
+    "w": "Dev",
+    "s": 3.62,
+    "e": 3.78
+   },
+   {
+    "w": "are",
+    "s": 3.78,
+    "e": 3.88
+   },
+   {
+    "w": "behind",
+    "s": 3.88,
+    "e": 4.16
+   },
+   {
+    "w": "it.",
+    "s": 4.16,
+    "e": 4.42
+   },
+   {
+    "w": "Dev's",
+    "s": 4.62,
+    "e": 4.88
+   },
+   {
+    "w": "leg",
+    "s": 4.88,
+    "e": 5.06
+   },
+   {
+    "w": "is",
+    "s": 5.06,
+    "e": 5.2
+   },
+   {
+    "w": "pinned.",
+    "s": 5.2,
+    "e": 5.52
+   },
+   {
+    "w": "The",
+    "s": 5.88,
+    "e": 5.98
+   },
+   {
+    "w": "fans",
+    "s": 5.98,
+    "e": 6.26
+   },
+   {
+    "w": "dead.",
+    "s": 6.26,
+    "e": 6.6
+   },
+   {
+    "w": "They've",
+    "s": 6.88,
+    "e": 7.04
+   },
+   {
+    "w": "got",
+    "s": 7.04,
+    "e": 7.16
+   },
+   {
+    "w": "one",
+    "s": 7.16,
+    "e": 7.38
+   },
+   {
+    "w": "rescuer",
+    "s": 7.38,
+    "e": 7.88
+   },
+   {
+    "w": "between",
+    "s": 7.88,
+    "e": 8.08
+   },
+   {
+    "w": "two.",
+    "s": 8.08,
+    "e": 8.44
+   }
+  ],
+  "heard": "Cal Mercer, 23! Roof came down at the foreface. Hank and Dev are behind it. Dev's leg is pinned. The fans dead. They've got one rescuer between two."
+ },
+ "l034": {
+  "who": "TOPSIDE",
+  "text": "Twenty-three four. Copy. We're—",
+  "dur": 3.07,
+  "words": [
+   {
+    "w": "23",
+    "s": 0.0,
+    "e": 0.3
+   },
+   {
+    "w": "4",
+    "s": 0.3,
+    "e": 0.94
+   },
+   {
+    "w": "copy",
+    "s": 0.94,
+    "e": 1.84
+   },
+   {
+    "w": "we're",
+    "s": 1.84,
+    "e": 2.78
+   }
+  ],
+  "heard": "23 4 copy we're"
+ },
+ "l035": {
+  "who": "YOU",
+  "text": "Hello? Hello?!",
+  "dur": 1.12,
+  "words": [
+   {
+    "w": "Hello?",
+    "s": 0.0,
+    "e": 0.26
+   },
+   {
+    "w": "Hello?",
+    "s": 0.64,
+    "e": 0.82
+   }
+  ],
+  "heard": "Hello? Hello?"
+ },
+ "l036": {
+  "who": "YOU",
+  "text": "Four means bring beer, Hank.",
+  "dur": 1.81,
+  "words": [
+   {
+    "w": "Four",
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "w": "means",
+    "s": 0.2,
+    "e": 0.5
+   },
+   {
+    "w": "bring",
+    "s": 0.5,
+    "e": 0.98
+   },
+   {
+    "w": "beer,",
+    "s": 0.98,
+    "e": 1.3
+   },
+   {
+    "w": "Hank.",
+    "s": 1.46,
+    "e": 1.62
+   }
+  ],
+  "heard": "Four means bring beer, Hank."
+ },
+ "l037": {
+  "who": "RESCUE",
+  "text": "We got your note, Cal. We're coming for all three.",
+  "dur": 2.48,
+  "words": [
+   {
+    "w": "We",
+    "s": 0.0,
+    "e": 0.08
+   },
+   {
+    "w": "got",
+    "s": 0.08,
+    "e": 0.24
+   },
+   {
+    "w": "your",
+    "s": 0.24,
+    "e": 0.4
+   },
+   {
+    "w": "note,",
+    "s": 0.4,
+    "e": 0.64
+   },
+   {
+    "w": "Cal.",
+    "s": 0.76,
+    "e": 0.9
+   },
+   {
+    "w": "We're",
+    "s": 1.34,
+    "e": 1.48
+   },
+   {
+    "w": "coming",
+    "s": 1.48,
+    "e": 1.66
+   },
+   {
+    "w": "for",
+    "s": 1.66,
+    "e": 1.86
+   },
+   {
+    "w": "all",
+    "s": 1.86,
+    "e": 2.0
+   },
+   {
+    "w": "three.",
+    "s": 2.0,
+    "e": 2.26
+   }
+  ],
+  "heard": "We got your note, Cal. We're coming for all three."
+ },
+ "l038": {
+  "who": "DEV",
+  "text": "Told you. Chocolate.",
+  "dur": 1.16,
+  "words": [
+   {
+    "w": "I",
+    "s": 0.0,
+    "e": 0.12
+   },
+   {
+    "w": "told",
+    "s": 0.12,
+    "e": 0.14
+   },
+   {
+    "w": "you,",
+    "s": 0.14,
+    "e": 0.38
+   },
+   {
+    "w": "chocolate.",
+    "s": 0.68,
+    "e": 0.92
+   }
+  ],
+  "heard": "I told you, chocolate."
+ },
+ "l039": {
+  "who": "HANK",
+  "text": "Forty-one years and one day.",
+  "dur": 2.59,
+  "words": [
+   {
+    "w": "41",
+    "s": 0.0,
+    "e": 0.46
+   },
+   {
+    "w": "years",
+    "s": 0.46,
+    "e": 1.08
+   },
+   {
+    "w": "and",
+    "s": 1.08,
+    "e": 1.68
+   },
+   {
+    "w": "one",
+    "s": 1.68,
+    "e": 2.04
+   },
+   {
+    "w": "day.",
+    "s": 2.04,
+    "e": 2.4
+   }
+  ],
+  "heard": "41 years and one day."
+ },
+ "l040": {
+  "who": "HANK",
+  "text": "You followed the rope.",
+  "dur": 1.27,
+  "words": [
+   {
+    "w": "you",
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "w": "followed",
+    "s": 0.22,
+    "e": 0.6
+   },
+   {
+    "w": "the",
+    "s": 0.6,
+    "e": 0.84
+   },
+   {
+    "w": "rope.",
+    "s": 0.84,
+    "e": 1.04
+   }
+  ],
+  "heard": "you followed the rope."
+ },
+ "l041": {
+  "who": "YOU",
+  "text": "You marked it. In ninety-one.",
+  "dur": 2.09,
+  "words": [
+   {
+    "w": "you",
+    "s": 0.0,
+    "e": 0.14
+   },
+   {
+    "w": "marked",
+    "s": 0.14,
+    "e": 0.44
+   },
+   {
+    "w": "it",
+    "s": 0.44,
+    "e": 0.7
+   },
+   {
+    "w": "in",
+    "s": 0.7,
+    "e": 1.26
+   },
+   {
+    "w": "91.",
+    "s": 1.26,
+    "e": 1.74
+   }
+  ],
+  "heard": "you marked it in 91."
+ },
+ "l042": {
+  "who": "HANK",
+  "text": "Somebody marked it for me, too. That's the job. You mark it for the next one.",
+  "dur": 3.83,
+  "words": [
+   {
+    "w": "Somebody",
+    "s": 0.0,
+    "e": 0.28
+   },
+   {
+    "w": "marked",
+    "s": 0.28,
+    "e": 0.6
+   },
+   {
+    "w": "it",
+    "s": 0.6,
+    "e": 0.72
+   },
+   {
+    "w": "for",
+    "s": 0.72,
+    "e": 0.9
+   },
+   {
+    "w": "me,",
+    "s": 0.9,
+    "e": 1.06
+   },
+   {
+    "w": "too.",
+    "s": 1.18,
+    "e": 1.28
+   },
+   {
+    "w": "That's",
+    "s": 1.7,
+    "e": 1.96
+   },
+   {
+    "w": "the",
+    "s": 1.96,
+    "e": 2.06
+   },
+   {
+    "w": "job.",
+    "s": 2.06,
+    "e": 2.34
+   },
+   {
+    "w": "You",
+    "s": 2.66,
+    "e": 2.8
+   },
+   {
+    "w": "mark",
+    "s": 2.8,
+    "e": 3.02
+   },
+   {
+    "w": "it",
+    "s": 3.02,
+    "e": 3.14
+   },
+   {
+    "w": "for",
+    "s": 3.14,
+    "e": 3.26
+   },
+   {
+    "w": "the",
+    "s": 3.26,
+    "e": 3.36
+   },
+   {
+    "w": "next",
+    "s": 3.36,
+    "e": 3.56
+   },
+   {
+    "w": "one.",
+    "s": 3.56,
+    "e": 3.74
+   }
+  ],
+  "heard": "Somebody marked it for me, too. That's the job. You mark it for the next one."
+ },
+ "l043": {
+  "who": "YOU",
+  "text": "Wide end. Points out. Not for today. For one day.",
+  "dur": 3.54,
+  "words": [
+   {
+    "w": "Wide",
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "w": "end",
+    "s": 0.22,
+    "e": 0.54
+   },
+   {
+    "w": "points",
+    "s": 0.54,
+    "e": 1.06
+   },
+   {
+    "w": "out,",
+    "s": 1.06,
+    "e": 1.44
+   },
+   {
+    "w": "not",
+    "s": 1.66,
+    "e": 1.82
+   },
+   {
+    "w": "for",
+    "s": 1.82,
+    "e": 2.02
+   },
+   {
+    "w": "today,",
+    "s": 2.02,
+    "e": 2.32
+   },
+   {
+    "w": "for",
+    "s": 2.72,
+    "e": 2.96
+   },
+   {
+    "w": "one",
+    "s": 2.96,
+    "e": 3.22
+   },
+   {
+    "w": "day.",
+    "s": 3.22,
+    "e": 3.44
+   }
+  ],
+  "heard": "Wide end points out, not for today, for one day."
+ }
+}
