@@ -168,7 +168,8 @@ k(E.choice1 + .6, STAND, [.75, .8, 3.0]); k(E.choice1 + 2.2, STAND, [-.4, 1.3, -
 // 4 · уход: Хэнк надевает маску (взгляд на него), мел в ладонь (вниз), Дев, последний взгляд, поворот в темноту
 k(E.mask, STAND, [-.75, 1.45, 3.9]); k(le(26), STAND, [-.75, 1.45, 3.9]); k(E.chalk_give + .4, STAND, [-.4, .7, 4.5]); k(E.pocket + .5, STAND, [-.75, 1.4, 3.9]);
 k(ls(29), STAND, [.75, .8, 3.0]); k(ls(30) + .2, STAND, [-.75, 1.4, 3.9]); k(E.last_look + 1.6, STAND, [.1, 1.0, 3.4]);
-k(E.go, STAND, [-.6, 1.4, 0]); along(E.go + .3, E.look_back - .2, [[-.2, 5.3], [-.1, 3.0], [-.9, 1.0], [-1.15, -2], [-1.5, -8]], { drop: .25 });
+k(E.go, STAND, [-.6, 1.4, 0]); k(E.go + .3, [-.2, EYE, 5.3], [-.5, 1.45, 0]); k(E.go + 1.9, [-.1, EYE, 3.0], [-.9, 1.45, -3]); k(E.go + 3.2, [-.9, EYE, 1.0], [-1.4, 1.45, -6]);   // разворот от Хэнка — плавно, взгляд вперёд
+along(E.go + 3.3, E.look_back - .2, [[-.9, 1.0], [-1.5, -2], [-1.5, -8]], { drop: .25 });
 // 5 · трос: оглянуться на две лампы, вперёд, удар сзади — второй обвал
 k(E.look_back + .9, [-1.5, EYE, -8], [-.5, 1.3, 3.5]); k(E.rope2 - .4, [-1.5, EYE, -8], [-.5, 1.3, 3.5]); k(E.rope2 + .3, [-1.5, EYE, -8], [-1.2, 1.4, -14]);
 along(E.rope2 + .4, E.fall2, [[-1.5, -8], [-1.5, -16]], { drop: .25 });
@@ -439,7 +440,7 @@ const SPK = { HANK: HK, DEV: DV }, SKIP = ['l009', 'l011', 'l031', 'm025', 'l032
 const headOf = (A, t) => { const p = A.pos(t); return p.hidden ? null : [p.x, (p.y || 0) + (p.sitting || p.sit ? .75 : 1.35), p.z]; };
 const TALK = Object.entries(LN).filter(([id]) => !SKIP.includes(id)).map(([id, l]) => [l.t - .3, l.t + l.dur, l.who]);
 F.lookHook((t, P) => { if (zone(t) !== 'shift' && t < E.ring + 2) return null; if (R(t, E.pipe, ls(7) + 2) || R(t, ls(6), le(6)) || R(t, E.look_up, le(19)) || R(t, E.give, E.give + 1.6) || R(t, E.choice1, E.choice1_end + .2)) return null;
-  for (const [a, b, who] of TALK) if (t > a - .6 && t < b + .6) { const w = sp(t, a - .6, a) * (1 - sp(t, b, b + .6)) * .85; const A = who === 'YOU' ? null : SPK[who]; let best = null;
+  for (const [a, b, who] of TALK) if (t > a - .6 && t < b + .6 && !(who === 'YOU' && a > E.go)) { /* сам с собой и в трубку — ни на кого не смотрит */ const w = sp(t, a - .6, a) * (1 - sp(t, b, b + .6)) * .85; const A = who === 'YOU' ? null : SPK[who]; let best = null;
     if (A) best = headOf(A, t); else { let bd = 4.5; for (const B of ALL) { const h = headOf(B, t); if (!h) continue; const d = Math.hypot(h[0] - P.x, h[2] - P.z); if (d < bd && d > 1.0) { bd = d; best = h; } } }
     return best ? [...best, w] : null; }
   return null; });
