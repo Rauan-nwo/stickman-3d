@@ -61,7 +61,8 @@ export class PovActor {
   _lampUpdate(cam) { if (!this.lamp || !this.lastPos) return; const p = this.lastPos, f = this.faceDir || new THREE.Vector3(0, 0, -1), y = this.lampH;
     this.lamp.position.set(p.x + f.x * .12, y, p.z + f.z * .12); this.lamp.target.position.set(p.x + f.x * 6, y - .9, p.z + f.z * 6); this.lamp.target.updateMatrixWorld();
     this.lampSpr.position.set(p.x + f.x * .16, y - .02, p.z + f.z * .16); const toCam = cam.position.clone().sub(this.lampSpr.position).setY(0).normalize(); const front = f.x * toCam.x + f.z * toCam.z;
-    this.lampSpr.material.opacity = (this.lampOn || 0) * Math.max(0, Math.min(1, front * 2 + .3)) * (this.mesh.visible ? 1 : 0); }
+    const dc = cam.position.distanceTo(this.lampSpr.position), near = Math.max(0, Math.min(1, (dc - 1.2) / 2.5)); this.lampSpr.scale.setScalar(.06 + .09 * near);   // вблизи блик не закрывает лицо
+    this.lampSpr.material.opacity = (this.lampOn || 0) * Math.max(0, Math.min(1, front * 2 + .3)) * (.35 + .65 * near) * (this.mesh.visible ? 1 : 0); }
   glow(k) { this.mesh.material.emissiveIntensity = k; return this; }
   track(segs) { this.segs = segs.map(s => (s.walk ? { ...s, len: polyLen(s.walk) } : s)); return this; }
   say(words) { this.words = words; return this; }

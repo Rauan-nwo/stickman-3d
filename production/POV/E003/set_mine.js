@@ -87,7 +87,7 @@ export function buildMine(scene, renderer) {
   D.slice(0, 4).forEach((d, di) => { const L = d.A.distanceTo(d.B);
     const pipe = new THREE.Mesh(new THREE.CylinderGeometry(.11, .11, L, 14), pipeMat); pipe.rotation.x = Math.PI / 2; pipe.castShadow = true; put(pipe, d.A.clone().add(d.B).multiplyScalar(.5), d.yaw, [-W / 2 + .45, 2.55, 0]);
     along(d, 0, 0, 6, (pos, yaw) => { const f = new THREE.Mesh(new THREE.CylinderGeometry(.16, .16, .08, 14), pipeMat); f.rotation.x = Math.PI / 2; put(f, pos, yaw, [-W / 2 + .45, 2.55, 0]); });
-    if (di === 0) return; // у ствола троса нет
+    // трос — по всей выработке от ствола
     const rope = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, L, 6), ropeMat); rope.rotation.x = Math.PI / 2; put(rope, d.A.clone().add(d.B).multiplyScalar(.5), d.yaw, [W / 2 - .3, 1.3, 0]);
     along(d, 2, 2, 7, (pos, yaw, s) => { // конус: широкий конец к выходу (к камере 7 = вдоль dir)
       const c = new THREE.Mesh(new THREE.ConeGeometry(.1, .3, 14), coneMat); c.rotation.x = -Math.PI / 2; c.castShadow = true; put(c, pos, yaw, [W / 2 - .3, 1.3, 0]);
@@ -122,7 +122,7 @@ export function buildMine(scene, renderer) {
     const sg = textPlane(['LEVEL 23 · 700 m'], { w: 1.6, h: .35 }, fitLog); sg.rotation.y = -Math.PI / 2; put(sg, pos, 0, [W / 2 - .1, 2.5, 0]); points.board = pos.clone().add(new THREE.Vector3(W / 2 - .1, 1.6, 0));
     const cage = new THREE.Group(); const bar = new THREE.MeshStandardMaterial({ color: '#2d2f31', roughness: .5, metalness: .8 });
     for (let i = 0; i < 12; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(.03, 3, .03), bar); b.position.set(-1.3 + i * .24, 1.5, -1.3); cage.add(b); }
-    cage.position.set(0, 0, 31.5); scene.add(cage); points.cage = cage.position.clone(); }
+    cage.position.set(0, 0, 31.5); scene.add(cage); points.cage = cage.position.clone(); points.cageG = cage; }
   // ---- старые выработки: табличка
   { const d = D[4]; const s = textPlane(['OLD WORKINGS', 'NO ENTRY'], { w: 1.2, h: .6, bg: '#c21d1d', fg: '#ffffff' }, fitLog); put(s, d.A.clone().addScaledVector(d.dir, 4), d.yaw + Math.PI, [0, 1.9, 0]);
     const x1 = new THREE.Mesh(new THREE.BoxGeometry(3.6, .12, .12), wood); x1.rotation.z = .5; put(x1, d.A.clone().addScaledVector(d.dir, 4.3), d.yaw, [0, 1.1, 0]); const x2 = x1.clone(); x2.rotation.z = -.5; put(x2, d.A.clone().addScaledVector(d.dir, 4.3), d.yaw, [0, 1.1, 0]); }
