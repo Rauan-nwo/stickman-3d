@@ -29,7 +29,7 @@ function mixStag(A, B, k) {   // пальцы по очереди: указат�
 }
 const ROPEGRIP = { curl: [.62, .66, .7, .74], spread: 0, thumb: [.5, .55] };
 
-export function makeArms({ ropes = [], step = .75 } = {}) {
+export function makeArms({ ropes = [], step = .75, camAt = null } = {}) {
   const tracks = { L: [], R: [] };
   const SH = sd => new THREE.Vector3(sd === 'L' ? -.2 : .2, -.32, .04);      // плечо в координатах камеры
   const qInv = new THREE.Quaternion();
@@ -42,7 +42,8 @@ export function makeArms({ ropes = [], step = .75 } = {}) {
     let best = null, bd = 1e9;
     for (const [a, b] of ropes) { const ab = b.clone().sub(a), L = ab.length(); ab.normalize(); const u = cl(c.clone().sub(a).dot(ab), 0, L), q = a.clone().addScaledVector(ab, u), d = Math.hypot(q.x - c.x, q.z - c.z); if (d < bd) { bd = d; best = { a, ab, L, u }; } }
     if (!best) return null;
-    const sg = Math.sign(best.ab.dot(fw)) || 1, dir = best.ab.clone().multiplyScalar(sg), s0 = sg > 0 ? best.u : best.L - best.u, org = sg > 0 ? best.a : best.a.clone().addScaledVector(best.ab, best.L);
+    const mv = camAt ? (() => { const q = camAt(t - .5); return new THREE.Vector3(c.x - q.x, 0, c.z - q.z); })() : null;
+    const sg = mv && mv.length() > .15 ? (Math.sign(best.ab.dot(mv)) || 1) : (s.sign ?? 1), /* вперёд — по ходу движения, не по взгляду */ dir = best.ab.clone().multiplyScalar(sg), s0 = sg > 0 ? best.u : best.L - best.u, org = sg > 0 ? best.a : best.a.clone().addScaledVector(best.ab, best.L);
     // ладонь скользит по тросу чуть впереди (так ходят по спасательному тросу); раз в ~2.5 м — перехват: кисть приподнялась, раскрылась, легла снова
     const lead = s.lead ?? .7, every = s.every ?? 2.5, ph = (s0 / every) % 1, sw = .03 * Math.sin(s0 * 4.2);   // рука чуть отстаёт и догоняет на шаге
     let G = org.clone().addScaledVector(dir, cl(s0 + lead + sw, 0, best.L)), open = 0;

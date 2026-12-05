@@ -388,7 +388,7 @@ function handsAt(t) {
 // ---------- руки как у человека (kit/arms.js): держит трос, берёт, ощупывает, шарит ----------
 const ARMS = (() => {
   const ropes = []; scene.updateMatrixWorld(true); scene.traverse(o => { if (o.isMesh && o.geometry?.type === 'CylinderGeometry' && o.geometry.parameters.radiusTop === .012) { const h = o.geometry.parameters.height / 2; ropes.push([new THREE.Vector3(0, -h, 0).applyMatrix4(o.matrixWorld), new THREE.Vector3(0, h, 0).applyMatrix4(o.matrixWorld)]); } });
-  const A = makeArms({ ropes });
+  const A = makeArms({ ropes, camAt: F.camAt });
   const ropeNear = (t, ahead = .45) => { const c = F.camAt(t), P = new THREE.Vector3(c.x, 0, c.z); let b = null, bd = 9; for (const [a, z] of ropes) { const ab = z.clone().sub(a), L = ab.length(); ab.normalize(); const u = THREE.MathUtils.clamp(P.clone().sub(a).dot(ab), 0, L), q = a.clone().addScaledVector(ab, u), d = Math.hypot(q.x - P.x, q.z - P.z); if (d < bd) { bd = d; const fw = new THREE.Vector3(c.lx - c.x, 0, c.lz - c.z).normalize(); b = q.addScaledVector(ab, ahead * (Math.sign(ab.dot(fw)) || 1)); } } return b; };
   const CHEM = { kind: 'at', p: [.13, -.13, -.38], palm: [-.6, .2, -.5], pose: 'grip' };
   const MOUTH = sd => ({ kind: 'at', p: [sd * .045, -.15, -.21], palm: [-sd * .85, 0, -.3], pose: 'grip' });
