@@ -24,9 +24,10 @@ comp.addPass(grain); comp.addPass(new OutputPass());
 const P = S.points.P;
 const HK = new PovActor(scene, hank(), { name: 'HANK' }), DV = new PovActor(scene, dev(), { name: 'DEV', seed: 2 });
 for (const a of [HK, DV]) a.mesh.material.color.set('#6e6a66');
+HK.capLamp({ k: 0 }); DV.capLamp({ k: 0 });
 HK.track([{ t0: 0, t1: 99, stand: [.5, -4.2], look: 'camera' }]); DV.track([{ t0: 0, t1: 99, stand: [-.7, -5.4], look: [.5, -4.2] }]);
 let actorsOn = false; const ACT = () => { for (const a of [HK, DV]) { a.mesh.visible = actorsOn; if (a.shadow) a.shadow.visible = actorsOn; } };
-function reset() { actorsOn = false; if (S.points.cartG) S.points.cartG.visible = true; S.setFall(false); S.setWork(1); S.setChem(0); S.setChamber(0); S.setDust(.25); S.setFog('#0a0705', .05); S.setNeedle(1); S.setDoor(0); lamp.intensity = 30; bounce.intensity = .6; }
+function reset() { actorsOn = false; HK.lampK(0); DV.lampK(0); HK.track([{ t0: 0, t1: 99, stand: [.5, -4.2], look: 'camera' }]); if (S.points.cartG) S.points.cartG.visible = true; S.setFall(false); S.setWork(1); S.setChem(0); S.setChamber(0); S.setDust(.25); S.setFog('#0a0705', .05); S.setNeedle(1); S.setDoor(0); lamp.intensity = 30; bounce.intensity = .6; }
 const V = [
   ['0 смена: ствол и доска жетонов', [-.6, 1.62, 22], [2.2, 1.6, 26.5], () => {}],
   ['1 смена: тоннель к забою, трос, труба', [.3, 1.62, 6], [.2, 1.4, -10], () => {}],
@@ -40,7 +41,9 @@ const V = [
   ['9 камера 7 вдали через тоннель', [14, 1.62, -108], [14, 1.5, -130], () => { S.setWork(0); S.setChamber(1); S.setDoor(1); }],
   ['10 камера внутри: манометр, клапан', [13.6, 1.55, -127.6], [13.9, 1.4, -133.5], () => { S.setWork(0); S.setChamber(1); S.setDoor(1); lamp.intensity = 3; }],
   ['11 герои при рабочем свете', [.2, 1.62, -.6], [-.1, 1.25, -5], () => { actorsOn = true; HK.glow(.12); DV.glow(.12); }],
-  ['12 герои только под лампой каски', [.2, 1.62, -.6], [-.1, 1.25, -5], () => { actorsOn = true; S.setWork(0); HK.glow(.02); DV.glow(.02); S.setDust(.6, [0, 0, -3]); }],
+  ['12 герои только под лампой каски', [.2, 1.62, -.6], [-.1, 1.25, -5], () => { actorsOn = true; S.setWork(0); HK.glow(.02); DV.glow(.02); HK.lampK(1); DV.lampK(1); S.setDust(.6, [0, 0, -3]); }],
+  ['13 после обвала: лампа Хэнка в пыли', [.2, 1.0, 5.5], [0, 1.4, -3], () => { actorsOn = true; S.setWork(0); S.setFall(true); HK.glow(.02); DV.glow(.02); HK.lampK(1); DV.lampK(0); HK.track([{ t0: 0, t1: 99, stand: [.3, -1], look: [0, 6] }]); DV.track([{ t0: 0, t1: 99, stand: [-.7, -5.4], look: [.5, -4.2] }]); S.setDust(1, [0, 0, 2]); S.setFog('#2a241e', .09); lamp.intensity = 6; }],
+  ['14 Хэнк светит вперёд, вид сбоку', [-1.4, 1.62, -1], [.4, 1.3, -6], () => { actorsOn = true; S.setWork(0); HK.glow(.02); DV.glow(.02); HK.lampK(1); DV.lampK(1); HK.track([{ t0: 0, t1: 99, stand: [.5, -3.2], look: [.2, -12] }]); lamp.intensity = 0; bounce.intensity = 0; }],
 ];
 window.FPS = 30; window.FRAMES = V.length;
 window.draw = f => { const [, p, l, fn] = V[Math.min(V.length - 1, f)]; reset(); fn(); cam.position.set(...p); cam.lookAt(...l); cam.updateMatrixWorld(); ACT(); for (const a of [HK, DV]) a.update(2 + f * .1, cam); for (let i = 0; i < 40; i++) S.update(i * .03); grain.uniforms.t.value = f; comp.render(); };

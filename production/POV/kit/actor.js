@@ -52,6 +52,16 @@ export class PovActor {
     this.lastView = null; this.viewT = -9;
     this.figTop = -this.S.pins.head[1] + this.S.head.ry + 24;                          // рост рисунка, ед. (макушка с причёской)
   }
+  // лампа на каске: настоящий свет вперёд по взгляду героя + светящееся пятно на каске (E003). capLamp({ k }) — включить, lampK(k) — яркость
+  capLamp({ k = 1, color = 0xfff1d6, h } = {}) { const sc = this.mesh.parent; this.lampH = h ?? this.S.unit * 925;
+    this.lamp = new THREE.SpotLight(color, 0, 22, .42, .7, 1.4); this.lamp.target = new THREE.Object3D(); sc.add(this.lamp, this.lamp.target);
+    const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,250,225,1)'); gr.addColorStop(.25, 'rgba(255,240,200,.8)'); gr.addColorStop(1, 'rgba(255,230,180,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+    this.lampSpr = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); this.lampSpr.scale.set(.15, .15, 1); sc.add(this.lampSpr); this.lampK(k); return this; }
+  lampK(k) { this.lampOn = k; if (this.lamp) { this.lamp.intensity = 22 * k; this.lampSpr.material.opacity = k; } this.S.lampOn = k > .05; return this; }
+  _lampUpdate(cam) { if (!this.lamp || !this.lastPos) return; const p = this.lastPos, f = this.faceDir || new THREE.Vector3(0, 0, -1), y = this.lampH;
+    this.lamp.position.set(p.x + f.x * .12, y, p.z + f.z * .12); this.lamp.target.position.set(p.x + f.x * 6, y - .9, p.z + f.z * 6); this.lamp.target.updateMatrixWorld();
+    this.lampSpr.position.set(p.x + f.x * .16, y - .02, p.z + f.z * .16); const toCam = cam.position.clone().sub(this.lampSpr.position).setY(0).normalize(); const front = f.x * toCam.x + f.z * toCam.z;
+    this.lampSpr.material.opacity = (this.lampOn || 0) * Math.max(0, Math.min(1, front * 2 + .3)) * (this.mesh.visible ? 1 : 0); }
   glow(k) { this.mesh.material.emissiveIntensity = k; return this; }
   track(segs) { this.segs = segs.map(s => (s.walk ? { ...s, len: polyLen(s.walk) } : s)); return this; }
   say(words) { this.words = words; return this; }
@@ -86,6 +96,7 @@ export class PovActor {
     let face;
     if (p.moving) face = new THREE.Vector3(p.dx, 0, p.dz);
     else { const L = s.look ?? 'camera'; face = L === 'camera' ? toCam.clone() : new THREE.Vector3(L[0] - p.x, 0, L[1] - p.z).normalize(); }
+    this.faceDir = face.clone(); this.lastPos = p;
     let { view, facing } = viewFor(face, toCam, right);
     // гистерезис стороны (приёмка 2026-12-04: сидящий «дёргается то влево, то вправо»): сторону меняем, только если герой ясно повернулся (> 15° от камеры) и не раньше чем через 1.2 с
     { const dr = face.x * right.x + face.z * right.z; if (this.lastFacing && (Math.abs(dr) < .26 || t - (this.facingT ?? -9) < 1.2) && !p.moving) facing = this.lastFacing; if (facing !== this.lastFacing) { this.lastFacing = facing; this.facingT = t; } }
@@ -116,6 +127,7 @@ export class PovActor {
     // рисуем риг на холст
     const x = this.ctx; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, CW, CH); x.translate(CW / 2, FEET_Y); this.char.draw(x, pose); this.tex.needsUpdate = true;
     this.state = { view, facing, speaking, moving: p.moving };
+    this._lampUpdate(cam);
   }
 }
 // готовый предмет: рация у щеки (кисть держит снизу)

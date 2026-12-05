@@ -268,7 +268,10 @@ HATS.P_miner = (x, H, S, VW, p = {}) => {
   poly(x, [[-r * 1.22, -r * .34], [0, -r * .2, r * 1.22, -r * .34], [0, -r * .5, -r * 1.22, -r * .34]], dark(col, .8), ink, S.lw);                       // поля
   poly(x, [[-r * 1.02, -r * .4], [-r * 1.06, -r * 1.36, 0, -r * 1.36], [r * 1.06, -r * 1.36, r * 1.02, -r * .4]], col, ink, S.lw);                       // купол
   path(x, [[o * .4 - r * .5, -r * 1.2], [o * .4 + r * .5, -r * 1.2]], 6, 'rgba(0,0,0,.18)');
-  if (!G.back) { ell(x, o, -r * .82, r * .26, r * .22, '#3a3b40', ink, S.lw * .8); ell(x, o, -r * .82, r * .17, r * .14, S.lampOn === false ? '#6c6a62' : '#fff6c8', null); }   // лампа
+  if (!G.back) { const dg = 'rgba(48,36,26,.32)', fo = G.off * .9;   // пыль и грязь: щёки, лоб под каской, подбородок
+    for (const [dx, dy, rx, ry] of [[-.5, .3, .26, .14], [.52, .38, .2, .12], [.1, -.28, .4, .07], [-.12, .78, .22, .09]]) ell(x, fo + dx * r, dy * r, rx * r, ry * r, dg, null);
+    path(x, [[-r * .95, -r * .55], [r * .95, -r * .55]], 5, 'rgba(70,55,40,.35)');
+    ell(x, o, -r * .82, r * .26, r * .22, '#3a3b40', ink, S.lw * .8); ell(x, o, -r * .82, r * .17, r * .14, S.lampOn === false ? '#6c6a62' : '#fff6c8', null); }   // лампа
   else ell(x, 0, -r * .82, r * .2, r * .08, '#2c2d31', ink, S.lw * .6);   // ремешок лампы сзади
 };
 const coverall = col => (x, B, S, VW) => { const back = VW && VW.view === 'back', w = B.rx * 1.05;
