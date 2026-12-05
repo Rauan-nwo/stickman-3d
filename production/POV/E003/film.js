@@ -181,21 +181,21 @@ const DK = [...s2(5)]; k(E.dark_still + 1.5, [DK[0], EYE, DK[1]], [s2(9)[0] - 1,
 k(E.turn_wrong + 1.6, [DK[0], EYE, DK[1]], [s2(0)[0], 1.4, s2(0)[1]]); along(E.turn_wrong + 1.7, E.feel_wrong, [s2(5), s2(2.6)], { drop: .3, ahead: 1.5 });
 const FW = s2(2.6); k(E.feel_wrong + 1, [FW[0], EYE, FW[1]], [s2(2, -1.9)[0], 1.3, s2(2, -1.9)[1]]); k(E.turn_back - .2, [FW[0], EYE, FW[1]], [s2(2, -1.9)[0], 1.3, s2(2, -1.9)[1]]);
 k(E.turn_back + 1.4, [FW[0], EYE, FW[1]], [s2(8)[0], 1.5, s2(8)[1]]); along(E.turn_back + 1.5, E.dark_walk + 4.5, [s2(2.6), s2(5), s2(7.6)], { drop: .2, ahead: 1.5 });
-const CT = s2(7.6); k(E.cart + .6, [CT[0], 1.35, CT[1]], [s2(9, 0)[0], .8, s2(9, 0)[1]]); k(E.cart_past - .2, [CT[0], 1.35, CT[1]], [s2(9, 0)[0], .9, s2(9, 0)[1]]);
-along(E.cart_past, E.dark_walk2, [s2(7.6), s2(8.4, 1.4), s2(10, 1.3), s2(11, -.7)], { drop: .25, ahead: 1.4 });
-along(E.dark_walk2, E.chem2, [s2(11, -.7), HOOK_XZ], { drop: .2 });
+const CT = s2(7.6); k(E.cart + .6, [CT[0], 1.35, CT[1]], [s2(9, 0)[0], .8, s2(9, 0)[1]]); k(E.cart + 1.5, [CT[0], 1.3, CT[1]], [s2(9, .7)[0], .85, s2(9, .7)[1]]); k(E.cart_past - .6, [CT[0], 1.35, CT[1]], [s2(9, -.4)[0], .9, s2(9, 0)[1]]);   // голова идёт за руками по тележке
+along(E.cart_past, E.search, [s2(7.6), s2(8.2, .4), s2(9.8, .3), s2(11)], { drop: .25, ahead: 1.4 });   // обход тележки, обратно к тросу
+along(E.search, E.chem2, [s2(11), HOOK_XZ], { drop: .2 });
 // химсвет: кадр хука повторяется
-k(E.chem2_snap, HOOKP, [12.5, .9, -49.4]); k(E.hook2 + 1.6, HOOKP, [12.5, 1.0, -49.4]); k(E.hook2 + 3.2, HOOKP, [6.4, 1.6, -41.6]); k(E.fork, HOOKP, [12.5, 1.2, -49.4]);
+k(E.chem2_snap, HOOKP, [12.5, .9, -49.4]); k(E.hook2 + .6, HOOKP, [12.5, 1.0, -49.4]); k(E.fork, HOOKP, [12.5, 1.2, -49.4]);   // кадр хука — и сразу дальше
 // развилка: табличка OLD WORKINGS слева, трос уходит вправо в D3
 along(E.fork, E.choice2, [HOOK_XZ, [11.2, -46.0], [12.4, -47.0]], { drop: .1 });
 const FK = [12.6, EYE, -47.0]; k(E.choice2 + .6, FK, [11.0, 1.9, -50.7]); k(E.choice2 + 2.4, FK, [11.0, 1.9, -50.7]); k(E.choice2 + 3.6, FK, [12.4, 1.3, -56]); k(E.choice2 + 5.2, FK, [11.0, 1.9, -50.7]); k(E.memory + .4, FK, [12.1, 1.3, -50]); k(E.take_rope, FK, [12.4, 1.3, -56]);
 along(E.take_rope + .1, E.later2 + .2, [[12.4, -47.0], [12.5, -50], [12.5, -57]], { drop: .2 });
 k(E.later2 + .599, [12.5, EYE, -57], [12.5, 1.4, -64]);
 along(E.later2 + .6, E.diamond, [[12.5, -93.2], [12.5, -94.4]], { drop: .25, ahead: 2 });
-const CA = [12.5, EYE, -94.4]; k(E.diamond + 1.0, CA, [12.1, 1.25, -96]); k(E.cache, CA, [12.1, 1.25, -96]); k(E.cache + 1.2, [12.5, 1.2, -95.6], [12.1, .8, -96.9]);
-const SW = [12.5, 1.2, -95.6]; k(E.swap, SW, [12.6, .7, -96.4]); k(E.swap_end, SW, [12.6, .9, -96.4]);
-k(E.see_mark + .8, [12.5, EYE, -95.4], [11.9, 1.75, -94.6]); k(E.mark_read, [12.5, EYE, -95.4], [11.9, 1.75, -94.6]); k(le(31) + .2, [12.5, EYE, -95.4], [11.9, 1.7, -94.6]);
-k(E.chamber_light + 1.6, [12.5, EYE, -95.4], [13.6, 1.4, -128]); k(DUR, [12.5, EYE, -95.4], [13.6, 1.4, -128]);
+const CA = [12.5, EYE, -94.4]; k(E.diamond + 1.0, CA, [12.1, 1.25, -96]); k(E.cache, CA, [12.1, 1.25, -96]);
+const SW = [12.5, 1.2, -95.6]; k(E.swap, SW, [12.6, .7, -96.4]); k(E.swap + 1.4, SW, [12.2, .85, -96.9]); k(E.swap + 2.6, SW, [12.6, .65, -96.3]);   // взгляд: ящик → руки k(E.swap_end, SW, [12.6, .9, -96.4]);
+k(E.see_mark + .8, [12.5, EYE, -95.4], [11.9, 1.75, -94.6]); k(E.mark_read + 1.2, [12.4, EYE - .08, -95.25], [11.9, 1.55, -94.6]);   // тянется к надписи — шаг ближе k(le(31) + .2, [12.4, EYE - .08, -95.25], [11.9, 1.55, -94.6]);
+k(E.chamber_light + 1.6, [12.4, EYE - .08, -95.25], [13.6, 1.4, -128]); k(DUR, [12.4, EYE - .08, -95.25], [13.6, 1.4, -128]);
 F.camKeys(K.sort((a, b) => a[0] - b[0]));
 for (let i = 1; i < K.length; i++) if (K[i][0] - K[i - 1][0] < .02 && Math.hypot(K[i][1][0] - K[i - 1][1][0], K[i][1][2] - K[i - 1][1][2]) > .5) CUTS.push(K[i][0]);
 CUTS.push(E.later1, E.later2 + .1, E.later2 + .6);   // под чёрным   // переходы «позже» — под чёрным
@@ -368,7 +368,7 @@ function hudAt(t) {
   if (t >= E.cage + .4 && t < E.cage + 4.8) o.plate = { text: 'LEVEL 23 · 700 m · 06:40', k: Math.min(1, (t - E.cage - .4) / .3, (E.cage + 4.8 - t) / .4) };
   if (t >= E.count + 2) o.corner = 'AIR ' + (t < E.give ? '3 × 1:00' : '0:58');
   if (t >= E.mask_on) { const m = Math.round(t < E.later1 ? lerpKeys(t, [[E.mask_on, 58], [E.later1, 49]]) : t < E.lamp_dies ? lerpKeys(t, [[E.later1 + 1.6, 41], [E.lamp_dies, 33]]) : t < E.chem2_snap ? lerpKeys(t, [[E.lamp_dies, 33], [E.chem2_snap, 5]]) : t < E.swap_end ? lerpKeys(t, [[E.chem2_snap, 4], [E.swap_end - .1, 1]]) : 59); o.corner = 'AIR 0:' + String(m).padStart(2, '0'); }
-  if (t >= E.later1 - .5 && t < E.later1 + 1.6) o.black = Math.min(1, (t - E.later1 + .5) / .5, (E.later1 + 1.6 - t) / .6);
+  if (t >= E.later1 - .4 && t < E.later1 + .8) o.black = Math.min(1, (t - E.later1 + .4) / .4, (E.later1 + .8 - t) / .4);
   if (t >= E.later2 - .5 && t < E.later2 + 1.6) o.black = Math.min(1, (t - E.later2 + .5) / .5, (E.later2 + 1.6 - t) / .6);
   if (t >= E.choice2 && t < E.choice2 + 6) o.choice = { a: 'A — Shortcut. Old workings, through the water.', b: 'B — Follow the rope.', k: (t - E.choice2) / 6, pick: t > E.choice2 + 5.1 ? 'b' : null };
   if (t >= E.title && t < E.morning) o.title = { text: '2,300 FEET DOWN', sub: 'LEVEL 23 · 700 m', k: Math.min(1, (t - E.title) / .3, (E.morning - t) / .3) };
