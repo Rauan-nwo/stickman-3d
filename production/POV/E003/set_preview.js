@@ -6,6 +6,8 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { buildMine } from './set_mine.js';
+import { PovActor } from '../kit/actor.js';
+import { hank, dev } from 'engine';
 const W = 1920, H = 1080;
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); renderer.setSize(W, H); renderer.setPixelRatio(1); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .95; document.body.style.margin = 0; document.body.appendChild(renderer.domElement);
@@ -20,7 +22,11 @@ const grain = new ShaderPass({ uniforms: { tDiffuse: { value: null }, t: { value
   fragmentShader: 'uniform sampler2D tDiffuse;uniform float t;varying vec2 v;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+t)*43758.5453);}void main(){vec4 c=texture2D(tDiffuse,v);float d=distance(v,vec2(.5));c.rgb*=smoothstep(.85,.25,d)*.85+.15;c.rgb+=(h(v*1000.)-.5)*.045;gl_FragColor=c;}' });
 comp.addPass(grain); comp.addPass(new OutputPass());
 const P = S.points.P;
-function reset() { if (S.points.cartG) S.points.cartG.visible = true; S.setFall(false); S.setWork(1); S.setChem(0); S.setChamber(0); S.setDust(.25); S.setFog('#0a0705', .05); S.setNeedle(1); S.setDoor(0); lamp.intensity = 30; bounce.intensity = .6; }
+const HK = new PovActor(scene, hank(), { name: 'HANK' }), DV = new PovActor(scene, dev(), { name: 'DEV', seed: 2 });
+for (const a of [HK, DV]) a.mesh.material.color.set('#6e6a66');
+HK.track([{ t0: 0, t1: 99, stand: [.5, -4.2], look: 'camera' }]); DV.track([{ t0: 0, t1: 99, stand: [-.7, -5.4], look: [.5, -4.2] }]);
+let actorsOn = false; const ACT = () => { for (const a of [HK, DV]) { a.mesh.visible = actorsOn; if (a.shadow) a.shadow.visible = actorsOn; } };
+function reset() { actorsOn = false; if (S.points.cartG) S.points.cartG.visible = true; S.setFall(false); S.setWork(1); S.setChem(0); S.setChamber(0); S.setDust(.25); S.setFog('#0a0705', .05); S.setNeedle(1); S.setDoor(0); lamp.intensity = 30; bounce.intensity = .6; }
 const V = [
   ['0 смена: ствол и доска жетонов', [-.6, 1.62, 22], [2.2, 1.6, 26.5], () => {}],
   ['1 смена: тоннель к забою, трос, труба', [.3, 1.62, 6], [.2, 1.4, -10], () => {}],
@@ -33,8 +39,10 @@ const V = [
   ['8 склад: химсвет, ромб, H.B. 1991', [14.8, 1.55, -92.5], [12, 1.5, -97.5], () => { S.setWork(0); lamp.intensity = 0; bounce.intensity = 0; S.setChem(.7, [13.5, 1.2, -94]); S.setFog('#041006', .05); }],
   ['9 камера 7 вдали через тоннель', [14, 1.62, -108], [14, 1.5, -130], () => { S.setWork(0); S.setChamber(1); S.setDoor(1); }],
   ['10 камера внутри: манометр, клапан', [13.6, 1.55, -127.6], [13.9, 1.4, -133.5], () => { S.setWork(0); S.setChamber(1); S.setDoor(1); lamp.intensity = 3; }],
+  ['11 герои при рабочем свете', [.2, 1.62, -.6], [-.1, 1.25, -5], () => { actorsOn = true; HK.glow(.12); DV.glow(.12); }],
+  ['12 герои только под лампой каски', [.2, 1.62, -.6], [-.1, 1.25, -5], () => { actorsOn = true; S.setWork(0); HK.glow(.02); DV.glow(.02); S.setDust(.6, [0, 0, -3]); }],
 ];
 window.FPS = 30; window.FRAMES = V.length;
-window.draw = f => { const [, p, l, fn] = V[Math.min(V.length - 1, f)]; reset(); fn(); cam.position.set(...p); cam.lookAt(...l); for (let i = 0; i < 40; i++) S.update(i * .03); grain.uniforms.t.value = f; comp.render(); };
+window.draw = f => { const [, p, l, fn] = V[Math.min(V.length - 1, f)]; reset(); fn(); cam.position.set(...p); cam.lookAt(...l); cam.updateMatrixWorld(); ACT(); for (const a of [HK, DV]) a.update(2 + f * .1, cam); for (let i = 0; i < 40; i++) S.update(i * .03); grain.uniforms.t.value = f; comp.render(); };
 window.QA = () => S.fitLog.filter(q => !q.ok).map(q => `НАДПИСЬ не влезла: «${q.t}»`);
 if (!location.search.includes('render')) window.draw(Number(new URLSearchParams(location.search).get('f') || 0));

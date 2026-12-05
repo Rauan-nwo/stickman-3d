@@ -272,16 +272,16 @@ HATS.P_miner = (x, H, S, VW, p = {}) => {
   else ell(x, 0, -r * .82, r * .2, r * .08, '#2c2d31', ink, S.lw * .6);   // ремешок лампы сзади
 };
 const coverall = col => (x, B, S, VW) => { const back = VW && VW.view === 'back', w = B.rx * 1.05;
-  for (const yy of [B.cy - B.ry * .12, B.cy + B.ry * .5]) { poly(x, [[B.cx - w, yy], [B.cx + w, yy], [B.cx + w, yy + 26], [B.cx - w, yy + 26]], '#d8dde0', null); }
+  for (const yy of [B.cy - B.ry * .12, B.cy + B.ry * .5]) { poly(x, [[B.cx - w, yy], [B.cx + w, yy], [B.cx + w, yy + 26], [B.cx - w, yy + 26]], '#b9bcb6', null); }
   poly(x, [[B.cx - w * 1.04, B.cy + B.ry * .74], [B.cx + w * 1.04, B.cy + B.ry * .74], [B.cx + w * 1.04, B.cy + B.ry * .9], [B.cx - w * 1.04, B.cy + B.ry * .9]], '#1e1c1a', null);   // пояс
   if (back) { poly(x, [[B.cx - 40, B.cy + B.ry * .62], [B.cx + 40, B.cy + B.ry * .62], [B.cx + 40, B.cy + B.ry * .98], [B.cx - 40, B.cy + B.ry * .98]], '#2c2d31', S.colors.ink, 4); return; }   // аккумулятор лампы
   const sh = VW ? (VW.facing || 1) * B.rx * (VW.view === 'side' ? .3 : .12) : 0; path(x, [[B.cx + sh, B.cy - B.ry], [B.cx + sh, B.cy + B.ry * .74]], 4, 'rgba(0,0,0,.35)');
   poly(x, [[B.cx - w * .9, B.cy - B.ry * .9], [B.cx - w * .25, B.cy - B.ry * .9], [B.cx - w * .3, B.cy - B.ry * .55], [B.cx - w * .88, B.cy - B.ry * .55]], 'rgba(0,0,0,.12)', null);   // карман
   for (const [dx, dy, r] of [[-.5, -.2, 18], [.4, .25, 24], [-.2, .6, 14]]) ell(x, B.cx + dx * w, B.cy + dy * B.ry, r, r * .7, 'rgba(40,30,20,.25)', null); };   // грязь
 const soot = (x, B, S, VW) => {};
-export function hank(over = {}) { return toon({ name: 'hank', unit: .00166, skin: '#c99878', hair: '#cfc9bf', top: '#2f4f6e', pants: '#2f4f6e', shoes: '#2a221c', hat: 'P_miner',
-  inside: [coverall('#2f4f6e')], face: { stache: true, restMouth: 'flat', restEye: 'lid' }, colors: { stache: '#d6d0c4' }, extra: { helmetCol: '#e9e4d6' }, ...over }); }
-export function dev(over = {}) { return toon({ name: 'dev', unit: .00158, skin: '#a8764f', hair: '#1d1714', top: '#c46a1f', pants: '#c46a1f', shoes: '#2a221c', hat: 'P_miner',
-  inside: [coverall('#c46a1f')], face: { restMouth: 'smile' }, extra: { helmetCol: '#f0c419' }, ...over }); }
+export function hank(over = {}) { return toon({ name: 'hank', unit: .00166, skin: '#c99878', hair: '#cfc9bf', top: '#36434e', pants: '#2f3942', shoes: '#241d18', hat: 'P_miner',
+  inside: [coverall('#36434e')], face: { stache: true, restMouth: 'flat', restEye: 'lid' }, colors: { stache: '#d6d0c4' }, extra: { helmetCol: '#c9c3b4', lw: 5, toonLw: 4 }, ...over }); }
+export function dev(over = {}) { return toon({ name: 'dev', unit: .00158, skin: '#a8764f', hair: '#1d1714', top: '#9c5c2c', pants: '#7d4c28', shoes: '#241d18', hat: 'P_miner',
+  inside: [coverall('#9c5c2c')], face: { restMouth: 'smile' }, extra: { helmetCol: '#c9a43a', lw: 5, toonLw: 4 }, ...over }); }
 export function mimicOf(make) { const C = make(); const S = C.spec; S.unit *= 1.05; S.mirror = true; S.noBlush = true; S.face = { ...S.face, restEye: 'slit', restMouth: 'grin' }; S.name += '_mimic'; return C; }
 export const POV_PRESETS = { hank, dev, rory, ray, dee, tom, theo, theoVest, dana, danaBare, marco, reyes, mia, rosa };
