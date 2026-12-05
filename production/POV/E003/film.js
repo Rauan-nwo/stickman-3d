@@ -165,7 +165,7 @@ function along(t0, t1, pts, { ahead = 2.6, drop = .5, stepM = .7 } = {}) { const
   const n = Math.max(2, Math.round(T / stepM)); for (let q = 0; q <= n; q++) { const d = T * q / n, p = at(d), a = at(Math.min(T + 3, d + ahead)); const ax = d + ahead <= T ? a : (() => { const e = at(T), b = at(T - .6); return [e[0] + (e[0] - b[0]) * 3, e[1] + (e[1] - b[1]) * 3]; })();
     k(t0 + (t1 - t0) * q / n, [p[0], EYE, p[1]], [ax[0], EYE - drop, ax[1]], q > 0 && q < n ? 'lin' : undefined); } }
 // хук: вода по пояс в выработке к развилке, рука на тросе, химсвет
-const HOOKP = [7.8, 1.25, -43.2];
+const HOOKP = [7.42, 1.25, -43.58];   // у самого троса — рука на нём
 k(0, HOOKP, [12.8, .9, -49.4]); k(E.water, HOOKP, [10.2, .3, -45.6]); k(E.water + 1.6, HOOKP, [12.8, 1.0, -49.4]); k(E.knocks + .2, HOOKP, [6.4, 1.6, -41.6]); k(E.title - .001, HOOKP, [6.4, 1.7, -41.6]);
 // клеть → доска жетонов → выход
 const CAGE = [0, EYE, 30.9];
@@ -404,7 +404,7 @@ const ARMS = (() => {
   const coneP = [[-1.88, 1.33, 14.12], [-1.88, 1.36, 13.95]];
   const tapHelmet = t => [.12, .15 + .025 * Math.abs(Math.sin(t * 9)), -.12];
   A.track('L', [
-    { t0: 0, kind: 'rope', tremble: .5 },
+    { t0: 0, kind: 'rope', lead: .3, tremble: .5 },   // в воде: трос на уровне глаз, хват у себя
     { t0: E.title - .3, kind: 'off', tr: .3 },
     { t0: E.crawl, kind: 'at', p: [-.17, -.42, -.44], palm: [0, -1, .1], pose: 'open', tr: .5 },
     { t0: E.see_dev, kind: 'off' },
@@ -424,7 +424,7 @@ const ARMS = (() => {
     { t0: E.cart, kind: 'feel', pts: CR, palm: [0, 1, 0], dur: 1.8, tremble: .6, tr: .4 },
     { t0: E.cart_past, kind: 'rope', tremble: .4, tr: .8 },
     { t0: E.chem2 - .1, kind: 'at', p: [-.02, -.14, -.34], palm: [1, 0, -.2], pose: 'grip', tr: .3 },   // обе руки гнут химсвет
-    { t0: E.chem2_snap + .4, kind: 'rope', tr: .7 },
+    { t0: E.chem2_snap + .4, kind: 'rope', lead: .3, tr: .7 },
     { t0: E.swap, ...MOUTH(-1), tr: .5 },
     { t0: E.swap + 2.0, kind: 'off', tr: .5 },
     { t0: E.swap_end, kind: 'rope', tr: .8 },
