@@ -117,7 +117,7 @@ export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines 
   //   F.handKeys([[t, { L: { pose, at: [x, y], rot, s, tremble } | null, R: … }], …])   — по времени, позы и места перетекают сами;
   //   F.hands({ L: …, R: … })                                                          — прямо на этот кадр.
   // at — запястье в долях кадра (0…1, y вниз). Пока телефон в руке, правая рука не рисуется (она держит телефон).
-  let handKeys = null, handNow = {}, handDrawn = false;
+  let handKeys = null, handNow = {}, handDrawn = false, ARMS = null;
   const left = { hide() { handNow = {}; },
     // старый вызов (E001, E002 v1): кисть у центра кадра; x, y — смещение от центра
     reach(x = -.02, y = -.06, { glove = false, finger = false, pose = finger ? 'point' : 'open', both = false } = {}) { const p = [.5 + x * 1.1 - (both ? .0 : .06), .9 - y * 1.5]; handNow = both ? { L: { pose, at: [p[0] - .05, p[1]] }, R: { pose, at: [1 - p[0] + .05, p[1]] } } : { L: { pose, at: p } }; handNow.glove = glove; } };
@@ -193,7 +193,9 @@ export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines 
       const swayX = Math.max(-.035, Math.min(.035, dy * .22)), th = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)), D = .34;
       if (PH.m.visible && H3.R) { const h = H3.R, pp = PH.m.position, up = phPose === 'up'; h.group.visible = true; h.pose(POSES3.grip);   // правая рука держит телефон: ладонь к себе, пальцы обхватывают корпус позади экрана
         h.place(new THREE.Vector3(pp.x + .055, pp.y - .085, pp.z + .03), new THREE.Vector3(-.28, 1, up ? .15 : .05), new THREE.Vector3(.15, .1, 1)); h.group.scale.setScalar(.95); }
-      for (const sd of ['L', 'R']) { const h = H3[sd], s0 = st[sd]; if (!h) continue; if (sd === 'R' && PH.m.visible) continue; h.group.visible = !!s0; if (!s0) continue;
+      if (ARMS) { cam.updateMatrixWorld(true); const A = ARMS(t, cam);   // arms.js: руки по действиям в мире
+        for (const sd of ['L', 'R']) { const h = H3[sd]; if (!h) continue; if (sd === 'R' && PH.m.visible) continue; const a = A[sd]; h.group.visible = !!a; if (!a) continue; h.pose(a.pose); h.place(a.w, a.fwd, a.palm); h.group.scale.setScalar(1); } }
+      else for (const sd of ['L', 'R']) { const h = H3[sd], s0 = st[sd]; if (!h) continue; if (sd === 'R' && PH.m.visible) continue; h.group.visible = !!s0; if (!s0) continue;
         h.pose(typeof s0.pose === 'string' ? toPose3(s0.pose) : (s0.pose && s0.pose.curl && Array.isArray(s0.pose.thumb) ? s0.pose : toPose3(s0.pose)));
         const side = sd === 'L' ? -1 : 1, kp = palmK(s0.pose), br = Math.sin(t * Math.PI * 2 * .25 + side) * .003, tr = s0.tremble ? [Math.sin(t * 71 + side) * .0025 * s0.tremble, Math.sin(t * 83 + side) * .0025 * s0.tremble] : [0, 0];
         const x = ((s0.at[0] + swayX) * 2 - 1) * th * cam.aspect * D + tr[0], y = -(s0.at[1] * 2 - 1) * th * D - .02 + br + tr[1];   // запястье чуть выше точки at: в кадре видна манжета   // at — запястье в долях кадра
@@ -204,5 +206,5 @@ export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines 
   }
   return { W, H, fps, dur, cuts, renderer, scene, cam, phone, left, hud, render, ready,
     camKeys(k) { KEYS = k.slice().sort((a, b) => a[0] - b[0]); DT = null; }, lookHook(fn) { LOOKHOOK = fn; }, speakerPos(fn) { SPEAKERPOS = fn; }, camCuts(c) { CAMCUTS = c.slice(); DT = null; }, downOK(fn) { DOWNOK = fn; DT = null; }, upOK(fn) { UPOK = fn; DT = null; }, camKeyRaw: t => camKey(t), /* ключи сортируются */ camAt(t) { const { p, l } = camRaw(t); return { x: p.x, y: p.y, z: p.z, lx: l.x, ly: l.y, lz: l.z }; },   // lx, lz — куда смотрит (для qa: кто в кадре)
-    handGroup(sd) { return H3[sd] ? H3[sd].group : null; }, eyes(o) { EY = { ...EY, ...o }; }, handKeys(k) { handKeys = k; }, hands(st) { handNow = st || {}; }, torch(k) { torch.intensity = k; }, ease };
+    handGroup(sd) { return H3[sd] ? H3[sd].group : null; }, eyes(o) { EY = { ...EY, ...o }; }, handKeys(k) { handKeys = k; }, arms(fn) { ARMS = fn; }, hands(st) { handNow = st || {}; }, torch(k) { torch.intensity = k; }, ease };
 }
