@@ -55,12 +55,18 @@ a, b = E['dust'], E['crack']
 for k in np.sort(rng.uniform(a, b, 14)): dd = rng.uniform(.6, 1.4); x = tt(dd); put(k, lp(noise(dd), 120) * np.sin(np.pi * x / dd) * .25 * (.5 + (k - a) / (b - a)), pan=rng.uniform(-.5, .5))   # стон кровли
 for k in np.sort(rng.uniform(a, b, 40)): x = tt(.05); put(k, bp(noise(.05), 2000, 7000) * np.exp(-x * 90) * .06 * (.3 + (k - a) / (b - a)), pan=rng.uniform(-.6, .6))   # песок
 x = tt(b - a); put(a, np.sin(2 * np.pi * 31 * x) * (x / x[-1]) ** 2 * .25)                 # низ = угроза
-# ---------- обвал: треск, грохот, обрыв в полную тишину ----------
-c = E['crack']; x = tt(.3); put(c, bp(noise(.3), 800, 6000) * np.exp(-x * 25) * .7)
-f0, bl = E['fall'] - .4, E['black']; dd = bl - f0 + .25; x = tt(dd)
-roar = lp(noise(dd), 220) * 1.4 + lp(noise(dd), 900) * .5 + np.sin(2 * np.pi * 28 * x) * .5
-for k in rng.uniform(0, dd, 60): i = int(k * SR); y = tt(.12); roar[i:i + len(y)] += (bp(noise(.12), 300, 3000) * np.exp(-y * 40))[:len(roar) - i] * .8
-put(f0, roar * env(len(x), .08, .02) * .55)
+# ---------- обвал: треск -> лавина породы во всём диапазоне (слышно и на ноутбуке) -> обрыв в полную тишину ----------
+c = E['crack']; x = tt(.4); put(c, bp(noise(.4), 600, 7000) * np.exp(-x * 14) * 1.1); put(c, np.sin(2 * np.pi * 55 * x) * np.exp(-x * 6) * .6)
+put(c + .35, bp(noise(.3), 300, 5000) * np.exp(-tt(.3) * 18) * .8, pan=-.3)            # второй треск
+f0, bl = c + .7, E['black']; dd = bl - f0 + .02; x = tt(dd); ramp = np.clip(x / 1.0, 0, 1) ** .7
+roar = (bp(noise(dd), 60, 400) * 1.6 + bp(noise(dd), 400, 2500) * .9 + bp(noise(dd), 2500, 8000) * .25) * ramp * (1 + .35 * lp(noise(dd), 6))
+for k in np.sort(rng.uniform(0, dd, 140)):                                                  # удары камней
+    i = int(k * SR); L = rng.uniform(.08, .3); y = tt(L); f = rng.uniform(90, 900)
+    hit = (bp(noise(L), f * .6, f * 3) * 1.2 + np.sin(2 * np.pi * f * .5 * y) * .6) * np.exp(-y * rng.uniform(12, 30)) * rng.uniform(.4, 1.2) * (.4 + .6 * min(1, k / 1.0))
+    roar[i:i + len(y)] += hit[:len(roar) - i]
+roar += np.sin(2 * np.pi * 32 * x) * ramp * .7
+put(f0, roar * env(len(x), .05, .01) * .5, pan=0)
+for k in np.sort(rng.uniform(f0, bl, 60)): put(k, bp(noise(.06), 2500, 8000) * np.exp(-tt(.06) * 70) * .25, pan=rng.uniform(-.9, .9))   # летит щебень
 # ---------- после: звон в ушах, вентилятор молчит, пыль, капли, дыхание ----------
 r = E['ring']; x = tt(7); put(r, np.sin(2 * np.pi * 3900 * x) * np.exp(-x * .5) * .025)
 put(r, lp(noise(DUR - r), 90) * .05)                                                        # глухая тишина подземья (без вентилятора)
@@ -69,9 +75,22 @@ for k in np.sort(rng.uniform(r, r + 20, 30)): x = tt(.05); put(k, bp(noise(.05),
 for k in np.arange(r + 2, DUR, 1.9): x = tt(1.2); put(k, bp(noise(1.2), 200, 900) * np.sin(np.pi * x / 1.2) ** 2 * .02, pan=.4)   # тяжёлое дыхание Дев
 # музыка после: низкая педаль-угроза с «Air's not moving», к выбору — пульс как сердце
 q0 = E['look_up']; d = DUR - q0; x = tt(d)
-drone = (np.sin(2 * np.pi * 41.2 * x) * .6 + np.sin(2 * np.pi * 61.7 * x) * .3 + np.sin(2 * np.pi * 82.4 * x + np.sin(x * .7)) * .15)
-put(q0, drone * env(len(x), 5, 2) * .09)
+drone_old = (np.sin(2 * np.pi * 41.2 * x) * .6 + np.sin(2 * np.pi * 61.7 * x) * .3 + np.sin(2 * np.pi * 82.4 * x + np.sin(x * .7)) * .15)
+
 for k in np.arange(E['choice1'], E['choice1_end'] + 6, .82): y = tt(.35); put(k, np.sin(2 * np.pi * 52 * y) * np.exp(-y * 12) * .22); put(k + .22, np.sin(2 * np.pi * 52 * y) * np.exp(-y * 14) * .12)
+# ---------- атмосфера на весь фильм (замечание Рауана 2026-12-05: нужна фоновая музыка и воздух) ----------
+x = tt(DUR); room = bp(noise(DUR), 150, 1100) * .018 * (1 + .3 * np.sin(2 * np.pi * .05 * x)); put(0, room)                          # тон подземья, слышен везде
+h1 = E['title_end']; x = tt(h1 + 1)                                                                                                   # хук: тёмный гул ля-минор + стеклянный высокий тон
+put(0, (np.sin(2 * np.pi * 55 * x) * .5 + np.sin(2 * np.pi * 82.4 * x) * .25 + np.sin(2 * np.pi * 880 * x) * .04 * (1 + np.sin(2 * np.pi * 3 * x)) / 2) * env(len(x), 1.5, 2) * .12)
+# тема Хэнка: четыре тихие ноты (ре-фа#-ля-соль), как струна; в смене каждые ~7 с, уходит до «Hear that?»
+def pluck(f, d=2.4): y = tt(d); return (np.sin(2 * np.pi * f * y) + .35 * np.sin(4 * np.pi * f * y) + .12 * np.sin(6 * np.pi * f * y)) * np.exp(-y * 1.8) * env(len(y), .008, .3)
+for st in np.arange(E['cage'] + 3, E['dust'] - 5, 7.2):
+    for j, f in enumerate([293.7, 370, 440, 392]): put(st + j * .62, pluck(f) * .05, pan=-.2 + .13 * j)
+# после обвала: низкая педаль с «Cal. Cal!» и до конца, нарастает к выбору
+q0 = E['ring'] + 3; d = DUR - q0; x = tt(d)
+put(q0, (np.sin(2 * np.pi * 41.2 * x) * .5 + np.sin(2 * np.pi * 49 * x) * .25 + np.sin(2 * np.pi * 98 * x) * .1 + bp(noise(d), 60, 200) * .4) * env(len(x), 6, 2) * (.6 + .4 * x / d) * .1)
+for st in np.arange(E['see_dev'] + 4, E['choice1'] - 2, 9):                                                                                   # редкая высокая нота-надежда, без мелодии
+    put(st, pluck(587.3, 4) * .025, pan=.3)
 # ---------- голоса ----------
 for k, l in LN.items():
     out = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', f'voice/{k}.mp3', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
@@ -80,6 +99,6 @@ for k, l in LN.items():
     else: put(l['t'], verb(np.concatenate([v, np.zeros(SR // 2)]), mix_=.18), .9, pan=-.15 if who == 'HANK' else .2)
 # черно: полная тишина 3 с
 mix[idx(E['black']):idx(E['ring'])] *= 0
-pk = np.max(np.abs(mix)); mix *= .89 / pk if pk > .89 else 1
+pk = np.max(np.abs(mix)); mix = np.tanh(mix / .9) * .9   # мягкий лимитер: обвал громкий, остальное не проседает
 w = wave.open('out/part1_mix.wav', 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
 print('ok', round(DUR, 1), 'с, пик', round(pk, 2))

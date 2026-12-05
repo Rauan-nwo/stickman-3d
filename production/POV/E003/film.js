@@ -66,7 +66,7 @@ DV.track([
 // ---------- игра героев: эмоции и действия (ресёрч поз raw/research/2026-12-05-rig-poses-catalog.md) ----------
 HK.emote([
   [0, { eyes: 'lid', mouth: 'smile', brows: [.1, 0] }],                                   // последняя смена: спокойная гордость
-  [ls(3), { eyes: 'lid', mouth: 'grin', brows: [.3, .1], tilt: -.06 }],                    // «You weren't supposed to see it» — смущён
+  [ls(3), { eyes: 'lid', mouth: 'smile', brows: [.3, .1], tilt: -.06 }],                    // «You weren't supposed to see it» — смущён
   [ls(6), { eyes: 'flat', mouth: 'flat', brows: [.2, 0], lean: .04 }],                     // учит: серьёзен
   [le(7), { eyes: 'lid', mouth: 'smile', brows: [.1, 0] }],
   [E.dust, { eyes: 'wideS', mouth: 'flat', brows: [.6, -.2], headDy: -8, breath: .6 }],   // слушает крышу
@@ -80,14 +80,14 @@ HK.emote([
   [E.choice1, { eyes: 'flat', mouth: 'flat', brows: [.4, -.3], breath: .5 }],
 ]);
 DV.emote([
-  [0, { eyes: 'wide', mouth: 'grin', brows: [.3, .1] }],
+  [0, { eyes: 'wide', mouth: 'smile', brows: [.3, .1] }],
   [ls(4), { eyes: 'lid', mouth: 'laugh', brows: [.3, .2], tilt: .08 }],                   // подкалывает Кэла
-  [le(4) + .4, { eyes: 'wide', mouth: 'grin', brows: [.2, 0] }],
+  [le(4) + .4, { eyes: 'wide', mouth: 'smile', brows: [.2, 0] }],
   [ls(12), { eyes: 'lid', mouth: 'laugh', brows: [.4, .2], tilt: -.08 }],                  // «happy retirement» — шутка перед ударом
   [E.crack, { eyes: 'wide', mouth: 'O', brows: [.9, -.2], lean: -.08, breath: 1 }],
-  [E.ring, { eyes: 'slit', mouth: 'frown', brows: [.6, -.6], sweat: 1, flush: .4, breath: 1, lean: .1 }],   // зажат: боль
-  [ls(15), { eyes: 'slit', mouth: 'grin', brows: [.6, -.5], sweat: 1, flush: .4, breath: .9 }],            // «I'm fine» сквозь боль
-  [le(15) + .3, { eyes: 'slit', mouth: 'frown', brows: [.6, -.6], sweat: 1, flush: .4, breath: .9, lean: .12 }],
+  [E.ring, { eyes: 'lid', mouth: 'frown', brows: [.6, -.6], sweat: 1, flush: .4, breath: 1, lean: .1 }],   // зажат: боль
+  [ls(15), { eyes: 'lid', mouth: 'smile', brows: [.6, -.5], sweat: 1, flush: .4, breath: .9 }],             // «I'm fine» — слабая улыбка через боль, без оскала
+  [le(15) + .3, { eyes: 'lid', mouth: 'frown', brows: [.6, -.6], sweat: 1, flush: .4, breath: .9, lean: .12 }],
   [E.give, { eyes: 'wideS', mouth: 'flat', brows: [.7, -.4], sweat: 1, breath: .8 }],                       // смотрит, как отдают воздух
 ]);
 // действия руками: координаты фигуры (плечи ±92, −587; y вниз). Каждое действие — с подготовкой и удержанием .3–.8 с

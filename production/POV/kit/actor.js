@@ -86,7 +86,13 @@ export class PovActor {
       const pose = { ...gait(this.char, 'stand', 0, { view: 'front', facing: 1 }), eyes: s.awake ? 'rest' : 'closed', mouth: 'flat', ...(s.pose || {}) };
       for (const [te, v] of this.emo) if (t >= te) Object.assign(pose, v);
       if (!s.awake) pose.eyes = 'closed';                                              // спит/без сознания — глаза закрыты, что бы ни стояло в эмоциях
-      const x = this.ctx; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, CW, CH); x.translate(CW / 2, FEET_Y); this.char.draw(x, pose); this.tex.needsUpdate = true; this.state = { view: 'lie' }; return; }
+      // плавный поворот (2026-12-05): смена вида — наплыв со старого кадра за .25 с и лёгкое сжатие по ширине, как разворот карточки
+    const x = this.ctx;
+    if (this.viewT === t && this.lastDrawT !== undefined) { if (!this.prevC) { this.prevC = document.createElement('canvas'); this.prevC.width = CW; this.prevC.height = CH; } const pc = this.prevC.getContext('2d'); pc.clearRect(0, 0, CW, CH); pc.drawImage(x.canvas, 0, 0); this.hasPrev = true; }
+    const kv = clamp((t - (this.viewT ?? -9)) / .25), squash = 1 - .1 * Math.sin(kv * Math.PI);
+    x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, CW, CH);
+    if (this.hasPrev && kv < 1) { x.globalAlpha = 1 - ease(kv); x.drawImage(this.prevC, 0, 0); x.globalAlpha = ease(kv); }
+    x.translate(CW / 2, FEET_Y); x.scale(squash, 1); this.char.draw(x, pose); x.globalAlpha = 1; this.tex.needsUpdate = true; this.lastDrawT = t; this.state = { view: 'lie' }; return; }
     const floorSit = p.floor && S.stances.floorR;                                    // сиденье ниже .35 м — поза «на полу» (ноги не уходят под пол)
     const y0 = s.sit ? (floorSit ? (s.seatY ?? .5) + S.pins.seat[1] * u : Math.max(0, (s.seatY ?? .5) + S.pins.seat[1] * u)) : 0;   // сидя: точка сиденья рига на высоте ящика; ступни не ниже пола
     const fr = s.sit && s.front ? s.front / (Math.hypot(cam.position.x - p.x, cam.position.z - p.z) || 1) : 0;   // у переднего края ящика: ноги перед ящиком, а не внутри
@@ -97,6 +103,9 @@ export class PovActor {
     let face;
     if (p.moving) face = new THREE.Vector3(p.dx, 0, p.dz);
     else { const L = s.look ?? 'camera'; face = L === 'camera' ? toCam.clone() : new THREE.Vector3(L[0] - p.x, 0, L[1] - p.z).normalize(); }
+    // говорящий поворачивается к собеседнику (замечание Рауана 2026-12-05: «говорят спиной»): во время своей реплики лицо — к камере на 75 %, если отрезок не запрещает (talk: false)
+    { let tk = 0; if (!p.moving && s.talk !== false) for (const w of this.words) if (t > w.start - .5 && t < w.end + .8) tk = Math.max(tk, ease((t - w.start + .5) / .4) * (1 - ease((t - w.end - .3) / .5))); this.talkK = tk;   // детерминированно от времени, без памяти кадров
+      if (this.talkK > .01) face = face.clone().lerp(toCam, .75 * this.talkK).normalize(); }
     this.faceDir = face.clone(); this.lastPos = p;
     let { view, facing } = viewFor(face, toCam, right);
     // гистерезис стороны (приёмка 2026-12-04: сидящий «дёргается то влево, то вправо»): сторону меняем, только если герой ясно повернулся (> 15° от камеры) и не раньше чем через 1.2 с
@@ -140,7 +149,13 @@ export class PovActor {
           const arms = [...base]; arms[i] = { ...A, to: clampHand(from, [rest[0] + (tgt[0] - rest[0]) * g, rest[1] + (tgt[1] - rest[1]) * g], S.rig.armL), layer: 'front' }; pose.arms = arms; } } }
     pose.blink = blinkAt(t + this.seed * .7, this.seed) ? 1 : 0;
     // рисуем риг на холст
-    const x = this.ctx; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, CW, CH); x.translate(CW / 2, FEET_Y); this.char.draw(x, pose); this.tex.needsUpdate = true;
+    // плавный поворот (2026-12-05): смена вида — наплыв со старого кадра за .25 с и лёгкое сжатие по ширине, как разворот карточки
+    const x = this.ctx;
+    if (this.viewT === t && this.lastDrawT !== undefined) { if (!this.prevC) { this.prevC = document.createElement('canvas'); this.prevC.width = CW; this.prevC.height = CH; } const pc = this.prevC.getContext('2d'); pc.clearRect(0, 0, CW, CH); pc.drawImage(x.canvas, 0, 0); this.hasPrev = true; }
+    const kv = clamp((t - (this.viewT ?? -9)) / .25), squash = 1 - .1 * Math.sin(kv * Math.PI);
+    x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, CW, CH);
+    if (this.hasPrev && kv < 1) { x.globalAlpha = 1 - ease(kv); x.drawImage(this.prevC, 0, 0); x.globalAlpha = ease(kv); }
+    x.translate(CW / 2, FEET_Y); x.scale(squash, 1); this.char.draw(x, pose); x.globalAlpha = 1; this.tex.needsUpdate = true; this.lastDrawT = t;
     this.state = { view, facing, speaking, moving: p.moving };
     this._lampUpdate(cam);
   }
