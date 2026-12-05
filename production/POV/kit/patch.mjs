@@ -6,6 +6,7 @@
 //   node kit/patch.mjs <film.html> <dir> --auto                 найти изменившиеся куски самому (6 кадров на кусок сверяются с отпечатками) и перерисовать
 //   node kit/patch.mjs <film.html> <dir> --all                  перерисовать всё кусками (вместо engine/tools/render.mjs)
 //   ... --sound out/sound.wav --out out/final.mp4               после этого склеить куски и подложить звук (секунды, а не минуты)
+//   node kit/patch.mjs <film.html> <dir> --grow                 ролик дописан в конец (новая часть): рисуются только новые куски
 //   ... --dry                                                   только показать, какие куски изменились
 //   --chunk 10 — длина куска в секундах (задаётся при первом запуске, хранится в <dir>/chunks.json)
 // Перед рендером всегда идёт qa (window.QA) — с ошибками куски не рисуются. Длина ролика изменилась (другой timeline) — нужен --all.
@@ -30,7 +31,8 @@ await page.evaluate(() => window.READY);
 const info = await page.evaluate(() => ({ FRAMES: window.FRAMES, FPS: window.FPS }));
 if (!info.FRAMES) { console.error('страница не дала FRAMES/FPS', errs); await b.close(); process.exit(1); }
 const per = Math.round(man.chunk * info.FPS), n = Math.ceil(info.FRAMES / per);
-if (man.frames && man.frames !== info.FRAMES && !opt('--all')) { console.error(`длина ролика изменилась (${man.frames} → ${info.FRAMES} кадров): куски сдвинулись, нужен --all`); await b.close(); process.exit(1); }
+const grow = opt('--grow') && man.frames && info.FRAMES > man.frames;   // ролик дописан в конец (следующая часть): старые куски целы, рисуем последний неполный и новые
+if (man.frames && man.frames !== info.FRAMES && !opt('--all') && !grow) { console.error(`длина ролика изменилась (${man.frames} → ${info.FRAMES} кадров): куски сдвинулись, нужен --all`); await b.close(); process.exit(1); }
 
 // отпечаток кадра: картинка 48×27, цвета огрублены — мелкий шум видеокарты не считается изменением
 const finger = f => page.evaluate(f => { window.draw(f); const s = document.querySelector('canvas'), c = document.createElement('canvas'); c.width = 48; c.height = 27; const x = c.getContext('2d', { willReadFrequently: true });
@@ -47,6 +49,7 @@ if (opt('--import')) {
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', (a / info.FPS).toFixed(4), '-i', String(opt('--import')), '-frames:v', String(len), '-an', '-c:v', 'libx264', '-crf', '19', '-pix_fmt', 'yuv420p', name(i)], { stdio: 'inherit' }); }
   for (let i = 0; i < n; i++) { man.hashes[i] = await prints(i); if (i % 10 === 0) console.log(`отпечатки ${i}/${n}`); }
 } else if (opt('--all')) { todo = [...Array(n).keys()]; man.hashes = {}; }
+else if (grow) { const from = Math.floor(man.frames / per); todo = [...Array(n - from).keys()].map(k => k + from).concat(String(opt('--only') || '') ? [] : []); console.log(`часть дописана: старые куски 0–${from - 1} не трогаю`); }
 else {
   if (opt('--only')) for (const r of String(opt('--only')).split(',')) { const [a, z] = r.split('-'), t0 = sec(a), t1 = z === undefined ? t0 : sec(z); for (let i = Math.floor(t0 * info.FPS / per); i <= Math.min(n - 1, Math.floor(t1 * info.FPS / per)); i++) if (!todo.includes(i)) todo.push(i); }
   if (opt('--auto')) for (let i = 0; i < n; i++) { if (todo.includes(i)) continue; if (!existsSync(name(i)) || differs(man.hashes[i], await prints(i))) todo.push(i); }

@@ -37,13 +37,37 @@ for st in np.arange(s0 + 2.2, s1 - 8, 13.2):
     for m, d in THEME: note('nylon', t, m, d * .55 * .95, 62, hum=.018); t += d * .55
 # ---- после обвала: виолончель и контрабас (ми минор, низ), с «Cal. Cal!» и до конца; одна нота фортепиано — надежда
 a0 = E['ring'] + 2.5
-note('contrabass', a0, 28, DUR - a0, 60, 0); note('cello', a0 + 3, 40, DUR - a0 - 3, 48, 0)
+Z = E['flicker'] + 2   # низ доигрывает до мигания лампы; темнота — без музыки
+note('contrabass', a0, 28, Z - a0, 60, 0); note('cello', a0 + 3, 40, E['go'] + 8 - a0 - 3, 48, 0)
+swell('contrabass', E['flicker'] - 1, Z, 80, 0)
 note('cello', E['look_up'], 47, E['choice1'] - E['look_up'], 40, 0)                         # квинта добавляется, когда «воздух встал»
 note('cello', E['give'], 43, E['choice1'] - E['give'], 42, 0)                                # малая секста на «One to wear» — тяжесть
 swell('contrabass', a0, a0 + 6, 0, 80); swell('cello', a0 + 3, a0 + 9, 0, 70)
 for t in (E['see_dev'] + 5, E['give'] + 1.2): note('piano', t, 88, 3.5, 30)
 # ---- выбор: литавры как сердце, тише к концу
 for k, t in enumerate(np.arange(E['choice1'], E['choice1_end'] + 6, .82)): note('timpani', t, 40, .3, min(46, 22 + k * 6), 0); note('timpani', t + .22, 40, .3, min(30, 14 + k * 4), 0)   # вступают с тишины, без испуга
+# ===== ЧАСТЬ 2 =====
+# уход: тема Хэнка на гитаре — один раз, медленнее, на «Four means bring beer» → последний взгляд
+t = E['last_look'] - .6
+for m, d in THEME: note('nylon', t, m, d * .8 * .95, 54, hum=.02); t += d * .8
+swell('cello', E['go'] + 4, E['go'] + 8, 70, 0)
+# трос: тихий пульс альтов на одной ноте (ми) — шаг; после второго завала — пауза, потом снова и глохнет к миганию
+swell('strings', E['go'] + 1.4, E['go'] + 2, 0, 80, 4); swell('strings', E['see_mark'], E['see_mark'] + .4, 0, 80, 4)
+for t0, t1 in [(E['go'] + 2, E['fall2'] - .3), (E['later1'] + 1.6, E['flicker'] + 1.5)]:
+    for t in np.arange(t0, t1, 1.1): note('strings', t, 52, .5, 30 + int(8 * np.sin((t - t0) / 3)), 0)
+# темнота — ничего. Химсвет: челеста хука (то же, что в 0:01) — зритель узнаёт кадр
+for t in (E['chem2_snap'] + .4, E['chem2_snap'] + 3.2): note('celesta', t, 93, 2.2, 34)   # те же ноты, что в хуке
+# выбор 2 — литавры как в выборе 1
+for k, t in enumerate(np.arange(E['choice2'], E['choice2'] + 6, .82)): note('timpani', t, 40, .3, min(44, 20 + k * 6), 0); note('timpani', t + .22, 40, .3, min(28, 12 + k * 4), 0)
+# «You follow the rope» в памяти: тема на гитаре, тихо
+t = E['memory'] + .4
+for m, d in THEME[:3]: note('nylon', t, m, d * .7 * .95, 44, hum=.02); t += d * .7
+# метка 1991: тема струнными целиком + фортепиано; свет камеры — ре мажор, растёт к концу части
+t = E['see_mark'] + .5
+for m, d in THEME: note('strings', t, m + 12, d * .9 * .98, 50); t += d * .9
+note('piano', E['mark_read'] + .2, 86, 3.5, 34); note('piano', E['chamber_light'] + .3, 90, 3.5, 30)
+for m in (50, 57, 62, 66): note('strings', E['chamber_light'], m, E['part2_end'] + 1 - E['chamber_light'], 44)
+swell('strings', E['chamber_light'], E['part2_end'], 20, 84)
 # ---- рендер
 mid = mido.MidiFile(ticks_per_beat=960); tr = mido.MidiTrack(); mid.tracks.append(tr); tr.append(mido.MetaMessage('set_tempo', tempo=500000))
 for i, c in chans.items():

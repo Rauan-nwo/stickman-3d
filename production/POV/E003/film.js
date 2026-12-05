@@ -18,7 +18,10 @@ const S = buildMine(scene, F.renderer), Pp = S.points;
 const sp = (t, a, b) => ease((t - a) / Math.max(1e-3, b - a));
 const R = (t, a, b) => t >= a && t < b;
 const lerpKeys = (t, pts) => { let i = 0; while (i < pts.length - 2 && pts[i + 1][0] <= t) i++; const [t0, v0] = pts[i], [t1, v1] = pts[i + 1] || pts[i]; return v0 + (v1 - v0) * ease((t - t0) / Math.max(1e-3, t1 - t0)); };
-const zone = t => (t < E.title ? 'hook' : t < E.fall ? 'shift' : 'after');
+const zone = t => (t < E.title ? 'hook' : t < E.fall ? 'shift' : t < E.go ? 'after' : t < E.lamp_dies ? 'rope' : t < E.chem2_snap ? 'dark' : 'green');
+// ---------- часть 2: маршрут по выработкам (D2: P1 → развилка P2 под 45°, D3: вниз к камере 7) ----------
+const s2 = (s, off = -.7) => [.707 * s + .707 * off, -34 - .707 * s + .707 * off];   // точка выработки D2 на расстоянии s, off < 0 — к тросу (влево)
+const HOOK_XZ = [7.8, -43.2];
 
 // химсвет в руке (хук)
 const chem = new THREE.PointLight(0x3dff6a, 0, 6, 1.6); scene.add(chem);
@@ -49,7 +52,10 @@ HK.track([
   { t0: E.phone, t1: le(18) + .3, stand: [-1.6, 6.4], look: PHONE, close: true },
   { t0: le(18) + .3, t1: E.count - .6, stand: [-1.6, 6.4], look: [-.4, 4.4], close: true },
   { t0: E.count - .6, t1: E.count + 1.0, walk: [[-1.6, 6.4], [-.75, 3.9]], close: true },
-  { t0: E.count + 1.0, t1: DUR, stand: [-.75, 3.9], look: 'camera', close: true },
+  { t0: E.count + 1.0, t1: E.last_look, stand: [-.75, 3.9], look: 'camera', close: true },
+  { t0: E.last_look, t1: E.last_look + 1.4, walk: [[-.75, 3.9], [-1.6, 4.5]], close: true },   // отступает: даёт пройти
+  { t0: E.last_look + 1.4, t1: E.fall2, stand: [-1.6, 4.5], look: [-1.2, -10], talk: false },   // смотрит вам вслед   // смотрит вам вслед
+  HID(E.fall2, DUR),
 ]);
 DV.track([
   HID(0, E.cage),
@@ -60,7 +66,8 @@ DV.track([
   { t0: E.chalk, t1: le(8) + .4, stand: [1.45, 3.4], look: CHALK },
   { t0: le(8) + .4, t1: E.fall, stand: [1.45, 3.4], look: [-.6, 4.6] },
   HID(E.fall, E.ring),
-  { t0: E.ring, t1: DUR, sit: [.75, 3.0], seatY: .05, look: SLAB, cut: true },
+  { t0: E.ring, t1: E.fall2, sit: [.75, 3.0], seatY: .05, look: SLAB, cut: true },
+  HID(E.fall2, DUR),
 ]);
 
 // ---------- игра героев: эмоции и действия (ресёрч поз raw/research/2026-12-05-rig-poses-catalog.md) ----------
@@ -80,6 +87,10 @@ HK.emote([
   [E.give, { eyes: 'lid', mouth: 'flat', brows: [.5, -.4], tilt: .08, breath: .4, hunch: .3 }],      // отдаёт воздух: нежность и тяжесть
   [ls(22), { eyes: 'lid', mouth: 'smile', brows: [.4, -.3], tilt: .06 }],                  // «So walk fast» — подбадривает
   [E.choice1, { eyes: 'flat', mouth: 'flat', brows: [.4, -.3], breath: .5 }],
+  [E.mask, { eyes: 'lid', mouth: 'flat', brows: [.5, -.3], tilt: .05, crouch: .1 }],        // надевает вам маску — сосредоточен, по-отцовски
+  [ls(28), { eyes: 'lid', mouth: 'smile', brows: [.4, -.2], tilt: .06 }],
+  [ls(30), { eyes: 'lid', mouth: 'smile', brows: [.3, 0], tilt: -.05, shrug: .4 }],         // «Four means bring beer» — улыбка сквозь страх
+  [E.last_look, { eyes: 'lid', mouth: 'flat', brows: [.6, -.4], breath: .5 }],
 ]);
 DV.emote([
   [0, { eyes: 'wide', mouth: 'smile', brows: [.3, .1] }],
@@ -91,6 +102,8 @@ DV.emote([
   [ls(15), { eyes: 'lid', mouth: 'smile', brows: [.6, -.5], sweat: 1, flush: .4, breath: .9 }],             // «I'm fine» — слабая улыбка через боль, без оскала
   [le(15) + .3, { eyes: 'lid', mouth: 'frown', brows: [.6, -.6], sweat: 1, flush: .4, breath: .9, lean: .12 }],
   [E.give, { eyes: 'wideS', mouth: 'flat', brows: [.7, -.4], sweat: 1, breath: .8 }],                       // смотрит, как отдают воздух
+  [ls(29), { eyes: 'lid', mouth: 'smile', brows: [.5, -.3], sweat: 1, breath: .8 }],                          // «And four?» — держится
+  [E.last_look, { eyes: 'lid', mouth: 'flat', brows: [.7, -.5], sweat: 1, breath: .8 }],
 ]);
 // действия руками: координаты фигуры (плечи ±92, −587; y вниз). Каждое действие — с подготовкой и удержанием .3–.8 с
 const scribble = (a, b) => { const k = []; for (let x = a; x < b; x += .35) k.push([x, x + .35, { R: [175 + 18 * Math.sin(x * 9), -650 + 14 * Math.cos(x * 7)] }]); return k; };
@@ -105,11 +118,15 @@ HK.arms([
   [E.phone - .2, le(18) + .2, { R: [80, -700] }],                            // трубка у уха
   [ls(20), le(20), { L: [-120, -480] }],                                     // считает на пальцах
   [E.give - .3, E.choice1, { L: [-60, -470], R: [60, -470] }],               // вкладывает самоспасатели вам в ладони
+  [E.mask - .2, E.mask_on + .3, { L: [-50, -600], R: [50, -600] }],          // надевает вам мундштук и зажим
+  [E.chalk_give - .2, E.pocket, { R: [70, -480] }],                          // мел в вашу ладонь
+  [ls(28) + .3, le(28), { R: [150, -560] }],                                 // «три стука» — кулак, стучит по воздуху
+  [E.last_look + .4, E.fall2, { R: [140, -640] }],                           // поднял руку: иди
 ]);
 DV.arms([
   [ls(2), le(2), { L: [-130, -500] }],
   [E.chalk - .3, E.chalk + .4, { R: [175, -650] }], ...scribble(E.chalk + .4, le(8) - .1),   // рисует мелом смайлик
-  [E.ring + .3, DUR, { L: [-40, -330], R: [60, -340] }],                    // держится за ногу под плитой
+  [E.ring + .3, E.fall2, { L: [-40, -330], R: [60, -340] }],                    // держится за ногу под плитой
 ]);
 // ---------- камера (глаза Кэла) ----------
 const K = [], k = (t, p, l, mode) => K.push([t, p, l, mode]);
@@ -145,25 +162,74 @@ k(E.look_up + .3, KNEEL, [-.4, 2.9, 3.2]); k(le(19) - .4, KNEEL, [-.5, 2.8, 3.2]
 const STAND = [-.2, EYE, 5.3];
 k(E.count + .4, STAND, [-.75, 1.35, 3.9]); k(le(20), STAND, [-.75, 1.35, 3.9]); k(E.give + .4, STAND, [-.5, .8, 4.6]); k(ls(22) + .4, STAND, [-.75, 1.35, 3.9]); k(le(23), STAND, [-.75, 1.35, 3.9]);
 // выбор 1: взгляд Дев ↔ темнота тоннеля к камере 7
-k(E.choice1 + .6, STAND, [.75, .8, 3.0]); k(E.choice1 + 2.2, STAND, [-.4, 1.3, -8]); k(E.choice1 + 3.8, STAND, [.75, .8, 3.0]); k(E.choice1_end - .2, STAND, [-.75, 1.35, 3.9]); k(DUR, STAND, [-.75, 1.35, 3.9]);
+k(E.choice1 + .6, STAND, [.75, .8, 3.0]); k(E.choice1 + 2.2, STAND, [-.4, 1.3, -8]); k(E.choice1 + 3.8, STAND, [.75, .8, 3.0]); k(E.choice1_end - .2, STAND, [-.75, 1.35, 3.9]); k(E.part1_end, STAND, [-.75, 1.35, 3.9]);
+// ===== ЧАСТЬ 2 =====
+// 4 · уход: Хэнк надевает маску (взгляд на него), мел в ладонь (вниз), Дев, последний взгляд, поворот в темноту
+k(E.mask, STAND, [-.75, 1.45, 3.9]); k(le(26), STAND, [-.75, 1.45, 3.9]); k(E.chalk_give + .4, STAND, [-.4, .7, 4.5]); k(E.pocket + .5, STAND, [-.75, 1.4, 3.9]);
+k(ls(29), STAND, [.75, .8, 3.0]); k(ls(30) + .2, STAND, [-.75, 1.4, 3.9]); k(E.last_look + 1.6, STAND, [.1, 1.0, 3.4]);
+k(E.go, STAND, [-.6, 1.4, 0]); along(E.go + .3, E.look_back - .2, [[-.2, 5.3], [-.1, 3.0], [-.9, 1.0], [-1.15, -2], [-1.2, -8]], { drop: .25 });
+// 5 · трос: оглянуться на две лампы, вперёд, удар сзади — второй обвал
+k(E.look_back + .9, [-1.2, EYE, -8], [-.5, 1.3, 3.5]); k(E.rope2 - .4, [-1.2, EYE, -8], [-.5, 1.3, 3.5]); k(E.rope2 + .3, [-1.2, EYE, -8], [-1.2, 1.4, -14]);
+along(E.rope2 + .4, E.fall2, [[-1.2, -8], [-1.2, -16]], { drop: .25 });
+k(E.fall2 + .15, [-1.25, EYE - .15, -16.1], [-1.2, 1.2, -20]); k(E.fall2 + 1.4, [-1.3, 1.35, -16.2], [-.6, 1.0, -11]); k(E.later1 - .001, [-1.3, 1.35, -16.2], [-.6, 1.2, -11]);
+along(E.later1, E.water_in, [[-1.0, -31], [-.8, -33.3], s2(1), s2(2)], { drop: .2 });
+along(E.water_in, E.flicker, [s2(2), s2(3.5)], { drop: .45 });                                     // в воде — смотрит под ноги
+along(E.flicker, E.lamp_dies, [s2(3.5), s2(5)], { drop: .2 });
+// 6 · темнота: стоит, крутит головой, идёт не туда, конус говорит «обратно», назад, вагонетка на ощупь, обход
+const DK = [...s2(5)]; k(E.dark_still + 1.5, [DK[0], EYE, DK[1]], [s2(9)[0] - 1, 1.6, s2(9)[1] + 1]); k(E.dark_still + 4, [DK[0], EYE, DK[1]], [s2(9)[0] + 1, 1.4, s2(9)[1] - 1]); k(E.turn_wrong, [DK[0], EYE, DK[1]], [s2(9)[0], 1.5, s2(9)[1]]);
+k(E.turn_wrong + 1.6, [DK[0], EYE, DK[1]], [s2(0)[0], 1.4, s2(0)[1]]); along(E.turn_wrong + 1.7, E.feel_wrong, [s2(5), s2(2.6)], { drop: .3, ahead: 1.5 });
+const FW = s2(2.6); k(E.feel_wrong + 1, [FW[0], EYE, FW[1]], [s2(2, -1.9)[0], 1.3, s2(2, -1.9)[1]]); k(E.turn_back - .2, [FW[0], EYE, FW[1]], [s2(2, -1.9)[0], 1.3, s2(2, -1.9)[1]]);
+k(E.turn_back + 1.4, [FW[0], EYE, FW[1]], [s2(8)[0], 1.5, s2(8)[1]]); along(E.turn_back + 1.5, E.dark_walk + 4.5, [s2(2.6), s2(5), s2(7.6)], { drop: .2, ahead: 1.5 });
+const CT = s2(7.6); k(E.cart + .6, [CT[0], 1.35, CT[1]], [s2(9, 0)[0], .8, s2(9, 0)[1]]); k(E.cart_past - .2, [CT[0], 1.35, CT[1]], [s2(9, 0)[0], .9, s2(9, 0)[1]]);
+along(E.cart_past, E.dark_walk2, [s2(7.6), s2(8.4, 1.4), s2(10, 1.3), s2(11, -.7)], { drop: .25, ahead: 1.4 });
+along(E.dark_walk2, E.chem2, [s2(11, -.7), HOOK_XZ], { drop: .2 });
+// химсвет: кадр хука повторяется
+k(E.chem2_snap, HOOKP, [12.8, .9, -49.4]); k(E.hook2 + 1.6, HOOKP, [12.8, 1.0, -49.4]); k(E.hook2 + 3.2, HOOKP, [6.4, 1.6, -41.6]); k(E.fork, HOOKP, [12.8, 1.2, -49.4]);
+// развилка: табличка OLD WORKINGS слева, трос уходит вправо в D3
+along(E.fork, E.choice2, [HOOK_XZ, [11.2, -46.0], [12.6, -47.0]], { drop: .1 });
+const FK = [12.6, EYE, -47.0]; k(E.choice2 + .6, FK, [11.0, 1.9, -50.7]); k(E.choice2 + 2.4, FK, [11.0, 1.9, -50.7]); k(E.choice2 + 3.6, FK, [12.4, 1.3, -56]); k(E.choice2 + 5.2, FK, [11.0, 1.9, -50.7]); k(E.memory + .4, FK, [12.1, 1.3, -50]); k(E.take_rope, FK, [12.4, 1.3, -56]);
+along(E.take_rope + .1, E.later2 + .2, [[12.6, -47.0], [12.8, -50], [12.8, -57]], { drop: .2 });
+k(E.later2 + .599, [12.8, EYE, -57], [12.8, 1.4, -64]);
+along(E.later2 + .6, E.diamond, [[12.8, -93.2], [12.8, -94.4]], { drop: .25, ahead: 2 });
+const CA = [12.8, EYE, -94.4]; k(E.diamond + 1.0, CA, [12.1, 1.25, -96]); k(E.cache, CA, [12.1, 1.25, -96]); k(E.cache + 1.2, [12.8, 1.2, -95.6], [12.1, .8, -96.9]);
+const SW = [12.8, 1.2, -95.6]; k(E.swap, SW, [12.6, .7, -96.4]); k(E.swap_end, SW, [12.6, .9, -96.4]);
+k(E.see_mark + .8, [12.8, EYE, -95.4], [11.9, 1.75, -94.6]); k(E.mark_read, [12.8, EYE, -95.4], [11.9, 1.75, -94.6]); k(le(31) + .2, [12.8, EYE, -95.4], [11.9, 1.7, -94.6]);
+k(E.chamber_light + 1.6, [12.8, EYE, -95.4], [13.6, 1.4, -128]); k(DUR, [12.8, EYE, -95.4], [13.6, 1.4, -128]);
 F.camKeys(K.sort((a, b) => a[0] - b[0]));
 for (let i = 1; i < K.length; i++) if (K[i][0] - K[i - 1][0] < .02 && Math.hypot(K[i][1][0] - K[i - 1][1][0], K[i][1][2] - K[i - 1][1][2]) > .5) CUTS.push(K[i][0]);
+CUTS.push(E.later1, E.later2 + .6);   // переходы «позже» — под чёрным
 CUTS.sort((a, b) => a - b); F.camCuts(CUTS);
-const lookOK = t => R(t, E.water - .3, E.water + 1.8) || R(t, E.crack, E.ring + 3) || R(t, ls(16) - .3, ls(16) + 1.6) || R(t, E.give, E.give + 1.6) || R(t, E.see_dev - .2, E.see_dev + 2) || R(t, E.choice1, E.choice1_end);
-F.downOK(lookOK); F.upOK(t => R(t, E.pipe, ls(7) + 2) || R(t, E.look_up, le(19)) || R(t, E.ring, le(14) + .5));
+const lookOK = t => R(t, E.chalk_give, E.pocket + .4) || R(t, E.water_in, E.flicker) || R(t, E.feel_wrong, E.turn_back) || R(t, E.cart, E.cart_past + 2) || R(t, E.diamond, E.see_mark) || R(t, E.fall2, E.later1) || R(t, E.water - .3, E.water + 1.8) || R(t, E.crack, E.ring + 3) || R(t, ls(16) - .3, ls(16) + 1.6) || R(t, E.give, E.give + 1.6) || R(t, E.see_dev - .2, E.see_dev + 2) || R(t, E.choice1, E.choice1_end);
+F.downOK(lookOK); F.upOK(t => R(t, E.see_mark, le(31) + .5) || R(t, E.choice2, E.choice2_end + 6) || R(t, E.pipe, ls(7) + 2) || R(t, E.look_up, le(19)) || R(t, E.ring, le(14) + .5));
 
+// второй завал позади (часть 2): груда камней поперёк выработки
+const fall2G = new THREE.Group(); { const m = new THREE.MeshStandardMaterial({ color: '#5a5148', roughness: 1 }); let sd = 7; const rr = () => (sd = (sd * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < 90; i++) { const r = .15 + rr() * .45, g = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 0), m); const h = rr(); g.position.set((rr() - .5) * 4.2, r * .6 + (1 - Math.abs(rr() - .5) * 2) * 2.4 * h, -11.5 + (rr() - .5) * 2.2); g.rotation.set(rr() * 3, rr() * 3, 0); g.castShadow = true; fall2G.add(g); } }
+fall2G.visible = false; scene.add(fall2G);
+// свет камеры 7 вдали: белое пятно в проёме (сквозь туман)
+const doorGlow = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,250,1)'); gr.addColorStop(.25, 'rgba(230,240,255,.55)'); gr.addColorStop(1, 'rgba(200,220,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), fog: false, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); sp.position.set(13.6, 1.3, -124); sp.scale.set(1.2, 2.3, 1); sp.visible = false; scene.add(sp); return sp; })();
 // ---------- декорация и свет по времени ----------
 function setAt(t) {
   const z = zone(t);
   S.setFall(t >= E.fall); Pp.gate.position.y = 2.7 * sp(t, E.cage_open - .6, E.cage_open + 1.0);   // решётка уезжает вверх со звуком, клеть остаётся
   S.setWork(z === 'shift' ? 1 - .25 * sp(t, E.dust, E.crack) * (.5 + .5 * Math.sin(t * 23)) : 0);
   S.setChem(0); chem.intensity = z === 'hook' ? .5 * sp(t, E.chem_snap, E.chem_snap + .25) : 0; const c = F.camAt(t); chem.position.set(c.x + .1, c.y - .3, c.z - .2);
+  fall2G.visible = t >= E.fall2 + .3;
   if (z === 'hook') { S.setFog('#06110a', .08); S.setDust(.25, [c.x, 0, c.z]); }
   else if (z === 'shift') { S.setFog('#0d0906', .035); S.setDust(t > E.dust ? .4 + .6 * sp(t, E.dust, E.crack) : .15, [-.4, 0, 4.4]); }
-  else { const d = lerpKeys(t, [[E.fall, 1], [E.ring + 2, 1], [E.part1_end, .55]]); S.setFog('#2a241e', lerpKeys(t, [[E.fall, .32], [E.ring, .2], [E.crawl + 4, .1], [E.part1_end, .07]])); S.setDust(d, [0, 0, 4]); }
-  F.torch(z === 'hook' ? 0 : z === 'shift' ? 2.5 : (t < E.ring ? 0 : 3.2 * sp(t, E.ring, E.ring + 1.2)));
+  else if (z === 'after') { const d = lerpKeys(t, [[E.fall, 1], [E.ring + 2, 1], [E.part1_end, .55]]); S.setFog('#2a241e', lerpKeys(t, [[E.fall, .32], [E.ring, .2], [E.crawl + 4, .1], [E.part1_end, .07]])); S.setDust(d, [0, 0, 4]); }
+  else if (z === 'rope') { S.setFog(t > E.fall2 && t < E.later1 ? '#3a3128' : '#14110e', t > E.fall2 && t < E.later1 ? .12 : .06); S.setDust(t > E.fall2 && t < E.later1 ? 1 : .2, t > E.fall2 && t < E.later1 ? [-.5, 0, -12.5] : [c.x, 0, c.z]); }
+  else if (z === 'dark') { S.setFog('#000000', .2); S.setDust(0, [c.x, 0, c.z]); }
+  else { S.setFog('#03100a', t > E.chamber_light ? .03 : .07); S.setDust(.2, [c.x, 0, c.z]); }
+  if (z === 'green') { chem.intensity = 1.1 * sp(t, E.chem2_snap, E.chem2_snap + .3) * (1 - .7 * sp(t, le(31), le(31) + 1)); chem.distance = 9; }
+  S.setChamber(t >= E.chamber_light ? sp(t, E.chamber_light, E.chamber_light + 2) : 0);
+  doorGlow.visible = t >= E.chamber_light; doorGlow.material.opacity = sp(t, E.chamber_light, E.chamber_light + 2);
+  // своя лампа: тёплый свет; в части 2 мигает и гаснет — дальше только руки и звук
+  const flick = R(t, E.flicker, E.lamp_dies) ? (Math.sin(t * 37) > .3 - (t - E.flicker) * .25 ? 1 : .08) * (1 - .4 * sp(t, E.flicker, E.lamp_dies)) : 1;
+  F.torch(z === 'hook' || z === 'dark' || z === 'green' ? 0 : z === 'shift' ? 2.5 : (t < E.ring ? 0 : 3.2 * sp(t, E.ring, E.ring + 1.2) * flick));
   for (const A of ALL) A.glow(z === 'shift' ? .12 : .02);
-  { const c2 = F.camAt(t); for (const A of ALL) { const q = A.pos(t); const d = q.hidden ? 9 : Math.hypot(q.x - c2.x, q.z - c2.z); A.lampK(z === 'hook' ? 0 : Math.max(.25, Math.min(1, (d - 1.0) / 2.2))); } }   // лампа в упор не выжигает руки и лицо
+  { const c2 = F.camAt(t); for (const A of ALL) { const q = A.pos(t); const d = q.hidden ? 9 : Math.hypot(q.x - c2.x, q.z - c2.z); A.lampK(z === 'hook' || z === 'dark' || z === 'green' ? 0 : Math.max(.25, Math.min(1, (d - 1.0) / 2.2))); } }   // лампа в упор не выжигает руки и лицо
 }
 // ---------- реквизит в руках ----------
 const chemStick = new THREE.Mesh(new THREE.CylinderGeometry(.009, .009, .15, 12), new THREE.MeshBasicMaterial({ color: '#8dff9e' }));
@@ -172,7 +238,7 @@ const scsr = () => { const g = new THREE.Group(); g.scale.setScalar(.55); const 
 const PROPS = { chem: chemStick, s1: scsr(), s2: scsr() }; let propsOn = false;
 function propsAt(t) { const L = F.handGroup('L'), Rg = F.handGroup('R'); if (!L || !Rg) return;
   if (!propsOn) { propsOn = true; chemStick.rotation.z = Math.PI / 2; chemStick.position.set(0, .07, .035); Rg.add(chemStick); PROPS.s1.position.set(0, .07, .06); PROPS.s1.rotation.x = .3; L.add(PROPS.s1); PROPS.s2.position.set(0, .07, .06); PROPS.s2.rotation.x = .3; Rg.add(PROPS.s2); }
-  chemStick.visible = zone(t) === 'hook' && t > E.chem_snap - .1; PROPS.s1.visible = PROPS.s2.visible = R(t, E.give, E.choice1); }
+  chemStick.visible = (zone(t) === 'hook' && t > E.chem_snap - .1) || (t > E.chem2_snap - .1 && t < le(31) + .5 && !R(t, E.swap, E.swap_end)); PROPS.s1.visible = R(t, E.give, E.choice1) || R(t, E.swap + .6, E.swap_end - .4); PROPS.s2.visible = R(t, E.give, E.choice1); }
 // ---------- руки ----------
 function handsAt(t) {
   const h = {};
@@ -180,6 +246,16 @@ function handsAt(t) {
   else if (R(t, E.crawl, E.see_dev)) { h.L = { pose: 'open', at: [.3, 1.0] }; h.R = { pose: 'open', at: [.7, 1.0] }; }
   else if (R(t, ls(16) - .2, ls(17) + .5)) h.R = { pose: 'open', at: [.62 - .05 * sp(t, ls(17), ls(17) + .5), .9 + .08 * sp(t, ls(17), ls(17) + .5)] };
   else if (R(t, E.give, E.choice1)) { h.L = { pose: 'cup', at: [.36, 1.0] }; h.R = { pose: 'cup', at: [.64, 1.0] }; }
+  // часть 2
+  else if (R(t, E.mask + .2, E.mask_on + .4)) { h.L = { pose: 'grip', at: [.4, .97] }; h.R = { pose: 'grip', at: [.6, .98] }; }                      // мундштук в рот, зажим на нос
+  else if (R(t, E.chalk_give, E.pocket + .6)) h.R = { pose: t < E.pocket ? 'cup' : 'grip', at: [.6 + .25 * sp(t, E.pocket, E.pocket + .6), .92 + .12 * sp(t, E.pocket, E.pocket + .6)] };   // мел в ладонь → в карман
+  else if (R(t, E.go + .4, E.fall2) || R(t, E.fall2 + 1.4, E.lamp_dies + 1) || R(t, E.turn_back + 1.5, E.cart) || R(t, E.take_rope, E.later2) || R(t, E.later2 + 1, E.diamond + 2.5)) h.L = { pose: R(t, E.diamond, E.diamond + 2.5) ? 'open' : 'grip', at: [.14, .74 + .01 * Math.sin(t * 6)], rot: -.6, tremble: zone(t) === 'dark' ? .6 : .2 };   // рука на тросе
+  else if (R(t, E.feel_wrong, E.turn_back)) h.R = { pose: 'open', at: [.8, .72], rot: .5, tremble: .7 };                                           // пальцы читают конус: широкий конец смотрит назад
+  else if (R(t, E.cart, E.cart_past)) { h.L = { pose: 'open', at: [.38, .8 - .05 * sp(t, E.cart, E.cart + .8)], tremble: .8 }; h.R = { pose: 'open', at: [.62, .8], tremble: .8 }; }   // наткнулся на холодное железо
+  else if (R(t, E.cart_past, E.dark_walk2)) h.R = { pose: 'grip', at: [.62, .86], tremble: .5 };
+  if (R(t, E.chem2, E.swap)) { h.R = { pose: 'grip', at: [.7, .92 - .1 * sp(t, E.chem2_snap - .3, E.chem2_snap + .4)], tremble: .3 }; if (t < E.fork) h.L = { pose: 'grip', at: [.2, .52], rot: -.9, tremble: .5 }; }
+  if (R(t, E.swap, E.swap_end)) { h.L = { pose: 'cup', at: [.4, .95 - .25 * sp(t, E.swap + 2.5, E.swap + 4)] }; h.R = { pose: 'grip', at: [.6, .72 + .2 * sp(t, E.swap, E.swap + 1.2)] }; }   // снять пустой, новый — к лицу
+  if (R(t, E.see_mark, le(31) + .5)) { h.R = { pose: 'grip', at: [.72, .8] }; h.L = { pose: 'open', at: [.3, .6], tremble: .3 }; }                // ладонь к меловой надписи
   F.hands(h);
 }
 // ---------- HUD ----------
@@ -188,6 +264,10 @@ function hudAt(t) {
   if (zone(t) === 'hook') o.corner = 'AIR 0:0' + Math.max(1, 4 - Math.floor((t - E.start) / 2.4));
   if (t >= E.cage + .4 && t < E.cage + 4.8) o.plate = { text: 'LEVEL 23 · 700 m · 06:40', k: Math.min(1, (t - E.cage - .4) / .3, (E.cage + 4.8 - t) / .4) };
   if (t >= E.count + 2) o.corner = 'AIR ' + (t < E.give ? '3 × 1:00' : '0:58');
+  if (t >= E.mask_on) { const m = Math.round(t < E.later1 ? lerpKeys(t, [[E.mask_on, 58], [E.later1, 49]]) : t < E.lamp_dies ? lerpKeys(t, [[E.later1 + 1.6, 41], [E.lamp_dies, 33]]) : t < E.chem2_snap ? lerpKeys(t, [[E.lamp_dies, 33], [E.chem2_snap, 5]]) : t < E.swap_end ? lerpKeys(t, [[E.chem2_snap, 4], [E.swap_end - .1, 1]]) : 59); o.corner = 'AIR 0:' + String(m).padStart(2, '0'); }
+  if (t >= E.later1 - .5 && t < E.later1 + 1.6) o.black = Math.min(1, (t - E.later1 + .5) / .5, (E.later1 + 1.6 - t) / .6);
+  if (t >= E.later2 - .5 && t < E.later2 + 1.6) o.black = Math.min(1, (t - E.later2 + .5) / .5, (E.later2 + 1.6 - t) / .6);
+  if (t >= E.choice2 && t < E.choice2 + 6) o.choice = { a: 'A — Shortcut. Old workings, through the water.', b: 'B — Follow the rope.', k: (t - E.choice2) / 6, pick: t > E.choice2 + 5.1 ? 'b' : null };
   if (t >= E.title && t < E.morning) o.title = { text: '2,300 FEET DOWN', sub: 'LEVEL 23 · 700 m', k: Math.min(1, (t - E.title) / .3, (E.morning - t) / .3) };
   if (t >= E.morning && t < E.title_end) o.title = { text: 'THAT MORNING', k: Math.min(1, (t - E.morning) / .3, (E.title_end - t) / .3) };
   if (t >= E.title - .3 && t < E.cage) o.black = 1;
@@ -197,7 +277,7 @@ function hudAt(t) {
   F.hud(t, o);
 }
 // ---------- взгляд на говорящего ----------
-const SPK = { HANK: HK, DEV: DV }, SKIP = ['l009', 'l011'];
+const SPK = { HANK: HK, DEV: DV }, SKIP = ['l009', 'l011', 'l031', 'm025'];
 const headOf = (A, t) => { const p = A.pos(t); return p.hidden ? null : [p.x, (p.y || 0) + (p.sitting || p.sit ? .75 : 1.35), p.z]; };
 const TALK = Object.entries(LN).filter(([id]) => !SKIP.includes(id)).map(([id, l]) => [l.t - .3, l.t + l.dur, l.who]);
 F.lookHook((t, P) => { if (zone(t) !== 'shift' && t < E.ring + 2) return null; if (R(t, E.pipe, ls(7) + 2) || R(t, ls(6), le(6)) || R(t, E.look_up, le(19)) || R(t, E.give, E.give + 1.6) || R(t, E.choice1, E.choice1_end + .2)) return null;

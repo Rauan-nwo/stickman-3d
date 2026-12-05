@@ -10,7 +10,9 @@ _c = {}
 def load(p):
     if p not in _c: out = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', p, '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True).stdout; _c[p] = np.frombuffer(out, np.float32).reshape(-1, 2).astype(float)
     return _c[p]
-def seg(p, a, d): x = load(p); i = int(a * SR); return x[i:i + int(d * SR)].copy()
+def seg(p, a, d):
+    x = load(p); L = len(x) / SR; a = a % max(.1, L - min(d, L * .5)) if a + min(d, L) > L else a   # смещение за концом файла — по кругу
+    i = int(a * SR); return x[i:i + int(d * SR)].copy()
 def fade(x, a=.05, r=.1): n = len(x); a, r = min(int(a * SR), n // 2), min(int(r * SR), n // 2); x[:a] *= np.linspace(0, 1, a)[:, None]; x[n - r:] *= np.linspace(1, 0, r)[:, None]; return x
 def rms_db(x): return 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9)
 def filt(x, kind, f): b, a = ss.butter(2, f, btype=kind, fs=SR); return ss.lfilter(b, a, x, axis=0)
@@ -82,20 +84,62 @@ put(E['crawl'], fade(seg(A('fabric_rustle'), 10, 2.0), .1, .4), -32)
 put(E['see_dev'] + .2, fade(seg(A('boots_gravel_Nox'), 2, 1.2), .05, .3), -32)
 HS = A('old_handset'); put(E['phone'] - .1, hit(HS, 0, .05, 1.2), -24, pan=-.3); put(le(18) + .1, hit(HS, 1, .05, 1.0), -26, pan=-.3)
 put(E['give'] - .2, hit(A('plastic_cases'), 0, .03, 1.0), -27); put(E['give'] + .5, hit(A('plastic_cases'), 1, .03, .8), -29)
+# =================== ЧАСТЬ 2 ===================
+P2 = E['mask']; GO, LD, CS = E['go'], E['lamp_dies'], E['chem2_snap']
+# 4 · уход: возня с маской, мел в ладонь, карман; дыхание через клапан — с этого момента и до конца части
+put(E['mask'] + .2, fade(seg(A('plastic_cases'), 0, 1.4), .02, .3), -30)
+put(E['mask_on'] - .6, fade(seg(A('clothes_rustling'), 3, 1.6), .1, .4), -32)
+bed(E['mask_on'], LD, A('gasmask_breath_Nuclearoid'), 6, -33, fi=.8, fo=.5)
+put(E['chalk_give'] + .1, fade(seg(A('chalk_writing_digitale'), .5, .5), .02, .2), -36)
+put(E['pocket'] + .2, fade(seg(A('fabric_rustle'), 4, 1.0), .05, .3), -31)
+# 5 · трос: шаги по щебню, ладонь скользит по тросу, капли; второй завал — за спиной
+def steps(t0, t1, p, db, every=.55):
+    for t in np.arange(t0, t1, every): put(t + rng.uniform(-.04, .04), fade(seg(p, rng.uniform(1, 12), .35), .01, .12), db + rng.uniform(-2, 1), pan=rng.uniform(-.15, .15))
+steps(GO + .3, E['look_back'], A('boots_gravel_Nox'), -31); steps(E['rope2'] + .4, E['fall2'], A('boots_gravel_Nox'), -31)
+steps(E['later1'] + 1.6, E['water_in'], A('boots_gravel_Nox'), -32)
+bed(E['water_in'], LD + 1, A('walking_water_rosenberg3'), 2, -29, fi=.3, fo=.6)
+f2 = E['fall2']; put(f2 - .25, fade(seg(A('earthquake_cracking'), 1, 1.0), .02, .3), -22)
+put(f2, hit(A('rockfall_AlanCat'), 0, .03, 3.5), -13); put(f2 + .5, hit(A('rockfall2_AlanCat'), 0, .03, 2.8), -17, pan=.2)
+put(f2 + .3, filt(fade(seg(A('rockfall_AlanCat'), 0, 3.0), .3, 1.2), 'low', 180), -20)
+put(f2 + 1.5, fade(seg(A('sandfall'), 0, 5.0), .4, 2), -31)
+for k, t in enumerate(np.sort(rng.uniform(f2 + 2, f2 + 9, 5))): put(t, fade(seg(A('stones_debris'), rng.uniform(0, 20), 2.0), .05, .6), -33 - k, pan=rng.uniform(-.6, .6))
+put(f2 + 2.0, fade(seg(A('coughing'), 1.0, 2.2), .02, .4), -29)   # пыль в горле, хоть и маска
+# мигание лампы: сухие щелчки контакта, потом тишина
+for k, t in enumerate(np.arange(E['flicker'] + .2, LD, .7)): put(t + rng.uniform(0, .2), fade(seg(A('toolbox_metal'), rng.uniform(.2, 3), .06), .002, .04), -36 - k * .5, pan=.4)
+put(LD - .05, fade(seg(A('toolbox_metal'), .3, .12), .002, .06), -30, pan=.4)
+# 6 · темнота: только дыхание (чаще, громче), сердце, капли, вода — без музыки
+bed(LD, CS + .6, A('gasmask_breath2_JoMungus'), 3, -27, fi=.3, fo=.5)
+x = np.arange(int(.32 * SR)) / SR; hb = (np.sin(2 * np.pi * 52 * x) * np.exp(-x * 18))[:, None] * np.ones(2); hb = filt(hb, 'low', 120)
+t = LD + 2; bpm = 96
+while t < CS:
+    put(t, hb, -30); put(t + .28, hb * .6, -34); bpm = 96 + 34 * min(1, (t - LD) / (E['dark_walk'] - LD)) - (26 * min(1, max(0, t - E['feel_right']) / 8)); t += 60 / bpm
+for t0, t1 in [(E['turn_wrong'] + 1.7, E['feel_wrong']), (E['turn_back'] + 1.5, E['cart']), (E['cart_past'], CS - .3)]: steps(t0, t1, A('boots_water'), -33, .75)
+put(E['feel_wrong'] + .2, fade(seg(A('clothes_rustling'), 6, 1.4), .05, .3), -32)
+put(E['cart'] + .5, hit(A('toolbox_metal'), 2, .02, 1.0), -27, pan=-.1); put(E['cart'] + 1.3, fade(seg(A('rusty_gate'), 1, 1.2), .05, .5), -33)
+bed(LD, CS, DRIP, 12, -38, fi=1, fo=.4)
+# химсвет — тот же щелчок, что в хуке: хук «догнали»
+put(CS - .02, hit(A('glowsticks'), 0, .03, .9), -23)
+bed(CS, E['part2_end'], A('gasmask_breath_Nuclearoid'), 14, -32, fi=.4, fo=1.5)
+steps(E['take_rope'] + .1, E['later2'], A('boots_gravel_Nox'), -32, .6); steps(E['later2'] + .6, E['diamond'], A('boots_gravel_Nox'), -32, .6)
+put(E['swap'] + .3, hit(A('plastic_cases'), 0, .03, 1.0), -27); put(E['swap'] + 2.6, fade(seg(A('gasmask_breath2_JoMungus'), 9, 1.4), .05, .3), -26); put(E['swap'] + 4.0, hit(A('plastic_cases'), 1, .03, .8), -30)
+put(E['see_mark'] + .4, fade(seg(A('fabric_rustle'), 7, 1.0), .05, .3), -33)
+bed(E['chamber_light'], E['part2_end'] + 1, A('machinery_rumble'), 5, -42, lp=600, fi=2, fo=.5)   # гул вдали — там есть люди и ток
 # ---------- музыка ----------
 mu, _ = sf.read('audio/music.wav', always_2d=True); n = min(len(mu), N); mix[:n] += mu[:n] * 10 ** ((-26 - rms_db(mu[int(12 * SR):int(40 * SR)])) / 20)
 # ---------- голоса: свой уровень у каждой реплики по эмоциональной шкале; музыка и фон уступают голосу ----------
 # база −17 дБ; шёпот −23; крик −9 (крик перекрывает обвал); паника/резко −13; тихая боль/сдача −19 (замечание Рауана 2026-12-05: голоса тихие, эмоции не слышны)
-LV = {9: -23, 11: -23, 10: -20, 13: -9, 14: -12, 16: -13, 17: -14, 5: -16, 15: -19, 18: -20, 19: -19, 24: -21, 22: -19}
+LV = {31: -22, 26: -18, 29: -18, 30: -16, 9: -23, 11: -23, 10: -20, 13: -9, 14: -12, 16: -13, 17: -14, 5: -16, 15: -19, 18: -20, 19: -19, 24: -21, 22: -19}
 vox = np.zeros_like(mix)
 for k, l in LN.items():
-    n = int(k[1:]); v = load(f'voice/{k}.mp3'); tgt = LV.get(n, -17)
+    n = int(k[1:]); v = load(f'voice/l{n:03d}.mp3'); tgt = LV.get(n, -17)
+    if k[0] == 'm': v = verb(filt(np.concatenate([v, np.zeros((SR, 2))]), 'band' if False else 'low', 2600), .55, 1.8); tgt = -23   # память: дальше, гулко
     g = 10 ** ((tgt - rms_db(v)) / 20)
     if l['who'] != 'YOU': v = verb(np.concatenate([v, np.zeros((SR // 2, 2))]), .14)   # собеседник в выработке; свой голос — сухой, близко
     v = v * g * (np.array([np.sqrt(1 + .12), np.sqrt(1 - .12)]) if l['who'] == 'HANK' else np.array([np.sqrt(1 - .15), np.sqrt(1 + .15)]) if l['who'] == 'DEV' else 1)
     i = int(l['t'] * SR); m = min(len(v), N - i); vox[i:i + m] += v[:m]
-env = np.convolve(np.abs(vox).max(1), np.ones(int(.03 * SR)) / int(.03 * SR), 'same'); act = (env > 10 ** (-40 / 20)).astype(float)
-k = int(.45 * SR); act = np.convolve(act, np.ones(k) / k, 'same').clip(0, 1) ** .5   # атака ~.1 с, отпускание ~.45 с
+def mavg(x, k): c = np.cumsum(np.concatenate([np.zeros(k // 2 + 1), x, np.zeros(k)])); return (c[k:k + len(x)] - c[:len(x)]) / k   # быстрое скользящее среднее
+env = mavg(np.abs(vox).max(1), int(.03 * SR)); act = (env > 10 ** (-40 / 20)).astype(float)
+k = int(.45 * SR); act = mavg(act, k).clip(0, 1) ** .5   # атака ~.1 с, отпускание ~.45 с
 duck = 10 ** (-7 * act / 20); clp = (np.arange(N) / SR > E['crack'] - .1) & (np.arange(N) / SR < E['black']); duck[clp] = 10 ** (-3 * act[clp] / 20)   # в обвале — уступает меньше: крик сквозь грохот
 mix = mix * duck[:, None] + vox
 sf.write('audio/part1_raw.wav', mix, SR); print('ok')
