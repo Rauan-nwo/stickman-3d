@@ -13,7 +13,13 @@ function noiseTex(size, base, spread, seed = 1, bump = false) {
   const sm = (x, y, f) => { const X = x * f, Y = y * f, xi = Math.floor(X), yi = Math.floor(Y), xf = X - xi, yf = Y - yi, u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
     const a = h(xi % (f), yi % (f)), b = h((xi + 1) % f, yi % f), cc = h(xi % f, (yi + 1) % f), d = h((xi + 1) % f, (yi + 1) % f); return a + (b - a) * u + (cc - a) * v + (a - b - cc + d) * u * v; };
   for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) { const nx = x / size, ny = y / size;
-    const rg = f => 1 - Math.abs(sm(nx, ny, f) * 2 - 1); let n = rg(6) * .35 + rg(16) * .3 + rg(48) * .2 + sm(nx, ny, 128) * .15; n = Math.pow(n, 1.15) * 1.05 + Math.sin(ny * 40 + sm(nx, ny, 5) * 6) * .05; 
+    // порода гранями, а не «волосами» (замечание 2026-12-05): ячейки-сколы со своим тоном + мягкий шум; тонкие гребни убраны
+    const cell = f => { const X = nx * f, Y = ny * f, xi = Math.floor(X), yi = Math.floor(Y); let d1 = 9, d2 = 9, id = 0;
+      for (let oy = -1; oy <= 1; oy++) for (let ox = -1; ox <= 1; ox++) { const cx = xi + ox, cy = yi + oy, wx = ((cx % f) + f) % f, wy = ((cy % f) + f) % f, px = cx + h(wx, wy * 7.1), py = cy + h(wx * 3.3, wy), d = Math.hypot(px - X, py - Y);
+        if (d < d1) { d2 = d1; d1 = d; id = h(wx * 1.7, wy * 2.9); } else if (d < d2) d2 = d; }
+      return [id, Math.min(1, (d2 - d1) * 4)]; };
+    const [c1, e1] = cell(9), [c2] = cell(23);
+    let n = .5 + (c1 - .5) * .32 + (c2 - .5) * .16 + (sm(nx, ny, 8) - .5) * .3 + (sm(nx, ny, 32) - .5) * .14 + (sm(nx, ny, 128) - .5) * .08 - (1 - e1) * .12; 
     const i = (y * size + x) * 4; if (bump) { const v = Math.max(0, Math.min(255, n * 255)); img.data[i] = img.data[i + 1] = img.data[i + 2] = v; }
     else { const k = (n - .5) * spread; img.data[i] = Math.max(0, Math.min(255, base[0] + k * 255)); img.data[i + 1] = Math.max(0, Math.min(255, base[1] + k * 240)); img.data[i + 2] = Math.max(0, Math.min(255, base[2] + k * 220)); }
     img.data[i + 3] = 255; }
@@ -35,8 +41,8 @@ export function buildMine(scene, renderer) {
   const fitLog = [], obstacles = [], points = {};
   const W = 4.4, HT = 3.5; // ширина и высота выработки
   const rockMap = noiseTex(1024, [96, 86, 74], .55, 3), rockBump = noiseTex(1024, 0, 0, 3, true);
-  rockMap.repeat.set(2, 2); rockBump.repeat.set(2, 2);
-  const rock = new THREE.MeshStandardMaterial({ map: rockMap, bumpMap: rockBump, bumpScale: 1.2, roughness: .97, metalness: 0, side: THREE.BackSide });
+  rockMap.repeat.set(1.3, 1.3); rockBump.repeat.set(1.3, 1.3);
+  const rock = new THREE.MeshStandardMaterial({ map: rockMap, bumpMap: rockBump, bumpScale: .45, roughness: .97, metalness: 0, side: THREE.BackSide });
   const floorMap = noiseTex(512, [70, 62, 52], .7, 9), floorBump = noiseTex(512, 0, 0, 9, true); floorMap.repeat.set(2, 8); floorBump.repeat.set(2, 8);
   const floorMat = new THREE.MeshStandardMaterial({ map: floorMap, bumpMap: floorBump, bumpScale: .8, roughness: .62, metalness: .05 });
 
@@ -46,7 +52,8 @@ export function buildMine(scene, renderer) {
     const seg = Math.max(8, Math.round(L * 3)), geo = new THREE.CylinderGeometry(1, 1, L, 48, seg, true); geo.rotateX(Math.PI / 2);
     const p = geo.attributes.position, uv = geo.attributes.uv;
     for (let i = 0; i < p.count; i++) { let x = p.getX(i), y = p.getY(i), z = p.getZ(i); // круг → арка с плоским полом
-      const ang = Math.atan2(y, x); let X = Math.cos(ang) * W / 2, Y = ang >= 0 ? 1.6 + Math.sin(ang) * (HT - 1.6) : 1.6 + Math.sin(ang) * 1.68;
+      const ang = Math.atan2(y, x); let X = Math.cos(ang) * W / 2, Y = ang >= 0 ? 1.6 + Math.sin(ang) * (HT - 1.6) : 1.6 + Math.sin(ang) * 1.72;
+      if (ang < 0) X = Math.sign(Math.cos(ang) || 1) * W / 2 * (.93 + .07 * Math.abs(Math.cos(ang)));   // низ стены почти отвесно до пола: раньше стена уходила под пол клином и давала чёрные треугольники (замечание Рауана 2026-12-05)
       const j = Math.sin(z * 1.7 + ang * 3) * .12 + Math.sin(z * .53 + ang * 7.1) * .1 + Math.sin(z * 4.3 + ang * 13) * .03; X *= 1 + j * .5; Y += ang > 0 ? j * .45 : 0; p.setXYZ(i, X, Y, z); uv.setXY(i, uv.getX(i) * 4.5, z / 3); }
     geo.computeVertexNormals();
     SEGS.push([A.x, A.z, B.x, B.z]);
@@ -121,8 +128,15 @@ export function buildMine(scene, renderer) {
     const brass = new THREE.MeshStandardMaterial({ color: '#c89a3c', roughness: .3, metalness: .9 }); for (let i = 0; i < 24; i++) { const tg = new THREE.Mesh(new THREE.CylinderGeometry(.045, .045, .01, 16), brass); tg.rotation.z = Math.PI / 2; put(tg, pos, 0, [W / 2 - .14, 1.3 + Math.floor(i / 8) * .25, -.55 + (i % 8) * .15]); }
     const sg = textPlane(['LEVEL 23 · 700 m'], { w: 1.6, h: .35 }, fitLog); sg.rotation.y = -Math.PI / 2; put(sg, pos, 0, [W / 2 - .1, 2.5, 0]); points.board = pos.clone().add(new THREE.Vector3(W / 2 - .1, 1.6, 0));
     const cage = new THREE.Group(); const bar = new THREE.MeshStandardMaterial({ color: '#2d2f31', roughness: .5, metalness: .8 });
-    for (let i = 0; i < 12; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(.03, 3, .03), bar); b.position.set(-1.3 + i * .24, 1.5, -1.3); cage.add(b); }
-    cage.position.set(0, 0, 31.5); scene.add(cage); points.cage = cage.position.clone(); points.cageG = cage; }
+    // клеть целиком: пол, крыша, стенки из прутьев; передняя дверь-решётка поднимается (замечание Рауана 2026-12-05: решётка пропадала резко)
+    const bx = (w, h, d, x, y, z, m = bar) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.castShadow = true; cage.add(b); return b; };
+    bx(2.8, .06, 2.8, 0, .03, 0); bx(2.8, .06, 2.8, 0, 3.0, 0);
+    for (let i = 0; i < 12; i++) { bx(.03, 3, .03, -1.3 + i * .24, 1.5, 1.3); bx(.03, 3, .03, -1.38, 1.5, -1.3 + i * .24); bx(.03, 3, .03, 1.38, 1.5, -1.3 + i * .24); }
+    for (const y of [.9, 2.1]) { bx(2.8, .04, .04, 0, y, 1.3); bx(.04, .04, 2.8, -1.38, y, 0); bx(.04, .04, 2.8, 1.38, y, 0); }
+    const gate = new THREE.Group(); cage.add(gate);
+    for (let i = 0; i < 12; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(.03, 2.9, .03), bar); b.position.set(-1.3 + i * .24, 1.5, -1.32); gate.add(b); }
+    for (const y of [.5, 1.5, 2.5]) { const b = new THREE.Mesh(new THREE.BoxGeometry(2.7, .05, .04), bar); b.position.set(0, y, -1.32); gate.add(b); }
+    cage.position.set(0, 0, 31.5); scene.add(cage); points.cage = cage.position.clone(); points.cageG = cage; points.gate = gate; }
   // ---- старые выработки: табличка
   { const d = D[4]; const s = textPlane(['OLD WORKINGS', 'NO ENTRY'], { w: 1.2, h: .6, bg: '#c21d1d', fg: '#ffffff' }, fitLog); put(s, d.A.clone().addScaledVector(d.dir, 4), d.yaw + Math.PI, [0, 1.9, 0]);
     const x1 = new THREE.Mesh(new THREE.BoxGeometry(3.6, .12, .12), wood); x1.rotation.z = .5; put(x1, d.A.clone().addScaledVector(d.dir, 4.3), d.yaw, [0, 1.1, 0]); const x2 = x1.clone(); x2.rotation.z = -.5; put(x2, d.A.clone().addScaledVector(d.dir, 4.3), d.yaw, [0, 1.1, 0]); }

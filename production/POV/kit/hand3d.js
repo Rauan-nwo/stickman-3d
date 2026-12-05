@@ -26,7 +26,7 @@ export const POSES3 = {
 };
 
 export const mixPose = (A, B, k) => ({ curl: A.curl.map((v, i) => v + (B.curl[i] - v) * k), spread: A.spread + (B.spread - A.spread) * k, thumb: [A.thumb[0] + (B.thumb[0] - A.thumb[0]) * k, A.thumb[1] + (B.thumb[1] - A.thumb[1]) * k] });
-export function loadHand(buffer, side, { skin = '#f0a070', sleeve = '#e8731c', outline = .0042 } = {}) {
+export function loadHand(buffer, side, { skin = '#f0a070', sleeve = '#e8731c', outline = .0042, real = false } = {}) {
   return new Promise((res, rej) => new GLTFLoader().parse(buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength), '', (gltf) => {
     const root = gltf.scene; root.updateMatrixWorld(true);
     const B = {}; root.traverse(o => { if (o.isBone || /wrist|finger|thumb/.test(o.name)) B[o.name] = o; });
@@ -40,10 +40,27 @@ export function loadHand(buffer, side, { skin = '#f0a070', sleeve = '#e8731c', o
     const rest = {}, axis = {}, sprAxis = {};
     for (const [f, chain] of Object.entries(FINGERS)) for (let i = 0; i < chain.length - 1; i++) { const b = B[chain[i]], d = P(chain[i + 1]).sub(P(chain[i])).normalize(), wq = b.getWorldQuaternion(new THREE.Quaternion()).invert();
       rest[chain[i]] = b.quaternion.clone(); const ax = d.clone().cross(palmN).normalize(); axis[chain[i]] = ax.clone().applyQuaternion(wq); sprAxis[chain[i]] = palmN.clone().applyQuaternion(wq); b.userData.dir = d.clone().applyQuaternion(wq); }
-    const mat = new THREE.MeshToonMaterial({ color: new THREE.Color(skin), gradientMap: grad }); mesh.material = mat; mesh.frustumCulled = false;
+    // real — кожа вместо мультяшной заливки (замечание Рауана 2026-12-05: руки засвечены и мультяшные): неровный тон, грязь шахтёра в складках, кончики пальцев теплее, без толстого контура
+    const NZ = `float h3(vec3 p){ return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+      float n3(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(mix(h3(i), h3(i + vec3(1,0,0)), f.x), mix(h3(i + vec3(0,1,0)), h3(i + vec3(1,1,0)), f.x), f.y), mix(mix(h3(i + vec3(0,0,1)), h3(i + vec3(1,0,1)), f.x), mix(h3(i + vec3(0,1,1)), h3(i + vec3(1,1,1)), f.x), f.y), f.z); }`;
+    const mat = real ? new THREE.MeshStandardMaterial({ color: new THREE.Color(skin), roughness: .58, metalness: 0 }) : new THREE.MeshToonMaterial({ color: new THREE.Color(skin), gradientMap: grad }); mesh.material = mat; mesh.frustumCulled = false;
+    if (real) mat.onBeforeCompile = sh => {
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>
+varying vec3 vP;`).replace('#include <begin_vertex>', `#include <begin_vertex>
+vP = position;`);
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+varying vec3 vP;
+` + NZ).replace('#include <color_fragment>', `#include <color_fragment>
+        vec3 q = vP * 60.; float mott = n3(q) * .6 + n3(q * 3.1) * .4, pore = n3(q * 14.);
+        float dirt = smoothstep(.55, .85, n3(vP * 22. + 3.) * .7 + n3(vP * 90.) * .3);
+        diffuseColor.rgb *= .86 + .2 * mott - .06 * pore;
+        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.06, .9, .86), smoothstep(.04, .11, length(vP)) * .5);
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.16, .13, .11), dirt * .55);`)
+        .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+roughnessFactor = clamp(roughnessFactor + .25 * n3(vP * 40.) - .1, .3, 1.);`); };
     const ol = new THREE.SkinnedMesh(mesh.geometry, new THREE.MeshBasicMaterial({ color: 0x231a20, side: THREE.BackSide })); ol.bind(mesh.skeleton, mesh.bindMatrix); ol.frustumCulled = false;
     ol.material.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\n transformed += normalize(normal) * ${outline.toFixed(5)};`); };
-    mesh.parent.add(ol);
+    if (!real) mesh.parent.add(ol);
     // оси кисти в покое: F — от запястья к пальцам, palmN — куда смотрит ладонь; рукав — вдоль −F от запястья
     const Fdir = P('middle-finger-phalanx-proximal').sub(P('wrist')).normalize(), wp = P('wrist');
     const pivot = new THREE.Group(); pivot.position.copy(wp).multiplyScalar(-1); pivot.add(root);                      // запястье в начале координат
@@ -51,7 +68,7 @@ export function loadHand(buffer, side, { skin = '#f0a070', sleeve = '#e8731c', o
     // приводим модель к каноническим осям: пальцы вдоль +Y, ладонь смотрит в +Z
     { const y = Fdir.clone(), z = palmN.clone().sub(y.clone().multiplyScalar(palmN.dot(y))).normalize(), x = y.clone().cross(z); inner.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)).invert(); }
     const group = new THREE.Group(); group.add(inner);
-    const slM = new THREE.MeshToonMaterial({ color: new THREE.Color(sleeve), gradientMap: grad }), inkM = new THREE.MeshBasicMaterial({ color: 0x231a20, side: THREE.BackSide });
+    const slM = real ? new THREE.MeshStandardMaterial({ color: new THREE.Color(sleeve), roughness: .95 }) : new THREE.MeshToonMaterial({ color: new THREE.Color(sleeve), gradientMap: grad }), inkM = new THREE.MeshBasicMaterial({ color: 0x231a20, side: THREE.BackSide, visible: !real });
     const arm = new THREE.Group(); group.add(arm); const mk = (geo, m) => { const o = new THREE.Mesh(geo, m); arm.add(o); const e = new THREE.Mesh(geo, inkM); e.scale.setScalar(1.06); o.add(e); return o; };
     const fore = mk(new THREE.CylinderGeometry(.036, .052, .42, 20, 1, true), slM); fore.position.set(0, -.235, 0); fore.scale.set(1, 1, .82);
     const cuff = mk(new THREE.CylinderGeometry(.042, .042, .03, 20), slM); cuff.position.set(0, -.02, 0); cuff.scale.set(1, 1, .82);

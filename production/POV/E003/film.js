@@ -12,7 +12,7 @@ const E = TL.ev, LN = TL.lines, DUR = TL.dur, FPS = 30, EYE = 1.62;
 const L3 = n => LN['l' + String(n).padStart(3, '0')], ls = n => L3(n).t, le = n => L3(n).t + L3(n).dur;
 const WHO = { YOU: ['CAL (YOU)', '#ffcf6b'], HANK: ['HANK', '#9fc3e8'], DEV: ['DEV', '#f2a65a'], TOPSIDE: ['TOPSIDE', '#9fe0b8'], RESCUE: ['RESCUE', '#c9e08a'] };
 const CUTS = [E.title, E.cage, E.black, E.ring];
-const F = createPov({ dur: DUR, fps: FPS, cuts: CUTS, lines: LN, who: WHO, sleeve: '#36434e', skin: '#d6a07a' }), { scene, cam } = F, ease = F.ease;
+const F = createPov({ dur: DUR, fps: FPS, cuts: CUTS, lines: LN, who: WHO, sleeve: '#36434e', skin: '#b98566', realHands: true, handLightK: .45 }), { scene, cam } = F, ease = F.ease;
 cam.far = 200; cam.updateProjectionMatrix();
 const S = buildMine(scene, F.renderer), Pp = S.points;
 const sp = (t, a, b) => ease((t - a) / Math.max(1e-3, b - a));
@@ -63,6 +63,52 @@ DV.track([
   { t0: E.ring, t1: DUR, sit: [.75, 3.0], seatY: .05, look: SLAB, cut: true },
 ]);
 
+// ---------- игра героев: эмоции и действия (ресёрч поз raw/research/2026-12-05-rig-poses-catalog.md) ----------
+HK.emote([
+  [0, { eyes: 'lid', mouth: 'smile', brows: [.1, 0] }],                                   // последняя смена: спокойная гордость
+  [ls(3), { eyes: 'lid', mouth: 'grin', brows: [.3, .1], tilt: -.06 }],                    // «You weren't supposed to see it» — смущён
+  [ls(6), { eyes: 'flat', mouth: 'flat', brows: [.2, 0], lean: .04 }],                     // учит: серьёзен
+  [le(7), { eyes: 'lid', mouth: 'smile', brows: [.1, 0] }],
+  [E.dust, { eyes: 'wideS', mouth: 'flat', brows: [.6, -.2], headDy: -8, breath: .6 }],   // слушает крышу
+  [ls(13), { eyes: 'wide', mouth: 'shout', brows: [.8, -.4], lean: -.1, breath: 1 }],      // «Back! Now!»
+  [E.ring, { eyes: 'wideS', mouth: 'O', brows: [.7, -.3], sweat: 1, breath: 1 }],           // после удара: шок
+  [E.see_dev, { eyes: 'wide', mouth: 'frown', brows: [.6, -.5], sweat: 1, breath: .8 }],   // видит Дев
+  [ls(16), { eyes: 'flat', mouth: 'frown', brows: [.2, -.6], lean: .08, breath: .6 }],     // «Don't touch that rock» — жёстко
+  [E.look_up, { eyes: 'lid', mouth: 'flat', brows: [.5, -.2], breath: .5 }],
+  [E.give, { eyes: 'lid', mouth: 'flat', brows: [.5, -.4], tilt: .08, breath: .4 }],      // отдаёт воздух: нежность и тяжесть
+  [ls(22), { eyes: 'lid', mouth: 'smile', brows: [.4, -.3], tilt: .06 }],                  // «So walk fast» — подбадривает
+  [E.choice1, { eyes: 'flat', mouth: 'flat', brows: [.4, -.3], breath: .5 }],
+]);
+DV.emote([
+  [0, { eyes: 'wide', mouth: 'grin', brows: [.3, .1] }],
+  [ls(4), { eyes: 'lid', mouth: 'laugh', brows: [.3, .2], tilt: .08 }],                   // подкалывает Кэла
+  [le(4) + .4, { eyes: 'wide', mouth: 'grin', brows: [.2, 0] }],
+  [ls(12), { eyes: 'lid', mouth: 'laugh', brows: [.4, .2], tilt: -.08 }],                  // «happy retirement» — шутка перед ударом
+  [E.crack, { eyes: 'wide', mouth: 'O', brows: [.9, -.2], lean: -.08, breath: 1 }],
+  [E.ring, { eyes: 'slit', mouth: 'frown', brows: [.6, -.6], sweat: 1, flush: .4, breath: 1, lean: .1 }],   // зажат: боль
+  [ls(15), { eyes: 'slit', mouth: 'grin', brows: [.6, -.5], sweat: 1, flush: .4, breath: .9 }],            // «I'm fine» сквозь боль
+  [le(15) + .3, { eyes: 'slit', mouth: 'frown', brows: [.6, -.6], sweat: 1, flush: .4, breath: .9, lean: .12 }],
+  [E.give, { eyes: 'wideS', mouth: 'flat', brows: [.7, -.4], sweat: 1, breath: .8 }],                       // смотрит, как отдают воздух
+]);
+// действия руками: координаты фигуры (плечи ±92, −587; y вниз). Каждое действие — с подготовкой и удержанием .3–.8 с
+const scribble = (a, b) => { const k = []; for (let x = a; x < b; x += .35) k.push([x, x + .35, { R: [175 + 18 * Math.sin(x * 9), -650 + 14 * Math.cos(x * 7)] }]); return k; };
+HK.arms([
+  [ls(1), le(1) + .4, { R: [150, -700] }],                                  // вешает жетон на доску
+  [ls(6) - .2, ls(6) + 1.6, { L: [-200, -520] }],                            // трогает конус на тросе
+  [E.pipe - .25, E.pipe + .5, { R: [150, -790] }],                           // хлопает по трубе (замах)
+  [E.pipe + .5, ls(7) + 1.2, { R: [120, -740] }],                            // ладонь на трубе
+  [ls(13) - .1, le(13) + .4, { L: [-170, -540], R: [170, -540] }],           // «Back! Now!» — отталкивает вас назад
+  [E.ring + .4, E.see_dev, { R: [110, -470] }],                              // тянется к вам: «Cal!»
+  [ls(16), le(16), { R: [150, -500] }],                                      // «Don't touch» — ладонь вперёд, запрет
+  [E.phone - .2, le(18) + .2, { R: [80, -700] }],                            // трубка у уха
+  [ls(20), le(20), { L: [-120, -480] }],                                     // считает на пальцах
+  [E.give - .3, E.choice1, { L: [-60, -470], R: [60, -470] }],               // вкладывает самоспасатели вам в ладони
+]);
+DV.arms([
+  [ls(2), le(2), { L: [-130, -500] }],
+  [E.chalk - .3, E.chalk + .4, { R: [175, -650] }], ...scribble(E.chalk + .4, le(8) - .1),   // рисует мелом смайлик
+  [E.ring + .3, DUR, { L: [-40, -330], R: [60, -340] }],                    // держится за ногу под плитой
+]);
 // ---------- камера (глаза Кэла) ----------
 const K = [], k = (t, p, l, mode) => K.push([t, p, l, mode]);
 function along(t0, t1, pts, { ahead = 2.6, drop = .5, stepM = .7 } = {}) { const L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
@@ -107,7 +153,7 @@ F.downOK(lookOK); F.upOK(t => R(t, E.pipe, ls(7) + 2) || R(t, E.look_up, le(19))
 // ---------- декорация и свет по времени ----------
 function setAt(t) {
   const z = zone(t);
-  S.setFall(t >= E.fall); Pp.cageG.visible = t < E.cage_open + .2;
+  S.setFall(t >= E.fall); Pp.gate.position.y = 2.7 * sp(t, E.cage_open - .6, E.cage_open + 1.0);   // решётка уезжает вверх со звуком, клеть остаётся
   S.setWork(z === 'shift' ? 1 - .25 * sp(t, E.dust, E.crack) * (.5 + .5 * Math.sin(t * 23)) : 0);
   S.setChem(0); chem.intensity = z === 'hook' ? .5 * sp(t, E.chem_snap, E.chem_snap + .25) : 0; const c = F.camAt(t); chem.position.set(c.x + .1, c.y - .3, c.z - .2);
   if (z === 'hook') { S.setFog('#06110a', .08); S.setDust(.25, [c.x, 0, c.z]); }
@@ -117,13 +163,21 @@ function setAt(t) {
   for (const A of ALL) A.glow(z === 'shift' ? .12 : .02);
   { const c2 = F.camAt(t); for (const A of ALL) { const q = A.pos(t); const d = q.hidden ? 9 : Math.hypot(q.x - c2.x, q.z - c2.z); A.lampK(z === 'hook' ? 0 : Math.max(.25, Math.min(1, (d - 1.0) / 2.2))); } }   // лампа в упор не выжигает руки и лицо
 }
+// ---------- реквизит в руках ----------
+const chemStick = new THREE.Mesh(new THREE.CylinderGeometry(.009, .009, .15, 12), new THREE.MeshBasicMaterial({ color: '#8dff9e' }));
+const scsrMat = new THREE.MeshStandardMaterial({ color: '#c9661f', roughness: .5, metalness: .2 }), scsrTop = new THREE.MeshStandardMaterial({ color: '#9aa0a2', roughness: .35, metalness: .7 });
+const scsr = () => { const g = new THREE.Group(); g.scale.setScalar(.55); const b = new THREE.Mesh(new THREE.BoxGeometry(.1, .14, .07), scsrMat), lid = new THREE.Mesh(new THREE.BoxGeometry(.104, .025, .074), scsrTop); lid.position.y = .08; g.add(b, lid); return g; };
+const PROPS = { chem: chemStick, s1: scsr(), s2: scsr() }; let propsOn = false;
+function propsAt(t) { const L = F.handGroup('L'), Rg = F.handGroup('R'); if (!L || !Rg) return;
+  if (!propsOn) { propsOn = true; chemStick.rotation.z = Math.PI / 2; chemStick.position.set(0, .07, .035); Rg.add(chemStick); PROPS.s1.position.set(0, .07, .06); PROPS.s1.rotation.x = .3; L.add(PROPS.s1); PROPS.s2.position.set(0, .07, .06); PROPS.s2.rotation.x = .3; Rg.add(PROPS.s2); }
+  chemStick.visible = zone(t) === 'hook' && t > E.chem_snap - .1; PROPS.s1.visible = PROPS.s2.visible = R(t, E.give, E.choice1); }
 // ---------- руки ----------
 function handsAt(t) {
   const h = {};
-  if (zone(t) === 'hook') { h.L = { pose: 'grip', at: [.2, .95], tremble: .5 }; if (t > E.chem_snap - .3) h.R = { pose: 'grip', at: [.72, .9] }; }
+  if (zone(t) === 'hook') { h.L = { pose: 'grip', at: [.2, .52], rot: -.9, tremble: .5 }; if (t > E.chem_snap - .3) h.R = { pose: 'grip', at: [.7, .92 - .1 * sp(t, E.chem_snap - .3, E.chem_snap + .4)], tremble: .3 }; }   // левая держит трос, правая поднимает химсвет
   else if (R(t, E.crawl, E.see_dev)) { h.L = { pose: 'open', at: [.3, 1.0] }; h.R = { pose: 'open', at: [.7, 1.0] }; }
   else if (R(t, ls(16) - .2, ls(17) + .5)) h.R = { pose: 'open', at: [.62 - .05 * sp(t, ls(17), ls(17) + .5), .9 + .08 * sp(t, ls(17), ls(17) + .5)] };
-  else if (R(t, E.give, E.choice1)) { h.L = { pose: 'cup', at: [.42, .92] }; h.R = { pose: 'cup', at: [.58, .92] }; }
+  else if (R(t, E.give, E.choice1)) { h.L = { pose: 'cup', at: [.36, 1.0] }; h.R = { pose: 'cup', at: [.64, 1.0] }; }
   F.hands(h);
 }
 // ---------- HUD ----------
@@ -157,7 +211,7 @@ function frame(f) {
   setAt(t); S.update(t); F.phone.pose('hidden');
   const c = F.camAt(t); cam.position.set(c.x, c.y, c.z);
   for (const A of ALL) A.update(t, cam);
-  handsAt(t);
+  handsAt(t); propsAt(t);
   if (CLEAN) { F.hands({}); F.hud(t, { noSubs: true }); } else hudAt(t);
   F.render(t);
 }

@@ -54,10 +54,10 @@ export class PovActor {
   }
   // лампа на каске: настоящий свет вперёд по взгляду героя + светящееся пятно на каске (E003). capLamp({ k }) — включить, lampK(k) — яркость
   capLamp({ k = 1, color = 0xfff1d6, h } = {}) { const sc = this.mesh.parent; this.lampH = h ?? this.S.unit * 925;
-    this.lamp = new THREE.SpotLight(color, 0, 22, .42, .7, 1.4); this.lamp.target = new THREE.Object3D(); sc.add(this.lamp, this.lamp.target);
+    this.lamp = new THREE.SpotLight(color, 0, 22, .5, .95, 1.4); this.lamp.target = new THREE.Object3D(); sc.add(this.lamp, this.lamp.target);
     const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,250,225,1)'); gr.addColorStop(.25, 'rgba(255,240,200,.8)'); gr.addColorStop(1, 'rgba(255,230,180,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
     this.lampSpr = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); this.lampSpr.scale.set(.15, .15, 1); sc.add(this.lampSpr); this.lampK(k); return this; }
-  lampK(k) { this.lampOn = k; if (this.lamp) { this.lamp.intensity = 22 * k; this.lampSpr.material.opacity = k; } this.S.lampOn = k > .05; return this; }
+  lampK(k) { this.lampOn = k; if (this.lamp) { this.lamp.intensity = 13 * k; this.lampSpr.material.opacity = k; } this.S.lampOn = k > .05; return this; }
   _lampUpdate(cam) { if (!this.lamp || !this.lastPos) return; const p = this.lastPos, f = this.faceDir || new THREE.Vector3(0, 0, -1), y = this.lampH;
     this.lamp.position.set(p.x + f.x * .12, y, p.z + f.z * .12); this.lamp.target.position.set(p.x + f.x * 6, y - .9, p.z + f.z * 6); this.lamp.target.updateMatrixWorld();
     this.lampSpr.position.set(p.x + f.x * .16, y - .02, p.z + f.z * .16); const toCam = cam.position.clone().sub(this.lampSpr.position).setY(0).normalize(); const front = f.x * toCam.x + f.z * toCam.z;
@@ -121,9 +121,23 @@ export class PovActor {
       if (o.prop) { const h = pose.arms[o.propHand ?? 1].to; pose.held = [{ layer: 'front', draw: (c, S2) => o.prop(c, S2, h) }]; S.radioOut = k > .1; } }
     if (!this.armKeys.some(([a, b, o]) => t >= a && t < b && o.prop)) S.radioOut = false;
     // лицо: эмоция по ключам, речь только на своих словах, моргание
-    let e = {}; for (const [te, v] of this.emo) if (t >= te) e = v;
+    // эмоции перетекают (ресёрч поз 2026-12-05: мгновенная смена ключа — главная причина «деревянности»): числа и брови смешиваются за .3 с, глаза/рот меняются в середине перехода
+    let e = {}, ePrev = {}, te0 = -9; for (const [te, v] of this.emo) if (t >= te) { ePrev = e; e = v; te0 = te; }
+    const kb = ease((t - te0) / .3), NUM = ['lean', 'tilt', 'rot', 'headDy', 'sq', 'bob', 'turn', 'flush', 'sweat', 'tears'];
+    const em = { ...(kb < .5 ? ePrev : {}), ...(kb < .5 ? {} : e) }; for (const f of NUM) if (f in e || f in ePrev) em[f] = (ePrev[f] ?? 0) + ((e[f] ?? 0) - (ePrev[f] ?? 0)) * kb;
+    if (e.brows || ePrev.brows) { const a = ePrev.brows || [0, 0], b = e.brows || [0, 0]; em.brows = [a[0] + (b[0] - a[0]) * kb, a[1] + (b[1] - a[1]) * kb]; }
     const speaking = this.words.some(w => t >= w.start - .03 && t < w.end + .03);
-    Object.assign(pose, e); if (speaking) pose.mouth = talkMouth(t, ['open', 'O', 'smile', 'flat', 'open'], this.seed).mouth;
+    Object.assign(pose, em); if (speaking) pose.mouth = talkMouth(t, ['open', 'O', 'smile', 'flat', 'open'], this.seed).mouth;
+    // живость (ресёрч поз): дыхание 0.25 Гц (1 Гц после усилия — breath в эмоции), микронаклон головы, кивки на ударных словах, жест рукой во время речи
+    if (this.life !== false && !p.moving) { const br = em.breath ?? .25, nz = (f, o) => Math.sin(t * f + this.seed * o) * .6 + Math.sin(t * f * 2.3 + this.seed * o * 1.7) * .4;
+      pose.sq = (pose.sq || 0) + .012 * Math.sin(t * Math.PI * 2 * br) * (br > .5 ? 2 : 1);
+      pose.tilt = (pose.tilt || 0) + .035 * nz(.7, 3);
+      if (speaking) { const w = this.words.find(w => t >= w.start - .03 && t < w.end + .03), u = w ? clamp((t - w.start) / Math.max(.12, w.end - w.start)) : 0; pose.headDy = (pose.headDy || 0) + 6 * Math.sin(u * Math.PI); pose.tilt += .04 * Math.sin(u * Math.PI) * (this.seed % 2 ? 1 : -1); }
+      const armBusy = this.armKeys.some(([a, b]) => t >= a - .3 && t < b + .3);
+      if (!armBusy && !s.sit && this.gesture !== false) { let g = 0; for (const w of this.words) { const d = t - w.start; if (d > -.35 && d < (w.end - w.start) + .6) g = Math.max(g, ease((d + .35) / .35) * (1 - ease((d - (w.end - w.start) - .2) / .4))); }
+        if (g > .01) { const i = this.seed % 2, base = pose.arms || [{}, {}], A = base[i] || {}, from = A.from || S.rig.sh[i], rest = A.to || [from[0] + (i ? 1 : -1) * -15, from[1] + 215];
+          const beat = Math.sin(t * 7.5 + this.seed) * 10 * g, tgt = [from[0] + (i ? 1 : -1) * 70, from[1] + 120 + beat];
+          const arms = [...base]; arms[i] = { ...A, to: clampHand(from, [rest[0] + (tgt[0] - rest[0]) * g, rest[1] + (tgt[1] - rest[1]) * g], S.rig.armL), layer: 'front' }; pose.arms = arms; } } }
     pose.blink = blinkAt(t + this.seed * .7, this.seed) ? 1 : 0;
     // рисуем риг на холст
     const x = this.ctx; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, CW, CH); x.translate(CW / 2, FEET_Y); this.char.draw(x, pose); this.tex.needsUpdate = true;

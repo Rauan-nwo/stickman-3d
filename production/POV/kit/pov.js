@@ -29,15 +29,15 @@ const PALM_TO_ME = new Set(['palm', 'cup', 'count1', 'count2', 'count3', 'count4
 const palmK = p => (typeof p === 'string' ? (PALM_TO_ME.has(p) ? 1 : 0) : (p && p.view === 'palm' ? 1 : 0));
 const NAME3 = { palm: 'open', count5: 'open', count4: 'open', count1: 'point', count2: 'point', count3: 'point', thumbUp: 'fist', edge: 'relax', edgeGrip: 'grip' };
 function toPose3(p) { if (!p) return POSES3.relax; if (p.curl && p.thumb !== undefined && !Array.isArray(p.thumb)) return { curl: p.curl, spread: Math.max(0, (p.spread ?? .5) - .3), thumb: [Math.max(0, p.thumb) * .8, Math.max(0, p.thumb)] }; return POSES3[NAME3[p] || p] || POSES3.relax; }
-export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines = {}, who = {}, fov = 60, skin = '#f2c6a0', sleeve = '#c9473b' }) {
+export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines = {}, who = {}, fov = 60, skin = '#f2c6a0', sleeve = '#c9473b', realHands = false, handLightK = 1.2 }) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); renderer.setSize(W, H); renderer.setPixelRatio(1);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .95;
   document.body.style.margin = 0; document.body.appendChild(renderer.domElement);
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(fov, W / H, .03, 140); scene.add(cam);
   // фонарик телефона
   // ---- руки героя-зрителя: трёхмерные кисти с суставами (kit/hand3d.js), дети камеры. Пока не загрузились — не рисуются.
-  const H3 = {}; const handLight = new THREE.PointLight(0xfff2e0, 1.2, 1.2, 2); handLight.position.set(0, .15, .1); cam.add(handLight);
-  const ready = Promise.all([loadHand(HAND_L, 'left', { skin, sleeve }), loadHand(HAND_R, 'right', { skin, sleeve })]).then(([L, R]) => { H3.L = L; H3.R = R; for (const h of [L, R]) { h.group.visible = false; cam.add(h.group); h.group.traverse(o => { o.renderOrder = 9; }); } });
+  const H3 = {}; const handLight = new THREE.PointLight(0xfff2e0, handLightK, 1.2, 2); handLight.position.set(0, .15, .1); cam.add(handLight);
+  const ready = Promise.all([loadHand(HAND_L, 'left', { skin, sleeve, real: realHands }), loadHand(HAND_R, 'right', { skin, sleeve, real: realHands })]).then(([L, R]) => { H3.L = L; H3.R = R; for (const h of [L, R]) { h.group.visible = false; cam.add(h.group); h.group.traverse(o => { o.renderOrder = 9; }); } });
   window.READY = Promise.all([window.READY, ready].filter(Boolean));
   const torch = new THREE.SpotLight(0xfff0d2, 0, 24, .42, .7, 2); torch.castShadow = true; torch.shadow.mapSize.set(1024, 1024); torch.position.set(.25, -.3, -.1); cam.add(torch);
   const tgt = new THREE.Object3D(); tgt.position.set(0, -.15, -5); cam.add(tgt); torch.target = tgt;
@@ -204,5 +204,5 @@ export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines 
   }
   return { W, H, fps, dur, cuts, renderer, scene, cam, phone, left, hud, render, ready,
     camKeys(k) { KEYS = k.slice().sort((a, b) => a[0] - b[0]); DT = null; }, lookHook(fn) { LOOKHOOK = fn; }, speakerPos(fn) { SPEAKERPOS = fn; }, camCuts(c) { CAMCUTS = c.slice(); DT = null; }, downOK(fn) { DOWNOK = fn; DT = null; }, upOK(fn) { UPOK = fn; DT = null; }, camKeyRaw: t => camKey(t), /* ключи сортируются */ camAt(t) { const { p, l } = camRaw(t); return { x: p.x, y: p.y, z: p.z, lx: l.x, ly: l.y, lz: l.z }; },   // lx, lz — куда смотрит (для qa: кто в кадре)
-    eyes(o) { EY = { ...EY, ...o }; }, handKeys(k) { handKeys = k; }, hands(st) { handNow = st || {}; }, torch(k) { torch.intensity = k; }, ease };
+    handGroup(sd) { return H3[sd] ? H3[sd].group : null; }, eyes(o) { EY = { ...EY, ...o }; }, handKeys(k) { handKeys = k; }, hands(st) { handNow = st || {}; }, torch(k) { torch.intensity = k; }, ease };
 }
