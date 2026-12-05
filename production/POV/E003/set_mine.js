@@ -38,7 +38,7 @@ export function buildMine(scene, renderer) {
   rockMap.repeat.set(2, 2); rockBump.repeat.set(2, 2);
   const rock = new THREE.MeshStandardMaterial({ map: rockMap, bumpMap: rockBump, bumpScale: 1.2, roughness: .97, metalness: 0, side: THREE.BackSide });
   const floorMap = noiseTex(512, [70, 62, 52], .7, 9), floorBump = noiseTex(512, 0, 0, 9, true); floorMap.repeat.set(2, 8); floorBump.repeat.set(2, 8);
-  const floorMat = new THREE.MeshStandardMaterial({ map: floorMap, bumpMap: floorBump, bumpScale: .8, roughness: .95 });
+  const floorMat = new THREE.MeshStandardMaterial({ map: floorMap, bumpMap: floorBump, bumpScale: .8, roughness: .62, metalness: .05 });
 
   // выработка = сечение-арка, вытянутое по отрезку, вершины смещены шумом (неровная порода)
   function drift(a, b) {
@@ -90,13 +90,13 @@ export function buildMine(scene, renderer) {
     if (di === 0) return; // у ствола троса нет
     const rope = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, L, 6), ropeMat); rope.rotation.x = Math.PI / 2; put(rope, d.A.clone().add(d.B).multiplyScalar(.5), d.yaw, [W / 2 - .3, 1.3, 0]);
     along(d, 2, 2, 7, (pos, yaw, s) => { // конус: широкий конец к выходу (к камере 7 = вдоль dir)
-      const c = new THREE.Mesh(new THREE.ConeGeometry(.07, .2, 12), coneMat); c.rotation.x = -Math.PI / 2; c.castShadow = true; put(c, pos, yaw, [W / 2 - .3, 1.3, 0]);
+      const c = new THREE.Mesh(new THREE.ConeGeometry(.1, .3, 14), coneMat); c.rotation.x = -Math.PI / 2; c.castShadow = true; put(c, pos, yaw, [W / 2 - .3, 1.3, 0]);
       const rf = new THREE.Mesh(new THREE.BoxGeometry(.05, .12, .01), reflMat); put(rf, pos, yaw, [W / 2 - .05, 1.55, .3]); points.cones.push(pos.clone()); });
     along(d, 1, 1, 1.6, (pos, yaw) => { const b = new THREE.Mesh(new THREE.BoxGeometry(.16, .02, .16), plateMat); put(b, pos, yaw, [(rnd() - .5) * 2.4, HT - .02 - .05, 0]); });
   });
   // ромб (две пары конусов) + ящик самоспасателей у склада
   { const d = D[3], pos = new THREE.Vector3(...P.cache);
-    for (const s of [-.25, .25]) for (const sg of [1, -1]) { const c = new THREE.Mesh(new THREE.ConeGeometry(.07, .2, 12), coneMat); c.rotation.x = sg * Math.PI / 2; put(c, pos.clone().addScaledVector(d.dir, s + sg * .11), d.yaw, [W / 2 - .3, 1.3, 0]); }
+    for (const s of [-.25, .25]) for (const sg of [1, -1]) { const c = new THREE.Mesh(new THREE.ConeGeometry(.1, .3, 14), coneMat); c.rotation.x = sg * Math.PI / 2; put(c, pos.clone().addScaledVector(d.dir, s + sg * .11), d.yaw, [W / 2 - .3, 1.3, 0]); }
     const box = new THREE.Mesh(new THREE.BoxGeometry(.9, .6, .4), new THREE.MeshStandardMaterial({ color: '#1f5fa8', roughness: .5 })); box.castShadow = true; put(box, pos, d.yaw, [W / 2 - .35, .9, .9]);
     const lab = textPlane(['SCSR CACHE'], { w: .8, h: .22, bg: '#ffffff', fg: '#123a7a', font: 'bold 50px Arial' }, fitLog); lab.rotation.y = -Math.PI / 2; put(lab, pos, d.yaw, [W / 2 - .57, 1.05, .9]);
     const chalk = textPlane(['C7  →', 'H.B. 1991'], { w: 1.1, h: .7, chalk: true, font: 'bold 70px Comic Sans MS' }, fitLog); chalk.rotation.y = -Math.PI / 2; put(chalk, pos, d.yaw, [W / 2 - .08, 1.75, -1.4]);
@@ -113,7 +113,7 @@ export function buildMine(scene, renderer) {
   }
   // ---- завал (между забоем и стволом) — две версии: до (обычная кровля) и после (куча породы)
   const fall = new THREE.Group(); scene.add(fall);
-  for (let i = 0; i < 140; i++) { const r = .15 + rnd() * .7; const m = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 0), new THREE.MeshStandardMaterial({ color: new THREE.Color().setHSL(.08, .12, .22 + rnd() * .12), roughness: 1, map: rockMap })); const x = (rnd() - .5) * W, y = Math.max(r * .6, (1 - Math.abs(x) / W) * HT * rnd() * 1.1), z = P.fall[2] + (rnd() - .5) * 3.5 * (1 - y / HT * .5); m.position.set(x, y, z); m.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); m.castShadow = m.receiveShadow = true; fall.add(m); }
+  for (let i = 0; i < 260; i++) { const r = .2 + rnd() * .9; const m = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 0), new THREE.MeshStandardMaterial({ color: new THREE.Color().setHSL(.08, .12, .22 + rnd() * .12), roughness: 1, map: rockMap })); const x = (rnd() - .5) * W, y = Math.max(r * .6, Math.min(HT - r * .4, (1 - Math.abs(x) / W * .7) * HT * Math.sqrt(rnd()) * 1.15)), z = P.fall[2] + (rnd() - .5) * 3.5 * (1 - y / HT * .5); m.position.set(x, y, z); m.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); m.castShadow = m.receiveShadow = true; fall.add(m); }
   fall.visible = false; obstacles.push({ x: 0, z: P.fall[2], r: 2.5, when: 'fall' });
   // ---- ствол: доска жетонов, клеть
   { const pos = new THREE.Vector3(0, 0, 26);
@@ -128,15 +128,20 @@ export function buildMine(scene, renderer) {
     const x1 = new THREE.Mesh(new THREE.BoxGeometry(3.6, .12, .12), wood); x1.rotation.z = .5; put(x1, d.A.clone().addScaledVector(d.dir, 4.3), d.yaw, [0, 1.1, 0]); const x2 = x1.clone(); x2.rotation.z = -.5; put(x2, d.A.clone().addScaledVector(d.dir, 4.3), d.yaw, [0, 1.1, 0]); }
   // ---- вагонетка поперёк пути
   { const d = D[2]; const pos = d.A.clone().addScaledVector(d.dir, 9); const cart = new THREE.Group();
-    const tub = new THREE.Mesh(new THREE.BoxGeometry(1.1, .8, 1.7), rusty); tub.position.y = .7; tub.castShadow = true; cart.add(tub);
-    for (const x of [-.45, .45]) for (const z of [-.6, .6]) { const wh = new THREE.Mesh(new THREE.CylinderGeometry(.18, .18, .1, 16), steel); wh.rotation.z = Math.PI / 2; wh.position.set(x, .2, z); cart.add(wh); }
+    const rustMap = noiseTex(256, [110, 62, 34], 1.1, 21); const rust = new THREE.MeshStandardMaterial({ map: rustMap, roughness: .8, metalness: .45 });
+    const tg = new THREE.CylinderGeometry(.82, .6, .75, 4, 1, true); tg.rotateY(Math.PI / 4); tg.scale(1, 1, 1.45); const tub = new THREE.Mesh(tg, new THREE.MeshStandardMaterial({ map: rustMap, roughness: .8, metalness: .45, side: THREE.DoubleSide })); tub.position.y = .78; tub.castShadow = true; cart.add(tub);
+    const bot = new THREE.Mesh(new THREE.BoxGeometry(.85, .05, 1.25), rust); bot.position.y = .42; cart.add(bot);
+    for (const z of [-.55, .55]) { const fr = new THREE.Mesh(new THREE.BoxGeometry(1.0, .1, .1), steel); fr.position.set(0, .34, z); cart.add(fr); }
+    for (const x of [-.48, .48]) { const fr = new THREE.Mesh(new THREE.BoxGeometry(.08, .1, 1.5), steel); fr.position.set(x, .34, 0); cart.add(fr); }
+    for (const z of [-.8, .8]) { const cp = new THREE.Mesh(new THREE.BoxGeometry(.12, .1, .25), steel); cp.position.set(0, .34, z); cart.add(cp); }
+    for (const x of [-.45, .45]) for (const z of [-.45, .45]) { const wh = new THREE.Mesh(new THREE.CylinderGeometry(.17, .17, .08, 20), steel); wh.rotation.z = Math.PI / 2; wh.position.set(x, .17, z); cart.add(wh); const hb = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, .1, 10), rust); hb.rotation.z = Math.PI / 2; hb.position.copy(wh.position); cart.add(hb); }
     cart.rotation.z = .25; const g = put(cart, pos, d.yaw + 1.2, [.3, 0, 0]); points.cartG = g; points.cart = pos; obstacles.push({ x: pos.x, z: pos.z, r: 1.1 }); }
   // ---- вода: низина на P1→P2 и дальше
   const water = new THREE.Mesh(new THREE.PlaneGeometry(W * .97, 60), new THREE.MeshStandardMaterial({ color: '#0d1418', roughness: .05, metalness: .3, transparent: true, opacity: .85 }));
   { const d = D[2], g = new THREE.Group(); water.rotation.x = -Math.PI / 2; g.add(water); g.position.copy(d.A.clone().add(d.B).multiplyScalar(.5)); g.position.y = .35; g.rotation.y = d.yaw; scene.add(g); points.waterY = .35; }
   // ---- камера-убежище 7
   const chamber = new THREE.Group(); scene.add(chamber);
-  { const pos = new THREE.Vector3(...P.ch); const steelW = new THREE.MeshStandardMaterial({ color: '#9a9b96', roughness: .7, metalness: .4, side: THREE.BackSide });
+  { const pos = new THREE.Vector3(...P.ch); const grime = noiseTex(512, [120, 118, 108], .5, 33); grime.repeat.set(2, 1); const steelW = new THREE.MeshStandardMaterial({ map: grime, color: '#a8a69c', roughness: .75, metalness: .35, side: THREE.BackSide });
     const room = new THREE.Mesh(new THREE.BoxGeometry(3.6, 2.6, 7), steelW); room.position.set(pos.x, 1.3, pos.z - 2.05); chamber.add(room);
     const wm = new THREE.MeshStandardMaterial({ color: '#8f8a82', roughness: .7, metalness: .3 });
     for (const [w, x, y, h] of [[(W - 1.1) / 2, -(W + 1.1) / 4, HT / 2, HT], [(W - 1.1) / 2, (W + 1.1) / 4, HT / 2, HT], [1.1, 0, 2.05 + (HT - 2.1) / 2, HT - 2.1]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, .3), wm); b.position.set(pos.x + x, y, pos.z + 1.55); chamber.add(b); }
@@ -150,8 +155,17 @@ export function buildMine(scene, renderer) {
     const valve = new THREE.Mesh(new THREE.TorusGeometry(.12, .02, 8, 24), new THREE.MeshStandardMaterial({ color: '#b51c1c', roughness: .4, metalness: .5 })); valve.position.set(pos.x + .5, 1.3, pos.z - 5.4); chamber.add(valve); points.valve = valve;
     const ph = new THREE.Mesh(new THREE.BoxGeometry(.25, .35, .12), new THREE.MeshStandardMaterial({ color: '#d4a11a' })); ph.position.set(pos.x - 1.7, 1.5, pos.z - 1); chamber.add(ph); points.chPhone = ph.position.clone();
     const tube = new THREE.Mesh(new THREE.CylinderGeometry(.11, .11, 7, 12), pipeMat); tube.rotation.x = Math.PI / 2; tube.position.set(pos.x + .5, 2.2, pos.z - 2); chamber.add(tube);
+    const cyl = new THREE.MeshStandardMaterial({ color: '#2f7d3e', roughness: .4, metalness: .5 });
+    for (let i = 0; i < 6; i++) { const c = new THREE.Mesh(new THREE.CylinderGeometry(.11, .11, 1.3, 16), cyl); c.position.set(pos.x + 1.55, .65, pos.z - .8 - i * .26); c.castShadow = true; chamber.add(c); const cap = new THREE.Mesh(new THREE.SphereGeometry(.11, 12, 8, 0, 6.3, 0, 1.6), cyl); cap.position.set(c.position.x, 1.3, c.position.z); chamber.add(cap); }
+    const crate = new THREE.MeshStandardMaterial({ color: '#6b5a3a', roughness: .85 });
+    for (const [x, z, y] of [[-1.35, -4.6, .25], [-1.35, -4.0, .25], [-1.35, -4.3, .72]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(.6, .45, .55), crate); b.position.set(pos.x + x, y, pos.z + z); b.castShadow = true; chamber.add(b); }
+    const jug = new THREE.MeshStandardMaterial({ color: '#9fc6e6', roughness: .15, transparent: true, opacity: .75 });
+    for (let i = 0; i < 4; i++) { const j = new THREE.Mesh(new THREE.CylinderGeometry(.13, .13, .4, 14), jug); j.position.set(pos.x - 1.45, .66, pos.z - 2.2 - i * .3); chamber.add(j); }
+    const kit = textPlane(['FIRST AID'], { w: .45, h: .3, bg: '#ffffff', fg: '#c01010', font: 'bold 60px Arial' }, fitLog); kit.position.set(pos.x - 1.78, 1.55, pos.z - 3.2); kit.rotation.y = Math.PI / 2; chamber.add(kit);
+    const strip = new THREE.Mesh(new THREE.BoxGeometry(.12, .04, 1.6), new THREE.MeshStandardMaterial({ color: '#fff', emissive: '#e8f0ff', emissiveIntensity: 1.6 })); strip.position.set(pos.x, 2.57, pos.z - 2.5); chamber.add(strip);
+    const rules = textPlane(['STAY INSIDE', 'TAP 3 TIMES', 'ON THE PIPE'], { w: .7, h: .6, bg: '#f3e9c8', fg: '#222', font: 'bold 50px Arial' }, fitLog); rules.position.set(pos.x + .35, 1.65, pos.z - 5.5); chamber.add(rules);
     points.ch = pos; }
-  const chLight = new THREE.PointLight(0xe9f1ff, 0, 9, 1.6); chLight.position.set(P.ch[0], 2.3, P.ch[2] - 2); scene.add(chLight);
+  const chLight = new THREE.PointLight(0xdfe8f5, 0, 8, 1.8); chLight.position.set(P.ch[0], 2.3, P.ch[2] - 2); scene.add(chLight);
 
   // ---- свет: рабочие лампы под кровлей (тёплые, смена), лампа на каске — у камеры снаружи (см. lamp), химсвет
   const workLights = [], bulbMat = new THREE.MeshStandardMaterial({ color: '#ffd58a', emissive: '#ffb347', emissiveIntensity: 3 });
