@@ -1,0 +1,5 @@
+# Brief: 40_antennas (six paddle antennas, opaque + glass twins)
+Build parts/40_antennas.py per parts.json 40_antennas (v2). To the viewer: six slim white paddle antennas with rounded tips on chunky barrel hinges (refs/r_0.5); inside the cut (refs/r_3.5, r_5) the right four become frosted glass with a thin glowing orange outline, and inside each you see a black coax running up into a brass sleeve with a white collar. The glass must read as glass (soft refraction of the sofa behind) with a crisp orange rim like the reference, not a flat orange tube.
+Must have: 6 hinges + 6 paddles (opaque, cut_diff) + 6 glass twins of paddle AND hinge (cut_keep) + internals ×6; tilts per v2; slight per-antenna variation in tilt (±1 deg) is fine. Put ctx.shared['hinges'] = list of root-space hinge centres.
+Keep clear: cover outer walls at x ±0.150, y ±0.110 (barrels overlap by design); neighbours' paddles.
+Report: counts, [report], preview paths (hero + a close-up of a glass antenna with the cutter at -0.034 — run 12 too).

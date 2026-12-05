@@ -1,0 +1,4 @@
+A = theirs, B = ours
+ours: C:\dev\projects\youtube-video\production\EW\router\renders\round1
+theirs: C:\dev\projects\youtube-video\production\EW\router\refs\reference.mp4
+size 960x540, jpeg 62, masks []

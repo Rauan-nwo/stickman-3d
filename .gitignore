@@ -39,3 +39,15 @@ __pycache__/
 production/L002/sound/lib/_dl/
 production/L002/film/assets/*.png
 production/L002/assets/raw/
+
+# EW (3D-видео): рендеры, превью, эталоны, текстуры — не в git
+production/EW/**/*.png
+production/EW/**/*.jpg
+production/EW/**/*.hdr
+production/EW/**/refs/
+production/EW/**/previews/
+production/EW/**/out/
+production/EW/**/logs/
+production/EW/**/review/blind/
+production/EW/**/review/waves/
+production/EW/assets/

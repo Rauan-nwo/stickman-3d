@@ -1,0 +1,12 @@
+# BUILD LOG — router study
+- Sat Dec  5 22:08:23     2026 setup: project, parts.json v1, shot.json, RULES, SCORE; parts inspector started
+- Sat Dec  5 22:12:46     2026 parts v2 after inspector FIX FIRST (9 findings applied)
+- Sat Dec  5 22:23:14     2026 all 5 builders done; assembly check clean; waves_t -> 9 m at 15 s; round1 draft render started
+- Sat Dec  5 22:36:02     2026 round1 rendered (2.3 s/frame). Lead self-check: clear fail, judges skipped. Fix briefs sent to 20,30,40,50,80 (sharpness/DOF, grade, glass rim+white hinges, logo tiles, board colour, tray tone, camera 7-15s, wave density)
+- Sat Dec  5 22:39:46     2026 parts v3: tray wall lowered inside cut (lead decision on tray builder's 3 options)
+- Sat Dec  5 22:41:16     2026 round2 fixes done (30,40,50,20,80); round2 render started
+- Sat Dec  5 23:12:02     2026 engine test: Cycles 21-41 s/frame vs EEVEE 3.0-3.5 s/frame at 1080p, look ~same. Owner: go EEVEE. Round3 briefs to 80 (EEVEE switch, evening light, camera 0-2.5 & 11-15 s, wave glow) and 50 (board contrast)
+- Sat Dec  5 23:19:52     2026 round3 (EEVEE) fixes done; full 1080p review render started
+- Sat Dec  5 23:50:53     2026 lead: camera key 3.5s raised to top-down view per r_3.5
+- Sat Dec  5 23:56:30     2026 lead: camera keys 0/2.5/3.5 matched to r_0.5 / r_3.5
+- Sat Dec  5 23:59:06     2026 round4 render: waves timing matched frame-by-frame, PCB rework, camera 0-3.5 s, AgX Punchy, wood streak fixed

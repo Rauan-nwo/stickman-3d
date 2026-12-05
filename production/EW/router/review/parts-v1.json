@@ -1,0 +1,116 @@
+{
+ "name": "White home Wi-Fi router (6 antennas) with animated cutaway, on a wooden console behind a sofa — study copy of the Exploded Works WiFi opening shot",
+ "source": "Reference frames refs/r_*.png (1080p, 0-15 s of refs/reference.mp4). Design is matched to the reference ON PURPOSE (owner's request, internal study). Where a picture disagrees with this file, THIS FILE wins.",
+ "units": "metres",
+ "root": "ROUTER",
+ "axis": "Z",
+ "origin_height": 0.765,
+ "tolerance": 0.002,
+ "conventions": {
+  "root_space": "Origin = centre of the router's bottom face. +X = router's right (the side the cutaway eats from), -Y = FRONT face (status icons), +Y = back edge (antenna hinges), +Z up. Width along X 0.300, depth along Y 0.220.",
+  "angles": "Antenna tilt: rotation about X (lean back, negative = toward +Y) then about Y (lean sideways, positive = toward +X).",
+  "symmetry": "None. Logo disc is front-LEFT on the cover; vent grid is back-RIGHT; long slots back-LEFT; status icons front-RIGHT half."
+ },
+ "bounds": {"min": [-0.20, -0.12, 0.0], "max": [0.20, 0.13, 0.25]},
+ "stations": {
+  "floor_of_router": 0.0,
+  "feet_top": 0.003,
+  "tray_top": 0.020,
+  "seam_gap_top": 0.0215,
+  "cover_bottom": 0.0215,
+  "cover_top": 0.056,
+  "pcb_bottom": 0.0040,
+  "pcb_top": 0.0056,
+  "hinge_axis_z": 0.034
+ },
+ "parts": {
+  "12_cutter": {
+   "what": "The invisible cutaway volume. A box whose LEFT face is the cut plane at x = cut_x (animated). Everything right of the plane and above z 0.0215 is removed from the cover; antennas right of it are swapped to glass. Also the warm glow material that boolean cut faces inherit.",
+   "envelope": {"min": [-0.20, -0.30, 0.0215], "max": [0.80, 0.30, 0.80]},
+   "material": "cut_glow: emission #fff1d8 strength 1.5 (transfers onto boolean-new faces). Object itself hide_render.",
+   "attaches_to": [],
+   "items": [
+    {"id": "cutter", "size": [1.0, 0.6, 0.78], "note": "Mesh cube; local left face at x = -0.5. Put it in ctx.shared['cutter']. Default location (before animation) puts its left face at x = +0.25 (no cut). 90_shot animates object location.x so the left face goes from +0.17 (frame 40) to -0.045 (frame 84) with ease in-out."},
+    {"id": "glass_rule", "note": "For every opaque piece that must disappear inside the cut: BOOLEAN DIFFERENCE with cutter (solver EXACT). For every glass/x-ray twin: BOOLEAN INTERSECT with cutter. Store helper names in ctx.shared['cut_diff'] / ctx.shared['cut_keep'] (functions taking an object)."}
+   ]
+  },
+  "20_tray": {
+   "what": "Bottom tray: the lower, slightly darker body the cover sits on; stays whole through the cutaway. Includes rubber feet, the split-line gap, rear ports opening, and the orange glowing lip that appears only inside the cut.",
+   "envelope": {"min": [-0.151, -0.111, 0.0], "max": [0.151, 0.111, 0.0235]},
+   "material": "tray plastic #b3aea3 rough 0.45 slight coat; feet black rubber; lip emission #ff5a14 strength 5",
+   "attaches_to": ["30_cover", "50_pcb"],
+   "items": [
+    {"id": "tray_body", "x": [-0.150, 0.150], "y": [-0.110, 0.110], "z": [0.003, 0.020], "note": "Rounded corners r 0.010 in plan, edge bevel 0.004 (soft). Hollow from above: floor at z 0.0035, wall thickness 0.003, so the PCB lies inside it. Outer side walls very slightly drafted (1 deg)."},
+    {"id": "feet", "count": 4, "size": [0.030, 0.020, 0.003], "x": [-0.115, 0.115], "y": [-0.080, 0.080], "note": "Black rubber pads under the tray, corners."},
+    {"id": "split_shadow", "note": "Visible dark seam between tray top (0.020) and cover bottom (0.0215): a 0.0015 recessed band, near-black #1a1a1a, on all four sides."},
+    {"id": "rear_ports", "count": 5, "note": "Openings in the back wall (y +0.110) for the 5 jacks of 50_pcb: each 0.016 wide x 0.012 tall, centres x = -0.120 + 0.034*k (k=0..4), z 0.0105. Dark inside."},
+    {"id": "glow_lip", "z": [0.020, 0.0235], "note": "Thin 0.004-wide frame on the tray top edge all round; emission orange. Visible ONLY inside the cut: BOOLEAN INTERSECT with cutter."}
+   ]
+  },
+  "30_cover": {
+   "what": "Top cover: hollow rounded shell with recessed top panel seam, vent slots, chrome-ringed logo disc with glass cubes, glowing front status icons. Cut by the cutter.",
+   "envelope": {"min": [-0.151, -0.111, 0.0215], "max": [0.151, 0.111, 0.062]},
+   "material": "cover plastic #c4bfb4 rough 0.42 coat 0.15; vent slots near-black; icons emission #7cc8ff strength 6; logo: chrome ring, navy disc #141c2e coat 1, glass cubes #7fd6cf transmission 0.6 + emission 0.6, core cube emission #e8401c",
+   "attaches_to": ["20_tray", "40_antennas"],
+   "items": [
+    {"id": "shell", "x": [-0.150, 0.150], "y": [-0.110, 0.110], "z": [0.0215, 0.056], "note": "Plan corner radius 0.012, top edge bevel 0.008 (soft pillow edge), bottom edge bevel 0.002. Hollow, wall 0.0025 (solidify inward), open bottom. Front face: a 0.0015 step-in at z 0.040 so the front has an upper lip and a lower band (see refs r_0.5: two-tone front)."},
+    {"id": "top_panel_seam", "note": "Groove 0.0012 wide, 0.0006 deep on top face, rounded rectangle inset 0.009 from left/right/front edges and 0.030 from the back edge (back strip holds the slots). Corner r 0.006."},
+    {"id": "vent_grid", "count": 63, "note": "7 rows x 9 columns of short slots on top, back-RIGHT: slot 0.015 x 0.004 (x by y), rounded ends, pitch x 0.017, pitch y 0.007, first slot centre (0.0215, 0.0985) going +x and -y. Real recessed cuts 0.0015 deep (boolean or inset), dark bottoms."},
+    {"id": "long_slots", "count": 5, "note": "Back-LEFT on top: slots 0.018 x 0.0035, centres x = -0.114 + 0.021*k, y = 0.0955."},
+    {"id": "side_slots", "count": 12, "note": "Right side wall upper band: vertical-ish slots 0.002 x 0.008 pitch 0.006, centred y, z 0.045 (seen r_3.5 at the cut edge)."},
+    {"id": "logo", "centre": [-0.075, -0.035, 0.056], "note": "Chrome torus ring major r 0.047 minor r 0.0028 sitting in a 0.0008 recess; navy disc r 0.046 thick 0.0012; six flat glass tiles (0.014 x 0.009 x 0.0025) at r 0.026, angles 90 + 60k deg, each rotated tangentially, with thin bright edge; centre cube 0.010 x 0.010 x 0.004 orange-red. Thin light lines (0.0005) from centre to each tile."},
+    {"id": "status_icons", "note": "On the FRONT face upper band (y -0.110, z 0.046), from x -0.032 to +0.115: power, globe, '2.4G', '5G', '6G', a small square; pitch 0.027, icon height 0.0065. Glowing light-blue. Use the image tex/router_front.png made by tools/decals.py (copied from test01) or draw with geometry/text curves; either is fine."},
+    {"id": "cut_rule", "note": "shell, ring, disc, tiles, core: BOOLEAN DIFFERENCE with cutter."}
+   ]
+  },
+  "40_antennas": {
+   "what": "Six flat paddle antennas on cylindrical hinges: one on the left side, four along the back edge, one on the right side. Each has an opaque white version (cut away) and a glass twin with orange rim glow plus internals (black coax, brass sleeve, white collar) that shows inside the cut.",
+   "envelope": {"min": [-0.20, -0.08, 0.020], "max": [0.20, 0.15, 0.25]},
+   "material": "white plastic #cdc8bd rough 0.4; glass: transmission 1 rough 0.28 IOR 1.2 + orange fresnel rim emission #ff5a14 strength 6; brass metallic #b88a3c; collar #f0efe8; coax black",
+   "attaches_to": ["30_cover", "50_pcb"],
+   "items": [
+    {"id": "hinges", "count": 6, "r": 0.0105, "length": 0.028, "note": "Barrel, rounded ends. Positions (x, y, z): A0 (-0.156, -0.060, 0.034) axis Y; A1 (-0.105, 0.114, 0.034) axis X; A2 (-0.025, 0.114, 0.034); A3 (0.045, 0.114, 0.034); A4 (0.115, 0.114, 0.034); A5 (0.156, 0.060, 0.034) axis Y. Each barrel sits in a 0.012-deep socket notch of the cover edge (cover keeps its shape; the barrel half-buries into it, overlap allowed in interfaces)."},
+    {"id": "paddles", "count": 6, "size": [0.024, 0.011, 0.205], "note": "Rounded-rectangle section, fully rounded tip (r 0.012), bottom attaches to the hinge with a 0.016-long neck. Tilts: A0 (back 0, side -18 deg), A1 (-5, -6), A2 (-5, -2), A3 (-5, +2), A4 (-5, +6), A5 (0, +18)."},
+    {"id": "internals", "count": 6, "note": "Inside each paddle: coax 0.0011 r from hinge to z+0.13; brass sleeve r 0.0022 length 0.055 centred at +0.115; white collar r 0.0032 length 0.006 at +0.143. Visible only through glass."},
+    {"id": "cut_rule", "note": "Opaque paddle + hinge: DIFFERENCE with cutter. Glass paddle + glass hinge: INTERSECT with cutter. Internals: no boolean (hidden by opaque paddle outside the cut)."}
+   ]
+  },
+  "50_pcb": {
+   "what": "Main board inside the tray: dark green, dense SMD population, two BGA radio chips, EW8800 CPU, RF shield cans, inductors, 5 Ethernet jacks at the back, blue LEDs at the front edge, coax cables up to antennas A2-A4.",
+   "envelope": {"min": [-0.140, -0.100, 0.0035], "max": [0.140, 0.105, 0.040]},
+   "material": "board: tex/pcb_diff.png + pcb_rough.png (from tools/pcb_tex.py) with coat; parts: black epoxy, tan ceramic caps, silver BGA tex/bga.png, CPU lid tex/cpu.png, shields brushed metal, jacks dark grey with gold pins, LEDs emission #7cc8ff",
+   "attaches_to": ["20_tray", "40_antennas"],
+   "items": [
+    {"id": "board", "x": [-0.135, 0.135], "y": [-0.095, 0.095], "z": [0.0040, 0.0056], "note": "Bevel 0.0004. Mounting holes at the 4 corners (r 0.003, gold ring)."},
+    {"id": "smd", "count": 1400, "note": "From tex/pcb_layout.json 'smd' (u,v,rot,kind): x = -0.135 + u*0.270, y = 0.095 - v*0.190. Sizes r 0.0019x0.0010x0.0007, c 0.0021x0.0012x0.0011 tan, sot 0.0026x0.0018x0.0010. Batch into a few meshes."},
+    {"id": "bga", "count": 2, "note": "Layout 'bga' (u,v,s): square s*0.270 side, 0.0016 thick, dot-grid texture, silver-grey."},
+    {"id": "cpu", "count": 1, "note": "Layout 'cpu': green substrate 1.25x, silver lid with EW8800 marking."},
+    {"id": "small_ic", "note": "Layout 'small_ic': 0.008 square black, 0.0014 thick, with 0.0004 pin rows on two sides."},
+    {"id": "shields", "count": 5, "note": "Black-grey RF cans 0.015 x 0.012 x 0.008 in a row behind the left BGA: centres x = -0.085 + 0.017*k, y = 0.060 (see r_3.5 dark boxes near back-left)."},
+    {"id": "inductors", "count": 4, "note": "Layout 'inductors': 0.0085 square, 0.006 tall, dark."},
+    {"id": "jacks", "count": 5, "note": "Back edge: 0.016 x 0.020 x 0.013, centres x = -0.120 + 0.034k, y 0.090, opening facing +Y into the tray's rear_ports, gold contact strip inside."},
+    {"id": "leds", "count": 7, "note": "Front edge row y -0.088, x from -0.090 step 0.030, 0.003 x 0.0018 x 0.0012, emission blue."},
+    {"id": "cables", "count": 3, "note": "Bezier tubes r 0.0012 from board points (-0.02,0.06),(0.05,0.03),(0.11,0.02) at z 0.0076 up to the bottom of hinges A2, A3, A4 (stop 0.008 short of hinge centre, on the -Y side). A2's cable is white, others black."}
+   ]
+  }
+ },
+ "interfaces": {
+  "tray_to_cover": "Tray top at z 0.020; cover bottom at 0.0215; the 0.0015 gap is the dark seam (20_tray builds the recessed dark band, 30_cover just starts at 0.0215). Both share plan size 0.300 x 0.220, corner r 0.010-0.012.",
+  "tray_to_pcb": "Board sits on 4 standoffs (20_tray builds them: r 0.003, z 0.0035-0.0040 at board corners inset 0.008). 50_pcb board bottom at 0.0040.",
+  "cover_to_antennas": "Hinge barrels sit half-buried in the cover's back edge/sides at z 0.034. 30_cover does NOT cut notches; overlap of up to 0.011 between barrel and cover wall is intended and allowed.",
+  "pcb_to_antennas": "Cables (50_pcb) end at hinge bottoms of A2-A4 given in 40_antennas. Overlap of cable tip with hinge allowed (0.002).",
+  "jacks_to_ports": "50_pcb jacks' back faces at y 0.100, tray back wall inner face at y 0.107, rear_ports openings line up with jack centres.",
+  "cutter": "12_cutter runs first and puts ctx.shared['cutter'], ctx.shared['cut_diff'](ob), ctx.shared['cut_keep'](ob). Every section calls these on the pieces listed in its cut_rule. 90_shot animates cutter.location.x."
+ },
+ "shot_only_parts": {
+  "80_set": "World space. Wooden console table (top at z 0.765, 2.4 x 0.45 x 0.05, oak CC0 texture tinted #b0662e) behind a dark slate sofa (back panel mustard knit) — layout of production/EW/test01/scene.py room (floor, walls, bookshelf, TV with landscape, poster, framed picture, kitchen with microwave/kettle, floor lamp, plant pot with snake plant and a stack of 3 books on the console right of the router). Router root placed at world (1.6, -1.62, 0.765).",
+  "85_waves": "Wi-Fi waves from frame 200: thin bright rim spheres every 12 frames growing 0.025 m/frame to r 3.0, plus moving contour lines on all surfaces (distance bands 0.30 m) — logic in production/EW/test01/scene.py.",
+  "90_shot": "Camera keys, cutter animation, lights, AgX look. Camera keys from refs (see shot.json)."
+ },
+ "views": {
+  "hero": {"dir": [-0.8, -1.1, 0.55], "zoom": 1.6, "focus": [0.0, 0.0, 0.04]},
+  "front_close": {"dir": [0.1, -1.0, 0.15], "zoom": 3.0, "focus": [0.04, -0.11, 0.045]},
+  "logo_close": {"dir": [-0.3, -0.6, 1.0], "zoom": 5.0, "focus": [-0.075, -0.035, 0.056]},
+  "board_close": {"dir": [-0.4, -0.9, 0.8], "zoom": 3.0, "focus": [0.05, 0.0, 0.006]}
+ }
+}

@@ -1,0 +1,6 @@
+# Brief: 12_cutter + 20_tray (cut volume, bottom tray)
+You own parts/12_cutter.py AND parts/20_tray.py.
+12_cutter: per parts.json 12_cutter. Create the cutter mesh (hide_render, display wire), parent to root, default location so its left face is at x +0.235; material cut_glow (emission #fff1d8 1.5) on it so boolean-new faces glow warm like the cut edge in refs/r_3.5. Put ctx.shared['cutter'], ctx.shared['cut_diff'](ob) and ctx.shared['cut_keep'](ob) (add BOOLEAN DIFFERENCE / INTERSECT, solver EXACT, placed as the LAST modifier except Weighted Normal). Test: a preview with the cutter manually at cut_x -0.034 (temporary env var or argument inside your own file only, e.g. os.environ.get('CUT_X')) proves a box gets cut.
+20_tray: per parts.json 20_tray (v2). To the viewer: the lower, slightly darker, warm-grey band of the router (refs/r_0.5 lower band, r_3.5 shows it holding the board with an orange glowing lip inside the cut). Must have: hollow tray with soft bevels, 4 feet, 4 standoffs, dark seam band, 5 rear ports, glow lip (cut_keep). Clean NEW plastic, slight coat.
+Keep clear: board 0.0040-0.0056 at x ±0.135 y ±0.095; jacks at y 0.080-0.100; cover starts z 0.0215.
+Report: counts (feet 4, standoffs 4, ports 5), [report] lines.
