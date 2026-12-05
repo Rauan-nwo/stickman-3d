@@ -66,22 +66,24 @@ DV.track([
 // ---------- игра героев: эмоции и действия (ресёрч поз raw/research/2026-12-05-rig-poses-catalog.md) ----------
 HK.emote([
   [0, { eyes: 'lid', mouth: 'smile', brows: [.1, 0] }],                                   // последняя смена: спокойная гордость
-  [ls(3), { eyes: 'lid', mouth: 'smile', brows: [.3, .1], tilt: -.06 }],                    // «You weren't supposed to see it» — смущён
+  [ls(3), { eyes: 'lid', mouth: 'smile', brows: [.3, .1], tilt: -.06, shrug: .8 }],
+  [le(3) + .2, { eyes: 'lid', mouth: 'smile', brows: [.2, .1] }],                    // «You weren't supposed to see it» — смущён
   [ls(6), { eyes: 'flat', mouth: 'flat', brows: [.2, 0], lean: .04 }],                     // учит: серьёзен
   [le(7), { eyes: 'lid', mouth: 'smile', brows: [.1, 0] }],
-  [E.dust, { eyes: 'wideS', mouth: 'flat', brows: [.6, -.2], headDy: -8, breath: .6 }],   // слушает крышу
-  [ls(13), { eyes: 'wide', mouth: 'shout', brows: [.8, -.4], lean: -.1, breath: 1 }],      // «Back! Now!»
-  [E.ring, { eyes: 'wideS', mouth: 'O', brows: [.7, -.3], sweat: 1, breath: 1 }],           // после удара: шок
-  [E.see_dev, { eyes: 'wide', mouth: 'frown', brows: [.6, -.5], sweat: 1, breath: .8 }],   // видит Дев
-  [ls(16), { eyes: 'flat', mouth: 'frown', brows: [.2, -.6], lean: .08, breath: .6 }],     // «Don't touch that rock» — жёстко
+  [E.dust, { eyes: 'wideS', mouth: 'flat', brows: [.6, -.2], headDy: -8, breath: .6, hunch: .5, crouch: .12 }],   // слушает крышу, вжал голову   // слушает крышу
+  [ls(13), { eyes: 'wide', mouth: 'shout', brows: [.8, -.4], lean: -.1, breath: 1, crouch: .35, hunch: .6 }],      // «Back! Now!»
+  [E.ring, { eyes: 'wideS', mouth: 'O', brows: [.7, -.3], sweat: 1, breath: 1, crouch: .55, hunch: .5 }],   // склонился над вами           // после удара: шок
+  [E.see_dev + .8, { eyes: 'wide', mouth: 'frown', brows: [.6, -.5], sweat: 1, breath: .8, crouch: .85, hunch: .4 }],   // присел к Дев   // видит Дев
+  [ls(16), { eyes: 'flat', mouth: 'frown', brows: [.2, -.6], lean: .08, breath: .6, crouch: .85 }],
+  [le(17) + .1, { eyes: 'flat', mouth: 'frown', brows: [.3, -.5], breath: .6 }],   // встаёт и идёт к телефону     // «Don't touch that rock» — жёстко
   [E.look_up, { eyes: 'lid', mouth: 'flat', brows: [.5, -.2], breath: .5 }],
-  [E.give, { eyes: 'lid', mouth: 'flat', brows: [.5, -.4], tilt: .08, breath: .4 }],      // отдаёт воздух: нежность и тяжесть
+  [E.give, { eyes: 'lid', mouth: 'flat', brows: [.5, -.4], tilt: .08, breath: .4, hunch: .3 }],      // отдаёт воздух: нежность и тяжесть
   [ls(22), { eyes: 'lid', mouth: 'smile', brows: [.4, -.3], tilt: .06 }],                  // «So walk fast» — подбадривает
   [E.choice1, { eyes: 'flat', mouth: 'flat', brows: [.4, -.3], breath: .5 }],
 ]);
 DV.emote([
   [0, { eyes: 'wide', mouth: 'smile', brows: [.3, .1] }],
-  [ls(4), { eyes: 'lid', mouth: 'laugh', brows: [.3, .2], tilt: .08 }],                   // подкалывает Кэла
+  [ls(4), { eyes: 'lid', mouth: 'laugh', brows: [.3, .2], tilt: .08, hipDx: 18 }],                   // подкалывает Кэла
   [le(4) + .4, { eyes: 'wide', mouth: 'smile', brows: [.2, 0] }],
   [ls(12), { eyes: 'lid', mouth: 'laugh', brows: [.4, .2], tilt: -.08 }],                  // «happy retirement» — шутка перед ударом
   [E.crack, { eyes: 'wide', mouth: 'O', brows: [.9, -.2], lean: -.08, breath: 1 }],

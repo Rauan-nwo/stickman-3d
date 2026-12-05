@@ -1,0 +1,64 @@
+# E003 — музыка живыми сэмплированными инструментами (GeneralUser GS через FluidSynth), как в L006.
+# Правила «1917»: музыка не комментирует; низ = угроза; перед событием уходит; после обвала — без мелодии, одна нота-надежда; финал части — пульс.
+import os, subprocess, tempfile, json, sys
+import numpy as np, soundfile as sf, mido
+from pedalboard import Pedalboard, Reverb, HighpassFilter, Compressor
+SR = 48000
+FS = 'C:/dev/tools/samples/fluidsynth/fluidsynth-v2.6.3-win10-x64-cpp11/bin/fluidsynth.exe'
+SF2 = 'C:/dev/tools/samples/generaluser/GeneralUser-GS.sf2'
+PROG = {'nylon': 24, 'piano': 0, 'strings': 49, 'cello': 42, 'contrabass': 43, 'timpani': 47, 'celesta': 8, 'tremolo': 44, 'pad': 89}
+PAN = {'nylon': 52, 'piano': 70, 'strings': 64, 'cello': 54, 'contrabass': 64, 'timpani': 64, 'celesta': 84, 'tremolo': 64, 'pad': 64}
+T = json.load(open('timeline.json', encoding='utf-8')); E, LN, DUR = T['ev'], T['lines'], T['dur']
+rng = np.random.default_rng(3); ev = []; chans = {}
+def ch(i):
+    if i not in chans: chans[i] = [c for c in range(16) if c != 9 and c not in chans.values()][0]
+    return chans[i]
+def note(i, t, m, d, v, hum=.012):
+    c = ch(i); t = max(0, t + rng.normal(0, hum)); v = int(np.clip(v * (1 + rng.normal(0, .1)), 6, 127)); ev.append((t, 'on', c, m, v)); ev.append((t + d, 'off', c, m, 0))
+def cc(i, t, ctl, val): ev.append((t, 'cc', ch(i), ctl, int(val)))
+def swell(i, t0, t1, a, b, steps=24):  # громкость (CC11) плавно
+    for k in range(steps + 1): cc(i, t0 + (t1 - t0) * k / steps, 11, a + (b - a) * k / steps)
+# ---- хук: низкие струнные тремоло (ля), высокий одинокий тон челесты, уходит в титр
+h0, h1 = 0.0, E['title_end']
+for m in (33, 45): note('tremolo', h0 + .3, m, h1 - .5, 58)
+swell('tremolo', h0, 1.5, 20, 70); swell('tremolo', E['title'] - .5, h1, 70, 0)
+for t in (1.2, 4.0): note('celesta', t, 93, 2.2, 34)
+# ---- последняя смена: тёплые струнные (ре мажор) + тема Хэнка на нейлоне (ре-фа#-ля-соль … ре)
+s0, s1 = E['cage'] + 1.5, E['dust'] - 3.5
+CH = [[50, 57, 62, 66], [47, 54, 59, 62], [43, 55, 59, 62], [45, 52, 57, 61]]   # D  Bm  G  A
+bar = 4.4; t = s0; i = 0
+while t < s1 - 1:
+    for m in CH[i % 4]: note('strings', t, m, bar * .98, 44)
+    t += bar; i += 1
+swell('strings', s0, s0 + 4, 0, 72); swell('strings', s1 - 3, s1, 72, 0)
+THEME = [(62, 1), (66, 1), (69, 1.5), (67, .5), (66, 1), (62, 2)]
+for st in np.arange(s0 + 2.2, s1 - 8, 13.2):
+    t = st
+    for m, d in THEME: note('nylon', t, m, d * .55 * .95, 62, hum=.018); t += d * .55
+# ---- после обвала: виолончель и контрабас (ми минор, низ), с «Cal. Cal!» и до конца; одна нота фортепиано — надежда
+a0 = E['ring'] + 2.5
+note('contrabass', a0, 28, DUR - a0, 60, 0); note('cello', a0 + 3, 40, DUR - a0 - 3, 48, 0)
+note('cello', E['look_up'], 47, E['choice1'] - E['look_up'], 40, 0)                         # квинта добавляется, когда «воздух встал»
+note('cello', E['give'], 43, E['choice1'] - E['give'], 42, 0)                                # малая секста на «One to wear» — тяжесть
+swell('contrabass', a0, a0 + 6, 0, 80); swell('cello', a0 + 3, a0 + 9, 0, 70)
+for t in (E['see_dev'] + 5, E['give'] + 1.2): note('piano', t, 88, 3.5, 30)
+# ---- выбор: литавры как сердце, тише к концу
+for k, t in enumerate(np.arange(E['choice1'], E['choice1_end'] + 6, .82)): note('timpani', t, 40, .3, min(46, 22 + k * 6), 0); note('timpani', t + .22, 40, .3, min(30, 14 + k * 4), 0)   # вступают с тишины, без испуга
+# ---- рендер
+mid = mido.MidiFile(ticks_per_beat=960); tr = mido.MidiTrack(); mid.tracks.append(tr); tr.append(mido.MetaMessage('set_tempo', tempo=500000))
+for i, c in chans.items():
+    tr.append(mido.Message('program_change', channel=c, program=PROG[i])); tr.append(mido.Message('control_change', channel=c, control=10, value=PAN[i]))
+    tr.append(mido.Message('control_change', channel=c, control=91, value=0)); tr.append(mido.Message('control_change', channel=c, control=7, value=100))
+ev.sort(key=lambda e: (e[0], 0 if e[1] == 'off' else 1)); last = 0
+for t, k, c, m, v in ev:
+    tick = int(round(t * 1920)); dt = max(0, tick - last); last = max(last, tick)
+    if k == 'on': tr.append(mido.Message('note_on', channel=c, note=m, velocity=v, time=dt))
+    elif k == 'off': tr.append(mido.Message('note_off', channel=c, note=m, velocity=0, time=dt))
+    else: tr.append(mido.Message('control_change', channel=c, control=m, value=v, time=dt))
+tr.append(mido.MetaMessage('end_of_track', time=3 * 1920))
+td = tempfile.mkdtemp(); mp, wp = os.path.join(td, 'm.mid'), os.path.join(td, 'm.wav'); mid.save(mp)
+subprocess.run([FS, '-ni', '-q', '-R', '0', '-C', '0', '-g', '0.6', '-r', str(SR), '-F', wp, SF2, mp], check=True, capture_output=True)
+y, _ = sf.read(wp, dtype='float32', always_2d=True); y = y.T
+y = Pedalboard([HighpassFilter(28), Reverb(room_size=.85, damping=.6, wet_level=.32, dry_level=.8, width=1.0), Compressor(threshold_db=-22, ratio=1.6, attack_ms=40, release_ms=400)])(y, SR)
+n = int((DUR + 1) * SR); y = y[:, :n] if y.shape[1] >= n else np.pad(y, ((0, 0), (0, n - y.shape[1])))
+sf.write('audio/music.wav', y.T, SR); print('music ok', round(np.abs(y).max(), 2))

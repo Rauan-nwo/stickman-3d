@@ -433,11 +433,11 @@ function limbsFor(S, p) {
   const st = S.stances[p.stance || S.stance] || {}, out = p.legs ? [...p.legs] : [...(st.limbs || [])], rig = S.rig, u = S.u ?? 1;
   if (st.arms === 'auto' || p.arms) {
     for (const i of [0, 1]) {
-      const sd = i ? 1 : -1, sh = rig.sh[i], A = p.arms && p.arms[i];
+      const sd = i ? 1 : -1, sh = p.shrug ? [rig.sh[i][0], rig.sh[i][1] - p.shrug * 38 * u] : rig.sh[i], A = p.arms && p.arms[i];
       if (A === null) continue;
       const H = i ? p.hR : p.hL, B = (i ? p.bR : p.bL) ?? 1;
       const to = A && A.to ? A.to : H ? [sh[0] + sd * H[0] * u, sh[1] + H[1] * u] : [sh[0] + sd * -15 * u, sh[1] + 215 * u];
-      out.push({ a: A && A.from ? A.from : sh, b: to, L: (A && A.L) ?? rig.armL, bend: (A && A.bend) ?? -B * sd, sag: (A && A.sag) ?? rig.sag, w: A && A.w, layer: (A && A.layer) || rig.armLayer || 'front', hand: A && A.hand !== undefined ? A.hand : S.hand.r, ...(S.armStyle === 'elbow' ? { ik: true, side: sd, elbow: A && A.elbow, via: A && A.via } : {}) });
+      out.push({ a: A && A.from && !p.shrug ? A.from : sh, b: to, L: (A && A.L) ?? rig.armL, bend: (A && A.bend) ?? -B * sd, sag: (A && A.sag) ?? rig.sag, w: A && A.w, layer: (A && A.layer) || rig.armLayer || 'front', hand: A && A.hand !== undefined ? A.hand : S.hand.r, ...(S.armStyle === 'elbow' ? { ik: true, side: sd, elbow: A && A.elbow, via: A && A.via } : {}) });
     }
   }
   return out;
@@ -452,7 +452,7 @@ function toonLimb(x, pts, w, col, ink, lw) {
   x.globalAlpha = .26; x.translate(w * .2, w * .12); path(); x.lineWidth = w * .4; x.strokeStyle = '#000'; x.stroke();
   x.restore();
 }
-function drawLimbs(x, limbs, layer, S, hipDy) {
+function drawLimbs(x, limbs, layer, S, hipDy, hipDx = 0) {
   const ink = S.colors.ink; let any = false;
   for (const L of limbs) {
     if ((L.layer || 'back') !== layer) continue; any = true;
@@ -460,8 +460,9 @@ function drawLimbs(x, limbs, layer, S, hipDy) {
       const w = L.w ?? S.limbW, lw = S.toonLw ?? S.lw * .8;
       if (L.pts) { const foot = L.pts.length === 2 && !L.hip && !L.col && S.shoeCol; toonLimb(x, L.hip && hipDy ? [[L.pts[0][0], L.pts[0][1] + hipDy], ...L.pts.slice(1)] : L.pts, foot ? (S.footW ?? w) : w, foot ? S.shoeCol : (L.col || S.legCol || ink), ink, lw); continue; }
       if (L.ik) { const r = L.via ? { b: L.b, e: L.via } : elbowIK(L.a, L.b, L.L, Math.sign(L.a[0] - S.body.x) || L.side, L.elbow);   /* «наружу» — от фактического плеча: со спины плечи зеркальны */ toonLimb(x, [L.a, r.e, r.b], w, L.col || S.armCol || ink, ink, lw); L.b = r.b; continue; }
-      const a = L.hip && hipDy ? [L.a[0], L.a[1] + hipDy] : L.a, pk = S.rig && S.rig.plantLegs, d = Math.hypot(L.b[0] - a[0], L.b[1] - a[1]);
-      const LL = pk != null ? 2 * Math.hypot(d / 2, d * pk) : Math.max(L.L, d * 1.001), r = elbowIK(a, L.b, LL, 0, (Math.sign(L.bend ?? 1) || 1) * (pk != null ? -1 : 1));
+      const a = L.hip && (hipDy || hipDx) ? [L.a[0] + hipDx, L.a[1] + hipDy] : L.a, pk = S.rig && S.rig.plantLegs, d = Math.hypot(L.b[0] - a[0], L.b[1] - a[1]);
+      const d0 = Math.hypot(L.b[0] - L.a[0], L.b[1] - L.a[1]), crouching = L.hip && hipDy > 20;   // присед: длина ноги не меняется — колено сгибается (до 2026-12-05 нога просто укорачивалась)
+      const LL = pk != null ? Math.max(2 * Math.hypot(d / 2, d * pk), crouching ? 2 * Math.hypot(d0 / 2, d0 * pk) : 0) : Math.max(L.L, d * 1.001), r = elbowIK(a, L.b, LL, 0, crouching ? (S._kneeDir ? -S._kneeDir : -(Math.sign(L.a[0] - (S.body.x || 0)) || 1)) : (Math.sign(L.bend ?? 1) || 1) * (pk != null ? -1 : 1));
       toonLimb(x, [a, r.e, r.b], w, L.col || S.legCol || ink, ink, lw); continue;
     }
     const w = L.w ?? S.limbW, col = L.col || ink;
@@ -476,7 +477,7 @@ function drawLimbs(x, limbs, layer, S, hipDy) {
       const LL = pk != null ? 2 * Math.hypot(d / 2, d * pk) : L.L, kn = (Math.sign(L.bend ?? 1) || 1) * (pk != null ? -1 : 1);
       elbowArm(x, a, L.b, LL, 0, kn, w, col, null, S.shade, S.limbLook === 'tube' ? { ink: S.colors.ink } : null);
     }
-    else { const a = L.hip && hipDy ? [L.a[0], L.a[1] + hipDy] : L.a; hose(x, a, L.b, Math.max(L.L, Math.hypot(L.b[0] - a[0], L.b[1] - a[1]) * (L.min ?? 1.04)), L.bend ?? 1, w, col, L.sag ?? .5); }
+    else { const a = L.hip && (hipDy || hipDx) ? [L.a[0] + hipDx, L.a[1] + hipDy] : L.a; hose(x, a, L.b, Math.max(L.L, Math.hypot(L.b[0] - a[0], L.b[1] - a[1]) * (L.min ?? 1.04)), L.bend ?? 1, w, col, L.sag ?? .5); }
   }
   if (any) for (const L of limbs) if ((L.layer || 'back') === layer && L.hand && !L.pts) {
     const h = typeof L.hand === 'number' ? { r: L.hand } : L.hand;
@@ -640,10 +641,13 @@ export function drawStickman(x, S, p = {}, { only } = {}) {
   const held = [...(p.limbs ? [] : st.props || []), ...(p.held || [])];
   x.save(); x.translate(p.dx || 0, p.dy || 0); x.lineCap = 'round'; x.lineJoin = 'round';
   if (p.rot) { const py = p.rotY ?? S.body.y; x.translate(0, py); x.rotate(p.rot); x.translate(0, -py); }
-  const sq = p.sq || 0, bob = p.bob || 0, lean = p.lean || 0, upper = sq || bob || lean, hipDy = bob + sq * 60 * u;
+  // суставы 2026-12-05 (ресёрч поз): crouch 0…1 — бедро вниз, колени гнутся сами (ноги — шланги постоянной длины); hipDx — перенос веса; hunch — сутулость (корпус вперёд, голова ниже)
+  const crouch = p.crouch || 0, hipDx = (p.hipDx || 0) * u, hunch = p.hunch || 0;
+  const sq = p.sq || 0, bob = p.bob || 0, lean = (p.lean || 0) + hunch * .18 * (p.facing ?? 1) * (p.view && p.view !== 'front' && p.view !== 'back' ? 1 : 0), upper = sq || bob || lean || crouch || hipDx || hunch, hipDy = bob + sq * 60 * u + crouch * 175 * u;
   if (base && S.shadow) { x.fillStyle = 'rgba(30,20,20,.18)'; x.beginPath(); x.ellipse(0, S.shadow.y, S.shadow.rx * (1 + bob / (300 * u)), S.shadow.ry, 0, 0, TAU); x.fill(); }
-  if (base) drawLimbs(x, limbs, 'back', S, hipDy);
-  if (upper) { x.save(); x.translate(0, S.rig.hipY + hipDy); x.rotate(lean); x.scale(1 + sq * .6, 1 - sq); x.translate(0, -S.rig.hipY); }
+  S._kneeDir = VW && VW.view !== 'back' ? VW.facing : 0;   // в 3/4 и профиль колени вперёд, анфас — наружу
+  if (base) drawLimbs(x, limbs, 'back', S, hipDy, hipDx);
+  if (upper) { x.save(); x.translate(hipDx, S.rig.hipY + hipDy); x.rotate(lean); x.scale(1 + sq * .6 + hunch * .04, 1 - sq - hunch * .05); x.translate(0, -S.rig.hipY); }
   if (base) {
     drawLimbs(x, limbs, 'behind', S, 0);                           // за телом, но вместе с корпусом: дальняя рука в виде сбоку
     for (const h of held) if (h.layer === 'behind') h.draw(x, S, p);

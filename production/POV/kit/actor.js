@@ -88,8 +88,10 @@ export class PovActor {
       if (!s.awake) pose.eyes = 'closed';                                              // спит/без сознания — глаза закрыты, что бы ни стояло в эмоциях
       // плавный поворот (2026-12-05): смена вида — наплыв со старого кадра за .25 с и лёгкое сжатие по ширине, как разворот карточки
     const x = this.ctx;
-    if (this.viewT === t && this.lastDrawT !== undefined) { if (!this.prevC) { this.prevC = document.createElement('canvas'); this.prevC.width = CW; this.prevC.height = CH; } const pc = this.prevC.getContext('2d'); pc.clearRect(0, 0, CW, CH); pc.drawImage(x.canvas, 0, 0); this.hasPrev = true; }
-    const kv = clamp((t - (this.viewT ?? -9)) / .25), squash = 1 - .1 * Math.sin(kv * Math.PI);
+    const contiguous = this.lastDrawT !== undefined && t - this.lastDrawT > 0 && t - this.lastDrawT < .1;   // перескок времени или склейка — без наплыва (иначе всплывал кадр из другой сцены)
+    if (!contiguous) { this.hasPrev = false; this.lastV = null; }
+    if (this.viewT === t && contiguous) { if (!this.prevC) { this.prevC = document.createElement('canvas'); this.prevC.width = CW; this.prevC.height = CH; } const pc = this.prevC.getContext('2d'); pc.clearRect(0, 0, CW, CH); pc.drawImage(x.canvas, 0, 0); this.hasPrev = true; }
+    const kv = clamp((t - (this.viewT ?? -9)) / .14), squash = 1;   // короткий наплыв без сжатия
     x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, CW, CH);
     if (this.hasPrev && kv < 1) { x.globalAlpha = 1 - ease(kv); x.drawImage(this.prevC, 0, 0); x.globalAlpha = ease(kv); }
     x.translate(CW / 2, FEET_Y); x.scale(squash, 1); this.char.draw(x, pose); x.globalAlpha = 1; this.tex.needsUpdate = true; this.lastDrawT = t; this.state = { view: 'lie' }; return; }
@@ -108,10 +110,16 @@ export class PovActor {
       if (this.talkK > .01) face = face.clone().lerp(toCam, .75 * this.talkK).normalize(); }
     this.faceDir = face.clone(); this.lastPos = p;
     let { view, facing } = viewFor(face, toCam, right);
+    { const B = { front: [-1, .42], threeQuarter: [.42, 1.15], side: [1.15, 2.2], back: [2.2, 9] }, a0 = Math.acos(clamp(face.x * toCam.x + face.z * toCam.z, -1, 1));   // гистерезис вида: не переключать у самой границы
+      if (!(this.lastDrawT !== undefined && t - this.lastDrawT > 0 && t - this.lastDrawT < .1)) { this.lastV = null; this.lastFacing = null; }
+      if (this.lastV && !p.moving && a0 > B[this.lastV][0] - .12 && a0 < B[this.lastV][1] + .12) view = this.lastV; this.lastV = view; }
     // гистерезис стороны (приёмка 2026-12-04: сидящий «дёргается то влево, то вправо»): сторону меняем, только если герой ясно повернулся (> 15° от камеры) и не раньше чем через 1.2 с
-    { const dr = face.x * right.x + face.z * right.z; if (this.lastFacing && (Math.abs(dr) < .26 || t - (this.facingT ?? -9) < 1.2) && !p.moving) facing = this.lastFacing; if (facing !== this.lastFacing) { this.lastFacing = facing; this.facingT = t; } }
+    { const dr = face.x * right.x + face.z * right.z; if (this.lastFacing && (Math.abs(dr) < .34 || t - (this.facingT ?? -9) < 2.0) && !p.moving) facing = this.lastFacing; if (facing !== this.lastFacing) { this.lastFacing = facing; this.facingT = t; } }
     const key = view + facing; if (key !== this.lastView) { this.lastView = key; this.viewT = t; }
-    const turnSq = .05 * Math.sin(clamp((t - this.viewT) / .18) * Math.PI);          // перенос веса при смене вида
+    const turnSq = .02 * Math.sin(clamp((t - this.viewT) / .25) * Math.PI);          // перенос веса при смене вида (мягче)
+    // лицо доворачивается плавно внутри вида (замечание 2026-12-05: смена вида «бьёт по глазам»): к границе вида лицо уже почти там, где будет в соседнем — скачок мал
+    const faceAng = Math.acos(clamp(face.x * toCam.x + face.z * toCam.z, -1, 1)), fs = facing || 1;
+    const turnC = view === 'front' ? fs * .28 * clamp(faceAng / .42) : view === 'threeQuarter' ? fs * .22 * ((faceAng - .78) / .73) : 0;
     // поза тела
     let pose;
     if (p.moving) { const st = stepPose(this.char, 0, { view, facing, stride: s.stride ?? 210 }), cyc = st.adv * u;   // длина цикла шага в метрах
@@ -120,6 +128,7 @@ export class PovActor {
     else if (s.sit) { const f = facing || 1, hy = S.rig.hipY, hx = (floorSit ? [40 * f, 168 * f] : [-70 * f, 130 * f]).sort((a, b) => a - b);   // кисти: левому плечу — левая цель (иначе руки крест-накрест)
       pose = { view: view === 'front' || view === 'back' ? 'threeQuarter' : view, facing: f, stance: (floorSit ? 'floor' : 'sit') + (f > 0 ? 'R' : 'L'), arms: floorSit ? [{ to: [hx[0], hy - 60] }, { to: [hx[1], hy - 66] }] : [{ to: [hx[0], hy - 20] }, { to: [hx[1], hy - 14] }] }; }
     else pose = { ...gait(this.char, 'stand', t * .25 + this.seed, { view, facing }), sq: turnSq };
+    pose.turn = (pose.turn || 0) + turnC;
     // руки/предмет по ключам (обе руки всегда остаются; null запрещён)
     for (const [a, b, o] of this.armKeys) if (t >= a && t < b) { const k = ease((t - a) / .35) * (1 - ease((t - (b - .3)) / .3)), base = pose.arms || [{}, {}];
       pose.arms = [0, 1].map(i => { const tgt = i ? o.R : o.L, A = base[i] || {}; if (!tgt || tgt === 'rest') return A;
@@ -132,7 +141,7 @@ export class PovActor {
     // лицо: эмоция по ключам, речь только на своих словах, моргание
     // эмоции перетекают (ресёрч поз 2026-12-05: мгновенная смена ключа — главная причина «деревянности»): числа и брови смешиваются за .3 с, глаза/рот меняются в середине перехода
     let e = {}, ePrev = {}, te0 = -9; for (const [te, v] of this.emo) if (t >= te) { ePrev = e; e = v; te0 = te; }
-    const kb = ease((t - te0) / .3), NUM = ['lean', 'tilt', 'rot', 'headDy', 'sq', 'bob', 'turn', 'flush', 'sweat', 'tears'];
+    const kb = ease((t - te0) / .3), NUM = ['lean', 'tilt', 'rot', 'headDy', 'sq', 'bob', 'turn', 'flush', 'sweat', 'tears', 'crouch', 'shrug', 'hipDx', 'hunch'];
     const em = { ...(kb < .5 ? ePrev : {}), ...(kb < .5 ? {} : e) }; for (const f of NUM) if (f in e || f in ePrev) em[f] = (ePrev[f] ?? 0) + ((e[f] ?? 0) - (ePrev[f] ?? 0)) * kb;
     if (e.brows || ePrev.brows) { const a = ePrev.brows || [0, 0], b = e.brows || [0, 0]; em.brows = [a[0] + (b[0] - a[0]) * kb, a[1] + (b[1] - a[1]) * kb]; }
     const speaking = this.words.some(w => t >= w.start - .03 && t < w.end + .03);
@@ -141,6 +150,7 @@ export class PovActor {
     if (this.life !== false && !p.moving) { const br = em.breath ?? .25, nz = (f, o) => Math.sin(t * f + this.seed * o) * .6 + Math.sin(t * f * 2.3 + this.seed * o * 1.7) * .4;
       pose.sq = (pose.sq || 0) + .012 * Math.sin(t * Math.PI * 2 * br) * (br > .5 ? 2 : 1);
       pose.tilt = (pose.tilt || 0) + .035 * nz(.7, 3);
+      if (!s.sit) pose.hipDx = (pose.hipDx || 0) + 9 * Math.tanh(2.5 * Math.sin(t * .31 + this.seed * 2.1));   // перенос веса с ноги на ногу, медленно
       if (speaking) { const w = this.words.find(w => t >= w.start - .03 && t < w.end + .03), u = w ? clamp((t - w.start) / Math.max(.12, w.end - w.start)) : 0; pose.headDy = (pose.headDy || 0) + 6 * Math.sin(u * Math.PI); pose.tilt += .04 * Math.sin(u * Math.PI) * (this.seed % 2 ? 1 : -1); }
       const armBusy = this.armKeys.some(([a, b]) => t >= a - .3 && t < b + .3);
       if (!armBusy && !s.sit && this.gesture !== false) { let g = 0; for (const w of this.words) { const d = t - w.start; if (d > -.35 && d < (w.end - w.start) + .6) g = Math.max(g, ease((d + .35) / .35) * (1 - ease((d - (w.end - w.start) - .2) / .4))); }
@@ -151,8 +161,10 @@ export class PovActor {
     // рисуем риг на холст
     // плавный поворот (2026-12-05): смена вида — наплыв со старого кадра за .25 с и лёгкое сжатие по ширине, как разворот карточки
     const x = this.ctx;
-    if (this.viewT === t && this.lastDrawT !== undefined) { if (!this.prevC) { this.prevC = document.createElement('canvas'); this.prevC.width = CW; this.prevC.height = CH; } const pc = this.prevC.getContext('2d'); pc.clearRect(0, 0, CW, CH); pc.drawImage(x.canvas, 0, 0); this.hasPrev = true; }
-    const kv = clamp((t - (this.viewT ?? -9)) / .25), squash = 1 - .1 * Math.sin(kv * Math.PI);
+    const contiguous = this.lastDrawT !== undefined && t - this.lastDrawT > 0 && t - this.lastDrawT < .1;   // перескок времени или склейка — без наплыва (иначе всплывал кадр из другой сцены)
+    if (!contiguous) { this.hasPrev = false; this.lastV = null; }
+    if (this.viewT === t && contiguous) { if (!this.prevC) { this.prevC = document.createElement('canvas'); this.prevC.width = CW; this.prevC.height = CH; } const pc = this.prevC.getContext('2d'); pc.clearRect(0, 0, CW, CH); pc.drawImage(x.canvas, 0, 0); this.hasPrev = true; }
+    const kv = clamp((t - (this.viewT ?? -9)) / .14), squash = 1;   // короткий наплыв без сжатия
     x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, CW, CH);
     if (this.hasPrev && kv < 1) { x.globalAlpha = 1 - ease(kv); x.drawImage(this.prevC, 0, 0); x.globalAlpha = ease(kv); }
     x.translate(CW / 2, FEET_Y); x.scale(squash, 1); this.char.draw(x, pose); x.globalAlpha = 1; this.tex.needsUpdate = true; this.lastDrawT = t;
