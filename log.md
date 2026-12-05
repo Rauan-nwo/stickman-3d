@@ -494,3 +494,6 @@ touched: production/POV/E002/*, production/POV/kit/pov.js, wiki/craft/pov-produc
 
 ## [2026-12-04 21:00] video | POV E002 — взгляд по причине (QA п.11–13), руки, поза Мии; разбор Hardcore Henry + Choose Wisely
 touched: production/POV/kit/{pov,qa,actor}.js, production/POV/E002/film_v2.js, wiki/craft/pov-first-person-body.md
+
+## [2026-12-05 12:00] ingest | «1917» покадрово (6 разборщиков, 3 569 кадров): камера, свет, ритм, смыслы → правила POV
+touched: raw/research/2026-12-05-1917-film-study.md, raw/research/2026-12-05-1917-segment-*.md, wiki/craft/pov-first-person-body.md
