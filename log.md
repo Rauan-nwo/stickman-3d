@@ -497,3 +497,6 @@ touched: production/POV/kit/{pov,qa,actor}.js, production/POV/E002/film_v2.js, w
 
 ## [2026-12-05 12:00] ingest | «1917» покадрово (6 разборщиков, 3 569 кадров): камера, свет, ритм, смыслы → правила POV
 touched: raw/research/2026-12-05-1917-film-study.md, raw/research/2026-12-05-1917-segment-*.md, wiki/craft/pov-first-person-body.md
+
+## [2026-12-05 18:00] video | E003 шахта: ресёрч, основа, факт-чек, черновик сценария по модели «1917»
+touched: production/POV/E003/script.md, wiki/videos/E003-2300-feet-down-mine.md, raw/research/2026-12-05-e003-*.md, index.md
