@@ -58,7 +58,7 @@ for t0, t1 in [(E['go'] + 2, E['fall2'] - .3), (E['later1'] + 1.6, E['flicker'] 
 # темнота — ничего. Химсвет: челеста хука (то же, что в 0:01) — зритель узнаёт кадр
 for t in (E['chem2_snap'] + .4, E['chem2_snap'] + 3.2): note('celesta', t, 93, 2.2, 34)   # те же ноты, что в хуке
 # выбор 2 — литавры как в выборе 1
-for k, t in enumerate(np.arange(E['choice2'], E['choice2'] + 6, .82)): note('timpani', t, 40, .3, min(44, 20 + k * 6), 0); note('timpani', t + .22, 40, .3, min(28, 12 + k * 4), 0)
+for k, t in enumerate(np.arange(E['choice2'], E['choice2'] + 6, .82)): note('timpani', t, 40, .3, min(44, 8 + k * 6), 0); note('timpani', t + .22, 40, .3, min(28, 5 + k * 4), 0)
 # «You follow the rope» в памяти: тема на гитаре, тихо
 t = E['memory'] + .4
 for m, d in THEME[:3]: note('nylon', t, m, d * .7 * .95, 44, hum=.02); t += d * .7
@@ -79,6 +79,23 @@ for t in np.arange(E['lamp_dies'] + 3, E['chem2_snap'] - 1, 3.4): note('contraba
 swell('contrabass', E['lamp_dies'] + 2.5, E['lamp_dies'] + 3, 0, 75, 3); swell('contrabass', E['chem2_snap'] - 1, E['chem2_snap'], 75, 0, 3)
 dread(E['fork'], E['choice2'] + 6, 70)                            # развилка и выбор
 dread(E['diamond'], E['see_mark'] + .4, 60)                       # тишина у склада перед меткой
+# ===== ЧАСТЬ 3 =====
+# звонок: тремоло нарастает под крик Кэла — и обрывается вместе с линией
+dread(LN['l033']['t'] - .5, E['line_dead'] + .05, 80)
+# манометр и труба: виолончель одной низкой нотой; выбор — литавры тихо со входа
+note('cello', E['see_gauge'], 38, E['choice3'] + 6 - E['see_gauge'], 40, 0); swell('cello', E['see_gauge'], E['see_gauge'] + 1.5, 0, 66); swell('cello', E['choice3'] + 5, E['choice3'] + 6.5, 66, 0)
+for k, t in enumerate(np.arange(E['choice3'], E['choice3'] + 6, .82)): note('timpani', t, 38, .3, min(44, 8 + k * 6), 0); note('timpani', t + .22, 38, .3, min(28, 5 + k * 4), 0)
+# клапан: струнные поднимаются (ре минор → фа мажор), решение принято
+for m, t0 in ((50, 0), (53, .8), (57, 1.6), (62, 2.4)): note('strings', E['valve'] + t0, m, E['knock3'] - E['valve'] - t0, 46)
+swell('strings', E['valve'], E['hiss'] + .5, 10, 70, 6); swell('strings', E['hiss'] + 1, E['knock3'], 70, 0, 6)
+# ожидание ответа — только низкий гул
+dread(E['knock3'] + 1.2, E['answer'] + .1, 34)
+# ответ: после четвёртого стука — тема Хэнка на гитаре и тёплый ре мажор
+t = E['fourth'] + .5
+for m, d in THEME: note('nylon', t, m, d * .7 * .95, 60, hum=.02); t += d * .7
+for m in (38, 50, 57, 62, 66): note('strings', E['fourth'] + .6, m, E['part3_end'] + 2 - E['fourth'], 40)
+swell('strings', E['fourth'] + .4, E['fourth'] + .8, 0, 30, 3); swell('strings', E['fourth'] + .8, E['part3_end'], 30, 78)
+note('piano', E['fourth'] + 2.2, 90, 3.5, 30)
 # ---- рендер
 mid = mido.MidiFile(ticks_per_beat=960); tr = mido.MidiTrack(); mid.tracks.append(tr); tr.append(mido.MetaMessage('set_tempo', tempo=500000))
 for i, c in chans.items():

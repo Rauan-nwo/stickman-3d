@@ -1268,147 +1268,147 @@
  "l033": {
   "who": "YOU",
   "text": "Cal Mercer! Twenty-three! Roof came down at the four face! Hank and Dev are behind it, Dev's leg is pinned, the fan's dead, they've got one rescuer between two!",
-  "dur": 8.63,
+  "dur": 8.39,
   "words": [
    {
     "w": "Cal",
     "s": 0.0,
-    "e": 0.2
+    "e": 0.14
    },
    {
     "w": "Mercer,",
-    "s": 0.2,
-    "e": 0.64
+    "s": 0.14,
+    "e": 0.52
    },
    {
     "w": "23!",
-    "s": 0.8,
-    "e": 1.26
+    "s": 0.64,
+    "e": 1.08
    },
    {
     "w": "Roof",
-    "s": 1.66,
-    "e": 1.9
+    "s": 1.46,
+    "e": 1.68
    },
    {
     "w": "came",
-    "s": 1.9,
-    "e": 2.06
+    "s": 1.68,
+    "e": 1.84
    },
    {
     "w": "down",
-    "s": 2.06,
-    "e": 2.24
+    "s": 1.84,
+    "e": 2.02
    },
    {
     "w": "at",
-    "s": 2.24,
-    "e": 2.36
+    "s": 2.02,
+    "e": 2.14
    },
    {
     "w": "the",
-    "s": 2.36,
-    "e": 2.44
+    "s": 2.14,
+    "e": 2.22
    },
    {
     "w": "foreface.",
-    "s": 2.44,
-    "e": 2.94
+    "s": 2.22,
+    "e": 2.78
    },
    {
     "w": "Hank",
-    "s": 3.2,
-    "e": 3.48
+    "s": 3.0,
+    "e": 3.28
    },
    {
     "w": "and",
-    "s": 3.48,
-    "e": 3.62
+    "s": 3.28,
+    "e": 3.42
    },
    {
     "w": "Dev",
-    "s": 3.62,
-    "e": 3.78
+    "s": 3.42,
+    "e": 3.58
    },
    {
     "w": "are",
-    "s": 3.78,
-    "e": 3.88
+    "s": 3.58,
+    "e": 3.68
    },
    {
     "w": "behind",
-    "s": 3.88,
-    "e": 4.16
+    "s": 3.68,
+    "e": 3.94
    },
    {
     "w": "it.",
-    "s": 4.16,
-    "e": 4.42
+    "s": 3.94,
+    "e": 4.2
    },
    {
     "w": "Dev's",
-    "s": 4.62,
-    "e": 4.88
+    "s": 4.34,
+    "e": 4.58
    },
    {
     "w": "leg",
-    "s": 4.88,
-    "e": 5.06
+    "s": 4.58,
+    "e": 4.76
    },
    {
     "w": "is",
-    "s": 5.06,
-    "e": 5.2
+    "s": 4.76,
+    "e": 4.92
    },
    {
     "w": "pinned.",
-    "s": 5.2,
-    "e": 5.52
+    "s": 4.92,
+    "e": 5.26
    },
    {
     "w": "The",
-    "s": 5.88,
-    "e": 5.98
+    "s": 5.6,
+    "e": 5.68
    },
    {
     "w": "fans",
-    "s": 5.98,
-    "e": 6.26
+    "s": 5.68,
+    "e": 5.98
    },
    {
     "w": "dead.",
-    "s": 6.26,
-    "e": 6.6
+    "s": 5.98,
+    "e": 6.32
    },
    {
     "w": "They've",
-    "s": 6.88,
-    "e": 7.04
+    "s": 6.62,
+    "e": 6.78
    },
    {
     "w": "got",
-    "s": 7.04,
-    "e": 7.16
+    "s": 6.78,
+    "e": 6.9
    },
    {
     "w": "one",
-    "s": 7.16,
-    "e": 7.38
+    "s": 6.9,
+    "e": 7.18
    },
    {
     "w": "rescuer",
-    "s": 7.38,
-    "e": 7.88
+    "s": 7.18,
+    "e": 7.68
    },
    {
     "w": "between",
-    "s": 7.88,
-    "e": 8.08
+    "s": 7.68,
+    "e": 7.88
    },
    {
     "w": "two.",
-    "s": 8.08,
-    "e": 8.44
+    "s": 7.88,
+    "e": 8.2
    }
   ],
   "heard": "Cal Mercer, 23! Roof came down at the foreface. Hank and Dev are behind it. Dev's leg is pinned. The fans dead. They've got one rescuer between two."
@@ -1443,54 +1443,64 @@
  },
  "l035": {
   "who": "YOU",
-  "text": "Hello? Hello?!",
-  "dur": 1.12,
+  "text": "Hello? ... Hello?! HELLO?!",
+  "dur": 1.44,
   "words": [
    {
     "w": "Hello?",
     "s": 0.0,
-    "e": 0.26
+    "e": 0.22
    },
    {
     "w": "Hello?",
-    "s": 0.64,
-    "e": 0.82
+    "s": 0.5,
+    "e": 0.68
+   },
+   {
+    "w": "Hello?",
+    "s": 1.0,
+    "e": 1.2
    }
   ],
-  "heard": "Hello? Hello?"
+  "heard": "Hello? Hello? Hello?"
  },
  "l036": {
   "who": "YOU",
-  "text": "Four means bring beer, Hank.",
-  "dur": 1.81,
+  "text": "Four... Four means bring beer, Hank.",
+  "dur": 4.08,
   "words": [
    {
-    "w": "Four",
+    "w": "Four?",
     "s": 0.0,
-    "e": 0.2
+    "e": 0.86
+   },
+   {
+    "w": "Four",
+    "s": 1.36,
+    "e": 1.68
    },
    {
     "w": "means",
-    "s": 0.2,
-    "e": 0.5
+    "s": 1.68,
+    "e": 1.88
    },
    {
     "w": "bring",
-    "s": 0.5,
-    "e": 0.98
+    "s": 1.88,
+    "e": 2.16
    },
    {
     "w": "beer,",
-    "s": 0.98,
-    "e": 1.3
+    "s": 2.16,
+    "e": 2.44
    },
    {
     "w": "Hank.",
-    "s": 1.46,
-    "e": 1.62
+    "s": 2.62,
+    "e": 2.72
    }
   ],
-  "heard": "Four means bring beer, Hank."
+  "heard": "Four? Four means bring beer, Hank."
  },
  "l037": {
   "who": "RESCUE",

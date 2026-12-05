@@ -22,7 +22,15 @@ S = [
  P(.2, 'chem2'), P(1.4, 'chem2_snap'), P(1.8, 'hook2'), P(6.0, 'fork'),
  P(.6, 'choice2'), P(6.0, 'choice2_end'), P(2.6, 'memory'), P(4.0, 'take_rope'), P(1.6, 'later2'), P(2.0, 'diamond'), P(1.1, 'cache'),
  # 7 · метка: смена самоспасателя, мел 1991, «Hank…», свет камеры вдали
- P(3.8, 'swap'), P(1.2, 'swap_end'), P(2.0, 'see_mark'), P(2.2, 'mark_read'), l(31, .2), P(3.0, 'chamber_light'), P(4.0, 'part2_end'),
+ P(3.8, 'swap'), P(1.2, 'swap_end'), P(2.0, 'see_mark'), P(2.2, 'mark_read'), l(31, .2), P(3.0, 'chamber_light'), P(1.5, 'part2_end'),
+ # ===== ЧАСТЬ 3 =====
+ # 8 · камера 7: дверь, маска долой, телефон, обрыв связи
+ P(2.8, 'later3'), P(2.2, 'door'), P(1.4, 'inside'), P(1.1, 'door_close'), P(2.2, 'mask_off'), P(1.3, 'see_phone'), P(1.1, 'handset'), P(.5, 'ring3'),
+ l(32, .2), l(33, .15), l(34, .1), P(.05, 'line_dead'), P(.9, 'static'), l(35, .1), P(1.2, 'hang'),
+ # 9 · клапан: манометр, труба уходит к 23-4, выбор 3, открыть
+ P(2.6, 'see_gauge'), P(2.2, 'pipe_look'), P(.3, 'choice3'), P(6.0, 'choice3_end'), P(2.4, 'valve'), P(2.4, 'hiss'),
+ # 10 · три стука: стучит, ухо к трубе, тишина, ответ — три и четвёртый, кривой
+ P(1.9, 'knock3'), P(1.8, 'wait'), P(2.2, 'answer'), P(1.0, 'fourth'), l(36, .5), P(3.0, 'part3_end'),
 ]
 t, lines, ev = 0.0, {}, {}
 for it in S:

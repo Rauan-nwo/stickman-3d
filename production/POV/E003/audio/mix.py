@@ -124,15 +124,39 @@ steps(E['take_rope'] + .1, E['later2'], A('boots_gravel_Nox'), -32, .6); steps(E
 put(E['swap'] + .3, hit(A('plastic_cases'), 0, .03, 1.0), -27);  put(E['swap'] + 4.0, hit(A('plastic_cases'), 1, .03, .8), -30)
 put(E['see_mark'] + .4, fade(seg(A('fabric_rustle'), 7, 1.0), .05, .3), -33)
 bed(E['chamber_light'], E['part2_end'] + 1, A('machinery_rumble'), 5, -42, lp=600, fi=2, fo=.5)   # гул вдали — там есть люди и ток
+# =================== ЧАСТЬ 3 ===================
+L3 = E['later3']
+steps(L3 + .1, E['door'] - .2, A('boots_gravel_Nox'), -32, .55)
+put(E['door'] + .25, fade(seg(A('rusty_gate'), 0, 1.6), .02, .4), -27)                    # тяжёлая дверь со скрипом
+bed(E['inside'] - .3, E['part3_end'] + 1, A('machinery_rumble'), 2, -41, lp=500, fi=1.2, fo=.8)   # ровный гул камеры: тут есть ток
+put(E['door_close'] + .7, hit(A('iron_gate_rattle'), 0, .02, 1.4), -22)                  # дверь встала на место — снаружи всё отрезано
+put(E['mask_off'] + .1, fade(seg(A('clothes_rustling'), 2, 1.0), .05, .3), -32)
+x = load(A('gasmask_breath2_JoMungus')); put(E['mask_off'] + .6, fade(filt(seg(A('gasmask_breath2_JoMungus'), 1.2, 1.6), 'low', 2500), .05, .6), -27)   # первый вдох без маски
+steps(E['see_phone'] + .8, E['handset'] - .1, A('boots_gravel_Nox'), -34, .5)
+put(E['handset'] - .1, hit(A('phone_pickup'), 0, .03, 1.0), -24, pan=-.3)
+nl = (rng.standard_normal((int((E['line_dead'] - E['handset']) * SR), 2)) * .02); nl = filt(filt(nl, 'high', 900), 'low', 3000); put(E['handset'] + .3, fade(nl, .2, .05), -44, pan=-.4)   # шипение линии
+put(E['line_dead'], hit(A('old_handset'), 0, .02, .5), -24, pan=-.3)                     # щелчок — и тишина
+put(E['static'] + .2, fade(seg(A('cave_roomtone'), 3, 2.0), .05, .4), -48)
+put(E['hang'] + .1, hit(A('old_handset'), 1, .03, .9), -22, pan=-.2)                     # бросил трубку
+steps(E['see_gauge'] + .1, E['pipe_look'] - .6, A('boots_gravel_Nox'), -34, .5)
+# клапан: скрип маховика, потом шипение воздуха в трубу — оно уходит вдаль
+put(E['valve'] + .3, fade(seg(A('rusty_gate'), 2.5, 2.0), .05, .4), -27, pan=.2)
+hs = rng.standard_normal((int((E['part3_end'] + 1 - E['hiss']) * SR), 2)) * .05; hs = filt(filt(hs, 'high', 2500), 'low', 9000)
+env = np.minimum(1, np.arange(len(hs)) / (.3 * SR))[:, None] * np.exp(-np.arange(len(hs)) / (SR * 9))[:, None]; put(E['hiss'], hs * env, -30, pan=.25)
+# три стука по трубе — рядом, звонко; ответ — издалека, сквозь трубу; четвёртый — кривой, с опозданием
+for i in range(3): put(E['knock3'] + .18 + i * .55, verb(hit(PIPE, i, .02, 1.0), .25, 1.0), -18, pan=.2)
+for i in range(3): put(E['answer'] + .2 + i * .62, verb(filt(hit(PIPE, i, .02, 1.2), 'low', 1300), .7, 1.7), -25)
+put(E['fourth'] + .15, verb(filt(hit(PIPE, 3, .02, 1.2), 'low', 1100), .75, 1.8) * .8, -27)
 # ---------- музыка ----------
 mu, _ = sf.read('audio/music.wav', always_2d=True); n = min(len(mu), N); mix[:n] += mu[:n] * 10 ** ((-26 - rms_db(mu[int(12 * SR):int(40 * SR)])) / 20)
 # ---------- голоса: свой уровень у каждой реплики по эмоциональной шкале; музыка и фон уступают голосу ----------
 # база −17 дБ; шёпот −23; крик −9 (крик перекрывает обвал); паника/резко −13; тихая боль/сдача −19 (замечание Рауана 2026-12-05: голоса тихие, эмоции не слышны)
-LV = {50: -18, 51: -19, 52: -15, 53: -18, 54: -17, 55: -19, 56: -18, 31: -22, 26: -18, 29: -18, 30: -16, 9: -23, 11: -23, 10: -20, 13: -9, 14: -12, 16: -13, 17: -14, 5: -16, 15: -19, 18: -20, 19: -19, 24: -21, 22: -19}
+LV = {32: -20, 33: -14, 34: -20, 35: -13, 36: -17, 50: -18, 51: -19, 52: -15, 53: -18, 54: -17, 55: -19, 56: -18, 31: -22, 26: -18, 29: -18, 30: -16, 9: -23, 11: -23, 10: -20, 13: -9, 14: -12, 16: -13, 17: -14, 5: -16, 15: -19, 18: -20, 19: -19, 24: -21, 22: -19}
 vox = np.zeros_like(mix)
 for k, l in LN.items():
     n = int(k[1:]); v = load(f'voice/l{n:03d}.mp3'); tgt = LV.get(n, -17)
     if 50 <= n <= 56: v = filt(filt(v, 'low', 2300), 'high', 160) * 1.0   # сам с собой — глухо, через мундштук
+    if l['who'] == 'TOPSIDE': v = np.tanh(filt(filt(v, 'high', 380), 'low', 3100) * 3) / 3   # голос сверху — по телефонной линии
     if k[0] == 'm': v = verb(filt(np.concatenate([v, np.zeros((SR, 2))]), 'band' if False else 'low', 2600), .55, 1.8); tgt = -23   # память: дальше, гулко
     g = 10 ** ((tgt - rms_db(v)) / 20)
     if l['who'] != 'YOU': v = verb(np.concatenate([v, np.zeros((SR // 2, 2))]), .14)   # собеседник в выработке; свой голос — сухой, близко

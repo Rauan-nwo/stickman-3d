@@ -47,11 +47,11 @@ L = [  # (id, кто, эмоция-разметка, текст)
  (31, 'YOU', E('sad', .45, .85), "Hank..."),
  # 8 камера 7 — паника на одном дыхании
  (32, 'TOPSIDE', E('calm', 1.0), "Seven, who's on?"),
- (33, 'YOU', E('scared', 1.6, 1.18), "Cal Mercer! Twenty-three! Roof came down at the four face! Hank and Dev are behind it, Dev's leg is pinned, the fan's dead, they've got one rescuer between two!"),
+ (33, 'YOU', E('panicked', 1.7, 1.15), "Cal Mercer! Twenty-three! Roof came down at the four face! Hank and Dev are behind it, Dev's leg is pinned, the fan's dead, they've got one rescuer between two!"),
  (34, 'TOPSIDE', E('calm', 1.0, 1.05), "Twenty-three four. Copy. We're—"),
- (35, 'YOU', E('scared', 1.4, 1.1), "Hello? Hello?!"),
+ (35, 'YOU', E('panicked', 1.6, 1.05), "Hello? ... Hello?! HELLO?!"),
  # 10 три стука — смех сквозь слёзы
- (36, 'YOU', E('sad', .7, .85), "Four means bring beer, Hank."),
+ (36, 'YOU', E('affectionate', .85, .88), "[laughter] Four... Four means bring beer, Hank. [laughter]"),
  # 11 дни
  (37, 'RESCUE', E('calm', .9, .95), "We got your note, Cal. We're coming for all three."),
  # 12 наверх — тепло, тихо
