@@ -68,6 +68,17 @@ for m, d in THEME: note('strings', t, m + 12, d * .9 * .98, 50); t += d * .9
 note('piano', E['mark_read'] + .2, 86, 3.5, 34); note('piano', E['chamber_light'] + .3, 90, 3.5, 30)
 for m in (50, 57, 62, 66): note('strings', E['chamber_light'], m, E['part2_end'] + 1 - E['chamber_light'], 44)
 swell('strings', E['chamber_light'], E['part2_end'], 20, 84)
+# ===== давление: низкий гул (контрабас + виолончель тремоло, полутон) там, где молчат и где вот-вот случится =====
+def dread(t0, t1, top=70, peak=None):
+    for m in (28, 29): note('tremolo', t0, m, t1 - t0, 64, 0)
+    swell('tremolo', t0, (peak or t1) - .3, 0, top, 30); swell('tremolo', (peak or t1) - .3, peak or t1, top, 0, 3)
+dread(E['look_back'], E['fall2'] + .05, 84)                       # оглянулся — гул растёт — завал обрывает
+dread(E['later1'] + 1.8, E['lamp_dies'] + .05, 78)                # вода, мигание: давит до самой темноты
+dread(E['lamp_dies'] + 1.5, E['chem2_snap'] + .05, 66)            # темнота: не мелодия — давление
+for t in np.arange(E['lamp_dies'] + 3, E['chem2_snap'] - 1, 3.4): note('contrabass', t, 23, 2.6, 34, 0)   # редкий подземный удар смычком
+swell('contrabass', E['lamp_dies'] + 2.5, E['lamp_dies'] + 3, 0, 75, 3); swell('contrabass', E['chem2_snap'] - 1, E['chem2_snap'], 75, 0, 3)
+dread(E['fork'], E['choice2'] + 6, 70)                            # развилка и выбор
+dread(E['diamond'], E['see_mark'] + .4, 60)                       # тишина у склада перед меткой
 # ---- рендер
 mid = mido.MidiFile(ticks_per_beat=960); tr = mido.MidiTrack(); mid.tracks.append(tr); tr.append(mido.MetaMessage('set_tempo', tempo=500000))
 for i, c in chans.items():

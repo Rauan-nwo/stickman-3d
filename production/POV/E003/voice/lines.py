@@ -62,6 +62,14 @@ L = [  # (id, кто, эмоция-разметка, текст)
  (42, 'HANK', E('calm', .75, .85), "Somebody marked it for me, too. That's the job. You mark it for the next one."),
  # 13 рифма
  (43, 'YOU', E('calm', .8, .88), "Wide end. Points out. Not for today. For one day."),
+ # часть 2: Кэл один, говорит сам с собой (глухо, через мундштук)
+ (50, 'YOU', E('determined', .8, .9), "Okay. Okay... Let's go."),
+ (51, 'YOU', E('scared', .75, .9), "Don't stop. Keep walking. Keep walking."),
+ (52, 'YOU', E('panicked', 1.1, 1.08), "Come on... come on. No. No, no, no!"),
+ (53, 'YOU', E('scared', .9, .95), "Damn it. I can't see a thing."),
+ (54, 'YOU', E('anxious', .8, .9), "Wide end... points out. Wrong way. Wrong way!"),
+ (55, 'YOU', E('anxious', .75, .9), "The cart. I passed the cart. Okay... okay."),
+ (56, 'YOU', E('anxious', .85, .95), "Chemlight. Hank gave me a chemlight... Where is it... pocket... There!"),
 ]
 from faster_whisper import WhisperModel
 M = WhisperModel('small', device='cpu', compute_type='int8'); out = {}

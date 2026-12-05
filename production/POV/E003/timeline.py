@@ -14,12 +14,12 @@ S = [
  P(.3, 'choice1'), P(6.0, 'choice1_end'), l(24, .2), l(25, .4), P(1.4, 'part1_end'),
  # ===== ЧАСТЬ 2 =====
  # 4 · уход: маска, мел, стуки (по-отцовски, тихо)
- P(.8, 'mask'), l(26, .1), P(1.2, 'mask_on'), P(.6, 'chalk_give'), l(27, .2), P(.8, 'pocket'), l(28, .3), l(29, .3), l(30, .2), P(2.2, 'last_look'), P(1.6, 'go'),
+ P(.8, 'mask'), l(26, .1), P(1.2, 'mask_on'), P(.6, 'chalk_give'), l(27, .2), P(.8, 'pocket'), l(28, .3), l(29, .3), l(30, .2), P(2.2, 'last_look'), P(1.6, 'go'), l(50, .8),
  # 5 · трос: рука на тросе, шаги, второй обвал позади, вода (без слов)
- P(9.0, 'rope1'), P(3.0, 'look_back'), P(7.0, 'rope2'), P(1.0, 'fall2'), P(4.0, 'fall2_look'), P(1.6, 'later1'), P(5.0, 'p1'), P(3.0, 'water_in'), P(5.0, 'flicker'), P(2.4, 'lamp_dies'),
+ P(6.0, 'rope1'), P(3.0, 'look_back'), P(7.0, 'rope2'), P(1.0, 'fall2'), P(4.0, 'fall2_look'), P(1.6, 'later1'), l(51, .6), P(3.0, 'p1'), P(3.0, 'water_in'), P(1.0, 'flicker'), l(52, .3), P(1.2, 'lamp_dies'),
  # 6 · темнота: ~70 с без музыки; вагонетку находит на ощупь; химсвет — кадр хука
- P(6.0, 'dark_still'), P(4.0, 'turn_wrong'), P(5.0, 'feel_wrong'), P(4.0, 'turn_back'), P(6.0, 'feel_right'), P(5.0, 'dark_walk'), P(5.0, 'cart'), P(6.0, 'cart_past'), P(6.0, 'dark_walk2'),
- P(.8, 'chem2'), P(1.4, 'chem2_snap'), P(5.0, 'hook2'), P(6.0, 'fork'),
+ P(2.4, 'dark_still'), l(53, .1), P(4.4, 'turn_wrong'), P(5.0, 'feel_wrong'), l(54, .2), P(4.0, 'turn_back'), P(6.0, 'feel_right'), P(5.0, 'dark_walk'), P(5.0, 'cart'), l(55, 1.2), P(3.0, 'cart_past'), P(3.0, 'dark_walk2'), P(.1, 'search'), l(56, .3),
+ P(.2, 'chem2'), P(1.4, 'chem2_snap'), P(5.0, 'hook2'), P(6.0, 'fork'),
  P(.6, 'choice2'), P(6.0, 'choice2_end'), P(2.6, 'memory'), P(4.0, 'take_rope'), P(1.6, 'later2'), P(5.0, 'diamond'), P(3.0, 'cache'),
  # 7 · метка: смена самоспасателя, мел 1991, «Hank…», свет камеры вдали
  P(5.5, 'swap'), P(2.5, 'swap_end'), P(2.0, 'see_mark'), P(3.5, 'mark_read'), l(31, .2), P(3.0, 'chamber_light'), P(4.0, 'part2_end'),
