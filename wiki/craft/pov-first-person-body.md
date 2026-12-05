@@ -86,6 +86,6 @@ sources: []
 - п.13 — взгляд в потолок или в пол без причины. Причина — человек в направлении взгляда, руки заняты или разрешённое окно сценария.
 
 ## Sources
-- [[2026-12-05-1917-film-study]] — raw/research/2026-12-05-1917-film-study.md
+- raw/research/2026-12-05-1917-film-study.md — покадровый разбор «1917»
 - «Hardcore Henry» (2015) — локальный файл по ссылке Рауана, в raw не сохранён.
 - YouTube: Choose Wisely — «School Lockdown: 21 Students Out. 22 Came Back In», https://www.youtube.com/watch?v=R-DgjZoR1t8
