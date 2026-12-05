@@ -77,6 +77,12 @@ L = [  # (id, кто, разметка-начала, текст с внутре�
  (54, 'YOU', E('confused', .8, .9), "Wide end..." + B(.3) + "points out." + B(.3) + E('panicked', 1.2, 1.1) + "Wrong way. Wrong way!"),
  (55, 'YOU', E('anxious', .7, .9), "The cart." + B(.3) + "I passed the cart." + B(.3) + E('calm', .7, .85) + "Okay... okay."),
  (56, 'YOU', E('anxious', .85, .98), "Chemlight." + B(.2) + "Hank gave me a chemlight..." + B(.3) + "Where is it..." + B(.3) + "pocket..." + B(.4) + E('excited', 1.1, 1.0) + "There!"),
+ # часть 4: дни в камере
+ (57, 'YOU', E('anxious', .7, .9), "Come on, Hank..." + B(.5) + "Come on." + B(.4) + E('scared', .6, .85) + "Please."),
+ (58, 'YOU', E('sad', .6, .82), "[laughter] There you are." + B(.3) + "There you are."),
+ (59, 'YOU', E('calm', .55, .8), "In..." + B(.2) + "two, three." + B(.4) + "Out..." + B(.2) + "two, three." + B(.4) + E('sad', .55, .8) + "Slow, Cal. Slow."),
+ (60, 'YOU', E('confused', .6, .85), "Hank..." + B(.3) + E('excited', 1.2, 1.05) + "You hear that?" + B(.2) + "[laughter] You hear that?!"),
+ (61, 'YOU', E('determined', 1.6, 1.05), "Three alive!" + B(.2) + "Three! We're here!"),
 ]
 from faster_whisper import WhisperModel
 M = WhisperModel('small', device='cpu', compute_type='int8'); out = {}

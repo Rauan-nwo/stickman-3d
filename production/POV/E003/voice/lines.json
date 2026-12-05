@@ -2178,5 +2178,210 @@
    }
   ],
   "heard": "A chem light, Hank gave me a chem light. Where is it? Pocket, there."
+ },
+ "l057": {
+  "who": "YOU",
+  "text": "Come on, Hank... Come on. Please.",
+  "dur": 3.57,
+  "words": [
+   {
+    "w": "Come",
+    "s": 0.0,
+    "e": 0.16
+   },
+   {
+    "w": "on,",
+    "s": 0.16,
+    "e": 0.38
+   },
+   {
+    "w": "Hank.",
+    "s": 0.52,
+    "e": 0.68
+   },
+   {
+    "w": "Come",
+    "s": 1.66,
+    "e": 1.8
+   },
+   {
+    "w": "on.",
+    "s": 1.8,
+    "e": 2.08
+   },
+   {
+    "w": "Please.",
+    "s": 2.9,
+    "e": 3.22
+   }
+  ],
+  "heard": "Come on, Hank. Come on. Please."
+ },
+ "l058": {
+  "who": "YOU",
+  "text": "There you are. There you are.",
+  "dur": 1.83,
+  "words": [
+   {
+    "w": "There",
+    "s": 0.0,
+    "e": 0.16
+   },
+   {
+    "w": "you",
+    "s": 0.16,
+    "e": 0.3
+   },
+   {
+    "w": "are.",
+    "s": 0.3,
+    "e": 0.54
+   },
+   {
+    "w": "There",
+    "s": 1.1,
+    "e": 1.4
+   },
+   {
+    "w": "you",
+    "s": 1.4,
+    "e": 1.54
+   },
+   {
+    "w": "are.",
+    "s": 1.54,
+    "e": 1.8
+   }
+  ],
+  "heard": "There you are. There you are."
+ },
+ "l059": {
+  "who": "YOU",
+  "text": "In... two, three. Out... two, three. Slow, Cal. Slow.",
+  "dur": 8.65,
+  "words": [
+   {
+    "w": "in,",
+    "s": 0.0,
+    "e": 0.46
+   },
+   {
+    "w": "two,",
+    "s": 0.76,
+    "e": 1.52
+   },
+   {
+    "w": "three,",
+    "s": 2.0,
+    "e": 2.46
+   },
+   {
+    "w": "out,",
+    "s": 3.18,
+    "e": 3.66
+   },
+   {
+    "w": "two,",
+    "s": 4.42,
+    "e": 4.8
+   },
+   {
+    "w": "three,",
+    "s": 5.3,
+    "e": 5.74
+   },
+   {
+    "w": "slow,",
+    "s": 6.54,
+    "e": 7.06
+   },
+   {
+    "w": "Cal,",
+    "s": 7.52,
+    "e": 7.7
+   },
+   {
+    "w": "slow.",
+    "s": 8.22,
+    "e": 8.48
+   }
+  ],
+  "heard": "in, two, three, out, two, three, slow, Cal, slow."
+ },
+ "l060": {
+  "who": "YOU",
+  "text": "Hank... You hear that? You hear that?!",
+  "dur": 3.3,
+  "words": [
+   {
+    "w": "Hank,",
+    "s": 0.0,
+    "e": 0.28
+   },
+   {
+    "w": "you",
+    "s": 0.92,
+    "e": 1.28
+   },
+   {
+    "w": "hear",
+    "s": 1.28,
+    "e": 1.46
+   },
+   {
+    "w": "that?",
+    "s": 1.46,
+    "e": 1.64
+   },
+   {
+    "w": "You",
+    "s": 2.36,
+    "e": 2.82
+   },
+   {
+    "w": "hear",
+    "s": 2.82,
+    "e": 2.98
+   },
+   {
+    "w": "that?",
+    "s": 2.98,
+    "e": 3.16
+   }
+  ],
+  "heard": "Hank, you hear that? You hear that?"
+ },
+ "l061": {
+  "who": "YOU",
+  "text": "Three alive! Three! We're here!",
+  "dur": 2.61,
+  "words": [
+   {
+    "w": "Three",
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "w": "alive.",
+    "s": 0.18,
+    "e": 0.52
+   },
+   {
+    "w": "Three.",
+    "s": 1.04,
+    "e": 1.52
+   },
+   {
+    "w": "We're",
+    "s": 2.0,
+    "e": 2.22
+   },
+   {
+    "w": "here.",
+    "s": 2.22,
+    "e": 2.38
+   }
+  ],
+  "heard": "Three alive. Three. We're here."
  }
 }

@@ -207,3 +207,5 @@ export function buildMine(scene, renderer) {
     update(t) { dust.position.copy(dustAt); dust.material.opacity = .6 * dustAmt; const a = dust.geometry.attributes.position; for (let i = 0; i < N; i++) { const y = a.getY(i) - .002 * (1 + (i % 5)); a.setY(i, y < 0 ? 3.4 : y); a.setX(i, a.getX(i) + Math.sin(t * .7 + i) * .0007); } a.needsUpdate = true; },
   };
 }
+
+export { textPlane };

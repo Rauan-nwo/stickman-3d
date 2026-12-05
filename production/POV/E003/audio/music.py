@@ -96,6 +96,36 @@ for m, d in THEME: note('nylon', t, m, d * .7 * .95, 60, hum=.02); t += d * .7
 for m in (38, 50, 57, 62, 66): note('strings', E['fourth'] + .6, m, E['part3_end'] + 2 - E['fourth'], 40)
 swell('strings', E['fourth'] + .4, E['fourth'] + .8, 0, 30, 3); swell('strings', E['fourth'] + .8, E['part3_end'], 30, 78)
 note('piano', E['fourth'] + 2.2, 90, 3.5, 30)
+# ===== ЧАСТЬ 4 =====
+# дни: виолончель низко (ми минор), фортепиано редкими нотами — время тянется
+note('cello', E['day2'] + .5, 40, E['d4_hum'] - E['day2'], 40, 0); swell('cello', E['day2'], E['day2'] + 2, 0, 58); swell('cello', E['d4_hum'], E['d4_hum'] + 2, 58, 0)
+for t, m in zip(np.arange(E['day3'] + .6, E['day4'], 2.6), (76, 71, 74, 67, 71)): note('piano', t, m, 2.4, 26)
+dread(E['d2_wait'] - .4, E['d2_answer'] + .05, 50)
+t = E['d2_answer'] + 1.0
+for m, d in THEME[:3]: note('nylon', t, m, d * .7 * .95, 44, hum=.02); t += d * .7                       # ответили — тема Хэнка, обрывком
+# бур: тремоло растёт как надежда; проходка — свет, ре мажор; голос сверху — тема струнными
+dread(E['d4_hum'] + .5, E['drill_through'] + .05, 70)
+for m in (50, 57, 62, 66, 69): note('strings', E['drill_through'] + .2, m, E['up'] - E['drill_through'], 44)
+swell('strings', E['drill_through'], E['drill_through'] + .5, 0, 40, 4); swell('strings', E['drill_through'] + .5, E['relief'] + 1, 40, 86); swell('strings', E['relief'] + 1.5, E['up'], 86, 0, 6)
+t = E['relief'] - .4
+for m, d in THEME: note('strings', t, m + 12, d * .8 * .98, 52); t += d * .8
+# наверх: тема Хэнка на гитаре целиком, тёплые струнные, фортепиано
+for m in (50, 57, 62, 66): note('strings', E['up_see'], m, E['months'] - E['up_see'], 40)
+swell('strings', E['up_see'], E['up_see'] + 2, 0, 60, 6); swell('strings', E['hug'], E['hug'] + 1.5, 60, 84, 6); swell('strings', E['up_end'] + .5, E['months'] + .2, 84, 0, 6)
+for st in (E['up_see'] + .8, ls42 if (ls42 := LN['l042']['t']) else 0):
+    t = st
+    for m, d in THEME: note('nylon', t, m, d * .65 * .95, 56, hum=.02); t += d * .65
+note('piano', E['hug'] + .5, 90, 3.5, 32)
+# рифма: челеста хука (тот же звон) — круг замкнулся; тема на касании конуса; чернота — тишина; карточка — гитара
+for t in (E['cage2'] + .5, E['cage2'] + 3.3): note('celesta', t, 93, 2.2, 32)
+for m in (50, 57, 62): note('strings', E['walk_kid'], m, E['final_black'] - E['walk_kid'], 38)
+swell('strings', E['walk_kid'], E['walk_kid'] + 2, 0, 56, 6); swell('strings', E['final_black'] - .8, E['final_black'], 56, 0, 4)
+t = E['cone_touch'] + .3
+for m, d in THEME: note('nylon', t, m, d * .7 * .95, 50, hum=.02); t += d * .7
+t = E['end_card'] + .6
+for m, d in THEME + THEME: note('nylon', t, m, d * .75 * .95, 46, hum=.02); t += d * .75
+for m in (50, 57, 62, 66): note('strings', E['end_card'] + .5, m, DUR - E['end_card'] - .5, 34)
+swell('strings', E['end_card'] + .5, E['end_card'] + 2.5, 0, 50, 6); swell('strings', DUR - 2.5, DUR, 50, 0, 6)
 # ---- рендер
 mid = mido.MidiFile(ticks_per_beat=960); tr = mido.MidiTrack(); mid.tracks.append(tr); tr.append(mido.MetaMessage('set_tempo', tempo=500000))
 for i, c in chans.items():
