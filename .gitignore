@@ -51,3 +51,6 @@ production/EW/**/logs/
 production/EW/**/review/blind/
 production/EW/**/review/waves/
 production/EW/assets/
+
+# фототекстуры CC0 (Poly Haven) — тяжёлые, качаются скриптом
+production/**/assets/tex/

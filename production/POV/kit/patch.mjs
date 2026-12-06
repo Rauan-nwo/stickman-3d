@@ -25,7 +25,7 @@ const sec = v => { const p = String(v).trim().split(':').map(Number); return p.l
 const tc = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(0).padStart(2, '0')}`;
 const name = i => join(dir, `c${String(i).padStart(4, '0')}.mp4`);
 
-let b; try { b = await chromium.launch({ channel: 'chrome' }); } catch { b = await chromium.launch(); }
+let b; try { b = await chromium.launch({ channel: 'chrome', args: ['--allow-file-access-from-files'] }); } catch { b = await chromium.launch({ args: ['--allow-file-access-from-files'] }); }
 const page = await b.newPage(); const errs = []; page.on('pageerror', e => errs.push(e.message));
 await page.goto(pathToFileURL(resolve(pagePath)).href + '?render', { timeout: 180000 });
 await page.evaluate(() => window.READY);

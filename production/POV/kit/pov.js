@@ -29,9 +29,9 @@ const PALM_TO_ME = new Set(['palm', 'cup', 'count1', 'count2', 'count3', 'count4
 const palmK = p => (typeof p === 'string' ? (PALM_TO_ME.has(p) ? 1 : 0) : (p && p.view === 'palm' ? 1 : 0));
 const NAME3 = { palm: 'open', count5: 'open', count4: 'open', count1: 'point', count2: 'point', count3: 'point', thumbUp: 'fist', edge: 'relax', edgeGrip: 'grip' };
 function toPose3(p) { if (!p) return POSES3.relax; if (p.curl && p.thumb !== undefined && !Array.isArray(p.thumb)) return { curl: p.curl, spread: Math.max(0, (p.spread ?? .5) - .3), thumb: [Math.max(0, p.thumb) * .8, Math.max(0, p.thumb)] }; return POSES3[NAME3[p] || p] || POSES3.relax; }
-export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines = {}, who = {}, fov = 60, skin = '#f2c6a0', sleeve = '#c9473b', realHands = false, handLightK = 1.2 }) {
+export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines = {}, who = {}, fov = 60, skin = '#f2c6a0', sleeve = '#c9473b', realHands = false, handLightK = 1.2, grade = 0, exposure = .95 }) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); renderer.setSize(W, H); renderer.setPixelRatio(1);
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .95;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = exposure;
   document.body.style.margin = 0; document.body.appendChild(renderer.domElement);
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(fov, W / H, .03, 140); scene.add(cam);
   // фонарик телефона
@@ -122,12 +122,17 @@ export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines 
     // старый вызов (E001, E002 v1): кисть у центра кадра; x, y — смещение от центра
     reach(x = -.02, y = -.06, { glove = false, finger = false, pose = finger ? 'point' : 'open', both = false } = {}) { const p = [.5 + x * 1.1 - (both ? .0 : .06), .9 - y * 1.5]; handNow = both ? { L: { pose, at: [p[0] - .05, p[1]] }, R: { pose, at: [1 - p[0] + .05, p[1]] } } : { L: { pose, at: p } }; handNow.glove = glove; } };
   // ---- пост: виньетка, зерно, холодный тон, веки, «плывёт», иней по краям
-  const fin = new ShaderPass({ uniforms: { tDiffuse: { value: null }, uT: { value: 0 }, uCold: { value: 0 }, uBlink: { value: 0 }, uWoozy: { value: 0 }, uFrost: { value: 0 } },
+  const fin = new ShaderPass({ uniforms: { tDiffuse: { value: null }, uT: { value: 0 }, uCold: { value: 0 }, uBlink: { value: 0 }, uWoozy: { value: 0 }, uFrost: { value: 0 }, uGrade: { value: grade } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-    fragmentShader: `uniform sampler2D tDiffuse; uniform float uT, uCold, uBlink, uWoozy, uFrost; varying vec2 vUv; float h(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float uT, uCold, uBlink, uWoozy, uFrost, uGrade; varying vec2 vUv; float h(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
       void main(){ vec2 uv=vUv; uv += uWoozy*vec2(sin(uv.y*9.+uT*.11), cos(uv.x*7.+uT*.09))*.012; vec3 c=texture2D(tDiffuse,uv).rgb;
         if(uWoozy>0.){ c=mix(c,(texture2D(tDiffuse,uv+vec2(.006*uWoozy,0.)).rgb+texture2D(tDiffuse,uv-vec2(.006*uWoozy,0.)).rgb)*.5,.5*uWoozy); c*=1.-.25*uWoozy; }
-        vec2 q=vUv-.5; float r2=dot(q,q); c*=mix(.5,1.,1.-r2*1.5); c=mix(c,c*vec3(.86,.94,1.12),uCold);
+        vec2 q=vUv-.5; float r2=dot(q,q);
+        if(uGrade>0.){ vec2 ca=q*r2*.012*uGrade; c.r=texture2D(tDiffuse,uv+ca).r; c.b=texture2D(tDiffuse,uv-ca).b;   /* края кадра: хроматизм объектива */
+          float l=dot(c,vec3(.2126,.7152,.0722)); c=mix(vec3(l),c,1.-.1*uGrade);                                     /* чуть меньше насыщенность */
+          c+=uGrade*(vec3(-.012,.0,.016)*(1.-smoothstep(0.,.35,l))+vec3(.02,.008,-.018)*smoothstep(.35,1.,l));     /* тени в холод, света в тепло */
+          c=mix(c,c*c*(3.-2.*c),.18*uGrade); }                                                                       /* мягкая S-кривая */
+        c*=mix(.5,1.,1.-r2*1.5); c=mix(c,c*vec3(.86,.94,1.12),uCold);
         float fr=smoothstep(.16,.5,r2+ (h(floor(vUv*90.))-.5)*.08)*uFrost; c=mix(c,vec3(.93,.96,1.),fr*.85);
         c+=(h(gl_FragCoord.xy+uT)-.5)*.04;
         float lid=smoothstep(0.,.08,abs(vUv.y-.5)-(.5-uBlink*.52)); c*=1.-lid; gl_FragColor=vec4(c,1.); }` });

@@ -14,7 +14,7 @@ const E = TL.ev, LN = TL.lines, DUR = TL.dur, FPS = 30, EYE = 1.62;
 const L3 = n => LN['l' + String(n).padStart(3, '0')], ls = n => L3(n).t, le = n => L3(n).t + L3(n).dur;
 const WHO = { YOU: ['CAL (YOU)', '#ffcf6b'], HANK: ['HANK', '#9fc3e8'], DEV: ['DEV', '#f2a65a'], TOPSIDE: ['TOPSIDE', '#9fe0b8'], RESCUE: ['RESCUE', '#c9e08a'] };
 const CUTS = [E.title, E.cage, E.black, E.ring];
-const F = createPov({ dur: DUR, fps: FPS, cuts: CUTS, lines: LN, who: WHO, sleeve: '#36434e', skin: '#b98566', realHands: true, handLightK: .45 }), { scene, cam } = F, ease = F.ease;
+const F = createPov({ dur: DUR, fps: FPS, cuts: CUTS, lines: LN, who: WHO, sleeve: '#36434e', skin: '#b98566', realHands: true, handLightK: .45, grade: 1, exposure: window.EXPO || 1.3 }), { scene, cam } = F, ease = F.ease;
 cam.far = 200; cam.updateProjectionMatrix();
 const S = buildMine(scene, F.renderer), Pp = S.points;
 const sp = (t, a, b) => ease((t - a) / Math.max(1e-3, b - a));
@@ -306,6 +306,17 @@ const drillG = new THREE.Group(); { const st = new THREE.MeshStandardMaterial({ 
   const rod = new THREE.Mesh(new THREE.CylinderGeometry(.055, .055, 1.6, 16), new THREE.MeshStandardMaterial({ map: thr, roughness: .4, metalness: .8 }));
   const bit = new THREE.Mesh(new THREE.CylinderGeometry(.085, .085, .16, 16), new THREE.MeshStandardMaterial({ color: '#b08d3a', roughness: .35, metalness: .9 })); bit.position.y = .05; drillG.add(bit); rod.position.y = .8; const tip = new THREE.Mesh(new THREE.ConeGeometry(.09, .22, 16), st); tip.rotation.x = Math.PI; tip.position.y = -.1; drillG.add(rod, tip); }
 drillG.position.set(13.0, 3.4, -132.2); drillG.visible = false; scene.add(drillG);
+// бур: сыплется земля и мелкая порода из потолка; при проходке — куски падают и остаются на полу (кадр = функция времени)
+const DEB = (() => { const N = 140, im = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ color: '#5e554b', roughness: 1 }), N); im.castShadow = true; scene.add(im);
+  const hs = i => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+  const P = [...Array(N)].map((_, i) => { const big = i < 18; return { big, t0: big ? (E.drill_through - .05 + hs(i) * .5) : (E.drill_shake + .6 + hs(i + 9) * (E.drill_through + 1.2 - E.drill_shake - .6)),
+    x: 13.0 + (hs(i + 3) - .5) * (big ? .5 : .35), z: -132.2 + (hs(i + 5) - .5) * (big ? .5 : .35), vx: (hs(i + 7) - .5) * (big ? 1.4 : .3), vz: (hs(i + 11) - .5) * (big ? 1.4 : .3), r: big ? .03 + hs(i + 13) * .05 : .006 + hs(i + 13) * .012, rot: hs(i + 17) * 6 }; });
+  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), S = new THREE.Vector3();
+  return t => { const on = R(t, E.drill_shake, E.up); im.visible = on; if (!on) return;
+    P.forEach((p, i) => { const u = t - p.t0; if (u < 0) { S.set(0, 0, 0); M.compose(V.set(0, -9, 0), Q, S); im.setMatrixAt(i, M); return; }
+      const tf = Math.sqrt(2 * 2.55 / 9.8), uu = Math.min(u, tf), y = Math.max(p.r * .6, 2.57 - .5 * 9.8 * uu * uu);
+      V.set(p.x + p.vx * uu, y, p.z + p.vz * uu); Q.setFromEuler(new THREE.Euler(p.rot + uu * 8, p.rot * 2 + uu * 6, 0)); S.set(p.r, p.r * .8, p.r); M.compose(V, Q, S); im.setMatrixAt(i, M); });
+    im.instanceMatrix.needsUpdate = true; }; })();
 const hole = new THREE.Mesh(new THREE.CircleGeometry(.12, 20), new THREE.MeshBasicMaterial({ color: '#050505' })); hole.rotation.x = Math.PI / 2; hole.position.set(13.0, 2.585, -132.2); hole.visible = false; scene.add(hole);
 const beamL = new THREE.SpotLight(0xf4f0e6, 0, 9, .25, .6, 1.2); beamL.position.set(13.0, 5.5, -132.2); beamL.target.position.set(13.0, 0, -132.2); scene.add(beamL, beamL.target);
 const beam = new THREE.Mesh(new THREE.CylinderGeometry(.06, .16, 2.6, 20, 1, true), new THREE.MeshBasicMaterial({ color: '#fff8e8', transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide })); beam.position.set(13.0, 1.3, -132.2); scene.add(beam);
@@ -362,8 +373,9 @@ function setAt(t) {
     stretcher.visible = R(t, E.up_see, E.months); flood.intensity = R(t, E.up - .2, E.months) ? 18 * sp(t, E.up_see - .2, E.up_see + .8) : 0;
     const ride = R(t, E.ride_up, E.up_see) || R(t, E.cage2, E.walk_kid); passL.intensity = ride ? 2.5 * Math.max(0, Math.sin((t * (t < E.months ? 1.3 : -1.3)) * Math.PI)) ** 4 : 0; passL.position.set(0, 1.6 + ((t * 2.2) % 4) * (t < E.months ? -1 : 1), 29.3);
     if (JUG) JUG.visible = !R(t, E.d2_water - .5, E.d2_water + 2.6); }
+  DEB(t);
   if (z === 'station' || z === 'rhyme') { S.setWork(z === 'station' ? 1.6 : 1); S.setFog('#0d0906', .03); S.setDust(.15, [c.x, 0, c.z]); }
-  if (z === 'chamber') { S.setFog('#0c0e10', .02); S.setDust(.12, [c.x, 0, c.z]); S.setChamber(t < E.inside ? 2.2 : 4.5 * (R(t, E.drill_shake, E.drill) ? (Math.sin(t * 31) > -.6 ? 1 : .35) : 1)); if (R(t, E.drill_shake, E.up)) S.setDust(1.0, [14.0, 0, -130.8]); }   // внутри — ровный белый свет doorGlow.material.opacity = sp(t, E.chamber_light, E.chamber_light + 2);
+  if (z === 'chamber') { S.setFog('#0c0e10', .02); S.setDust(.12, [c.x, 0, c.z]); S.setChamber(t < E.inside ? 2.2 : 4.5 * (R(t, E.drill_shake, E.drill) ? (Math.sin(t * 31) > -.6 ? 1 : .35) : 1)); if (R(t, E.drill_shake, E.up)) S.setDust(1.0, [13.0, 0, -132.2]); }   // внутри — ровный белый свет doorGlow.material.opacity = sp(t, E.chamber_light, E.chamber_light + 2);
   // своя лампа: тёплый свет; в части 2 мигает и гаснет — дальше только руки и звук
   const flick = R(t, E.flicker, E.lamp_dies) ? (Math.sin(t * 37) > .3 - (t - E.flicker) * .25 ? 1 : .08) * (1 - .4 * sp(t, E.flicker, E.lamp_dies)) : 1;
   { const c3 = F.camAt(t); capFill.position.set(c3.x, c3.y + .25, c3.z); capFill.intensity = z === 'rope' ? 3.2 * flick : 0; }

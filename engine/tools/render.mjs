@@ -26,7 +26,7 @@ const sets = args.map((a, i) => (a === '--set' ? args[i + 1] : null)).filter(Boo
 if (!pagePath || !outArg) { console.error('usage: node render.mjs film.html <out> [--stills f1,f2] [--sheet [seconds]] [--set key=value] [--png]'); process.exit(1); }
 
 let browser;
-try { browser = await chromium.launch({ channel: 'chrome' }); } catch { browser = await chromium.launch(); }
+try { browser = await chromium.launch({ channel: 'chrome', args: ['--allow-file-access-from-files'] }); } catch { browser = await chromium.launch({ args: ['--allow-file-access-from-files'] }); }
 const page = await browser.newPage();
 const errors = [], warns = [];
 page.on('pageerror', e => errors.push(e.message));
