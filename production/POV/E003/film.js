@@ -341,7 +341,12 @@ const GRIPN = t => { const q = NOTE.tipHold(t, .045); return q ? [q.x + .045, q.
 const GRIPW = t => { const q = WALL.tipHold(t, .065); return q ? [q.x, q.y - .03, q.z + .035] : [15.72, 1.4, -131.6]; };
 const stick = (len, r, col, tipCol) => { const g = new THREE.Group(), b = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 8), new THREE.MeshStandardMaterial({ color: col, roughness: .6 })); b.position.y = len / 2 + .012; const tp = new THREE.Mesh(new THREE.ConeGeometry(r, .024, 8), new THREE.MeshStandardMaterial({ color: tipCol, roughness: .7 })); tp.position.y = .012; tp.rotation.x = Math.PI; g.add(b, tp); scene.add(g); return g; };
 const PENW = stick(.15, .0045, '#d9a62a', '#3a3a3a'), CHALKW = stick(.1, .0075, '#eeeae0', '#eeeae0');
+/*TOOLCFG*/ const TOOLCFG = { pen: {"fwd": [-0.5, -0.55, 0.45], "palm": [0, -0.45, 0.9], "tip": [0.06, 0.16, 0.045], "axis": [0.104, -0.847, -0.521]}, chalk: {"fwd": [0.3, -0.1, -0.95], "palm": [0.95, -0.2, 0.2], "tip": [0.02, 0.19, 0.03], "axis": [0.107, -0.994, -0.027]} };
 const UPV = new THREE.Vector3(0, 1, 0);
+const TIPS = {};   /* кончик инструмента в осях кисти: настоящая щепоть пальцев модели + вынос вперёд */
+function mountTool(o, c, hand, name, pose, out) { const ax = new THREE.Vector3(...c.axis).normalize(), pin = F.pinchLocal('R', pose) || new THREE.Vector3(...c.tip);
+  const tip = pin.clone().addScaledVector(ax, -out); TIPS[name] = tip.toArray(); hand.add(o); o.position.copy(tip); o.quaternion.setFromUnitVectors(UPV, ax); }   /* кончик в точке хвата, тело — назад через щепоть */
+const PENH = stick(.15, .0045, '#d9a62a', '#3a3a3a'), CHALKH = stick(.075, .0075, '#eeeae0', '#eeeae0'); PENH.visible = CHALKH.visible = false;
 function stickAt(o, tip, grip, back = [0, 0, 0]) { if (!tip || !grip) { o.visible = false; return; } o.visible = true; o.position.copy(tip); const d = new THREE.Vector3(...grip).add(new THREE.Vector3(...back)).sub(tip).normalize(); o.quaternion.setFromUnitVectors(UPV, d); }   /* back: куда уходит верх карандаша за кистью */
 WALL.mesh.rotation.y = -Math.PI / 2; window.WALL_ = WALL; window.NOTE_ = NOTE; WALL.mesh.position.set(15.775, 1.35, -131.6); scene.add(WALL.mesh);
 const stretcher = (() => { const g = new THREE.Group(), wood = new THREE.MeshStandardMaterial({ color: '#7a5a3a', roughness: .85 });
@@ -373,8 +378,8 @@ function setAt(t) {
     const bk = t > E.drill_through && t < E.up ? sp(t, E.drill_through, E.drill_through + .8) : 0; beamL.intensity = 4 * bk; beam.material.opacity = 0;   // столб света — только свет, без «твёрдого» конуса
     noteW.visible = R(t, E.tug + .2, E.wait_up + 1.0); noteW.position.set(13.0, drillG.position.y - .02, -132.12); noteW.rotation.set(0, 0, .2);   // примотана к коронке — уходит с ней
     WALL.mesh.visible = t >= E.day2 && t < E.up; WALL.update(t);
-    { const wr = R(t, E.note + 1.2, E.note + 8.6); stickAt(PENW, wr ? NOTE.tipHold(t, 0) : null, wr ? GRIPN(t) : null, [.05, .07, -.04]);
-      const cw = R(t, E.d3_tally + .3, E.d3_tally + 1.6) || R(t, E.d4_mark + .1, E.d4_mark + 3.2); stickAt(CHALKW, cw ? WALL.tipHold(t, 0) : null, cw ? GRIPW(t) : null); } NOTE.mesh.visible = R(t, E.note - .6, E.tug - .55); NOTE.update(t);   // видна только последняя запись 
+    { const wr = R(t, E.note + 1.2, E.note + 8.6); PENW.visible = false; PENH.visible = wr;
+      const cw = R(t, E.d3_tally + .3, E.d3_tally + 1.6) || R(t, E.d4_mark + .1, E.d4_mark + 3.2); CHALKW.visible = false; CHALKH.visible = cw; } NOTE.mesh.visible = R(t, E.note - .6, E.tug - .55); NOTE.update(t);   // видна только последняя запись 
     stretcher.visible = R(t, E.up, E.months); flood.intensity = R(t, E.up - .2, E.months) ? 18 * sp(t, E.up_see - .2, E.up_see + .8) : 0;
     const ride = R(t, E.ride_up, E.up_see) || R(t, E.cage2, E.walk_kid); passL.intensity = ride ? 2.5 * Math.max(0, Math.sin((t * (t < E.months ? 1.3 : -1.3)) * Math.PI)) ** 4 : 0; passL.position.set(0, 1.6 + ((t * 2.2) % 4) * (t < E.months ? -1 : 1), 29.3);
     if (JUG) JUG.visible = !R(t, E.d2_water - .5, E.d2_water + 2.6); }
@@ -410,7 +415,7 @@ const TAKE = E.give + .1, TAKEC = E.chalk_give + .2;   // миг, когда п�
 const VROT = t => -1.9 * sp(t, E.valve + .3, E.hiss + .2);   /* поворот маховика (по часовой — открыть) */
 function hankHand(t, dx = 0) { const q = HK.pos(t), c = F.camAt(t), d = new THREE.Vector3(c.x - q.x, 0, c.z - q.z).normalize(), sd = new THREE.Vector3(-d.z, 0, d.x); return [q.x + d.x * .75 + sd.x * dx, 1.12, q.z + d.z * .75 + sd.z * dx]; }
 function propsAt(t) { const L = F.handGroup('L'), Rg = F.handGroup('R'); if (!L || !Rg) return;
-  if (!propsOn) { propsOn = true; chemStick.rotation.z = Math.PI / 2; chemStick.position.set(0, .07, .035); Rg.add(chemStick); PROPS.s1.position.set(0, .07, .06); PROPS.s1.rotation.x = .3; L.add(PROPS.s1); PROPS.s2.position.set(0, .07, .06); PROPS.s2.rotation.x = .3; Rg.add(PROPS.s2); chalkP.position.set(0, .07, .03); chalkP.rotation.z = Math.PI / 2; Rg.add(chalkP); noteM.position.set(0, .09, .04); noteM.rotation.x = -1.2; Rg.add(noteM); pencilP.position.set(0, .085, .05); pencilP.rotation.x = 1.15; Rg.add(pencilP); jugP.position.set(0, .06, .09); Rg.add(jugP); handsetP.position.set(0, .07, .04); handsetP.rotation.z = Math.PI / 2; Rg.add(handsetP); }
+  if (!propsOn) { propsOn = true; chemStick.rotation.z = Math.PI / 2; chemStick.position.set(0, .07, .035); Rg.add(chemStick); PROPS.s1.position.set(0, .07, .06); PROPS.s1.rotation.x = .3; L.add(PROPS.s1); PROPS.s2.position.set(0, .07, .06); PROPS.s2.rotation.x = .3; Rg.add(PROPS.s2); chalkP.position.set(0, .07, .03); chalkP.rotation.z = Math.PI / 2; Rg.add(chalkP); mountTool(PENH, TOOLCFG.pen, Rg, 'pen', 'write', .035); mountTool(CHALKH, TOOLCFG.chalk, Rg, 'chalk', 'chalk', .065); noteM.position.set(0, .09, .04); noteM.rotation.x = -1.2; Rg.add(noteM); pencilP.position.set(0, .085, .05); pencilP.rotation.x = 1.15; Rg.add(pencilP); jugP.position.set(0, .06, .09); Rg.add(jugP); handsetP.position.set(0, .07, .04); handsetP.rotation.z = Math.PI / 2; Rg.add(handsetP); }
   chalkP.visible = R(t, TAKEC, E.pocket + .5) || R(t, E.d3_tally - .3, E.d3_tally + .3) || R(t, E.d3_tally + 1.6, E.d3_gauge) || R(t, E.d4_mark - .3, E.d4_mark + .1) || R(t, E.d4_mark + 3.2, E.d4_hum) || R(t, E.chalk_give2 + .25, E.hug);   /* на стене мел — отдельным предметом от кончика к пальцам */ noteM.visible = R(t, E.tug - .55, E.tug + .2); pencilP.visible = R(t, E.note - .4, E.note + 1.2) || R(t, E.note + 8.6, E.note_read + .6); jugP.visible = R(t, E.d2_water - .5, E.d2_water + 2.6); handsetP.visible = R(t, E.handset + .15, E.hang + .25); HWH.visible = !handsetP.visible;
   { const a = hankHand(t, .12), b = hankHand(t, -.12), c = hankHand(t, 0); HW1.position.set(...a); HW2.position.set(...b); HWC.position.set(...c); HW1.visible = HW2.visible = R(t, E.give - 1.2, TAKE); HWC.visible = R(t, E.chalk_give - .8, TAKEC) || R(t, E.chalk_give2 - .8, E.chalk_give2 + .25); }
   chemStick.visible = (zone(t) === 'hook' && t > E.chem_snap - .4) || R(t, E.chem2, E.chem2_snap) || (t > E.chem2_snap - .1 && t < le(31) + .5 && !R(t, E.swap, E.swap_end)); PROPS.s1.visible = R(t, TAKE, E.choice1) || R(t, E.swap + .6, E.swap_end - .4); PROPS.s2.visible = R(t, TAKE, E.choice1); }
@@ -582,17 +587,17 @@ const ARMS = (() => {
     { t0: E.d2_knock2 - .35, kind: 'world', p: knockAt(E.d2_knock2), palm: [0, 1, 0], pose: 'fist', tr: .35 },
     { t0: E.d2_wait, kind: 'world', p: [14.48, 2.06, -131.75], palm: [0, 1, 0], pose: 'open', tr: .6 },   // ладонь на трубе, подальше от лампы
     { t0: E.day3, kind: 'off', tr: .3 },
-    { t0: E.d3_tally - .3, kind: 'world', p: GRIPW, palm: [.85, -.2, .45], pose: 'chalk', tr: .45 },      // ещё одна черта мелом
+    { t0: E.d3_tally - .3, kind: 'tool', tip: t => WALL.tipHold(t, 0), fwdW: [.3, -.1, -.95], palmW: [.95, -.2, .2], tipLocal: () => TIPS.chalk || TOOLCFG.chalk.tip, pose: 'chalk', tr: .45 },   /* черта мелом */
     { t0: E.d3_gauge, kind: 'low', tr: .5 },
     { t0: E.d3_breathe, kind: 'off', tr: .5 },
     { t0: E.day4, kind: 'off', tr: .3 },
-    { t0: E.d4_mark - .3, kind: 'world', p: GRIPW, palm: [.85, -.2, .45], pose: 'chalk', tr: .45 },       // своя метка: C.M.
+    { t0: E.d4_mark - .3, kind: 'tool', tip: t => WALL.tipHold(t, 0), fwdW: [.3, -.1, -.95], palmW: [.95, -.2, .2], tipLocal: () => TIPS.chalk || TOOLCFG.chalk.tip, pose: 'chalk', tr: .45 },   /* своя метка мелом */
     { t0: E.d4_hum, kind: 'low', tr: .5 },
     { t0: ls(60) + .5, kind: 'world', p: [13.3, 1.78, -133.5], palm: [0, 0, -1], pose: 'open', tr: .6 },            // ладонь к стене: гул идёт сквозь породу
     { t0: E.day5, kind: 'off', tr: .3 },
     { t0: E.drill_shake + .4, kind: 'at', p: [.16, -.02, -.18], palm: [-.3, -.6, -.6], pose: 'relax', tremble: .15, tr: .3 },   // прикрывает глаза от пыли   // пыль сверху — закрывается
     { t0: E.drill, kind: 'low', tr: .5 },
-    { t0: E.note - .4, kind: 'world', p: GRIPN, palm: [-.2, -.75, .65], pose: 'write', tr: .6 },   // пишет: кончик карандаша на строке
+    { t0: E.note - .4, kind: 'tool', tip: t => NOTE.tipHold(t, 0), fwdW: [-0.5, -0.55, 0.45], palmW: [0, -0.45, 0.9], tipLocal: () => TIPS.pen || TOOLCFG.pen.tip, pose: 'write', tr: .6 },   /* пишет: грифель на букве, карандаш в щепоти */
     { t0: E.tug - .9, kind: 'world', p: [12.72, .97, -132.3], palm: [0, -1, 0], pose: 'grip', grab: true, tr: .4 },          // берёт записку
     { t0: E.tug - .2, kind: 'world', p: [13.02, 2.12, -132.12], palm: [-1, 0, 0], pose: 'grip', grab: true, tr: .45 },   // приматывает записку к коронке
     { t0: E.tug + .35, kind: 'world', p: t => { const u = t - E.tug - .35, k = u > 0 && u < 1.0 ? Math.max(0, 1 - Math.abs(((u % .3) - .1) / .1)) : 0; return [13.09 - .05 * k, 1.75, -132.1]; }, palm: [-1, 0, 0], pose: 'fist', tr: .25 },   // три удара по штанге: тяните   // цепляет записку на штангу

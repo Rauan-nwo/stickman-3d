@@ -211,5 +211,9 @@ export function createPov({ W = 1920, H = 1080, fps = 30, dur, cuts = [], lines 
   }
   return { W, H, fps, dur, cuts, renderer, scene, cam, phone, left, hud, render, ready,
     camKeys(k) { KEYS = k.slice().sort((a, b) => a[0] - b[0]); DT = null; }, lookHook(fn) { LOOKHOOK = fn; }, speakerPos(fn) { SPEAKERPOS = fn; }, camCuts(c) { CAMCUTS = c.slice(); DT = null; }, downOK(fn) { DOWNOK = fn; DT = null; }, upOK(fn) { UPOK = fn; DT = null; }, camKeyRaw: t => camKey(t), /* ключи сортируются */ camAt(t) { const { p, l } = camRaw(t); return { x: p.x, y: p.y, z: p.z, lx: l.x, ly: l.y, lz: l.z }; },   // lx, lz — куда смотрит (для qa: кто в кадре)
-    handGroup(sd) { return H3[sd] ? H3[sd].group : null; }, eyes(o) { EY = { ...EY, ...o }; }, handKeys(k) { handKeys = k; }, arms(fn, lean) { ARMS = fn; ARMS_LEAN = lean || null; }, hands(st) { handNow = st || {}; }, torch(k) { torch.intensity = k; }, ease };
+    handGroup(sd) { return H3[sd] ? H3[sd].group : null; },
+    // точка между кончиками пальцев в позе pose — в координатах группы кисти (куда вставлять карандаш/мел)
+    pinchLocal(sd, pose, fingers = ['thumb-tip', 'index-finger-tip']) { const h = H3[sd]; if (!h) return null; const save = h.group.matrixWorld.clone();
+      h.pose(typeof pose === 'string' ? POSES3[pose] : pose); h.group.updateMatrixWorld(true); const v = new THREE.Vector3(); for (const n of fingers) v.add(h.bones[n].getWorldPosition(new THREE.Vector3())); v.multiplyScalar(1 / fingers.length);
+      return h.group.worldToLocal(v); }, eyes(o) { EY = { ...EY, ...o }; }, handKeys(k) { handKeys = k; }, arms(fn, lean) { ARMS = fn; ARMS_LEAN = lean || null; }, hands(st) { handNow = st || {}; }, torch(k) { torch.intensity = k; }, ease };
 }
