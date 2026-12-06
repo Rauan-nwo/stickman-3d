@@ -142,7 +142,7 @@ export function buildMine(scene, renderer) {
     const sg = textPlane(['23-4 FACE'], { w: 1, h: .3 }, fitLog); sg.rotation.y = -Math.PI / 2; put(sg, face, d.yaw, [W / 2 - .1, 2.2, -7.5]);
     points.phone = face.clone().add(new THREE.Vector3(W / 2 - .15, 1.5, -6)); points.face = face;
     // плита на ноге Дева
-    const slab = new THREE.Mesh(new THREE.DodecahedronGeometry(.6, 0), new THREE.MeshStandardMaterial({ color: '#5d554b', roughness: 1, map: rockMap })); slab.scale.set(1.4, .5, 1); slab.castShadow = true; put(slab, face, d.yaw, [-.6, .25, -2.2]); points.slab = slab;
+    const slab = new THREE.Mesh(new THREE.DodecahedronGeometry(.6, 0), pbr('dark_rock_02', [.6, .6], { ns: 2, gain: 1.6 })); slab.scale.set(1.4, .5, 1); slab.castShadow = true; put(slab, face, d.yaw, [-.6, .25, -2.2]); points.slab = slab;
   }
   // ---- завал (между забоем и стволом) — две версии: до (обычная кровля) и после (куча породы)
   const fall = new THREE.Group(); scene.add(fall);

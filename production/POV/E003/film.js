@@ -350,7 +350,7 @@ let JUG = null; scene.traverse(o => { if (!JUG && o.isMesh && o.geometry?.type =
 // ---------- декорация и свет по времени ----------
 function setAt(t) {
   const z = zone(t);
-  S.setFall(t >= E.fall && t < E.months);   // через месяцы завал разобран Pp.gate.position.y = t < E.up ? 2.7 * sp(t, E.cage_open - .6, E.cage_open + 1.0) : t < E.months ? 2.7 * sp(t, E.up_see - .3, E.up_see + .7) : 2.7 * sp(t, E.walk_kid - .6, E.walk_kid);   // решётка уезжает вверх со звуком, клеть остаётся
+  S.setFall(t >= E.fall && t < E.months); Pp.slab.visible = t >= E.fall && t < E.months;   /* плита падает с обвалом — до него её нет */   // через месяцы завал разобран Pp.gate.position.y = t < E.up ? 2.7 * sp(t, E.cage_open - .6, E.cage_open + 1.0) : t < E.months ? 2.7 * sp(t, E.up_see - .3, E.up_see + .7) : 2.7 * sp(t, E.walk_kid - .6, E.walk_kid);   // решётка уезжает вверх со звуком, клеть остаётся
   if (z !== 'station' && z !== 'rhyme') S.setWork(z === 'shift' ? 1 - .25 * sp(t, E.dust, E.crack) * (.5 + .5 * Math.sin(t * 23)) : 0);
   S.setChem(0); chem.intensity = z === 'hook' ? .5 * sp(t, E.chem_snap, E.chem_snap + .25) : 0; const c = F.camAt(t); chem.position.set(c.x + .1, c.y - .3, c.z - .2);
   fall2G.visible = t >= E.fall2 + .3;
