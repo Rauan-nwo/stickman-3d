@@ -64,7 +64,9 @@ export function makeArms({ ropes = [], step = .75, camAt = null } = {}) {
       const e = ease(cl((f - .35) / .65));   // постоять на точке, потом ползти дальше
       const P = n > 1 ? pts[i].clone().lerp(pts[i + 1], e) : pts[0]; gripPt = toLocalP(cam, P); palm = toLocalD(cam, V(s.palm || [0, 0, -1]).negate()); pose = PZ(s.pose || 'claw', t); }
     else if (kind === 'pocket') { w = new THREE.Vector3(side * .2 + .025 * nz(t, .9, 1), -.5 + .03 * nz(t, 1.3, 2), -.2 + .02 * nz(t, .7, 3)); palm = new THREE.Vector3(-side, 0, .3); pose = mixStag(POSES3.claw, POSES3.grip, .5 + .5 * Math.sin(t * 5)); }
-    else if (kind === 'search') { const a = t * .7 + (side > 0 ? 1.7 : 0); w = new THREE.Vector3(side * (.13 + .07 * Math.sin(a)), -.12 + .05 * Math.sin(a * 1.3 + 1), -.42 + .03 * Math.cos(a)); palm = new THREE.Vector3(0, -.2, -1); pose = PZ(s.pose || 'claw', t); }
+    else if (kind === 'search') {   // идёт вслепую: руки вытянуты перед собой на уровне груди, ладони наружу, медленно водят — нащупать препятствие раньше лица
+      const a = t * .55 + (side > 0 ? 2.1 : 0); w = new THREE.Vector3(side * (.17 + .06 * Math.sin(a)), -.16 + .035 * Math.sin(a * 1.4 + 1), -.5 + .03 * Math.cos(a * .8));
+      palm = new THREE.Vector3(-side * .15, -.15, -1); pose = PZ(s.pose || 'open', t); }
     if (gripPt) {   // точка хвата → запястье: пальцы продолжают предплечье, ладонь легла на цель
       const sh = SH(sd); let d = gripPt.clone().sub(sh); const L = d.length(); if (L > .68) { miss = L - .68; missV = d.clone().normalize().multiplyScalar(L - .68); gripPt = sh.clone().addScaledVector(d.normalize(), .68); }   // дальше руки не дотянуться — miss: на сколько не достал
       const fwd = gripPt.clone().sub(sh).normalize(); w = gripPt.clone().addScaledVector(fwd, -.085).addScaledVector(palm.clone().normalize(), -.03);

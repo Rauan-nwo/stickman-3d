@@ -78,13 +78,13 @@ DV.track([
   HID(E.fall, E.ring),
   { t0: E.ring, t1: E.fall2, sit: [.75, 3.0], seatY: .05, look: SLAB, cut: true },
   HID(E.fall2, E.up),
-  { t0: E.up, t1: E.months, sit: [-1.15, 27.0], seatY: .5, look: 'camera', cut: true },   // на носилках
+  { t0: E.up, t1: E.months, sit: [-1.15, 26.98], seatY: .5, look: 'camera', cut: true },   // на носилках
   HID(E.months, DUR),
 ]);
 KID.track([
   HID(0, E.months),
-  { t0: E.months, t1: E.kid, stand: [1.0, 30.25], look: [0, 1.4, 27], cut: true },
-  { t0: E.kid, t1: E.walk_kid, stand: [1.0, 30.25], look: 'camera' },   // новичок оборачивается: страшно
+  { t0: E.months, t1: E.kid, stand: [.7, 30.75], look: [0, 1.4, 27], cut: true },
+  { t0: E.kid, t1: E.walk_kid, stand: [.7, 30.75], look: 'camera' },   // новичок оборачивается: страшно
   { t0: E.walk_kid, t1: E.cone_touch, walk: [[-.2, 20.1], [-.25, 16.05]], cut: true },
   { t0: E.cone_touch, t1: E.final_black, stand: [-.25, 16.05], look: 'camera' },
   HID(E.final_black, DUR),
@@ -216,7 +216,7 @@ k(E.turn_back + 1.4, [FW[0], EYE, FW[1]], [s2(8)[0], 1.5, s2(8)[1]]); along(E.tu
 const CARTW = (() => { scene.updateMatrixWorld(true); const v = new THREE.Vector3(); Pp.cartG.children[0].getWorldPosition(v); return v; })();
 const CT = [CARTW.x - .5, CARTW.z + .55];   // вплотную к тележке, со стороны троса
 k(E.cart + .6, [CT[0], 1.35, CT[1]], [s2(9, 0)[0], .8, s2(9, 0)[1]]); k(E.cart + 1.5, [CT[0], 1.3, CT[1]], [s2(9, .7)[0], .85, s2(9, .7)[1]]); k(E.cart_past - .6, [CT[0], 1.35, CT[1]], [s2(9, -.4)[0], .9, s2(9, 0)[1]]);   // голова идёт за руками по тележке
-along(E.cart_past, E.search, [CT, s2(8.2, .4), s2(9.8, .3), s2(11)], { drop: .25, ahead: 1.4 });   // обход тележки, обратно к тросу
+along(E.cart_past, E.search, [CT, [CARTW.x - .95, CARTW.z + .35], [CARTW.x - .6, CARTW.z - 1.0], s2(11)], { drop: .25, ahead: 1.4 });   /* обход тележки у стены, обратно к тросу */
 along(E.search, E.chem2, [s2(11), HOOK_XZ], { drop: .2 });
 // химсвет: кадр хука повторяется
 k(E.chem2_snap, HOOKP, [12.38, .9, -49.4]); k(E.hook2 + .6, HOOKP, [12.38, 1.0, -49.4]); k(E.fork, HOOKP, [12.38, 1.2, -49.4]);   // кадр хука — и сразу дальше
@@ -279,9 +279,10 @@ k(le(38) + .3, [.05, EYE, 29.4], [-1.15, 1.05, 27.0]); k(E.tag + .8, [.05, EYE, 
 k(E.up_turn + 1.6, [.05, EYE, 29.4], [.55, 1.65, 28.4]); k(E.chalk_give2 + .2, [.05, EYE, 29.4], [.4, 1.2, 28.8]); k(E.chalk_give2 + 1.0, [.05, EYE, 29.4], [.25, 1.0, 29.0]);
 k(E.hug + .3, [.05, EYE, 29.6], [.4, 1.65, 28.6]); k(E.hug + 1.2, [.12, 1.52, 29.8], [.3, 1.5, 28.75]); k(E.up_end + .7, [.1, 1.5, 29.85], [.3, 1.48, 28.75]);
 // 13 · рифма: клеть вниз, рядом новичок; проход вдоль троса; конус
-const CG2 = [-.3, EYE, 31.6];
-k(E.months, [-.05, EYE, 31.7], [.45, 1.6, 27]); k(E.cage2 + 2.6, CG2, [0, 1.3, 27]); k(E.kid + .9, CG2, [1.0, 1.6, 30.25]); k(E.kid + 2.2, [-.25, EYE, 31.5], [1.0, 1.55, 30.25]);
-k(E.walk_kid - .01, [-.25, EYE, 31.5], [1.0, 1.55, 30.25]); k(E.walk_kid, [-1.55, EYE, 19.6], [-1.6, 1.5, 15]); k(E.cone_touch, [-1.55, EYE, 14.85], [-1.9, 1.35, 14.2]);
+const CG2 = [-.85, EYE, 32.3];   /* дальний угол клети: новичок и решётка — в кадре */
+k(E.months, [-.85, EYE, 32.35], [.4, 1.55, 27]); k(E.months + 1.2, [-.8, EYE - .04, 32.3], [.2, 1.65, 27]); k(E.cage2 + 1.3, [-.88, EYE + .02, 32.33], [.35, 1.4, 27]); k(E.cage2 + 2.6, CG2, [.3, 1.35, 27]);   /* клеть едет вниз — покачивает */ k(E.kid + .9, CG2, [.7, 1.55, 30.75]); k(E.kid + 2.2, CG2, [.7, 1.5, 30.75]);
+k(E.walk_kid - 2.1, CG2, [.6, 1.5, 30.6]); k(E.walk_kid - .01, CG2, [0, 1.5, 27]); /* оборачивается к решётке — она поднимается */
+k(E.walk_kid, [-1.55, EYE, 19.6], [-1.6, 1.5, 15]); k(E.cone_touch, [-1.55, EYE, 14.85], [-1.9, 1.35, 14.2]);
 k(E.cone_touch + 1.4, [-1.55, EYE, 14.85], [-1.9, 1.3, 14.1]); k(ls(43) + .8, [-1.5, EYE, 14.9], [-.25, 1.55, 16.05]); k(DUR, [-1.5, EYE, 14.9], [-.25, 1.55, 16.05]);
 for (const ev of [E.day2, E.day3, E.day4, E.day5, E.up, E.months, E.walk_kid]) { const pr = K.filter(x => x[0] < ev - .02).sort((a, b) => a[0] - b[0]).pop(); if (pr) K.push([ev - .01, pr[1], pr[2], pr[3]]); }   // держать кадр до склейки
 F.camKeys(K.sort((a, b) => a[0] - b[0]));
@@ -336,21 +337,25 @@ const WALL = makeWriting(THREE, { w: .9, h: .6, px: 1024, ink: '#e9e6dc', chalk:
   { type: 'stroke', pts: [[.28, .12], [.29, .42]], width: .025, t0: E.d4_mark + .3, t1: E.d4_mark + 1.1 },
   { type: 'text', text: 'C.M.  23-4', u: .1, v: .72, size: .2, t0: E.d4_mark + 1.4, t1: E.d4_mark + 3.0 }] });
 noteM.material.map = NOTE.mesh.material.map; noteW.material = noteM.material;   // в руке и на штанге — тот же исписанный лист
-const GRIPN = t => { const q = NOTE.tipHold(t, .055); return q ? [q.x + .055, q.y, q.z - .05] : [12.72, 1.0, -132.35]; };
-const GRIPW = t => { const q = WALL.tipHold(t, .05); return q ? [q.x, q.y - .03, q.z + .02] : [15.72, 1.4, -131.6]; };
+const GRIPN = t => { const q = NOTE.tipHold(t, .045); return q ? [q.x + .045, q.y, q.z - .035] : [12.72, 1.0, -132.35]; };   /* пальцы у грифеля: правее и ниже буквы */
+const GRIPW = t => { const q = WALL.tipHold(t, .065); return q ? [q.x, q.y - .03, q.z + .035] : [15.72, 1.4, -131.6]; };
 const stick = (len, r, col, tipCol) => { const g = new THREE.Group(), b = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 8), new THREE.MeshStandardMaterial({ color: col, roughness: .6 })); b.position.y = len / 2 + .012; const tp = new THREE.Mesh(new THREE.ConeGeometry(r, .024, 8), new THREE.MeshStandardMaterial({ color: tipCol, roughness: .7 })); tp.position.y = .012; tp.rotation.x = Math.PI; g.add(b, tp); scene.add(g); return g; };
-const PENW = stick(.15, .0045, '#d9a62a', '#3a3a3a'), CHALKW = stick(.07, .007, '#eeeae0', '#eeeae0');
+const PENW = stick(.15, .0045, '#d9a62a', '#3a3a3a'), CHALKW = stick(.1, .0075, '#eeeae0', '#eeeae0');
 const UPV = new THREE.Vector3(0, 1, 0);
-function stickAt(o, tip, grip) { if (!tip || !grip) { o.visible = false; return; } o.visible = true; o.position.copy(tip); const d = new THREE.Vector3(...grip).sub(tip).normalize(); o.quaternion.setFromUnitVectors(UPV, d); }
-WALL.mesh.rotation.y = -Math.PI / 2; WALL.mesh.position.set(15.775, 1.35, -131.6); scene.add(WALL.mesh);
-const stretcher = new THREE.Mesh(new THREE.BoxGeometry(.7, .12, 2.0), new THREE.MeshStandardMaterial({ color: '#c8502a', roughness: .7 })); stretcher.position.set(-1.15, .42, 27.0); stretcher.visible = false; scene.add(stretcher);
+function stickAt(o, tip, grip, back = [0, 0, 0]) { if (!tip || !grip) { o.visible = false; return; } o.visible = true; o.position.copy(tip); const d = new THREE.Vector3(...grip).add(new THREE.Vector3(...back)).sub(tip).normalize(); o.quaternion.setFromUnitVectors(UPV, d); }   /* back: куда уходит верх карандаша за кистью */
+WALL.mesh.rotation.y = -Math.PI / 2; window.WALL_ = WALL; window.NOTE_ = NOTE; WALL.mesh.position.set(15.775, 1.35, -131.6); scene.add(WALL.mesh);
+const stretcher = (() => { const g = new THREE.Group(), red = new THREE.MeshStandardMaterial({ color: '#c8502a', roughness: .7 }), steelM = new THREE.MeshStandardMaterial({ color: '#8a8d90', roughness: .4, metalness: .8 }), blk = new THREE.MeshStandardMaterial({ color: '#151515', roughness: .6 });
+  const top = new THREE.Mesh(new THREE.BoxGeometry(2.0, .08, .66), red); top.position.y = .46; top.castShadow = true; g.add(top);   /* каталка поперёк кадра: Дев сидит на переднем крае, ноги свешиваются перед ней */
+  for (const x of [-.9, .9]) for (const z of [-.28, .28]) { const l = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, .4, 8), steelM); l.position.set(x, .22, z); g.add(l); const w = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, .03, 14), blk); w.rotation.x = Math.PI / 2; w.position.set(x, .05, z); g.add(w); }
+  const rail = new THREE.Mesh(new THREE.BoxGeometry(2.0, .025, .025), steelM); rail.position.set(0, .52, -.33); g.add(rail);
+  g.position.set(-1.15, 0, 26.6); g.visible = false; scene.add(g); return g; })();
 const flood = new THREE.SpotLight(0xeef2ff, 0, 30, 1.1, .5, 1.0); flood.position.set(.2, 3.2, 24.5); flood.target.position.set(0, 1.1, 27.0); scene.add(flood, flood.target);
 const passL = new THREE.PointLight(0xffe2b8, 0, 5, 1.5); scene.add(passL);   // огни шахтного ствола проходят мимо клети
 let JUG = null; scene.traverse(o => { if (!JUG && o.isMesh && o.geometry?.type === 'CylinderGeometry' && o.geometry.parameters.radiusTop === .13 && Math.abs(o.position.z - -130.2) < .05) JUG = o; });
 // ---------- декорация и свет по времени ----------
 function setAt(t) {
   const z = zone(t);
-  S.setFall(t >= E.fall && t < E.months); Pp.slab.visible = t >= E.fall && t < E.months;   /* плита падает с обвалом — до него её нет */   // через месяцы завал разобран Pp.gate.position.y = t < E.up ? 2.7 * sp(t, E.cage_open - .6, E.cage_open + 1.0) : t < E.months ? 2.7 * sp(t, E.up_see - .3, E.up_see + .7) : 2.7 * sp(t, E.walk_kid - .6, E.walk_kid);   // решётка уезжает вверх со звуком, клеть остаётся
+  S.setFall(t >= E.fall && t < E.months); Pp.slab.visible = t >= E.fall && t < E.months;   /* плита падает с обвалом — до него её нет */   // через месяцы завал разобран Pp.gate.position.y = t < E.up ? 2.7 * sp(t, E.cage_open - .6, E.cage_open + 1.0) : t < E.months ? 2.7 * sp(t, E.up_see - .3, E.up_see + .7) : 2.7 * sp(t, E.walk_kid - 2.0, E.walk_kid - .7);   /* приехали — решётка поднимается в кадре */   // решётка уезжает вверх со звуком, клеть остаётся
   if (z !== 'station' && z !== 'rhyme') S.setWork(z === 'shift' ? 1 - .25 * sp(t, E.dust, E.crack) * (.5 + .5 * Math.sin(t * 23)) : 0);
   S.setChem(0); chem.intensity = z === 'hook' ? .5 * sp(t, E.chem_snap, E.chem_snap + .25) : 0; const c = F.camAt(t); chem.position.set(c.x + .1, c.y - .3, c.z - .2);
   fall2G.visible = t >= E.fall2 + .3;
@@ -368,12 +373,12 @@ function setAt(t) {
     const bk = t > E.drill_through && t < E.up ? sp(t, E.drill_through, E.drill_through + .8) : 0; beamL.intensity = 4 * bk; beam.material.opacity = 0;   // столб света — только свет, без «твёрдого» конуса
     noteW.visible = R(t, E.tug + .2, E.wait_up + 1.0); noteW.position.set(13.0, drillG.position.y - .02, -132.12); noteW.rotation.set(0, 0, .2);   // примотана к коронке — уходит с ней
     WALL.mesh.visible = t >= E.day2 && t < E.up; WALL.update(t);
-    { const wr = R(t, E.note + 1.2, E.note + 8.6); stickAt(PENW, wr ? NOTE.tipHold(t, 0) : null, wr ? GRIPN(t) : null);
+    { const wr = R(t, E.note + 1.2, E.note + 8.6); stickAt(PENW, wr ? NOTE.tipHold(t, 0) : null, wr ? GRIPN(t) : null, [.05, .07, -.04]);
       const cw = R(t, E.d3_tally + .3, E.d3_tally + 1.6) || R(t, E.d4_mark + .1, E.d4_mark + 3.2); stickAt(CHALKW, cw ? WALL.tipHold(t, 0) : null, cw ? GRIPW(t) : null); } NOTE.mesh.visible = R(t, E.note - .6, E.tug - .55); NOTE.update(t);   // видна только последняя запись 
     stretcher.visible = R(t, E.up_see, E.months); flood.intensity = R(t, E.up - .2, E.months) ? 18 * sp(t, E.up_see - .2, E.up_see + .8) : 0;
     const ride = R(t, E.ride_up, E.up_see) || R(t, E.cage2, E.walk_kid); passL.intensity = ride ? 2.5 * Math.max(0, Math.sin((t * (t < E.months ? 1.3 : -1.3)) * Math.PI)) ** 4 : 0; passL.position.set(0, 1.6 + ((t * 2.2) % 4) * (t < E.months ? -1 : 1), 29.3);
     if (JUG) JUG.visible = !R(t, E.d2_water - .5, E.d2_water + 2.6); }
-  DEB(t);
+  DEB(t); Pp.valve.rotation.z = VROT(t);
   if (z === 'station' || z === 'rhyme') { S.setWork(z === 'station' ? 1.6 : 1); S.setFog('#0d0906', .03); S.setDust(.15, [c.x, 0, c.z]); }
   if (z === 'chamber') { S.setFog('#0c0e10', .02); S.setDust(.12, [c.x, 0, c.z]); S.setChamber(t < E.inside ? 2.2 : 2.6 * (R(t, E.drill_shake, E.drill) ? (Math.sin(t * 31) > -.6 ? 1 : .35) : 1)); if (R(t, E.drill_shake, E.up)) S.setDust(1.0, [13.0, 0, -132.2]); }   // внутри — ровный белый свет doorGlow.material.opacity = sp(t, E.chamber_light, E.chamber_light + 2);
   // своя лампа: тёплый свет; в части 2 мигает и гаснет — дальше только руки и звук
@@ -401,11 +406,12 @@ const phoneG = (() => { const g = new THREE.Group(), y = new THREE.MeshStandardM
   g.position.set(12.3, 1.5, -129); scene.add(g); return g; })();
 const handsetP = new THREE.Mesh(new THREE.CapsuleGeometry(.03, .16, 4, 10), new THREE.MeshStandardMaterial({ color: '#141414', roughness: .45 })), HWH = handsetP.clone(); HWH.position.set(12.4, 1.6, -128.95); scene.add(HWH);
 const TAKE = E.give + .1, TAKEC = E.chalk_give + .2;   // миг, когда пальцы сомкнулись на предмете
+const VROT = t => -1.9 * sp(t, E.valve + .3, E.hiss + .2);   /* поворот маховика (по часовой — открыть) */
 function hankHand(t, dx = 0) { const q = HK.pos(t), c = F.camAt(t), d = new THREE.Vector3(c.x - q.x, 0, c.z - q.z).normalize(), sd = new THREE.Vector3(-d.z, 0, d.x); return [q.x + d.x * .75 + sd.x * dx, 1.12, q.z + d.z * .75 + sd.z * dx]; }
 function propsAt(t) { const L = F.handGroup('L'), Rg = F.handGroup('R'); if (!L || !Rg) return;
   if (!propsOn) { propsOn = true; chemStick.rotation.z = Math.PI / 2; chemStick.position.set(0, .07, .035); Rg.add(chemStick); PROPS.s1.position.set(0, .07, .06); PROPS.s1.rotation.x = .3; L.add(PROPS.s1); PROPS.s2.position.set(0, .07, .06); PROPS.s2.rotation.x = .3; Rg.add(PROPS.s2); chalkP.position.set(0, .07, .03); chalkP.rotation.z = Math.PI / 2; Rg.add(chalkP); noteM.position.set(0, .09, .04); noteM.rotation.x = -1.2; Rg.add(noteM); pencilP.position.set(0, .085, .05); pencilP.rotation.x = 1.15; Rg.add(pencilP); jugP.position.set(0, .06, .09); Rg.add(jugP); handsetP.position.set(0, .07, .04); handsetP.rotation.z = Math.PI / 2; Rg.add(handsetP); }
   chalkP.visible = R(t, TAKEC, E.pocket + .5) || R(t, E.d3_tally - .3, E.d3_tally + .3) || R(t, E.d3_tally + 1.6, E.d3_gauge) || R(t, E.d4_mark - .3, E.d4_mark + .1) || R(t, E.d4_mark + 3.2, E.d4_hum) || R(t, E.chalk_give2 + .25, E.hug);   /* на стене мел — отдельным предметом от кончика к пальцам */ noteM.visible = R(t, E.tug - .55, E.tug + .2); pencilP.visible = R(t, E.note - .4, E.note + 1.2) || R(t, E.note + 8.6, E.note_read + .6); jugP.visible = R(t, E.d2_water - .5, E.d2_water + 2.6); handsetP.visible = R(t, E.handset + .15, E.hang + .25); HWH.visible = !handsetP.visible;
-  { const a = hankHand(t, -.1), b = hankHand(t, .1), c = hankHand(t, 0); HW1.position.set(...a); HW2.position.set(...b); HWC.position.set(...c); HW1.visible = HW2.visible = R(t, E.give - 1.2, TAKE); HWC.visible = R(t, E.chalk_give - .8, TAKEC) || R(t, E.chalk_give2 - .8, E.chalk_give2 + .25); }
+  { const a = hankHand(t, .12), b = hankHand(t, -.12), c = hankHand(t, 0); HW1.position.set(...a); HW2.position.set(...b); HWC.position.set(...c); HW1.visible = HW2.visible = R(t, E.give - 1.2, TAKE); HWC.visible = R(t, E.chalk_give - .8, TAKEC) || R(t, E.chalk_give2 - .8, E.chalk_give2 + .25); }
   chemStick.visible = (zone(t) === 'hook' && t > E.chem_snap - .4) || R(t, E.chem2, E.chem2_snap) || (t > E.chem2_snap - .1 && t < le(31) + .5 && !R(t, E.swap, E.swap_end)); PROPS.s1.visible = R(t, TAKE, E.choice1) || R(t, E.swap + .6, E.swap_end - .4); PROPS.s2.visible = R(t, TAKE, E.choice1); }
 // ---------- трос на экране: куда класть ладонь ----------
 let ROPES = null; const _cc = F.cam.clone();
@@ -451,7 +457,7 @@ const ARMS = (() => {
   const CN = () => { const c = ropeNear(E.feel_wrong + .6, .2); return [[c.x, c.y + .02, c.z], [c.x, c.y + .05, c.z]]; };   // считается при первом кадре — камера уже настроена
   const MARK = [11.88, 1.72, -94.7];
   const handle = t => { const d = Pp.chDoor; d.updateMatrixWorld(true); return d.localToWorld(new THREE.Vector3(.95, 0, .07)).toArray(); };
-  const VALV = (t, ph = 0) => { const c = Pp.valve.position, a = ph + 1.2 - 2.4 * sp(t, E.valve + .3, E.hiss + .2); return [c.x + .12 * Math.cos(a), c.y + .12 * Math.sin(a), c.z + .05]; };
+  const VALV = (t, ph = 0) => { const c = Pp.valve.position, a = ph + VROT(t); return [c.x + .12 * Math.cos(a), c.y + .12 * Math.sin(a), c.z + .05]; };
   const KNOCK = t => { const u = t - E.knock3; const k = u > 0 && u < 1.7 ? Math.max(0, 1 - Math.abs(((u % .55) - .18) / .18)) : 0; return [14.48, 2.0 + .06 * (1 - k), -131.55]; };
   const knockAt = t0 => t => { const u = t - t0; const k = u > 0 && u < 1.7 ? Math.max(0, 1 - Math.abs(((u % .55) - .18) / .18)) : 0; return [14.48, 2.0 + .06 * (1 - k), -131.55]; };
   const scrib = (t0, x0) => t => { const u = Math.max(0, t - t0); return [15.74, 1.47 - .03 * Math.abs(Math.sin(u * 7)) + (x0 < 0 ? -.34 : 0), -131.6 + x0 * 0 + .06 * Math.sin(u * 2.3)]; };   // мел по стене
@@ -459,11 +465,11 @@ const ARMS = (() => {
   const coneP = [[-1.88, 1.33, 14.12], [-1.88, 1.36, 13.95]];
   const tapHelmet = t => [.12, .15 + .025 * Math.abs(Math.sin(t * 9)), -.12];
   A.track('L', [
-    { t0: 0, kind: 'rope', lead: .3, tremble: .5 },   // в воде: трос на уровне глаз, хват у себя
+    { t0: 0, kind: 'rope', lead: .3, tremble: .15 },   // в воде: трос на уровне глаз, хват у себя
     { t0: E.title - .3, kind: 'off', tr: .3 },
     { t0: E.crawl, kind: 'at', p: [-.17, -.42, -.44], palm: [0, -1, .1], pose: 'open', tr: .5 },
     { t0: E.see_dev, kind: 'off' },
-    { t0: E.give - .45, kind: 'world', p: t => hankHand(t, -.1), palm: [0, 1, 0], pose: 'grip', grab: true, tr: .55 },
+    { t0: E.give - .45, kind: 'world', p: t => hankHand(t, .12), palm: [0, 1, 0], pose: 'grip', grab: true, tr: .55 },
     { t0: E.give + 1.0, kind: 'at', p: [-.1, -.29, -.36], palm: [.3, .7, -.2], pose: 'grip', tr: .6 },
     { t0: E.give + 2.4, kind: 'off', tr: .7 },
     { t0: E.choice1, kind: 'off', tr: .6 },
@@ -474,13 +480,13 @@ const ARMS = (() => {
     { t0: E.go + 3.2, kind: 'rope', tr: .7 },   // дошёл до троса — взялся
     { t0: E.fall2, kind: 'at', p: [-.11, -.06, -.28], palm: [0, 0, -1], pose: 'open', tr: .16 },     // вздрогнул: руки к лицу
     { t0: E.fall2 + 1.4, kind: 'rope', tr: .7 },
-    { t0: E.lamp_dies + .4, kind: 'search', tremble: .6, tr: .8 },
-    { t0: E.turn_wrong + 1.6, kind: 'rope', tremble: .5, tr: .7 },
-    { t0: E.turn_back + .2, kind: 'search', tremble: .6, tr: .5 },
-    { t0: E.turn_back + 1.5, kind: 'rope', tremble: .5, tr: .7 },
-    { t0: E.cart, kind: 'feel', pts: CR, palm: [0, 1, 0], dur: 1.8, tremble: .6, tr: .4 },
-    { t0: E.cart_past, kind: 'search', tremble: .5, tr: .6 },   // обходит тележку — рука впереди в темноте
-    { t0: E.search + .6, kind: 'rope', tremble: .4, tr: .8 },
+    { t0: E.lamp_dies + .4, kind: 'search', tremble: .12, tr: .8 },
+    { t0: E.turn_wrong + 1.6, kind: 'rope', tremble: .15, tr: .7 },
+    { t0: E.turn_back + .2, kind: 'search', tremble: .12, tr: .5 },
+    { t0: E.turn_back + 1.5, kind: 'rope', tremble: .15, tr: .7 },
+    { t0: E.cart, kind: 'feel', pts: CR, palm: [0, 1, 0], dur: 1.8, tremble: .15, tr: .4 },
+    { t0: E.cart_past, kind: 'search', tremble: .12, tr: .6 },   // обходит тележку — рука впереди в темноте
+    { t0: E.search + .6, kind: 'rope', tremble: .15, tr: .8 },
     { t0: E.chem2 - .1, kind: 'at', p: [-.02, -.14, -.34], palm: [1, 0, -.2], pose: 'grip', tr: .3 },   // обе руки гнут химсвет
     { t0: E.chem2_snap + .4, kind: 'rope', lead: .3, tr: .7 },
     { t0: E.fork, kind: 'low', tr: .6 },   // на развилке — смотрит на табличку
@@ -496,7 +502,7 @@ const ARMS = (() => {
     { t0: E.mask_off + .9, kind: 'off', tr: .5 },
     { t0: E.static, kind: 'world', p: [12.36, 1.38, -128.9], palm: [-1, 0, 0], pose: 'open', tremble: 1, tr: .35 },
     { t0: E.hang + .4, kind: 'off', tr: .5 },
-    { t0: E.valve - .5, kind: 'world', p: t => VALV(t, Math.PI), palm: [0, 0, -1], pose: 'grip', grab: true, tr: .5 },
+    { t0: E.valve - .5, kind: 'world', p: t => VALV(t, 2.5), palm: [0, 0, -1], pose: 'grip', grab: true, tr: .5 },
     { t0: E.hiss + .3, kind: 'off', tr: .6 },
     { t0: E.fourth + .4, ...MOUTH(-1), pose: 'open', tr: .4 },
     { t0: le(36) + .3, kind: 'off', tr: .6 },
@@ -522,7 +528,7 @@ const ARMS = (() => {
     { t0: ls(16) - .2, kind: 'at', p: [.12, -.2, -.5], palm: [0, -.6, -.6], pose: 'claw', tr: .35 },   // тянется к камню — Хэнк останавливает
     { t0: ls(17) + .15, kind: 'low', tr: .45 },                                                                // отдёрнул
     { t0: ls(17) + 1.4, kind: 'off' },
-    { t0: E.give - .45, kind: 'world', p: t => hankHand(t, .1), palm: [0, 1, 0], pose: 'grip', grab: true, tr: .55 },
+    { t0: E.give - .45, kind: 'world', p: t => hankHand(t, -.12), palm: [0, 1, 0], pose: 'grip', grab: true, tr: .55 },
     { t0: E.give + 1.0, kind: 'at', p: [.1, -.29, -.36], palm: [-.3, .7, -.2], pose: 'grip', tr: .6 },
     { t0: E.give + 2.4, kind: 'off', tr: .7 },
     { t0: E.choice1, kind: 'off', tr: .6 },
@@ -535,14 +541,14 @@ const ARMS = (() => {
     { t0: E.fall2, kind: 'at', p: [.12, -.05, -.29], palm: [0, 0, -1], pose: 'open', tr: .16 },
     { t0: E.fall2 + 1.4, kind: 'off', tr: .5 },
     { t0: E.flicker, kind: 'at', p: tapHelmet, palm: [0, 1, 0], pose: 'grip', tr: .4 },                       // стучит по лампе на каске
-    { t0: E.lamp_dies + .4, kind: 'search', tremble: .6, tr: .7 },
-    { t0: E.turn_wrong + 1.6, kind: 'low', tremble: .5 },
-    { t0: E.feel_wrong, kind: 'feel', pts: CN, palm: [0, 1, 0], pose: 'cup', dur: 1.4, tremble: .7, tr: .5 },   // пальцы читают конус
-    { t0: E.turn_back + .2, kind: 'search', tremble: .6, tr: .5 },
-    { t0: E.turn_back + 1.5, kind: 'low', tremble: .4 },
-    { t0: E.cart + .3, kind: 'feel', pts: CR.slice().reverse().map(p => [p[0] + .3, p[1], p[2] - .1]), palm: [0, 1, 0], dur: 1.6, tremble: .6, tr: .4 },
-    { t0: E.cart_past - .2, kind: 'low', tremble: .4, tr: .4 },
-    { t0: E.search, kind: 'at', p: t => [.15 + .03 * Math.sin(t * 4.3), -.3 + .03 * Math.sin(t * 6.1), -.32], palm: [-.6, -.3, -.4], pose: t => (Math.sin(t * 5) > 0 ? 'claw' : 'grip'), tremble: .8, tr: .5 },   // хлопает по карманам куртки                                                                   // шарит: где химсвет
+    { t0: E.lamp_dies + .4, kind: 'search', tremble: .12, tr: .7 },
+    { t0: E.turn_wrong + 1.6, kind: 'low', tremble: .15 },
+    { t0: E.feel_wrong, kind: 'feel', pts: CN, palm: [0, 1, 0], pose: 'cup', dur: 1.4, tremble: .15, tr: .5 },   // пальцы читают конус
+    { t0: E.turn_back + .2, kind: 'search', tremble: .12, tr: .5 },
+    { t0: E.turn_back + 1.5, kind: 'low', tremble: .15 },
+    { t0: E.cart + .3, kind: 'feel', pts: CR.slice().reverse().map(p => [p[0] + .3, p[1], p[2] - .1]), palm: [0, 1, 0], dur: 1.6, tremble: .15, tr: .4 },
+    { t0: E.cart_past - .2, kind: 'low', tremble: .15, tr: .4 },
+    { t0: E.search, kind: 'at', p: t => [.15 + .03 * Math.sin(t * 4.3), -.3 + .03 * Math.sin(t * 6.1), -.32], palm: [-.6, -.3, -.4], pose: t => (Math.sin(t * 5) > 0 ? 'claw' : 'grip'), tremble: .15, tr: .5 },   // хлопает по карманам куртки                                                                   // шарит: где химсвет
     { t0: E.chem2, kind: 'at', p: [.06, -.14, -.34], palm: [-1, 0, -.2], pose: 'grip', tr: .35 },
     { t0: E.chem2_snap + .35, ...CHEM, tr: .6 },
     { t0: E.swap, kind: 'pocket', tr: .4 },
@@ -560,7 +566,7 @@ const ARMS = (() => {
     { t0: E.handset + .5, kind: 'at', p: [.23, -.04, .01], palm: [-1, 0, 0], pose: 'grip', tr: .5 },   // трубка у уха — рука за краем кадра
     { t0: E.hang, kind: 'world', p: [12.53, 1.6, -128.95], palm: [-1, 0, 0], pose: 'grip', tr: .5 },
     { t0: E.hang + .7, kind: 'low', tr: .4 },
-    { t0: E.valve - .5, kind: 'world', p: t => VALV(t, 0), palm: [0, 0, -1], pose: 'grip', grab: true, tr: .5 },
+    { t0: E.valve - .5, kind: 'world', p: t => VALV(t, .64), palm: [0, 0, -1], pose: 'grip', grab: true, tr: .5 },
     { t0: E.hiss + .3, kind: 'low', tr: .5 },
     { t0: E.knock3 - .4, kind: 'world', p: KNOCK, palm: [0, 1, 0], pose: 'fist', tr: .4 },
     { t0: E.wait, kind: 'world', p: [14.48, 2.06, -130.95], palm: [0, 1, 0], pose: 'open', tr: .7 },
@@ -575,17 +581,17 @@ const ARMS = (() => {
     { t0: E.d2_knock2 - .35, kind: 'world', p: knockAt(E.d2_knock2), palm: [0, 1, 0], pose: 'fist', tr: .35 },
     { t0: E.d2_wait, kind: 'world', p: [14.48, 2.06, -131.75], palm: [0, 1, 0], pose: 'open', tr: .6 },   // ладонь на трубе, подальше от лампы
     { t0: E.day3, kind: 'off', tr: .3 },
-    { t0: E.d3_tally - .3, kind: 'world', p: GRIPW, palm: [1, 0, 0], pose: 'pinch', tr: .45 },      // ещё одна черта мелом
+    { t0: E.d3_tally - .3, kind: 'world', p: GRIPW, palm: [.85, -.2, .45], pose: 'chalk', tr: .45 },      // ещё одна черта мелом
     { t0: E.d3_gauge, kind: 'low', tr: .5 },
     { t0: E.d3_breathe, kind: 'off', tr: .5 },
     { t0: E.day4, kind: 'off', tr: .3 },
-    { t0: E.d4_mark - .3, kind: 'world', p: GRIPW, palm: [1, 0, 0], pose: 'pinch', tr: .45 },       // своя метка: C.M.
+    { t0: E.d4_mark - .3, kind: 'world', p: GRIPW, palm: [.85, -.2, .45], pose: 'chalk', tr: .45 },       // своя метка: C.M.
     { t0: E.d4_hum, kind: 'low', tr: .5 },
     { t0: ls(60) + .5, kind: 'world', p: [13.3, 1.78, -133.5], palm: [0, 0, -1], pose: 'open', tr: .6 },            // ладонь к стене: гул идёт сквозь породу
     { t0: E.day5, kind: 'off', tr: .3 },
-    { t0: E.drill_shake + .4, kind: 'at', p: [.16, -.02, -.18], palm: [-.3, -.6, -.6], pose: 'relax', tremble: .8, tr: .3 },   // прикрывает глаза от пыли   // пыль сверху — закрывается
+    { t0: E.drill_shake + .4, kind: 'at', p: [.16, -.02, -.18], palm: [-.3, -.6, -.6], pose: 'relax', tremble: .15, tr: .3 },   // прикрывает глаза от пыли   // пыль сверху — закрывается
     { t0: E.drill, kind: 'low', tr: .5 },
-    { t0: E.note - .4, kind: 'world', p: GRIPN, palm: [0, -1, 0], pose: 'pinch', tr: .6 },   // пишет: кончик карандаша на строке
+    { t0: E.note - .4, kind: 'world', p: GRIPN, palm: [-.2, -.75, .65], pose: 'write', tr: .6 },   // пишет: кончик карандаша на строке
     { t0: E.tug - .9, kind: 'world', p: [12.72, .97, -132.3], palm: [0, -1, 0], pose: 'grip', grab: true, tr: .4 },          // берёт записку
     { t0: E.tug - .2, kind: 'world', p: [13.02, 2.12, -132.12], palm: [-1, 0, 0], pose: 'grip', grab: true, tr: .45 },   // приматывает записку к коронке
     { t0: E.tug + .35, kind: 'world', p: t => { const u = t - E.tug - .35, k = u > 0 && u < 1.0 ? Math.max(0, 1 - Math.abs(((u % .3) - .1) / .1)) : 0; return [13.09 - .05 * k, 1.75, -132.1]; }, palm: [-1, 0, 0], pose: 'fist', tr: .25 },   // три удара по штанге: тяните   // цепляет записку на штангу

@@ -193,6 +193,7 @@ export function buildMine(scene, renderer) {
     const gl = textPlane(['CHAMBER AIR RESERVE'], { w: .7, h: .12, bg: '#ffffff', fg: '#111', font: 'bold 44px Arial' }, fitLog); gl.position.set(0, -.25, .03); gauge.add(gl);
     gauge.position.set(pos.x - .2, 1.6, pos.z - 5.45); chamber.add(gauge); points.needle = needle; points.gauge = gauge.position.clone();
     const valve = new THREE.Mesh(new THREE.TorusGeometry(.12, .02, 8, 24), new THREE.MeshStandardMaterial({ color: '#b51c1c', roughness: .4, metalness: .5 })); valve.position.set(pos.x + .5, 1.3, pos.z - 5.4); chamber.add(valve); points.valve = valve;
+    { const vm = valve.material; for (const r of [0, Math.PI / 3, -Math.PI / 3]) { const sp = new THREE.Mesh(new THREE.BoxGeometry(.23, .016, .016), vm); sp.rotation.z = r; valve.add(sp); } const hub = new THREE.Mesh(new THREE.CylinderGeometry(.028, .028, .05, 12), new THREE.MeshStandardMaterial({ color: '#6b6b6b', metalness: .7, roughness: .4 })); hub.rotation.x = Math.PI / 2; valve.add(hub); }   /* спицы: видно, что маховик крутится */
     const ph = new THREE.Mesh(new THREE.BoxGeometry(.25, .35, .12), new THREE.MeshStandardMaterial({ color: '#d4a11a' })); ph.position.set(pos.x - 1.7, 1.5, pos.z - 1); chamber.add(ph); points.chPhone = ph.position.clone();
     const tube = new THREE.Mesh(new THREE.CylinderGeometry(.11, .11, 7, 12), pipeMat); tube.rotation.x = Math.PI / 2; tube.position.set(pos.x + .5, 2.2, pos.z - 2); chamber.add(tube);
     const cyl = new THREE.MeshStandardMaterial({ color: '#2f7d3e', roughness: .4, metalness: .5 });
