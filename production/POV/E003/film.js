@@ -7,6 +7,7 @@ import { PovActor } from '../kit/actor.js';
 import { createPov } from '../kit/pov.js';
 import { runQA } from '../kit/qa.js';
 import { makeArms } from '../kit/arms.js';
+import { makeWriting } from '../kit/writer.js';
 import TL from './timeline.json';
 
 const E = TL.ev, LN = TL.lines, DUR = TL.dur, FPS = 30, EYE = 1.62;
@@ -21,7 +22,7 @@ const R = (t, a, b) => t >= a && t < b;
 const lerpKeys = (t, pts) => { let i = 0; while (i < pts.length - 2 && pts[i + 1][0] <= t) i++; const [t0, v0] = pts[i], [t1, v1] = pts[i + 1] || pts[i]; return v0 + (v1 - v0) * ease((t - t0) / Math.max(1e-3, t1 - t0)); };
 const zone = t => (t < E.title ? 'hook' : t < E.fall ? 'shift' : t < E.go ? 'after' : t < E.lamp_dies ? 'rope' : t < E.chem2_snap ? 'dark' : t < E.later3 ? 'green' : t < E.up ? 'chamber' : t < E.months ? 'station' : 'rhyme');
 // ---------- часть 2: маршрут по выработкам (D2: P1 → развилка P2 под 45°, D3: вниз к камере 7) ----------
-const s2 = (s, off = -1.45) => [.707 * s + .707 * off, -34 - .707 * s + .707 * off];   // точка выработки D2 на расстоянии s, off < 0 — к тросу (влево)
+const s2 = (s, off = -1.6) => [.707 * s + .707 * off, -34 - .707 * s + .707 * off];   // точка выработки D2 на расстоянии s, off < 0 — к тросу (влево)
 const HOOK_XZ = [7.8, -43.2];
 
 // химсвет в руке (хук)
@@ -173,7 +174,8 @@ k(E.title, CAGE, [0, 1.5, 20]); k(E.cage, CAGE, [1.3, 1.45, 26.6]); k(ls(1) + 1.
 along(E.cage_open + 1.8, E.walk2 + .4, [[0, 30.9], [0, 27.5], [.1, 22], [.2, 18.2]], { drop: .15, ahead: 3 });
 // шутки на ходу: держим говорящего (lookHook), конус крупно, труба
 const W2 = [.2, EYE, 18.2];
-k(E.walk2 + 1.0, W2, [-1.4, 1.3, 14.6]); k(ls(6) + .3, W2, [-1.85, 1.25, 14.05]); k(le(6), W2, [-1.85, 1.25, 14.05]); k(E.pipe + .4, W2, [1.75, 2.55, 14.6]); k(ls(7) + 1.4, W2, [.2, 1.85, 14.0]);   // от трубы — обратно к Хэнку: он говорит k(le(7) - 1.2, W2, [-1.25, 1.4, 14.6]);
+k(E.walk2 + 1.0, W2, [-1.4, 1.3, 14.6]); k(ls(6) + .3, W2, [-1.85, 1.25, 14.05]); k(le(6), W2, [-1.85, 1.25, 14.05]); k(E.pipe + .4, W2, [1.75, 2.55, 14.6]); k(ls(7) + 1.4, W2, [.2, 1.85, 14.0]);   // от трубы — обратно к Хэнку: он говорит
+k(le(7) - 1.2, W2, [-1.25, 1.4, 14.6]);
 along(le(7) - .6, E.chalk - .8, [[.2, 18.2], [0, 11], [-.1, 6.6]], { drop: .15 });
 const FACE = [-.1, EYE, 6.6];
 k(E.chalk + .9, FACE, [1.9, 1.5, 3.2]); k(le(8) + .4, FACE, [1.9, 1.5, 3.2]); k(E.work + .8, FACE, [.4, 1.3, 3.6]);
@@ -198,10 +200,10 @@ k(E.choice1 + .6, STAND, [.75, .8, 3.0]); k(E.choice1 + 2.2, STAND, [-.4, 1.3, -
 k(E.mask, STAND, [-.75, 1.45, 3.9]); k(le(26), STAND, [-.75, 1.45, 3.9]); k(E.chalk_give + .4, STAND, [-.4, .7, 4.5]); k(E.pocket + .5, STAND, [-.75, 1.4, 3.9]);
 k(ls(29), STAND, [.75, .8, 3.0]); k(ls(30) + .2, STAND, [-.75, 1.4, 3.9]); k(E.last_look + 1.6, STAND, [.1, 1.0, 3.4]);
 k(E.go, STAND, [-.6, 1.4, 0]); k(E.go + .3, [-.2, EYE, 5.3], [-.5, 1.45, 0]); k(E.go + 1.9, [-.1, EYE, 3.0], [-.9, 1.45, -3]); k(E.go + 3.2, [-.9, EYE, 1.0], [-1.4, 1.45, -6]);   // разворот от Хэнка — плавно, взгляд вперёд
-along(E.go + 3.3, E.look_back - .2, [[-.9, 1.0], [-1.5, -2], [-1.5, -8]], { drop: .25 });
+along(E.go + 3.3, E.look_back - .2, [[-.9, 1.0], [-1.6, -2], [-1.6, -8]], { drop: .25 });
 // 5 · трос: оглянуться на две лампы, вперёд, удар сзади — второй обвал
-k(E.look_back + .9, [-1.5, EYE, -8], [-.5, 1.3, 3.5]); k(E.rope2 - .4, [-1.5, EYE, -8], [-.5, 1.3, 3.5]); k(E.rope2 + .3, [-1.5, EYE, -8], [-1.2, 1.4, -14]);
-along(E.rope2 + .4, E.fall2, [[-1.5, -8], [-1.5, -16]], { drop: .25 });
+k(E.look_back + .9, [-1.6, EYE, -8], [-.5, 1.3, 3.5]); k(E.rope2 - .4, [-1.6, EYE, -8], [-.5, 1.3, 3.5]); k(E.rope2 + .3, [-1.6, EYE, -8], [-1.2, 1.4, -14]);
+along(E.rope2 + .4, E.fall2, [[-1.6, -8], [-1.6, -16]], { drop: .25 });
 k(E.fall2 + .15, [-1.5, EYE - .15, -16.1], [-1.2, 1.2, -20]); k(E.fall2 + 1.4, [-1.5, 1.35, -16.2], [-.6, 1.0, -11]); k(E.later1 - .001, [-1.5, 1.35, -16.2], [-.6, 1.2, -11]);
 along(E.later1, E.water_in, [[-1.45, -31], [-1.4, -33.3], s2(1), s2(2)], { drop: .2 });
 along(E.water_in, E.flicker, [s2(2), s2(3.5)], { drop: .45 });                                     // в воде — смотрит под ноги
@@ -211,32 +213,35 @@ const DK = [...s2(5)]; k(E.dark_still + 1.5, [DK[0], EYE, DK[1]], [s2(9)[0] - 1,
 k(E.turn_wrong + 1.6, [DK[0], EYE, DK[1]], [s2(0)[0], 1.4, s2(0)[1]]); along(E.turn_wrong + 1.7, E.feel_wrong, [s2(5), s2(2.6)], { drop: .3, ahead: 1.5 });
 const FW = s2(2.6); k(E.feel_wrong + 1, [FW[0], EYE, FW[1]], [s2(2, -1.9)[0], 1.3, s2(2, -1.9)[1]]); k(E.turn_back - .2, [FW[0], EYE, FW[1]], [s2(2, -1.9)[0], 1.3, s2(2, -1.9)[1]]);
 k(E.turn_back + 1.4, [FW[0], EYE, FW[1]], [s2(8)[0], 1.5, s2(8)[1]]); along(E.turn_back + 1.5, E.dark_walk + 4.5, [s2(2.6), s2(5), s2(7.6)], { drop: .2, ahead: 1.5 });
-const CT = s2(8.2, -.45);   // вплотную к тележке k(E.cart + .6, [CT[0], 1.35, CT[1]], [s2(9, 0)[0], .8, s2(9, 0)[1]]); k(E.cart + 1.5, [CT[0], 1.3, CT[1]], [s2(9, .7)[0], .85, s2(9, .7)[1]]); k(E.cart_past - .6, [CT[0], 1.35, CT[1]], [s2(9, -.4)[0], .9, s2(9, 0)[1]]);   // голова идёт за руками по тележке
-along(E.cart_past, E.search, [s2(7.6), s2(8.2, .4), s2(9.8, .3), s2(11)], { drop: .25, ahead: 1.4 });   // обход тележки, обратно к тросу
+const CARTW = (() => { scene.updateMatrixWorld(true); const v = new THREE.Vector3(); Pp.cartG.children[0].getWorldPosition(v); return v; })();
+const CT = [CARTW.x - .5, CARTW.z + .55];   // вплотную к тележке, со стороны троса
+k(E.cart + .6, [CT[0], 1.35, CT[1]], [s2(9, 0)[0], .8, s2(9, 0)[1]]); k(E.cart + 1.5, [CT[0], 1.3, CT[1]], [s2(9, .7)[0], .85, s2(9, .7)[1]]); k(E.cart_past - .6, [CT[0], 1.35, CT[1]], [s2(9, -.4)[0], .9, s2(9, 0)[1]]);   // голова идёт за руками по тележке
+along(E.cart_past, E.search, [CT, s2(8.2, .4), s2(9.8, .3), s2(11)], { drop: .25, ahead: 1.4 });   // обход тележки, обратно к тросу
 along(E.search, E.chem2, [s2(11), HOOK_XZ], { drop: .2 });
 // химсвет: кадр хука повторяется
-k(E.chem2_snap, HOOKP, [12.5, .9, -49.4]); k(E.hook2 + .6, HOOKP, [12.5, 1.0, -49.4]); k(E.fork, HOOKP, [12.5, 1.2, -49.4]);   // кадр хука — и сразу дальше
+k(E.chem2_snap, HOOKP, [12.38, .9, -49.4]); k(E.hook2 + .6, HOOKP, [12.38, 1.0, -49.4]); k(E.fork, HOOKP, [12.38, 1.2, -49.4]);   // кадр хука — и сразу дальше
 // развилка: табличка OLD WORKINGS слева, трос уходит вправо в D3
 along(E.fork, E.choice2, [HOOK_XZ, [11.2, -46.0], [12.4, -47.0]], { drop: .1 });
 const FK = [12.6, EYE, -47.0]; k(E.choice2 + .6, FK, [11.0, 1.9, -50.7]); k(E.choice2 + 2.4, FK, [11.0, 1.9, -50.7]); k(E.choice2 + 3.6, FK, [12.4, 1.3, -56]); k(E.choice2 + 5.2, FK, [11.0, 1.9, -50.7]); k(E.memory + .4, FK, [12.1, 1.3, -50]); k(E.take_rope, FK, [12.4, 1.3, -56]);
-along(E.take_rope + .1, E.later2 + .2, [[12.4, -47.0], [12.5, -50], [12.5, -57]], { drop: .2 });
-k(E.later2 + .599, [12.5, EYE, -57], [12.5, 1.4, -64]);
-along(E.later2 + .6, E.diamond, [[12.5, -93.2], [12.5, -94.4]], { drop: .25, ahead: 2 });
-const CA = [12.5, EYE, -94.4]; k(E.diamond + 1.0, CA, [12.1, 1.25, -96]); k(E.cache, CA, [12.1, 1.25, -96]);
-const SW = [12.5, 1.2, -95.6]; k(E.swap, SW, [12.6, .7, -96.4]); k(E.swap + 1.4, SW, [12.2, .85, -96.9]); k(E.swap + 2.6, SW, [12.6, .65, -96.3]);   // взгляд: ящик → руки
+along(E.take_rope + .1, E.later2 + .2, [[12.4, -47.0], [12.38, -50], [12.38, -57]], { drop: .2 });
+k(E.later2 + .599, [12.38, EYE, -57], [12.38, 1.4, -64]);
+along(E.later2 + .6, E.diamond, [[12.38, -93.2], [12.38, -94.4]], { drop: .25, ahead: 2 });
+const CA = [12.38, EYE, -94.4]; k(E.diamond + 1.0, CA, [12.1, 1.25, -96]); k(E.cache, CA, [12.1, 1.25, -96]);
+const SW = [12.38, 1.2, -95.6]; k(E.swap, SW, [12.6, .7, -96.4]); k(E.swap + 1.4, SW, [12.2, .85, -96.9]); k(E.swap + 2.6, SW, [12.6, .65, -96.3]);   // взгляд: ящик → руки
 k(E.swap_end, SW, [12.6, .9, -96.4]);
-k(E.see_mark + .8, [12.5, EYE, -95.4], [11.9, 1.75, -94.6]); k(E.mark_read + 1.2, [12.4, EYE - .08, -95.25], [11.9, 1.55, -94.6]);   // тянется к надписи — шаг ближе k(le(31) + .2, [12.4, EYE - .08, -95.25], [11.9, 1.55, -94.6]);
+k(E.see_mark + .8, [12.38, EYE, -95.4], [11.9, 1.75, -94.6]); k(E.mark_read + 1.2, [12.4, EYE - .08, -95.25], [11.9, 1.55, -94.6]);   // тянется к надписи — шаг ближе
+k(le(31) + .2, [12.4, EYE - .08, -95.25], [11.9, 1.55, -94.6]);
 k(E.chamber_light + 1.6, [12.4, EYE - .08, -95.25], [13.6, 1.4, -128]); k(E.part2_end, [12.4, EYE - .08, -95.25], [13.6, 1.4, -128]);
 // ===== ЧАСТЬ 3 =====
 // 8 · камера 7: подойти, открыть дверь, войти, закрыть, маску долой, телефон
 k(E.later3 - .01, [12.6, EYE, -96.4], [13.6, 1.4, -128]);   // шаг к свету — и затемнение
-k(E.later3, [13.9, EYE, -121.5], [14, 1.3, -126.3]); k(E.door, [14.1, EYE, -125.2], [14.3, 1.25, -126.3]);   // идёт к двери, глаза на ручке
-k(E.door + .4, [14.1, EYE, -125.2], [14.4, 1.1, -126.3]); k(E.inside - .1, [14.1, EYE, -125.2], [14, 1.5, -130]);
-along(E.inside, E.door_close - .2, [[14.1, -125.2], [14.0, -127.4]], { drop: .05 });
-const IN = [14.0, EYE, -127.4]; k(E.door_close + .5, IN, [14.2, 1.3, -126.3]); k(E.mask_off - .1, IN, [14.2, 1.35, -126.3]);
+k(E.later3, [13.9, EYE, -121.5], [14, 1.3, -126.3]); k(E.door, [14.15, EYE, -125.6], [14.3, 1.25, -126.3]);   // идёт к двери, глаза на ручке
+k(E.door + .4, [14.15, EYE, -125.6], [14.4, 1.1, -126.3]); k(E.inside - .1, [14.15, EYE, -125.6], [14, 1.5, -130]);
+along(E.inside, E.door_close - .2, [[14.15, -125.6], [14.0, -127.0]], { drop: .05 });
+const IN = [14.0, EYE, -127.0]; k(E.door_close + .5, IN, [14.2, 1.3, -126.3]); k(E.mask_off - .1, IN, [14.2, 1.35, -126.3]);
 k(E.mask_off + 1.0, IN, [14.0, 2.4, -130]); k(E.see_phone, IN, [14.0, 1.7, -131]); k(E.see_phone + .7, IN, [12.3, 1.5, -129]);
-along(E.see_phone + .75, E.handset + .4, [[14.0, -127.4], [12.85, -128.9]], { drop: .05, ahead: .8 });
-const PHC = [12.85, EYE, -128.9]; k(E.handset + .7, PHC, [12.6, 1.5, -129.6]); k(ls(33) + 1, PHC, [12.4, 1.25, -130.5]); k(ls(33) + 4, PHC, [13.5, 1.45, -131.5]); k(ls(33) + 7, PHC, [12.6, 1.3, -130]);
+k(E.handset + .3, [12.75, EYE, -128.95], [12.55, 1.5, -129.3]);   // подходит к телефону, глаза на аппарате
+const PHC = [12.75, EYE, -128.95]; k(E.handset + .7, PHC, [12.6, 1.5, -129.6]); k(ls(33) + 1, PHC, [12.4, 1.25, -130.5]); k(ls(33) + 4, PHC, [13.5, 1.45, -131.5]); k(ls(33) + 7, PHC, [12.6, 1.3, -130]);
 k(le(34), PHC, [12.3, 1.45, -129]); k(E.static + .6, PHC, [12.3, 1.5, -129]); k(E.hang + .8, PHC, [13.8, 1.6, -133.4]); k(E.see_gauge, PHC, [13.8, 1.6, -133.4]);
 // 9 · манометр, труба уходит назад к 23-4, выбор, клапан
 along(E.see_gauge, E.pipe_look - .6, [[12.85, -128.9], [13.6, -131.9]], { drop: .05, ahead: .8 });
@@ -248,7 +253,7 @@ const KN = [14.42, EYE, -131.45]; k(E.knock3, KN, [14.5, 2.1, -131.6]); k(E.wait
 k(E.fourth + .4, [14.44, 2.0, -131.6], [14.5, 2.1, -128]); k(le(36), [14.35, EYE - .05, -131.5], [14.3, 1.9, -127]); k(E.part3_end, [14.35, EYE - .05, -131.5], [14.3, 1.85, -127]);
 // ===== ЧАСТЬ 4 =====
 // 11 · дни (камера 7). Каждый день — с чёрного титра
-const SEAT = [12.95, 1.12, -129.5], KN2 = [14.42, EYE, -131.45], TAL = [14.95, EYE, -131.55];
+const SEAT = [12.95, 1.12, -129.5], KN2 = [14.42, EYE, -131.45], TAL = [15.2, EYE, -131.5];
 k(E.day2, SEAT, [12.55, .75, -130.3]); k(E.d2_water - .2, SEAT, [12.6, .8, -130.2]); k(E.d2_water + 1.6, SEAT, [14.2, 1.3, -131]);                    // вода из запаса
 k(E.d2_knock - .2, KN2, [14.5, 2.1, -131.6]); k(E.d2_knock + 1.3, [14.36, EYE - .06, -131.3], [14.5, 2.08, -131.6]); k(E.d2_evening, [14.42, EYE, -131.45], [14.5, 2.1, -131.6]);   // откидывается между ударами
 k(E.d2_evening + .99, [14.3, EYE - .05, -131.2], [14.5, 2.1, -131.6]); k(E.d2_wait, KN2, [14.5, 2.1, -131.6]);   // подходит к трубе снова
@@ -257,10 +262,14 @@ k(le(58) + .3, [14.4, EYE - .05, -131.5], [14.4, 1.9, -128]);
 k(E.day3, [14.6, EYE, -131.0], [15.78, 1.45, -131.6]); k(E.d3_tally + .8, TAL, [15.78, 1.45, -131.6]); k(E.d3_tally + 3.2, [15.08, EYE - .05, -131.65], [15.78, 1.42, -131.6]); k(E.d3_gauge + .6, [14.1, EYE, -132.4], [13.8, 1.6, -133.45]); k(E.d3_gauge + 2.2, [14.1, EYE, -132.4], [13.8, 1.58, -133.45]);
 k(E.d3_breathe + 1.2, [15.1, 1.1, -129.6], [13.6, 1.25, -131.5]); k(le(59), [15.1, 1.06, -129.6], [13.6, 1.2, -131.3]);            // сел на скамью, дышит медленно
 k(E.day4, [14.6, EYE, -131.0], [15.78, 1.3, -131.6]); k(E.d4_mark + .8, TAL, [15.78, 1.3, -131.6]); k(E.d4_mark + 3.0, [15.1, EYE - .08, -131.7], [15.78, 1.2, -131.6]);
-k(E.d4_hum + .6, [13.60, EYE, -132.00], [13.2, 2.6, -132.4]); k(le(60), [13.60, EYE, -132.00], [13.00, 2.55, -132.20]); k(E.d4_wall + 1.0, [13.60, EYE, -132.00], [13.00, 2.5, -132.20]);
+k(E.d4_hum + 1.6, [13.5, EYE, -132.7], [13.2, 2.4, -133.3]); k(le(60), [13.45, EYE, -132.85], [13.3, 1.8, -133.5]); k(E.d4_wall + 1.0, [13.45, EYE, -132.85], [13.3, 1.75, -133.5]);
 k(E.day5, [13.80, 1.15, -131.00], [13.00, 2.0, -132.20]); k(E.drill_shake + 1.2, [13.75, 1.3, -130.90], [13.00, 2.6, -132.20]); k(E.drill_shake + 3.4, [13.65, 1.5, -130.70], [13.00, 2.6, -132.20]); k(E.drill + 1.2, [13.55, EYE, -130.85], [13.00, 2.4, -132.20]); k(E.drill + 2.4, [13.40, EYE, -131.20], [13.00, 2.3, -132.20]);   // проснулся от гула, встаёт, пятится от пыли
 k(E.drill_through + 1.4, [13.30, EYE, -131.60], [13.00, 2.6, -132.20]); k(le(61) + .2, [13.30, EYE, -131.60], [13.00, 2.7, -132.20]);
-k(E.note + .6, [13.30, EYE, -131.60], [13.10, .9, -132.10]); k(E.note_read, [13.30, EYE - .05, -131.60], [13.10, .9, -132.10]); k(E.note_read + 3.0, [13.10, EYE - .02, -132.00], [13.03, 1.5, -132.18]); k(E.tug + 1.0, [13.25, EYE, -131.80], [13.00, 2.4, -132.20]);
+k(E.note + 1.1, [13.1, 1.32, -131.95], [12.72, .95, -132.3]); k(E.note + 1.299, [13.1, 1.32, -131.95], [12.72, .95, -132.3]);
+// вставка (как в «Стикман Нуар»): лист сверху на весь кадр — видно каждую букву под карандашом
+k(E.note + 1.3, [12.88, 1.4, -132.3], [12.72, .952, -132.3]); k(E.note + 8.6, [12.87, 1.37, -132.3], [12.72, .952, -132.3]); k(E.note + 8.699, [12.87, 1.37, -132.3], [12.72, .952, -132.3]);
+k(E.note + 8.7, [13.07, 1.3, -132.0], [12.72, .95, -132.3]); k(E.tug - 1.0, [13.07, 1.3, -132.0], [12.72, .95, -132.3]);   // над листом: видно каждую букву
+k(E.tug - .4, [13.25, EYE, -131.75], [13.0, 1.7, -132.2]);
 k(E.wait_up + 1.2, [13.25, EYE, -131.80], [13.00, 2.75, -132.20]); k(le(37), [13.25, EYE, -131.80], [13.00, 2.75, -132.20]); k(E.relief + 1.6, [13.40, 1.0, -131.60], [13.10, .6, -132.80]);   // съехал по стене — облегчение
 // 12 · наверх: клеть идёт к свету, решётка открывается — станция, свет спасателей
 const CG = [.1, EYE, 31.3];
@@ -272,14 +281,14 @@ k(E.hug + .3, [.05, EYE, 29.6], [.4, 1.65, 28.6]); k(E.hug + 1.2, [.12, 1.52, 29
 // 13 · рифма: клеть вниз, рядом новичок; проход вдоль троса; конус
 const CG2 = [-.3, EYE, 31.6];
 k(E.months, [-.05, EYE, 31.7], [.45, 1.6, 27]); k(E.cage2 + 2.6, CG2, [0, 1.3, 27]); k(E.kid + .9, CG2, [1.0, 1.6, 30.25]); k(E.kid + 2.2, [-.25, EYE, 31.5], [1.0, 1.55, 30.25]);
-k(E.walk_kid - .01, [-.25, EYE, 31.5], [1.0, 1.55, 30.25]); k(E.walk_kid, [-1.3, EYE, 19.6], [-1.4, 1.5, 15]); k(E.cone_touch, [-1.35, EYE, 15.1], [-1.9, 1.35, 14.2]);
-k(E.cone_touch + 1.4, [-1.35, EYE, 15.0], [-1.9, 1.3, 14.1]); k(ls(43) + .8, [-1.35, EYE, 15.0], [-.25, 1.55, 16.05]); k(DUR, [-1.35, EYE, 15.0], [-.25, 1.55, 16.05]);
+k(E.walk_kid - .01, [-.25, EYE, 31.5], [1.0, 1.55, 30.25]); k(E.walk_kid, [-1.55, EYE, 19.6], [-1.6, 1.5, 15]); k(E.cone_touch, [-1.55, EYE, 14.85], [-1.9, 1.35, 14.2]);
+k(E.cone_touch + 1.4, [-1.55, EYE, 14.85], [-1.9, 1.3, 14.1]); k(ls(43) + .8, [-1.5, EYE, 14.9], [-.25, 1.55, 16.05]); k(DUR, [-1.5, EYE, 14.9], [-.25, 1.55, 16.05]);
 for (const ev of [E.day2, E.day3, E.day4, E.day5, E.up, E.months, E.walk_kid]) { const pr = K.filter(x => x[0] < ev - .02).sort((a, b) => a[0] - b[0]).pop(); if (pr) K.push([ev - .01, pr[1], pr[2], pr[3]]); }   // держать кадр до склейки
 F.camKeys(K.sort((a, b) => a[0] - b[0]));
 for (let i = 1; i < K.length; i++) if (K[i][0] - K[i - 1][0] < .02 && Math.hypot(K[i][1][0] - K[i - 1][1][0], K[i][1][2] - K[i - 1][1][2]) > .5) CUTS.push(K[i][0]);
-CUTS.push(E.up, E.months, E.walk_kid, E.day2, E.day3, E.day4, E.day5, E.later3, E.later1, E.later2 + .1, E.later2 + .6);   // под чёрным   // переходы «позже» — под чёрным
+CUTS.push(E.note + 1.3, E.note + 8.7, E.up, E.months, E.walk_kid, E.day2, E.day3, E.day4, E.day5, E.later3, E.later1, E.later2 + .1, E.later2 + .6);   // под чёрным   // переходы «позже» — под чёрным
 CUTS.sort((a, b) => a - b); F.camCuts(CUTS);
-const lookOK = t => R(t, E.day2, E.d2_water + 1.6) || R(t, E.note, E.tug) || R(t, E.relief, E.up) || R(t, E.chalk_give2, E.hug) || R(t, E.valve - .3, E.hiss + .6) || R(t, E.mask_off + .9, E.see_phone + .2) || R(t, E.chalk_give, E.pocket + .4) || R(t, E.water_in, E.flicker) || R(t, E.feel_wrong, E.turn_back) || R(t, E.cart, E.cart_past + 2) || R(t, E.diamond, E.see_mark) || R(t, E.fall2, E.later1) || R(t, E.water - .3, E.water + 1.8) || R(t, E.crack, E.ring + 3) || R(t, ls(16) - .3, ls(16) + 1.6) || R(t, E.give, E.give + 1.6) || R(t, E.see_dev - .2, E.see_dev + 2) || R(t, E.choice1, E.choice1_end);
+const lookOK = t => R(t, E.note, E.tug) || R(t, E.day2, E.d2_water + 1.6) || R(t, E.note, E.tug) || R(t, E.relief, E.up) || R(t, E.chalk_give2, E.hug) || R(t, E.valve - .3, E.hiss + .6) || R(t, E.mask_off + .9, E.see_phone + .2) || R(t, E.chalk_give, E.pocket + .4) || R(t, E.water_in, E.flicker) || R(t, E.feel_wrong, E.turn_back) || R(t, E.cart, E.cart_past + 2) || R(t, E.diamond, E.see_mark) || R(t, E.fall2, E.later1) || R(t, E.water - .3, E.water + 1.8) || R(t, E.crack, E.ring + 3) || R(t, ls(16) - .3, ls(16) + 1.6) || R(t, E.give, E.give + 1.6) || R(t, E.see_dev - .2, E.see_dev + 2) || R(t, E.choice1, E.choice1_end);
 F.downOK(lookOK); F.upOK(t => R(t, E.d2_wait, E.day3) || R(t, E.d4_hum, E.relief) || R(t, E.mask_off, E.see_phone + .4) || R(t, E.pipe_look, E.choice3 + 6) || R(t, E.hiss + 1, DUR) || R(t, E.see_mark, le(31) + .5) || R(t, E.choice2, E.choice2_end + 6) || R(t, E.pipe, ls(7) + 2) || R(t, E.look_up, le(19)) || R(t, E.ring, le(14) + .5));
 
 // второй завал позади (часть 2): груда камней поперёк выработки
@@ -300,9 +309,29 @@ drillG.position.set(13.0, 3.4, -132.2); drillG.visible = false; scene.add(drillG
 const hole = new THREE.Mesh(new THREE.CircleGeometry(.12, 20), new THREE.MeshBasicMaterial({ color: '#050505' })); hole.rotation.x = Math.PI / 2; hole.position.set(13.0, 2.585, -132.2); hole.visible = false; scene.add(hole);
 const beamL = new THREE.SpotLight(0xf4f0e6, 0, 9, .25, .6, 1.2); beamL.position.set(13.0, 5.5, -132.2); beamL.target.position.set(13.0, 0, -132.2); scene.add(beamL, beamL.target);
 const beam = new THREE.Mesh(new THREE.CylinderGeometry(.06, .16, 2.6, 20, 1, true), new THREE.MeshBasicMaterial({ color: '#fff8e8', transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide })); beam.position.set(13.0, 1.3, -132.2); scene.add(beam);
-const noteM = new THREE.Mesh(new THREE.PlaneGeometry(.2, .14), new THREE.MeshStandardMaterial({ color: '#efe9da', roughness: .9, side: THREE.DoubleSide })), noteW = noteM.clone(); scene.add(noteW);
-const TALLY = [['I', E.day2], ['II', E.d3_tally + 1.2], ['III', E.d4_mark + .6]].map(([tx, t0]) => { const m = textPlane([tx], { w: .5, h: .3, chalk: true, font: 'bold 90px Comic Sans MS' }); m.rotation.y = -Math.PI / 2; m.position.set(15.78, 1.48, -131.6); m.visible = false; scene.add(m); return [m, t0]; });
-const CMARK = (() => { const m = textPlane(['C.M.  23-4', 'DAY 4'], { w: .7, h: .4, chalk: true, font: 'bold 70px Comic Sans MS' }); m.rotation.y = -Math.PI / 2; m.position.set(15.78, 1.12, -131.6); m.visible = false; scene.add(m); return m; })();
+const noteM = new THREE.Mesh(new THREE.PlaneGeometry(.12, .085), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .9, side: THREE.DoubleSide })), noteW = noteM.clone(); scene.add(noteW);
+// записка: лист на ящике; буквы — под кончиком карандаша (kit/writer.js)
+const NOTE = makeWriting(THREE, { w: .3, h: .21, px: 1024, bg: '#efe9da', ink: '#16161c', items: [
+  { type: 'text', text: '3 ALIVE', u: .07, v: .27, size: .17, t0: E.note + 1.5, t1: E.note + 3.0 },
+  { type: 'text', text: '2 AT 23-4', u: .07, v: .48, size: .15, t0: E.note + 3.3, t1: E.note + 4.7 },
+  { type: 'text', text: "DON'T LIFT ROCK", u: .07, v: .68, size: .13, t0: E.note + 5.0, t1: E.note + 6.9 },
+  { type: 'text', text: 'CAL IN C7', u: .07, v: .87, size: .14, t0: E.note + 7.2, t1: E.note + 8.4 }] });
+{ const r = new THREE.Vector3(0, 0, -1), u = new THREE.Vector3(-1, 0, 0), n = new THREE.Vector3().crossVectors(r, u); NOTE.mesh.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(r, u, n)); NOTE.mesh.position.set(12.72, .952, -132.3); scene.add(NOTE.mesh); }
+const pencilP = (() => { const g = new THREE.Group(); const body = new THREE.Mesh(new THREE.CylinderGeometry(.0045, .0045, .13, 6), new THREE.MeshStandardMaterial({ color: '#d9a62a', roughness: .6 })); const tip = new THREE.Mesh(new THREE.ConeGeometry(.0045, .016, 6), new THREE.MeshStandardMaterial({ color: '#e8cfa4' })); tip.position.y = -.073; tip.rotation.x = Math.PI; body.add(tip); g.add(body); return g; })();
+// мел на стене: черты по дням и своя метка — тоже под кончиком мела
+const WALL = makeWriting(THREE, { w: .9, h: .6, px: 1024, ink: '#e9e6dc', chalk: true, font: '"Ink Free", "Segoe Print", cursive', items: [
+  { type: 'stroke', pts: [[.12, .12], [.135, .42]], width: .025, t0: -2, t1: -1 },
+  { type: 'stroke', pts: [[.2, .11], [.215, .43]], width: .025, t0: E.d3_tally + .5, t1: E.d3_tally + 1.4 },
+  { type: 'stroke', pts: [[.28, .12], [.29, .42]], width: .025, t0: E.d4_mark + .3, t1: E.d4_mark + 1.1 },
+  { type: 'text', text: 'C.M.  23-4', u: .1, v: .72, size: .2, t0: E.d4_mark + 1.4, t1: E.d4_mark + 3.0 }] });
+noteM.material.map = NOTE.mesh.material.map; noteW.material = noteM.material;   // в руке и на штанге — тот же исписанный лист
+const GRIPN = t => { const q = NOTE.tipHold(t, .055); return q ? [q.x + .055, q.y, q.z - .05] : [12.72, 1.0, -132.35]; };
+const GRIPW = t => { const q = WALL.tipHold(t, .05); return q ? [q.x, q.y - .03, q.z + .02] : [15.72, 1.4, -131.6]; };
+const stick = (len, r, col, tipCol) => { const g = new THREE.Group(), b = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 8), new THREE.MeshStandardMaterial({ color: col, roughness: .6 })); b.position.y = len / 2 + .012; const tp = new THREE.Mesh(new THREE.ConeGeometry(r, .024, 8), new THREE.MeshStandardMaterial({ color: tipCol, roughness: .7 })); tp.position.y = .012; tp.rotation.x = Math.PI; g.add(b, tp); scene.add(g); return g; };
+const PENW = stick(.15, .0045, '#d9a62a', '#3a3a3a'), CHALKW = stick(.07, .007, '#eeeae0', '#eeeae0');
+const UPV = new THREE.Vector3(0, 1, 0);
+function stickAt(o, tip, grip) { if (!tip || !grip) { o.visible = false; return; } o.visible = true; o.position.copy(tip); const d = new THREE.Vector3(...grip).sub(tip).normalize(); o.quaternion.setFromUnitVectors(UPV, d); }
+WALL.mesh.rotation.y = -Math.PI / 2; WALL.mesh.position.set(15.775, 1.35, -131.6); scene.add(WALL.mesh);
 const stretcher = new THREE.Mesh(new THREE.BoxGeometry(.7, .12, 2.0), new THREE.MeshStandardMaterial({ color: '#c8502a', roughness: .7 })); stretcher.position.set(-1.15, .42, 27.0); stretcher.visible = false; scene.add(stretcher);
 const flood = new THREE.SpotLight(0xeef2ff, 0, 30, 1.1, .5, 1.0); flood.position.set(.2, 3.2, 24.5); flood.target.position.set(0, 1.1, 27.0); scene.add(flood, flood.target);
 const passL = new THREE.PointLight(0xffe2b8, 0, 5, 1.5); scene.add(passL);   // огни шахтного ствола проходят мимо клети
@@ -327,7 +356,9 @@ function setAt(t) {
   { const dO = sp(t, E.drill, E.drill_through); drillG.visible = t > E.drill - .2 && t < E.up; drillG.position.y = 3.4 - 1.3 * dO + 1.7 * sp(t, E.tug + .9, E.wait_up + 1.0); drillG.rotation.y = t < E.drill_through ? t * 25 : 0; hole.visible = t > E.drill + .6 && t < E.up;
     const bk = t > E.drill_through && t < E.up ? sp(t, E.drill_through, E.drill_through + .8) : 0; beamL.intensity = 4 * bk; beam.material.opacity = 0;   // столб света — только свет, без «твёрдого» конуса
     noteW.visible = R(t, E.tug + .2, E.wait_up + 1.0); noteW.position.set(13.0, drillG.position.y - .02, -132.12); noteW.rotation.set(0, 0, .2);   // примотана к коронке — уходит с ней
-    TALLY.forEach(([m, t0], i) => { m.visible = t >= t0 && t < (TALLY[i + 1] ? TALLY[i + 1][1] : E.up); });   // видна только последняя запись CMARK.visible = t >= E.d4_mark + 1.3 && t < E.up;
+    WALL.mesh.visible = t >= E.day2 && t < E.up; WALL.update(t);
+    { const wr = R(t, E.note + 1.2, E.note + 8.6); stickAt(PENW, wr ? NOTE.tipHold(t, 0) : null, wr ? GRIPN(t) : null);
+      const cw = R(t, E.d3_tally + .3, E.d3_tally + 1.6) || R(t, E.d4_mark + .1, E.d4_mark + 3.2); stickAt(CHALKW, cw ? WALL.tipHold(t, 0) : null, cw ? GRIPW(t) : null); } NOTE.mesh.visible = R(t, E.note - .6, E.tug - .55); NOTE.update(t);   // видна только последняя запись 
     stretcher.visible = R(t, E.up_see, E.months); flood.intensity = R(t, E.up - .2, E.months) ? 18 * sp(t, E.up_see - .2, E.up_see + .8) : 0;
     const ride = R(t, E.ride_up, E.up_see) || R(t, E.cage2, E.walk_kid); passL.intensity = ride ? 2.5 * Math.max(0, Math.sin((t * (t < E.months ? 1.3 : -1.3)) * Math.PI)) ** 4 : 0; passL.position.set(0, 1.6 + ((t * 2.2) % 4) * (t < E.months ? -1 : 1), 29.3);
     if (JUG) JUG.visible = !R(t, E.d2_water - .5, E.d2_water + 2.6); }
@@ -358,10 +389,10 @@ const phoneG = (() => { const g = new THREE.Group(), y = new THREE.MeshStandardM
   g.position.set(12.3, 1.5, -129); scene.add(g); return g; })();
 const handsetP = new THREE.Mesh(new THREE.CapsuleGeometry(.03, .16, 4, 10), new THREE.MeshStandardMaterial({ color: '#141414', roughness: .45 })), HWH = handsetP.clone(); HWH.position.set(12.4, 1.6, -128.95); scene.add(HWH);
 const TAKE = E.give + .1, TAKEC = E.chalk_give + .2;   // миг, когда пальцы сомкнулись на предмете
-function hankHand(t, dx = 0) { const q = HK.pos(t), c = F.camAt(t), d = new THREE.Vector3(c.x - q.x, 0, c.z - q.z).normalize(), sd = new THREE.Vector3(-d.z, 0, d.x); return [q.x + d.x * .42 + sd.x * dx, 1.08, q.z + d.z * .42 + sd.z * dx]; }
+function hankHand(t, dx = 0) { const q = HK.pos(t), c = F.camAt(t), d = new THREE.Vector3(c.x - q.x, 0, c.z - q.z).normalize(), sd = new THREE.Vector3(-d.z, 0, d.x); return [q.x + d.x * .75 + sd.x * dx, 1.12, q.z + d.z * .75 + sd.z * dx]; }
 function propsAt(t) { const L = F.handGroup('L'), Rg = F.handGroup('R'); if (!L || !Rg) return;
-  if (!propsOn) { propsOn = true; chemStick.rotation.z = Math.PI / 2; chemStick.position.set(0, .07, .035); Rg.add(chemStick); PROPS.s1.position.set(0, .07, .06); PROPS.s1.rotation.x = .3; L.add(PROPS.s1); PROPS.s2.position.set(0, .07, .06); PROPS.s2.rotation.x = .3; Rg.add(PROPS.s2); chalkP.position.set(0, .07, .03); chalkP.rotation.z = Math.PI / 2; Rg.add(chalkP); noteM.position.set(0, .09, .05); noteM.rotation.x = -1.2; L.add(noteM); jugP.position.set(0, .06, .09); Rg.add(jugP); handsetP.position.set(0, .07, .04); handsetP.rotation.z = Math.PI / 2; Rg.add(handsetP); }
-  chalkP.visible = R(t, TAKEC, E.pocket + .5) || R(t, E.d3_tally - .3, E.d3_gauge) || R(t, E.d4_mark - .3, E.d4_hum) || R(t, E.note, E.tug) || R(t, E.chalk_give2 + .25, E.hug); noteM.visible = R(t, E.note - .4, E.tug + .2); jugP.visible = R(t, E.d2_water - .5, E.d2_water + 2.6); handsetP.visible = R(t, E.handset + .15, E.hang + .25); HWH.visible = !handsetP.visible;
+  if (!propsOn) { propsOn = true; chemStick.rotation.z = Math.PI / 2; chemStick.position.set(0, .07, .035); Rg.add(chemStick); PROPS.s1.position.set(0, .07, .06); PROPS.s1.rotation.x = .3; L.add(PROPS.s1); PROPS.s2.position.set(0, .07, .06); PROPS.s2.rotation.x = .3; Rg.add(PROPS.s2); chalkP.position.set(0, .07, .03); chalkP.rotation.z = Math.PI / 2; Rg.add(chalkP); noteM.position.set(0, .09, .04); noteM.rotation.x = -1.2; Rg.add(noteM); pencilP.position.set(0, .085, .05); pencilP.rotation.x = 1.15; Rg.add(pencilP); jugP.position.set(0, .06, .09); Rg.add(jugP); handsetP.position.set(0, .07, .04); handsetP.rotation.z = Math.PI / 2; Rg.add(handsetP); }
+  chalkP.visible = R(t, TAKEC, E.pocket + .5) || R(t, E.d3_tally - .3, E.d3_tally + .3) || R(t, E.d3_tally + 1.6, E.d3_gauge) || R(t, E.d4_mark - .3, E.d4_mark + .1) || R(t, E.d4_mark + 3.2, E.d4_hum) || R(t, E.chalk_give2 + .25, E.hug);   /* на стене мел — отдельным предметом от кончика к пальцам */ noteM.visible = R(t, E.tug - .55, E.tug + .2); pencilP.visible = R(t, E.note - .4, E.note + 1.2) || R(t, E.note + 8.6, E.note_read + .6); jugP.visible = R(t, E.d2_water - .5, E.d2_water + 2.6); handsetP.visible = R(t, E.handset + .15, E.hang + .25); HWH.visible = !handsetP.visible;
   { const a = hankHand(t, -.1), b = hankHand(t, .1), c = hankHand(t, 0); HW1.position.set(...a); HW2.position.set(...b); HWC.position.set(...c); HW1.visible = HW2.visible = R(t, E.give - 1.2, TAKE); HWC.visible = R(t, E.chalk_give - .8, TAKEC) || R(t, E.chalk_give2 - .8, E.chalk_give2 + .25); }
   chemStick.visible = (zone(t) === 'hook' && t > E.chem_snap - .4) || R(t, E.chem2, E.chem2_snap) || (t > E.chem2_snap - .1 && t < le(31) + .5 && !R(t, E.swap, E.swap_end)); PROPS.s1.visible = R(t, TAKE, E.choice1) || R(t, E.swap + .6, E.swap_end - .4); PROPS.s2.visible = R(t, TAKE, E.choice1); }
 // ---------- трос на экране: куда класть ладонь ----------
@@ -404,7 +435,7 @@ const ARMS = (() => {
   const ropeNear = (t, ahead = .45) => { const c = F.camAt(t), P = new THREE.Vector3(c.x, 0, c.z); let b = null, bd = 9; for (const [a, z] of ropes) { const ab = z.clone().sub(a), L = ab.length(); ab.normalize(); const u = THREE.MathUtils.clamp(P.clone().sub(a).dot(ab), 0, L), q = a.clone().addScaledVector(ab, u), d = Math.hypot(q.x - P.x, q.z - P.z); if (d < bd) { bd = d; const fw = new THREE.Vector3(c.lx - c.x, 0, c.lz - c.z).normalize(); b = q.addScaledVector(ab, ahead * (Math.sign(ab.dot(fw)) || 1)); } } return b; };
   const CHEM = { kind: 'at', p: [.13, -.13, -.38], palm: [-.6, .2, -.5], pose: 'grip' };
   const MOUTH = sd => ({ kind: 'at', p: [sd * .07, -.25, -.13], palm: [-sd * .85, 0, -.3], pose: 'grip' });
-  const cart = Pp.cart, CR = [[cart.x - .35, 1.12, cart.z + .2], [cart.x - .1, 1.15, cart.z + .35], [cart.x + .25, 1.12, cart.z + .3]];
+  const cart = CARTW, CR = [[cart.x - .3, 1.16, cart.z + .12], [cart.x - .12, 1.18, cart.z + .3], [cart.x + .12, 1.16, cart.z + .38]];   // край кузова со стороны Кэла
   const CN = () => { const c = ropeNear(E.feel_wrong + .6, .2); return [[c.x, c.y + .02, c.z], [c.x, c.y + .05, c.z]]; };   // считается при первом кадре — камера уже настроена
   const MARK = [11.88, 1.72, -94.7];
   const handle = t => { const d = Pp.chDoor; d.updateMatrixWorld(true); return d.localToWorld(new THREE.Vector3(.95, 0, .07)).toArray(); };
@@ -427,7 +458,8 @@ const ARMS = (() => {
     // часть 2
     { t0: E.mask, ...MOUTH(-1), tr: .6 },
     { t0: E.mask_on + .4, kind: 'off', tr: .5 },
-    { t0: E.go + .4, kind: 'rope', tr: .7 },
+    { t0: E.go + .4, kind: 'low', tr: .5 },
+    { t0: E.go + 3.2, kind: 'rope', tr: .7 },   // дошёл до троса — взялся
     { t0: E.fall2, kind: 'at', p: [-.11, -.06, -.28], palm: [0, 0, -1], pose: 'open', tr: .16 },     // вздрогнул: руки к лицу
     { t0: E.fall2 + 1.4, kind: 'rope', tr: .7 },
     { t0: E.lamp_dies + .4, kind: 'search', tremble: .6, tr: .8 },
@@ -435,9 +467,12 @@ const ARMS = (() => {
     { t0: E.turn_back + .2, kind: 'search', tremble: .6, tr: .5 },
     { t0: E.turn_back + 1.5, kind: 'rope', tremble: .5, tr: .7 },
     { t0: E.cart, kind: 'feel', pts: CR, palm: [0, 1, 0], dur: 1.8, tremble: .6, tr: .4 },
-    { t0: E.cart_past, kind: 'rope', tremble: .4, tr: .8 },
+    { t0: E.cart_past, kind: 'search', tremble: .5, tr: .6 },   // обходит тележку — рука впереди в темноте
+    { t0: E.search + .6, kind: 'rope', tremble: .4, tr: .8 },
     { t0: E.chem2 - .1, kind: 'at', p: [-.02, -.14, -.34], palm: [1, 0, -.2], pose: 'grip', tr: .3 },   // обе руки гнут химсвет
     { t0: E.chem2_snap + .4, kind: 'rope', lead: .3, tr: .7 },
+    { t0: E.fork, kind: 'low', tr: .6 },   // на развилке — смотрит на табличку
+    { t0: E.take_rope, kind: 'rope', tr: .7 },
     { t0: E.swap, ...MOUTH(-1), tr: .5 },
     { t0: E.swap + 2.0, kind: 'off', tr: .5 },
     { t0: E.swap_end, kind: 'rope', tr: .8 },
@@ -454,8 +489,8 @@ const ARMS = (() => {
     { t0: E.fourth + .4, ...MOUTH(-1), pose: 'open', tr: .4 },
     { t0: le(36) + .3, kind: 'off', tr: .6 },
     // часть 4
-    { t0: E.note - .2, kind: 'at', p: [-.06, -.23, -.35], palm: [.3, .8, -.2], pose: 'grip', tr: .5 },             // держит бумагу
-    { t0: E.tug + .2, kind: 'off', tr: .5 },
+    { t0: E.note - .3, kind: 'world', p: [12.79, .975, -132.13], palm: [0, -1, 0], pose: 'open', tr: .6 },          // ладонью прижимает лист к ящику
+    { t0: E.note_read + .6, kind: 'off', tr: .5 },
     { t0: E.relief, kind: 'at', p: [-.13, -.36, -.3], palm: [0, -1, 0], pose: 'relax', tr: .6 },
     { t0: E.up - .3, kind: 'off', tr: .3 },
     { t0: E.hug + .3, kind: 'off', tr: .5 },
@@ -472,7 +507,7 @@ const ARMS = (() => {
     { t0: E.title - .3, kind: 'off', tr: .3 },
     { t0: E.crawl + .25, kind: 'at', p: [.17, -.42, -.48], palm: [0, -1, .1], pose: 'open', tr: .5 },
     { t0: E.see_dev, kind: 'off' },
-    { t0: ls(16) - .2, kind: 'world', p: [SLAB[0], .55, SLAB[1]], palm: [0, -1, 0], pose: 'claw', tr: .35 },   // хватается за камень
+    { t0: ls(16) - .2, kind: 'at', p: [.12, -.2, -.5], palm: [0, -.6, -.6], pose: 'claw', tr: .35 },   // тянется к камню — Хэнк останавливает
     { t0: ls(17) + .15, kind: 'low', tr: .45 },                                                                // отдёрнул
     { t0: ls(17) + 1.4, kind: 'off' },
     { t0: E.give - .45, kind: 'world', p: t => hankHand(t, .1), palm: [0, 1, 0], pose: 'grip', grab: true, tr: .55 },
@@ -494,7 +529,7 @@ const ARMS = (() => {
     { t0: E.turn_back + .2, kind: 'search', tremble: .6, tr: .5 },
     { t0: E.turn_back + 1.5, kind: 'low', tremble: .4 },
     { t0: E.cart + .3, kind: 'feel', pts: CR.slice().reverse().map(p => [p[0] + .3, p[1], p[2] - .1]), palm: [0, 1, 0], dur: 1.6, tremble: .6, tr: .4 },
-    { t0: E.cart_past + .6, kind: 'low', tremble: .4 },
+    { t0: E.cart_past - .2, kind: 'low', tremble: .4, tr: .4 },
     { t0: E.search, kind: 'at', p: t => [.15 + .03 * Math.sin(t * 4.3), -.3 + .03 * Math.sin(t * 6.1), -.32], palm: [-.6, -.3, -.4], pose: t => (Math.sin(t * 5) > 0 ? 'claw' : 'grip'), tremble: .8, tr: .5 },   // хлопает по карманам куртки                                                                   // шарит: где химсвет
     { t0: E.chem2, kind: 'at', p: [.06, -.14, -.34], palm: [-1, 0, -.2], pose: 'grip', tr: .35 },
     { t0: E.chem2_snap + .35, ...CHEM, tr: .6 },
@@ -509,14 +544,15 @@ const ARMS = (() => {
     { t0: E.mask_off - .2, ...MOUTH(1), tr: .45 },
     { t0: E.mask_off + .9, kind: 'at', p: [.11, -.3, -.36], palm: [-.3, .6, -.3], pose: 'grip', tr: .5 },
     { t0: E.see_phone, kind: 'low', tr: .5 },
-    { t0: E.handset - .3, kind: 'world', p: [12.4, 1.6, -128.95], palm: [-1, 0, 0], pose: 'grip', grab: true, tr: .45 },
+    { t0: E.handset + .2, kind: 'world', p: [12.53, 1.6, -128.95], palm: [-1, 0, 0], pose: 'grip', grab: true, tr: .45 },
     { t0: E.handset + .5, kind: 'at', p: [.23, -.04, .01], palm: [-1, 0, 0], pose: 'grip', tr: .5 },   // трубка у уха — рука за краем кадра
-    { t0: E.hang, kind: 'world', p: [12.4, 1.6, -128.95], palm: [-1, 0, 0], pose: 'grip', tr: .5 },
+    { t0: E.hang, kind: 'world', p: [12.53, 1.6, -128.95], palm: [-1, 0, 0], pose: 'grip', tr: .5 },
     { t0: E.hang + .7, kind: 'low', tr: .4 },
     { t0: E.valve - .5, kind: 'world', p: t => VALV(t, 0), palm: [0, 0, -1], pose: 'grip', grab: true, tr: .5 },
     { t0: E.hiss + .3, kind: 'low', tr: .5 },
     { t0: E.knock3 - .4, kind: 'world', p: KNOCK, palm: [0, 1, 0], pose: 'fist', tr: .4 },
     { t0: E.wait, kind: 'world', p: [14.48, 2.06, -130.95], palm: [0, 1, 0], pose: 'open', tr: .7 },
+    { t0: E.fourth + 2.4, kind: 'low', tr: .6 },   // отошёл от трубы — рука опустилась
     // часть 4
     { t0: E.day2, kind: 'low', tr: .3 },
     { t0: E.d2_water - .5, kind: 'world', p: [12.6, .75, -130.2], palm: [-1, 0, 0], pose: 'grip', grab: true, tr: .45 },
@@ -527,17 +563,18 @@ const ARMS = (() => {
     { t0: E.d2_knock2 - .35, kind: 'world', p: knockAt(E.d2_knock2), palm: [0, 1, 0], pose: 'fist', tr: .35 },
     { t0: E.d2_wait, kind: 'world', p: [14.48, 2.06, -131.75], palm: [0, 1, 0], pose: 'open', tr: .6 },   // ладонь на трубе, подальше от лампы
     { t0: E.day3, kind: 'off', tr: .3 },
-    { t0: E.d3_tally - .3, kind: 'world', p: scrib(E.d3_tally, 0), palm: [1, 0, 0], pose: 'pinch', tr: .45 },      // ещё одна черта мелом
+    { t0: E.d3_tally - .3, kind: 'world', p: GRIPW, palm: [1, 0, 0], pose: 'pinch', tr: .45 },      // ещё одна черта мелом
     { t0: E.d3_gauge, kind: 'low', tr: .5 },
     { t0: E.d3_breathe, kind: 'off', tr: .5 },
     { t0: E.day4, kind: 'off', tr: .3 },
-    { t0: E.d4_mark - .3, kind: 'world', p: scrib(E.d4_mark, -1), palm: [1, 0, 0], pose: 'pinch', tr: .45 },       // своя метка: C.M.
+    { t0: E.d4_mark - .3, kind: 'world', p: GRIPW, palm: [1, 0, 0], pose: 'pinch', tr: .45 },       // своя метка: C.M.
     { t0: E.d4_hum, kind: 'low', tr: .5 },
-    { t0: ls(60) + .5, kind: 'world', p: [13.2, 2.5, -132.0], palm: [0, 1, 0], pose: 'open', tr: .6 },            // ладонь к кровле: дрожит
+    { t0: ls(60) + .5, kind: 'world', p: [13.3, 1.78, -133.5], palm: [0, 0, -1], pose: 'open', tr: .6 },            // ладонь к стене: гул идёт сквозь породу
     { t0: E.day5, kind: 'off', tr: .3 },
     { t0: E.drill_shake + .4, kind: 'at', p: [.16, -.02, -.18], palm: [-.3, -.6, -.6], pose: 'relax', tremble: .8, tr: .3 },   // прикрывает глаза от пыли   // пыль сверху — закрывается
     { t0: E.drill, kind: 'low', tr: .5 },
-    { t0: E.note, kind: 'at', p: [.03, -.2, -.33], palm: [-.4, .3, -.4], pose: 'pinch', tr: .5 },                   // пишет записку
+    { t0: E.note - .4, kind: 'world', p: GRIPN, palm: [0, -1, 0], pose: 'pinch', tr: .6 },   // пишет: кончик карандаша на строке
+    { t0: E.tug - .9, kind: 'world', p: [12.72, .97, -132.3], palm: [0, -1, 0], pose: 'grip', grab: true, tr: .4 },          // берёт записку
     { t0: E.tug - .2, kind: 'world', p: [13.02, 2.12, -132.12], palm: [-1, 0, 0], pose: 'grip', grab: true, tr: .45 },   // приматывает записку к коронке
     { t0: E.tug + .35, kind: 'world', p: t => { const u = t - E.tug - .35, k = u > 0 && u < 1.0 ? Math.max(0, 1 - Math.abs(((u % .3) - .1) / .1)) : 0; return [13.09 - .05 * k, 1.75, -132.1]; }, palm: [-1, 0, 0], pose: 'fist', tr: .25 },   // три удара по штанге: тяните   // цепляет записку на штангу
     { t0: E.wait_up, kind: 'low', tr: .5 },
@@ -552,7 +589,8 @@ const ARMS = (() => {
   ]);
   return A;
 })();
-F.arms((t, c) => ARMS.eval(t, c)); window.ARMS_ = ARMS; window.F_ = F;   // окно — для проверки рук (out/ar.mjs)
+F.arms((t, c) => ARMS.eval(t, c), (t, c) => (R(t, E.note + 1.25, E.note + 8.75) ? new THREE.Vector3() : ARMS.lean(t, c))); /* на вставке камера стоит */ window.ARMS_ = ARMS; window.F_ = F;
+window.CONTACTS = () => { const cc = F.cam.clone(); return ARMS.contacts(DUR, t => { const c = F.camAt(t); cc.position.set(c.x, c.y, c.z); cc.lookAt(c.lx, c.ly ?? c.y, c.lz); cc.updateMatrixWorld(true); return cc; }); };   // рука не дотягивается до цели — ошибка   // окно — для проверки рук (out/ar.mjs)
 // ---------- HUD ----------
 function hudAt(t) {
   const o = {};
@@ -564,7 +602,6 @@ function hudAt(t) {
   for (const [ev, tx] of [['day2', 'DAY 2'], ['d2_evening', 'EVENING'], ['day3', 'DAY 3'], ['day4', 'DAY 4'], ['day5', 'DAY 5'], ['up', 'DAY 6'], ['months', 'FOUR MONTHS LATER']]) {
     const a = E[ev], b = a + (ev === 'months' ? 1.4 : ev === 'd2_evening' ? 1.0 : 1.0); if (t >= a - .3 && t < b) { o.black = Math.min(1, (t - a + .3) / .3, (b - t) / .25); o.title = { text: tx, k: Math.min(1, (t - a) / .2, (b - t) / .2) }; } }
   if (t >= E.drill_through + .4 && t < E.drill_through + 3.6) o.plate = { text: 'BOREHOLE FROM THE SURFACE', k: Math.min(1, (t - E.drill_through - .4) / .3, (E.drill_through + 3.6 - t) / .4) };
-  if (t >= E.note_read && t < E.tug) o.title = { text: '3 ALIVE · 2 AT 23-4 FACE', sub: "DEV'S LEG PINNED — DON'T LIFT ROCK · CAL IN C7", k: Math.min(1, (t - E.note_read) / .3, (E.tug - t) / .3) };
   if (t >= E.final_black) o.black = 1;
   if (t >= E.end_card) o.title = { text: 'WOULD YOU SEND YOUR AIR?', sub: 'Comment KEEP or SEND', k: Math.min(1, (t - E.end_card) / .5) };
   if (t >= E.later3 - .5 && t < E.later3 + .6) o.black = Math.min(1, (t - E.later3 + .5) / .4, (E.later3 + .6 - t) / .4);

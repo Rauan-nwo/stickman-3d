@@ -45,7 +45,7 @@ export function makeArms({ ropes = [], step = .75, camAt = null } = {}) {
     const mv = camAt ? (() => { const q = camAt(t - .5); return new THREE.Vector3(c.x - q.x, 0, c.z - q.z); })() : null;
     const sg = mv && mv.length() > .15 ? (Math.sign(best.ab.dot(mv)) || 1) : (s.sign ?? 1), /* вперёд — по ходу движения, не по взгляду */ dir = best.ab.clone().multiplyScalar(sg), s0 = sg > 0 ? best.u : best.L - best.u, org = sg > 0 ? best.a : best.a.clone().addScaledVector(best.ab, best.L);
     // ладонь скользит по тросу чуть впереди (так ходят по спасательному тросу); раз в ~2.5 м — перехват: кисть приподнялась, раскрылась, легла снова
-    const lead = s.lead ?? .7, every = s.every ?? 2.5, ph = (s0 / every) % 1, sw = .03 * Math.sin(s0 * 4.2);   // рука чуть отстаёт и догоняет на шаге
+    const lead = s.lead ?? .45, every = s.every ?? 2.5, ph = (s0 / every) % 1, sw = .03 * Math.sin(s0 * 4.2);   // рука чуть отстаёт и догоняет на шаге
     let G = org.clone().addScaledVector(dir, cl(s0 + lead + sw, 0, best.L)), open = 0;
     if (ph < .14) { const e = ph / .14; G.addScaledVector(dir, -.12 * Math.sin(Math.PI * e)); G.y += .045 * Math.sin(Math.PI * e); open = Math.sin(Math.PI * e); }
     return { G, open, down: new THREE.Vector3(0, -1, 0) };
@@ -53,7 +53,7 @@ export function makeArms({ ropes = [], step = .75, camAt = null } = {}) {
 
   function stateOf(sd, s, t, cam) {
     const side = sd === 'L' ? -1 : 1, kind = s.kind;
-    let w, palm, pose = PZ(s.pose, t), gripPt = null, vis = true;
+    let w, palm, pose = PZ(s.pose, t), gripPt = null, vis = true, miss = 0, missV = null;
     if (kind === 'off') { w = new THREE.Vector3(side * .26, -.66, -.16); palm = new THREE.Vector3(-side, 0, 0); pose = POSES3.relax; vis = false; }
     else if (kind === 'low') { w = new THREE.Vector3(side * .23, -.36 + .008 * Math.sin(t * 9.5), -.36); palm = new THREE.Vector3(-side * .7, -.3, -.4); pose = PZ(s.pose || 'relax', t); }
     else if (kind === 'at') { w = V(typeof s.p === 'function' ? s.p(t) : s.p); palm = s.palm ? V(s.palm) : new THREE.Vector3(-side * .4, -1, -.2); }
@@ -66,10 +66,10 @@ export function makeArms({ ropes = [], step = .75, camAt = null } = {}) {
     else if (kind === 'pocket') { w = new THREE.Vector3(side * .2 + .025 * nz(t, .9, 1), -.5 + .03 * nz(t, 1.3, 2), -.2 + .02 * nz(t, .7, 3)); palm = new THREE.Vector3(-side, 0, .3); pose = mixStag(POSES3.claw, POSES3.grip, .5 + .5 * Math.sin(t * 5)); }
     else if (kind === 'search') { const a = t * .7 + (side > 0 ? 1.7 : 0); w = new THREE.Vector3(side * (.13 + .07 * Math.sin(a)), -.12 + .05 * Math.sin(a * 1.3 + 1), -.42 + .03 * Math.cos(a)); palm = new THREE.Vector3(0, -.2, -1); pose = PZ(s.pose || 'claw', t); }
     if (gripPt) {   // точка хвата → запястье: пальцы продолжают предплечье, ладонь легла на цель
-      const sh = SH(sd); let d = gripPt.clone().sub(sh); const L = d.length(); if (L > .68) gripPt = sh.clone().addScaledVector(d.normalize(), .68);   // дальше руки не дотянуться
+      const sh = SH(sd); let d = gripPt.clone().sub(sh); const L = d.length(); if (L > .68) { miss = L - .68; missV = d.clone().normalize().multiplyScalar(L - .68); gripPt = sh.clone().addScaledVector(d.normalize(), .68); }   // дальше руки не дотянуться — miss: на сколько не достал
       const fwd = gripPt.clone().sub(sh).normalize(); w = gripPt.clone().addScaledVector(fwd, -.085).addScaledVector(palm.clone().normalize(), -.03);
     }
-    return { w, palm, pose, vis };
+    return { w, palm, pose, vis, miss, missV };
   }
 
   function evalSide(sd, t, cam) {
@@ -94,11 +94,25 @@ export function makeArms({ ropes = [], step = .75, camAt = null } = {}) {
     if (tb) { w.x += .0028 * tb * Math.sin(t * 71 + side); w.y += .0028 * tb * Math.sin(t * 83 + side); }
     const fwd = w.clone().sub(SH(sd)).normalize();   // предплечье идёт от плеча к запястью; пальцы — дальше по нему, чуть вниз к ладони
     fwd.addScaledVector(palm.clone().normalize(), .25).normalize();
-    return { w, fwd, palm, pose, vis };
+    return { w, fwd, palm, pose, vis, miss: k >= 1 ? cur.miss : 0, kind: s.kind };
   }
 
+  function leanOf(t, cam) {   // вектор в мире: на сколько шагнуть/наклониться, чтобы рука достала (плавно по переходам, не больше .45 м)
+    const out = new THREE.Vector3(), q = cam.getWorldQuaternion(new THREE.Quaternion());
+    for (const sd of ['L', 'R']) { const tr = tracks[sd]; let i = -1; for (let j = 0; j < tr.length; j++) if (tr[j].t0 <= t) i = j; if (i < 0) continue;
+      const s = tr[i]; if (!/world|feel|rope/.test(s.kind)) { if (i > 0 && /world|feel|rope/.test(tr[i - 1].kind)) { const k = 1 - ease(cl((t - s.t0) / (s.tr ?? .45))); if (k > 0) { const pv = stateOf(sd, tr[i - 1], t, cam).missV; if (pv) out.addScaledVector(pv.clone().applyQuaternion(q), k); } } continue; }
+      const st = stateOf(sd, s, t, cam); if (!st.missV) continue; const k = ease(cl((t - s.t0) / (s.tr ?? .45)));
+      out.addScaledVector(st.missV.clone().applyQuaternion(q), k); }
+    out.y = Math.max(-.45, Math.min(.1, out.y)); const h = Math.hypot(out.x, out.z); if (h > .45) { out.x *= .45 / h; out.z *= .45 / h; }
+    return out; }
   return {
+    lean: leanOf,
     track(sd, segs) { tracks[sd] = segs.filter(Boolean).slice().sort((a, b) => a.t0 - b.t0); },
     eval(t, cam) { cam.updateMatrixWorld(true); return { L: evalSide('L', t, cam), R: evalSide('R', t, cam) }; },
+    // проверка касания: где рука должна держать/трогать (world, feel, rope), но не дотягивается > 6 см дольше .2 с — ошибка
+    contacts(dur, camFor, step = .1) { const bad = []; for (const sd of ['L', 'R']) { let run = null;
+      for (let t = 0; t < dur; t += step) { const cam = camFor(t); cam.position.add(leanOf(t, cam)); cam.updateMatrixWorld(true); const a = evalSide(sd, t, cam); const m = a && /world|feel|rope/.test(a.kind || '') ? a.miss : 0;
+        if (m > .06 && !run) run = { sd, a: t, kind: a.kind, max: m }; if (run) run.max = Math.max(run.max, m);
+        if ((m <= .06 || t + step >= dur) && run) { if (t - run.a >= .2) bad.push({ ...run, b: t }); run = null; } } } return bad; },
   };
 }

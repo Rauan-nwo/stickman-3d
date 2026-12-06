@@ -160,7 +160,7 @@ for t0 in (E['d2_knock'], E['d2_knock2']):
     for i in range(3): put(t0 + .18 + i * .55, verb(hit(PIPE, i, .02, 1.3), .2, 1.0), -19, pan=.2)
 for i in range(3): put(E['d2_knock'] + 1.95 + i * .55, far(hit(PIPE, i, .02, 1.4), 1300), -30)    # утром ответили сразу
 for i in range(3): put(E['d2_answer'] + .1 + i * .7, far(hit(PIPE, i, .02, 1.4), 850), -36)     # вечером — слабо, медленно
-for t0, d in ((E['d3_tally'], 2.4), (E['d4_mark'], 2.6)): put(t0 + .2, fade(seg(A('chalk_writing_digitale'), 20, d), .05, .3), -29, pan=.3)
+for t0, d in ((E['d3_tally'] + .5, .9), (E['d4_mark'] + .3, .8), (E['d4_mark'] + 1.4, 1.6)): put(t0, fade(seg(A('chalk_writing_digitale'), 20 + t0 % 7, d), .03, .1), -28, pan=.3)   # мел — ровно на чертах и надписи
 bed(E['d3_breathe'], E['day4'] - .2, A('gasmask_breath_Nuclearoid'), 30, -40, lp=700, fi=.8, fo=.5)
 # бур: далёкий гул растёт → дрожь, сыплется → проходка → тишина и голос сверху
 hm = filt(seg(A('machinery_rumble'), 1, E['drill_through'] + .4 - E['d4_hum']), 'low', 260); hm *= np.linspace(.15, 1, len(hm))[:, None]; put(E['d4_hum'], fade(hm, 1.5, .2), -26)
@@ -168,7 +168,7 @@ put(E['drill_shake'] + .3, fade(seg(A('rocks_crumbling'), 1, 3.5), .2, .8), -25)
 put(E['drill'] + .1, fade(seg(A('earthquake_cracking'), 0, 2.6), .1, .3), -21); put(E['drill'] + .4, fade(seg(A('coal_mine_machinery'), 3, 2.2), .1, .2), -24)
 put(E['drill_through'], hit(A('rockfall2_AlanCat'), 0, .02, 1.2), -19)
 for k, t in enumerate(np.sort(rng.uniform(E['drill_through'], E['drill_through'] + 4, 4))): put(t, fade(seg(A('stones_debris'), rng.uniform(0, 20), 1.4), .05, .5), -33 - k)
-put(E['note'] + .4, filt(fade(seg(A('chalk_writing2_Anthousai'), 3, 2.6), .05, .3), 'high', 900), -31)
+for a, b in ((1.5, 3.0), (3.3, 4.7), (5.0, 6.9), (7.2, 8.4)): put(E['note'] + a, fade(seg(A('pencil_337091'), (a * 1.3) % 4.5, b - a), .03, .08), -29)   # карандаш по бумаге — ровно на строках записки
 put(E['tug'] + .1, fade(seg(A('fabric_rustle'), 12, 1.0), .05, .3), -31)
 for i in range(3): put(E['tug'] + .45 + i * .3, filt(hit(A('pipe_399247'), 0, .01, .9), 'high', 300), -21, pan=-.15)   # три удара по буровой штанге: «тяните»
 put(E['tug'] + 1.0, fade(seg(A('coal_mine_machinery'), 8, 2.4), .3, .8), -30)   # наверху включили лебёдку — штанга пошла вверх

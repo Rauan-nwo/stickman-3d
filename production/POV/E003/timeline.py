@@ -25,7 +25,7 @@ S = [
  P(3.8, 'swap'), P(1.2, 'swap_end'), P(2.0, 'see_mark'), P(2.2, 'mark_read'), l(31, .2), P(3.0, 'chamber_light'), P(1.5, 'part2_end'),
  # ===== ЧАСТЬ 3 =====
  # 8 · камера 7: дверь, маска долой, телефон, обрыв связи
- P(2.8, 'later3'), P(2.2, 'door'), P(1.4, 'inside'), P(1.1, 'door_close'), P(2.2, 'mask_off'), P(1.3, 'see_phone'), P(1.1, 'handset'), P(.5, 'ring3'),
+ P(2.8, 'later3'), P(2.2, 'door'), P(1.4, 'inside'), P(1.1, 'door_close'), P(2.2, 'mask_off'), P(2.3, 'see_phone'), P(1.1, 'handset'), P(.5, 'ring3'),
  l(32, .2), l(33, .15), l(34, .1), P(.05, 'line_dead'), P(.9, 'static'), l(35, .1), P(1.2, 'hang'),
  # 9 · клапан: манометр, труба уходит к 23-4, выбор 3, открыть
  P(2.6, 'see_gauge'), P(2.2, 'pipe_look'), P(.3, 'choice3'), P(6.0, 'choice3_end'), P(2.4, 'valve'), P(2.4, 'hiss'),
@@ -36,11 +36,11 @@ S = [
  P(1.0, 'day2'), P(3.0, 'd2_water'), P(2.6, 'd2_knock'), P(1.0, 'd2_evening'), P(2.2, 'd2_knock2'), P(1.4, 'd2_wait'), l(57, .2), P(1.0, 'd2_weak'), P(1.6, 'd2_answer'), l(58, .2),
  P(1.2, 'day3'), P(3.6, 'd3_tally'), P(2.4, 'd3_gauge'), P(.4, 'd3_breathe'), l(59, .1),
  P(1.2, 'day4'), P(3.2, 'd4_mark'), P(2.0, 'd4_hum'), l(60, .2), P(1.2, 'd4_wall'),
- P(1.2, 'day5'), P(4.1, 'drill_shake'), P(2.6, 'drill'), P(1.6, 'drill_through'), l(61, .2), P(3.4, 'note'), P(3.2, 'note_read'), P(1.2, 'tug'), P(1.6, 'wait_up'), l(37, .2), P(2.58, 'relief'),
+ P(1.2, 'day5'), P(4.1, 'drill_shake'), P(2.6, 'drill'), P(1.6, 'drill_through'), l(61, .2), P(8.6, 'note'), P(1.4, 'note_read'), P(1.6, 'tug'), P(1.6, 'wait_up'), l(37, .2), P(2.58, 'relief'),
  # 12 · наверх: станция ствола, свет спасателей; Дев на носилках, Хэнк у доски бирок
  P(1.2, 'up'), P(4.0, 'ride_up'), P(2.2, 'up_see'), l(38, .2), P(1.4, 'tag'), l(39, .3), P(.8, 'up_turn'), l(40, .3), l(41, .3), l(42, .3), P(1.2, 'chalk_give2'), P(2.4, 'hug'), P(.8, 'up_end'),
  # 13 · рифма: месяцы спустя, клеть вниз, рядом новый парень, касаешься конуса
- P(1.4, 'months'), P(3.0, 'cage2'), P(2.4, 'kid'), P(4.2, 'walk_kid'), P(1.6, 'cone_touch'), l(43, .2), P(1.4, 'final_black'), P(3.6, 'final_knocks'), P(10.8, 'end_card'),
+ P(1.4, 'months'), P(3.0, 'cage2'), P(2.4, 'kid'), P(4.2, 'walk_kid'), P(1.6, 'cone_touch'), l(43, .2), P(1.4, 'final_black'), P(3.6, 'final_knocks'), P(6.0, 'end_card'),
 ]
 t, lines, ev = 0.0, {}, {}
 for it in S:
