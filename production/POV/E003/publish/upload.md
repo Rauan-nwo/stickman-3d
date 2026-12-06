@@ -45,9 +45,9 @@ Textures: Poly Haven (CC0).
 
 Список звуков для закрепа/комментария: `audio/CREDITS.md` (все CC0, атрибуция не обязательна, указываем из уважения).
 
-## Теги (17)
+## Теги (29, ~490 из 500 знаков; слабые по оценке убраны)
 ```
-mine collapse, trapped underground, survival story, pov survival, animated survival, mining disaster, underground survival, mine rescue, survive, what would you do, choose your path, interactive story, trapped miners, cave in, self rescuer, refuge chamber, make it out
+survive, animated survival, cave in, interactive story, survival story, what would you do, underground survival, trapped underground, pov survival, choose your path, make it out, mine collapse, survival animation, pov animation, would you survive, how to survive, trapped, survival challenge, survival game, what would you do if, choose your own adventure, mining, mine, miner, underground, survival, animated story, cartoon animation, escape
 ```
 
 ## Прочее
