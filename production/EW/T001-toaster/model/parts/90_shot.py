@@ -164,7 +164,18 @@ def build(ctx):
     tint.inputs["B"].default_value = (*srgb("#bcd6f5"), 1)
     nt.links.new(env.outputs["Color"], tint.inputs["A"])
     nt.links.new(tint.outputs["Result"], bg.inputs["Color"])
-    bg.inputs["Strength"].default_value = 0.35
+    bg.inputs["Strength"].default_value = 0.7
+    # camera rays that miss the cyclorama see the backdrop blue, never a dark corner
+    lp = nt.nodes.new("ShaderNodeLightPath")
+    sky = nt.nodes.new("ShaderNodeBackground")
+    sky.inputs["Color"].default_value = (*srgb("#1a6fd8"), 1)
+    sky.inputs["Strength"].default_value = 2.4
+    ms = nt.nodes.new("ShaderNodeMixShader")
+    wout = next(n for n in nt.nodes if n.type == "OUTPUT_WORLD")
+    nt.links.new(lp.outputs["Is Camera Ray"], ms.inputs[0])
+    nt.links.new(bg.outputs["Background"], ms.inputs[1])
+    nt.links.new(sky.outputs["Background"], ms.inputs[2])
+    nt.links.new(ms.outputs["Shader"], wout.inputs["Surface"])
 
     # ---- lights: bright, soft, cheerful ----
     tgt = rw + Vector((0, 0, 0.09))
@@ -201,7 +212,7 @@ def build(ctx):
         vs.look = "AgX - Punchy"
     except Exception as e:
         print("[report] 90_shot look not set:", e)
-    vs.exposure = float(os.environ.get("EW_EXPOSURE", 0.0))
+    vs.exposure = float(os.environ.get("EW_EXPOSURE", -1.0))
     scene.render.use_motion_blur = False
     _compositor(scene, 0.15)
     _eevee(scene)

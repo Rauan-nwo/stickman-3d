@@ -136,7 +136,7 @@ def cyc_material():
     nt.links.new(vl.outputs["Value"], rr.inputs["Value"])
     nt.links.new(rr.outputs["Result"], ramp.inputs["Fac"])
     em = nt.nodes.new("ShaderNodeEmission")
-    em.inputs["Strength"].default_value = 1.2
+    em.inputs["Strength"].default_value = 2.4
     nt.links.new(ramp.outputs["Color"], em.inputs["Color"])
     nt.links.new(em.outputs["Emission"], out.inputs["Surface"])
     return m
@@ -146,14 +146,14 @@ def cyclorama(c):
     """A curved sheet: floor from y 0.6 to 3.0, a 1.2 m cove, wall up to z 6. 14 m wide."""
     bm = bmesh.new()
     prof = []
-    for i in range(6):
-        prof.append((0.6 + i * (2.4 / 5), 0.0))
+    for i in range(9):
+        prof.append((-5.0 + i * (8.0 / 8), 0.0))
     for i in range(1, 13):
         a = i / 12 * math.pi / 2
         prof.append((3.0 + 1.2 * math.sin(a), 1.2 - 1.2 * math.cos(a)))
-    for i in range(1, 6):
+    for i in range(1, 10):
         prof.append((4.2, 1.2 + i * 1.0))
-    xs = [-7 + i * 1.0 for i in range(15)]
+    xs = [-14 + i * 1.0 for i in range(29)]
     grid = [[bm.verts.new((x, y, z)) for (y, z) in prof] for x in xs]
     for i in range(len(xs) - 1):
         for j in range(len(prof) - 1):
@@ -215,8 +215,8 @@ def build(ctx):
     mugc = glossy("80_mug", "#f29a1a", 0.15, coat=0.7)            # warm yellow mug against the blue
     blue = glossy("80_notebook", "#22409a", 0.35, coat=0.3)
     pages = glossy("80_pages", "#f4f1e8", 0.6)
-    loafc = bpy.data.materials.get("60_crust") or glossy("80_loaf", "#c48a45", 0.6)
-    crumbm = bpy.data.materials.get("60_crumb") or glossy("80_crumb", "#f1e4c6", 0.8)
+    loafc = glossy("80_loaf_crust", "#c48a45", 0.55)          # own fresh-bread materials, never animated
+    crumbm = glossy("80_loaf_crumb", "#f1e4c6", 0.8)
 
     made = []
     # counter: wide enough to run out of frame on the sides, as in HM
