@@ -78,7 +78,7 @@ DV.track([
   HID(E.fall, E.ring),
   { t0: E.ring, t1: E.fall2, sit: [.75, 3.0], seatY: .05, look: SLAB, cut: true },
   HID(E.fall2, E.up),
-  { t0: E.up, t1: E.months, sit: [-1.15, 26.98], seatY: .5, look: 'camera', cut: true },   // на носилках
+  { t0: E.up, t1: E.months, sit: [-1.25, 27.06], seatY: .45, look: 'camera', cut: true },   // на носилках
   HID(E.months, DUR),
 ]);
 KID.track([
@@ -274,8 +274,8 @@ k(E.wait_up + 1.2, [13.25, EYE, -131.80], [13.00, 2.75, -132.20]); k(le(37), [13
 // 12 · наверх: клеть идёт к свету, решётка открывается — станция, свет спасателей
 const CG = [.1, EYE, 31.3];
 k(E.up, [.25, EYE, 31.5], [0, 1.75, 27]); k(E.ride_up + 2.0, [-.05, EYE - .05, 31.2], [0, 2.2, 27]); k(E.ride_up + 3.8, CG, [0, 1.8, 27]);   // смотрит вверх, на свет ствола
-k(E.up_see + .6, CG, [-.6, 1.3, 27.2]); k(E.up_see + 2.0, [.05, EYE, 29.4], [-1.15, 1.0, 27.0]);
-k(le(38) + .3, [.05, EYE, 29.4], [-1.15, 1.05, 27.0]); k(E.tag + .8, [.05, EYE, 29.4], [1.6, 1.7, 26.2]); k(le(39) + .2, [.05, EYE, 29.4], [1.45, 1.6, 26.3]);
+k(E.up_see + .6, CG, [-.6, 1.3, 27.2]); k(E.up_see + 2.0, [.05, EYE, 29.4], [-1.25, 1.0, 27.06]);
+k(le(38) + .3, [.05, EYE, 29.4], [-1.25, 1.05, 27.06]); k(E.tag + .8, [.05, EYE, 29.4], [1.6, 1.7, 26.2]); k(le(39) + .2, [.05, EYE, 29.4], [1.45, 1.6, 26.3]);
 k(E.up_turn + 1.6, [.05, EYE, 29.4], [.55, 1.65, 28.4]); k(E.chalk_give2 + .2, [.05, EYE, 29.4], [.4, 1.2, 28.8]); k(E.chalk_give2 + 1.0, [.05, EYE, 29.4], [.25, 1.0, 29.0]);
 k(E.hug + .3, [.05, EYE, 29.6], [.4, 1.65, 28.6]); k(E.hug + 1.2, [.12, 1.52, 29.8], [.3, 1.5, 28.75]); k(E.up_end + .7, [.1, 1.5, 29.85], [.3, 1.48, 28.75]);
 // 13 · рифма: клеть вниз, рядом новичок; проход вдоль троса; конус
@@ -344,18 +344,18 @@ const PENW = stick(.15, .0045, '#d9a62a', '#3a3a3a'), CHALKW = stick(.1, .0075, 
 const UPV = new THREE.Vector3(0, 1, 0);
 function stickAt(o, tip, grip, back = [0, 0, 0]) { if (!tip || !grip) { o.visible = false; return; } o.visible = true; o.position.copy(tip); const d = new THREE.Vector3(...grip).add(new THREE.Vector3(...back)).sub(tip).normalize(); o.quaternion.setFromUnitVectors(UPV, d); }   /* back: куда уходит верх карандаша за кистью */
 WALL.mesh.rotation.y = -Math.PI / 2; window.WALL_ = WALL; window.NOTE_ = NOTE; WALL.mesh.position.set(15.775, 1.35, -131.6); scene.add(WALL.mesh);
-const stretcher = (() => { const g = new THREE.Group(), red = new THREE.MeshStandardMaterial({ color: '#c8502a', roughness: .7 }), steelM = new THREE.MeshStandardMaterial({ color: '#8a8d90', roughness: .4, metalness: .8 }), blk = new THREE.MeshStandardMaterial({ color: '#151515', roughness: .6 });
-  const top = new THREE.Mesh(new THREE.BoxGeometry(2.0, .08, .66), red); top.position.y = .46; top.castShadow = true; g.add(top);   /* каталка поперёк кадра: Дев сидит на переднем крае, ноги свешиваются перед ней */
-  for (const x of [-.9, .9]) for (const z of [-.28, .28]) { const l = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, .4, 8), steelM); l.position.set(x, .22, z); g.add(l); const w = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, .03, 14), blk); w.rotation.x = Math.PI / 2; w.position.set(x, .05, z); g.add(w); }
-  const rail = new THREE.Mesh(new THREE.BoxGeometry(2.0, .025, .025), steelM); rail.position.set(0, .52, -.33); g.add(rail);
-  g.position.set(-1.15, 0, 26.6); g.visible = false; scene.add(g); return g; })();
+const stretcher = (() => { const g = new THREE.Group(), wood = new THREE.MeshStandardMaterial({ color: '#7a5a3a', roughness: .85 });
+  const box = new THREE.Mesh(new THREE.BoxGeometry(.7, .45, .5), wood); box.position.y = .225; box.castShadow = box.receiveShadow = true; g.add(box);   /* ящик у стены: Дев сидит на краю, ноги свешиваются перед передней стенкой */
+  for (const y of [.12, .33]) { const sl = new THREE.Mesh(new THREE.BoxGeometry(.72, .03, .02), new THREE.MeshStandardMaterial({ color: '#4d3824', roughness: .9 })); sl.position.set(0, y, .26); g.add(sl); }
+  g.position.set(-1.25, 0, 26.75); g.visible = false; scene.add(g); return g; })();
 const flood = new THREE.SpotLight(0xeef2ff, 0, 30, 1.1, .5, 1.0); flood.position.set(.2, 3.2, 24.5); flood.target.position.set(0, 1.1, 27.0); scene.add(flood, flood.target);
 const passL = new THREE.PointLight(0xffe2b8, 0, 5, 1.5); scene.add(passL);   // огни шахтного ствола проходят мимо клети
 let JUG = null; scene.traverse(o => { if (!JUG && o.isMesh && o.geometry?.type === 'CylinderGeometry' && o.geometry.parameters.radiusTop === .13 && Math.abs(o.position.z - -130.2) < .05) JUG = o; });
 // ---------- декорация и свет по времени ----------
 function setAt(t) {
   const z = zone(t);
-  S.setFall(t >= E.fall && t < E.months); Pp.slab.visible = t >= E.fall && t < E.months;   /* плита падает с обвалом — до него её нет */   // через месяцы завал разобран Pp.gate.position.y = t < E.up ? 2.7 * sp(t, E.cage_open - .6, E.cage_open + 1.0) : t < E.months ? 2.7 * sp(t, E.up_see - .3, E.up_see + .7) : 2.7 * sp(t, E.walk_kid - 2.0, E.walk_kid - .7);   /* приехали — решётка поднимается в кадре */   // решётка уезжает вверх со звуком, клеть остаётся
+  S.setFall(t >= E.fall && t < E.months); Pp.slab.visible = t >= E.fall && t < E.months;   /* плита — с обвалом; через месяцы завал разобран */
+  Pp.gate.position.y = t < E.up ? 2.7 * sp(t, E.cage_open - .6, E.cage_open + 1.0) : t < E.months ? 2.7 * sp(t, E.up_see - .3, E.up_see + .7) : 2.7 * sp(t, E.walk_kid - 2.0, E.walk_kid - .7);   /* приехали — решётка поднимается в кадре */   // решётка уезжает вверх со звуком, клеть остаётся
   if (z !== 'station' && z !== 'rhyme') S.setWork(z === 'shift' ? 1 - .25 * sp(t, E.dust, E.crack) * (.5 + .5 * Math.sin(t * 23)) : 0);
   S.setChem(0); chem.intensity = z === 'hook' ? .5 * sp(t, E.chem_snap, E.chem_snap + .25) : 0; const c = F.camAt(t); chem.position.set(c.x + .1, c.y - .3, c.z - .2);
   fall2G.visible = t >= E.fall2 + .3;
@@ -375,12 +375,13 @@ function setAt(t) {
     WALL.mesh.visible = t >= E.day2 && t < E.up; WALL.update(t);
     { const wr = R(t, E.note + 1.2, E.note + 8.6); stickAt(PENW, wr ? NOTE.tipHold(t, 0) : null, wr ? GRIPN(t) : null, [.05, .07, -.04]);
       const cw = R(t, E.d3_tally + .3, E.d3_tally + 1.6) || R(t, E.d4_mark + .1, E.d4_mark + 3.2); stickAt(CHALKW, cw ? WALL.tipHold(t, 0) : null, cw ? GRIPW(t) : null); } NOTE.mesh.visible = R(t, E.note - .6, E.tug - .55); NOTE.update(t);   // видна только последняя запись 
-    stretcher.visible = R(t, E.up_see, E.months); flood.intensity = R(t, E.up - .2, E.months) ? 18 * sp(t, E.up_see - .2, E.up_see + .8) : 0;
+    stretcher.visible = R(t, E.up, E.months); flood.intensity = R(t, E.up - .2, E.months) ? 18 * sp(t, E.up_see - .2, E.up_see + .8) : 0;
     const ride = R(t, E.ride_up, E.up_see) || R(t, E.cage2, E.walk_kid); passL.intensity = ride ? 2.5 * Math.max(0, Math.sin((t * (t < E.months ? 1.3 : -1.3)) * Math.PI)) ** 4 : 0; passL.position.set(0, 1.6 + ((t * 2.2) % 4) * (t < E.months ? -1 : 1), 29.3);
     if (JUG) JUG.visible = !R(t, E.d2_water - .5, E.d2_water + 2.6); }
   DEB(t); Pp.valve.rotation.z = VROT(t);
   if (z === 'station' || z === 'rhyme') { S.setWork(z === 'station' ? 1.6 : 1); S.setFog('#0d0906', .03); S.setDust(.15, [c.x, 0, c.z]); }
-  if (z === 'chamber') { S.setFog('#0c0e10', .02); S.setDust(.12, [c.x, 0, c.z]); S.setChamber(t < E.inside ? 2.2 : 2.6 * (R(t, E.drill_shake, E.drill) ? (Math.sin(t * 31) > -.6 ? 1 : .35) : 1)); if (R(t, E.drill_shake, E.up)) S.setDust(1.0, [13.0, 0, -132.2]); }   // внутри — ровный белый свет doorGlow.material.opacity = sp(t, E.chamber_light, E.chamber_light + 2);
+  if (z === 'chamber') { S.setFog('#0c0e10', .02); S.setDust(.12, [c.x, 0, c.z]); S.setChamber(t < E.inside ? 2.2 : 2.6 * (R(t, E.drill_shake, E.drill) ? (Math.sin(t * 31) > -.6 ? 1 : .35) : 1)); if (R(t, E.drill_shake, E.up)) S.setDust(1.0, [13.0, 0, -132.2]); }   /* внутри — ровный белый свет */
+  doorGlow.material.opacity = sp(t, E.chamber_light, E.chamber_light + 2);
   // своя лампа: тёплый свет; в части 2 мигает и гаснет — дальше только руки и звук
   const flick = R(t, E.flicker, E.lamp_dies) ? (Math.sin(t * 37) > .3 - (t - E.flicker) * .25 ? 1 : .08) * (1 - .4 * sp(t, E.flicker, E.lamp_dies)) : 1;
   { const c3 = F.camAt(t); capFill.position.set(c3.x, c3.y + .25, c3.z); capFill.intensity = z === 'rope' ? 3.2 * flick : 0; }

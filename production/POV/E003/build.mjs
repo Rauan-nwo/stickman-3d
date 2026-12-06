@@ -8,7 +8,7 @@ import { resolve } from 'node:path';
     readFileSync(f, 'utf8').split(/\r?\n/).forEach((ln, i) => {
       const c = ln.indexOf('// ');
       const tail = c > 0 && ln.slice(0, c).trim() ? ln.slice(c) : '';   /* только если перед комментарием есть код */
-      if (tail && (/\b(k\((E\.|ls\(|le\()|along\(E\.|const [A-Za-z]\w* = |\{ t0: )/.test(tail) || /;\s*(window\.|[A-Za-z_$][\w$.]*\s*(=[^=>]|\())/.test(tail))) bad.push(`${f}:${i + 1}`);
+      if (tail && (/\b(k\((E\.|ls\(|le\()|along\(E\.|const [A-Za-z]\w* = |\{ t0: )/.test(tail) || /;\s*(window\.|[A-Za-z_$][\w$.]*\s*(=[^=>]|\())/.test(tail) || /[A-Za-z_$][\w$]*(\.[A-Za-z_$][\w$]*)+\s*=[^=>]/.test(tail))) bad.push(`${f}:${i + 1}`);
     });
   if (bad.length) { console.error('КОД ЗАКРЫТ КОММЕНТАРИЕМ:', bad.join(', ')); process.exit(1); }
 }
