@@ -1,0 +1,11 @@
+import { chromium } from '../../../../engine/node_modules/playwright-core/index.mjs';
+import { pathToFileURL } from 'node:url';
+const [t, sx, sy] = process.argv.slice(2).map(Number);
+const b = await chromium.launch({ args: ['--allow-file-access-from-files'] }); const p = await b.newPage();
+await p.goto(pathToFileURL(process.cwd() + '/out/film.html').href); await p.waitForTimeout(3000);
+console.log(await p.evaluate(([t, sx, sy]) => { window.frame ? window.frame(t) : window.F_.render(t); const F = window.F_, cam = F.cam, out = [];
+  F.scene.traverse(o => { if (!o.isMesh || !o.geometry.boundingBox && !o.geometry.computeBoundingBox) return; let vis = true, q = o; while (q) { if (!q.visible) { vis = false; break; } q = q.parent; } if (!vis) return;
+    o.geometry.computeBoundingBox(); const bb = o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld); const c = bb.getCenter(new cam.position.constructor()); const d = c.distanceTo(cam.position); if (d > 4) return;
+    const pr = c.clone().project(cam); if (Math.abs(pr.x - sx) < .25 && pr.z < 1) out.push([o.geometry.type, d.toFixed(2), bb.min.toArray().map(v => v.toFixed(2)).join(','), bb.max.toArray().map(v => v.toFixed(2)).join(','), o.parent?.parent?.type]); });
+  return JSON.stringify(out.slice(0, 15)) + ' cam ' + cam.position.toArray().map(v => v.toFixed(2)); }, [t, sx, sy]));
+await b.close();

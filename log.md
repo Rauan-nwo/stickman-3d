@@ -506,3 +506,66 @@ touched: production/POV/E003/script.md, shotlist_ru.html, E003_shotlist_ru.pdf
 
 ## [2026-12-05 22:00] video | E003 каст (Darius/Corey/Allen/Dalton, спасатель Harlan) и озвучка 43 реплик VoiceGen
 touched: production/POV/E003/voice/
+
+## [2026-12-05 16:05] video | E003 постановка части 1 (0:00–1:48): хук, смена, обвал, выбор 1; черновой монтаж с голосом
+touched: production/POV/E003/film.js, timeline.py, kit/actor.js
+
+## [2026-12-05 17:30] video | E003 часть 1 v2: правки Рауана (решётка, стены, руки), эмоции/жесты по ресёрчу поз, звук по правилам 1917
+touched: production/POV/E003/film.js, set_mine.js, sound.py, kit/actor.js, kit/hand3d.js, raw/research/2026-12-05-rig-poses-catalog.md
+
+## [2026-12-05 18:20] video | E003 часть 1 v3: звук обвала и атмосфера, говорящий лицом к собеседнику, плавные повороты риг
+touched: production/POV/E003/sound.py, film.js, kit/actor.js
+
+## [2026-12-05 19:40] video | E003 часть 1 v4: реальные звуки (40 записей CC0), музыка живыми инструментами, суставы рига (crouch/shrug/hipDx/hunch), мягкие повороты
+touched: production/POV/E003/audio/*, engine/src/chars/stickman.js, kit/actor.js
+
+## [2026-12-05 18:40] video | E003 часть 2 собрана (2:00–4:44), out/E003_part1-2_v1.mp4
+touched: production/POV/E003/film.js, timeline.py, audio/mix.py, audio/music.py, production/POV/kit/patch.mjs
+
+## [2026-12-05 19:30] video | E003 часть 2 v2 по замечаниям Рауана, out/E003_part1-2_v2.mp4
+touched: production/POV/E003/film.js, voice/lines.py, audio/mix.py, audio/music.py, kit/patch.mjs
+
+## [2026-12-05 19:20] video | E003: руки на kit/arms.js (трос, передача предметов, ощупывание, карман), рендер v3
+touched: production/POV/kit/arms.js, kit/pov.js, E003/film.js
+
+## [2026-12-05 20:10] video | E003 v4: убраны пустые простои (out/idle.mjs), out/E003_part1-2_v4.mp4
+touched: production/POV/E003/film.js, timeline.py
+
+## [2026-12-05 21:00] video | E003 часть 3 (сцены 8–10) собрана, out/E003_part1-3_v1.mp4
+touched: production/POV/E003/film.js, timeline.py, voice/lines.py, audio/mix.py, audio/music.py
+
+## [2026-12-06 00:25] video | E003 переозвучка живыми голосами, out/E003_part1-3_v2.mp4
+touched: production/POV/E003/voice/lines.py, film.js
+
+## [2026-12-06 02:00] video | E003 собран целиком 8:01, out/E003_full_v1.mp4
+touched: production/POV/E003/film.js, set_mine.js, timeline.py, voice/lines.py, audio/mix.py, audio/music.py
+
+## [2026-12-06 10:07] ingest | ресёрч ниши EW: бытовые 3D-объяснения (vidIQ + конкуренты)
+touched: raw/research/2026-12-06-ew-niche-household-explainers.md
+
+## [2026-12-06 10:40] review | E003 два покадровых прохода (2 к/с), ~25 правок, out/E003_full_v4.mp4
+touched: production/POV/E003/film.js, audio/mix.py, kit/actor.js, kit/arms.js
+
+## [2026-12-06 12:19] ingest | разбор Hidden Mechanic: точилка 2.5M — формат «изобрети сам»
+touched: raw/research/2026-12-06-hidden-mechanic-pencil-sharpener.md
+
+## [2026-12-06 12:36] ingest | формат Hidden Mechanic (3 ролика) → wiki/craft/hidden-mechanic-format
+touched: wiki/craft/hidden-mechanic-format.md, index.md
+
+## [2026-12-06 12:46] ingest | ресёрч тостера (устройство, история, узнаваемый вид, лестница)
+touched: raw/research/2026-12-06-toaster-research.md
+
+## [2026-12-06 14:30] video | E003 v7: письмо по-настоящему, касания рук кодом, фототекстуры, крепь, осыпь, цвет; out/E003_full_v7.mp4
+touched: production/POV/kit/{writer,arms,pov,actor}.js, E003/film.js, set_mine.js, build.mjs
+
+## [2026-12-06 13:52] video | T001 тостер: текст v1 (draft)
+touched: production/EW/T001-toaster/script.md
+
+## [2026-12-06 14:35] video | E003 v8: руки (коробки, вслепую, вентиль, карандаш, мел), тележка, клеть, каталка; out/E003_full_v8.mp4
+touched: production/POV/E003/film.js, kit/arms.js, kit/hand3d.js
+
+## [2026-12-06 15:20] video | E003 v9: решётка клети (код был закрыт комментарием), Дев на ящике; out/E003_full_v9.mp4
+touched: production/POV/E003/film.js, build.mjs
+
+## [2026-12-06 14:44] video | T001 тостер: озвучка Fish «Youtube Bro», 4:13, проверена whisper
+touched: production/EW/T001-toaster/voice/
