@@ -51,7 +51,7 @@ export function buildMine(scene, renderer) {
   rockMap.repeat.set(1.3, 1.3); rockBump.repeat.set(1.3, 1.3);
   const rock = pbr('dark_rock_02', [1.1, 1.4], { side: THREE.BackSide, ns: 2.0, color: '#e6d8c6', gain: 2.1 });   /* порода: трещины, слои */
   const floorMap = noiseTex(512, [70, 62, 52], .7, 9), floorBump = noiseTex(512, 0, 0, 9, true); floorMap.repeat.set(2, 8); floorBump.repeat.set(2, 8);
-  const floorMat = pbr('rocks_ground_08', [1.6, 6], { ns: 1.6, roughness: .85, color: '#d8c8b4', gain: 1.8 });   /* влажная грязь с камнями */
+  const floorMat = pbr('gravelly_sand', [1.4, 5.5], { ns: 1.8, roughness: .95, color: '#d8c8b4', gain: 1.6 });   /* влажная грязь с камнями */
 
   // выработка = сечение-арка, вытянутое по отрезку, вершины смещены шумом (неровная порода)
   function drift(a, b) {
@@ -183,7 +183,7 @@ export function buildMine(scene, renderer) {
   const chamber = new THREE.Group(); scene.add(chamber);
   { const pos = new THREE.Vector3(...P.ch); const grime = noiseTex(512, [120, 118, 108], .5, 33); grime.repeat.set(2, 1); const steelW = pbr('metal_plate_02', [3, 1.2], { side: THREE.BackSide, metalness: .4, ns: 1.2, gain: 1.5 });
     const room = new THREE.Mesh(new THREE.BoxGeometry(3.6, 2.6, 7), steelW); room.position.set(pos.x, 1.3, pos.z - 2.05); chamber.add(room);
-    const wm = new THREE.MeshStandardMaterial({ color: '#8f8a82', roughness: .7, metalness: .3 });
+    const wm = pbr('metal_plate_02', [1, 1.2], { metalness: .4, ns: 1.2, gain: 1.4 });
     for (const [w, x, y, h] of [[(W - 1.1) / 2, -(W + 1.1) / 4, HT / 2, HT], [(W - 1.1) / 2, (W + 1.1) / 4, HT / 2, HT], [1.1, 0, 2.05 + (HT - 2.1) / 2, HT - 2.1]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, .3), wm); b.position.set(pos.x + x, y, pos.z + 1.55); chamber.add(b); }
     const door = new THREE.Mesh(new THREE.BoxGeometry(1.1, 2, .1), new THREE.MeshStandardMaterial({ color: '#2f6b3b', roughness: .5, metalness: .5 })); door.geometry.translate(.55, 0, 0); door.position.set(pos.x - .55, 1.05, pos.z + 1.72); chamber.add(door); points.chDoor = door;
     const sg = textPlane(['REFUGE CHAMBER 7'], { w: 1.8, h: .35, bg: '#1d7a33', fg: '#ffffff' }, fitLog); sg.position.set(pos.x, 2.55, pos.z + 1.72); chamber.add(sg);
@@ -202,10 +202,10 @@ export function buildMine(scene, renderer) {
     const jug = new THREE.MeshStandardMaterial({ color: '#9fc6e6', roughness: .15, transparent: true, opacity: .75 });
     for (let i = 0; i < 4; i++) { const j = new THREE.Mesh(new THREE.CylinderGeometry(.13, .13, .4, 14), jug); j.position.set(pos.x - 1.45, .66, pos.z - 2.2 - i * .3); chamber.add(j); }
     const kit = textPlane(['FIRST AID'], { w: .45, h: .3, bg: '#ffffff', fg: '#c01010', font: 'bold 60px Arial' }, fitLog); kit.position.set(pos.x - 1.78, 1.55, pos.z - 3.2); kit.rotation.y = Math.PI / 2; chamber.add(kit);
-    const strip = new THREE.Mesh(new THREE.BoxGeometry(.12, .04, 1.6), new THREE.MeshStandardMaterial({ color: '#fff', emissive: '#e8f0ff', emissiveIntensity: 1.6 })); strip.position.set(pos.x, 2.57, pos.z - 2.5); chamber.add(strip);
+    const strip = new THREE.Mesh(new THREE.BoxGeometry(.12, .04, 1.6), new THREE.MeshStandardMaterial({ color: '#fff', emissive: '#e8f0ff', emissiveIntensity: .45 })); strip.position.set(pos.x, 2.57, pos.z - 2.5); chamber.add(strip);
     const rules = textPlane(['STAY INSIDE', 'TAP 3 TIMES', 'ON THE PIPE'], { w: .7, h: .6, bg: '#f3e9c8', fg: '#222', font: 'bold 50px Arial' }, fitLog); rules.position.set(pos.x + .35, 1.65, pos.z - 5.5); chamber.add(rules);
     points.ch = pos; }
-  const chLight = new THREE.PointLight(0xdfe8f5, 0, 8, 1.8); chLight.position.set(P.ch[0], 2.3, P.ch[2] - 2); scene.add(chLight);
+  const chLight = new THREE.PointLight(0xdfe8f5, 0, 8, 1.8); chLight.position.set(P.ch[0], 1.9, P.ch[2] - 2.4); scene.add(chLight);
 
   // ---- свет: рабочие лампы под кровлей (тёплые, смена), лампа на каске — у камеры снаружи (см. lamp), химсвет
   const workLights = [], bulbMat = new THREE.MeshStandardMaterial({ color: '#ffd58a', emissive: '#ffb347', emissiveIntensity: 3 });
