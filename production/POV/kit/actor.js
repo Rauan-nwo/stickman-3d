@@ -79,7 +79,7 @@ export class PovActor {
   }
   update(t, cam) {
     const p = this.pos(t), S = this.S, u = S.unit, s = p.seg;
-    this.mesh.visible = this.shadow.visible = !p.hidden; if (p.hidden) return;
+    this.mesh.visible = this.shadow.visible = !p.hidden; if (this.lampSpr) this.lampSpr.visible = !p.hidden; if (this.lamp) this.lamp.visible = !p.hidden; if (p.hidden) return;   // спрятан — и блик лампы с ним
     if (p.lying) {   // лежит лицом вверх на опоре длиной len с центром в p: макушка у края опоры со стороны head, ноги к другому краю; глаза закрыты, пока s.awake не true
       const off = p.len / 2 - .03 - (this.figTop - (FEET_Y - CH / 2)) * u;             // от центра опоры до центра плоскости вдоль «к голове»
       this.mesh.rotation.set(-Math.PI / 2 + .05, p.head, 0, 'YXZ'); this.mesh.position.set(p.x - Math.sin(p.head) * off, (p.y || 0) + (typeof s.y === 'function' ? s.y(t) : (s.y ?? .12)), p.z - Math.cos(p.head) * off); this.shadow.visible = false;

@@ -398,5 +398,41 @@
   "licence": "CC0 1.0",
   "duration": 14.5,
   "notes": "active 1.3-13.4s (within 20 dB of peak -24 dBFS); earshot realness: real or pro-produced; licence read on page; Freesound HQ preview"
+ },
+ {
+  "file": "knocks/pipe_486286.mp3",
+  "category": "knocks",
+  "what": "Banging a metal pipe, real recording (pipe knocks)",
+  "author": "craigsmith",
+  "url": "https://freesound.org/people/craigsmith/sounds/486286/",
+  "licence": "CC0 1.0",
+  "notes": "licence read on page; Freesound HQ preview"
+ },
+ {
+  "file": "knocks/pipe_399247.mp3",
+  "category": "knocks",
+  "what": "Metal pipe gate, single hit",
+  "author": "Anthousai",
+  "url": "https://freesound.org/people/Anthousai/sounds/399247/",
+  "licence": "CC0 1.0",
+  "notes": "licence read on page; Freesound HQ preview"
+ },
+ {
+  "file": "knocks/pipe_399241.mp3",
+  "category": "knocks",
+  "what": "Metal pipe gate, hits between rungs",
+  "author": "Anthousai",
+  "url": "https://freesound.org/people/Anthousai/sounds/399241/",
+  "licence": "CC0 1.0",
+  "notes": "licence read on page; Freesound HQ preview"
+ },
+ {
+  "file": "knocks/pipe_687242.mp3",
+  "category": "knocks",
+  "what": "Multiple pipe banging metal hits",
+  "author": "DanJFilms",
+  "url": "https://freesound.org/people/DanJFilms/sounds/687242/",
+  "licence": "CC0 1.0",
+  "notes": "licence read on page; Freesound HQ preview"
  }
 ]

@@ -22,7 +22,7 @@ import { POSES3 } from './hand3d.js';
 
 const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ease = k => k * k * (3 - 2 * k);
 const nz = (t, f, s) => Math.sin(t * f * 6.283 + s) * .6 + Math.sin(t * f * 2.71 * 6.283 + s * 1.7) * .4;
-const PZ = (p, t) => (typeof p === 'function' ? p(t) : typeof p === 'string' ? POSES3[p] : p) || POSES3.relax;
+const PZ = (p, t) => { const v = typeof p === 'function' ? p(t) : p; return (typeof v === 'string' ? POSES3[v] : v) || POSES3.relax; };
 function mixStag(A, B, k) {   // пальцы по очереди: указательный первым, мизинец последним; большой — чуть впереди
   const kk = i => ease(cl(k * 1.35 - i * .1));
   return { curl: A.curl.map((v, i) => v + (B.curl[i] - v) * kk(i)), spread: A.spread + (B.spread - A.spread) * ease(k), thumb: A.thumb.map((v, j) => v + (B.thumb[j] - v) * ease(cl(k * 1.2))) };

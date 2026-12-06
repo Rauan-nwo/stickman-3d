@@ -44,3 +44,5 @@
 | coughing_Eelke_184871.ogg | Eelke | https://freesound.org/people/Eelke/sounds/184871/ |
 | old_handset_TRP_616840.ogg | TRP | https://freesound.org/people/TRP/sounds/616840/ |
 | phone_pickup_othercee_273349.ogg | othercee | https://freesound.org/people/othercee/sounds/273349/ |
+- Banging Metal Pipe — craigsmith, CC0 1.0, https://freesound.org/people/craigsmith/sounds/486286/
+- metal pipe gate hits — Anthousai, CC0 1.0, https://freesound.org/people/Anthousai/sounds/399247/

@@ -42,8 +42,13 @@ bed(0, h1, A('gasmask_breath_Nuclearoid'), 2, -30, fi=.6, fo=.8)
 bed(0, h1, A('wading_shallow'), 3, -36, lp=1800, fi=.8, fo=.6)
 bed(0, h1 + 1, CAVE, 10, -46, fo=1.2)
 put(E['chem_snap'] - .02, hit(A('glowsticks'), 0, .03, .9), -24)
-PIPE = A('pipe_hammer')
-for i in range(3): put(E['knocks'] + i * .62, verb(filt(hit(PIPE, i, .02, 1.2), 'low', 1400), .7, 1.6), -38)   # далеко, сквозь трубу
+PIPE = A('pipe_486286')   # настоящий удар по стальной трубе: звон до секунды (было — молоток, щелчок)
+def far(x, lp=1300):   # стук издалека, сквозь трубу: глухо, гулко, с повторами внутри трубы
+    y = filt(x, 'low', lp); z = y.copy()
+    for d, g in [(.023, .55), (.046, .4), (.069, .28), (.092, .18), (.31, .3), (.62, .15)]:
+        k = int(d * SR); w = np.zeros_like(y); w[k:] = y[:-k] * g; z += w
+    return z
+for i in range(3): put(E['knocks'] + i * .62, far(hit(PIPE, i, .02, 1.6), 1400), -38)   # далеко, сквозь трубу
 # ---------- 1 · смена: вентилятор, капли, дальняя техника, клеть, шаги, труба, мел ----------
 s0, s1 = E['cage'], E['fall']
 bed(s0, s1 + .05, FAN, 20, -27, fi=1.2, fo=.02)
@@ -144,17 +149,17 @@ put(E['valve'] + .3, fade(seg(A('rusty_gate'), 2.5, 2.0), .05, .4), -27, pan=.2)
 hs = rng.standard_normal((int((E['part3_end'] + 1 - E['hiss']) * SR), 2)) * .05; hs = filt(filt(hs, 'high', 2500), 'low', 9000)
 env = np.minimum(1, np.arange(len(hs)) / (.3 * SR))[:, None] * np.exp(-np.arange(len(hs)) / (SR * 9))[:, None]; put(E['hiss'], hs * env, -30, pan=.25)
 # три стука по трубе — рядом, звонко; ответ — издалека, сквозь трубу; четвёртый — кривой, с опозданием
-for i in range(3): put(E['knock3'] + .18 + i * .55, verb(hit(PIPE, i, .02, 1.0), .25, 1.0), -18, pan=.2)
-for i in range(3): put(E['answer'] + .2 + i * .62, verb(filt(hit(PIPE, i, .02, 1.2), 'low', 1300), .7, 1.7), -25)
-put(E['fourth'] + .15, verb(filt(hit(PIPE, 3, .02, 1.2), 'low', 1100), .75, 1.8) * .8, -27)
+for i in range(3): put(E['knock3'] + .18 + i * .55, verb(hit(PIPE, i, .02, 1.3), .2, 1.0), -18, pan=.2)
+for i in range(3): put(E['answer'] + .2 + i * .62, far(hit(PIPE, i, .02, 1.6), 1300), -25)
+put(E['fourth'] + .15, far(hit(PIPE, 3, .02, 1.6), 1000) * .8, -27)
 # =================== ЧАСТЬ 4 ===================
 D2 = E['day2']
 bed(D2, E['up'], A('machinery_rumble'), 4, -42, lp=500, fi=.5, fo=.5)                    # гул камеры все дни
 put(E['d2_water'] - .3, fade(seg(A('water_cave'), 2, 1.6), .1, .5), -32)                 # плеск в кувшине
 for t0 in (E['d2_knock'], E['d2_knock2']):
-    for i in range(3): put(t0 + .18 + i * .55, verb(hit(PIPE, i, .02, 1.0), .25, 1.0), -19, pan=.2)
-for i in range(3): put(E['d2_knock'] + 1.95 + i * .2, verb(filt(hit(PIPE, i, .02, .9), 'low', 1300), .7, 1.7), -30)    # утром ответили сразу
-for i in range(3): put(E['d2_answer'] + .1 + i * .7, verb(filt(hit(PIPE, i, .02, .9), 'low', 900), .8, 1.9), -36)     # вечером — слабо, медленно
+    for i in range(3): put(t0 + .18 + i * .55, verb(hit(PIPE, i, .02, 1.3), .2, 1.0), -19, pan=.2)
+for i in range(3): put(E['d2_knock'] + 1.95 + i * .55, far(hit(PIPE, i, .02, 1.4), 1300), -30)    # утром ответили сразу
+for i in range(3): put(E['d2_answer'] + .1 + i * .7, far(hit(PIPE, i, .02, 1.4), 850), -36)     # вечером — слабо, медленно
 for t0, d in ((E['d3_tally'], 2.4), (E['d4_mark'], 2.6)): put(t0 + .2, fade(seg(A('chalk_writing_digitale'), 20, d), .05, .3), -29, pan=.3)
 bed(E['d3_breathe'], E['day4'] - .2, A('gasmask_breath_Nuclearoid'), 30, -40, lp=700, fi=.8, fo=.5)
 # бур: далёкий гул растёт → дрожь, сыплется → проходка → тишина и голос сверху
@@ -165,6 +170,8 @@ put(E['drill_through'], hit(A('rockfall2_AlanCat'), 0, .02, 1.2), -19)
 for k, t in enumerate(np.sort(rng.uniform(E['drill_through'], E['drill_through'] + 4, 4))): put(t, fade(seg(A('stones_debris'), rng.uniform(0, 20), 1.4), .05, .5), -33 - k)
 put(E['note'] + .4, filt(fade(seg(A('chalk_writing2_Anthousai'), 3, 2.6), .05, .3), 'high', 900), -31)
 put(E['tug'] + .1, fade(seg(A('fabric_rustle'), 12, 1.0), .05, .3), -31)
+for i in range(3): put(E['tug'] + .45 + i * .3, filt(hit(A('pipe_399247'), 0, .01, .9), 'high', 300), -21, pan=-.15)   # три удара по буровой штанге: «тяните»
+put(E['tug'] + 1.0, fade(seg(A('coal_mine_machinery'), 8, 2.4), .3, .8), -30)   # наверху включили лебёдку — штанга пошла вверх
 # 12 · наверх: клеть идёт вверх, решётка, на станции — вентилятор снова гонит воздух
 put(E['up'] + .3, fade(seg(A('mine_cage_over'), 2, E['up_see'] - E['up']), .4, .4), -27)
 put(E['up_see'] - .3, hit(A('iron_gate_rattle'), 0, .02, 1.6), -24)
@@ -177,7 +184,7 @@ put(E['walk_kid'] - .6, hit(A('iron_gate_rattle'), 1, .02, 1.4), -26)
 bed(E['walk_kid'], E['final_black'], FAN, 20, -32, fi=.4, fo=.3); bed(E['walk_kid'], E['final_black'], DRIP, 3, -40, fo=.3)
 steps(E['walk_kid'], E['cone_touch'], A('boots_gravel_Nox'), -31, .55)
 put(E['cone_touch'] + .1, fade(seg(A('fabric_rustle'), 18, .8), .05, .3), -33)
-for i in range(3): put(E['final_knocks'] + .4 + i * .62, verb(filt(hit(PIPE, i, .02, 1.2), 'low', 1400), .7, 1.6), -33)   # те же три стука, что в хуке
+for i in range(3): put(E['final_knocks'] + .4 + i * .62, far(hit(PIPE, i, .02, 1.6), 1400), -33)   # те же три стука, что в хуке
 # ---------- музыка ----------
 mu, _ = sf.read('audio/music.wav', always_2d=True); n = min(len(mu), N); mix[:n] += mu[:n] * 10 ** ((-26 - rms_db(mu[int(12 * SR):int(40 * SR)])) / 20)
 # ---------- голоса: свой уровень у каждой реплики по эмоциональной шкале; музыка и фон уступают голосу ----------
