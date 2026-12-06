@@ -40,6 +40,8 @@ This is a fictional story. The details come from real mine rescues: lifeline rop
 Sound: real recordings, CC0 (Freesound) — full list: <ссылка/закреп или список ниже>. Music: original.
 Textures: Poly Haven (CC0).
 
+DISCLAIMER: This video is a work of fiction made for entertainment. Characters, names and events are invented; any resemblance to real people or incidents is coincidental. It is not safety training — in a real mine emergency, follow your mine's procedures, your training and the instructions of rescue teams. Character voices are AI-generated.
+
 #survival #pov #animation
 ```
 
