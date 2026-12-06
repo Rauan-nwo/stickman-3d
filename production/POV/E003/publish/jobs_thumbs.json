@@ -1,0 +1,38 @@
+[
+ {
+  "out": "A_one_mask.png",
+  "refs": [
+   "refs/scsr_hands.jpg",
+   "refs/station.jpg"
+  ],
+  "prompt": "YouTube thumbnail, 16:9, 1280x720. Style: exactly like the attached reference frames — flat 2D cartoon characters with thick black outlines, big round heads, white or yellow miner helmets with headlamps, placed in a realistic 3D-rendered underground mine (layered dark rock, wooden timber supports, rails, yellow lifeline rope with cones). Bold high-contrast composition readable at small size, one clear focal point, strong warm-vs-cold lighting. Huge bold sans-serif caption text with thick black outline, max 3 words, one word in bright red or yellow. Cinematic, tense. No watermark, no extra text, no logos, no subtitles.\nScene: first-person view, the viewer's two hands in the foreground holding ONE single orange self-rescuer air box (small orange metal box with grey lid). Just behind, in a collapsed mine tunnel full of dust and fallen rock, the older miner Hank (white helmet, grey moustache, dark coveralls) looks at the box with terrified wide eyes, and the younger miner Dev (yellow helmet, orange coveralls) sits pinned under a huge rock slab, reaching toward it. Warm headlamp glow on faces, cold dark-blue darkness around. Caption top: 'ONE MASK?' with 'ONE' in bright yellow.",
+  "refMode": "match"
+ },
+ {
+  "out": "B_send_air.png",
+  "refs": [
+   "refs/valve.jpg",
+   "refs/chamber.jpg"
+  ],
+  "prompt": "YouTube thumbnail, 16:9, 1280x720. Style: exactly like the attached reference frames — flat 2D cartoon characters with thick black outlines, big round heads, white or yellow miner helmets with headlamps, placed in a realistic 3D-rendered underground mine (layered dark rock, wooden timber supports, rails, yellow lifeline rope with cones). Bold high-contrast composition readable at small size, one clear focal point, strong warm-vs-cold lighting. Huge bold sans-serif caption text with thick black outline, max 3 words, one word in bright red or yellow. Cinematic, tense. No watermark, no extra text, no logos, no subtitles.\nScene: first-person view inside a small steel refuge chamber, the viewer's two hands gripping a big red valve wheel. Next to it a round gauge labelled 'AIR' with the red needle deep in the RED zone. A grey steel pipe leads from the valve away into pitch-black darkness, where tiny far away a faint headlamp glows. Cold white chamber light vs warm red danger. Caption top: 'SEND AIR?' with 'AIR' in bright red.",
+  "refMode": "match"
+ },
+ {
+  "out": "C_air_004.png",
+  "refs": [
+   "refs/dark_rope.jpg",
+   "refs/hank_scream.jpg"
+  ],
+  "prompt": "YouTube thumbnail, 16:9, 1280x720. Style: exactly like the attached reference frames — flat 2D cartoon characters with thick black outlines, big round heads, white or yellow miner helmets with headlamps, placed in a realistic 3D-rendered underground mine (layered dark rock, wooden timber supports, rails, yellow lifeline rope with cones). Bold high-contrast composition readable at small size, one clear focal point, strong warm-vs-cold lighting. Huge bold sans-serif caption text with thick black outline, max 3 words, one word in bright red or yellow. Cinematic, tense. No watermark, no extra text, no logos, no subtitles.\nScene: first-person view in total darkness deep in a mine, only a snapped green chemlight glowing in the viewer's hand lights a small circle: wet rock wall, a yellow lifeline rope with a yellow cone, water to the waist. Everything else pitch black, a faint suggestion of a collapsed tunnel behind. Caption big: '0:04 AIR' with '0:04' in bright red, like a countdown.",
+  "refMode": "match"
+ },
+ {
+  "out": "D_run.png",
+  "refs": [
+   "refs/station.jpg",
+   "refs/hank_scream.jpg"
+  ],
+  "prompt": "YouTube thumbnail, 16:9, 1280x720. Style: exactly like the attached reference frames — flat 2D cartoon characters with thick black outlines, big round heads, white or yellow miner helmets with headlamps, placed in a realistic 3D-rendered underground mine (layered dark rock, wooden timber supports, rails, yellow lifeline rope with cones). Bold high-contrast composition readable at small size, one clear focal point, strong warm-vs-cold lighting. Huge bold sans-serif caption text with thick black outline, max 3 words, one word in bright red or yellow. Cinematic, tense. No watermark, no extra text, no logos, no subtitles.\nScene: close-up of the older miner Hank (white helmet with headlamp, grey moustache, dark coveralls) screaming in terror straight at the viewer, mouth wide open, one hand reaching out to grab the viewer. Behind him the mine roof is collapsing: big rocks and timber beams falling, thick dust cloud, headlamp beam cutting through the dust. Warm orange light on his face, cold dark chaos behind. Caption top-left: 'RUN!' in bright red.",
+  "refMode": "match"
+ }
+]
