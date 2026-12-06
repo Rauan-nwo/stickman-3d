@@ -1,0 +1,100 @@
+[
+ {
+  "block": "hook",
+  "line": 0,
+  "start": 0.0,
+  "end": 21.029,
+  "text": "[friendly] Your toast comes out pale. You push it down again, [frustrated] and now it's [emphasis] charcoal. This one doesn't do that. Drop in two slices, press one lever, and out come these. [pleased] Golden. Both sides. Edge to edge. And the moment they're done, it throws them up at you, as if it was watching the bread. [quieter, intrigued] But there's no window in there. No eyes. [curious] So how does it [emphasis] know?"
+ },
+ {
+  "block": "frame",
+  "line": 0,
+  "start": 21.829,
+  "end": 26.766,
+  "text": "[playful, confident] You're going to invent it, one problem at a time. And all you have is bread, and a fire."
+ },
+ {
+  "block": "1_fire",
+  "line": 0,
+  "start": 27.566,
+  "end": 35.115,
+  "text": "So you hold the bread over the flame. One corner burns, the middle stays white. You need heat that's even, and the same every single time."
+ },
+ {
+  "block": "2_nichrome",
+  "line": 0,
+  "start": 35.915,
+  "end": 64.284,
+  "text": "So you try electricity. Push current through a thin wire, and the wire fights back. That fight turns into heat. Push hard enough, and the wire glows. But an ordinary wire glowing in open air doesn't last. The oxygen eats it, and soon it snaps. In 1905, an American engineer named Albert Marsh found a mix of nickel and chromium that could glow in air, cool down, and glow again, [impressed] thousands of times. Nichrome. [knowing smile] That's why the wires in your toaster glow orange every morning, and still haven't burned out."
+ },
+ {
+  "block": "3_mica",
+  "line": 0,
+  "start": 65.084,
+  "end": 88.411,
+  "text": "[concerned] But a hot wire is floppy. It sags, it touches the metal case, and now the whole toaster is live. So you flatten it into a ribbon and wind it around a thin sheet of mica, a mineral that doesn't burn, and doesn't carry electricity. Put one panel on each side of the slot, and the heat hits both faces at once. [knowing smile] That's why, when you peek inside, you see zigzags on pale, glassy panels."
+ },
+ {
+  "block": "5_cages",
+  "line": 0,
+  "start": 89.211,
+  "end": 109.639,
+  "text": "[concerned] But now the bread can fall against the glowing wire. And no two slices are the same thickness. So you put a cage of wire in front of each panel, hinged at the bottom, with a spring. When the bread goes down, both cages swing in, and squeeze it into the middle. Thin slice or fat bagel, it ends up dead center. That's why the cage closes in on your bagel."
+ },
+ {
+  "block": "6_tray",
+  "line": 0,
+  "start": 110.439,
+  "end": 124.911,
+  "text": "Now the toast is done, between two red-hot walls. Reach in, and you burn your fingers. So you set the bread on a little tray, and hang the tray on a spring that always wants to pull it up. Add a lever on the side. Push the lever down, and the bread sinks into the heat."
+ },
+ {
+  "block": "7_hook",
+  "line": 0,
+  "start": 125.711,
+  "end": 145.486,
+  "text": "But let go, and the spring yanks it straight back up. So you add a hook that catches the tray at the bottom. Now it stays down. [thoughtful] But now somebody has to let it out again. And people forget. In 1919, a mechanic in Minnesota named Charles Strite [amused] got so tired of burnt toast in his factory cafeteria, that he decided the toaster should let go on its own."
+ },
+ {
+  "block": "8_bimetal",
+  "line": 0,
+  "start": 146.286,
+  "end": 159.765,
+  "text": "The old trick was a strip made of two metals stuck together. When it heats up, one metal grows more than the other, and the strip bends. Put it next to the toast. When things get hot enough, it bends far enough to knock the hook loose, and the spring throws the toast up."
+ },
+ {
+  "block": "9_magnet",
+  "line": 0,
+  "start": 160.565,
+  "end": 193.322,
+  "text": "So today's toaster does it differently. When you push the lever, the tray presses two contacts together at the bottom. Power rushes into the wires, and into one more thing: a small electromagnet. The magnet grabs a steel plate on the tray and holds it down. Meanwhile a tiny timer, a chip smaller than your fingernail, starts to count. When it's done counting, it cuts the power to the magnet. The magnet lets go, the spring wins, [pleased] and up comes the toast. [knowing smile] That's why your toaster lever won't stay down when it's unplugged. No power, no magnet. [playful] It simply refuses to toast without electricity."
+ },
+ {
+  "block": "10_dial",
+  "line": 0,
+  "start": 194.122,
+  "end": 208.777,
+  "text": "[curious] And that dial with the numbers? It doesn't control the heat at all. It only tells the timer how long to count. The cancel button just cuts the magnet early. [knowing smile] That's also why the second batch comes out darker. The timer counts the same, but the toaster is already hot."
+ },
+ {
+  "block": "answer",
+  "line": 0,
+  "start": 209.577,
+  "end": 213.078,
+  "text": "[slow] So the toaster never looks at your bread. [long-break] It just [emphasis] counts."
+ },
+ {
+  "block": "11_crumbs",
+  "line": 0,
+  "start": 213.878,
+  "end": 220.722,
+  "text": "One problem left. Crumbs fall onto the red-hot wire, and smoke. So you slide a little tray underneath to catch them."
+ },
+ {
+  "block": "finale",
+  "line": 0,
+  "start": 221.522,
+  "end": 235.706,
+  "text": "Now try it. Two slices go in. The cages squeeze in. The magnet holds. The wires glow, and the timer counts. Then the magnet lets go, and out they come. [warm, pleased] Golden. Both sides. Edge to edge. That's how you invented the toaster."
+ }
+]

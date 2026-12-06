@@ -1,0 +1,80 @@
+{
+ "name": "Classic 2-slice pop-up toaster with full visible internals, for the 'Toasters Are Smarter Than You Think' explainer (Hidden Mechanic style)",
+ "source": "Our own design: a generic, instantly recognisable 2-slot toaster (no brand). Mechanism per raw/research/2026-12-06-toaster-research.md. Style per wiki/craft/hidden-mechanic-format.md and refs/hm_*.png. Where a picture disagrees with this file, THIS FILE wins.",
+ "units": "metres",
+ "root": "TOASTER",
+ "axis": "Z",
+ "origin_height": 0.92,
+ "tolerance": 0.002,
+ "conventions": {
+  "root_space": "Origin = centre of the toaster's bottom footprint, on the counter. +X = toward the lever/dial end (right end), -Y = FRONT (crumb-tray pull side, faces camera in the hero), +Z up. Slots run along X.",
+  "angles": "Wire-guard swing: rotation about the X axis at its bottom hinge; 0 = open (leaning toward the element), positive = swung in toward the slot centre.",
+  "symmetry": "Two slots mirrored about y = 0. Lever, dial, cancel/bagel/defrost buttons all on the +X end cap."
+ },
+ "bounds": {"min": [-0.16, -0.10, 0.0], "max": [0.175, 0.10, 0.20]},
+ "stations": {"feet_top": 0.006, "base_top": 0.018, "tray_top": 0.016, "carriage_down": 0.045, "carriage_up": 0.120, "body_top": 0.190},
+ "parts": {
+  "10_body": {
+   "what": "Outer shell: brushed stainless body with rounded top edges, two long slots on top with chrome trim, black glossy end caps, side lever with knob, browning dial 1–6, three small buttons (CANCEL, BAGEL, DEFROST) with white LED rings, slide-out crumb tray at the bottom front, 4 rubber feet, power cord exiting rear-left. Must be openable: an x-ray/cutaway material switch and the ability to hide the shell (glass version) for internal shots.",
+   "envelope": {"min": [-0.155, -0.090, 0.0], "max": [0.175, 0.090, 0.195]},
+   "material": "brushed stainless (anisotropic, light) OR alternate colour via env var BODY_COLOR (e.g. glossy red #c8202a, cream #efe6d2); end caps black glossy plastic; slot trim chrome; dial black with white numerals; buttons dark grey with LED ring light-blue",
+   "attaches_to": ["30_internals"],
+   "items": [
+    {"id": "shell", "x": [-0.140, 0.140], "y": [-0.085, 0.085], "z": [0.018, 0.190], "note": "Rounded box, top edge radius 0.025, vertical edges radius 0.012. Hollow (wall 0.0012). Top has 2 slots."},
+    {"id": "slots", "count": 2, "x": [-0.065, 0.065], "y_centres": [-0.032, 0.032], "width_y": 0.036, "note": "Slot openings with a 0.004 chrome lip all round; you can look down and see the glowing elements and wire guards."},
+    {"id": "end_caps", "count": 2, "note": "Black glossy plastic caps covering x ±(0.140..0.150), full height 0.018..0.185, softly rounded. +X cap carries the controls."},
+    {"id": "lever", "note": "Slides in a vertical slot in the +X cap at y = -0.020, travel z 0.120 (up) to 0.045 (down). Knob: black rounded paddle 0.030 (x) x 0.040 (y) x 0.014 (z) sticking out to x 0.172. Its inner end is ctx.shared['lever_slider'] driven by 30_internals carriage."},
+    {"id": "dial", "note": "On +X cap at (0.150, 0.030, 0.090), diameter 0.032, depth 0.010, knurled rim, white numerals 1–6 printed around it on the cap, white pointer line."},
+    {"id": "buttons", "count": 3, "note": "On +X cap below the dial: z 0.055, y = 0.012, 0.032, 0.052; 0.012 round, labels CANCEL / BAGEL / DEFROST under each (small white text), thin LED ring (emission light blue, off by default)."},
+    {"id": "crumb_tray", "note": "Thin stainless drawer at the bottom front: x [-0.120, 0.120], z [0.008, 0.016], front lip with finger notch at y -0.087. Slides out along -Y (animatable 0 .. 0.10 m)."},
+    {"id": "feet", "count": 4, "note": "Black rubber, radius 0.008, height 0.006, at (±0.120, ±0.065)."},
+    {"id": "cord", "note": "Black cord from rear-left low (x -0.130, y 0.085, z 0.020), 0.0035 radius, curving away on the counter (0.5 m visible)."}
+   ]
+  },
+  "30_internals": {
+   "what": "Everything inside: 3 mica element panels with zigzag nichrome ribbon (glowing animatable), 4 hinged wire guards with springs, 2 bread carriages (wire racks) joined to one slider on a vertical guide rod with a return spring, the lever latch hook, electromagnet with a steel plate on the slider, main switch contacts (2 leaf springs) closed by the slider at the bottom, timer PCB with a chip and the dial potentiometer, cancel switch, thermal fuse, internal wiring. Plus a separate prop: a bimetal strip demo (two metal layers, bend animatable) for the 'old trick' section.",
+   "envelope": {"min": [-0.138, -0.083, 0.018], "max": [0.150, 0.083, 0.185]},
+   "material": "mica: translucent amber-pearl #d9c7a0 slight transmission; nichrome: dull grey #8a8a88 cold → emission orange-red #ff5a1a hot (shared value ctx.shared['heat'] 0..1); guards: bright steel wire; carriage: steel; slider/rod: steel; spring: steel; magnet coil copper #b8733a with black core; steel plate: dark steel; PCB green with black chip; contacts brass/silver",
+   "attaches_to": ["10_body"],
+   "items": [
+    {"id": "element_panels", "count": 3, "y": [-0.058, 0.0, 0.058], "x": [-0.065, 0.065], "z": [0.035, 0.150], "note": "Mica sheets 0.0006 thick. Outer panels at y ±0.058 face inward; centre panel at y 0 is double-sided (ribbon on both faces, serves both slots). Nichrome ribbon 0.0025 wide x 0.0003, zigzag at 0.010 pitch, 11 vertical runs per face, wound through notches at the top/bottom edges. Small ceramic/steel brackets hold each panel to the chassis frame."},
+    {"id": "wire_guards", "count": 4, "note": "One in front of each element face that sees a slot (faces at y = ±0.054 and ±0.004 toward slot centres -0.032/+0.032). Each: 5 vertical steel wires r 0.0007, 0.030 pitch, joined by a bottom bar on a hinge at z 0.030 and a top crossbar. Angle open = leaning toward the element; when the carriage goes down, a linkage swings both guards of a slot inward to squeeze the bread to y = slot centre. Expose ctx.shared['guard_close'](f_or_value 0..1)."},
+    {"id": "carriages", "count": 2, "note": "Wire racks under each slot: 7 short tines along X (0.018 pitch) at y = slot centre, bread rests on them. Both racks fixed to a single sheet-steel slider at x 0.135 that rides a vertical guide rod (r 0.003) at x 0.138, y 0.0. Slider z from 0.120 (up) to 0.045 (down). Return spring (coil, r 0.005, 14 turns) around the rod, stretched when down. ctx.shared['carriage'] = function(height 0..1) sets slider + racks + lever knob."},
+    {"id": "latch_hook", "note": "Small spring-loaded steel hook at (0.140, -0.015, 0.050) that catches a tab on the slider (shown for the 'add a hook' step; in the modern toaster the magnet does the holding)."},
+    {"id": "electromagnet", "note": "Coil (copper winding, r 0.008, length 0.018) on a black core at (0.142, 0.020, 0.030) with its pole face up; steel plate 0.020 x 0.015 x 0.002 on the slider's foot lands on it when down. Emissive faint blue glow param when energised (for explanation shots)."},
+    {"id": "main_contacts", "note": "Two brass leaf springs at (0.145, -0.040, 0.040); a plastic tab on the slider pushes them together when down (visible gap 0.004 when up)."},
+    {"id": "timer_pcb", "note": "Green PCB 0.050 (y) x 0.060 (z) x 0.0016 at x 0.147 (behind the +X cap), with a black SOIC chip (the timer), a capacitor, a few resistors, the dial potentiometer (shaft goes out to the dial), the cancel push switch; wires to magnet and contacts."},
+    {"id": "thermal_fuse", "note": "Small white ceramic body on a wire near the top centre bracket."},
+    {"id": "wiring", "note": "A few heat-resistant wires (white/black) from contacts to panels and PCB, routed along the +X end."},
+    {"id": "bimetal_demo", "note": "Separate prop (hidden unless shown): strip 0.080 x 0.008 x 0.0016 made of two visibly different layers (brass-gold over steel-grey), clamped at one end; ctx.shared['bimetal_bend'](0..1) curls it up to ~25°."}
+   ]
+  },
+  "60_bread": {
+   "what": "Two slices of white sandwich bread with crust, plus states pale / golden / charcoal (one shader parameter 0..1 with Maillard-like colour ramp and slight surface texture), plus one bagel half. Animatable toastiness ctx.shared['toast'](0..1).",
+   "envelope": {"min": [-0.065, -0.050, 0.045], "max": [0.065, 0.050, 0.170]},
+   "material": "crumb #f1e4c6 → golden #c98a3c → charcoal #2a1a10; crust #b87d3a; fine pores via noise bump",
+   "attaches_to": ["30_internals"],
+   "items": [
+    {"id": "slices", "count": 2, "note": "Each 0.110 wide (x) x 0.115 tall (z) x 0.013 thick, classic square-loaf top dome, crust 0.003, standing in each slot at y = ±0.032 on the carriage tines (follow carriage height)."},
+    {"id": "bagel_half", "note": "Hidden by default; outer r 0.045, hole r 0.012, thickness 0.022, for the 'cage hugs the bagel' moment."}
+   ]
+  }
+ },
+ "interfaces": {
+  "body_to_internals": "10_body is hollow; 30_internals sits inside on a chassis frame resting on the base at z 0.018. The lever knob (10_body) is driven by 30_internals' carriage function via ctx.shared['lever_slider'] (10_body creates the knob object and stores it; 30_internals moves it).",
+  "slots": "Slot centres y = ±0.032, width 0.036; element faces at |y| 0.058/0.000; guards between, bread at slot centre.",
+  "controls": "Dial at (0.150,0.030,0.090) on the cap; potentiometer shaft from 30's PCB ends at x 0.150 behind it. Buttons on the cap; cancel switch on the PCB behind the CANCEL button.",
+  "xray": "Every visible exterior object of 10_body is tagged ob['shell']=True so the shot can swap it to an x-ray glass material (clear glass with light-blue rim, like refs/hm_pencil_mid.jpg) or hide it.",
+  "shared": "ctx.shared keys: 'carriage'(h), 'guard_close'(v), 'heat'(v), 'toast'(v), 'bimetal_bend'(v), 'lever_slider' (object), 'shell_objects' (list). Each function also has a keyframing helper for 90_shot."
+ },
+ "shot_only_parts": {
+  "80_studio": "World space. Hidden Mechanic studio (refs/hm_*.png): light oak countertop slab 1.6 x 0.8 x 0.04 with top at z 0.92, edge visible; behind it no walls — a big bright blue gradient backdrop (sky-like, lighter near the horizon) curving like a cyclorama; props: white ceramic plate with butter knife, a loaf of bread on a small wooden board, a coffee mug, a blue notebook (nod to HM) — all simple, clean, glossy. Soft key light + fill, bright and cheerful, soft shadows. Toaster root at world (0, 0, 0.92).",
+  "90_shot": "EEVEE (render config D: 720p internal, TAA 16, raytracing resolution 2, upscale), AgX Punchy, camera hero 3/4 front-right low, f/4 gentle DOF; for the look pass just stills."
+ },
+ "views": {
+  "hero": {"dir": [0.9, -1.2, 0.55], "zoom": 1.5, "focus": [0.01, 0.0, 0.10]},
+  "end_cap": {"dir": [1.0, -0.3, 0.2], "zoom": 2.6, "focus": [0.15, 0.0, 0.08]},
+  "top_slots": {"dir": [0.2, -0.5, 1.0], "zoom": 2.2, "focus": [0.0, 0.0, 0.18]},
+  "inside": {"dir": [0.7, -1.0, 0.6], "zoom": 1.8, "focus": [0.0, 0.0, 0.09]}
+ }
+}

@@ -1,0 +1,5 @@
+# Brief: 10_body (outer shell and controls)
+Build parts/10_body.py per parts.json 10_body (v2). To the viewer: the first thing they see — a clean, generic, instantly recognisable 2-slot toaster ("that's my toaster!"), in Hidden Mechanic's clean glossy product style (refs/hm_15.png, hm_60.png show how their sharpener looks: saturated, glossy, crisp bevels). Default finish brushed stainless with black glossy end caps; support env var BODY_COLOR (hex) for a coloured enamel variant (e.g. #c8202a red, #efe6d2 cream) — owner will choose.
+Must have: rounded hollow shell with 2 slots + chrome lips, base plinth, 2 end caps, lever (stem + paddle knob; store knob object in ctx.shared['lever_slider']), dial with numerals 1–6 printed on the cap and pointer, 3 buttons with labels CANCEL/BAGEL/DEFROST + LED rings, crumb tray with notch, 4 feet, cord. Tag every exterior object ob['shell']=True and list them in ctx.shared['shell_objects'].
+Keep clear: internals occupy x up to 0.134 (PCB) / 0.150 (dial shaft) inside; leave the shell hollow.
+Preview: --parts 10 --views hero,end_cap,top_slots. Report counts and paths.

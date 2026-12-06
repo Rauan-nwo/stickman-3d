@@ -10,3 +10,4 @@
 - Sat Dec  5 23:50:53     2026 lead: camera key 3.5s raised to top-down view per r_3.5
 - Sat Dec  5 23:56:30     2026 lead: camera keys 0/2.5/3.5 matched to r_0.5 / r_3.5
 - Sat Dec  5 23:59:06     2026 round4 render: waves timing matched frame-by-frame, PCB rework, camera 0-3.5 s, AgX Punchy, wood streak fixed
+- Sun Dec  6 00:45:49     2026 owner decision: render config D (EEVEE 720p TAA16 rt2 + upscale 1080p, ~1 s/frame)

@@ -1,0 +1,247 @@
+[
+ {
+  "block": "hook",
+  "line": 0,
+  "start": 0.0,
+  "end": 4.389,
+  "text": "[amused, a little fed up] Your toast comes out pale. You push it down again, [break] and now it's [emphasis] charcoal."
+ },
+ {
+  "block": "hook",
+  "line": 1,
+  "start": 4.739,
+  "end": 12.732,
+  "text": "[warm, impressed] This one doesn't do that. Drop in two slices, press one lever, [break] and out come these. [delighted] Golden. [break] Both sides. [break] Edge to edge."
+ },
+ {
+  "block": "hook",
+  "line": 2,
+  "start": 13.082,
+  "end": 20.814,
+  "text": "[curious, leaning in] And the moment they're done, it throws them up at you, as if it was [emphasis] watching the bread. [lower, mysterious] But there's no window in there. [break] No eyes."
+ },
+ {
+  "block": "hook",
+  "line": 3,
+  "start": 21.164,
+  "end": 22.523,
+  "text": "[intrigued] So how does it [emphasis] know?"
+ },
+ {
+  "block": "frame",
+  "line": 0,
+  "start": 23.323,
+  "end": 29.226,
+  "text": "[playful, confident] You're going to invent it, one problem at a time. [break] And all you have is bread, [break] and a fire."
+ },
+ {
+  "block": "1_fire",
+  "line": 0,
+  "start": 30.026,
+  "end": 38.777,
+  "text": "[casual] So you hold the bread over the flame. [wry] One corner burns, the middle stays white. [matter-of-fact] You need heat that's even, and the same [emphasis] every single time."
+ },
+ {
+  "block": "2_nichrome",
+  "line": 0,
+  "start": 39.577,
+  "end": 48.276,
+  "text": "[thinking it through] So you try electricity. Push current through a thin wire, and the wire fights back. That fight turns into heat. [excited] Push hard enough, and the wire glows."
+ },
+ {
+  "block": "2_nichrome",
+  "line": 1,
+  "start": 48.626,
+  "end": 54.53,
+  "text": "[slight letdown] But an ordinary wire glowing in open air doesn't last. The oxygen eats it, and soon it [emphasis] snaps."
+ },
+ {
+  "block": "2_nichrome",
+  "line": 2,
+  "start": 54.88,
+  "end": 65.433,
+  "text": "[storytelling] In 1905, an American engineer named Albert Marsh found a mix of nickel and chromium that could glow in air, cool down, and glow again, [emphasis] thousands of times. [proud] Nichrome."
+ },
+ {
+  "block": "2_nichrome",
+  "line": 3,
+  "start": 65.783,
+  "end": 70.773,
+  "text": "[knowing, warm] That's why the wires in your toaster glow orange every morning, and still haven't burned out."
+ },
+ {
+  "block": "3_mica",
+  "line": 0,
+  "start": 71.573,
+  "end": 78.417,
+  "text": "[worried] But a hot wire is floppy. It sags, it touches the metal case, and now the whole toaster is [emphasis] live."
+ },
+ {
+  "block": "3_mica",
+  "line": 1,
+  "start": 78.767,
+  "end": 86.133,
+  "text": "[problem-solving] So you flatten it into a ribbon and wind it around a thin sheet of mica, a mineral that doesn't burn, and doesn't carry electricity."
+ },
+ {
+  "block": "3_mica",
+  "line": 2,
+  "start": 86.483,
+  "end": 91.238,
+  "text": "Put one panel on each side of the slot, and the heat hits both faces at once."
+ },
+ {
+  "block": "3_mica",
+  "line": 3,
+  "start": 91.588,
+  "end": 96.655,
+  "text": "[knowing] That's why, when you peek inside, you see zigzags on pale, glassy panels."
+ },
+ {
+  "block": "5_cages",
+  "line": 0,
+  "start": 97.455,
+  "end": 102.81,
+  "text": "[concerned] But now the bread can fall against the glowing wire. And no two slices are the same thickness."
+ },
+ {
+  "block": "5_cages",
+  "line": 1,
+  "start": 103.16,
+  "end": 114.889,
+  "text": "[clever] So you put a cage of wire in front of each panel, hinged at the bottom, with a spring. When the bread goes down, both cages swing in, and squeeze it into the middle. [satisfied] Thin slice or fat bagel, it ends up dead center."
+ },
+ {
+  "block": "5_cages",
+  "line": 2,
+  "start": 115.239,
+  "end": 117.538,
+  "text": "[amused] That's why the cage closes in on your bagel."
+ },
+ {
+  "block": "6_tray",
+  "line": 0,
+  "start": 118.338,
+  "end": 123.981,
+  "text": "[playful warning] Now the toast is done, between two red-hot walls. Reach in, [break] and you burn your fingers."
+ },
+ {
+  "block": "6_tray",
+  "line": 1,
+  "start": 124.331,
+  "end": 133.317,
+  "text": "[casual] So you set the bread on a little tray, and hang the tray on a spring that always wants to pull it up. Add a lever on the side. Push the lever down, and the bread sinks into the heat."
+ },
+ {
+  "block": "7_hook",
+  "line": 0,
+  "start": 134.117,
+  "end": 141.065,
+  "text": "[wry] But let go, and the spring yanks it straight back up. So you add a hook that catches the tray at the bottom. Now it stays down."
+ },
+ {
+  "block": "7_hook",
+  "line": 1,
+  "start": 141.415,
+  "end": 145.386,
+  "text": "[slower, knowing] But now somebody has to let it out again. [break] And people forget."
+ },
+ {
+  "block": "7_hook",
+  "line": 2,
+  "start": 145.736,
+  "end": 155.453,
+  "text": "[storytelling, amused] In 1919, a mechanic in Minnesota named Charles Strite got so tired of burnt toast in his factory cafeteria, that he decided the toaster should let go [emphasis] on its own."
+ },
+ {
+  "block": "8_bimetal",
+  "line": 0,
+  "start": 156.253,
+  "end": 163.986,
+  "text": "[explaining, interested] The old trick was a strip made of two metals stuck together. When it heats up, one metal grows more than the other, and the strip [emphasis] bends."
+ },
+ {
+  "block": "8_bimetal",
+  "line": 1,
+  "start": 164.336,
+  "end": 171.363,
+  "text": "Put it next to the toast. When things get hot enough, it bends far enough to knock the hook loose, [excited] and the spring throws the toast up."
+ },
+ {
+  "block": "9_magnet",
+  "line": 0,
+  "start": 172.163,
+  "end": 183.239,
+  "text": "[confident] So today's toaster does it differently. When you push the lever, the tray presses two contacts together at the bottom. Power rushes into the wires, [break] and into one more thing: [emphasis] a small electromagnet."
+ },
+ {
+  "block": "9_magnet",
+  "line": 1,
+  "start": 183.589,
+  "end": 191.634,
+  "text": "The magnet grabs a steel plate on the tray and holds it down. [leaning in] Meanwhile a tiny timer, a chip smaller than your fingernail, starts to count."
+ },
+ {
+  "block": "9_magnet",
+  "line": 2,
+  "start": 191.984,
+  "end": 198.776,
+  "text": "When it's done counting, it cuts the power to the magnet. The magnet lets go, the spring wins, [delighted] and up comes the toast."
+ },
+ {
+  "block": "9_magnet",
+  "line": 3,
+  "start": 199.126,
+  "end": 206.989,
+  "text": "[aha, amused] That's why your toaster lever won't stay down when it's unplugged. No power, no magnet. [playful] It simply refuses to toast without electricity."
+ },
+ {
+  "block": "10_dial",
+  "line": 0,
+  "start": 207.789,
+  "end": 216.436,
+  "text": "[conspiratorial] And that dial with the numbers? It doesn't control the heat [emphasis] at all. It only tells the timer how long to count. The cancel button just cuts the magnet early."
+ },
+ {
+  "block": "10_dial",
+  "line": 1,
+  "start": 216.786,
+  "end": 222.741,
+  "text": "[knowing] That's also why the second batch comes out darker. The timer counts the same, but the toaster is already hot."
+ },
+ {
+  "block": "answer",
+  "line": 0,
+  "start": 223.541,
+  "end": 227.277,
+  "text": "[slow, satisfied reveal] So the toaster never looks at your bread. [long-break] It just [emphasis] counts."
+ },
+ {
+  "block": "11_crumbs",
+  "line": 0,
+  "start": 228.077,
+  "end": 234.738,
+  "text": "[light, casual] One problem left. Crumbs fall onto the red-hot wire, and smoke. So you slide a little tray underneath to catch them."
+ },
+ {
+  "block": "finale",
+  "line": 0,
+  "start": 235.538,
+  "end": 243.506,
+  "text": "[building up, rhythmic] Now try it. Two slices go in. [break] The cages squeeze in. The magnet holds. The wires glow, and the timer counts."
+ },
+ {
+  "block": "finale",
+  "line": 1,
+  "start": 243.856,
+  "end": 249.55,
+  "text": "[delighted] Then the magnet lets go, and out they come. Golden. [break] Both sides. [break] Edge to edge."
+ },
+ {
+  "block": "finale",
+  "line": 2,
+  "start": 249.9,
+  "end": 252.147,
+  "text": "[warm, proud] That's how [emphasis] you invented the toaster."
+ }
+]
