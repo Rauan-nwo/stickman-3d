@@ -54,3 +54,6 @@ production/EW/assets/
 
 # фототекстуры CC0 (Poly Haven) — тяжёлые, качаются скриптом
 production/**/assets/tex/
+
+# сцены, которые собираются скриптом заново
+production/pilots/new-york-1899-commute/work/blender/stair-photo.blend

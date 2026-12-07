@@ -575,3 +575,6 @@ touched: production/pilots/new-york-1899-commute/work/tools/fetch_assets.py, wor
 
 ## [2026-12-07 23:40] video | Пилот NY 1899: проба стиля — подъём по лестнице Third Avenue El, 5 с, 1280×720 (Blender EEVEE, ~2 с/кадр); Hunyuan 3D подключён через Chrome
 touched: production/pilots/new-york-1899-commute/work/blender/ny_kit.py, stair_test.py, stair-test.blend, work/tools/overview.py, renders/stair-test/ (не в git)
+
+## [2026-12-08 00:30] video | Пилот NY 1899: курс на фотореализм — сцена лестницы с износом, лужами, листьями и прохожим из Hunyuan; сравнение EEVEE/Cycles, обработка после рендера, апскейл до 4K
+touched: production/pilots/new-york-1899-commute/work/blender/stair_photo.py, ny_kit.py (weather), work/tools/post.sh, cycles_still.py; renders/stair-photo/ и stair-photo.blend (не в git, собираются скриптом)

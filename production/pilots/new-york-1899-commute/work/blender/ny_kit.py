@@ -207,3 +207,132 @@ def smooth(t):
 def smoother(t):
     t = max(0.0, min(1.0, t))
     return t * t * t * (t * (6 * t - 15) + 10)
+
+
+# ---------- износ, грязь, сырость (для Cycles) ----------
+def weather(m, var=0.25, dirt=0.5, streak=0.0, wet=0.0, puddle=0.0, rust=None, rust_amt=0.0, bevel=0.0,
+            scale=1.0, dirt_col=(0.045, 0.036, 0.028), ao_dist=0.25):
+    """Достраивает материал: неровный тон, грязь в углах (AO), потёки, ржавчина, сырость и лужи, скруглённые кромки."""
+    nt = m.node_tree
+    N, L = nt.nodes, nt.links
+    bsdf = next(n for n in N if n.type == 'BSDF_PRINCIPLED')
+
+    def src(name):
+        inp = bsdf.inputs[name]
+        if inp.is_linked:
+            s = inp.links[0].from_socket
+            L.remove(inp.links[0])
+            return s
+        if name == 'Base Color':
+            n = N.new('ShaderNodeRGB')
+            n.outputs[0].default_value = inp.default_value[:]
+        else:
+            n = N.new('ShaderNodeValue')
+            n.outputs[0].default_value = inp.default_value
+        return n.outputs[0]
+
+    col, rough = src('Base Color'), src('Roughness')
+    tc = N.new('ShaderNodeTexCoord')
+    obj = tc.outputs['Object']
+
+    def noise(sc, detail=4.0, stretch=None, offs=0.0):
+        n = N.new('ShaderNodeTexNoise')
+        n.inputs['Scale'].default_value = sc
+        n.inputs['Detail'].default_value = detail
+        mp = N.new('ShaderNodeMapping')
+        mp.inputs['Location'].default_value = (offs, offs * 1.7, offs * 0.6)
+        if stretch:
+            mp.inputs['Scale'].default_value = stretch
+        L.new(obj, mp.inputs['Vector'])
+        L.new(mp.outputs[0], n.inputs['Vector'])
+        return n.outputs[0]
+
+    def ramp(sock, lo, hi):
+        mr = N.new('ShaderNodeMapRange')
+        mr.interpolation_type = 'SMOOTHSTEP'
+        mr.inputs[1].default_value, mr.inputs[2].default_value = lo, hi
+        L.new(sock, mr.inputs[0])
+        return mr.outputs[0]
+
+    def put(inp, v):
+        if hasattr(v, 'is_output'):
+            L.new(v, inp)
+        elif isinstance(v, (tuple, list)):
+            inp.default_value = (*v, 1.0) if len(v) == 3 else v
+        else:
+            inp.default_value = v
+
+    def mixc(fac, a, b, mode='MIX'):
+        mx = N.new('ShaderNodeMix')
+        mx.data_type, mx.blend_type = 'RGBA', mode
+        put(mx.inputs[0], fac); put(mx.inputs[6], a); put(mx.inputs[7], b)
+        return mx.outputs[2]
+
+    def mixf(fac, a, b):
+        mx = N.new('ShaderNodeMix')
+        mx.data_type = 'FLOAT'
+        put(mx.inputs[0], fac); put(mx.inputs[2], a); put(mx.inputs[3], b)
+        return mx.outputs[0]
+
+    def math(op, a, b=None, clamp=False):
+        n = N.new('ShaderNodeMath')
+        n.operation, n.use_clamp = op, clamp
+        put(n.inputs[0], a)
+        if b is not None:
+            put(n.inputs[1], b)
+        return n.outputs[0]
+
+    if var:
+        g = 1.0 - var
+        col = mixc(ramp(noise(0.35 * scale, 3.0, offs=3.1), 0.3, 0.7), col, (g, g, g), 'MULTIPLY')
+    crev = None
+    if dirt or rust:
+        ao = N.new('ShaderNodeAmbientOcclusion')
+        ao.samples = 6
+        ao.inputs['Distance'].default_value = ao_dist
+        crev = ramp(ao.outputs['AO'], 0.92, 0.45)
+    if dirt:
+        dm = math('MULTIPLY', crev, dirt, clamp=True)
+        dm = math('MULTIPLY', dm, ramp(noise(2.2 * scale, 5.0, offs=7.7), 0.15, 0.75))
+        if streak:
+            st = math('MULTIPLY', ramp(noise(3.0 * scale, 5.0, stretch=(7.0, 7.0, 0.22), offs=1.3), 0.52, 0.8), streak)
+            dm = math('MAXIMUM', dm, st)
+        col = mixc(dm, col, dirt_col)
+        rough = mixf(math('MULTIPLY', dm, 0.7), rough, 0.92)
+    if rust and rust_amt:
+        f = MAN[rust]['files']
+        mp = N.new('ShaderNodeMapping')
+        mp.inputs['Scale'].default_value = (0.7,) * 3
+        L.new(obj, mp.inputs['Vector'])
+        rc = _img(N, L, mp.outputs[0], os.path.join(ROOT, f['diff']), 'sRGB').outputs['Color']
+        thr = 0.78 - 0.3 * rust_amt
+        rm = ramp(math('ADD', noise(1.3 * scale, 6.0, offs=5.5), math('MULTIPLY', crev, 0.3)), thr, thr + 0.07)
+        col = mixc(rm, col, rc)
+        rough = mixf(rm, rough, 0.88)
+    bump = next((n for n in N if n.type == 'BUMP'), None)
+    if wet:
+        d = 1.0 - 0.38 * wet
+        col = mixc(1.0, col, (d, d, d), 'MULTIPLY')
+        rough = math('MULTIPLY', rough, 1.0 - 0.55 * wet)
+    if puddle:
+        geo = N.new('ShaderNodeNewGeometry')
+        sx = N.new('ShaderNodeSeparateXYZ')
+        L.new(geo.outputs['Normal'], sx.inputs[0])
+        upm = ramp(sx.outputs['Z'], 0.85, 0.97)
+        thr = 0.60 - 0.22 * puddle
+        pm = math('MULTIPLY', ramp(noise(0.55 * scale, 3.0, offs=9.2), thr, thr + 0.05), upm)
+        col = mixc(pm, col, mixc(1.0, col, (0.45, 0.45, 0.47), 'MULTIPLY'))
+        rough = mixf(pm, rough, 0.015)
+        if bump is not None:
+            put(bump.inputs['Strength'], math('MULTIPLY', math('SUBTRACT', 1.0, pm), bump.inputs['Strength'].default_value))
+    if bevel:
+        bv = N.new('ShaderNodeBevel')
+        bv.samples = 4
+        bv.inputs['Radius'].default_value = bevel
+        if bump is not None:
+            L.new(bv.outputs[0], bump.inputs['Normal'])
+        else:
+            L.new(bv.outputs[0], bsdf.inputs['Normal'])
+    L.new(col, bsdf.inputs['Base Color'])
+    L.new(rough, bsdf.inputs['Roughness'])
+    return m
