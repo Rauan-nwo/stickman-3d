@@ -569,3 +569,6 @@ touched: production/POV/E003/film.js, build.mjs
 
 ## [2026-12-06 14:44] video | T001 тостер: озвучка Fish «Youtube Bro», 4:13, проверена whisper
 touched: production/EW/T001-toaster/voice/
+
+## [2026-12-07 22:40] video | Пилот «New York 1899 commute»: изучены материалы ChatGPT, Рауан утвердил Blender; собраны CC0-текстуры (55 наборов 2k), 3 HDRI, 5 моделей Poly Haven
+touched: production/pilots/new-york-1899-commute/work/tools/fetch_assets.py, work/tools/assets_list.json, assets/tex/ (не в git)

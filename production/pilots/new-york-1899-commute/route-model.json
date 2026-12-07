@@ -1,0 +1,108 @@
+{
+  "status": "Сценарная модель поездки. Время и ожидание заданы для эпизода.",
+  "year": 1899,
+  "day": "Осенний будний день",
+  "time_at_start": "07:40",
+  "deadline_inclusive": "08:05",
+  "budget_cents": 5,
+  "start": "Broadway at E 14th Street, Union Square, Manhattan",
+  "finish": "The World, 53–63 Park Row, Manhattan",
+  "routes": [
+    {
+      "id": "A",
+      "label": "Broadway cable car",
+      "fare_cents": 5,
+      "legs": [
+        {
+          "type": "walk",
+          "destination": "Broadway curb",
+          "minutes": 1
+        },
+        {
+          "type": "wait",
+          "destination": "Broadway car",
+          "minutes": 4
+        },
+        {
+          "type": "ride",
+          "destination": "Broadway near City Hall Park, via Houston and Canal",
+          "minutes": 19
+        },
+        {
+          "type": "walk",
+          "destination": "The World",
+          "minutes": 3
+        }
+      ],
+      "total_minutes": 27,
+      "arrival": "08:07"
+    },
+    {
+      "id": "B",
+      "label": "Third Avenue El",
+      "fare_cents": 5,
+      "legs": [
+        {
+          "type": "walk",
+          "destination": "Third Avenue and E 14th Street",
+          "minutes": 5
+        },
+        {
+          "type": "access",
+          "destination": "El platform, including 5¢ ticket, chopper box and stairs",
+          "minutes": 2
+        },
+        {
+          "type": "wait",
+          "destination": "Southbound train at 14th Street",
+          "minutes": 3
+        },
+        {
+          "type": "ride",
+          "destination": "Chatham Square via Bowery",
+          "minutes": 8
+        },
+        {
+          "type": "change_within_el",
+          "destination": "City Hall branch at Chatham Square",
+          "minutes": 2
+        },
+        {
+          "type": "ride",
+          "destination": "City Hall station",
+          "minutes": 2
+        },
+        {
+          "type": "walk",
+          "destination": "The World",
+          "minutes": 2
+        }
+      ],
+      "total_minutes": 24,
+      "arrival": "08:04"
+    }
+  ],
+  "sensitivity": {
+    "fixed_min_A": 23,
+    "fixed_min_B": 21,
+    "A_max_wait_to_make_deadline": 2,
+    "B_max_wait_to_make_deadline": 4,
+    "with_A_wait_4_B_wait_6": {
+      "arrival_A": "08:07",
+      "arrival_B": "08:07"
+    },
+    "with_A_wait_1_B_wait_6": {
+      "arrival_A": "08:04",
+      "arrival_B": "08:07"
+    }
+  },
+  "transfer_rule": "Baedeker (1899, p. 11) lists a change at Chatham Square within the El. In B the passenger buys one 5¢ El ticket. The distinct +3¢ surface-to-El agreement covers participating companies and junctions, 8¢ total from 1899-04-29.",
+  "evidence": [
+    "https://lccn.loc.gov/2003630436",
+    "https://lccn.loc.gov/98688705",
+    "https://fraser.stlouisfed.org/files/docs/publications/cfc/cfc_18991125_supplement.pdf#page=63",
+    "https://online-exhibitions.library.columbia.edu/exhibits/show/pulitzer/item/2928",
+    "https://books.google.com/books?id=r2BBAAAAYAAJ&pg=PA11",
+    "https://books.google.com/books?id=r2BBAAAAYAAJ&pg=PA12"
+  ]
+}
