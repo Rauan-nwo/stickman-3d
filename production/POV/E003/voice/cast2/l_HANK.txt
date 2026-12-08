@@ -1,0 +1,6 @@
+HANK_pride_0_now_sonic-3.6.mp3
+HANK_scream_0_now_sonic-3.6.mp3
+HANK_pride_1_mountain_sonic-preview.mp3
+HANK_scream_1_mountain_sonic-preview.mp3
+HANK_pride_2_alder_raspy_sonic-preview.mp3
+HANK_scream_2_alder_raspy_sonic-preview.mp3

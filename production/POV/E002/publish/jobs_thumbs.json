@@ -1,0 +1,34 @@
+[
+ {
+  "out": "A_go_down.png",
+  "prompt": "YouTube thumbnail, 16:9, 1280x720. Style: exactly like the attached reference frames — flat 2D cartoon characters with thick black outlines, big round heads, simple faces, placed in a soft-lit 3D-rendered environment (concrete stairwell, red steel railings). Bold high-contrast composition readable at small size, one clear focal point, strong warm-vs-cold lighting: cold blue-grey shadows around, hot orange fire glow from below. Huge bold sans-serif caption text with thick black outline, max 3 words, top area, one word in bright red or yellow. No watermark, no extra text, no logos.\nScene: first-person view looking straight DOWN a deep square stairwell shaft with red railings spiralling down, the viewer's two cartoon fists gripping the red railing at the bottom of the frame. Far below, the shaft glows bright orange with fire and thick grey smoke rising up toward the viewer. Caption top-left: 'GO DOWN?' with 'DOWN' in red. Small green sign on the wall '80'.",
+  "refs": [
+   "refs/well.jpg"
+  ],
+  "refMode": "match"
+ },
+ {
+  "out": "B_dad_80_60.png",
+  "prompt": "YouTube thumbnail, 16:9, 1280x720. Style: exactly like the attached reference frames — flat 2D cartoon characters with thick black outlines, big round heads, simple faces, placed in a soft-lit 3D-rendered environment (concrete stairwell, red steel railings). Bold high-contrast composition readable at small size, one clear focal point, strong warm-vs-cold lighting: cold blue-grey shadows around, hot orange fire glow from below. Huge bold sans-serif caption text with thick black outline, max 3 words, top area, one word in bright red or yellow. No watermark, no extra text, no logos.\nScene: the bald cartoon dad (match the attached reference: bald round head, white shirt, red tie, dark trousers) stands on the stair landing, turning back toward the viewer with wide scared eyes, one hand on the red railing. Behind and below him the stairwell is filled with orange fire glow and smoke. A green floor sign '80' on the wall. Caption: '80 → 60' with a red flame next to 60, and small text 'FIRE BELOW'.",
+  "refs": [
+   "refs/theo.jpg"
+  ],
+  "refMode": "match"
+ },
+ {
+  "out": "C_mia_alone.png",
+  "prompt": "YouTube thumbnail, 16:9, 1280x720. Style: exactly like the attached reference frames — flat 2D cartoon characters with thick black outlines, big round heads, simple faces, placed in a soft-lit 3D-rendered environment (concrete stairwell, red steel railings). Bold high-contrast composition readable at small size, one clear focal point, strong warm-vs-cold lighting: cold blue-grey shadows around, hot orange fire glow from below. Huge bold sans-serif caption text with thick black outline, max 3 words, top area, one word in bright red or yellow. No watermark, no extra text, no logos.\nScene: the little cartoon girl (match reference: dark skin, pink headphones, yellow shirt) sits on the floor of a dark office under a table hugging her knees, sad scared face, smoke creeping along the ceiling, orange fire glow through the window behind her at night, city lights. Caption: 'SHE'S ALONE' with 'ALONE' in yellow.",
+  "refs": [
+   "refs/mia.jpg"
+  ],
+  "refMode": "match"
+ },
+ {
+  "out": "D_dad_card.png",
+  "prompt": "YouTube thumbnail, 16:9, 1280x720. Style: exactly like the attached reference frames — flat 2D cartoon characters with thick black outlines, big round heads, simple faces, placed in a soft-lit 3D-rendered environment (concrete stairwell, red steel railings). Bold high-contrast composition readable at small size, one clear focal point, strong warm-vs-cold lighting: cold blue-grey shadows around, hot orange fire glow from below. Huge bold sans-serif caption text with thick black outline, max 3 words, top area, one word in bright red or yellow. No watermark, no extra text, no logos.\nScene: close-up of the bald cartoon dad (match reference) holding up a laminated card that reads 'IN CASE OF FIRE' toward the viewer, serious face, smoke around, orange glow from below in a stairwell. Caption: '8 RULES' with '8' in yellow, and smaller 'OR YOU DIE' in red under it.",
+  "refs": [
+   "refs/theo.jpg"
+  ],
+  "refMode": "match"
+ }
+]

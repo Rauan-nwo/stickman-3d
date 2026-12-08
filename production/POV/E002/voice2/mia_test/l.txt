@@ -1,0 +1,6 @@
+file 'Connie_19.mp3'
+file 'Connie_26.mp3'
+file 'Cathy_19.mp3'
+file 'Cathy_26.mp3'
+file 'Kira_19.mp3'
+file 'Kira_26.mp3'

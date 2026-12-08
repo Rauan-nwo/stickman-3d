@@ -1,0 +1,6 @@
+import { chromium } from '../../../engine/node_modules/playwright-core/index.mjs';
+import { pathToFileURL } from 'node:url'; import { resolve } from 'node:path';
+let b; try { b = await chromium.launch({ channel: 'chrome' }); } catch { b = await chromium.launch(); }
+const p = await b.newPage(); await p.goto(pathToFileURL(resolve('out/film_v2.html')).href + '?render&qa'); await p.evaluate(() => window.READY);
+for (const T of process.argv.slice(2).map(Number)) console.log(T, await p.evaluate(T => { const A = n => { const q = window.ACT_[n].pos(T); return n + '(' + q.x.toFixed(1) + ',' + q.z.toFixed(1) + (q.hidden ? ' hid' : '') + ')'; }; return ['THEO','MIA','REYES'].map(n => { const q = window.ACT_[n].pos(T); return n + '(' + q.x.toFixed(1) + ',' + q.y?.toFixed(1) + ',' + q.z.toFixed(1) + (q.hidden ? ' hid' : '') + ')'; }).join(' ') + ' CAM ' + (() => { const c = window.F_.camAt(T); return [c.x, c.y, c.z, c.lx, c.ly, c.lz].map(v => v.toFixed(1)).join(','); })(); const r = []; for (let t = T - 1.2; t <= T + 1.2; t += .3) { const c = window.F_.camAt(t); r.push(`${t.toFixed(1)}:p(${c.x.toFixed(1)},${c.z.toFixed(1)}) yaw${Math.round(Math.atan2(c.lx - c.x, -(c.lz - c.z)) * 57.3)} pit${Math.round(Math.atan2(c.ly - c.y, Math.hypot(c.lx - c.x, c.lz - c.z)) * 57.3)}`); } return r.join(' | '); }, T));
+await b.close();

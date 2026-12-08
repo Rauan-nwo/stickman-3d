@@ -1,0 +1,11 @@
+  retry RuntimeError('timeout')
+  retry RuntimeError('timeout')
+  retry RuntimeError('timeout')
+  retry RuntimeError('timeout')
+ERR HANK 3_cole_gritty sonic-preview не озвучено: <emotion value="proud"/><volume ratio="0.9"/><speed ratio="0
+  retry RuntimeError('timeout')
+  retry RuntimeError('timeout')
+  retry RuntimeError('timeout')
+  retry RuntimeError('timeout')
+ERR HANK 3_cole_gritty sonic-preview не озвучено: <emotion value="angry"/><volume ratio="2.0"/><speed ratio="1
+ok DEV_pain_0_now_sonic-3.6.mp3

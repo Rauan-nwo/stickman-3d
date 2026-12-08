@@ -1,0 +1,6 @@
+CAL_laughcry_0_now_sonic-3.6.mp3
+CAL_panic_0_now_sonic-3.6.mp3
+CAL_laughcry_1_jett_gritty_sonic-preview.mp3
+CAL_panic_1_jett_gritty_sonic-preview.mp3
+CAL_laughcry_2_dorian_expressive_sonic-preview.mp3
+CAL_panic_2_dorian_expressive_sonic-preview.mp3

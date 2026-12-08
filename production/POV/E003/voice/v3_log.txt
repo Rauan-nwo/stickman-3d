@@ -1,0 +1,50 @@
+l001 HANK     3.63s | 41 years. Last tag I'll ever hang.
+l002 DEV      2.59s | They got you a cake up top. Chocolate.
+l003 HANK     1.48s | You weren't supposed to see it.
+l004 DEV      3.38s | Cal still sleeps with the light on, so we all got secrets.
+l005 YOU      1.25s | One time!
+l006 HANK     4.73s | A wide end points out, not for today, for one day.
+l007 HANK     7.52s | And that's our lungs. Fan pushes, pipe breathes. Chamber valve feeds every face on 23.
+l008 DEV      0.90s | for the museum.
+l009 HANK     0.55s | Hear that?
+l010 YOU      1.55s | Here... what?
+l011 HANK     1.00s | roofs talking.
+l012 DEV      1.98s | Roof saying, happy retirement.
+l013 HANK     2.16s | Back! Back! Now!
+l014 HANK     1.24s | Cal! Cal!
+l015 DEV      5.50s | I'm fine, I'm fine, can't feel my foot, but I'm fine.
+l016 YOU      1.63s | We pull it, we pull it off.
+l017 HANK     5.76s | Don't touch that rock. Sat on him this long. You yank it, the poison hits his heart.
+l018 HANK     0.87s | Lines cut.
+l019 HANK     5.31s | air's not moving, fan's gone, hours, not days.
+l020 HANK     8.77s | Three rescuers, one hour each. Walking hard, less. Chamber seven has a phone, 20 minutes if the drift's dry.
+l021 HANK     2.71s | One to wear. One to swap.
+l022 YOU      2.98s | That leaves you one between two.
+l023 HANK     1.38s | So walk fast.
+l024 YOU      1.87s | Myth? Alone?
+l025 HANK     3.12s | you follow the rope. That's all walking out is.
+l026 HANK     7.30s | Mouthpiece in, nose clip on. Gets hot. Hot means it's working. Don't take it out to talk.
+l027 HANK     1.30s | Mark every turn.
+l028 HANK     2.87s | Three knocks on the pipe. Still breathing.
+l029 DEV      0.87s | and four.
+l030 HANK     1.92s | Four means bring beer.
+l031 YOU      0.64s | Hank.
+l032 TOPSIDE  1.35s | 7. Who's on?
+l033 YOU     10.30s | Cal Mercer, 23. Roof came down at the foreface. Hank and Dev are behind it. Dev's leg is pinned. The fan's dead. They've got one rescuer between two.
+l034 TOPSIDE  3.14s | 23 -4, copy. We're
+l035 YOU      2.64s | Hello? Hello? Hello?
+l036 YOU      4.55s | Four. Four means bring beer, Hank.
+l037 RESCUE   2.43s | We got your note, Cal. We're coming for all three.
+l038 DEV      1.54s | I told you. Chocolate.
+l039 HANK     3.52s | 41 years and one day.
+l040 HANK     1.24s | you followed the rope.
+l041 YOU      2.55s | You marked it in 91.
+l042 HANK     5.23s | Somebody marked it for me too. That's the job. You mark it for the next one.
+l043 YOU      4.74s | Wide end points out, not for today, for one day.
+l050 YOU      2.86s | Okay, okay. Let's go.
+l051 YOU      3.48s | Don't stop. Keep walking. Keep walking.
+l052 YOU      4.10s | Come on. Come on. No. No, no, no!
+l053 YOU      2.44s | Damn it! I can't see a thing!
+l054 YOU      4.19s | Wide end points out. Wrong way, wrong way.
+l055 YOU      4.65s | The cart, I passed the cart. Okay, okay.
+l056 YOU      6.40s | A chem light, Hank gave me a chem light. Where is it? Pocket, there.
