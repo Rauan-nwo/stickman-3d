@@ -581,3 +581,45 @@ touched: production/pilots/new-york-1899-commute/work/blender/stair_photo.py, ny
 
 ## [2026-12-08 10:10] video | Пилот NY 1899: кадр-эталон платформы в Cycles 1080p — детали вагона, вывеска 14TH STREET, афиша The World, фонари, багаж, пожарные лестницы, две фигуры Hunyuan и экземпляры вдали, глубина резкости
 touched: production/pilots/new-york-1899-commute/work/blender/ny_dress.py, stair_photo.py; renders/stair-photo/hero_platform_1080.png, hero_before_after.jpg (не в git)
+
+## [2026-12-08 11:02] ingest | Ресёрч биомеханики ходьбы и разбор RGB MoCap (ролик YorusDevs + репозиторий toyxyz); новая страница ремесла о походке людей
+touched: raw/research/2026-12-08-human-gait-biomechanics.md, raw/research/2026-12-08-rgb-mocap-video-study.md, wiki/craft/human-gait.md, index.md
+
+## [2026-12-08 11:02] video | Пилот NY 1899: походка людей переписана от опоры (следы, перекат стопы, таз, обратная кинематика, юбка «конвертом»); скольжение стопы 0.2 мм, углы колена и бедра в нормах; сцена платформы переведена на новую походку
+touched: production/pilots/new-york-1899-commute/work/blender/ny_people.py, stair_photo.py, work/tools/people_test.py, .gitignore; renders/people-test/v2, renders/platform-walk/ (не в git)
+
+## [2026-12-08 12:12] ingest | Разбор четырёх роликов о городе и времени (Париж, glamourdaze NY 1899, InfoGeek, Cornerstone Timelapse) → предложение нового сценария пилота NY 1899 в смешанном стиле; проба 720p с увеличением
+touched: raw/research/2026-12-08-city-timelapse-and-restored-footage-study.md, production/pilots/new-york-1899-commute/script-v2.md, work/tools/gpu_on.py; renders/platform-walk/res-test/ (не в git)
+
+## [2026-12-08 12:32] video | пилот NY 1899 — замысел утверждён (рост города, 8:00+, без диктора), план на 8:30, четыре плёнки LoC
+touched: production/pilots/new-york-1899-commute/script-v2.md, production/pilots/new-york-1899-commute/sources.md (F4–F7), assets/film (4 файла, вне git)
+
+## [2026-12-08 13:25] ingest | пилот NY 1899 — материалы для роста города: 8 карт по эпохам, 10 фото мест, данные зданий Манхэттена, сверка дат и населения
+touched: raw/research/2026-12-08-ny-timeline-factcheck.md, production/pilots/new-york-1899-commute/sources.md (E1–E8, P4–P13, G1–G2), assets/maps, assets/stills, assets/data (вне git), .gitignore
+
+## [2026-12-08 13:35] video | пилот NY 1899 — 5 секунд платформы досчитаны (Cycles 1080p); EEVEE починен: 8 с/кадр против 40, близко к Cycles
+touched: production/pilots/new-york-1899-commute/work/blender/stair_photo.py (тени EEVEE, запечённый объём света), renders/platform-walk/platform_walk_5s_1080.mp4, renders/platform-walk/res-test (вне git)
+
+## [2026-12-08 13:40] video | пилот NY 1899 — Рауан утвердил вид ролика: EEVEE 1080p + обработка, без нейросетевого увеличения
+touched: production/pilots/new-york-1899-commute/script-v2.md, work/blender/stair_photo.py (умолчания EEVEE)
+
+## [2026-12-08 13:50] video | пилот NY 1899 — первый черновик макета города: рост по годам 1660→2026 из открытых данных, 2–7 с/кадр в EEVEE
+touched: production/pilots/new-york-1899-commute/work/city/prep_buildings.py, work/city/city_macro.py, renders/city/v2/sheet.jpg (вне git)
+
+## [2026-12-08 14:22] video | пилот NY 1899 — макет города: берег по эпохам, рядовая застройка кварталов до нынешних домов (157 тыс. домов по правилу), эстакады по осям улиц, мосты, The World, башни-близнецы, дымка; пролёт с ростом 1609→2026 и счётчиком
+touched: production/pilots/new-york-1899-commute/work/city/{common,prep_land,prep_marks,prep_fabric,city_macro,counter,sheet}.py, work/city/shots.json, work/tools/post.sh, sources.md (G3, G4, таблица «настоящее/условное»), assets/data/{land.json,marks.json,fabric.npz,el-streets.geojson} (вне git)
+
+## [2026-12-08 14:55] video | пилот NY 1899 — фактуры макета города (окна, копоть, крыши, рябь на воде, поля перед городом, рельеф леса), поправки года двух башен; подъём по лестнице в EEVEE (второй объём света у мостовой, плавная экспозиция), люди на лестнице приведены к состоянию кадра платформы
+touched: production/pilots/new-york-1899-commute/work/city/{city_macro,common,prep_fabric,counter}.py, work/blender/{stair_photo,ny_people}.py, renders/city/city_growth_draft.mp4, renders/city/compare/ (вне git)
+
+## [2026-12-08 15:34] video | пилот NY 1899 — 10 секунд «лестница → платформа» в EEVEE (стык проверен покадрово), проба скорости: 32 прохода вместо 64 — 4,7 с/кадр против 7,8 без видимой разницы, принято по умолчанию
+touched: production/pilots/new-york-1899-commute/work/blender/stair_photo.py, renders/platform-walk/stair_to_platform_10s_eevee.mp4, renders/platform-walk/res-test/compare_taa64_vs_taa32.jpg (вне git)
+
+## [2026-12-08 16:45] video | пилот NY 1899 — детальный квартал Park Row / City Hall Park для пролётов на высоте крыш: кварталы по настоящей сети улиц, 3000 подробных домов, вехи (City Hall, суд, почтамт, The World, Tribune, высотки 1890-х, часовня St. Paul), Бруклинский мост с подходом и станцией, эстакада с поездами, парк, фонари, рельсы, повозки, вагоны, прохожие (движутся по времени сцены), условный Бруклин
+touched: production/pilots/new-york-1899-commute/work/city/{dkit,dhouse,prep_district,district,sites,landmarks,bridge,life}.py (новые), work/city/{prep_fabric,common,city_macro}.py, sources.md (G5, G6, таблица квартала), assets/data/{parks-manhattan,streets-district}.geojson и district.{npz,json} (вне git), renders/district/ (вне git)
+
+## [2026-12-08 17:30] video | пилот NY 1899 — главные здания квартала доведены до подробных моделей (решение Рауана: вехи максимально, остальное оставить): City Hall, суд Твида, почтамт, The World, Tribune со статуями, Park Row Building, часовня St. Paul с кладбищем на весь квартал, Бруклинский мост со станцией и эстакадой; сверка с Википедией, второй пролёт fly2 вокруг парка
+touched: production/pilots/new-york-1899-commute/work/city/{lm_city_hall,lm_tweed,lm_chtw_kit,lm_post_office,lm_world,lm_tribune,lm_chapel,lm_park_row}.py (новые), work/city/{bridge,landmarks,district,sites,prep_district,dkit}.py, sources.md (таблица квартала: строки по вехам), renders/district/{acc1,acc2,acc3,fly1b,fly2b}/ (вне git)
+
+## [2026-12-08 17:54] video | пилот NY 1899 — требование Рауана: готовый ролик не короче 8:10; записано в script-v2.md (план 8:30, запас 20 с)
+touched: production/pilots/new-york-1899-commute/script-v2.md
