@@ -14,6 +14,7 @@ from ny_kit import MB, tex_mat, flat_mat, beam_obj, xform, weather
 ENV = os.environ.get
 ROOT = K.ROOT
 UP = Vector((0, 0, 1))
+SHOT = ENV('NY_SHOT', 'stair')            # stair — подъём по лестнице; platform — выход на платформу, люди идут
 
 # ---------- размеры ----------
 RISE, RUN, NSTEP = 0.18, 0.28, 30
@@ -459,7 +460,7 @@ valance((LX0, LY0, LZ0 + 0.02), (LX1, LY0, LZ1 + 0.02))
 val.done('canopy_valance', STATION, C_EL)
 # газовый фонарь под навесом у верха марша
 lm, lg = MB(), MB()
-LP = Vector((0.2, YT + 0.9, LZ0 + 0.02))
+LP = Vector((-0.72, YT + 0.55, LZ0 + 0.02))
 lm.cyl(0.012, LP + UP * 0.25, LP - UP * 0.25, seg=8)
 lm.box((0.24, 0.24, 0.03), LP - UP * 0.25)
 lm.box((0.20, 0.20, 0.02), LP - UP * 0.58)
@@ -675,7 +676,7 @@ for attr, v in (('use_sun_shadow', SUN_E <= 0), ('sun_threshold', 10.0 if SUN_E 
     except Exception as e:
         print('[stair] world attr skip', attr, e)
 
-HAZE = float(ENV('NY_HAZE', '0.005'))
+HAZE = float(ENV('NY_HAZE', '0.002' if ENV('NY_ENGINE', 'CYCLES') == 'EEVEE' else '0.005'))  # в EEVEE дымка светится сильнее
 if HAZE > 0:
     # дымка — в ограниченном объёме над улицей (объём на весь мир гасит небо и солнце)
     hm = bpy.data.materials.new('haze')
@@ -751,7 +752,7 @@ scene.collection.objects.link(co)
 scene.camera = co
 if float(ENV('NY_FSTOP', '2.8')) > 0:
     cam.dof.use_dof = True
-    cam.dof.focus_distance = float(ENV('NY_FOCUS', '6.5'))
+    cam.dof.focus_distance = float(ENV('NY_FOCUS', '4.5' if SHOT == 'platform' else '6.5'))
     cam.dof.aperture_fstop = float(ENV('NY_FSTOP', '2.8'))
 co.rotation_mode = 'QUATERNION'
 F0, F1 = 1, 120
@@ -765,7 +766,23 @@ def stair_z(y):
     return RISE / RUN * 0.5 * (y + math.sqrt(y * y + 0.35 ** 2))
 
 
+def cam_platform(f):
+    u = (f - 1) / 119
+    a = 12 / 119
+    v = 1 / (1 - a / 2)
+    s_ = v * u * u / (2 * a) if u < a else v * (u - a / 2)
+    y = 6.9 + 4.7 * s_
+    x = -0.10 + 1.35 * K.smooth((y - 8.5) / 3.1)
+    ph = y / 0.56 * 2 * math.pi
+    sp = min(1.0, s_ * 8)
+    pos = Vector((x + 0.014 * math.sin(ph / 2) * sp, y, EYE + min(stair_z(y), ZP) + 0.016 * math.sin(ph) * sp))
+    w = K.smooth((f - 1) / 100)
+    return pos, Vector((3.4, 16.0, ZP + 1.55)).lerp(Vector((3.95, 15.3, ZP + 1.45)), w)
+
+
 def cam_at(f):
+    if SHOT == 'platform':
+        return cam_platform(f)
     u = K.smoother((f - 14) / (112 - 14))
     y = Y_A + (Y_B - Y_A) * u
     du = K.smoother((f - 13) / (112 - 14))
@@ -816,14 +833,36 @@ for mb_, mt_ in zip(lmb, LEAF):
     mb_.done('leaves_' + mt_.name, mt_, C_GR)
 
 HUN = os.path.join(ROOT, 'assets', 'tex', 'models', 'hunyuan')
-P_MAN = D.person(globals(), os.path.join(HUN, 'gentleman.glb'), 'gentleman', float(ENV('NY_MAN_X', '2.75')), float(ENV('NY_MAN_Y', '12.6')),
-         ZP, float(ENV('NY_MAN_YAW', '55')), 1.74, C_GR)
-P_WOM = D.person(globals(), os.path.join(HUN, 'woman.glb'), 'woman', float(ENV('NY_WOM_X', '0.45')), float(ENV('NY_WOM_Y', '11.0')),
-         ZP, float(ENV('NY_WOM_YAW', '118')), 1.63, C_GR)
-# люди вдали — те же модели экземплярами
-for n_, src_, x_, y_, yaw_, sc_ in (('man_far1', P_MAN, 2.15, 21.6, 190, 0.97), ('man_far2', P_MAN, 3.05, 25.8, -70, 1.02),
-                                    ('wom_far1', P_WOM, 2.6, 24.4, 60, 1.0), ('man_far3', P_MAN, 1.9, 31.0, 20, 1.0)):
-    D.clone(src_, n_, x_, y_, ZP, yaw_, C_GR, sc_)
+if SHOT == 'platform':
+    import ny_people as PP
+    wom = PP.load(os.path.join(HUN, 'woman.glb'), 'woman', 1.63, C_GR, side_blend=0.11, arm_x=0.125,
+                  skirt_comp=0.6, cloth_mode='envelope')
+    man = PP.load(os.path.join(HUN, 'gentleman.glb'), 'gentleman', 1.74, C_GR, side_blend=0.08)
+    PP.walk(wom, 1, 120, (0.55, 10.3), (3.45, 14.05), ZP, step=0.55, stop=True)
+    PP.idle(man, 1, 120, 2.9, 17.2, ZP, PP.face_yaw(1, 0.15), seed=1.3, head=lambda f: -0.55 * K.smooth((f - 35) / 40))
+    far1 = PP.instance(man, 'man_far1', C_GR)
+    PP.walk(far1, 1, 120, (2.3, 34.0), (2.2, 28.3), ZP, step=0.62, phase0=0.4)
+    far2 = PP.instance(man, 'man_far2', C_GR)
+    PP.idle(far2, 1, 120, 3.1, 24.5, ZP, PP.face_yaw(1, -0.2), seed=4.0)
+    far3 = PP.instance(wom, 'wom_far1', C_GR)
+    PP.idle(far3, 1, 120, 1.75, 22.4, ZP, PP.face_yaw(1, 0.4), seed=2.2)
+else:
+    # Подъём — это 5 секунд ПЕРЕД выходом на платформу: те же люди на тех же местах, часы сдвинуты на -120 кадров,
+    # чтобы на склейке с кадром platform никто не прыгал. Женщина стоит там, откуда в следующем кадре пойдёт.
+    import ny_people as PP
+    wom = PP.load(os.path.join(HUN, 'woman.glb'), 'woman', 1.63, C_GR, side_blend=0.11, arm_x=0.125,
+                  skirt_comp=0.6, cloth_mode='envelope')
+    man = PP.load(os.path.join(HUN, 'gentleman.glb'), 'gentleman', 1.74, C_GR, side_blend=0.08)
+    # тот же вызов, что в кадре platform, но со сдвигом на 120 кадров: до 121-го кадра ключей нет, и женщина стоит
+    # ровно в той позе, с которой начинается её шаг в следующем кадре (иначе на склейке дёргается юбка)
+    PP.walk(wom, 121, 240, (0.55, 10.3), (3.45, 14.05), ZP, step=0.55, stop=True)
+    PP.idle(man, 1, 120, 2.9, 17.2, ZP, PP.face_yaw(1, 0.15), seed=1.3, head=lambda f: -0.55 * K.smooth((f - 35) / 40), t_off=-120)
+    far1 = PP.instance(man, 'man_far1', C_GR)
+    PP.walk(far1, 1, 120, (2.4, 39.7), (2.3, 34.0), ZP, step=0.62, phase0=0.4)
+    far2 = PP.instance(man, 'man_far2', C_GR)
+    PP.idle(far2, 1, 120, 3.1, 24.5, ZP, PP.face_yaw(1, -0.2), seed=4.0, t_off=-120)
+    far3 = PP.instance(wom, 'wom_far1', C_GR)
+    PP.idle(far3, 1, 120, 1.75, 22.4, ZP, PP.face_yaw(1, 0.4), seed=2.2, t_off=-120)
 
 # ==================== РЕНДЕР (Cycles) ====================
 scene.render.engine = 'CYCLES'
@@ -857,7 +896,7 @@ try:
     vs.look = ENV('NY_LOOK', 'AgX - Medium High Contrast')
 except Exception as e:
     print('[stair] look', e)
-vs.exposure = float(ENV('NY_EXPOSURE', '1.3'))
+vs.exposure = float(ENV('NY_EXPOSURE', '2.1' if ENV('NY_ENGINE', 'CYCLES') == 'EEVEE' else '1.3'))
 scene.render.resolution_x, scene.render.resolution_y = 1280, 720
 scene.render.resolution_percentage = int(ENV('NY_PCT', '100'))
 scene.render.image_settings.file_format = 'PNG'
@@ -870,10 +909,10 @@ if ENV('NY_ENGINE', 'CYCLES') == 'EEVEE':
         except TypeError:
             pass
     E = scene.eevee
-    for attr, v in (('use_raytracing', True), ('taa_render_samples', int(ENV('NY_TAA', '64'))), ('use_shadows', True),
+    for attr, v in (('use_raytracing', True), ('taa_render_samples', int(ENV('NY_TAA', '32'))), ('use_shadows', True),
                     ('shadow_ray_count', 2), ('shadow_step_count', 8), ('ray_tracing_method', 'SCREEN'),
                     ('use_fast_gi', True), ('fast_gi_method', 'GLOBAL_ILLUMINATION'),
-                    ('volumetric_tile_size', '4'), ('volumetric_samples', 96), ('volumetric_end', 160.0),
+                    ('volumetric_tile_size', ENV('NY_VTILE', '4')), ('volumetric_samples', int(ENV('NY_VSAMPLES', '96'))), ('volumetric_end', 160.0),
                     ('use_volumetric_shadows', True), ('volumetric_shadow_samples', 16), ('volumetric_ray_depth', 8)):
         try:
             setattr(E, attr, v)
@@ -884,10 +923,51 @@ if ENV('NY_ENGINE', 'CYCLES') == 'EEVEE':
         ro.resolution_scale, ro.trace_max_roughness, ro.use_denoise = '1', 0.5, True
     except Exception as e:
         print('[stair] rt options', e)
+    # тени EEVEE: при шаге 1 мм на тексель буфер переполняется («Shadow buffer full») и часть теней пропадает
+    try:
+        E.shadow_pool_size = ENV('NY_SHADOW_POOL', '2048')
+    except Exception as e:
+        print('[stair] shadow pool', e)
+    for _l in bpy.data.lights:
+        try:
+            _l.shadow_maximum_resolution = float(ENV('NY_SHADOW_RES_SUN', '0.02')) if _l.type == 'SUN' \
+                else float(ENV('NY_SHADOW_RES', '0.008'))
+            _l.use_shadow_jitter = True
+        except Exception as e:
+            print('[stair] light shadow', _l.name, e)
 _rx, _ry = ENV('NY_RES', '1280x720').split('x')
 scene.render.resolution_x, scene.render.resolution_y = int(_rx), int(_ry)
 
-blend = os.path.join(ROOT, 'work', 'blender', 'stair-photo.blend')
+# EEVEE: свет неба сам по себе не затеняется навесом — запекаем объём освещённости над платформой
+if scene.render.engine.startswith('BLENDER_EEVEE') and ENV('NY_PROBE', '1') == '1':
+    try:
+        _lp = bpy.data.lightprobes.new('gi_vol', 'VOLUME')
+        _lp.resolution_x, _lp.resolution_y, _lp.resolution_z = 8, 30, 6
+        _po = bpy.data.objects.new('gi_vol', _lp)
+        _po.location, _po.scale = (3.0, 20.0, ZP + 2.2), (6.5, 27.0, 3.4)
+        scene.collection.objects.link(_po)
+        bpy.context.view_layer.update()
+        with bpy.context.temp_override(active_object=_po, object=_po, selected_objects=[_po]):
+            print('[stair] probe bake', bpy.ops.object.lightprobe_cache_bake(subset='ACTIVE'))
+        if SHOT == 'stair':
+            # подъём начинается на улице: второй объём от мостовой до навеса, иначе у земли кадр плоский и белёсый
+            _lp2 = bpy.data.lightprobes.new('gi_vol_street', 'VOLUME')
+            _lp2.resolution_x, _lp2.resolution_y, _lp2.resolution_z = 10, 12, 6
+            _po2 = bpy.data.objects.new('gi_vol_street', _lp2)
+            _po2.location, _po2.scale = (1.0, 2.0, 3.2), (7.5, 9.0, 3.6)
+            scene.collection.objects.link(_po2)
+            bpy.context.view_layer.update()
+            with bpy.context.temp_override(active_object=_po2, object=_po2, selected_objects=[_po2]):
+                print('[stair] street probe bake', bpy.ops.object.lightprobe_cache_bake(subset='ACTIVE'))
+            # глаз привыкает: на улице экспозиция ниже, под навесом — как на платформе
+            _e0, _e1 = float(ENV('NY_EXPOSURE0', '1.4')), vs.exposure
+            for _f, _e in ((1, _e0), (58, _e0), (104, _e1), (120, _e1)):
+                vs.exposure = _e
+                vs.keyframe_insert('exposure', frame=_f)
+    except Exception as e:
+        print('[stair] probe', e)
+
+blend = os.path.join(ROOT, 'work', 'blender', ENV('NY_BLEND', 'stair-photo') + '.blend')
 bpy.ops.wm.save_as_mainfile(filepath=blend)
 print('[stair] saved', blend, '| objects', len(bpy.data.objects),
       '| tris ~', sum(len(o.data.polygons) for o in bpy.data.objects if o.type == 'MESH') * 2)
