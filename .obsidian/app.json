@@ -1,1 +1,8 @@
-{}
+{
+  "userIgnoreFilters": [
+    "engine/",
+    "dist/",
+    "tools/",
+    "/(^|\\/)(node_modules|out|tmp|renders|media|_dl|frames|review\\d*|draft_cache\\w*|fish_\\w+)\\//"
+  ]
+}

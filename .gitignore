@@ -57,3 +57,26 @@ production/**/assets/tex/
 
 # сцены, которые собираются скриптом заново
 production/pilots/new-york-1899-commute/work/blender/stair-photo.blend
+production/pilots/new-york-1899-commute/work/blender/platform-walk.blend
+production/pilots/new-york-1899-commute/work/blender/*.blend1
+
+# пилот NY 1899: открытые данные города (пересоздаются запросом, см. sources.md)
+production/pilots/new-york-1899-commute/assets/data/
+production/pilots/new-york-1899-commute/work/blender/platform-eevee.blend
+production/pilots/new-york-1899-commute/work/blender/stair-eevee.blend
+
+# разовые результаты и посторонние файлы в корне — не в git (репозиторий публичный)
+output/
+/*.info.json
+/*.docx
+*.tmp
+
+# тяжёлые промежуточные массивы звука (пересчитываются скриптом)
+*.npy
+
+# кадры ревью лонгов (нарезаются из рендера заново)
+production/L*/film/review/**/*.jpg
+production/L*/film/review/**/*.png
+
+# логи рендера EW
+production/EW/**/logs_*.txt

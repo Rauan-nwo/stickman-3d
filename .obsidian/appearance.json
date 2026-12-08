@@ -1,3 +1,7 @@
 {
-  "showRibbon": false
+  "showRibbon": true,
+  "nativeMenus": false,
+  "interfaceFontFamily": "Comic Sans MS",
+  "accentColor": "",
+  "cssTheme": "AnuPpuccin"
 }
