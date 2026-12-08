@@ -209,23 +209,91 @@ def build(ctx):
     animated = ("lever", "dial", "button", "tray", "cord", "led")
     shell = [o for o in S.get("shell_objects", []) if o.type == "MESH"]
     swap = [o for o in shell if not any(a in o.name for a in animated)]
-    glass = []
+    glass, mixed, facs = [], {}, []
+
+    def fade_mat(m0):
+        # original look mixed with the x-ray shader by one keyed factor (0 = solid look, 1 = x-ray)
+        if m0 is None:
+            return M_glass
+        if m0.name in mixed:
+            return mixed[m0.name]
+        m = m0.copy()
+        m.name = "94_xfade_" + m0.name
+        nt = m.node_tree
+        if nt.animation_data:
+            nt.animation_data_clear()
+        out = next((n for n in nt.nodes if n.type == "OUTPUT_MATERIAL" and n.is_active_output), None) or \
+            next((n for n in nt.nodes if n.type == "OUTPUT_MATERIAL"), None)
+        if out is None or not out.inputs["Surface"].links:
+            mixed[m0.name] = M_glass
+            return M_glass
+        src = out.inputs["Surface"].links[0].from_socket
+        tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+        em = nt.nodes.new("ShaderNodeEmission")
+        em.inputs["Color"].default_value = (0.55, 0.85, 1.0, 1)
+        em.inputs["Strength"].default_value = 5.0
+        lw = nt.nodes.new("ShaderNodeLayerWeight")
+        lw.inputs["Blend"].default_value = 0.35
+        mr = nt.nodes.new("ShaderNodeMapRange")
+        mr.inputs["From Min"].default_value = 0.4
+        mr.inputs["From Max"].default_value = 0.95
+        mx = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(lw.outputs["Facing"], mr.inputs["Value"])
+        nt.links.new(mr.outputs["Result"], mx.inputs["Fac"])
+        nt.links.new(tr.outputs[0], mx.inputs[1])
+        nt.links.new(em.outputs[0], mx.inputs[2])
+        fx = nt.nodes.new("ShaderNodeMixShader")
+        fx.inputs["Fac"].default_value = 0.0
+        nt.links.new(src, fx.inputs[1])
+        nt.links.new(mx.outputs[0], fx.inputs[2])
+        nt.links.new(fx.outputs[0], out.inputs["Surface"])
+        try:
+            m.surface_render_method = "BLENDED"
+        except Exception:
+            pass
+        mixed[m0.name] = m
+        facs.append(fx.inputs["Fac"])
+        return m
+
     for o in swap:
         g = o.copy()
         g.animation_data_clear()
         g.name = "94_xray_" + o.name
         c.objects.link(g)
         for sl in g.material_slots:
+            m0 = sl.material
             sl.link = "OBJECT"
-            sl.material = M_glass
+            sl.material = fade_mat(m0)
         g["keep_material"] = True
         glass.append(g)
 
-    def xray(f, on):
+    def kfac(f, v):
+        for fs in facs:
+            fs.default_value = v
+            fs.keyframe_insert("default_value", frame=f)
+
+    def xray(f, on, fade=True):
+        """on: swap to the (identical-looking) fade copies at f, fade to x-ray over 6 frames.
+        off: fade back over the 6 frames before f, swap to the solid shell at f."""
         for o in swap:
             hide(o, f, on)
         for g in glass:
             hide(g, f, not on)
+        if not fade:
+            kfac(f, 0.0)
+        elif on:
+            kfac(f, 0.0)
+            kfac(f + 6, 1.0)
+        else:
+            kfac(f - 6, 1.0)
+            kfac(f, 0.0)
+
+    def declutter(f0, f1, obs):
+        for o in obs:
+            hide(o, f0 - 1, o.hide_render if False else False)
+            hide(o, f0, True)
+            hide(o, f1, True)
+            hide(o, f1 + 1, False)
 
     # ---------- camera ----------
     cam = scene.camera
@@ -256,7 +324,7 @@ def build(ctx):
         kh(f, 0.0)
         km(f, 0.0)
         tk(f, 0.6)
-        xray(f, False)
+        xray(f, False, fade=False)
         for n in ("30_bimetal_strip", "30_bimetal_clamp"):
             ob = bpy.data.objects.get(n)
             if ob:
@@ -343,8 +411,13 @@ def build(ctx):
     # 5. electromagnet + plate
     km(f_magnet, 0.0)
     km(f_magnet + 12, 1.0)
-    shot(f_magnet + 10, (0.122, 0.02, 0.04), (0.12, -1.0, 0.45), 0.32, 50)
-    shot(f_plate + 40, (0.122, 0.02, 0.042), (0.16, -1.0, 0.42), 0.29, 50)
+    shot(f_magnet + 10, (0.122, 0.02, 0.035), (0.35, -1.0, 0.45), 0.26, 50)
+    shot(f_plate + 40, (0.122, 0.02, 0.037), (0.4, -1.0, 0.42), 0.24, 50)
+    clutter = glass + [o for o in bpy.data.objects if o.name.startswith(
+        ("30_racks", "30_slider", "30_sleeve", "30_contact_pusher", "30_guide_rod", "30_return_spring", "30_guard",
+         "30_mica", "30_nichrome", "30_contact_block", "30_term", "30_pcb_post", "30_frame", "30_chassis", "30_leaf", "60_slice", "10_lever_knob", "30_latch", "30_wire", "30_fuse", "30_thermal"))
+        and o.type == "MESH"]
+    declutter(f_magnet + 6, f_cut + 4, clutter)
     plate = bpy.data.objects.get("30_steel_plate")
     if plate:
         z0 = plate.location.z
@@ -356,21 +429,21 @@ def build(ctx):
         key(plate, "location", f_spring + 2, z0, 2)
     # orange arrow down at the plate
     ar = kit.join([kit.cyl("a1", 0.0018, 0.014, c, M_or, seg=20), _cone(kit, c, M_or, 0.0045, 0.009, 0.014)], "94_arrow_plate")
-    ar.location = (0.122, 0.020, 0.075)
+    ar.location = (0.122, 0.020, 0.068)
     ar.rotation_euler = (math.pi, 0, 0)
     made_root.append(ar)
     show_window(ar, f_plate - 6, f_plate + 30, F0, dur=6)
 
     # 6. timer chip + counting digits
-    shot(f_timer - 4, (0.128, 0.028, 0.08), (-0.5, -1.0, 0.4), 0.30, 50)
-    shot(f_cut - 6, (0.128, 0.028, 0.085), (-0.42, -1.0, 0.42), 0.27, 50)
+    shot(f_timer - 4, (0.128, 0.028, 0.08), (-1.0, -0.55, 0.35), 0.22, 50)
+    shot(f_cut - 6, (0.128, 0.028, 0.083), (-1.0, -0.45, 0.35), 0.20, 50)
     for i in range(4):
-        d = text(f"94_count_{i}", str(i + 1), 0.016, c, M_digit)
-        d.location = (0.126, 0.0285, 0.095)
+        d = text(f"94_count_{i}", str(i + 1), 0.014, c, M_digit)
+        d.location = (0.122, 0.0285, 0.088)
         made_root.append(d)
         fi = f_count + i * 15
-        key(d, "location", fi, 0.092, 2)
-        key(d, "location", fi + 18, 0.112, 2)
+        key(d, "location", fi, 0.086, 2)
+        key(d, "location", fi + 18, 0.100, 2)
         show_window(d, fi, fi + 18, F0, dur=4)
         _face_cam(d, cam)
     # toast browns while the heat is on
@@ -426,13 +499,15 @@ def build(ctx):
     key(plug, "location", f_unplug + 10, base - dv * 0.03)
     key(plug, "location", f_refuse + 30, base - dv * 0.03)
     key(plug, "location", f_refuse + 40, base)
-    shot(f_upcomes + 30, (-0.26, 0.2, 0.05), (-1.0, -0.25, 0.55), 0.95, 40)
-    shot(f_unplug - 4, (-0.32, 0.26, 0.04), (-1.0, -0.2, 0.55), 0.88, 40)
-    shot(f_refuse + 30, (-0.24, 0.2, 0.05), (-1.0, -0.15, 0.55), 0.85, 40)
+    shot(f_upcomes + 30, (-0.2, 0.17, 0.06), (0.6, -1.0, 0.7), 1.3, 40)
+    shot(f_unplug - 4, (-0.21, 0.17, 0.06), (0.55, -1.0, 0.7), 1.24, 40)
+    shot(f_refuse + 30, (-0.2, 0.16, 0.06), (0.5, -1.0, 0.7), 1.2, 40)
+    declutter(f_upcomes + 26, f_dial - 12, [o for o in bpy.data.objects if o.name.startswith(("80_loaf", "80_board", "80_knife"))])
     for fd in (f_unplug + 16, f_nopower + 6):
         kc(fd, 0.0)
-        kc(fd + 5, 1.0)
-        kc(fd + 9, 0.0)
+        kc(fd + 6, 1.0)
+        kc(fd + 8, 1.0)
+        kc(fd + 11, 0.0)
     # refuses: a little hop of the whole toaster
     for f, dz in ((F0, 0), (f_refuse, 0), (f_refuse + 4, 0.012), (f_refuse + 8, 0), (f_refuse + 11, 0.005), (f_refuse + 14, 0), (FEND, 0)):
         key(root, "location", f, R.z + dz, 2)

@@ -84,9 +84,9 @@ def build(ctx):
     m_term, _ = mat("92_terminal_base", "#2a2d33", 0.0, 0.3, coat=0.6)
     m_brass, _ = mat("92_brass", "#d4a94e", 1.0, 0.2)
     m_wire1, b_wire1 = mat("92_wire_old", "#9a9a96", 0.9, 0.35, emit="#ff5a00")
-    m_wire2, b_wire2 = mat("92_nichrome", "#a7a9ab", 0.9, 0.3, emit="#ff6a00")
-    m_rib, b_rib = mat("92_ribbon", "#b0b2b4", 0.9, 0.28, emit="#ff6a00")
-    m_rib2, b_rib2 = mat("92_ribbon2", "#b0b2b4", 0.9, 0.28, emit="#ff6a00")
+    m_wire2, b_wire2 = mat("92_nichrome", "#a7a9ab", 0.9, 0.3, emit="#ff5a00")
+    m_rib, b_rib = mat("92_ribbon", "#b0b2b4", 0.9, 0.28, emit="#ff5a00")
+    m_rib2, b_rib2 = mat("92_ribbon2", "#b0b2b4", 0.9, 0.28, emit="#ff5a00")
     m_mica, b_mica = mat("92_mica", "#e8d6b0", 0.0, 0.12, coat=0.7, trans=0.92, emit="#ff7a2a")
     m_flake, _ = mat("92_flake", "#2b2420", 0.2, 0.8)
     m_spark, _ = mat("92_spark", "#ffd27a", emit="#ffcf6a", es=40.0)
@@ -158,7 +158,10 @@ def build(ctx):
 
     def plaque(name, text, loc, width, f_in, f_out):
         g = grp(name, loc)
-        slab = kit.box(name + "_slab", (width, 0.016, 0.062), c, m_navy, loc=(0, 0, 0.031))
+        LIFT = 0.06
+        slab = kit.box(name + "_slab", (width, 0.016, 0.062), c, m_navy, loc=(0, 0, 0.031 + LIFT))
+        for lx in (-width * 0.35, width * 0.35):
+            adopt(kit.box(name + "_leg", (0.012, 0.012, LIFT + 0.002), c, m_navy, loc=(lx, 0, LIFT / 2)), g)
         kit.bevel(slab, 0.006, 4)
         adopt(slab, g)
         cu = bpy.data.curves.new(name + "_txt", "FONT")
@@ -171,10 +174,10 @@ def build(ctx):
         t = bpy.data.objects.new(name + "_txt", cu)
         t.data.materials.append(m_white)
         c.objects.link(t)
-        t.location = (0, -0.0085, 0.036)
+        t.location = (0, -0.0085, 0.036 + LIFT)
         t.rotation_euler = (math.radians(90), 0, 0)
         adopt(t, g)
-        ul = kit.box(name + "_ul", (width * 0.55, 0.002, 0.0022), c, m_or, loc=(0, -0.0085, 0.018))
+        ul = kit.box(name + "_ul", (width * 0.55, 0.002, 0.0022), c, m_or, loc=(0, -0.0085, 0.018 + LIFT))
         adopt(ul, g)
         g.rotation_euler = (math.radians(-6), 0, 0)
         show(g, f_in, f_out, grow=10)
@@ -222,10 +225,10 @@ def build(ctx):
         if f > A["snap"]:
             hv = max(0.0, 0.25 - (f - A["snap"]) / 30)
         dark = smooth((f - A["oxy"]) / max(1, A["snap"] - A["oxy"]))
-        base = [lerp(a, b, hv) for a, b in zip(srgb("#9a9a96"), srgb("#c2410c"))]
+        base = [lerp(a, b, hv) for a, b in zip(srgb("#9a9a96"), srgb("#ff5a00"))]
         base = [lerp(a, b, dark) for a, b in zip(base, srgb("#3a2a22"))]
         b_wire1.inputs["Base Color"].default_value = base
-        b_wire1.inputs["Emission Strength"].default_value = 6.0 * hv ** 1.6
+        b_wire1.inputs["Emission Strength"].default_value = 3.0 * hv ** 1.6
         b_wire1.inputs["Roughness"].default_value = lerp(0.35, 0.85, dark)
         for piv, sgn in halves:
             a = math.radians(38) * smooth((f - A["snap"]) / 6) if f >= A["snap"] else 0.0
@@ -290,8 +293,8 @@ def build(ctx):
         sp_l.keyframe_insert("energy", frame=f)
 
     # ---------------- 2. plaques ----------------
-    plaque("92_plaque_1905", "1905 · ALBERT MARSH", D + Vector((0, 0.11, 0)), 0.26, A["y1905"], A["nicr"] - 2)
-    plaque("92_plaque_nicr", "Ni + Cr = NICHROME", D + Vector((0, 0.11, 0)), 0.26, A["nicr"], A["why"] - 6)
+    plaque("92_plaque_1905", "1905 · ALBERT MARSH", D + Vector((0, 0.13, 0)), 0.36, A["y1905"], A["nicr"] - 2)
+    plaque("92_plaque_nicr", "Ni + Cr = NICHROME", D + Vector((0, 0.13, 0)), 0.36, A["nicr"], A["why"] - 6)
 
     # ---------------- 3. nichrome wire (glow cycles, sag, ribbon) ----------------
     g_w2 = grp("92_wire2", D + Vector((0, 0, ZW)))
@@ -309,8 +312,8 @@ def build(ctx):
                (A["cool"] + 54, 1), (A["cool"] + 66, 1), (A["cool"] + 78, 0), (A["cool"] + 88, 0), (A["floppy"] - 6, 0),
                (A["floppy"] + 8, 1), (A["live"] + 30, 1), (A["flat"] + 10, 0.2), (f_end, 0)]
     for f, hv in hv_keys:
-        b_wire2.inputs["Emission Strength"].default_value = 6.0 * hv
-        b_wire2.inputs["Base Color"].default_value = [lerp(a, b, hv) for a, b in zip(srgb("#a7a9ab"), srgb("#c2410c"))]
+        b_wire2.inputs["Emission Strength"].default_value = 3.0 * hv
+        b_wire2.inputs["Base Color"].default_value = [lerp(a, b, hv) for a, b in zip(srgb("#a7a9ab"), srgb("#ff5a00"))]
         b_wire2.inputs["Emission Strength"].keyframe_insert("default_value", frame=f)
         b_wire2.inputs["Base Color"].keyframe_insert("default_value", frame=f)
     for f, v in ((f0, 0), (A["sags"] - 4, 0), (A["sags"] + 14, 1), (A["live"] + 30, 1), (A["flat"] - 2, 0), (f_end, 0)):
@@ -406,8 +409,8 @@ def build(ctx):
                      (b_rib2, ((f0, 0), (A["panel"] + 18, 0), (A["panel"] + 30, 1), (A["peek"] - 10, 1), (A["peek"], 0.3),
                                (A["fall"], 0.3), (A["fall"] + 10, 1), (f_end - 14, 1), (f_end - 4, 0), (f_end, 0)))):
         for f, hv in keys:
-            bb.inputs["Emission Strength"].default_value = 5.0 * hv
-            bb.inputs["Base Color"].default_value = [lerp(a, b, hv) for a, b in zip(srgb("#b0b2b4"), srgb("#c2410c"))]
+            bb.inputs["Emission Strength"].default_value = 3.0 * hv
+            bb.inputs["Base Color"].default_value = [lerp(a, b, hv) for a, b in zip(srgb("#b0b2b4"), srgb("#ff5a00"))]
             bb.inputs["Emission Strength"].keyframe_insert("default_value", frame=f)
             bb.inputs["Base Color"].keyframe_insert("default_value", frame=f)
     for f, hv in ((f0, 0), (A["panel"] + 12, 0), (A["panel"] + 30, 1), (f_end - 14, 1), (f_end - 4, 0), (f_end, 0)):
@@ -439,10 +442,11 @@ def build(ctx):
         g_sl.keyframe_insert("rotation_euler", frame=f)
 
     # heat arrows: from each panel into the slice
-    for k, (yy, rz) in enumerate(((0.002, 90), (0.050, -90))):
-        g_a = grp(f"92_heat_arrow_{k}", D + Vector((0.088, yy, 0.07)))
-        ar = arrow(f"92_heat_arrow_{k}", length=0.026, w=0.007, head=0.012, depth=0.005)
-        ar.rotation_euler = (0, 0, math.radians(rz))
+    for k, (xx, y0, y1) in enumerate(((0.03, -0.012, SY - 0.009), (-0.03, 0.064, SY + 0.009))):
+        tail, tip = Vector((xx, y0, 0.175)), Vector((xx, y1, 0.128))
+        g_a = grp(f"92_heat_arrow_{k}", D + tail)
+        ar = arrow(f"92_heat_arrow_{k}", length=(tip - tail).length, w=0.006, head=0.014, depth=0.004)
+        ar.rotation_euler = (tip - tail).to_track_quat("X", "Z").to_euler()
         adopt(ar, g_a)
         show(g_a, A["panel"] + 24, A["peek"] - 6, grow=8)
 
@@ -549,8 +553,8 @@ def build(ctx):
         (f0, HPOS, HFOC + Vector((0, 0, 0.015)), 50),
         (f0 + 34, dv(0.10, -0.40, 0.17), dv(0, 0, 0.07), 45),
         (A["snap"] + 4, dv(0.06, -0.35, 0.14), dv(0, 0, 0.068), 45),
-        (A["y1905"] + 6, dv(0.05, -0.50, 0.20), dv(0, 0.05, 0.075), 45),
-        (A["cool"] - 8, dv(0.03, -0.46, 0.18), dv(0, 0.04, 0.072), 45),
+        (A["y1905"] + 6, dv(0.04, -0.58, 0.20), dv(0, 0.07, 0.09), 45),
+        (A["cool"] - 8, dv(0.03, -0.55, 0.19), dv(0, 0.07, 0.088), 45),
         (A["cool"] + 6, dv(0.02, -0.36, 0.13), dv(0, 0, 0.07), 45),
         (A["why"] - 2, dv(0.03, -0.34, 0.12), dv(0, 0, 0.07), 45),
         (A["why"] + 20, Vector((0.05, -0.20, TOP + 0.44)), SLOT, 40),
@@ -559,8 +563,8 @@ def build(ctx):
         (A["live"] + 30, dv(0.04, -0.33, 0.12), dv(0, 0, 0.06), 45),
         (A["wind"] - 4, dv(0.12, -0.38, 0.17), dv(0, 0, 0.075), 45),
         (A["panel"] - 6, dv(0.08, -0.34, 0.15), dv(0, 0, 0.075), 45),
-        (A["panel"] + 24, dv(0.34, -0.14, 0.17), dv(0, 0.026, 0.07), 45),
-        (A["peek"] - 8, dv(0.32, -0.12, 0.16), dv(0, 0.026, 0.07), 45),
+        (A["panel"] + 24, dv(0.34, -0.14, 0.22), dv(0, 0.026, 0.10), 38),
+        (A["peek"] - 8, dv(0.32, -0.12, 0.21), dv(0, 0.026, 0.10), 38),
         (A["peek"] + 18, Vector((-0.04, -0.17, TOP + 0.43)), SLOT, 40),
         (A["fall"] - 14, Vector((-0.02, -0.15, TOP + 0.40)), SLOT, 40),
         (A["fall"] + 8, dv(0.33, -0.10, 0.17), dv(0, 0.02, 0.075), 45),

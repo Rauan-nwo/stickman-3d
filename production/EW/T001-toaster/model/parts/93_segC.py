@@ -114,7 +114,16 @@ def xray_mat():
     nt.links.new(mr.outputs["Result"], mx.inputs["Fac"])
     nt.links.new(tr.outputs[0], mx.inputs[1])
     nt.links.new(em.outputs[0], mx.inputs[2])
-    nt.links.new(mx.outputs[0], out.inputs["Surface"])
+    red = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    red.inputs["Base Color"].default_value = (*srgb("#" + os.environ.get("BODY_COLOR", "a8101c").lstrip("#")), 1)
+    red.inputs["Roughness"].default_value = 0.2
+    fade = nt.nodes.new("ShaderNodeValue")
+    fade.name = "93_xfade"
+    mx2 = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(fade.outputs[0], mx2.inputs["Fac"])
+    nt.links.new(mx.outputs[0], mx2.inputs[1])
+    nt.links.new(red.outputs[0], mx2.inputs[2])
+    nt.links.new(mx2.outputs[0], out.inputs["Surface"])
     try:
         g.surface_render_method = "BLENDED"
     except Exception:
@@ -254,8 +263,8 @@ def build(ctx):
         return o
 
     top = RW.z
-    mk_arrow("heat_front", (0.0, -0.21, top + 0.08), (0, 1, 0), 0.09)
-    mk_arrow("heat_back", (0.0, 0.21, top + 0.08), (0, -1, 0), 0.09)
+    mk_arrow("heat_front", (0.0, -0.15, top + 0.25), (0, 1, -0.9), 0.10)
+    mk_arrow("heat_back", (0.0, 0.15, top + 0.25), (0, -1, -0.9), 0.10)
     mk_arrow("up", (0.215, -0.03, top + 0.06), (0, 0, 1), 0.10)
     mk_arrow("down", (0.215, -0.03, top + 0.19), (0, 0, -1), 0.10)
     hook_w = RW + Vector((0.128, -0.06, 0.035))
@@ -393,6 +402,11 @@ def build(ctx):
     # ---------- 30's bimetal strip moved next to the hook ----------
     bpiv = S.get("bimetal")
     bim_objs = list(bpiv.children) if bpiv else []
+    for o in bim_objs:          # own brass/steel on the moved strip (object-linked slots, 30's materials untouched)
+        if o.type == "MESH" and "strip" in o.name:
+            for i, sl in enumerate(o.material_slots):
+                sl.link = "OBJECT"
+                sl.material = M_brass if i == 0 else M_steel
     BIM_D = Vector((0.065, 0.012, -0.1415))     # 2x strip: tip lands under the hook     # pivot root (-0.100,-0.072,0.1655) -> (0.045,-0.060,0.024)
 
     # ---------- camera ----------
@@ -409,7 +423,7 @@ def build(ctx):
         (lev + 30, W(0.44, -0.36, 1.15), W(0.08, 0.0, 1.00), 42),
         (hook - 2, W(0.36, -0.30, 1.06), W(0.11, -0.04, 0.975), 42),
         (a["now it stays down"] + 20, W(0.34, -0.28, 1.05), W(0.11, -0.04, 0.975), 42),
-        (a["somebody has to let it out"] + 10, W(0.42, -0.66, 1.30), W(0.0, 0.0, 1.13), 42),
+        (a["somebody has to let it out"] + 10, W(0.50, -0.78, 1.36), W(0.0, 0.0, 1.16), 40),
         (a["in 1919"] + 6, W(0.04, -0.84, 1.16), W(0.02, -0.12, 1.00), 40),
         (a["let go on its own"] - 4, W(0.08, -0.80, 1.15), W(0.04, -0.10, 1.00), 40),
         (a["let go on its own"] + 24, W(0.20, -0.62, 1.22), W(0.0, 0.0, 1.04), 42),
@@ -484,7 +498,10 @@ def build(ctx):
     prev_eul = None
     toast_set, toast_key = S["toast"], S["toast_key"]
     frames = range(F0, F1 + 1)
+    xf = M_x.node_tree.nodes["93_xfade"].outputs[0]
     for f in frames:
+        xf.default_value = 1 - sm(f, X_ON - 6, X_ON) + sm(f, X_OFF - 5, X_OFF + 1)
+        xf.keyframe_insert("default_value", frame=f)
         # mechanism
         cv = carriage_v(f)
         S["key_carriage"](f, cv)
@@ -579,7 +596,7 @@ def build(ctx):
             alive = smoke_from <= spawn_f and spawn_f <= smoke_to and (i % 2 == 0 or dens > 0.7)
             y = -0.032 if i % 2 == 0 else 0.032
             x = ((i * 37) % 11 - 5) * 0.010
-            o.location = RW + Vector((x + 0.02 * math.sin(u * 4 + i), y + 0.01 * math.cos(u * 3 + i), 0.19 + 0.17 * u))
+            o.location = RW + Vector((x + 0.02 * math.sin(u * 4 + i), y + 0.01 * math.cos(u * 3 + i), 0.19 + 0.11 * u))
             s = (0.012 + 0.03 * u) * math.sin(math.pi * min(1, u * 1.2)) * dens if alive else 0.0
             o.scale = (max(s, 1e-4),) * 3
             o.keyframe_insert("location", frame=f)
@@ -608,12 +625,12 @@ def build(ctx):
             o.keyframe_insert("hide_render", frame=f)
 
     for o in shell:
-        vis(o, [(F0, False), (X_ON, True), (X_OFF, False), (F1, False)])
+        vis(o, [(F0, False), (X_ON - 6, True), (X_OFF + 1, False), (F1, False)])
     for name, cp in xcopies.items():
         if name in never_x:
             vis(cp, [(F0 - 1, True), (F1 + 1, True)])
         else:
-            vis(cp, [(F0 - 1, True), (X_ON, False), (X_OFF, True), (F1 + 1, True)])
+            vis(cp, [(F0 - 1, True), (X_ON - 6, False), (X_OFF + 1, True), (F1 + 1, True)])
     for name, (fi, d) in fly.items():
         o = ob(name)
         if o is not None:

@@ -191,8 +191,8 @@ def build(ctx):
     flame_root = bpy.data.objects.new("91_flame_root", None)
     c.objects.link(flame_root)
     flame_root.location = (BX, BY, TOP + 0.038)
-    fo, fob = principled("91_flame_outer", "#ff7a1a", 0.5, 0.0, "#ff6a10", 5.0)
-    fi, fib = principled("91_flame_inner", "#ffd36b", 0.5, 0.0, "#ffc24a", 8.0)
+    fo, fob = principled("91_flame_outer", "#ff6a00", 0.5, 0.0, "#ff4a00", 0.9)
+    fi, fib = principled("91_flame_inner", "#ffc400", 0.5, 0.0, "#ffb000", 1.6)
     for m, b in ((fo, fob), (fi, fib)):
         b.inputs["Alpha"].default_value = 0.9
         try:
@@ -225,6 +225,8 @@ def build(ctx):
     b = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
     b.inputs["Base Color"].default_value = srgb("#8d9096")
     b.inputs["Roughness"].default_value = 1.0
+    b.inputs["Emission Color"].default_value = srgb("#c9ccd2")
+    b.inputs["Emission Strength"].default_value = 0.25
     oi = nt.nodes.new("ShaderNodeObjectInfo")
     nt.links.new(oi.outputs["Alpha"], b.inputs["Alpha"])
     try:
@@ -234,7 +236,7 @@ def build(ctx):
 
     def puff(name):
         bm = bmesh.new()
-        bmesh.ops.create_icosphere(bm, subdivisions=3, radius=1.0)
+        bmesh.ops.create_icosphere(bm, subdivisions=5, radius=1.0)
         mm = bpy.data.meshes.new(name)
         bm.to_mesh(mm)
         bm.free()
@@ -330,9 +332,9 @@ def build(ctx):
     sl.scale = (0.001,) * 3; sl.keyframe_insert("scale", frame=back0 + 17)
     sl.scale = (1, 1, 1)
     # fork appears on the slice
-    key_hide(fork, f_hold - 18, False); key_hide(fork, back0 + 18, True)
-    fork.scale = (0.001,) * 3; fork.keyframe_insert("scale", frame=f_hold - 18)
-    fork.scale = (1, 1, 1); fork.keyframe_insert("scale", frame=f_hold - 2)
+    key_hide(fork, f_hold + 10, False); key_hide(fork, back0 + 18, True)
+    fork.scale = (0.001,) * 3; fork.keyframe_insert("scale", frame=f_hold + 10)
+    fork.scale = (1, 1, 1); fork.keyframe_insert("scale", frame=f_hold + 22)
     # burn the corner
     for f, v in ((f_burn, 0.0), (f_white_end, 0.042), (f_even, 0.048)):
         for mc, node in burn_nodes:
@@ -364,7 +366,7 @@ def build(ctx):
             ob.location = o + drift * u + Vector((0.006 * math.sin(f * 0.4 + st), 0, 0))
             s = size * (0.5 + 2.2 * math.sqrt(u))
             ob.scale = (s, s, s * 0.9)
-            ob.color = (1, 1, 1, 0.28 * ss(u / 0.2) * (1 - ss(u)))
+            ob.color = (1, 1, 1, 0.24 * ss(u / 0.25) * (1 - ss(u)))
             ob.keyframe_insert("location", frame=f)
             ob.keyframe_insert("scale", frame=f)
             ob.keyframe_insert("color", frame=f)

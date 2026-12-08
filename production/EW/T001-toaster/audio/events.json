@@ -1,0 +1,571 @@
+{
+ "events": [
+  {
+   "name": "A lever down (open)",
+   "frame": 12,
+   "t": 0.458,
+   "sound": "lever",
+   "note": "carriage hits bottom"
+  },
+  {
+   "name": "A pop pale",
+   "frame": 23,
+   "t": 0.917,
+   "sound": "pop",
+   "note": "carriage 1->0 starts"
+  },
+  {
+   "name": "A lever down again",
+   "frame": 52,
+   "t": 2.125,
+   "sound": "lever",
+   "note": "carriage bottom"
+  },
+  {
+   "name": "A pop charcoal",
+   "frame": 89,
+   "t": 3.667,
+   "sound": "pop",
+   "note": ""
+  },
+  {
+   "name": "A lever down 3rd",
+   "frame": 189,
+   "t": 7.833,
+   "sound": "lever",
+   "note": ""
+  },
+  {
+   "name": "A pop golden",
+   "frame": 214,
+   "t": 8.875,
+   "sound": "pop_slow",
+   "note": "slow pop 12 fr"
+  },
+  {
+   "name": "A ding golden",
+   "frame": 226,
+   "t": 9.375,
+   "sound": "ding",
+   "note": "toast fully up"
+  },
+  {
+   "name": "A toaster flies apart",
+   "frame": 522,
+   "t": 21.708,
+   "sound": "whoosh",
+   "note": "parts fly up"
+  },
+  {
+   "name": "A burner ignites",
+   "frame": 617,
+   "t": 25.667,
+   "sound": "ignite",
+   "note": "flame grows 8 fr"
+  },
+  {
+   "name": "A blow-out",
+   "frame": 800,
+   "t": 33.292,
+   "sound": "blowout",
+   "note": "flame shrinks 10 fr"
+  },
+  {
+   "name": "A toaster reassembles",
+   "frame": 812,
+   "t": 33.792,
+   "sound": "whoosh",
+   "note": "parts back"
+  },
+  {
+   "name": "B wire snaps + spark",
+   "frame": 1175,
+   "t": 48.917,
+   "sound": "spark",
+   "note": "spark light peaks snap+1"
+  },
+  {
+   "name": "B sag touches wall",
+   "frame": 1627,
+   "t": 67.75,
+   "sound": "spark_small",
+   "note": "sag complete"
+  },
+  {
+   "name": "B toaster live flash 1",
+   "frame": 1674,
+   "t": 69.708,
+   "sound": "zap",
+   "note": "red flash"
+  },
+  {
+   "name": "B toaster live flash 2",
+   "frame": 1684,
+   "t": 70.125,
+   "sound": "zap_small",
+   "note": "2nd flash"
+  },
+  {
+   "name": "B dive into slot",
+   "frame": 2016,
+   "t": 83.958,
+   "sound": "whoosh_soft",
+   "note": "camera dives"
+  },
+  {
+   "name": "B guard 1 lands",
+   "frame": 2299,
+   "t": 95.75,
+   "sound": "metal_tick",
+   "note": "guard drops in"
+  },
+  {
+   "name": "B guard 2 lands",
+   "frame": 2305,
+   "t": 96.0,
+   "sound": "metal_tick",
+   "note": "guard drops in"
+  },
+  {
+   "name": "B guards squeeze slice",
+   "frame": 2448,
+   "t": 101.958,
+   "sound": "metal_tick",
+   "note": ""
+  },
+  {
+   "name": "B guards squeeze bagel",
+   "frame": 2543,
+   "t": 105.917,
+   "sound": "metal_tick",
+   "note": ""
+  },
+  {
+   "name": "C tray flies in",
+   "frame": 2807,
+   "t": 116.917,
+   "sound": "whoosh_soft",
+   "note": "racks fly in"
+  },
+  {
+   "name": "C spring parts fly in",
+   "frame": 2857,
+   "t": 119.0,
+   "sound": "whoosh_soft",
+   "note": "rod/spring"
+  },
+  {
+   "name": "C bread jumps up (spring)",
+   "frame": 2879,
+   "t": 119.917,
+   "sound": "pop",
+   "note": ""
+  },
+  {
+   "name": "C lever flies in",
+   "frame": 2901,
+   "t": 120.833,
+   "sound": "whoosh_soft",
+   "note": ""
+  },
+  {
+   "name": "C lever pushed down",
+   "frame": 2952,
+   "t": 122.958,
+   "sound": "lever",
+   "note": "carriage down push+2..+18"
+  },
+  {
+   "name": "C spring yanks up",
+   "frame": 3046,
+   "t": 126.875,
+   "sound": "pop",
+   "note": ""
+  },
+  {
+   "name": "C hook flies in",
+   "frame": 3104,
+   "t": 129.292,
+   "sound": "whoosh_soft",
+   "note": ""
+  },
+  {
+   "name": "C lever down, hook catches",
+   "frame": 3141,
+   "t": 130.833,
+   "sound": "lever",
+   "note": "carriage down hk+22..+38"
+  },
+  {
+   "name": "C pops on its own",
+   "frame": 3469,
+   "t": 144.5,
+   "sound": "pop",
+   "note": ""
+  },
+  {
+   "name": "C bimetal knocks hook",
+   "frame": 3774,
+   "t": 157.208,
+   "sound": "metal_tick",
+   "note": "hook knocked"
+  },
+  {
+   "name": "C spring throws toast",
+   "frame": 3802,
+   "t": 158.375,
+   "sound": "pop",
+   "note": ""
+  },
+  {
+   "name": "D lever down",
+   "frame": 3917,
+   "t": 163.167,
+   "sound": "lever",
+   "note": "carriage down lever..+14"
+  },
+  {
+   "name": "D contacts close spark",
+   "frame": 3959,
+   "t": 164.917,
+   "sound": "spark_small",
+   "note": "spark visible +12..+19"
+  },
+  {
+   "name": "D plate clacks to magnet",
+   "frame": 4120,
+   "t": 171.625,
+   "sound": "magnet",
+   "note": "plate moves plate-1..+2"
+  },
+  {
+   "name": "D count digit 1",
+   "frame": 4270,
+   "t": 177.875,
+   "sound": "tick",
+   "note": "digit appears"
+  },
+  {
+   "name": "D count digit 2",
+   "frame": 4285,
+   "t": 178.5,
+   "sound": "tick",
+   "note": "digit appears"
+  },
+  {
+   "name": "D count digit 3",
+   "frame": 4300,
+   "t": 179.125,
+   "sound": "tick",
+   "note": "digit appears"
+  },
+  {
+   "name": "D count digit 4",
+   "frame": 4315,
+   "t": 179.75,
+   "sound": "tick",
+   "note": "digit appears"
+  },
+  {
+   "name": "D power cut (magnet off)",
+   "frame": 4333,
+   "t": 180.5,
+   "sound": "relay",
+   "note": "magnet glow off"
+  },
+  {
+   "name": "D spring wins, pop",
+   "frame": 4405,
+   "t": 183.5,
+   "sound": "pop",
+   "note": ""
+  },
+  {
+   "name": "D plug pulled",
+   "frame": 4512,
+   "t": 187.958,
+   "sound": "plug",
+   "note": "plug slides out unplug..+10"
+  },
+  {
+   "name": "D try lever 1 down",
+   "frame": 4532,
+   "t": 188.792,
+   "sound": "lever_soft",
+   "note": "down fd..fd+6"
+  },
+  {
+   "name": "D try lever 1 back up",
+   "frame": 4535,
+   "t": 188.917,
+   "sound": "pop_short",
+   "note": "up fd+8..+11"
+  },
+  {
+   "name": "D try lever 2 down",
+   "frame": 4550,
+   "t": 189.542,
+   "sound": "lever_soft",
+   "note": "down fd..fd+6"
+  },
+  {
+   "name": "D try lever 2 back up",
+   "frame": 4553,
+   "t": 189.667,
+   "sound": "pop_short",
+   "note": "up fd+8..+11"
+  },
+  {
+   "name": "D refuses: hop lands",
+   "frame": 4603,
+   "t": 191.75,
+   "sound": "metal_tick",
+   "note": "hop"
+  },
+  {
+   "name": "D plug back in",
+   "frame": 4634,
+   "t": 193.042,
+   "sound": "plug_in",
+   "note": "plug back refuse+30..+40"
+  },
+  {
+   "name": "D dial click 1",
+   "frame": 4778,
+   "t": 199.042,
+   "sound": "tick",
+   "note": "dial turns howlong..+18"
+  },
+  {
+   "name": "D dial click 2",
+   "frame": 4784,
+   "t": 199.292,
+   "sound": "tick",
+   "note": "dial turns howlong..+18"
+  },
+  {
+   "name": "D dial click 3",
+   "frame": 4790,
+   "t": 199.542,
+   "sound": "tick",
+   "note": "dial turns howlong..+18"
+  },
+  {
+   "name": "D lever down (dial demo)",
+   "frame": 4705,
+   "t": 196.0,
+   "sound": "lever",
+   "note": "carriage dial+30..+42"
+  },
+  {
+   "name": "D cancel button",
+   "frame": 4809,
+   "t": 200.333,
+   "sound": "button",
+   "note": "button in cancel+4..+8"
+  },
+  {
+   "name": "D cancel pop",
+   "frame": 4813,
+   "t": 200.5,
+   "sound": "pop",
+   "note": ""
+  },
+  {
+   "name": "D dial click darker 1",
+   "frame": 4895,
+   "t": 203.917,
+   "sound": "tick",
+   "note": "dial turns darker..+12"
+  },
+  {
+   "name": "D dial click darker 2",
+   "frame": 4901,
+   "t": 204.167,
+   "sound": "tick",
+   "note": "dial turns darker..+12"
+  },
+  {
+   "name": "D 3-2-1 digit 3",
+   "frame": 5089,
+   "t": 212.0,
+   "sound": "tick",
+   "note": "digit appears"
+  },
+  {
+   "name": "D 3-2-1 digit 2",
+   "frame": 5101,
+   "t": 212.5,
+   "sound": "tick",
+   "note": "digit appears"
+  },
+  {
+   "name": "D 3-2-1 digit 1",
+   "frame": 5113,
+   "t": 213.0,
+   "sound": "tick",
+   "note": "digit appears"
+  },
+  {
+   "name": "D lever down (crumbs)",
+   "frame": 5168,
+   "t": 215.292,
+   "sound": "lever_soft",
+   "note": "carriage crumbs-10..-4"
+  },
+  {
+   "name": "D crumbs fall",
+   "frame": 5173,
+   "t": 215.5,
+   "sound": "crumbs",
+   "note": "crumbs fall crumbs..+22"
+  },
+  {
+   "name": "D crumbs sizzle on wire",
+   "frame": 5187,
+   "t": 216.083,
+   "sound": "sizzle",
+   "note": "smoke"
+  },
+  {
+   "name": "D crumb tray out",
+   "frame": 5249,
+   "t": 218.667,
+   "sound": "slide",
+   "note": "tray slides out"
+  },
+  {
+   "name": "D crumb tray in",
+   "frame": 5296,
+   "t": 220.625,
+   "sound": "metal_tick",
+   "note": "tray closed"
+  },
+  {
+   "name": "D slices go in",
+   "frame": 5346,
+   "t": 222.708,
+   "sound": "whoosh_soft",
+   "note": "slices fly in"
+  },
+  {
+   "name": "D final lever down",
+   "frame": 5380,
+   "t": 224.125,
+   "sound": "lever",
+   "note": "carriage down slices+15..cages+4"
+  },
+  {
+   "name": "D magnet holds",
+   "frame": 5416,
+   "t": 225.625,
+   "sound": "magnet",
+   "note": "magnet 0->1 holds..+6"
+  },
+  {
+   "name": "D final count 1",
+   "frame": 5461,
+   "t": 227.5,
+   "sound": "tick",
+   "note": "digit appears"
+  },
+  {
+   "name": "D final count 2",
+   "frame": 5473,
+   "t": 228.0,
+   "sound": "tick",
+   "note": "digit appears"
+  },
+  {
+   "name": "D final count 3",
+   "frame": 5485,
+   "t": 228.5,
+   "sound": "tick",
+   "note": "digit appears"
+  },
+  {
+   "name": "D final pop golden",
+   "frame": 5536,
+   "t": 230.625,
+   "sound": "pop_slow",
+   "note": "carriage out..+6"
+  },
+  {
+   "name": "D final ding",
+   "frame": 5542,
+   "t": 230.875,
+   "sound": "ding",
+   "note": "toast up"
+  }
+ ],
+ "hum": [
+  [
+   0.542,
+   0.917
+  ],
+  [
+   2.458,
+   3.667
+  ],
+  [
+   8.083,
+   8.875
+  ],
+  [
+   37.625,
+   48.917
+  ],
+  [
+   56.25,
+   56.75
+  ],
+  [
+   58.083,
+   58.583
+  ],
+  [
+   65.667,
+   70.833
+  ],
+  [
+   80.208,
+   109.042
+  ],
+  [
+   112.5,
+   144.75
+  ],
+  [
+   153.417,
+   158.542
+  ],
+  [
+   166.917,
+   181.333
+  ],
+  [
+   197.208,
+   200.833
+  ],
+  [
+   215.667,
+   218.583
+  ],
+  [
+   227.167,
+   230.875
+  ]
+ ],
+ "crackle": [
+  [
+   25.667,
+   33.708
+  ]
+ ],
+ "anchors": {
+  "how": 19.82,
+  "counts": 212.02,
+  "out": 230.64,
+  "end": 234.3
+ }
+}

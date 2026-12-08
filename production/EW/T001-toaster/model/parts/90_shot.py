@@ -105,6 +105,10 @@ def _compositor(scene, strength):
         print("[report] 90_shot glare: none (", e, ")")
 
 
+Q = os.environ.get("EW_QUALITY", "high").lower()
+HIGH = Q != "d"
+
+
 def _eevee(scene):
     ok = None
     for name in ("BLENDER_EEVEE", "BLENDER_EEVEE_NEXT"):
@@ -115,8 +119,8 @@ def _eevee(scene):
         except TypeError:
             pass
     E = scene.eevee
-    for attr, val in (("use_raytracing", True), ("taa_render_samples", 16), ("use_shadows", True),
-                      ("shadow_ray_count", 2), ("shadow_step_count", 8), ("use_fast_gi", False),
+    for attr, val in (("use_raytracing", True), ("taa_render_samples", 64 if HIGH else 16), ("use_shadows", True),
+                      ("shadow_ray_count", 2), ("shadow_step_count", 12 if HIGH else 8), ("use_fast_gi", False),
                       ("ray_tracing_method", "SCREEN")):
         try:
             setattr(E, attr, val)
@@ -124,7 +128,7 @@ def _eevee(scene):
             print("[report] 90_shot eevee skip", attr, e)
     try:
         ro = E.ray_tracing_options
-        ro.resolution_scale, ro.trace_max_roughness, ro.use_denoise = "2", 0.5, True
+        ro.resolution_scale, ro.trace_max_roughness, ro.use_denoise = ("1" if HIGH else "2"), 0.5, True
     except Exception as e:
         print("[report] 90_shot eevee rt options", e)
     for m in bpy.data.materials:
@@ -192,8 +196,8 @@ def build(ctx):
     cam.lens = 50
     cam.sensor_width = 36
     cam.clip_start = 0.01
-    cam.dof.use_dof = True
-    cam.dof.aperture_fstop = 4.0
+    cam.dof.use_dof = os.environ.get("EW_DOF", "0") == "1"   # 07.12 Рауан: без размытия фона
+    cam.dof.aperture_fstop = 5.6 if HIGH else 4.0
     cam_ob = bpy.data.objects.new("90_camera", cam)
     c.objects.link(cam_ob)
     dist = float(os.environ.get("EW_CAM_DIST", 0.95))
@@ -217,6 +221,9 @@ def build(ctx):
     _compositor(scene, 0.15)
     _eevee(scene)
     scene.render.resolution_x, scene.render.resolution_y = 1920, 1080
-    scene.render.resolution_percentage = 67
+    scene.render.resolution_percentage = 100 if HIGH else 67
+    if HIGH:
+        scene.render.filter_size = 1.2
+    print(f"[report] 90_shot quality {'high' if HIGH else 'd'}: {scene.render.resolution_percentage}% TAA {scene.eevee.taa_render_samples}")
     print(f"[report] 90_shot look {vs.view_transform}/{vs.look}; camera at {tuple(round(x, 3) for x in cam_ob.location)} lens 50 f/4")
     kit.report(ctx.part)
