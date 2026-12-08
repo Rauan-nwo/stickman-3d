@@ -1,0 +1,6 @@
+[
+ {"refMode":"material","promptFile":"prompt_golddoor.txt","out":"raw/golddoor.png","refs":["refs/bg_goldroom.png","refs/bg_study.png"]},
+ {"refMode":"material","promptFile":"prompt_studydoor.txt","out":"raw/studydoor.png","refs":["refs/bg_study.png"]},
+ {"refMode":"material","promptFile":"prompt_farm.txt","out":"raw/farm.png","refs":["refs/bg_goldroom.png","refs/bg_salon.png"]},
+ {"refMode":"material","promptFile":"prompt_opera.txt","out":"raw/opera.png","refs":["refs/bg_salon.png","refs/bg_goldroom.png"]}
+]

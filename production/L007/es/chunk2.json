@@ -1,0 +1,947 @@
+[
+ {
+  "line": 211,
+  "sp": "NARRATOR",
+  "start": 583.38,
+  "en_dur": 1.5,
+  "slot": 2.28,
+  "budget": 37,
+  "en": "Gold closes at 141."
+ },
+ {
+  "line": 212,
+  "sp": "NARRATOR",
+  "start": 585.66,
+  "en_dur": 3.74,
+  "slot": 4.36,
+  "budget": 74,
+  "en": "On paper, the ring makes about one and three quarter million dollars."
+ },
+ {
+  "line": 213,
+  "sp": "NARRATOR",
+  "start": 590.02,
+  "en_dur": 0.56,
+  "slot": 1.06,
+  "budget": 16,
+  "en": "In a day."
+ },
+ {
+  "line": 214,
+  "sp": "NARRATOR",
+  "start": 591.08,
+  "en_dur": 1.56,
+  "slot": 2.04,
+  "budget": 33,
+  "en": "That's General Butterfield's salary."
+ },
+ {
+  "line": 215,
+  "sp": "NARRATOR",
+  "start": 593.12,
+  "en_dur": 1.54,
+  "slot": 2.04,
+  "budget": 33,
+  "en": "For more than 200 years."
+ },
+ {
+  "line": 216,
+  "sp": "FISK",
+  "start": 595.16,
+  "en_dur": 1.78,
+  "slot": 2.54,
+  "budget": 42,
+  "en": "Boys, we own this town."
+ },
+ {
+  "line": 217,
+  "sp": "GOULD",
+  "start": 597.7,
+  "en_dur": 0.58,
+  "slot": 1.38,
+  "budget": 22,
+  "en": "Not yet."
+ },
+ {
+  "line": 218,
+  "sp": "NARRATOR",
+  "start": 599.08,
+  "en_dur": 0.98,
+  "slot": 1.42,
+  "budget": 22,
+  "en": "Fisk is celebrating."
+ },
+ {
+  "line": 219,
+  "sp": "NARRATOR",
+  "start": 600.5,
+  "en_dur": 3.34,
+  "slot": 3.94,
+  "budget": 66,
+  "en": "Honestly, I would be too. But you know something? They don't."
+ },
+ {
+  "line": 220,
+  "sp": "NARRATOR",
+  "start": 604.44,
+  "en_dur": 0.94,
+  "slot": 1.26,
+  "budget": 19,
+  "en": "Follow the envelopes."
+ },
+ {
+  "line": 221,
+  "sp": "NARRATOR",
+  "start": 605.7,
+  "en_dur": 1.36,
+  "slot": 1.76,
+  "budget": 28,
+  "en": "From Grant to Julia."
+ },
+ {
+  "line": 222,
+  "sp": "NARRATOR",
+  "start": 607.46,
+  "en_dur": 2.04,
+  "slot": 2.48,
+  "budget": 41,
+  "en": "From Julia to Jenny, his sister."
+ },
+ {
+  "line": 223,
+  "sp": "NARRATOR",
+  "start": 609.94,
+  "en_dur": 1.62,
+  "slot": 2.08,
+  "budget": 34,
+  "en": "From Jenny to her husband."
+ },
+ {
+  "line": 224,
+  "sp": "CORBIN",
+  "start": 612.02,
+  "en_dur": 0.64,
+  "slot": 1.12,
+  "budget": 17,
+  "en": "He knows."
+ },
+ {
+  "line": 225,
+  "sp": "CORBIN",
+  "start": 613.14,
+  "en_dur": 1.62,
+  "slot": 2.2,
+  "budget": 36,
+  "en": "Good God, he knows."
+ },
+ {
+  "line": 226,
+  "sp": "NARRATOR",
+  "start": 615.34,
+  "en_dur": 1.94,
+  "slot": 6.04,
+  "budget": 103,
+  "en": "And from Corbin to Jay Gould."
+ },
+ {
+  "line": 227,
+  "sp": "NARRATOR",
+  "start": 621.38,
+  "en_dur": 1.04,
+  "slot": 1.66,
+  "budget": 26,
+  "en": "The game is blown."
+ },
+ {
+  "line": 228,
+  "sp": "NARRATOR",
+  "start": 623.04,
+  "en_dur": 1.44,
+  "slot": 2.1,
+  "budget": 34,
+  "en": "And the chain has one more link."
+ },
+ {
+  "line": 229,
+  "sp": "NARRATOR",
+  "start": 625.14,
+  "en_dur": 0.56,
+  "slot": 1.46,
+  "budget": 23,
+  "en": "Jim Fisk."
+ },
+ {
+  "line": 230,
+  "sp": "NARRATOR",
+  "start": 626.6,
+  "en_dur": 0.2,
+  "slot": 1.76,
+  "budget": 28,
+  "en": "Right?"
+ },
+ {
+  "line": 231,
+  "sp": "NARRATOR",
+  "start": 628.36,
+  "en_dur": 0.8,
+  "slot": 1.22,
+  "budget": 19,
+  "en": "Gold room."
+ },
+ {
+  "line": 232,
+  "sp": "NARRATOR",
+  "start": 629.58,
+  "en_dur": 0.56,
+  "slot": 1.2,
+  "budget": 18,
+  "en": "155."
+ },
+ {
+  "line": 233,
+  "sp": "NARRATOR",
+  "start": 630.78,
+  "en_dur": 0.88,
+  "slot": 1.68,
+  "budget": 27,
+  "en": "The clock is louder."
+ },
+ {
+  "line": 234,
+  "sp": "NARRATOR",
+  "start": 632.46,
+  "en_dur": 2.86,
+  "slot": 4.16,
+  "budget": 70,
+  "en": "Remember that closed door? Here's how it got closed."
+ },
+ {
+  "line": 235,
+  "sp": "NARRATOR",
+  "start": 636.62,
+  "en_dur": 2.0,
+  "slot": 2.52,
+  "budget": 41,
+  "en": "First, Gould makes Corbin an offer."
+ },
+ {
+  "line": 236,
+  "sp": "NARRATOR",
+  "start": 639.14,
+  "en_dur": 2.64,
+  "slot": 3.24,
+  "budget": 54,
+  "en": "A hundred thousand dollars. To get out of the speculation."
+ },
+ {
+  "line": 237,
+  "sp": "GOULD",
+  "start": 642.38,
+  "en_dur": 0.88,
+  "slot": 1.36,
+  "budget": 21,
+  "en": "A hundred thousand."
+ },
+ {
+  "line": 238,
+  "sp": "GOULD",
+  "start": 643.74,
+  "en_dur": 0.68,
+  "slot": 2.16,
+  "budget": 35,
+  "en": "Walk away."
+ },
+ {
+  "line": 239,
+  "sp": "NARRATOR",
+  "start": 645.9,
+  "en_dur": 4.16,
+  "slot": 4.66,
+  "budget": 79,
+  "en": "Then, in this part we're imagining, he walks to his partner's office."
+ },
+ {
+  "line": 240,
+  "sp": "FISK",
+  "start": 650.56,
+  "en_dur": 1.08,
+  "slot": 1.38,
+  "budget": 22,
+  "en": "Two hundred, boys."
+ },
+ {
+  "line": 241,
+  "sp": "FISK",
+  "start": 651.94,
+  "en_dur": 0.88,
+  "slot": 1.24,
+  "budget": 19,
+  "en": "I can smell it."
+ },
+ {
+  "line": 242,
+  "sp": "NARRATOR",
+  "start": 653.18,
+  "en_dur": 1.42,
+  "slot": 1.98,
+  "budget": 32,
+  "en": "He raises his hand to knock."
+ },
+ {
+  "line": 243,
+  "sp": "NARRATOR",
+  "start": 655.16,
+  "en_dur": 0.96,
+  "slot": 1.68,
+  "budget": 27,
+  "en": "And he doesn't."
+ },
+ {
+  "line": 244,
+  "sp": "NARRATOR",
+  "start": 656.84,
+  "en_dur": 1.08,
+  "slot": 1.54,
+  "budget": 24,
+  "en": "Here's what the accounts say."
+ },
+ {
+  "line": 245,
+  "sp": "NARRATOR",
+  "start": 658.38,
+  "en_dur": 0.98,
+  "slot": 1.48,
+  "budget": 23,
+  "en": "Gould starts selling."
+ },
+ {
+  "line": 246,
+  "sp": "NARRATOR",
+  "start": 659.86,
+  "en_dur": 1.76,
+  "slot": 4.7,
+  "budget": 80,
+  "en": "Quietly, through his own firms."
+ },
+ {
+  "line": 247,
+  "sp": "NARRATOR",
+  "start": 664.56,
+  "en_dur": 4.72,
+  "slot": 5.44,
+  "budget": 93,
+  "en": "Thursday, September 23rd. Gold closes at 144 and a half."
+ },
+ {
+  "line": 248,
+  "sp": "NARRATOR",
+  "start": 670.0,
+  "en_dur": 4.08,
+  "slot": 4.46,
+  "budget": 75,
+  "en": "And in the gold room, according to one early account, Fisk offers a bet."
+ },
+ {
+  "line": 249,
+  "sp": "FISK",
+  "start": 674.46,
+  "en_dur": 2.66,
+  "slot": 3.88,
+  "budget": 65,
+  "en": "Fifty thousand dollars says gold hits two hundred."
+ },
+ {
+  "line": 250,
+  "sp": "FISK",
+  "start": 678.34,
+  "en_dur": 0.36,
+  "slot": 0.92,
+  "budget": 13,
+  "en": "Anybody?"
+ },
+ {
+  "line": 251,
+  "sp": "NARRATOR",
+  "start": 679.26,
+  "en_dur": 1.12,
+  "slot": 1.7,
+  "budget": 27,
+  "en": "Nobody takes it."
+ },
+ {
+  "line": 252,
+  "sp": "NARRATOR",
+  "start": 680.96,
+  "en_dur": 1.1,
+  "slot": 1.6,
+  "budget": 25,
+  "en": "Let's put Gould in the room."
+ },
+ {
+  "line": 253,
+  "sp": "NARRATOR",
+  "start": 682.56,
+  "en_dur": 0.9,
+  "slot": 1.42,
+  "budget": 22,
+  "en": "He looks at his partner."
+ },
+ {
+  "line": 254,
+  "sp": "NARRATOR",
+  "start": 683.98,
+  "en_dur": 0.48,
+  "slot": 1.4,
+  "budget": 22,
+  "en": "And he nods."
+ },
+ {
+  "line": 255,
+  "sp": "NARRATOR",
+  "start": 685.38,
+  "en_dur": 0.58,
+  "slot": 0.94,
+  "budget": 14,
+  "en": "Nice moment."
+ },
+ {
+  "line": 256,
+  "sp": "NARRATOR",
+  "start": 686.32,
+  "en_dur": 0.2,
+  "slot": 1.18,
+  "budget": 18,
+  "en": "Partners."
+ },
+ {
+  "line": 257,
+  "sp": "NARRATOR",
+  "start": 687.5,
+  "en_dur": 0.8,
+  "slot": 1.16,
+  "budget": 18,
+  "en": "Now watch it again."
+ },
+ {
+  "line": 258,
+  "sp": "FISK",
+  "start": 688.66,
+  "en_dur": 0.36,
+  "slot": 4.88,
+  "budget": 83,
+  "en": "Anybody?"
+ },
+ {
+  "line": 259,
+  "sp": "NARRATOR",
+  "start": 693.54,
+  "en_dur": 1.56,
+  "slot": 2.06,
+  "budget": 33,
+  "en": "A note passed to a broker."
+ },
+ {
+  "line": 260,
+  "sp": "NARRATOR",
+  "start": 695.6,
+  "en_dur": 0.94,
+  "slot": 1.18,
+  "budget": 18,
+  "en": "One word on it."
+ },
+ {
+  "line": 261,
+  "sp": "BROKER",
+  "start": 696.78,
+  "en_dur": 2.0,
+  "slot": 2.86,
+  "budget": 47,
+  "en": "Sell now, sir?"
+ },
+ {
+  "line": 262,
+  "sp": "GOULD",
+  "start": 699.64,
+  "en_dur": 0.56,
+  "slot": 1.1,
+  "budget": 17,
+  "en": "Quietly."
+ },
+ {
+  "line": 263,
+  "sp": "NARRATOR",
+  "start": 700.74,
+  "en_dur": 0.9,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "The note is our picture."
+ },
+ {
+  "line": 264,
+  "sp": "NARRATOR",
+  "start": 702.24,
+  "en_dur": 3.24,
+  "slot": 3.98,
+  "budget": 67,
+  "en": "The selling comes from later accounts, and some call it plain hedging."
+ },
+ {
+  "line": 265,
+  "sp": "NARRATOR",
+  "start": 706.22,
+  "en_dur": 2.94,
+  "slot": 3.96,
+  "budget": 67,
+  "en": "So that's your fifty thousand dollar bet that nobody would take."
+ },
+ {
+  "line": 266,
+  "sp": "NARRATOR",
+  "start": 710.18,
+  "en_dur": 0.56,
+  "slot": 1.18,
+  "budget": 18,
+  "en": "Meanwhile,"
+ },
+ {
+  "line": 267,
+  "sp": "NARRATOR",
+  "start": 711.36,
+  "en_dur": 0.38,
+  "slot": 0.96,
+  "budget": 14,
+  "en": "Washington."
+ },
+ {
+  "line": 268,
+  "sp": "NARRATOR",
+  "start": 712.32,
+  "en_dur": 0.68,
+  "slot": 1.22,
+  "budget": 19,
+  "en": "Same Thursday."
+ },
+ {
+  "line": 269,
+  "sp": "NARRATOR",
+  "start": 713.54,
+  "en_dur": 0.98,
+  "slot": 1.38,
+  "budget": 22,
+  "en": "Grant and Boutwell agree."
+ },
+ {
+  "line": 270,
+  "sp": "NARRATOR",
+  "start": 714.92,
+  "en_dur": 2.28,
+  "slot": 2.72,
+  "budget": 45,
+  "en": "If gold keeps climbing, the treasury sells."
+ },
+ {
+  "line": 271,
+  "sp": "BOUTWELL",
+  "start": 717.64,
+  "en_dur": 1.26,
+  "slot": 2.02,
+  "budget": 33,
+  "en": "And if it rises tomorrow?"
+ },
+ {
+  "line": 272,
+  "sp": "GRANT",
+  "start": 719.66,
+  "en_dur": 0.74,
+  "slot": 3.88,
+  "budget": 65,
+  "en": "Then we sell."
+ },
+ {
+  "line": 273,
+  "sp": "GRANT",
+  "start": 723.54,
+  "en_dur": 0.22,
+  "slot": 0.8,
+  "budget": 11,
+  "en": "We're locked."
+ },
+ {
+  "line": 274,
+  "sp": "GOULD",
+  "start": 724.34,
+  "en_dur": 1.12,
+  "slot": 1.62,
+  "budget": 26,
+  "en": "Jim, Grant knows."
+ },
+ {
+  "line": 275,
+  "sp": "GOULD",
+  "start": 725.96,
+  "en_dur": 0.4,
+  "slot": 1.16,
+  "budget": 18,
+  "en": "We sell."
+ },
+ {
+  "line": 276,
+  "sp": "FISK",
+  "start": 727.12,
+  "en_dur": 0.56,
+  "slot": 1.18,
+  "budget": 18,
+  "en": "Both of us?"
+ },
+ {
+  "line": 277,
+  "sp": "NARRATOR",
+  "start": 728.3,
+  "en_dur": 0.58,
+  "slot": 1.08,
+  "budget": 16,
+  "en": "Two partners."
+ },
+ {
+  "line": 278,
+  "sp": "NARRATOR",
+  "start": 729.38,
+  "en_dur": 0.6,
+  "slot": 1.22,
+  "budget": 19,
+  "en": "Selling together."
+ },
+ {
+  "line": 279,
+  "sp": "NARRATOR",
+  "start": 730.6,
+  "en_dur": 1.26,
+  "slot": 1.86,
+  "budget": 30,
+  "en": "The price slides on Thursday."
+ },
+ {
+  "line": 280,
+  "sp": "NARRATOR",
+  "start": 732.46,
+  "en_dur": 0.58,
+  "slot": 1.2,
+  "budget": 18,
+  "en": "No Friday."
+ },
+ {
+  "line": 281,
+  "sp": "NARRATOR",
+  "start": 733.66,
+  "en_dur": 0.56,
+  "slot": 1.24,
+  "budget": 19,
+  "en": "No telegram."
+ },
+ {
+  "line": 282,
+  "sp": "NARRATOR",
+  "start": 734.9,
+  "en_dur": 1.22,
+  "slot": 3.38,
+  "budget": 57,
+  "en": "But that's not what happened."
+ },
+ {
+  "line": 283,
+  "sp": "NARRATOR",
+  "start": 738.28,
+  "en_dur": 0.74,
+  "slot": 1.58,
+  "budget": 25,
+  "en": "Thursday night."
+ },
+ {
+  "line": 284,
+  "sp": "NARRATOR",
+  "start": 739.86,
+  "en_dur": 1.06,
+  "slot": 2.12,
+  "budget": 35,
+  "en": "The gold room is empty."
+ },
+ {
+  "line": 285,
+  "sp": "NARRATOR",
+  "start": 741.98,
+  "en_dur": 0.52,
+  "slot": 2.3,
+  "budget": 38,
+  "en": "Take a breath."
+ },
+ {
+  "line": 286,
+  "sp": "NARRATOR",
+  "start": 744.28,
+  "en_dur": 1.14,
+  "slot": 1.92,
+  "budget": 31,
+  "en": "Gould knows about the letter."
+ },
+ {
+  "line": 287,
+  "sp": "NARRATOR",
+  "start": 746.2,
+  "en_dur": 1.52,
+  "slot": 2.46,
+  "budget": 40,
+  "en": "Grant knows what he'll do tomorrow."
+ },
+ {
+  "line": 288,
+  "sp": "NARRATOR",
+  "start": 748.66,
+  "en_dur": 0.82,
+  "slot": 1.6,
+  "budget": 25,
+  "en": "And Jim Fisk?"
+ },
+ {
+  "line": 289,
+  "sp": "NARRATOR",
+  "start": 750.26,
+  "en_dur": 2.3,
+  "slot": 3.5,
+  "budget": 59,
+  "en": "Jim Fisk knows the price is going up."
+ },
+ {
+  "line": 290,
+  "sp": "NARRATOR",
+  "start": 753.76,
+  "en_dur": 3.88,
+  "slot": 6.89,
+  "budget": 118,
+  "en": "So, what happens when all three clocks hit the same second?"
+ },
+ {
+  "line": 291,
+  "sp": "NARRATOR",
+  "start": 760.65,
+  "en_dur": 4.94,
+  "slot": 5.28,
+  "budget": 90,
+  "en": "Friday, September 24th. Most of this morning comes from one historian, E."
+ },
+ {
+  "line": 292,
+  "sp": "NARRATOR",
+  "start": 765.93,
+  "en_dur": 2.3,
+  "slot": 2.76,
+  "budget": 46,
+  "en": "Benjamin Andrews, writing decades later."
+ },
+ {
+  "line": 293,
+  "sp": "NARRATOR",
+  "start": 768.69,
+  "en_dur": 4.5,
+  "slot": 5.12,
+  "budget": 87,
+  "en": "So, by his account, the room is full two hours before trading opens."
+ },
+ {
+  "line": 294,
+  "sp": "NARRATOR",
+  "start": 773.81,
+  "en_dur": 2.28,
+  "slot": 2.7,
+  "budget": 45,
+  "en": "Fisk's broker is a man named Albert Spires."
+ },
+ {
+  "line": 295,
+  "sp": "NARRATOR",
+  "start": 776.51,
+  "en_dur": 0.82,
+  "slot": 1.28,
+  "budget": 20,
+  "en": "His orders are simple."
+ },
+ {
+  "line": 296,
+  "sp": "NARRATOR",
+  "start": 777.79,
+  "en_dur": 0.18,
+  "slot": 0.72,
+  "budget": 10,
+  "en": "Buy."
+ },
+ {
+  "line": 297,
+  "sp": "SPEYERS",
+  "start": 778.51,
+  "en_dur": 1.48,
+  "slot": 2.32,
+  "budget": 38,
+  "en": "One forty -five. I'm buying."
+ },
+ {
+  "line": 298,
+  "sp": "SPEYERS",
+  "start": 780.83,
+  "en_dur": 1.28,
+  "slot": 1.28,
+  "budget": 20,
+  "en": "One fifty. Who sells?"
+ },
+ {
+  "line": 299,
+  "sp": "NARRATOR",
+  "start": 782.11,
+  "en_dur": 1.58,
+  "slot": 2.16,
+  "budget": 35,
+  "en": "One forty -five."
+ },
+ {
+  "line": 300,
+  "sp": "NARRATOR",
+  "start": 784.27,
+  "en_dur": 0.72,
+  "slot": 1.2,
+  "budget": 18,
+  "en": "One forty -nine."
+ },
+ {
+  "line": 301,
+  "sp": "NARRATOR",
+  "start": 785.47,
+  "en_dur": 0.48,
+  "slot": 1.16,
+  "budget": 18,
+  "en": "One fifty."
+ },
+ {
+  "line": 302,
+  "sp": "NARRATOR",
+  "start": 786.63,
+  "en_dur": 1.78,
+  "slot": 2.24,
+  "budget": 37,
+  "en": "Men in the crowd threaten to shoot him."
+ },
+ {
+  "line": 303,
+  "sp": "CROWD 1",
+  "start": 788.87,
+  "en_dur": 1.38,
+  "slot": 2.14,
+  "budget": 35,
+  "en": "Somebody shoot that man."
+ },
+ {
+  "line": 304,
+  "sp": "SPEYERS",
+  "start": 791.01,
+  "en_dur": 0.46,
+  "slot": 0.78,
+  "budget": 11,
+  "en": "Then shoot."
+ },
+ {
+  "line": 305,
+  "sp": "SPEYERS",
+  "start": 791.79,
+  "en_dur": 0.74,
+  "slot": 1.38,
+  "budget": 22,
+  "en": "One fifty -four."
+ },
+ {
+  "line": 306,
+  "sp": "NARRATOR",
+  "start": 793.17,
+  "en_dur": 0.62,
+  "slot": 0.96,
+  "budget": 14,
+  "en": "He keeps going."
+ },
+ {
+  "line": 307,
+  "sp": "NARRATOR",
+  "start": 794.13,
+  "en_dur": 2.46,
+  "slot": 3.08,
+  "budget": 51,
+  "en": "Fifty -one, fifty -two, fifty -four,"
+ },
+ {
+  "line": 308,
+  "sp": "NARRATOR",
+  "start": 797.21,
+  "en_dur": 0.78,
+  "slot": 1.36,
+  "budget": 21,
+  "en": "one fifty -five."
+ },
+ {
+  "line": 309,
+  "sp": "NARRATOR",
+  "start": 798.57,
+  "en_dur": 0.72,
+  "slot": 1.04,
+  "budget": 16,
+  "en": "You know this number."
+ },
+ {
+  "line": 310,
+  "sp": "NARRATOR",
+  "start": 799.61,
+  "en_dur": 1.02,
+  "slot": 1.28,
+  "budget": 20,
+  "en": "This is where we came in."
+ },
+ {
+  "line": 311,
+  "sp": "FISK",
+  "start": 800.89,
+  "en_dur": 0.76,
+  "slot": 1.14,
+  "budget": 17,
+  "en": "Take all of it."
+ },
+ {
+  "line": 312,
+  "sp": "FISK",
+  "start": 802.03,
+  "en_dur": 0.5,
+  "slot": 2.02,
+  "budget": 33,
+  "en": "Two hundred."
+ },
+ {
+  "line": 313,
+  "sp": "NARRATOR",
+  "start": 804.05,
+  "en_dur": 1.38,
+  "slot": 1.9,
+  "budget": 31,
+  "en": "Now, look at the two counters."
+ },
+ {
+  "line": 314,
+  "sp": "NARRATOR",
+  "start": 805.95,
+  "en_dur": 0.8,
+  "slot": 1.24,
+  "budget": 19,
+  "en": "Fisk's is climbing."
+ },
+ {
+  "line": 315,
+  "sp": "NARRATOR",
+  "start": 807.19,
+  "en_dur": 0.92,
+  "slot": 1.46,
+  "budget": 23,
+  "en": "Gould's has gone dark."
+ }
+]

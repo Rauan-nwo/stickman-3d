@@ -1,0 +1,583 @@
+{
+ "total_s": 995.68,
+ "beats": {
+  "2": {
+   "file_dur": 137.013,
+   "from": 1.1,
+   "to": 136.41,
+   "dur": 135.31,
+   "words": 322,
+   "wpm": 142.8,
+   "windows_s": 6.18,
+   "wpm_no_windows": 149.6
+  },
+  "3": {
+   "file_dur": 84.5,
+   "from": 1.1,
+   "to": 83.9,
+   "dur": 82.8,
+   "words": 203,
+   "wpm": 147.1,
+   "windows_s": 0,
+   "wpm_no_windows": 147.1
+  },
+  "4": {
+   "file_dur": 87.375,
+   "from": 2.0,
+   "to": 86.78,
+   "dur": 84.78,
+   "words": 191,
+   "wpm": 135.2,
+   "windows_s": 9.33,
+   "wpm_no_windows": 151.9
+  },
+  "5": {
+   "file_dur": 76.969,
+   "from": 1.1,
+   "to": 76.37,
+   "dur": 75.27,
+   "words": 170,
+   "wpm": 135.5,
+   "windows_s": 7.83,
+   "wpm_no_windows": 151.2
+  },
+  "6": {
+   "file_dur": 24.18,
+   "from": 1.1,
+   "to": 23.58,
+   "dur": 22.48,
+   "words": 49,
+   "wpm": 130.8,
+   "windows_s": 0,
+   "wpm_no_windows": 130.8
+  },
+  "7": {
+   "file_dur": 92.687,
+   "from": 2.0,
+   "to": 92.09,
+   "dur": 90.09,
+   "words": 191,
+   "wpm": 127.2,
+   "windows_s": 14.93,
+   "wpm_no_windows": 152.5
+  },
+  "8": {
+   "file_dur": 47.6,
+   "from": 1.1,
+   "to": 47.0,
+   "dur": 45.9,
+   "words": 84,
+   "wpm": 109.8,
+   "windows_s": 11.03,
+   "wpm_no_windows": 144.5
+  },
+  "9": {
+   "file_dur": 131.044,
+   "from": 1.1,
+   "to": 130.44,
+   "dur": 129.34,
+   "words": 247,
+   "wpm": 114.6,
+   "windows_s": 23.66,
+   "wpm_no_windows": 140.2
+  },
+  "10": {
+   "file_dur": 116.374,
+   "from": 2.0,
+   "to": 115.77,
+   "dur": 113.77,
+   "words": 231,
+   "wpm": 121.8,
+   "windows_s": 21.82,
+   "wpm_no_windows": 150.7
+  },
+  "11": {
+   "file_dur": 41.982,
+   "from": 1.1,
+   "to": 41.38,
+   "dur": 40.28,
+   "words": 75,
+   "wpm": 111.7,
+   "windows_s": 5.0,
+   "wpm_no_windows": 127.5
+  },
+  "12": {
+   "file_dur": 79.05,
+   "from": 2.0,
+   "to": 78.45,
+   "dur": 76.45,
+   "words": 171,
+   "wpm": 134.2,
+   "windows_s": 6.98,
+   "wpm_no_windows": 147.7
+  },
+  "13": {
+   "file_dur": 76.904,
+   "from": 1.1,
+   "to": 74.4,
+   "dur": 73.3,
+   "words": 164,
+   "wpm": 134.2,
+   "windows_s": 4.85,
+   "wpm_no_windows": 143.7
+  }
+ },
+ "zones": {
+  "rest_135-137": {
+   "from": 110.78,
+   "to": 130.44,
+   "dur": 19.66,
+   "words": 43,
+   "wpm": 131.2,
+   "windows_s": 0,
+   "wpm_no_windows": 131.2
+  },
+  "count_142": {
+   "from": 24.29,
+   "to": 27.62,
+   "dur": 3.33,
+   "words": 6,
+   "wpm": 108.1,
+   "windows_s": 0,
+   "wpm_no_windows": 108.1
+  },
+  "count_144": {
+   "from": 34.59,
+   "to": 38.2,
+   "dur": 3.61,
+   "words": 6,
+   "wpm": 99.7,
+   "windows_s": 0,
+   "wpm_no_windows": 99.7
+  },
+  "final_190-192": {
+   "from": 50.03,
+   "to": 74.4,
+   "dur": 24.37,
+   "words": 61,
+   "wpm": 150.2,
+   "windows_s": 0,
+   "wpm_no_windows": 150.2
+  },
+  "line_151": {
+   "from": 73.4,
+   "to": 79.47,
+   "dur": 6.07,
+   "words": 7,
+   "wpm": 69.2,
+   "windows_s": 0,
+   "wpm_no_windows": 69.2
+  }
+ },
+ "all": {
+  "words": 2098,
+  "wpm_file": 126.4,
+  "wpm_no_windows": 142.7,
+  "wpm_inside_lines": 173.5
+ },
+ "per_line_wpm": {
+  "16": 116.6,
+  "17": 189.9,
+  "18": 221.1,
+  "19": 268.9,
+  "20": 234.8,
+  "21": 185.4,
+  "22": 151.1,
+  "23": 158.7,
+  "24": 147.9,
+  "25": 178.2,
+  "26": 279.1,
+  "27": 196.9,
+  "28": 177.7,
+  "29": 207.7,
+  "30": 203.9,
+  "31": 162.2,
+  "32": 179.4,
+  "33": 146.3,
+  "34": 186.8,
+  "35": 152.4,
+  "36": 150.0,
+  "37": 158.3,
+  "38": 180.0,
+  "39": 177.7,
+  "40": 199.5,
+  "41": 197.5,
+  "42": 148.1,
+  "43": 210.2,
+  "44": 187.5,
+  "45": 174.8,
+  "46": 244.9,
+  "47": 166.3,
+  "48": 182.6,
+  "49": 195.6,
+  "50": 208.8,
+  "51": 201.4,
+  "52": 187.5,
+  "53": 177.5,
+  "54": 190.5,
+  "55": 168.9,
+  "56": 229.5,
+  "57": 245.9,
+  "58": 227.3,
+  "59": 150.2,
+  "60": 164.4,
+  "61": 180.6,
+  "62": 112.1,
+  "63": 173.4,
+  "64": 200.4,
+  "65": 153.2,
+  "66": 211.3,
+  "67": 204.5,
+  "68": 223.9,
+  "69": 223.4,
+  "70": 162.9,
+  "71": 192.9,
+  "72": 237.9,
+  "73": 197.0,
+  "74": 224.3,
+  "75": 225.0,
+  "76": 153.7,
+  "77": 196.9,
+  "78": 206.2,
+  "79": 174.5,
+  "80": 191.2,
+  "81": 146.9,
+  "82": 207.5,
+  "83": 148.8,
+  "84": 176.7,
+  "85": 175.7,
+  "86": 194.0,
+  "87": 169.3,
+  "88": 143.7,
+  "89": 155.7,
+  "90": 204.9,
+  "91": 138.3,
+  "92": 153.8,
+  "93": 153.8,
+  "94": 182.5,
+  "95": 189.1,
+  "96": 186.9,
+  "97": 141.6,
+  "98": 162.2,
+  "99": 197.4,
+  "100": 188.7,
+  "101": 175.3,
+  "102": 168.8,
+  "103": 179.7,
+  "104": 222.7,
+  "105": 174.6,
+  "106": 176.5,
+  "107": 110.4,
+  "108": 168.0,
+  "109": 160.5,
+  "110": 156.9,
+  "111": 219.5,
+  "112": 146.7,
+  "113": 172.2,
+  "114": 156.1,
+  "115": 149.1,
+  "116": 182.4,
+  "117": 175.5,
+  "118": 167.0,
+  "119": 232.3,
+  "120": 211.8,
+  "121": 150.7,
+  "122": 140.1,
+  "123": 203.4,
+  "124": 174.8,
+  "125": 224.8,
+  "126": 139.1,
+  "127": 160.2,
+  "128": 221.4,
+  "129": 208.2,
+  "130": 173.6,
+  "131": 129.1,
+  "132": 205.7,
+  "133": 127.2,
+  "134": 238.1,
+  "135": 141.4,
+  "136": 157.2,
+  "137": 172.6,
+  "138": 94.2,
+  "139": 152.1,
+  "140": 175.3,
+  "141": 176.5,
+  "142": 108.1,
+  "143": 250.0,
+  "144": 99.7,
+  "145": 206.9,
+  "146": 190.2,
+  "147": 200.5,
+  "148": 204.4,
+  "149": 157.5,
+  "150": 209.7,
+  "151": 69.2,
+  "152": 125.0,
+  "153": 123.4,
+  "154": 118.4,
+  "155": 160.0,
+  "156": 197.0,
+  "157": 153.2,
+  "158": 203.2,
+  "159": 183.2,
+  "160": 144.7,
+  "161": 169.0,
+  "162": 257.1,
+  "163": 202.9,
+  "164": 126.2,
+  "165": 159.1,
+  "166": 274.9,
+  "167": 234.4,
+  "168": 180.3,
+  "169": 185.8,
+  "170": 128.2,
+  "171": 161.5,
+  "172": 220.8,
+  "173": 149.1,
+  "174": 119.6,
+  "175": 143.9,
+  "176": 148.1,
+  "177": 147.3,
+  "178": 251.0,
+  "179": 165.4,
+  "180": 238.1,
+  "181": 198.3,
+  "182": 109.6,
+  "183": 175.8,
+  "184": 169.0,
+  "185": 172.6,
+  "186": 154.2,
+  "187": 113.6,
+  "188": 179.8,
+  "189": 217.5,
+  "190": 151.7,
+  "191": 188.1,
+  "192": 176.6
+ },
+ "base_gap_by_zone": {
+  "10": 0.35,
+  "11": 1.6,
+  "12": 0.43,
+  "13": 0.73,
+  "2": 0.89,
+  "3": 1.51,
+  "4": 0.9,
+  "5": 0.88,
+  "6": 1.6,
+  "7": 0.9,
+  "8": 0.35,
+  "9": 0.61,
+  "final": 1.6,
+  "rest": 1.6
+ },
+ "lufs": -16.1,
+ "peak_dbfs": -1.2,
+ "limited_samples": 111645,
+ "chars_lufs": {
+  "001_fisk.wav": -16.0,
+  "002_fisk.wav": -17.3,
+  "003_gould.wav": -23.0,
+  "004_corbin.wav": -20.0,
+  "005_gould.wav": -23.0,
+  "006_butterfield.wav": -20.0,
+  "007_juliagrant.wav": -20.0,
+  "008_gould.wav": -23.0,
+  "009_grant.wav": -21.0,
+  "010_fisk.wav": -16.7,
+  "011_grant.wav": -21.0,
+  "012_broker.wav": -20.0,
+  "013_gould.wav": -23.0,
+  "014_fisk.wav": -16.2,
+  "015_grant.wav": -21.0,
+  "016_grant.wav": -21.0,
+  "017_fisk.wav": -18.5,
+  "018_gould.wav": -23.0,
+  "019_corbin.wav": -20.2,
+  "020_gould.wav": -23.0,
+  "021_fisk.wav": -16.0,
+  "022_fisk.wav": -16.2,
+  "023_fisk.wav": -16.7,
+  "024_broker.wav": -20.0,
+  "025_gould.wav": -23.0,
+  "026_boutwell.wav": -20.0,
+  "027_grant.wav": -21.0,
+  "028_gould.wav": -23.0,
+  "029_fisk.wav": -20.0,
+  "030_speyers.wav": -16.9,
+  "031_speyers.wav": -16.8,
+  "032_crowd1.wav": -16.0,
+  "033_speyers.wav": -16.0,
+  "034_fisk.wav": -16.0,
+  "035_grant.wav": -21.0,
+  "036_crowd2.wav": -17.8,
+  "037_fisk.wav": -20.0,
+  "038_fisk.wav": -20.0,
+  "039_speyers.wav": -18.3,
+  "040_garfield.wav": -20.0,
+  "041_fisk.wav": -17.0,
+  "042_broker.wav": -20.0,
+  "043_gould.wav": -22.9
+ },
+ "issues": {
+  "n22": {
+   "diff": [
+    "'leupp' -> 'loop'"
+   ],
+   "cut_tail": false,
+   "raw_clip": 0
+  },
+  "n59": {
+   "diff": [
+    "'jennie' -> 'jenny'"
+   ],
+   "cut_tail": false,
+   "raw_clip": 0
+  },
+  "c6": {
+   "diff": [
+    "'a loan' -> 'alone'"
+   ],
+   "cut_tail": false,
+   "raw_clip": 0
+  },
+  "n67": {
+   "diff": [
+    "'in' -> 'and'"
+   ],
+   "cut_tail": false,
+   "raw_clip": 0
+  },
+  "c13": {
+   "diff": [
+    "'buy' -> 'bye'"
+   ],
+   "cut_tail": false,
+   "raw_clip": 0
+  },
+  "n96": {
+   "diff": [
+    "'eighth' -> '#'"
+   ],
+   "cut_tail": false,
+   "raw_clip": 0
+  },
+  "n97": {
+   "diff": [
+    "'twelfth' -> '#'"
+   ],
+   "cut_tail": false,
+   "raw_clip": 0
+  },
+  "c16": {
+   "diff": [
+    "'write' -> 'right'"
+   ],
+   "cut_tail": false,
+   "raw_clip": 0
+  },
+  "n107": {
+   "diff": [
+    "'second' -> ''"
+   ],
+   "cut_tail": false,
+   "raw_clip": 0
+  },
+  "n112": {
+   "diff": [
+    "'jennie' -> 'jenny'",
+    "'jennie' -> 'jenny'"
+   ],
+   "cut_tail": false,
+   "raw_clip": 0
+  },
+  "n138": {
+   "diff": [
+    "'fourth' -> ''"
+   ],
+   "cut_tail": false,
+   "raw_clip": 0
+  },
+  "n141": {
+   "diff": [
+    "'buy' -> 'bye'"
+   ],
+   "cut_tail": false,
+   "raw_clip": 0
+  },
+  "n143": {
+   "diff": [
+    "'threaten' -> 'threatened'"
+   ],
+   "cut_tail": false,
+   "raw_clip": 0
+  },
+  "c35": {
+   "diff": [
+    "'sell' -> 'cell'"
+   ],
+   "cut_tail": false,
+   "raw_clip": 0
+  },
+  "c36": {
+   "diff": [
+    "\"treasury's\" -> 'treasury'",
+    "\"treasury's\" -> 'treasury'"
+   ],
+   "cut_tail": false,
+   "raw_clip": 0
+  },
+  "n160": {
+   "diff": [
+    "\"andrews's\" -> \"andrews'\""
+   ],
+   "cut_tail": false,
+   "raw_clip": 0
+  },
+  "n164": {
+   "diff": [
+    "'cents' -> ''"
+   ],
+   "cut_tail": false,
+   "raw_clip": 0
+  },
+  "n182": {
+   "diff": [
+    "'sixth' -> ''"
+   ],
+   "cut_tail": false,
+   "raw_clip": 0
+  }
+ },
+ "final_diff": [
+  "'leupp' -> 'loop'",
+  "'leupp' -> 'leup'",
+  "'cheap' -> ''",
+  "'cornelius' -> \"cornelia's\"",
+  "'' -> 'road'",
+  "'jennie' -> 'jenny'",
+  "'in' -> 'and'",
+  "'gold' -> 'gould'",
+  "'turned' -> 'turn'",
+  "'that' -> 'at'",
+  "'eighth' -> '#'",
+  "'' -> 'gold'",
+  "'twelfth' -> '#'",
+  "'second' -> ''",
+  "'one and # quarter' -> ''",
+  "'jennie' -> 'jenny'",
+  "'jennie' -> 'jenny'",
+  "'and' -> 'in'",
+  "'and he' -> 'any'",
+  "'fourth' -> ''",
+  "'speyers' -> 'spires'",
+  "'buy one' -> 'bye'",
+  "\"gould's\" -> \"goold's\"",
+  "'boutwell' -> 'batwell'",
+  "'weight of' -> 'way to'",
+  "\"andrews's\" -> \"andrews'\"",
+  "'cents' -> ''",
+  "'sixth' -> ''",
+  "'jay' -> 'road j'"
+ ],
+ "final_asr": "Roxbury, New York, 1836, a poor dairy farm. A boy is born here, Jason Gould. Later he trims the name down to Jay. He pays for his own schooling by keeping the books at a blacksmith's shop. A kid who learns early that the man with the ledger knows more than the man with the hammer. And remember this farm, we're coming back to it. By 1856, he's a partner in a tannery in Pennsylvania. He buys out one partner, then finds another, Charles Loop. Then comes the panic of 1857. Leup is ruined. And Gould? He buys up the partnership's property. Okay, notice the pattern? A partner goes down and Gould ends up with the property. Hold on to that. About 10 years later, he's on Wall Street, fighting over a railroad called the Erie. Cornelia's Vanderbilt wants to buy it? So Gould and his partners simply issue new shares. The more he buys, the more they make. Arrest warrants go out, so they run across the Hudson to a hotel in Jersey City out of New York's reach. With six million dollars, or seven, the sources can't agree. Then Gould travels to Albany, to the state legislature, reportedly with about half a million dollars in cash. And the legislature makes the new shares legal. And Jay Gould becomes president of the Erie. But a quiet man needs somebody loud, right? Meet Jim Fisk. He's called Colonel, nominal commander of a National Guard regiment. He owns an actual opera house. The railroad's offices are inside it. Next door, he keeps an apartment for his mistress, Josie Mansfield, and he builds a covered passage between the two buildings. Polite society can't stand him. The working men of New York love him. So that's the team. One you never see, and one you can't miss. They've survived Vanderbilt. Now Gould wants something bigger. But what's bigger than a railroad? Road. Gold. Give me 60 seconds on money. Stay with me. After the Civil War, America runs on paper dollars, greenbacks, and you can't trade them in for gold. So gold has a price of its own in paper. In August 1869, the board in the gold room says about $132, meaning $132 paper dollars buys $100 in gold. Here's the trick. This market is small. Brokers here sell gold they've only borrowed, so if one buyer quietly holds more claims than there's gold in town, they all pay his price. That's a corner. It's like owning every umbrella in town on the day it rains. Gould's ring will end up with claims on $50 to $60 million, about three times the gold publicly on offer in New York. So who's the mark? Not one rich fool, the whole market. One problem, it's sitting in a vault. The U .S. Treasury holds about $100 million in gold, and Secretary Boutwell has been selling it. If Washington sells, the corner is dead. So Gould doesn't have to beat the government. He needs it to do nothing. But how do you get a president to do nothing? You start with his family. This is Abel Corbin, a former Washington official, and, more to the point, he's married to Jenny Grant, the president's sister. With Corbin's backing, a new man lands in the Treasury's New York office, General Daniel Butterfield. Butterfield receives a check for $10 ,000. One source calls it a loan. His salary? $8 ,000. A year. But Gould wants someone closer. So he opens an account. Half a million dollars in gold in the name of Horace Porter, Grant's secretary. And Porter says no. In writing. That's your account in the name of the president's secretary. Then Corbin tries the first lady, a half share and a quarter of a million dollars in bonds. She turns it down too. But what if Porter had said yes? Imagine, every message to the president crosses one desk, and the man at that desk owns Gould. Gould wouldn't need a brother -in -law. He'd have the front door. But that's not what happened. What happened? two people close to Grant turn the money down. So he'd have to work on the president himself. But where do you corner a president? On a boat. June 1869. Grant spends an evening in Jim Fisk's box at the theater. Then he boards a Fisk and Gould steamboat bound for Fall River. Dinner is served and we'll watch it twice. Version one is Gould's, the way he later told it to Congress. He lays out a theory. Expensive gold means a cheap dollar. A cheap dollar means American grain sells abroad. Farmers get rich. Everybody's happy. So the government should simply leave gold alone. Grant listens. And then, by Gould's own account, he says the country's prosperity is fictitious. And at the bubble, Gould said the remark landed on them like a wet blanket. Now, same table, the other chair. Grant left no version of this dinner, so this one we're imagining. A small man leaning in, a loud man filling glasses, both very curious what a president thinks about gold. That's your dinner on a steamboat. One dinner, two memories. So who do you believe? Either way, it sounded a lot like no, but pause. Back in the gold room, the board says 150. Fisk is still shouting, that door is still closed. And here's a question for you. If the President of the United States had just told you no, would you stop? Most people would, but Jay Gould kept buying. After that, the ring keeps finding the president, at Corbin's mansion, in Gould's car on the Erie, in Newport. And Gould's position grows, from $10 million to $18 million. It isn't smooth. In two days in early September, he loses more than $100 ,000. And now the loud one is in. By one estimate, Jim Fisk puts about $7 million into gold. On September 8th, he's reported bragging that he's still got gold. Now cut to another desk. Washington. September 12th. Grant tells Secretary Boutwell don't sell gold. Not yet. Two men at two desks. Neither can see the other. And Corbin pushes his luck. He writes to the president, please keep the government out of the gold market. Why would his brother -in -law care so much about gold? Grant asks himself the same thing. And the first lady writes a letter. Not to Corbin, to Corbin's wife. We don't have her exact words, so we won't invent them. We know it was a rebuke. That's the letter from the First Lady. You've seen the envelope. Jay Gould hasn't. But in New York, nobody knows. And the numbers look beautiful. Wednesday, September 22nd. Gold closes at $141. On paper, the ring makes about $1 .75 million. In a day. That's General Butterfield's salary. For more than 200 years. Fisk is celebrating. Honestly, I would be too. But you know something? They don't. Follow the envelope. From Grant to Julia. From Julia to Jenny, his sister. From Jenny to her husband. And from Corbin to Jay Gould. The game is blown. And the chain has one more link. Jim Fisk. Right? Gold Room, 155. The clock is louder. Remember that closed door? Here's how it got closed. First, Gould makes Corbin an offer. $100 ,000 to get out of the speculation. Then, in this part we're imagining, he walks to his partner's office. He raises his hand to knock. And he doesn't. Here's what the accounts say. Gould starts selling, quietly, through his own firms, while Fisk keeps buying. Thursday, September 23rd. Gold closes at 144 and a half. And in the gold room, according to one early account, Fisk offers a bet. Nobody takes it. Let's put Gould in the room. He looks at his partner. Any nods. Nice moment, partners. Now watch it again. Same second, same nod, but look under the table. A note passed to a broker. One word on it. The note is our picture. The selling comes from later accounts and some call it plain hedging. So that's your $50 ,000 bet that nobody would take. Meanwhile, Washington, same Thursday, Grant and Boutwell agree, if gold keeps climbing, the treasury sells. But what if Gould had knocked? Two partners, selling together, the price slides on Thursday, no Friday, no telegram. But that's not what happened. Thursday night, the gold room is empty. Take a breath. Gould knows about the letter, Grant knows what he'll do tomorrow, and Jim Fisk? Jim Fisk knows the price is going up. So what happens when all three clocks hit the same second? Friday, September 24th. Most of this morning comes from one historian, E. Benjamin Andrews, writing decades later. So, by his account. The room is full two hours before trading opens. Fisk's broker is a man named Albert Spires. His orders are simple. Bye. 145, 149, 150. Men in the crowd threaten to shoot him. He keeps going. 51, 52, 54, 155. You know this number. This is where we came in. Now look at the two counters. Fisk's is climbing. Goold's has gone dark. The price breaks above 160. How far above? The sources fight about it. And Fisk has a list. About 250 brokers he means to force to settle at 160. And in Washington, a quiet man finally says one word. Four million dollars of treasury gold. Batwell puts the order on the wire. Months. Days. Minutes. Three clocks. One second. That's your four million dollar telegram. 160 becomes 138. In minutes. Then 133. Four million against 50? Why did that work? By the same account, Fisk explained it best himself. Our phantom gold can't stand the way to the real stuff. And then, they say, he adds, An hour ago, he was the clown. Look at him now. He bought at the top, while, by most accounts, his partner sold. But hold that sympathy. You'll want it back. By Andrews' count, brokers who borrowed gold at $1 .35 must now settle, many at $1 .48. Within a week, stocks are down 20 % and then it leaves Wall Street. Remember the farm? Picture one just like it, a farmer with wheat to sell. Before $1 .40 a bushel, after $0 .77. About half of America's workers are farmers. He never set foot in the gold room. So, who paid for all this? Not the two partners. By one account, they dig in at the opera house, behind hired thugs, hiding from the crowd. That's your opera house guarded by thugs. And now, the third turn. Remember poor, betrayed Jim Fisk? He declares his orders off. He blames his own brokers. He just doesn't pay. And he still collects everything that's owed to him. Friendly judges, thieves' judges, Andrews calls them, block the claims against the ring. Congress investigates. The chairman is James Garfield. His report, in March 1870, clears Grant and condemns Gould and Corbin. Butterfield has already resigned. Condemned on paper. In our sources, that's where it ends. Did Gould get rich that Friday? Honestly, we don't know. One source says a small profit, another maybe 12 million, nobody's sure. What if that telegram had gone out a day later? Fisk's List, 250 brokers settling at 160. The corner works. But that's not what happened. So what did happen? To the loud one and the quiet one? January 6th, 1872, the Grand Central Hotel. Josie Mansfield has left Fisk for one of his partners, Edward Stokes. Stokes shoots him in the arm and the stomach. Fisk dies the next morning after naming his killer. Some 20 ,000 people file past his body in his own opera house. And the quiet one? Western Union, the Union Pacific Railroad. Road. J. Gould dies in 1892 at 56, tuberculosis. He leaves about $72 million, by one estimate around $2 .5 billion today. One more time, gold at $155, but now we're on the other side of that door. One of them shouted and became a legend. One of them whispered and died with $72 million. So tell me in the comments, the loud one, who pulls you in, or the quiet one, who gets out first, who's your partner? And if you think nobody would try this again, a century later, two brothers from Texas tried it with silver."
+}

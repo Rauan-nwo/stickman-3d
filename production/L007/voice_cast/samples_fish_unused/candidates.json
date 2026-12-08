@@ -1,0 +1,44 @@
+{
+ "_note": "Кандидаты из публичной библиотеки Fish (поиск search.py, лог search_log.txt). Без клонов знаменитостей/персонажей. text — проба: для героев сцены 1 их реплики из scene1/dialogue.md, для остальных — пробная фраза каста (не текст фильма).",
+ "GOULD": {"text": "[whispering] Sell. [break] [whispering] Quietly.", "cands": [
+   ["6b37f00d482d46ddb567fa45b736ca95", "whisper", "мужской, средних лет, мягкий шёпот — ровно его подача"],
+   ["c533f6b72d144c79a4101e6aeafec105", "Deep", "низкий, спокойный, серьёзный — сухость без эмоций"],
+   ["0bb16ec166d94bea98b74b4e21669fd5", "Seasoned Gravelly Voice", "низкий, глуховатый, спокойно-властный"]]},
+ "FISK": {"text": "[shouting] Fifty thousand dollars says gold hits two hundred! [break] [confused] Anybody?", "cands": [
+   ["58b3344db8b44d6ba27cc67dd908ccb2", "Theatrical Showman", "театральный, игривый, уверенный — зазывала"],
+   ["4d82b3d8b4f9461fbef6878963d6f0f0", "Jolly Shopkeeper", "весёлый, живой, экспрессивный"],
+   ["62b92e9d6805480884587040248fcad5", "Circus Ringmaster", "энергичный балаганный конферансье"]]},
+ "GRANT": {"text": "The bubble might as well be tapped.", "cands": [
+   ["3d40669a01e045329ab4d6d7e25ce10e", "Old man", "низкий, хрипловатый, расслабленный"],
+   ["c85f9b37de6c4aaf99afcc46e817a15d", "Deep Tired Voice", "низкий, усталый, мрачноватый"],
+   ["394578d869ee4f99aa6fa500ba664528", "old man", "низкий, хриплый, спокойный, весомый"]]},
+ "CORBIN": {"text": "The President is... [break] sympathetic, Mr. Gould.", "cands": [
+   ["f4011527d52045bebe004aa874695276", "old man", "пожилой, мягкий, тёплый — вкрадчивость"],
+   ["61851590741b4289b9aaac2e7ecda0f1", "old man", "пожилой, мягкий, медленный"],
+   ["192944b920ee44d2bb882abb1f166b53", "Classic Auctioneer", "пожилой, изысканно-вежливый"]]},
+ "JULIA": {"text": "Tell them the President is very much annoyed.", "cands": [
+   ["7b0e224b87454737a05e573d318e89ba", "Woman", "зрелый, спокойный, мягко-властный"],
+   ["38de3bb8dbf4469cafa3711183e8a748", "Woman", "средних лет, чёткий, деловой"],
+   ["e5653035f4bd402da1762114d0587e29", "Woman", "зрелый, глубокий, авторитетный"]]},
+ "BROKER_GOULD": {"text": "[nervous] [whispering] ...All of it, sir?", "cands": [
+   ["abbb9afc2d6c48eba3cf711be0bd2fc5", "Young man", "молодой, мягкий, спокойный"],
+   ["101578ace6564c469f2d92988bcf3b33", "Whisper", "молодой, мягкий, тёплый"],
+   ["9259a7392c454a1eb6436141abb5a558", "adam adam", "молодой мужской (L001 DRIVER)"]]},
+ "SPEYER": {"text": "[panicked] [shouting] It's falling! Sell! For God's sake, sell at any price!", "cands": [
+   ["22b7d90b2e0c4fcabe50c8548ae2ed84", "panicked voice", "средних лет, кричит в панике"],
+   ["8fdd935b9e7c429e8d7f73f2a73da570", "Panicked Yelling Voice", "молодой, высокий, паника"],
+   ["f0c0d467bd63495e8755d39b6fc8b85f", "Loud Shout", "молодой, громкие выкрики"]]},
+ "CROWD1": {"text": "[shouting] One fifty-five! Who's selling?", "cands": [
+   ["98d01e0585344b238f329d3ac6a8b4c9", "Raspy", "старший, низкий, хриплый — хриплый бас"],
+   ["f6b5ed2db26e45cc87e70229ea893d6e", "Gravelly Commander", "старший, низкий, гравийный"]]},
+ "CROWD2": {"text": "[shouting] Fifty-six! I'll take fifty-six!", "cands": [
+   ["ed04f81e801a469c8a260f1135b76914", "Energetic Tenor", "тенор, экспрессивный — высокий голос"],
+   ["e833acb0b6a04facae1c1448fece82e2", "Playful Young Tenor", "молодой тенор"]]},
+ "CROWD3": {"text": "[shouting] Fifty-four bid! Fifty-four!", "cands": [
+   ["f60294d5360d4157ba50c7c94d8ecec2", "Dynamic Auctioneer", "средний, уверенный, быстрый"],
+   ["b75defb1a5c949da9a6d972a448e360d", "Lively Auctioneer", "средний, энергичный"]]},
+ "OFFICIAL": {"text": "The Treasury will sell four million in gold tomorrow.", "cands": [
+   ["579746e8ac14438a9e6f23e170435a91", "Stern Official", "пожилой, низкий, официальный"],
+   ["4d801c05a9314e15996a2a8d00bac2b6", "old man", "ровный, уверенный, сухой"],
+   ["bf322df2096a46f18c579d0baa36f41d", "Adrian", "ровный, сухой (L001 OFFICIAL)"]]}
+}

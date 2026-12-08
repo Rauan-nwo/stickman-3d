@@ -1,0 +1,36 @@
+{
+ "_doc": "Разметка пробы рассказчика L007. Поля: n — номер строки script.md; zone; emo — <emotion> в начале строки; speed — voice_engine_settings.speed; gap — тишина ПЕРЕД строкой, с; gain — громкость строки при сборке, дБ к медиане; fit — atempo при сборке; soft — хвост после последней паузы тише на N дБ; text — слова script.md с метками Cartesia. Описание — marks.md.",
+ "segments": [
+  {"id": "hook", "title": "хук (строки 1–7)", "bed": "scene1", "bed_from": 0.0, "voice_at": 0.25, "bed_min_to": 30.0},
+  {"id": "breather", "title": "передышка (88–91)", "bed": "film", "bed_from": 385.857, "voice_at": 1.1, "bed_min_to": 410.036},
+  {"id": "climax", "title": "кульминация (147–154)", "bed": "film", "bed_from": 730.477, "voice_at": 1.0, "bed_min_to": 771.751},
+  {"id": "finale", "title": "финал (190–192)", "bed": "film", "bed_from": 967.804, "voice_at": 1.0, "bed_min_to": 995.677}
+ ],
+ "lines": [
+  {"n": 1, "zone": "hook", "emo": "mysterious", "speed": 82, "gap": 0.0, "gain": 0, "text": "New York. <break time=\"0.5s\"/> Friday, September 24th, 1869."},
+  {"n": 2, "zone": "hook", "emo": "serious", "speed": 84, "gap": 0.7, "gain": 1.0, "text": "In this room, <break time=\"0.25s\"/> men are screaming for gold."},
+  {"n": 3, "zone": "hook", "emo": "excited", "speed": 94, "gap": 0.5, "gain": 1.5, "text": "The loudest of them is Jim Fisk. <break time=\"0.3s\"/> He's buying everything."},
+  {"n": 4, "zone": "hook", "emo": "mysterious", "speed": 82, "gap": 0.9, "gain": -1.0, "text": "Behind that door sits his partner, Jay Gould. <break time=\"0.5s\"/> <volume ratio=\"0.8\"/> He isn't screaming. <break time=\"0.4s\"/> <volume ratio=\"0.6\"/> He's whispering."},
+  {"n": 5, "zone": "hook", "emo": "mysterious", "speed": 78, "gap": 0.7, "gain": -2.0, "soft": -5, "text": "<volume ratio=\"0.7\"/> And by most accounts, what he's whispering is: <break time=\"0.8s\"/> <speed ratio=\"0.8\"/> sell."},
+  {"n": 6, "zone": "hook", "emo": "serious", "speed": 80, "gap": 1.2, "gain": 0, "text": "Only one of these two men knows that the President of the United States is about to <break time=\"0.35s\"/> ruin them both."},
+  {"n": 7, "zone": "hook", "emo": "calm", "speed": 74, "gap": 0.9, "gain": -1.5, "fit": 0.92, "text": "He decided <break time=\"0.25s\"/> not to tell the other one."},
+
+  {"n": 88, "zone": "breather", "emo": "contemplative", "speed": 80, "gap": 0.0, "gain": -1.0, "text": "Pause. <break time=\"0.9s\"/> Back in the Gold Room, the board says one fifty."},
+  {"n": 89, "zone": "breather", "emo": "calm", "speed": 82, "gap": 0.7, "gain": -1.0, "text": "Fisk is still shouting. <break time=\"0.4s\"/> That door is still closed."},
+  {"n": 90, "zone": "breather", "emo": "curious", "speed": 84, "gap": 0.9, "gain": 0, "text": "And here's a question for you. <break time=\"0.6s\"/> If the President of the United States had just told you no <break time=\"0.4s\"/> — would you stop?"},
+  {"n": 91, "zone": "breather", "emo": "content", "speed": 82, "gap": 1.1, "gain": -0.5, "text": "Most people would. <break time=\"1.0s\"/> <emotion value=\"mysterious\"/> <volume ratio=\"0.85\"/> But Jay Gould kept buying."},
+
+  {"n": 147, "zone": "climax", "emo": "excited", "speed": 98, "gap": 0.0, "gain": 1.0, "text": "The price breaks above one sixty. <break time=\"0.3s\"/> How far above? <break time=\"0.3s\"/> The sources fight about it."},
+  {"n": 148, "zone": "climax", "emo": "determined", "speed": 102, "gap": 0.3, "gain": 1.5, "text": "And Fisk has a list. About two hundred and fifty brokers he means to force to settle <break time=\"0.3s\"/> — at one sixty."},
+  {"n": 149, "zone": "climax", "emo": "mysterious", "speed": 80, "gap": 1.2, "gain": -3.0, "text": "<volume ratio=\"0.7\"/> And in Washington, <break time=\"0.4s\"/> a quiet man finally says <break time=\"0.5s\"/> one word."},
+  {"n": 150, "zone": "climax", "emo": "serious", "speed": 86, "gap": 1.0, "gain": -0.5, "text": "Four million dollars of Treasury gold. <break time=\"0.5s\"/> Boutwell puts the order on the wire."},
+  {"n": 151, "zone": "climax", "emo": "contemplative", "speed": 76, "gap": 1.0, "gain": -1.0, "text": "Months. <break time=\"0.5s\"/> Days. <break time=\"0.4s\"/> Minutes. <break time=\"0.6s\"/> Three clocks. <break time=\"0.7s\"/> One second."},
+  {"n": 152, "zone": "climax", "emo": "serious", "speed": 84, "gap": 0.5, "gain": 0, "text": "That's your four-million-dollar telegram."},
+  {"n": 153, "zone": "climax", "emo": "sad", "speed": 80, "gap": 1.2, "gain": -1.0, "text": "One sixty becomes one thirty-eight. <break time=\"0.5s\"/> In minutes."},
+  {"n": 154, "zone": "climax", "emo": "sad", "speed": 74, "gap": 0.8, "gain": -2.0, "text": "Then <break time=\"0.3s\"/> one thirty-three."},
+
+  {"n": 190, "zone": "finale", "emo": "contemplative", "speed": 80, "gap": 0.0, "gain": 0, "text": "One of them shouted, <break time=\"0.3s\"/> and became a legend. <break time=\"0.7s\"/> One of them whispered, <break time=\"0.3s\"/> and died with <break time=\"0.3s\"/> seventy-two million."},
+  {"n": 191, "zone": "finale", "emo": "content", "speed": 88, "gap": 1.0, "gain": 0.5, "text": "So tell me in the comments. <break time=\"0.5s\"/> The loud one, who pulls you in? <break time=\"0.4s\"/> Or the quiet one, who gets out first? <break time=\"0.6s\"/> Who's your partner?"},
+  {"n": 192, "zone": "finale", "emo": "mysterious", "speed": 82, "gap": 1.0, "gain": -1.0, "text": "And if you think nobody would try this again… <break time=\"0.9s\"/> A century later, two brothers from Texas tried it with silver."}
+ ]
+}

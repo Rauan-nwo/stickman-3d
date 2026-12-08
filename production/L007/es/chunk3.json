@@ -1,0 +1,947 @@
+[
+ {
+  "line": 316,
+  "sp": "NARRATOR",
+  "start": 808.65,
+  "en_dur": 2.72,
+  "slot": 3.16,
+  "budget": 53,
+  "en": "The price breaks above one sixty. How far above?"
+ },
+ {
+  "line": 317,
+  "sp": "NARRATOR",
+  "start": 811.81,
+  "en_dur": 1.1,
+  "slot": 1.46,
+  "budget": 23,
+  "en": "The sources fight about it."
+ },
+ {
+  "line": 318,
+  "sp": "NARRATOR",
+  "start": 813.27,
+  "en_dur": 1.1,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "And Fisk has a list."
+ },
+ {
+  "line": 319,
+  "sp": "NARRATOR",
+  "start": 814.77,
+  "en_dur": 2.86,
+  "slot": 3.36,
+  "budget": 56,
+  "en": "About two hundred and fifty brokers he means to force to settle."
+ },
+ {
+  "line": 320,
+  "sp": "NARRATOR",
+  "start": 818.13,
+  "en_dur": 0.8,
+  "slot": 2.02,
+  "budget": 33,
+  "en": "At one sixty."
+ },
+ {
+  "line": 321,
+  "sp": "NARRATOR",
+  "start": 820.15,
+  "en_dur": 2.82,
+  "slot": 3.32,
+  "budget": 56,
+  "en": "And in Washington, a quiet man finally says."
+ },
+ {
+  "line": 322,
+  "sp": "NARRATOR",
+  "start": 823.47,
+  "en_dur": 0.46,
+  "slot": 1.02,
+  "budget": 15,
+  "en": "One word."
+ },
+ {
+  "line": 323,
+  "sp": "GRANT",
+  "start": 824.49,
+  "en_dur": 0.16,
+  "slot": 0.98,
+  "budget": 15,
+  "en": "Sell."
+ },
+ {
+  "line": 324,
+  "sp": "NARRATOR",
+  "start": 825.47,
+  "en_dur": 1.62,
+  "slot": 2.1,
+  "budget": 34,
+  "en": "Four million dollars of treasury gold."
+ },
+ {
+  "line": 325,
+  "sp": "NARRATOR",
+  "start": 827.57,
+  "en_dur": 1.28,
+  "slot": 4.31,
+  "budget": 73,
+  "en": "About well puts the order on the wire."
+ },
+ {
+  "line": 326,
+  "sp": "NARRATOR",
+  "start": 831.88,
+  "en_dur": 0.56,
+  "slot": 1.52,
+  "budget": 24,
+  "en": "Months."
+ },
+ {
+  "line": 327,
+  "sp": "NARRATOR",
+  "start": 833.4,
+  "en_dur": 0.28,
+  "slot": 1.28,
+  "budget": 20,
+  "en": "Days."
+ },
+ {
+  "line": 328,
+  "sp": "NARRATOR",
+  "start": 834.68,
+  "en_dur": 0.34,
+  "slot": 1.3,
+  "budget": 20,
+  "en": "Minutes."
+ },
+ {
+  "line": 329,
+  "sp": "NARRATOR",
+  "start": 835.98,
+  "en_dur": 0.6,
+  "slot": 1.48,
+  "budget": 23,
+  "en": "Three clocks."
+ },
+ {
+  "line": 330,
+  "sp": "NARRATOR",
+  "start": 837.46,
+  "en_dur": 0.44,
+  "slot": 0.9,
+  "budget": 13,
+  "en": "One second."
+ },
+ {
+  "line": 331,
+  "sp": "NARRATOR",
+  "start": 838.36,
+  "en_dur": 2.58,
+  "slot": 2.58,
+  "budget": 43,
+  "en": "That's your four million dollar telegram. Treasury"
+ },
+ {
+  "line": 332,
+  "sp": "CROWD 2",
+  "start": 840.94,
+  "en_dur": 0.66,
+  "slot": 1.42,
+  "budget": 22,
+  "en": "selling!"
+ },
+ {
+  "line": 333,
+  "sp": "CROWD 2",
+  "start": 842.36,
+  "en_dur": 0.52,
+  "slot": 1.36,
+  "budget": 21,
+  "en": "Treasury selling!"
+ },
+ {
+  "line": 334,
+  "sp": "NARRATOR",
+  "start": 843.72,
+  "en_dur": 1.92,
+  "slot": 2.52,
+  "budget": 41,
+  "en": "One sixty becomes one thirty -eight."
+ },
+ {
+  "line": 335,
+  "sp": "NARRATOR",
+  "start": 846.24,
+  "en_dur": 0.54,
+  "slot": 1.26,
+  "budget": 19,
+  "en": "In minutes."
+ },
+ {
+  "line": 336,
+  "sp": "NARRATOR",
+  "start": 847.5,
+  "en_dur": 1.28,
+  "slot": 2.0,
+  "budget": 32,
+  "en": "Then one thirty -three."
+ },
+ {
+  "line": 337,
+  "sp": "NARRATOR",
+  "start": 849.5,
+  "en_dur": 1.26,
+  "slot": 1.78,
+  "budget": 29,
+  "en": "Four million against fifty?"
+ },
+ {
+  "line": 338,
+  "sp": "NARRATOR",
+  "start": 851.28,
+  "en_dur": 0.82,
+  "slot": 1.34,
+  "budget": 21,
+  "en": "Why did that work?"
+ },
+ {
+  "line": 339,
+  "sp": "NARRATOR",
+  "start": 852.62,
+  "en_dur": 2.56,
+  "slot": 3.2,
+  "budget": 53,
+  "en": "By the same account, Fisk explained it best himself."
+ },
+ {
+  "line": 340,
+  "sp": "NARRATOR",
+  "start": 855.82,
+  "en_dur": 2.8,
+  "slot": 3.28,
+  "budget": 55,
+  "en": "Our phantom gold can't stand the weight of the real stuff."
+ },
+ {
+  "line": 341,
+  "sp": "NARRATOR",
+  "start": 859.1,
+  "en_dur": 2.18,
+  "slot": 2.68,
+  "budget": 44,
+  "en": "And then, they say, he adds."
+ },
+ {
+  "line": 342,
+  "sp": "FISK",
+  "start": 861.78,
+  "en_dur": 2.28,
+  "slot": 2.8,
+  "budget": 46,
+  "en": "Somebody has run a saw right into us."
+ },
+ {
+  "line": 343,
+  "sp": "NARRATOR",
+  "start": 864.58,
+  "en_dur": 1.26,
+  "slot": 1.86,
+  "budget": 30,
+  "en": "An hour ago, he was the clown."
+ },
+ {
+  "line": 344,
+  "sp": "NARRATOR",
+  "start": 866.44,
+  "en_dur": 4.8,
+  "slot": 5.26,
+  "budget": 89,
+  "en": "Look at him now. He bought at the top, while, by most accounts, his partner sold."
+ },
+ {
+  "line": 345,
+  "sp": "NARRATOR",
+  "start": 871.7,
+  "en_dur": 0.96,
+  "slot": 1.54,
+  "budget": 24,
+  "en": "But hold that sympathy."
+ },
+ {
+  "line": 346,
+  "sp": "NARRATOR",
+  "start": 873.24,
+  "en_dur": 1.0,
+  "slot": 2.74,
+  "budget": 45,
+  "en": "You'll want it back."
+ },
+ {
+  "line": 347,
+  "sp": "NARRATOR",
+  "start": 875.98,
+  "en_dur": 1.16,
+  "slot": 1.76,
+  "budget": 28,
+  "en": "By Andrews' account,"
+ },
+ {
+  "line": 348,
+  "sp": "NARRATOR",
+  "start": 877.74,
+  "en_dur": 3.2,
+  "slot": 4.0,
+  "budget": 67,
+  "en": "brokers who borrowed gold at one thirty -five must now settle."
+ },
+ {
+  "line": 349,
+  "sp": "NARRATOR",
+  "start": 881.74,
+  "en_dur": 1.28,
+  "slot": 2.86,
+  "budget": 47,
+  "en": "Many at one forty -eight."
+ },
+ {
+  "line": 350,
+  "sp": "NARRATOR",
+  "start": 884.6,
+  "en_dur": 2.82,
+  "slot": 4.34,
+  "budget": 73,
+  "en": "Within a week, stocks are down twenty percent."
+ },
+ {
+  "line": 351,
+  "sp": "NARRATOR",
+  "start": 888.94,
+  "en_dur": 1.5,
+  "slot": 2.7,
+  "budget": 45,
+  "en": "And then it leaves Wall Street."
+ },
+ {
+  "line": 352,
+  "sp": "NARRATOR",
+  "start": 891.64,
+  "en_dur": 0.74,
+  "slot": 1.34,
+  "budget": 21,
+  "en": "Remember the farm?"
+ },
+ {
+  "line": 353,
+  "sp": "NARRATOR",
+  "start": 892.98,
+  "en_dur": 2.66,
+  "slot": 4.2,
+  "budget": 71,
+  "en": "Picture one just like it. A farmer with wheat to sell."
+ },
+ {
+  "line": 354,
+  "sp": "NARRATOR",
+  "start": 897.18,
+  "en_dur": 2.26,
+  "slot": 2.68,
+  "budget": 44,
+  "en": "Before, a dollar forty a bushel."
+ },
+ {
+  "line": 355,
+  "sp": "NARRATOR",
+  "start": 899.86,
+  "en_dur": 1.58,
+  "slot": 3.3,
+  "budget": 55,
+  "en": "After, seventy -seven cents."
+ },
+ {
+  "line": 356,
+  "sp": "NARRATOR",
+  "start": 903.16,
+  "en_dur": 2.54,
+  "slot": 3.92,
+  "budget": 66,
+  "en": "About half of America's workers are farmers."
+ },
+ {
+  "line": 357,
+  "sp": "NARRATOR",
+  "start": 907.08,
+  "en_dur": 1.96,
+  "slot": 7.75,
+  "budget": 133,
+  "en": "He never set foot in the gold room."
+ },
+ {
+  "line": 358,
+  "sp": "NARRATOR",
+  "start": 914.83,
+  "en_dur": 1.3,
+  "slot": 3.97,
+  "budget": 67,
+  "en": "So who paid for all this?"
+ },
+ {
+  "line": 359,
+  "sp": "NARRATOR",
+  "start": 918.8,
+  "en_dur": 1.06,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Not the two partners."
+ },
+ {
+  "line": 360,
+  "sp": "NARRATOR",
+  "start": 920.3,
+  "en_dur": 5.4,
+  "slot": 5.86,
+  "budget": 100,
+  "en": "By one account, they dig in at the opera house, behind hired thugs, hiding from the crowd."
+ },
+ {
+  "line": 361,
+  "sp": "NARRATOR",
+  "start": 926.16,
+  "en_dur": 2.16,
+  "slot": 2.82,
+  "budget": 47,
+  "en": "That's your opera house, guarded by thugs."
+ },
+ {
+  "line": 362,
+  "sp": "NARRATOR",
+  "start": 928.98,
+  "en_dur": 1.66,
+  "slot": 2.22,
+  "budget": 36,
+  "en": "And now, the third turn."
+ },
+ {
+  "line": 363,
+  "sp": "NARRATOR",
+  "start": 931.2,
+  "en_dur": 2.36,
+  "slot": 2.86,
+  "budget": 47,
+  "en": "Remember poor, betrayed Jim Fisk?"
+ },
+ {
+  "line": 364,
+  "sp": "NARRATOR",
+  "start": 934.06,
+  "en_dur": 1.58,
+  "slot": 1.96,
+  "budget": 32,
+  "en": "He declares his orders off."
+ },
+ {
+  "line": 365,
+  "sp": "NARRATOR",
+  "start": 936.02,
+  "en_dur": 1.18,
+  "slot": 1.8,
+  "budget": 29,
+  "en": "He blames his own brokers."
+ },
+ {
+  "line": 366,
+  "sp": "NARRATOR",
+  "start": 937.82,
+  "en_dur": 1.42,
+  "slot": 1.84,
+  "budget": 30,
+  "en": "He just doesn't pay."
+ },
+ {
+  "line": 367,
+  "sp": "FISK",
+  "start": 939.66,
+  "en_dur": 0.6,
+  "slot": 0.94,
+  "budget": 14,
+  "en": "My orders?"
+ },
+ {
+  "line": 368,
+  "sp": "FISK",
+  "start": 940.6,
+  "en_dur": 0.82,
+  "slot": 1.42,
+  "budget": 22,
+  "en": "Never gave them."
+ },
+ {
+  "line": 369,
+  "sp": "SPEYERS",
+  "start": 942.02,
+  "en_dur": 1.48,
+  "slot": 1.94,
+  "budget": 31,
+  "en": "You stood right beside me."
+ },
+ {
+  "line": 370,
+  "sp": "NARRATOR",
+  "start": 943.96,
+  "en_dur": 2.32,
+  "slot": 3.0,
+  "budget": 50,
+  "en": "And he still collects everything that's owed to him."
+ },
+ {
+  "line": 371,
+  "sp": "NARRATOR",
+  "start": 946.96,
+  "en_dur": 4.98,
+  "slot": 6.3,
+  "budget": 108,
+  "en": "Friendly judges, thieves judges, Andrews calls them, block the claims against the ring."
+ },
+ {
+  "line": 372,
+  "sp": "NARRATOR",
+  "start": 953.26,
+  "en_dur": 0.84,
+  "slot": 1.66,
+  "budget": 26,
+  "en": "Congress investigates."
+ },
+ {
+  "line": 373,
+  "sp": "NARRATOR",
+  "start": 954.92,
+  "en_dur": 1.56,
+  "slot": 2.06,
+  "budget": 33,
+  "en": "The chairman is James Garfield."
+ },
+ {
+  "line": 374,
+  "sp": "GARFIELD",
+  "start": 956.98,
+  "en_dur": 1.78,
+  "slot": 1.78,
+  "budget": 29,
+  "en": "The president is cleared."
+ },
+ {
+  "line": 375,
+  "sp": "NARRATOR",
+  "start": 958.76,
+  "en_dur": 5.52,
+  "slot": 6.22,
+  "budget": 106,
+  "en": "His report, in March 1870, clears Grant and condemns Gould and Corbin."
+ },
+ {
+  "line": 376,
+  "sp": "NARRATOR",
+  "start": 964.98,
+  "en_dur": 1.36,
+  "slot": 1.98,
+  "budget": 32,
+  "en": "Butterfield has already resigned."
+ },
+ {
+  "line": 377,
+  "sp": "NARRATOR",
+  "start": 966.96,
+  "en_dur": 0.6,
+  "slot": 0.9,
+  "budget": 13,
+  "en": "Condemned."
+ },
+ {
+  "line": 378,
+  "sp": "NARRATOR",
+  "start": 967.86,
+  "en_dur": 0.48,
+  "slot": 0.98,
+  "budget": 15,
+  "en": "On paper."
+ },
+ {
+  "line": 379,
+  "sp": "NARRATOR",
+  "start": 968.84,
+  "en_dur": 1.96,
+  "slot": 2.54,
+  "budget": 42,
+  "en": "In our sources, that's where it ends."
+ },
+ {
+  "line": 380,
+  "sp": "NARRATOR",
+  "start": 971.38,
+  "en_dur": 1.5,
+  "slot": 2.1,
+  "budget": 34,
+  "en": "Did Gould get rich that Friday?"
+ },
+ {
+  "line": 381,
+  "sp": "NARRATOR",
+  "start": 973.48,
+  "en_dur": 1.44,
+  "slot": 1.96,
+  "budget": 32,
+  "en": "Honestly, we don't know."
+ },
+ {
+  "line": 382,
+  "sp": "NARRATOR",
+  "start": 975.44,
+  "en_dur": 1.66,
+  "slot": 1.98,
+  "budget": 32,
+  "en": "One source says a small profit."
+ },
+ {
+  "line": 383,
+  "sp": "NARRATOR",
+  "start": 977.42,
+  "en_dur": 1.66,
+  "slot": 2.12,
+  "budget": 35,
+  "en": "Another, maybe twelve million."
+ },
+ {
+  "line": 384,
+  "sp": "NARRATOR",
+  "start": 979.54,
+  "en_dur": 0.64,
+  "slot": 2.06,
+  "budget": 33,
+  "en": "Nobody's sure."
+ },
+ {
+  "line": 385,
+  "sp": "NARRATOR",
+  "start": 981.6,
+  "en_dur": 2.38,
+  "slot": 2.96,
+  "budget": 49,
+  "en": "What if that telegram had gone out a day later?"
+ },
+ {
+  "line": 386,
+  "sp": "NARRATOR",
+  "start": 984.56,
+  "en_dur": 0.68,
+  "slot": 1.14,
+  "budget": 17,
+  "en": "Fisk's list."
+ },
+ {
+  "line": 387,
+  "sp": "NARRATOR",
+  "start": 985.7,
+  "en_dur": 2.56,
+  "slot": 3.06,
+  "budget": 51,
+  "en": "Two hundred and fifty brokers, settling at one sixty."
+ },
+ {
+  "line": 388,
+  "sp": "NARRATOR",
+  "start": 988.76,
+  "en_dur": 2.4,
+  "slot": 3.0,
+  "budget": 50,
+  "en": "The corner works, but that's not what happened."
+ },
+ {
+  "line": 389,
+  "sp": "NARRATOR",
+  "start": 991.76,
+  "en_dur": 3.58,
+  "slot": 5.44,
+  "budget": 93,
+  "en": "So what did happen to the loud one and the quiet one?"
+ },
+ {
+  "line": 390,
+  "sp": "NARRATOR",
+  "start": 997.2,
+  "en_dur": 1.56,
+  "slot": 2.66,
+  "budget": 44,
+  "en": "January 6th, 1872."
+ },
+ {
+  "line": 391,
+  "sp": "NARRATOR",
+  "start": 999.86,
+  "en_dur": 1.48,
+  "slot": 2.46,
+  "budget": 40,
+  "en": "The Grand Central Hotel."
+ },
+ {
+  "line": 392,
+  "sp": "NARRATOR",
+  "start": 1002.32,
+  "en_dur": 3.7,
+  "slot": 4.72,
+  "budget": 80,
+  "en": "Josie Mansfield has left Fisk for one of his partners, Edward Stokes."
+ },
+ {
+  "line": 393,
+  "sp": "NARRATOR",
+  "start": 1007.04,
+  "en_dur": 0.94,
+  "slot": 1.44,
+  "budget": 23,
+  "en": "Stokes shoots him."
+ },
+ {
+  "line": 394,
+  "sp": "NARRATOR",
+  "start": 1008.48,
+  "en_dur": 1.26,
+  "slot": 1.9,
+  "budget": 31,
+  "en": "In the arm and the stomach,"
+ },
+ {
+  "line": 395,
+  "sp": "NARRATOR",
+  "start": 1010.38,
+  "en_dur": 2.88,
+  "slot": 3.76,
+  "budget": 63,
+  "en": "Fisk dies the next morning after naming his killer."
+ },
+ {
+  "line": 396,
+  "sp": "NARRATOR",
+  "start": 1014.14,
+  "en_dur": 4.52,
+  "slot": 5.62,
+  "budget": 96,
+  "en": "Some twenty thousand people file past his body. In his own opera house."
+ },
+ {
+  "line": 397,
+  "sp": "NARRATOR",
+  "start": 1019.76,
+  "en_dur": 0.78,
+  "slot": 1.36,
+  "budget": 21,
+  "en": "And the quiet one?"
+ },
+ {
+  "line": 398,
+  "sp": "NARRATOR",
+  "start": 1021.12,
+  "en_dur": 0.64,
+  "slot": 1.1,
+  "budget": 17,
+  "en": "Western Union."
+ },
+ {
+  "line": 399,
+  "sp": "NARRATOR",
+  "start": 1022.22,
+  "en_dur": 1.2,
+  "slot": 2.3,
+  "budget": 38,
+  "en": "The Union Pacific Railroad."
+ },
+ {
+  "line": 400,
+  "sp": "NARRATOR",
+  "start": 1024.52,
+  "en_dur": 3.18,
+  "slot": 3.66,
+  "budget": 61,
+  "en": "Jay Gould dies in 1892 at fifty -six."
+ },
+ {
+  "line": 401,
+  "sp": "NARRATOR",
+  "start": 1028.18,
+  "en_dur": 0.52,
+  "slot": 1.7,
+  "budget": 27,
+  "en": "Tuberculosis."
+ },
+ {
+  "line": 402,
+  "sp": "NARRATOR",
+  "start": 1029.88,
+  "en_dur": 2.08,
+  "slot": 2.46,
+  "budget": 40,
+  "en": "He leaves about seventy -two million dollars."
+ },
+ {
+  "line": 403,
+  "sp": "NARRATOR",
+  "start": 1032.34,
+  "en_dur": 2.72,
+  "slot": 3.98,
+  "budget": 67,
+  "en": "By one estimate, around two and a half billion today."
+ },
+ {
+  "line": 404,
+  "sp": "NARRATOR",
+  "start": 1036.32,
+  "en_dur": 0.68,
+  "slot": 1.16,
+  "budget": 18,
+  "en": "One more time."
+ },
+ {
+  "line": 405,
+  "sp": "NARRATOR",
+  "start": 1037.48,
+  "en_dur": 1.46,
+  "slot": 1.88,
+  "budget": 30,
+  "en": "Gold at one fifty -five."
+ },
+ {
+  "line": 406,
+  "sp": "NARRATOR",
+  "start": 1039.36,
+  "en_dur": 1.52,
+  "slot": 2.0,
+  "budget": 32,
+  "en": "But now we're on the other side of that door."
+ },
+ {
+  "line": 407,
+  "sp": "NARRATOR",
+  "start": 1041.36,
+  "en_dur": 0.28,
+  "slot": 0.54,
+  "budget": 7,
+  "en": "Fine."
+ },
+ {
+  "line": 408,
+  "sp": "FISK",
+  "start": 1041.9,
+  "en_dur": 0.72,
+  "slot": 1.44,
+  "budget": 23,
+  "en": "Take all of it."
+ },
+ {
+  "line": 409,
+  "sp": "BROKER",
+  "start": 1043.34,
+  "en_dur": 0.76,
+  "slot": 1.66,
+  "budget": 26,
+  "en": "All of it, sir?"
+ },
+ {
+  "line": 410,
+  "sp": "GOULD",
+  "start": 1045.0,
+  "en_dur": 0.52,
+  "slot": 1.1,
+  "budget": 17,
+  "en": "Quietly."
+ },
+ {
+  "line": 411,
+  "sp": "NARRATOR",
+  "start": 1046.1,
+  "en_dur": 2.38,
+  "slot": 3.24,
+  "budget": 54,
+  "en": "One of them shouted and became a legend."
+ },
+ {
+  "line": 412,
+  "sp": "NARRATOR",
+  "start": 1049.34,
+  "en_dur": 3.24,
+  "slot": 4.92,
+  "budget": 84,
+  "en": "One of them whispered and died with seventy -two million."
+ },
+ {
+  "line": 413,
+  "sp": "NARRATOR",
+  "start": 1054.26,
+  "en_dur": 1.12,
+  "slot": 1.7,
+  "budget": 27,
+  "en": "So tell me in the comments."
+ },
+ {
+  "line": 414,
+  "sp": "NARRATOR",
+  "start": 1055.96,
+  "en_dur": 0.64,
+  "slot": 1.06,
+  "budget": 16,
+  "en": "The loud one?"
+ },
+ {
+  "line": 415,
+  "sp": "NARRATOR",
+  "start": 1057.02,
+  "en_dur": 0.92,
+  "slot": 1.26,
+  "budget": 19,
+  "en": "Who pulls you in?"
+ },
+ {
+  "line": 416,
+  "sp": "NARRATOR",
+  "start": 1058.28,
+  "en_dur": 0.9,
+  "slot": 1.32,
+  "budget": 20,
+  "en": "Or the quiet one?"
+ },
+ {
+  "line": 417,
+  "sp": "NARRATOR",
+  "start": 1059.6,
+  "en_dur": 0.9,
+  "slot": 1.56,
+  "budget": 25,
+  "en": "Who gets out first?"
+ },
+ {
+  "line": 418,
+  "sp": "NARRATOR",
+  "start": 1061.16,
+  "en_dur": 0.62,
+  "slot": 2.34,
+  "budget": 38,
+  "en": "Who's your partner?"
+ },
+ {
+  "line": 419,
+  "sp": "NARRATOR",
+  "start": 1063.5,
+  "en_dur": 2.36,
+  "slot": 3.18,
+  "budget": 53,
+  "en": "And if you think nobody would try this again?"
+ },
+ {
+  "line": 420,
+  "sp": "NARRATOR",
+  "start": 1066.68,
+  "en_dur": 3.5,
+  "slot": 6.18,
+  "budget": 106,
+  "en": "A century later, two brothers from Texas tried it with silver."
+ }
+]

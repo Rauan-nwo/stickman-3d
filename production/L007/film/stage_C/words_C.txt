@@ -1,0 +1,55 @@
+B10 L138: Friday@2.00 September@2.87 twenty-fourth@3.13
+B10 L139: Most@4.26 of@4.48 this@4.62 morning@4.78 comes@5.04 from@5.32 one@5.56 historian@5.82 E@7.04 Benjamin@7.58 Andrews@7.70 writing@8.54 decades@8.78 later@9.18 So@10.14 by@10.74 his@10.86 account@11.02
+B10 L140: The@11.71 room@11.86 is@12.18 full@12.40 two@12.70 hours@13.04 before@13.40 trading@13.78 opens@14.12
+B10 L141: Fisk's@15.14 broker@15.54 is@15.74 a@16.00 man@16.08 named@16.26 Albert@16.54 Speyers@16.88 His@17.90 orders@17.98 are@18.16 simple@18.40 Buy@19.16
+B10 L142: One@24.29 forty-five@24.78 One@25.26 forty-nine@25.75 One@26.24 fifty@26.72
+B10 L143: Men@27.97 in@28.17 the@28.29 crowd@28.43 threaten@28.73 to@29.11 shoot@29.33 him@29.55
+B10 L144: He@34.59 keeps@34.70 going@34.86 Fifty-one@35.58 Fifty-two@36.33 Fifty-four@37.07
+B10 L145: One@38.55 fifty-five@38.75 You@39.87 know@39.97 this@40.09 number@40.27 This@40.97 is@41.07 where@41.19 we@41.33 came@41.49 in@41.63
+B10 L146: Now@45.66 look@45.80 at@45.94 the@46.04 two@46.14 counters@46.28 Fisk's@47.36 is@47.60 climbing@47.70 Gould's@48.68 has@48.94 gone@49.02 dark@49.22
+B10 L147: The@50.11 price@50.23 breaks@50.45 above@50.75 one@51.01 sixty@51.30 How@52.09 far@52.31 above@52.53 The@53.13 sources@53.27 fight@53.47 about@53.83 it@54.11
+B10 L148: And@54.65 Fisk@54.83 has@55.11 a@55.29 list@55.45 About@56.19 two@56.35 hundred@56.55 and@56.75 fifty@56.95 brokers@57.15 he@57.69 means@57.95 to@58.15 force@58.33 to@58.65 settle@58.89 at@59.19 one@59.65 sixty@59.88
+B10 L149: And@61.62 in@61.73 Washington@61.83 a@62.85 quiet@62.93 man@63.27 finally@63.65 says@64.07 one@64.45 word@64.85
+B10 L150: Four@66.73 million@67.00 dollars@67.22 of@67.22 Treasury@67.78 gold@67.98 Boutwell@69.00 puts@69.22 the@69.42 order@69.58 on@69.72 the@69.92 wire@70.02
+B10 L151: Months@73.40 Days@74.66 Minutes@76.10 Three@77.34 clocks@77.60 One@78.76 second@78.88
+B10 L152: That's@79.82 your@80.13 four-million-dollar@80.25 telegram@80.85
+B10 L153: One@85.11 sixty@85.34 becomes@85.56 one@86.12 thirty-eight@86.49 In@86.86 minutes@87.78
+B10 L154: Then@88.86 one@89.52 thirty-three@89.73
+B10 L155: Four@90.73 million@91.05 against@91.31 fifty@91.63 Why@92.77 did@92.95 that@93.05 work@93.25
+B10 L156: By@94.08 the@94.20 same@94.32 account@94.48 Fisk@95.24 explained@95.40 it@95.78 best@95.92 himself@96.12 Our@97.30 phantom@97.42 gold@97.78 can't@98.20 stand@98.62 the@98.98 weight@99.14 of@99.30 the@99.42 real@99.52 stuff@99.68
+B10 L157: And@100.52 then@100.70 they@101.28 say@101.48 he@102.16 adds@102.30
+B10 L158: An@106.01 hour@106.13 ago@106.31 he@106.71 was@106.81 the@106.93 clown@107.11 Look@108.01 at@108.07 him@108.15 now@108.23 He@108.95 bought@109.05 at@109.25 the@109.37 top@109.51 while@110.17 by@110.67 most@110.89 accounts@111.09 his@111.95 partner@112.05 sold@112.33
+B10 L159: But@113.15 hold@113.27 that@113.47 sympathy@113.69 You'll@114.83 want@115.01 it@115.17 back@115.29
+B11 L160: By@1.10 Andrews's@1.25 count@1.73 brokers@2.61 who@2.79 borrowed@3.11 gold@3.39 at@3.75 one@3.95 thirty-five@4.24 must@4.53 now@5.29 settle@5.61 Many@6.45 at@6.87 one@7.19 forty-eight@7.44
+B11 L161: Within@9.75 a@9.99 week@10.15 stocks@11.01 are@11.07 down@11.31 twenty@11.53 percent@12.00
+B11 L162: And@14.19 then@14.34 it@14.46 leaves@14.58 Wall@14.86 Street@15.14
+B11 L163: Remember@16.69 the@16.91 farm@17.11 Picture@18.07 one@18.07 just@18.33 like@18.51 it@18.79 A@19.27 farmer@19.33 with@19.65 wheat@19.93 to@20.15 sell@20.39
+B11 L164: Before@22.43 a@23.21 dollar@23.44 forty@23.66 a@23.89 bushel@24.01 After@24.79 seventy-seven@25.25 cents@25.65
+B11 L165: About@28.31 half@28.53 of@28.91 America's@29.13 workers@29.65 are@29.95 farmers@30.21
+B11 L166: He@32.55 never@32.64 set@32.82 foot@33.06 in@33.32 the@33.48 Gold@33.56 Room@33.78
+B11 L167: So@39.85 who@40.04 paid@40.18 for@40.44 all@40.68 this@40.82
+B12 L168: Not@2.00 the@2.19 two@2.33 partners@2.51 By@3.65 one@3.73 account@3.91 they@4.67 dig@4.71 in@4.91 at@5.09 the@5.19 opera@5.31 house@5.55 behind@5.95 hired@6.51 thugs@6.91 hiding@7.43 from@8.03 the@8.29 crowd@8.41
+B12 L169: That's@9.42 your@9.67 opera@9.77 house@10.09 guarded@10.47 by@10.67 thugs@10.93
+B12 L170: And@12.12 now@12.25 the@12.83 third@12.99 turn@13.23 Remember@14.33 poor@14.41 betrayed@15.27 Jim@15.73 Fisk@16.12
+B12 L171: He@17.23 declares@17.35 his@17.73 orders@17.99 off@18.23 He@19.19 blames@19.27 his@19.51 own@19.71 brokers@19.89 He@20.85 just@20.95 doesn't@21.15 pay@22.01
+B12 L172: And@27.06 he@27.18 still@27.30 collects@27.58 everything@28.02 that's@28.54 owed@28.92 to@29.06 him@29.26
+B12 L173: Friendly@29.94 judges@30.32 thieves'@31.58 judges@31.82 Andrews@32.34 calls@32.60 them@32.88 block@33.74 the@33.86 claims@34.02 against@34.28 the@34.54 ring@34.78
+B12 L174: Congress@36.27 investigates@36.69 The@37.87 chairman@37.95 is@38.25 James@38.71 Garfield@39.05
+B12 L175: His@42.43 report@42.58 in@43.32 March@43.48 eighteen@43.70 seventy@44.08 clears@45.24 Grant@45.40 and@45.80 condemns@46.10 Gould@46.58 and@46.88 Corbin@47.10 Butterfield@48.06 has@48.44 already@48.60 resigned@48.88
+B12 L176: Condemned@49.95 on@50.65 paper@50.93 In@51.91 our@52.03 sources@52.19 that's@53.13 where@53.31 it@53.43 ends@53.55
+B12 L177: Did@54.43 Gould@54.58 get@54.78 rich@55.00 that@55.24 Friday@55.46 Honestly@56.86 we@57.14 don't@57.36 know@57.56 One@58.52 source@58.68 says@58.96 a@59.22 small@59.38 profit@59.66 Another@60.50 maybe@61.10 twelve@61.26 million@61.70 Nobody's@62.62 sure@63.00
+B12 L178: What@64.79 if@64.94 that@65.08 telegram@65.24 had@65.74 gone@65.96 out@66.14 a@66.34 day@66.48 later@66.62
+B12 L179: Fisk's@67.62 list@68.04 Two@68.92 hundred@69.04 and@69.17 fifty@69.29 brokers@69.42 settling@70.50 at@70.63 one@70.84 sixty@71.04 The@71.82 corner@71.92 works@72.08
+B12 L180: But@73.13 that's@73.25 not@73.51 what@73.61 happened@73.75
+B12 L181: So@74.82 what@74.99 did@75.17 happen@75.49 to@75.95 the@76.35 loud@76.45 one@76.71 and@77.09 the@77.61 quiet@77.71 one@78.01
+B13 L182: January@1.10 sixth@1.36 eighteen@2.03 seventy-two@2.69 The@4.08 Grand@4.14 Central@4.44 Hotel@4.90
+B13 L183: Josie@6.21 Mansfield@6.64 has@7.10 left@7.30 Fisk@7.58 for@7.96 one@8.16 of@8.28 his@8.38 partners@8.50 Edward@9.44 Stokes@9.58
+B13 L184: Stokes@11.04 shoots@11.42 him@11.66 In@12.36 the@12.54 arm@12.64 and@12.98 the@13.20 stomach@13.28 Fisk@14.60 dies@14.74 the@15.06 next@15.32 morning@15.52 after@15.90 naming@16.44 his@16.70 killer@16.96
+B13 L185: Some@18.17 twenty@18.37 thousand@18.79 people@19.21 file@19.55 past@19.85 his@20.21 body@20.43 In@20.73 his@21.53 own@21.65 opera@21.81 house@22.11
+B13 L186: And@23.79 the@23.89 quiet@23.99 one@24.23 Western@25.15 Union@25.41 The@26.25 Union@26.29 Pacific@26.61 Railroad@26.95
+B13 L187: Jay@28.41 Gould@28.69 dies@28.95 in@29.31 eighteen@29.53 ninety-two@29.97 at@30.41 fifty-six@30.93 Tuberculosis@32.21
+B13 L188: He@33.90 leaves@34.00 about@34.18 seventy-two@34.42 million@34.98 dollars@35.44 By@36.04 one@36.36 estimate@36.62 around@37.02 two@37.62 and@37.77 a@37.92 half@38.07 billion@38.22 today@38.58
+B13 L189: One@40.34 more@40.49 time@40.63 Gold@41.55 at@41.65 one@41.85 fifty-five@42.13 But@43.13 now@43.29 we're@43.49 on@43.63 the@43.73 other@43.85 side@44.09 of@44.35 that@44.47 door@44.61
+B13 L190: One@50.03 of@50.22 them@50.31 shouted@50.46 and@50.80 became@51.42 a@51.66 legend@51.86 One@53.02 of@53.13 them@53.22 whispered@53.40 and@53.75 died@54.66 with@55.02 seventy-two@55.31 million@55.93
+B13 L191: So@58.35 tell@58.52 me@58.67 in@58.81 the@58.90 comments@59.01 The@59.96 loud@60.05 one@60.30 who@60.90 pulls@61.01 you@61.21 in@61.41 Or@62.23 the@62.41 quiet@62.52 one@62.81 who@63.59 gets@63.67 out@63.83 first@64.05 Who's@65.12 your@65.32 partner@65.43
+B13 L192: And@67.61 if@67.73 you@67.84 think@68.00 nobody@68.20 would@68.64 try@68.98 this@69.22 again@69.42 A@70.64 century@70.73 later@70.98 two@72.00 brothers@72.13 from@72.42 Texas@72.71 tried@73.11 it@73.53 with@73.64 silver@73.80

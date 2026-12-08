@@ -1,0 +1,16 @@
+{
+ "_note": "Голоса героев L007 (EN), VoiceGen → Cartesia sonic-3.6, официальные голоса Cartesia (не двойники). Подбор по рисунку героя (стиллы style-test/out). Рассказчик — Wade 2.0, отдельно, здесь не трогается. Эмоции — <emotion value/>, <volume ratio/>, <speed ratio/> в тексте; speed задачи 100. Кандидаты и почему — candidates.json, CAST.md. Рекомендация исполнителя 2026-12-01, на утверждение Рауану.",
+ "model": "sonic-3.6", "source": "cartesia",
+ "order": ["GOULD", "FISK", "GRANT", "CORBIN", "JULIA", "BROKER_GOULD", "SPEYER", "CROWD1", "CROWD2", "CROWD3", "OFFICIAL"],
+ "GOULD": {"id": "68fb6747-b6ea-4c44-a18e-4e29921424d3", "name": "Derek", "speed": 100, "style": "<emotion value=\"calm\"/><volume ratio=\"0.55\"/><speed ratio=\"0.9\"/>", "sample": "gould__derek.mp3", "backup": ["Damon", "Noah"]},
+ "FISK": {"id": "1ce291a1-0771-4732-a3f7-8cca29bf055f", "name": "Ralph", "speed": 100, "style": "<emotion value=\"excited\"/><volume ratio=\"1.6\"/>", "sample": "fisk__ralph.mp3", "backup": ["Dominic", "Darius"]},
+ "GRANT": {"id": "db69127a-dbaf-4fa9-b425-2fe67680c348", "name": "Clint", "speed": 100, "style": "<emotion value=\"tired\"/>", "sample": "grant__clint.mp3", "backup": ["Carl", "Sterling"]},
+ "CORBIN": {"id": "c99d36f3-5ffd-4253-803a-535c1bc9c306", "name": "Griffin", "speed": 100, "style": "<emotion value=\"calm\"/>", "sample": "corbin__griffin.mp3", "backup": ["Arthur", "Lawson"]},
+ "JULIA": {"id": "26403c37-80c1-4a1a-8692-540551ca2ae5", "name": "Marian", "speed": 100, "style": "<emotion value=\"calm\"/>", "sample": "julia__marian.mp3", "backup": ["Elaine", "Edna"]},
+ "BROKER_GOULD": {"id": "30894953-bcce-41fe-892c-15ce19c843ff", "name": "Parker", "speed": 100, "style": "<emotion value=\"anxious\"/><volume ratio=\"0.7\"/>", "sample": "broker_gould__parker.mp3", "backup": ["Shane"]},
+ "SPEYER": {"id": "6cb8801d-259a-4bdc-978f-b45808d58cd3", "name": "Jeremy", "speed": 100, "style": "<emotion value=\"panicked\"/><volume ratio=\"1.5\"/>", "sample": "speyer__jeremy.mp3", "backup": ["Benji"]},
+ "CROWD1": {"id": "6a176356-ada1-4b48-b2ae-3a3fdd485680", "name": "Elias", "speed": 100, "style": "<emotion value=\"excited\"/><volume ratio=\"1.6\"/>", "sample": "crowd1__elias.mp3", "backup": ["Ronald"], "note": "хриплый бас"},
+ "CROWD2": {"id": "c58bda25-abd5-4c72-97a2-4dbe049b368d", "name": "Garrett", "speed": 100, "style": "<emotion value=\"excited\"/><volume ratio=\"1.6\"/>", "sample": "crowd2__garrett.mp3", "backup": ["Scott"], "note": "высокий"},
+ "CROWD3": {"id": "18f8d87b-0da9-4efa-b504-4580e303f7db", "name": "Colby", "speed": 100, "style": "<emotion value=\"excited\"/><volume ratio=\"1.5\"/>", "sample": "crowd3__colby.mp3", "backup": ["Connor"], "note": "средний"},
+ "OFFICIAL": {"id": "921034a2-aace-4ef7-87b1-b9bc455c9a15", "name": "Edric", "speed": 100, "style": "<emotion value=\"neutral\"/>", "sample": "official__edric.mp3", "backup": ["Regis", "Albert"]}
+}

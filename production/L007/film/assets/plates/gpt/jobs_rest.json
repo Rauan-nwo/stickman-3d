@@ -1,0 +1,29 @@
+[
+ {
+  "refMode": "material",
+  "promptFile": "prompt_tannery.txt",
+  "out": "raw/tannery.png",
+  "refs": [
+   "refs/bg_farm.png",
+   "refs/bg_goldroom.png"
+  ]
+ },
+ {
+  "refMode": "material",
+  "promptFile": "prompt_pier.txt",
+  "out": "raw/pier.png",
+  "refs": [
+   "refs/bg_salon.png",
+   "refs/bg_farm.png"
+  ]
+ },
+ {
+  "refMode": "material",
+  "promptFile": "prompt_committee.txt",
+  "out": "raw/committee.png",
+  "refs": [
+   "raw/legislature.png",
+   "refs/bg_grant.png"
+  ]
+ }
+]

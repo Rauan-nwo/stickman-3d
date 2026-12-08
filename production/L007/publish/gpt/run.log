@@ -1,0 +1,10 @@
+[A_sold_partner.png] генерирую...
+[A_sold_partner.png] готово -> C:\dev\projects\youtube-video\production\L007\publish\gpt\A_sold_partner.png
+[B_crash.png] генерирую...
+[B_crash.png] готово -> C:\dev\projects\youtube-video\production\L007\publish\gpt\B_crash.png
+[C_all_gold.png] генерирую...
+[C_all_gold.png] ОШИБКА: Codex сообщил путь, но файла нет: C:\Users\velar\.codex\generated_images\01a232fe-83d0-7200-9734-11d98cf0df1e\exec-e69ca9d2-3242-46a1-b56d-3c302277bb6c.png](C:/Users/velar/.codex/generated_images/01a232fe-83d0-7200-9734-11d98cf0df1e/exec-e69ca9d2-3242-46a1-b56d-3c302277bb6c.png
+
+итого: готово 2, пропущено 0, с ошибкой 1
+не получилось: C_all_gold.png
+перезапусти ту же команду — уже готовые кадры пропустятся, догенерится только остаток

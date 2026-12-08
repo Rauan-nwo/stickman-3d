@@ -1,0 +1,16 @@
+voice gain -2.84
+beat 2
+beat 3
+beat 4
+beat 5
+beat 6
+beat 7
+beat 8
+beat 9
+beat 10
+beat 11
+beat 12
+beat 13
+iter 0 I -16.3 TP -2.1
+iter 1 I -14.0 TP -1.5
+done; G dB 2.3

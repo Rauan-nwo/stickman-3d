@@ -1,0 +1,82 @@
+{
+ "total_s": 74.75,
+ "zones": {
+  "beat0_hook_1-7": {
+   "from": 0.25,
+   "to": 35.87,
+   "dur": 35.62,
+   "words": 74,
+   "wpm": 124.7
+  },
+  "calm_8-9": {
+   "from": 37.87,
+   "to": 51.29,
+   "dur": 13.42,
+   "words": 32,
+   "wpm": 143.1
+  },
+  "list_10-14": {
+   "from": 51.89,
+   "to": 70.83,
+   "dur": 18.94,
+   "words": 44,
+   "wpm": 139.4
+  },
+  "beat1_8-15": {
+   "from": 37.87,
+   "to": 74.25,
+   "dur": 36.38,
+   "words": 83,
+   "wpm": 136.9
+  },
+  "all_1-15": {
+   "from": 0.25,
+   "to": 74.25,
+   "dur": 74.0,
+   "words": 157,
+   "wpm": 127.3
+  }
+ },
+ "per_line_wpm": {
+  "1": 79.6,
+  "2": 180.4,
+  "3": 161.3,
+  "4": 135.7,
+  "5": 118.9,
+  "6": 228.1,
+  "7": 194.6,
+  "8": 124.6,
+  "9": 177.6,
+  "10": 168.2,
+  "11": 220.0,
+  "12": 194.7,
+  "13": 90.5,
+  "14": 201.5,
+  "15": 160.3
+ },
+ "gaps": {
+  "1": 0.25,
+  "2": 0.65,
+  "3": 0.6,
+  "4": 0.75,
+  "5": 0.7,
+  "6": 3.2,
+  "7": 0.8,
+  "8": 2.0,
+  "9": 0.6,
+  "10": 0.6,
+  "11": 3.0,
+  "12": 0.4,
+  "13": 0.4,
+  "14": 0.4,
+  "15": 0.8
+ },
+ "notes": [
+  "строка 5: хвост с 3.85 с тише на 5 дБ"
+ ],
+ "lufs": -16.3,
+ "peak_dbfs": -1.7,
+ "cut": {},
+ "final_asr": "New York. Friday, September 24th, 1869. In this room, men are screaming for gold. The loudest of them is Jim Fisk. He's buying everything. Behind that door sits his partner, Jay Gould. He isn't screaming, he's whispering. And by most accounts, what he's whispering is, sell. Only one of these two men knows that the President of the United States is about to ruin them both. He decided not to tell the other one. Rewind 90 minutes. Gold is at 145. By noon, fortunes will be gone. To understand this morning, we have to go back to a dairy farm and a boy nobody noticed. Along the way, you'll see a $50 ,000 bet that nobody would take. A bank account opened in the name of the president's secretary. A dinner on a steamboat. A letter from the first lady. A $4 million telegram. And an opera house guarded by thugs. Okay, let's start with the quiet one.",
+ "final_diff": []
+}

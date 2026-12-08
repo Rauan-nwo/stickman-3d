@@ -1,0 +1,5383 @@
+{
+ "beats": [
+  {
+   "beat": 2,
+   "dur": 137.013,
+   "film_start": 0.0,
+   "samples": 6576624,
+   "quiet_lines": [
+    16,
+    17
+   ]
+  },
+  {
+   "beat": 3,
+   "dur": 84.5,
+   "film_start": 137.013,
+   "samples": 4056000,
+   "quiet_lines": [
+    56
+   ]
+  },
+  {
+   "beat": 4,
+   "dur": 87.375,
+   "film_start": 221.513,
+   "samples": 4194000,
+   "quiet_lines": []
+  },
+  {
+   "beat": 5,
+   "dur": 76.969,
+   "film_start": 308.888,
+   "samples": 3694512,
+   "quiet_lines": [
+    87
+   ]
+  },
+  {
+   "beat": 6,
+   "dur": 24.18,
+   "film_start": 385.857,
+   "samples": 1160640,
+   "quiet_lines": [
+    88,
+    89,
+    90,
+    91
+   ]
+  },
+  {
+   "beat": 7,
+   "dur": 92.687,
+   "film_start": 410.036,
+   "samples": 4448976,
+   "quiet_lines": [
+    103
+   ]
+  },
+  {
+   "beat": 8,
+   "dur": 47.6,
+   "film_start": 502.723,
+   "samples": 2284800,
+   "quiet_lines": [
+    113
+   ]
+  },
+  {
+   "beat": 9,
+   "dur": 131.044,
+   "film_start": 550.323,
+   "samples": 6290112,
+   "quiet_lines": [
+    119,
+    120,
+    135
+   ]
+  },
+  {
+   "beat": 10,
+   "dur": 116.374,
+   "film_start": 681.367,
+   "samples": 5585952,
+   "quiet_lines": [
+    151
+   ]
+  },
+  {
+   "beat": 11,
+   "dur": 41.982,
+   "film_start": 797.741,
+   "samples": 2015136,
+   "quiet_lines": [
+    166,
+    167
+   ]
+  },
+  {
+   "beat": 12,
+   "dur": 79.05,
+   "film_start": 839.723,
+   "samples": 3794400,
+   "quiet_lines": [
+    180
+   ]
+  },
+  {
+   "beat": 13,
+   "dur": 76.904,
+   "film_start": 918.773,
+   "samples": 3691392,
+   "quiet_lines": [
+    187
+   ]
+  }
+ ],
+ "stops": [
+  {
+   "beat": 2,
+   "start": 43.174,
+   "end": 43.674,
+   "dur": 0.5,
+   "what": "стоп 0,5 с (2.11, после «Cheap.»)",
+   "voice_inside": false,
+   "film_start": 43.174,
+   "film_end": 43.674
+  },
+  {
+   "beat": 2,
+   "start": 83.842,
+   "end": 84.342,
+   "dur": 0.5,
+   "what": "стоп 0,5 с (2.25, перед «And the legislature…»)",
+   "voice_inside": false,
+   "film_start": 83.842,
+   "film_end": 84.342
+  },
+  {
+   "beat": 4,
+   "start": 28.522,
+   "end": 29.022,
+   "dur": 0.5,
+   "what": "стоп 0,5 с (4.08, перед «His salary?»)",
+   "voice_inside": false,
+   "film_start": 250.035,
+   "film_end": 250.535
+  },
+  {
+   "beat": 4,
+   "start": 43.315,
+   "end": 43.715,
+   "dur": 0.4,
+   "what": "стоп 0,4 с (4.13, перед «And Porter says no»)",
+   "voice_inside": false,
+   "film_start": 264.828,
+   "film_end": 265.228
+  },
+  {
+   "beat": 5,
+   "start": 48.438,
+   "end": 49.038,
+   "dur": 0.6,
+   "what": "стоп 0,6 с (5.13, после «wet blanket»)",
+   "voice_inside": false,
+   "film_start": 357.326,
+   "film_end": 357.926
+  },
+  {
+   "beat": 5,
+   "start": 67.528,
+   "end": 67.628,
+   "dur": 0.1,
+   "what": "стоп после «No.» (5.19): окно озвучки 0,17 с — меньше нужных 0,6 с",
+   "voice_inside": false,
+   "film_start": 376.416,
+   "film_end": 376.516
+  },
+  {
+   "beat": 6,
+   "start": 18.559,
+   "end": 19.059,
+   "dur": 0.5,
+   "what": "стоп 0,5 с на вопросе «would you stop?»",
+   "voice_inside": false,
+   "film_start": 404.416,
+   "film_end": 404.916
+  },
+  {
+   "beat": 8,
+   "start": 47.05,
+   "end": 47.57,
+   "dur": 0.52,
+   "what": "стоп 0,6 с (8.14, после «Right?»)",
+   "voice_inside": false,
+   "film_start": 549.773,
+   "film_end": 550.293
+  },
+  {
+   "beat": 9,
+   "start": 27.314,
+   "end": 27.846,
+   "dur": 0.532,
+   "what": "стоп на висящем кулаке (9.08)",
+   "voice_inside": false,
+   "film_start": 577.637,
+   "film_end": 578.169
+  },
+  {
+   "beat": 9,
+   "start": 52.912,
+   "end": 53.412,
+   "dur": 0.5,
+   "what": "стоп-пауза 0,5 с (9.15, «Nobody takes it»)",
+   "voice_inside": false,
+   "film_start": 603.235,
+   "film_end": 603.735
+  },
+  {
+   "beat": 10,
+   "start": 72.559,
+   "end": 73.4,
+   "dur": 0.841,
+   "what": "ГЛАВНЫЙ СТОП фильма: 0,8 с полной тишины после S-E-L-L (тик оборван)",
+   "voice_inside": false,
+   "film_start": 753.926,
+   "film_end": 754.767
+  },
+  {
+   "beat": 10,
+   "start": 115.85,
+   "end": 116.374,
+   "dur": 0.524,
+   "what": "стоп 0,5 с (10.37)",
+   "voice_inside": false,
+   "film_start": 797.217,
+   "film_end": 797.741
+  },
+  {
+   "beat": 11,
+   "start": 26.76,
+   "end": 27.16,
+   "dur": 0.4,
+   "what": "стоп 0,4 с (11.07, после «seventy-seven cents»)",
+   "voice_inside": false,
+   "film_start": 824.501,
+   "film_end": 824.901
+  },
+  {
+   "beat": 13,
+   "start": 13.9,
+   "end": 15.9,
+   "dur": 2.0,
+   "what": "тишина 2 с после выстрела (голос продолжается, подложка молчит)",
+   "voice_inside": true,
+   "film_start": 932.673,
+   "film_end": 934.673
+  },
+  {
+   "beat": 13,
+   "start": 76.815,
+   "end": 76.904,
+   "dur": 0.089,
+   "what": "стоп после G-O-L-D (конец фильма)",
+   "voice_inside": false,
+   "film_start": 995.588,
+   "film_end": 995.677
+  }
+ ],
+ "chars": [
+  {
+   "n": 1,
+   "role": "FISK",
+   "text": "Colonel Fisk! At your service!",
+   "start": 98.023,
+   "end": 100.133,
+   "kind": "shout_room",
+   "target_LUFS": -18.0,
+   "film_start": 98.023,
+   "beat": 2
+  },
+  {
+   "n": 2,
+   "role": "FISK",
+   "text": "Back in ten minutes, gentlemen!",
+   "start": 117.45,
+   "end": 119.17,
+   "kind": "shout_room",
+   "target_LUFS": -18.0,
+   "film_start": 117.45,
+   "beat": 2
+  },
+  {
+   "n": 3,
+   "role": "GOULD",
+   "text": "He won't be.",
+   "start": 119.67,
+   "end": 120.52,
+   "kind": "dry",
+   "target_LUFS": -20.0,
+   "film_start": 119.67,
+   "beat": 2
+  },
+  {
+   "n": 4,
+   "role": "CORBIN",
+   "text": "The President dines with us Sunday.",
+   "start": 12.861,
+   "end": 15.091,
+   "kind": "dry",
+   "target_LUFS": -19.5,
+   "film_start": 234.374,
+   "beat": 4
+  },
+  {
+   "n": 5,
+   "role": "GOULD",
+   "text": "How convenient.",
+   "start": 15.591,
+   "end": 16.681,
+   "kind": "dry",
+   "target_LUFS": -20.0,
+   "film_start": 237.104,
+   "beat": 4
+  },
+  {
+   "n": 6,
+   "role": "BUTTERFIELD",
+   "text": "A loan. Naturally.",
+   "start": 32.834,
+   "end": 34.544,
+   "kind": "dry",
+   "target_LUFS": -19.5,
+   "film_start": 254.347,
+   "beat": 4
+  },
+  {
+   "n": 7,
+   "role": "JULIA GRANT",
+   "text": "No, thank you, Mr. Corbin.",
+   "start": 56.689,
+   "end": 58.989,
+   "kind": "dry",
+   "target_LUFS": -19.5,
+   "film_start": 278.202,
+   "beat": 4
+  },
+  {
+   "n": 8,
+   "role": "GOULD",
+   "text": "Think of the farmers, Mr. President.",
+   "start": 29.445,
+   "end": 31.675,
+   "kind": "dry",
+   "target_LUFS": -20.0,
+   "film_start": 338.333,
+   "beat": 5
+  },
+  {
+   "n": 9,
+   "role": "GRANT",
+   "text": "…might as well be tapped.",
+   "start": 43.478,
+   "end": 44.808,
+   "kind": "dry",
+   "target_LUFS": -19.5,
+   "film_start": 352.366,
+   "beat": 5
+  },
+  {
+   "n": 10,
+   "role": "FISK",
+   "text": "More champagne for the General!",
+   "start": 64.488,
+   "end": 66.098,
+   "kind": "shout_room",
+   "target_LUFS": -18.0,
+   "film_start": 373.376,
+   "beat": 5
+  },
+  {
+   "n": 11,
+   "role": "GRANT",
+   "text": "No.",
+   "start": 66.598,
+   "end": 67.258,
+   "kind": "dry",
+   "target_LUFS": -19.5,
+   "film_start": 375.486,
+   "beat": 5
+  },
+  {
+   "n": 12,
+   "role": "BROKER",
+   "text": "Sir, we're down a hundred thousand.",
+   "start": 20.947,
+   "end": 23.147,
+   "kind": "dry",
+   "target_LUFS": -19.5,
+   "film_start": 430.983,
+   "beat": 7
+  },
+  {
+   "n": 13,
+   "role": "GOULD",
+   "text": "Buy.",
+   "start": 23.647,
+   "end": 24.397,
+   "kind": "dry",
+   "target_LUFS": -20.0,
+   "film_start": 433.683,
+   "beat": 7
+  },
+  {
+   "n": 14,
+   "role": "FISK",
+   "text": "Enough gold to sink a ship!",
+   "start": 35.185,
+   "end": 36.905,
+   "kind": "shout_room",
+   "target_LUFS": -18.0,
+   "film_start": 445.221,
+   "beat": 7
+  },
+  {
+   "n": 15,
+   "role": "GRANT",
+   "text": "Hold the gold. For now.",
+   "start": 46.123,
+   "end": 48.383,
+   "kind": "dry",
+   "target_LUFS": -19.5,
+   "film_start": 456.159,
+   "beat": 7
+  },
+  {
+   "n": 16,
+   "role": "GRANT",
+   "text": "Julia. Write to my sister.",
+   "start": 67.772,
+   "end": 70.062,
+   "kind": "dry",
+   "target_LUFS": -19.5,
+   "film_start": 477.808,
+   "beat": 7
+  },
+  {
+   "n": 17,
+   "role": "FISK",
+   "text": "Boys, we own this town!",
+   "start": 15.137,
+   "end": 17.247,
+   "kind": "dry",
+   "target_LUFS": -19.5,
+   "film_start": 517.86,
+   "beat": 8
+  },
+  {
+   "n": 18,
+   "role": "GOULD",
+   "text": "Not yet.",
+   "start": 17.747,
+   "end": 18.62,
+   "kind": "dry",
+   "target_LUFS": -20.0,
+   "film_start": 520.47,
+   "beat": 8
+  },
+  {
+   "n": 19,
+   "role": "CORBIN",
+   "text": "He knows. Good God, he knows.",
+   "start": 32.03,
+   "end": 35.08,
+   "kind": "dry",
+   "target_LUFS": -19.5,
+   "film_start": 534.753,
+   "beat": 8
+  },
+  {
+   "n": 20,
+   "role": "GOULD",
+   "text": "A hundred thousand. Walk away.",
+   "start": 14.713,
+   "end": 17.063,
+   "kind": "dry",
+   "target_LUFS": -20.0,
+   "film_start": 565.036,
+   "beat": 9
+  },
+  {
+   "n": 21,
+   "role": "FISK",
+   "text": "Two hundred, boys! I can smell it!",
+   "start": 22.974,
+   "end": 25.314,
+   "kind": "door",
+   "target_LUFS": -27.0,
+   "film_start": 573.297,
+   "beat": 9
+  },
+  {
+   "n": 22,
+   "role": "FISK",
+   "text": "Fifty thousand dollars says gold hits two hundred! …Anybody?",
+   "start": 46.912,
+   "end": 51.432,
+   "kind": "shout_hall",
+   "target_LUFS": -19.0,
+   "film_start": 597.235,
+   "beat": 9
+  },
+  {
+   "n": 23,
+   "role": "FISK",
+   "text": "…Anybody?",
+   "start": 61.094,
+   "end": 61.734,
+   "kind": "shout_hall",
+   "target_LUFS": -19.0,
+   "film_start": 611.417,
+   "beat": 9
+  },
+  {
+   "n": 24,
+   "role": "BROKER",
+   "text": "Sell? …Now, sir?",
+   "start": 69.077,
+   "end": 71.397,
+   "kind": "dry",
+   "target_LUFS": -19.5,
+   "film_start": 619.4,
+   "beat": 9
+  },
+  {
+   "n": 25,
+   "role": "GOULD",
+   "text": "Quietly.",
+   "start": 71.897,
+   "end": 72.757,
+   "kind": "dry",
+   "target_LUFS": -20.0,
+   "film_start": 622.22,
+   "beat": 9
+  },
+  {
+   "n": 26,
+   "role": "BOUTWELL",
+   "text": "And if it rises tomorrow?",
+   "start": 90.099,
+   "end": 91.619,
+   "kind": "dry",
+   "target_LUFS": -19.5,
+   "film_start": 640.422,
+   "beat": 9
+  },
+  {
+   "n": 27,
+   "role": "GRANT",
+   "text": "Then we sell.",
+   "start": 92.119,
+   "end": 93.049,
+   "kind": "dry",
+   "target_LUFS": -19.5,
+   "film_start": 642.442,
+   "beat": 9
+  },
+  {
+   "n": 28,
+   "role": "GOULD",
+   "text": "Jim. Grant knows. We sell.",
+   "start": 96.699,
+   "end": 98.999,
+   "kind": "what_if",
+   "target_LUFS": -19.5,
+   "film_start": 647.022,
+   "beat": 9
+  },
+  {
+   "n": 29,
+   "role": "FISK",
+   "text": "…Both of us?",
+   "start": 99.499,
+   "end": 100.379,
+   "kind": "what_if",
+   "target_LUFS": -19.5,
+   "film_start": 649.822,
+   "beat": 9
+  },
+  {
+   "n": 30,
+   "role": "SPEYERS",
+   "text": "One forty-five! I'm buying!",
+   "start": 19.81,
+   "end": 21.71,
+   "kind": "shout_hall",
+   "target_LUFS": -19.0,
+   "film_start": 701.177,
+   "beat": 10
+  },
+  {
+   "n": 31,
+   "role": "SPEYERS",
+   "text": "One fifty! Who sells?",
+   "start": 22.21,
+   "end": 23.89,
+   "kind": "shout_hall",
+   "target_LUFS": -19.0,
+   "film_start": 703.577,
+   "beat": 10
+  },
+  {
+   "n": 32,
+   "role": "CROWD 1",
+   "text": "Somebody shoot that man!",
+   "start": 30.14,
+   "end": 31.86,
+   "kind": "shout_hall",
+   "target_LUFS": -19.0,
+   "film_start": 711.507,
+   "beat": 10
+  },
+  {
+   "n": 33,
+   "role": "SPEYERS",
+   "text": "Then shoot! One fifty-four!",
+   "start": 32.36,
+   "end": 34.19,
+   "kind": "shout_hall",
+   "target_LUFS": -19.0,
+   "film_start": 713.727,
+   "beat": 10
+  },
+  {
+   "n": 34,
+   "role": "FISK",
+   "text": "Take all of it! Two hundred!",
+   "start": 42.28,
+   "end": 44.31,
+   "kind": "shout_hall",
+   "target_LUFS": -19.0,
+   "film_start": 723.647,
+   "beat": 10
+  },
+  {
+   "n": 35,
+   "role": "GRANT",
+   "text": "Sell.",
+   "start": 65.68,
+   "end": 66.33,
+   "kind": "dry",
+   "target_LUFS": -19.5,
+   "film_start": 747.047,
+   "beat": 10
+  },
+  {
+   "n": 36,
+   "role": "CROWD 2",
+   "text": "Treasury's selling! Treasury's selling!",
+   "start": 81.99,
+   "end": 84.71,
+   "kind": "dry",
+   "target_LUFS": -19.5,
+   "film_start": 763.357,
+   "beat": 10
+  },
+  {
+   "n": 37,
+   "role": "FISK",
+   "text": "Somebody has run a saw right into us.",
+   "start": 103.124,
+   "end": 105.614,
+   "kind": "dry",
+   "target_LUFS": -19.5,
+   "film_start": 784.491,
+   "beat": 10
+  },
+  {
+   "n": 38,
+   "role": "FISK",
+   "text": "My orders? Never gave them.",
+   "start": 22.677,
+   "end": 24.577,
+   "kind": "dry",
+   "target_LUFS": -19.5,
+   "film_start": 862.4,
+   "beat": 12
+  },
+  {
+   "n": 39,
+   "role": "SPEYERS",
+   "text": "You stood right beside me!",
+   "start": 25.077,
+   "end": 26.657,
+   "kind": "dry",
+   "target_LUFS": -19.5,
+   "film_start": 864.8,
+   "beat": 12
+  },
+  {
+   "n": 40,
+   "role": "GARFIELD",
+   "text": "The President is cleared.",
+   "start": 40.028,
+   "end": 42.028,
+   "kind": "dry",
+   "target_LUFS": -19.5,
+   "film_start": 879.751,
+   "beat": 12
+  },
+  {
+   "n": 41,
+   "role": "FISK",
+   "text": "Buy! Take all of it!",
+   "start": 45.281,
+   "end": 46.871,
+   "kind": "door",
+   "target_LUFS": -27.0,
+   "film_start": 964.054,
+   "beat": 13
+  },
+  {
+   "n": 42,
+   "role": "BROKER",
+   "text": "…All of it, sir?",
+   "start": 47.371,
+   "end": 48.271,
+   "kind": "dry",
+   "target_LUFS": -19.5,
+   "film_start": 966.144,
+   "beat": 13
+  },
+  {
+   "n": 43,
+   "role": "GOULD",
+   "text": "Quietly.",
+   "start": 48.771,
+   "end": 49.631,
+   "kind": "dry",
+   "target_LUFS": -20.0,
+   "film_start": 967.544,
+   "beat": 13
+  }
+ ],
+ "cues": [
+  {
+   "beat": 2,
+   "t": 0.0,
+   "film_t": 0.0,
+   "kind": "music",
+   "what": "аккорд титра I. THE MARK (струнные D/Eb) — продолжение из сцены 1, гаснет 3 с",
+   "dur": 4.5
+  },
+  {
+   "beat": 2,
+   "t": 0.0,
+   "film_t": 0.0,
+   "kind": "amb",
+   "what": "ферма: птицы",
+   "dur": 25.4
+  },
+  {
+   "beat": 2,
+   "t": 0.0,
+   "film_t": 0.0,
+   "kind": "amb",
+   "what": "ферма: ветер (синтез); коровы нет — CC0-записи на диске нет",
+   "dur": 25.4
+  },
+  {
+   "beat": 2,
+   "t": 0.8,
+   "film_t": 0.8,
+   "kind": "music",
+   "what": "тема Гулда: фортепиано соло 60, ре мажор (ферма)",
+   "dur": 21.1
+  },
+  {
+   "beat": 2,
+   "t": 6.75,
+   "film_t": 6.75,
+   "kind": "sfx",
+   "what": "ворота хлева (свет в проёме)",
+   "dur": 1.0
+  },
+  {
+   "beat": 2,
+   "t": 10.1,
+   "film_t": 10.1,
+   "kind": "sfx",
+   "what": "рука стирает «SON» на дощечке",
+   "dur": 0.5
+  },
+  {
+   "beat": 2,
+   "t": 10.85,
+   "film_t": 10.85,
+   "kind": "sfx",
+   "what": "мел дописывает «Y»"
+  },
+  {
+   "beat": 2,
+   "t": 12.4,
+   "film_t": 12.4,
+   "kind": "sfx",
+   "what": "молот по наковальне (в такт 60)",
+   "dur": 0.35
+  },
+  {
+   "beat": 2,
+   "t": 12.6,
+   "film_t": 12.6,
+   "kind": "sfx",
+   "what": "перо в гроссбухе",
+   "dur": 2.032
+  },
+  {
+   "beat": 2,
+   "t": 13.4,
+   "film_t": 13.4,
+   "kind": "sfx",
+   "what": "молот",
+   "dur": 0.35
+  },
+  {
+   "beat": 2,
+   "t": 14.4,
+   "film_t": 14.4,
+   "kind": "sfx",
+   "what": "молот",
+   "dur": 0.35
+  },
+  {
+   "beat": 2,
+   "t": 15.4,
+   "film_t": 15.4,
+   "kind": "sfx",
+   "what": "молот",
+   "dur": 0.35
+  },
+  {
+   "beat": 2,
+   "t": 16.4,
+   "film_t": 16.4,
+   "kind": "sfx",
+   "what": "молот",
+   "dur": 0.35
+  },
+  {
+   "beat": 2,
+   "t": 18.25,
+   "film_t": 18.25,
+   "kind": "sfx",
+   "what": "три монеты высыпаны",
+   "dur": 0.6
+  },
+  {
+   "beat": 2,
+   "t": 19.2,
+   "film_t": 19.2,
+   "kind": "sfx",
+   "what": "перо отодвигает монету"
+  },
+  {
+   "beat": 2,
+   "t": 22.25,
+   "film_t": 22.25,
+   "kind": "music",
+   "what": "одна нота фортепиано на «remember»",
+   "dur": 3.05
+  },
+  {
+   "beat": 2,
+   "t": 25.2,
+   "film_t": 25.2,
+   "kind": "amb",
+   "what": "кожевня: пар из чанов",
+   "dur": 18.7
+  },
+  {
+   "beat": 2,
+   "t": 25.2,
+   "film_t": 25.2,
+   "kind": "music",
+   "what": "салонный вальс Гулда 120 (3/4) + сухой бит (вариант A)",
+   "dur": 9.4
+  },
+  {
+   "beat": 2,
+   "t": 26.0,
+   "film_t": 26.0,
+   "kind": "sfx",
+   "what": "скрип ворота",
+   "dur": 0.71
+  },
+  {
+   "beat": 2,
+   "t": 30.2,
+   "film_t": 30.2,
+   "kind": "sfx",
+   "what": "табличка PARTNER снята"
+  },
+  {
+   "beat": 2,
+   "t": 33.0,
+   "film_t": 33.0,
+   "kind": "sfx",
+   "what": "табличка LEUPP"
+  },
+  {
+   "beat": 2,
+   "t": 34.6,
+   "film_t": 34.6,
+   "kind": "amb",
+   "what": "паника 1857: ветер, листы летят",
+   "dur": 9.3
+  },
+  {
+   "beat": 2,
+   "t": 34.6,
+   "film_t": 34.6,
+   "kind": "music",
+   "what": "фортепиано Гулда в минор (паника)",
+   "dur": 8.274
+  },
+  {
+   "beat": 2,
+   "t": 34.8,
+   "film_t": 34.8,
+   "kind": "sfx",
+   "what": "листы по двору",
+   "dur": 2.0
+  },
+  {
+   "beat": 2,
+   "t": 42.0,
+   "film_t": 42.0,
+   "kind": "sfx",
+   "what": "ключи в руку Гулда (\"Cheap\")",
+   "dur": 0.8
+  },
+  {
+   "beat": 2,
+   "t": 43.174,
+   "film_t": 43.174,
+   "kind": "stop",
+   "what": "стоп 0,5 с (2.11, после «Cheap.») — подложка молчит, газ/комнатный тон ≈ −55 dBFS",
+   "dur": 0.5
+  },
+  {
+   "beat": 2,
+   "t": 44.2,
+   "film_t": 44.2,
+   "kind": "sfx",
+   "what": "мел",
+   "dur": 0.8
+  },
+  {
+   "beat": 2,
+   "t": 46.5,
+   "film_t": 46.5,
+   "kind": "sfx",
+   "what": "щелчок латуни: партнёр падает"
+  },
+  {
+   "beat": 2,
+   "t": 48.4,
+   "film_t": 48.4,
+   "kind": "sfx",
+   "what": "дом едет к Гулду"
+  },
+  {
+   "beat": 2,
+   "t": 49.4,
+   "film_t": 49.4,
+   "kind": "music",
+   "what": "«тень» — низкий диссонанс струнных (2.13)",
+   "dur": 2.5
+  },
+  {
+   "beat": 2,
+   "t": 51.8,
+   "film_t": 51.8,
+   "kind": "amb",
+   "what": "газовые рожки шипят",
+   "dur": 15.6
+  },
+  {
+   "beat": 2,
+   "t": 51.8,
+   "film_t": 51.8,
+   "kind": "music",
+   "what": "квартет вступает: фортепиано Гулда + альты/виолончели 60, ре мажор",
+   "dur": 8.5
+  },
+  {
+   "beat": 2,
+   "t": 54.5,
+   "film_t": 54.5,
+   "kind": "sfx",
+   "what": "сертификат ERIE под лампу",
+   "dur": 0.57
+  },
+  {
+   "beat": 2,
+   "t": 57.4,
+   "film_t": 57.4,
+   "kind": "music",
+   "what": "удар контрабаса (Вандербильт)",
+   "dur": 2.8
+  },
+  {
+   "beat": 2,
+   "t": 60.3,
+   "film_t": 60.3,
+   "kind": "music",
+   "what": "Erie War: вальс + сухой бит 120 громче",
+   "dur": 5.5
+  },
+  {
+   "beat": 2,
+   "t": 60.6,
+   "film_t": 60.6,
+   "kind": "sfx",
+   "what": "пресс: скрип ворота",
+   "dur": 0.508
+  },
+  {
+   "beat": 2,
+   "t": 61.7,
+   "film_t": 61.7,
+   "kind": "sfx",
+   "what": "пресс: шлепок"
+  },
+  {
+   "beat": 2,
+   "t": 64.0,
+   "film_t": 64.0,
+   "kind": "sfx",
+   "what": "пресс в ритм"
+  },
+  {
+   "beat": 2,
+   "t": 64.5,
+   "film_t": 64.5,
+   "kind": "sfx",
+   "what": "пресс в ритм"
+  },
+  {
+   "beat": 2,
+   "t": 65.0,
+   "film_t": 65.0,
+   "kind": "sfx",
+   "what": "пресс в ритм"
+  },
+  {
+   "beat": 2,
+   "t": 65.95,
+   "film_t": 65.95,
+   "kind": "sfx",
+   "what": "стук в дверь (ордер)",
+   "dur": 1.0
+  },
+  {
+   "beat": 2,
+   "t": 66.6,
+   "film_t": 66.6,
+   "kind": "sfx",
+   "what": "WARRANT под дверь",
+   "dur": 0.537
+  },
+  {
+   "beat": 2,
+   "t": 67.4,
+   "film_t": 67.4,
+   "kind": "amb",
+   "what": "Гудзон ночью: вода",
+   "dur": 10.2
+  },
+  {
+   "beat": 2,
+   "t": 67.4,
+   "film_t": 67.4,
+   "kind": "music",
+   "what": "только низ + корнет Фиска вполголоса (туман)",
+   "dur": 10.0
+  },
+  {
+   "beat": 2,
+   "t": 67.8,
+   "film_t": 67.8,
+   "kind": "sfx",
+   "what": "вёсла",
+   "dur": 0.7
+  },
+  {
+   "beat": 2,
+   "t": 69.4,
+   "film_t": 69.4,
+   "kind": "sfx",
+   "what": "вёсла",
+   "dur": 0.7
+  },
+  {
+   "beat": 2,
+   "t": 70.0,
+   "film_t": 70.0,
+   "kind": "sfx",
+   "what": "туманный гудок вдали",
+   "dur": 2.4
+  },
+  {
+   "beat": 2,
+   "t": 71.0,
+   "film_t": 71.0,
+   "kind": "sfx",
+   "what": "вёсла",
+   "dur": 0.7
+  },
+  {
+   "beat": 2,
+   "t": 72.6,
+   "film_t": 72.6,
+   "kind": "sfx",
+   "what": "вёсла",
+   "dur": 0.7
+  },
+  {
+   "beat": 2,
+   "t": 73.2,
+   "film_t": 73.2,
+   "kind": "sfx",
+   "what": "плашка $6,000,000 ↔ $7,000,000"
+  },
+  {
+   "beat": 2,
+   "t": 74.0,
+   "film_t": 74.0,
+   "kind": "sfx",
+   "what": "щелчок плашки"
+  },
+  {
+   "beat": 2,
+   "t": 74.2,
+   "film_t": 74.2,
+   "kind": "sfx",
+   "what": "вёсла",
+   "dur": 0.7
+  },
+  {
+   "beat": 2,
+   "t": 75.8,
+   "film_t": 75.8,
+   "kind": "sfx",
+   "what": "вёсла",
+   "dur": 0.7
+  },
+  {
+   "beat": 2,
+   "t": 77.4,
+   "film_t": 77.4,
+   "kind": "amb",
+   "what": "Олбани: большой зал, комнатный тон",
+   "dur": 14.5
+  },
+  {
+   "beat": 2,
+   "t": 77.6,
+   "film_t": 77.6,
+   "kind": "sfx",
+   "what": "гулкие шаги по проходу",
+   "dur": 0.4
+  },
+  {
+   "beat": 2,
+   "t": 78.15,
+   "film_t": 78.15,
+   "kind": "sfx",
+   "what": "гулкие шаги по проходу",
+   "dur": 0.4
+  },
+  {
+   "beat": 2,
+   "t": 78.7,
+   "film_t": 78.7,
+   "kind": "sfx",
+   "what": "гулкие шаги по проходу",
+   "dur": 0.4
+  },
+  {
+   "beat": 2,
+   "t": 79.25,
+   "film_t": 79.25,
+   "kind": "sfx",
+   "what": "гулкие шаги по проходу",
+   "dur": 0.4
+  },
+  {
+   "beat": 2,
+   "t": 79.8,
+   "film_t": 79.8,
+   "kind": "sfx",
+   "what": "гулкие шаги по проходу",
+   "dur": 0.4
+  },
+  {
+   "beat": 2,
+   "t": 80.35,
+   "film_t": 80.35,
+   "kind": "sfx",
+   "what": "гулкие шаги по проходу",
+   "dur": 0.4
+  },
+  {
+   "beat": 2,
+   "t": 81.6,
+   "film_t": 81.6,
+   "kind": "sfx",
+   "what": "замок саквояжа",
+   "dur": 0.5
+  },
+  {
+   "beat": 2,
+   "t": 83.842,
+   "film_t": 83.842,
+   "kind": "stop",
+   "what": "стоп 0,5 с (2.25, перед «And the legislature…») — подложка молчит, газ/комнатный тон ≈ −55 dBFS",
+   "dur": 0.5
+  },
+  {
+   "beat": 2,
+   "t": 84.4,
+   "film_t": 84.4,
+   "kind": "amb",
+   "what": "законодатели — гул зала, лес рук",
+   "dur": 4.2
+  },
+  {
+   "beat": 2,
+   "t": 84.7,
+   "film_t": 84.7,
+   "kind": "music",
+   "what": "квартет: полная фраза темы (2.26)",
+   "dur": 7.623
+  },
+  {
+   "beat": 2,
+   "t": 87.35,
+   "film_t": 87.35,
+   "kind": "sfx",
+   "what": "штамп LEGAL"
+  },
+  {
+   "beat": 2,
+   "t": 92.323,
+   "film_t": 92.323,
+   "kind": "amb",
+   "what": "офис Erie в опере: газ",
+   "dur": 24.877
+  },
+  {
+   "beat": 2,
+   "t": 94.213,
+   "film_t": 94.213,
+   "kind": "sfx",
+   "what": "дверь распахивается на «loud»",
+   "dur": 1.0
+  },
+  {
+   "beat": 2,
+   "t": 94.213,
+   "film_t": 94.213,
+   "kind": "music",
+   "what": "удар (литавра+туба+большой барабан) — Фиск врывается",
+   "dur": 3.55
+  },
+  {
+   "beat": 2,
+   "t": 94.663,
+   "film_t": 94.663,
+   "kind": "music",
+   "what": "марш Фиска: корнет (труба с сурдиной), туба, малый — 120, ре мажор",
+   "dur": 10.437
+  },
+  {
+   "beat": 2,
+   "t": 98.023,
+   "film_t": 98.023,
+   "kind": "char",
+   "what": "001 FISK: Colonel Fisk! At your service! [shout_room]",
+   "dur": 2.11
+  },
+  {
+   "beat": 2,
+   "t": 99.6,
+   "film_t": 99.6,
+   "kind": "sfx",
+   "what": "блик бриллианта (дзынь)",
+   "dur": 0.4
+  },
+  {
+   "beat": 2,
+   "t": 100.6,
+   "film_t": 100.6,
+   "kind": "sfx",
+   "what": "звяк медали",
+   "dur": 0.5
+  },
+  {
+   "beat": 2,
+   "t": 102.2,
+   "film_t": 102.2,
+   "kind": "music",
+   "what": "барабанная дробь-шутка",
+   "dur": 1.4
+  },
+  {
+   "beat": 2,
+   "t": 105.1,
+   "film_t": 105.1,
+   "kind": "amb",
+   "what": "опера: гул зала",
+   "dur": 12.1
+  },
+  {
+   "beat": 2,
+   "t": 105.1,
+   "film_t": 105.1,
+   "kind": "music",
+   "what": "оркестр настраивается",
+   "dur": 2.5
+  },
+  {
+   "beat": 2,
+   "t": 107.6,
+   "film_t": 107.6,
+   "kind": "music",
+   "what": "вальс (Джози, соседний дом)",
+   "dur": 6.8
+  },
+  {
+   "beat": 2,
+   "t": 108.0,
+   "film_t": 108.0,
+   "kind": "sfx",
+   "what": "отвёртка крепит табличку",
+   "dur": 0.326
+  },
+  {
+   "beat": 2,
+   "t": 114.6,
+   "film_t": 114.6,
+   "kind": "sfx",
+   "what": "мел: крытый переход",
+   "dur": 1.5
+  },
+  {
+   "beat": 2,
+   "t": 117.45,
+   "film_t": 117.45,
+   "kind": "char",
+   "what": "002 FISK: Back in ten minutes, gentlemen! [shout_room]",
+   "dur": 1.72
+  },
+  {
+   "beat": 2,
+   "t": 119.25,
+   "film_t": 119.25,
+   "kind": "sfx",
+   "what": "хлопок двери (Фиск ушёл)",
+   "dur": 0.922
+  },
+  {
+   "beat": 2,
+   "t": 119.67,
+   "film_t": 119.67,
+   "kind": "char",
+   "what": "003 GOULD: He won't be. [dry]",
+   "dur": 0.85
+  },
+  {
+   "beat": 2,
+   "t": 120.0,
+   "film_t": 120.0,
+   "kind": "sfx",
+   "what": "песочные часы",
+   "dur": 1.0
+  },
+  {
+   "beat": 2,
+   "t": 120.85,
+   "film_t": 120.85,
+   "kind": "music",
+   "what": "вальс фальшивит (высший свет)",
+   "dur": 4.75
+  },
+  {
+   "beat": 2,
+   "t": 124.13,
+   "film_t": 124.13,
+   "kind": "sfx",
+   "what": "«ура» рабочих, кепки",
+   "dur": 2.5
+  },
+  {
+   "beat": 2,
+   "t": 124.13,
+   "film_t": 124.13,
+   "kind": "music",
+   "what": "медь Фиска (рабочие)",
+   "dur": 1.47
+  },
+  {
+   "beat": 2,
+   "t": 125.6,
+   "film_t": 125.6,
+   "kind": "music",
+   "what": "марш и фортепиано в одной тональности (ре) — команда",
+   "dur": 9.1
+  },
+  {
+   "beat": 2,
+   "t": 130.9,
+   "film_t": 130.9,
+   "kind": "sfx",
+   "what": "табличка к краю"
+  },
+  {
+   "beat": 2,
+   "t": 132.0,
+   "film_t": 132.0,
+   "kind": "sfx",
+   "what": "монета на ребро",
+   "dur": 0.4
+  },
+  {
+   "beat": 2,
+   "t": 134.6,
+   "film_t": 134.6,
+   "kind": "sfx",
+   "what": "монета крутится, звон",
+   "dur": 0.628
+  },
+  {
+   "beat": 2,
+   "t": 134.7,
+   "film_t": 134.7,
+   "kind": "music",
+   "what": "на вопросе «But what's bigger…?» музыка обрывается — одна нота",
+   "dur": 2.3
+  },
+  {
+   "beat": 2,
+   "t": 136.613,
+   "film_t": 136.613,
+   "kind": "sfx",
+   "what": "биржевой колокол (2.39, переход в бит 3)"
+  },
+  {
+   "beat": 3,
+   "t": 0.0,
+   "film_t": 137.013,
+   "kind": "amb",
+   "what": "пустой Gold Room: эхо зала",
+   "dur": 41.6
+  },
+  {
+   "beat": 3,
+   "t": 1.0,
+   "film_t": 138.013,
+   "kind": "clock",
+   "what": "часы, тик каждые 1 с (41 тиков)",
+   "dur": 40.6
+  },
+  {
+   "beat": 3,
+   "t": 1.0,
+   "film_t": 138.013,
+   "kind": "music",
+   "what": "тикерный пульс 120: пиццикато + сухой бит (механика)",
+   "dur": 40.6
+  },
+  {
+   "beat": 3,
+   "t": 6.0,
+   "film_t": 143.013,
+   "kind": "sfx",
+   "what": "шорох купюры",
+   "dur": 0.6
+  },
+  {
+   "beat": 3,
+   "t": 11.0,
+   "film_t": 148.013,
+   "kind": "sfx",
+   "what": "заслонка кассы — лязг",
+   "dur": 0.5
+  },
+  {
+   "beat": 3,
+   "t": 14.0,
+   "film_t": 151.013,
+   "kind": "sfx",
+   "what": "мел",
+   "dur": 1.0
+  },
+  {
+   "beat": 3,
+   "t": 21.636,
+   "film_t": 158.649,
+   "kind": "sfx",
+   "what": "табло-щелчки (3 щелчков)",
+   "dur": 0.255
+  },
+  {
+   "beat": 3,
+   "t": 21.986,
+   "film_t": 158.999,
+   "kind": "sfx",
+   "what": "биржевой колокол (табло 132)"
+  },
+  {
+   "beat": 3,
+   "t": 26.76,
+   "film_t": 163.773,
+   "kind": "sfx",
+   "what": "весы выровнялись, «=» — звон",
+   "dur": 0.4
+  },
+  {
+   "beat": 3,
+   "t": 28.6,
+   "film_t": 165.613,
+   "kind": "sfx",
+   "what": "шаги брокера по кругу",
+   "dur": 0.35
+  },
+  {
+   "beat": 3,
+   "t": 29.2,
+   "film_t": 166.213,
+   "kind": "sfx",
+   "what": "шаги брокера по кругу",
+   "dur": 0.35
+  },
+  {
+   "beat": 3,
+   "t": 29.8,
+   "film_t": 166.813,
+   "kind": "sfx",
+   "what": "шаги брокера по кругу",
+   "dur": 0.35
+  },
+  {
+   "beat": 3,
+   "t": 30.4,
+   "film_t": 167.413,
+   "kind": "sfx",
+   "what": "шаги брокера по кругу",
+   "dur": 0.35
+  },
+  {
+   "beat": 3,
+   "t": 31.0,
+   "film_t": 168.013,
+   "kind": "sfx",
+   "what": "шаги брокера по кругу",
+   "dur": 0.35
+  },
+  {
+   "beat": 3,
+   "t": 31.6,
+   "film_t": 168.613,
+   "kind": "sfx",
+   "what": "шаги брокера по кругу",
+   "dur": 0.35
+  },
+  {
+   "beat": 3,
+   "t": 32.2,
+   "film_t": 169.213,
+   "kind": "sfx",
+   "what": "шаги брокера по кругу",
+   "dur": 0.35
+  },
+  {
+   "beat": 3,
+   "t": 32.6,
+   "film_t": 169.613,
+   "kind": "sfx",
+   "what": "струна «дзынь» (нитка)",
+   "dur": 1.0
+  },
+  {
+   "beat": 3,
+   "t": 35.0,
+   "film_t": 172.013,
+   "kind": "sfx",
+   "what": "расписки кладут",
+   "dur": 1.389
+  },
+  {
+   "beat": 3,
+   "t": 35.0,
+   "film_t": 172.013,
+   "kind": "music",
+   "what": "«тень» струнных под CLAIMS",
+   "dur": 4.0
+  },
+  {
+   "beat": 3,
+   "t": 41.7,
+   "film_t": 178.713,
+   "kind": "music",
+   "what": "пульс 120 продолжается",
+   "dur": 14.3
+  },
+  {
+   "beat": 3,
+   "t": 42.03,
+   "film_t": 179.043,
+   "kind": "sfx",
+   "what": "колокол: табло CORNER"
+  },
+  {
+   "beat": 3,
+   "t": 42.85,
+   "film_t": 179.863,
+   "kind": "amb",
+   "what": "«Imagine»: дождь (зонты)",
+   "dur": 4.55
+  },
+  {
+   "beat": 3,
+   "t": 42.85,
+   "film_t": 179.863,
+   "kind": "music",
+   "what": "далёкий гром — литавра pp (записи грома нет)",
+   "dur": 4.55
+  },
+  {
+   "beat": 3,
+   "t": 47.6,
+   "film_t": 184.613,
+   "kind": "sfx",
+   "what": "счётчик-трещотка (3 щелчков)",
+   "dur": 0.255
+  },
+  {
+   "beat": 3,
+   "t": 48.05,
+   "film_t": 185.063,
+   "kind": "sfx",
+   "what": "счётчик-трещотка (3 щелчков)",
+   "dur": 0.255
+  },
+  {
+   "beat": 3,
+   "t": 48.5,
+   "film_t": 185.513,
+   "kind": "sfx",
+   "what": "счётчик-трещотка (3 щелчков)",
+   "dur": 0.255
+  },
+  {
+   "beat": 3,
+   "t": 48.95,
+   "film_t": 185.963,
+   "kind": "sfx",
+   "what": "счётчик-трещотка (3 щелчков)",
+   "dur": 0.255
+  },
+  {
+   "beat": 3,
+   "t": 49.4,
+   "film_t": 186.413,
+   "kind": "sfx",
+   "what": "счётчик-трещотка (3 щелчков)",
+   "dur": 0.255
+  },
+  {
+   "beat": 3,
+   "t": 49.85,
+   "film_t": 186.863,
+   "kind": "sfx",
+   "what": "счётчик-трещотка (3 щелчков)",
+   "dur": 0.255
+  },
+  {
+   "beat": 3,
+   "t": 51.5,
+   "film_t": 188.513,
+   "kind": "sfx",
+   "what": "монета падает и катится",
+   "dur": 1.095
+  },
+  {
+   "beat": 3,
+   "t": 56.0,
+   "film_t": 193.013,
+   "kind": "amb",
+   "what": "гул толпы поднимается (зал полон)",
+   "dur": 4.8
+  },
+  {
+   "beat": 3,
+   "t": 56.0,
+   "film_t": 193.013,
+   "kind": "music",
+   "what": "тема Гулда, «I. THE MARK» подчёркивается",
+   "dur": 4.8
+  },
+  {
+   "beat": 3,
+   "t": 60.8,
+   "film_t": 197.813,
+   "kind": "amb",
+   "what": "Sub-Treasury: каменный зал",
+   "dur": 20.4
+  },
+  {
+   "beat": 3,
+   "t": 61.0,
+   "film_t": 198.013,
+   "kind": "sfx",
+   "what": "шаги часового по камню, эхо",
+   "dur": 0.4
+  },
+  {
+   "beat": 3,
+   "t": 61.7,
+   "film_t": 198.713,
+   "kind": "sfx",
+   "what": "шаги часового по камню, эхо",
+   "dur": 0.4
+  },
+  {
+   "beat": 3,
+   "t": 62.4,
+   "film_t": 199.413,
+   "kind": "sfx",
+   "what": "шаги часового по камню, эхо",
+   "dur": 0.4
+  },
+  {
+   "beat": 3,
+   "t": 63.1,
+   "film_t": 200.113,
+   "kind": "sfx",
+   "what": "шаги часового по камню, эхо",
+   "dur": 0.4
+  },
+  {
+   "beat": 3,
+   "t": 63.8,
+   "film_t": 200.813,
+   "kind": "sfx",
+   "what": "шаги часового по камню, эхо",
+   "dur": 0.4
+  },
+  {
+   "beat": 3,
+   "t": 64.5,
+   "film_t": 201.513,
+   "kind": "sfx",
+   "what": "шаги часового по камню, эхо",
+   "dur": 0.4
+  },
+  {
+   "beat": 3,
+   "t": 65.0,
+   "film_t": 202.013,
+   "kind": "sfx",
+   "what": "бирка $100,000,000"
+  },
+  {
+   "beat": 3,
+   "t": 65.0,
+   "film_t": 202.013,
+   "kind": "music",
+   "what": "низкий орган (сейф Казначейства)",
+   "dur": 7.2
+  },
+  {
+   "beat": 3,
+   "t": 69.0,
+   "film_t": 206.013,
+   "kind": "sfx",
+   "what": "ключ",
+   "dur": 0.6
+  },
+  {
+   "beat": 3,
+   "t": 70.0,
+   "film_t": 207.013,
+   "kind": "sfx",
+   "what": "колёса тележки",
+   "dur": 1.0
+  },
+  {
+   "beat": 3,
+   "t": 72.15,
+   "film_t": 209.163,
+   "kind": "music",
+   "what": "один низкий удар: блок TREASURY (Казначейство)",
+   "dur": 3.85
+  },
+  {
+   "beat": 3,
+   "t": 72.15,
+   "film_t": 209.163,
+   "kind": "sfx",
+   "what": "тяжёлая дверь сейфа",
+   "dur": 1.5
+  },
+  {
+   "beat": 3,
+   "t": 72.9,
+   "film_t": 209.913,
+   "kind": "sfx",
+   "what": "мел зачёркивает CORNER",
+   "dur": 0.6
+  },
+  {
+   "beat": 3,
+   "t": 75.8,
+   "film_t": 212.813,
+   "kind": "pause",
+   "what": "музыки нет: тик таймера, ключ замирает",
+   "dur": 5.4
+  },
+  {
+   "beat": 3,
+   "t": 76.0,
+   "film_t": 213.013,
+   "kind": "clock",
+   "what": "часы, тик каждые 1 с (5 тиков)",
+   "dur": 5.0
+  },
+  {
+   "beat": 3,
+   "t": 81.2,
+   "film_t": 218.213,
+   "kind": "music",
+   "what": "мотив Гранта: дробь → удар, «валторна» (труба sus в низах)",
+   "dur": 3.3
+  },
+  {
+   "beat": 4,
+   "t": 0.0,
+   "film_t": 221.513,
+   "kind": "amb",
+   "what": "газовые рожки шипят",
+   "dur": 17.0
+  },
+  {
+   "beat": 4,
+   "t": 0.0,
+   "film_t": 221.513,
+   "kind": "amb",
+   "what": "гостиная Корбина: комнатный тон",
+   "dur": 17.0
+  },
+  {
+   "beat": 4,
+   "t": 0.25,
+   "film_t": 221.763,
+   "kind": "sfx",
+   "what": "засвет титра II. THE INSIDE MAN"
+  },
+  {
+   "beat": 4,
+   "t": 0.3,
+   "film_t": 221.813,
+   "kind": "music",
+   "what": "салонный квартет 60, ре мажор (Корбин)",
+   "dur": 16.481
+  },
+  {
+   "beat": 4,
+   "t": 0.6,
+   "film_t": 222.113,
+   "kind": "sfx",
+   "what": "платок смахивает пыль",
+   "dur": 0.979
+  },
+  {
+   "beat": 4,
+   "t": 11.6,
+   "film_t": 233.113,
+   "kind": "sfx",
+   "what": "щелчок латуни: кольцо"
+  },
+  {
+   "beat": 4,
+   "t": 12.75,
+   "film_t": 234.263,
+   "kind": "sfx",
+   "what": "херес: звон графина",
+   "dur": 0.6
+  },
+  {
+   "beat": 4,
+   "t": 12.861,
+   "film_t": 234.374,
+   "kind": "char",
+   "what": "004 CORBIN: The President dines with us Sunday. [dry]",
+   "dur": 2.23
+  },
+  {
+   "beat": 4,
+   "t": 14.3,
+   "film_t": 235.813,
+   "kind": "sfx",
+   "what": "бокал поставлен"
+  },
+  {
+   "beat": 4,
+   "t": 15.591,
+   "film_t": 237.104,
+   "kind": "char",
+   "what": "005 GOULD: How convenient. [dry]",
+   "dur": 1.09
+  },
+  {
+   "beat": 4,
+   "t": 17.0,
+   "film_t": 238.513,
+   "kind": "amb",
+   "what": "Sub-Treasury NY: контора",
+   "dur": 20.5
+  },
+  {
+   "beat": 4,
+   "t": 17.0,
+   "film_t": 238.513,
+   "kind": "music",
+   "what": "«тень» Гулда: кластер струнных (взятка Баттерфилду)",
+   "dur": 17.944
+  },
+  {
+   "beat": 4,
+   "t": 17.2,
+   "film_t": 238.713,
+   "kind": "sfx",
+   "what": "шаги",
+   "dur": 0.35
+  },
+  {
+   "beat": 4,
+   "t": 17.8,
+   "film_t": 239.313,
+   "kind": "sfx",
+   "what": "шаги",
+   "dur": 0.35
+  },
+  {
+   "beat": 4,
+   "t": 18.4,
+   "film_t": 239.913,
+   "kind": "sfx",
+   "what": "шаги",
+   "dur": 0.35
+  },
+  {
+   "beat": 4,
+   "t": 18.9,
+   "film_t": 240.413,
+   "kind": "sfx",
+   "what": "стул",
+   "dur": 0.6
+  },
+  {
+   "beat": 4,
+   "t": 21.0,
+   "film_t": 242.513,
+   "kind": "sfx",
+   "what": "табличка ASST. TREASURER"
+  },
+  {
+   "beat": 4,
+   "t": 24.0,
+   "film_t": 245.513,
+   "kind": "sfx",
+   "what": "нож вскрывает конверт",
+   "dur": 0.8
+  },
+  {
+   "beat": 4,
+   "t": 28.522,
+   "film_t": 250.035,
+   "kind": "stop",
+   "what": "стоп 0,5 с (4.08, перед «His salary?») — подложка молчит, газ/комнатный тон ≈ −55 dBFS",
+   "dur": 0.5
+  },
+  {
+   "beat": 4,
+   "t": 29.042,
+   "film_t": 250.555,
+   "kind": "music",
+   "what": "«смешок» пиццикато (кларнета в VSCO нет)",
+   "dur": 1.18
+  },
+  {
+   "beat": 4,
+   "t": 32.834,
+   "film_t": 254.347,
+   "kind": "char",
+   "what": "006 BUTTERFIELD: A loan. Naturally. [dry]",
+   "dur": 1.71
+  },
+  {
+   "beat": 4,
+   "t": 33.5,
+   "film_t": 255.013,
+   "kind": "sfx",
+   "what": "чек сложен к груди",
+   "dur": 0.8
+  },
+  {
+   "beat": 4,
+   "t": 34.944,
+   "film_t": 256.457,
+   "kind": "music",
+   "what": "на «But Gould wants someone closer» — Гулд один, без мелодии",
+   "dur": 8.356
+  },
+  {
+   "beat": 4,
+   "t": 35.2,
+   "film_t": 256.713,
+   "kind": "sfx",
+   "what": "мел: пунктир к Гранту",
+   "dur": 1.0
+  },
+  {
+   "beat": 4,
+   "t": 37.7,
+   "film_t": 259.213,
+   "kind": "sfx",
+   "what": "перо: «Gen. H. Porter — $500,000.»",
+   "dur": 1.932
+  },
+  {
+   "beat": 4,
+   "t": 40.6,
+   "film_t": 262.113,
+   "kind": "amb",
+   "what": "кабинет Гранта: газ тихо",
+   "dur": 10.4
+  },
+  {
+   "beat": 4,
+   "t": 40.6,
+   "film_t": 262.113,
+   "kind": "music",
+   "what": "барабан Гранта издалека (первый намёк)",
+   "dur": 2.7
+  },
+  {
+   "beat": 4,
+   "t": 43.315,
+   "film_t": 264.828,
+   "kind": "stop",
+   "what": "стоп 0,4 с (4.13, перед «And Porter says no») — подложка молчит, газ/комнатный тон ≈ −55 dBFS",
+   "dur": 0.4
+  },
+  {
+   "beat": 4,
+   "t": 44.57,
+   "film_t": 266.083,
+   "kind": "sfx",
+   "what": "перо выводит «No.»",
+   "dur": 0.8
+  },
+  {
+   "beat": 4,
+   "t": 49.75,
+   "film_t": 271.263,
+   "kind": "sfx",
+   "what": "книга захлопывается",
+   "dur": 0.525
+  },
+  {
+   "beat": 4,
+   "t": 50.0,
+   "film_t": 271.513,
+   "kind": "music",
+   "what": "квартет тише (Корбин у Джулии)",
+   "dur": 11.9
+  },
+  {
+   "beat": 4,
+   "t": 51.2,
+   "film_t": 272.713,
+   "kind": "sfx",
+   "what": "Корбин входит",
+   "dur": 1.0
+  },
+  {
+   "beat": 4,
+   "t": 54.0,
+   "film_t": 275.513,
+   "kind": "sfx",
+   "what": "облигации",
+   "dur": 0.57
+  },
+  {
+   "beat": 4,
+   "t": 56.689,
+   "film_t": 278.202,
+   "kind": "char",
+   "what": "007 JULIA GRANT: No, thank you, Mr. Corbin. [dry]",
+   "dur": 2.3
+  },
+  {
+   "beat": 4,
+   "t": 57.5,
+   "film_t": 279.013,
+   "kind": "sfx",
+   "what": "пачку отодвигают",
+   "dur": 0.537
+  },
+  {
+   "beat": 4,
+   "t": 61.95,
+   "film_t": 283.463,
+   "kind": "sfx",
+   "what": "шорох газетного листа (рамка гравюры)",
+   "dur": 0.8
+  },
+  {
+   "beat": 4,
+   "t": 62.129,
+   "film_t": 283.642,
+   "kind": "music",
+   "what": "WHAT IF #1: тот же квартет −1 полутон, воубл (кривое зеркало)",
+   "dur": 13.953
+  },
+  {
+   "beat": 4,
+   "t": 65.0,
+   "film_t": 286.513,
+   "kind": "sfx",
+   "what": "телеграф вдалеке (случайные щелчки, не слово)",
+   "dur": 3.4
+  },
+  {
+   "beat": 4,
+   "t": 69.4,
+   "film_t": 290.913,
+   "kind": "sfx",
+   "what": "монеты в ящик — звон",
+   "dur": 0.8
+  },
+  {
+   "beat": 4,
+   "t": 71.6,
+   "film_t": 293.113,
+   "kind": "sfx",
+   "what": "мел: толстая линия",
+   "dur": 1.0
+  },
+  {
+   "beat": 4,
+   "t": 74.3,
+   "film_t": 295.813,
+   "kind": "sfx",
+   "what": "CORBIN падает",
+   "dur": 0.6
+  },
+  {
+   "beat": 4,
+   "t": 75.9,
+   "film_t": 297.413,
+   "kind": "sfx",
+   "what": "газетный лист переворачивается — выход из what-if",
+   "dur": 0.6
+  },
+  {
+   "beat": 4,
+   "t": 77.9,
+   "film_t": 299.413,
+   "kind": "music",
+   "what": "реальность: две тихие ноты",
+   "dur": 4.4
+  },
+  {
+   "beat": 4,
+   "t": 78.2,
+   "film_t": 299.713,
+   "kind": "sfx",
+   "what": "два пера (Портер, Джулия)",
+   "dur": 2.232
+  },
+  {
+   "beat": 4,
+   "t": 82.3,
+   "film_t": 303.813,
+   "kind": "amb",
+   "what": "кабинет Гулда: газ",
+   "dur": 2.6
+  },
+  {
+   "beat": 4,
+   "t": 82.3,
+   "film_t": 303.813,
+   "kind": "music",
+   "what": "фортепиано Гулда",
+   "dur": 5.075
+  },
+  {
+   "beat": 4,
+   "t": 83.0,
+   "film_t": 304.513,
+   "kind": "sfx",
+   "what": "монета по столу",
+   "dur": 0.4
+  },
+  {
+   "beat": 4,
+   "t": 85.5,
+   "film_t": 307.013,
+   "kind": "sfx",
+   "what": "пароходный гудок издалека (L-cut в бит 5)",
+   "dur": 2.0
+  },
+  {
+   "beat": 5,
+   "t": 0.0,
+   "film_t": 308.888,
+   "kind": "amb",
+   "what": "вода у борта",
+   "dur": 12.9
+  },
+  {
+   "beat": 5,
+   "t": 0.1,
+   "film_t": 308.988,
+   "kind": "sfx",
+   "what": "гудок парохода",
+   "dur": 2.5
+  },
+  {
+   "beat": 5,
+   "t": 2.6,
+   "film_t": 311.488,
+   "kind": "amb",
+   "what": "опера: зал за портьерой",
+   "dur": 6.0
+  },
+  {
+   "beat": 5,
+   "t": 2.6,
+   "film_t": 311.488,
+   "kind": "music",
+   "what": "оркестр за портьерой (вальс)",
+   "dur": 6.0
+  },
+  {
+   "beat": 5,
+   "t": 5.0,
+   "film_t": 313.888,
+   "kind": "sfx",
+   "what": "аплодисменты за портьерой",
+   "dur": 3.0
+  },
+  {
+   "beat": 5,
+   "t": 9.0,
+   "film_t": 317.888,
+   "kind": "sfx",
+   "what": "сходни",
+   "dur": 0.35
+  },
+  {
+   "beat": 5,
+   "t": 9.5,
+   "film_t": 318.388,
+   "kind": "sfx",
+   "what": "вода у сходней",
+   "dur": 1.0
+  },
+  {
+   "beat": 5,
+   "t": 9.6,
+   "film_t": 318.488,
+   "kind": "sfx",
+   "what": "сходни",
+   "dur": 0.35
+  },
+  {
+   "beat": 5,
+   "t": 10.2,
+   "film_t": 319.088,
+   "kind": "sfx",
+   "what": "сходни",
+   "dur": 0.35
+  },
+  {
+   "beat": 5,
+   "t": 10.8,
+   "film_t": 319.688,
+   "kind": "sfx",
+   "what": "сходни",
+   "dur": 0.35
+  },
+  {
+   "beat": 5,
+   "t": 11.4,
+   "film_t": 320.288,
+   "kind": "sfx",
+   "what": "сходни",
+   "dur": 0.35
+  },
+  {
+   "beat": 5,
+   "t": 12.0,
+   "film_t": 320.888,
+   "kind": "sfx",
+   "what": "сходни",
+   "dur": 0.35
+  },
+  {
+   "beat": 5,
+   "t": 12.9,
+   "film_t": 321.788,
+   "kind": "amb",
+   "what": "салон: машина/колесо парохода (синтез, НЧ)",
+   "dur": 64.1
+  },
+  {
+   "beat": 5,
+   "t": 12.9,
+   "film_t": 321.788,
+   "kind": "amb",
+   "what": "вода за бортом",
+   "dur": 64.1
+  },
+  {
+   "beat": 5,
+   "t": 12.9,
+   "film_t": 321.788,
+   "kind": "amb",
+   "what": "салон: газ",
+   "dur": 64.1
+  },
+  {
+   "beat": 5,
+   "t": 12.9,
+   "film_t": 321.788,
+   "kind": "music",
+   "what": "вальс салонного оркестра «через стену», 3/4; на «wet blanket» глохнет (замедление ленты 1,5 с)",
+   "dur": 35.317
+  },
+  {
+   "beat": 5,
+   "t": 13.1,
+   "film_t": 321.988,
+   "kind": "sfx",
+   "what": "колокольчик стюарда",
+   "dur": 0.8
+  },
+  {
+   "beat": 5,
+   "t": 16.5,
+   "film_t": 325.388,
+   "kind": "sfx",
+   "what": "газетная полоса",
+   "dur": 0.6
+  },
+  {
+   "beat": 5,
+   "t": 21.4,
+   "film_t": 330.288,
+   "kind": "sfx",
+   "what": "монета на перевёрнутый бокал",
+   "dur": 0.5
+  },
+  {
+   "beat": 5,
+   "t": 25.0,
+   "film_t": 333.888,
+   "kind": "sfx",
+   "what": "солонка с крошками",
+   "dur": 0.6
+  },
+  {
+   "beat": 5,
+   "t": 29.445,
+   "film_t": 338.333,
+   "kind": "char",
+   "what": "008 GOULD: Think of the farmers, Mr. President. [dry]",
+   "dur": 2.23
+  },
+  {
+   "beat": 5,
+   "t": 32.4,
+   "film_t": 341.288,
+   "kind": "sfx",
+   "what": "бокалом накрывает монету"
+  },
+  {
+   "beat": 5,
+   "t": 42.4,
+   "film_t": 351.288,
+   "kind": "music",
+   "what": "хорал Гранта (барабан+«валторна») на «tapped»",
+   "dur": 2.7
+  },
+  {
+   "beat": 5,
+   "t": 43.478,
+   "film_t": 352.366,
+   "kind": "char",
+   "what": "009 GRANT: …might as well be tapped. [dry]",
+   "dur": 1.33
+  },
+  {
+   "beat": 5,
+   "t": 45.2,
+   "film_t": 354.088,
+   "kind": "sfx",
+   "what": "сигара стучит по стеклу"
+  },
+  {
+   "beat": 5,
+   "t": 45.5,
+   "film_t": 354.388,
+   "kind": "sfx",
+   "what": "сигара стучит по стеклу"
+  },
+  {
+   "beat": 5,
+   "t": 45.8,
+   "film_t": 354.688,
+   "kind": "sfx",
+   "what": "сигара стучит по стеклу"
+  },
+  {
+   "beat": 5,
+   "t": 48.438,
+   "film_t": 357.326,
+   "kind": "stop",
+   "what": "стоп 0,6 с (5.13, после «wet blanket») — подложка молчит, газ/комнатный тон ≈ −55 dBFS",
+   "dur": 0.6
+  },
+  {
+   "beat": 5,
+   "t": 49.4,
+   "film_t": 358.288,
+   "kind": "sfx",
+   "what": "газетная полоса: переезд",
+   "dur": 0.524
+  },
+  {
+   "beat": 5,
+   "t": 49.488,
+   "film_t": 358.376,
+   "kind": "music",
+   "what": "обратная точка: Гулд тихо",
+   "dur": 7.96
+  },
+  {
+   "beat": 5,
+   "t": 52.8,
+   "film_t": 361.688,
+   "kind": "sfx",
+   "what": "стулья по паркету",
+   "dur": 0.8
+  },
+  {
+   "beat": 5,
+   "t": 57.448,
+   "film_t": 366.336,
+   "kind": "music",
+   "what": "«тень» струнных: придвигаются",
+   "dur": 9.852
+  },
+  {
+   "beat": 5,
+   "t": 59.8,
+   "film_t": 368.688,
+   "kind": "sfx",
+   "what": "хлопок пробки",
+   "dur": 0.305
+  },
+  {
+   "beat": 5,
+   "t": 60.3,
+   "film_t": 369.188,
+   "kind": "sfx",
+   "what": "шампанское через край",
+   "dur": 1.0
+  },
+  {
+   "beat": 5,
+   "t": 64.488,
+   "film_t": 373.376,
+   "kind": "char",
+   "what": "010 FISK: More champagne for the General! [shout_room]",
+   "dur": 1.61
+  },
+  {
+   "beat": 5,
+   "t": 66.598,
+   "film_t": 375.486,
+   "kind": "char",
+   "what": "011 GRANT: No. [dry]",
+   "dur": 0.66
+  },
+  {
+   "beat": 5,
+   "t": 67.528,
+   "film_t": 376.416,
+   "kind": "stop",
+   "what": "стоп после «No.» (5.19): окно озвучки 0,17 с — меньше нужных 0,6 с — подложка молчит, газ/комнатный тон ≈ −55 dBFS",
+   "dur": 0.1
+  },
+  {
+   "beat": 5,
+   "t": 67.7,
+   "film_t": 376.588,
+   "kind": "music",
+   "what": "две ноты: одна версия, две памяти",
+   "dur": 4.598
+  },
+  {
+   "beat": 5,
+   "t": 73.0,
+   "film_t": 381.888,
+   "kind": "clock",
+   "what": "тик часов Gold Room возвращается (5.21)"
+  },
+  {
+   "beat": 5,
+   "t": 74.0,
+   "film_t": 382.888,
+   "kind": "clock",
+   "what": "часы, тик каждые 1 с (3 тиков)",
+   "dur": 3.0
+  },
+  {
+   "beat": 6,
+   "t": 0.0,
+   "film_t": 385.857,
+   "kind": "amb",
+   "what": "Gold Room вполсилы",
+   "dur": 24.18
+  },
+  {
+   "beat": 6,
+   "t": 0.0,
+   "film_t": 385.857,
+   "kind": "music",
+   "what": "передышка 1: пульс 60 BPM (сухой большой барабан)",
+   "dur": 24.18
+  },
+  {
+   "beat": 6,
+   "t": 0.5,
+   "film_t": 386.357,
+   "kind": "clock",
+   "what": "часы, тик каждые 1 с (24 тиков)",
+   "dur": 23.5
+  },
+  {
+   "beat": 6,
+   "t": 1.3,
+   "film_t": 387.157,
+   "kind": "sfx",
+   "what": "табло 150: перекидка"
+  },
+  {
+   "beat": 6,
+   "t": 7.2,
+   "film_t": 393.057,
+   "kind": "sfx",
+   "what": "крик Фиска «как из-под воды»",
+   "dur": 1.8
+  },
+  {
+   "beat": 6,
+   "t": 14.1,
+   "film_t": 399.957,
+   "kind": "music",
+   "what": "3 ноты Гулда, одна рука",
+   "dur": 5.8
+  },
+  {
+   "beat": 6,
+   "t": 18.559,
+   "film_t": 404.416,
+   "kind": "stop",
+   "what": "стоп 0,5 с на вопросе «would you stop?» — подложка молчит, газ/комнатный тон ≈ −55 dBFS",
+   "dur": 0.5
+  },
+  {
+   "beat": 6,
+   "t": 21.0,
+   "film_t": 406.857,
+   "kind": "clock",
+   "what": "часы, тик каждые 0.75 с (4 тиков)",
+   "dur": 3.0
+  },
+  {
+   "beat": 6,
+   "t": 21.0,
+   "film_t": 406.857,
+   "kind": "clock",
+   "what": "тик чуть быстрее («kept buying»)"
+  },
+  {
+   "beat": 6,
+   "t": 23.4,
+   "film_t": 409.257,
+   "kind": "sfx",
+   "what": "колокол — начинает бит 7 (далеко)"
+  },
+  {
+   "beat": 7,
+   "t": 0.0,
+   "film_t": 410.036,
+   "kind": "amb",
+   "what": "газовые рожки шипят",
+   "dur": 20.7
+  },
+  {
+   "beat": 7,
+   "t": 0.25,
+   "film_t": 410.286,
+   "kind": "sfx",
+   "what": "засвет титра III. THE SQUEEZE"
+  },
+  {
+   "beat": 7,
+   "t": 0.3,
+   "film_t": 410.336,
+   "kind": "music",
+   "what": "тон Шепарда тихим слоем (рост цены)",
+   "dur": 37.9
+  },
+  {
+   "beat": 7,
+   "t": 0.3,
+   "film_t": 410.336,
+   "kind": "music",
+   "what": "взлёт 120, ре мажор: вальс Гулда + сухой бит",
+   "dur": 20.4
+  },
+  {
+   "beat": 7,
+   "t": 6.3,
+   "film_t": 416.336,
+   "kind": "sfx",
+   "what": "булавка на карте"
+  },
+  {
+   "beat": 7,
+   "t": 7.4,
+   "film_t": 417.436,
+   "kind": "sfx",
+   "what": "булавка на карте"
+  },
+  {
+   "beat": 7,
+   "t": 8.6,
+   "film_t": 418.636,
+   "kind": "sfx",
+   "what": "булавка на карте"
+  },
+  {
+   "beat": 7,
+   "t": 10.3,
+   "film_t": 420.336,
+   "kind": "music",
+   "what": "+ струнные (ступень 1)",
+   "dur": 10.4
+  },
+  {
+   "beat": 7,
+   "t": 10.4,
+   "film_t": 420.436,
+   "kind": "sfx",
+   "what": "трещотка счётчика $10M→$18M (3 щелчков)",
+   "dur": 0.255
+  },
+  {
+   "beat": 7,
+   "t": 10.9,
+   "film_t": 420.936,
+   "kind": "sfx",
+   "what": "трещотка счётчика $10M→$18M (3 щелчков)",
+   "dur": 0.255
+  },
+  {
+   "beat": 7,
+   "t": 11.4,
+   "film_t": 421.436,
+   "kind": "sfx",
+   "what": "трещотка счётчика $10M→$18M (3 щелчков)",
+   "dur": 0.255
+  },
+  {
+   "beat": 7,
+   "t": 11.9,
+   "film_t": 421.936,
+   "kind": "sfx",
+   "what": "трещотка счётчика $10M→$18M (3 щелчков)",
+   "dur": 0.255
+  },
+  {
+   "beat": 7,
+   "t": 12.4,
+   "film_t": 422.436,
+   "kind": "sfx",
+   "what": "трещотка счётчика $10M→$18M (3 щелчков)",
+   "dur": 0.255
+  },
+  {
+   "beat": 7,
+   "t": 15.05,
+   "film_t": 425.086,
+   "kind": "music",
+   "what": "фальшивая нота (счётчик краснеет)",
+   "dur": 1.25
+  },
+  {
+   "beat": 7,
+   "t": 16.5,
+   "film_t": 426.536,
+   "kind": "sfx",
+   "what": "дверь, брокер со сводкой",
+   "dur": 1.0
+  },
+  {
+   "beat": 7,
+   "t": 20.7,
+   "film_t": 430.736,
+   "kind": "music",
+   "what": "реплики брокера/«Buy.» — под ними только «тень»",
+   "dur": 3.95
+  },
+  {
+   "beat": 7,
+   "t": 20.947,
+   "film_t": 430.983,
+   "kind": "char",
+   "what": "012 BROKER: Sir, we're down a hundred thousand. [dry]",
+   "dur": 2.2
+  },
+  {
+   "beat": 7,
+   "t": 23.647,
+   "film_t": 433.683,
+   "kind": "char",
+   "what": "013 GOULD: Buy. [dry]",
+   "dur": 0.75
+  },
+  {
+   "beat": 7,
+   "t": 24.65,
+   "film_t": 434.686,
+   "kind": "music",
+   "what": "марш Фиска + все струнные (ступень 2): партнёры в одной тональности",
+   "dur": 13.55
+  },
+  {
+   "beat": 7,
+   "t": 27.0,
+   "film_t": 437.036,
+   "kind": "sfx",
+   "what": "шлепок пачки на конторку"
+  },
+  {
+   "beat": 7,
+   "t": 28.1,
+   "film_t": 438.136,
+   "kind": "sfx",
+   "what": "шлепок пачки на конторку"
+  },
+  {
+   "beat": 7,
+   "t": 29.2,
+   "film_t": 439.236,
+   "kind": "sfx",
+   "what": "шлепок пачки на конторку"
+  },
+  {
+   "beat": 7,
+   "t": 30.3,
+   "film_t": 440.336,
+   "kind": "sfx",
+   "what": "шлепок пачки на конторку"
+  },
+  {
+   "beat": 7,
+   "t": 32.0,
+   "film_t": 442.036,
+   "kind": "sfx",
+   "what": "смех клерков",
+   "dur": 2.5
+  },
+  {
+   "beat": 7,
+   "t": 35.0,
+   "film_t": 445.036,
+   "kind": "music",
+   "what": "удар тубы («sink a ship»)",
+   "dur": 1.2
+  },
+  {
+   "beat": 7,
+   "t": 35.185,
+   "film_t": 445.221,
+   "kind": "char",
+   "what": "014 FISK: Enough gold to sink a ship! [shout_room]",
+   "dur": 1.72
+  },
+  {
+   "beat": 7,
+   "t": 35.4,
+   "film_t": 445.436,
+   "kind": "sfx",
+   "what": "удар по столу, кораблик падает",
+   "dur": 0.4
+  },
+  {
+   "beat": 7,
+   "t": 38.2,
+   "film_t": 448.236,
+   "kind": "music",
+   "what": "фортепиано обрывается на ноте (склейка рифмой)",
+   "dur": 0.7
+  },
+  {
+   "beat": 7,
+   "t": 38.2,
+   "film_t": 448.236,
+   "kind": "amb",
+   "what": "кабинет Гранта: утро, газ почти не слышен",
+   "dur": 14.4
+  },
+  {
+   "beat": 7,
+   "t": 38.25,
+   "film_t": 448.286,
+   "kind": "music",
+   "what": "барабан Гранта подхватывает ту же ноту",
+   "dur": 4.2
+  },
+  {
+   "beat": 7,
+   "t": 42.45,
+   "film_t": 452.486,
+   "kind": "music",
+   "what": "валторна Гранта (Бутвелл)",
+   "dur": 2.85
+  },
+  {
+   "beat": 7,
+   "t": 43.0,
+   "film_t": 453.036,
+   "kind": "sfx",
+   "what": "папка GOLD SALES",
+   "dur": 0.5
+  },
+  {
+   "beat": 7,
+   "t": 46.123,
+   "film_t": 456.159,
+   "kind": "char",
+   "what": "015 GRANT: Hold the gold. For now. [dry]",
+   "dur": 2.26
+  },
+  {
+   "beat": 7,
+   "t": 48.7,
+   "film_t": 458.736,
+   "kind": "music",
+   "what": "фортепиано и барабан вместе (полиэкран)",
+   "dur": 3.9
+  },
+  {
+   "beat": 7,
+   "t": 52.6,
+   "film_t": 462.636,
+   "kind": "amb",
+   "what": "гостиная Корбина: газ",
+   "dur": 10.9
+  },
+  {
+   "beat": 7,
+   "t": 52.6,
+   "film_t": 462.636,
+   "kind": "music",
+   "what": "Гулд тихо (письмо Корбина)",
+   "dur": 10.9
+  },
+  {
+   "beat": 7,
+   "t": 52.8,
+   "film_t": 462.836,
+   "kind": "sfx",
+   "what": "перо мимо чернильницы"
+  },
+  {
+   "beat": 7,
+   "t": 54.4,
+   "film_t": 464.436,
+   "kind": "sfx",
+   "what": "перо скрипит: «Dear General»",
+   "dur": 2.232
+  },
+  {
+   "beat": 7,
+   "t": 59.5,
+   "film_t": 469.536,
+   "kind": "music",
+   "what": "барабан: три тихих удара (палец Гранта)",
+   "dur": 1.9
+  },
+  {
+   "beat": 7,
+   "t": 63.5,
+   "film_t": 473.536,
+   "kind": "amb",
+   "what": "кабинет Гранта: газ (почти тишина)",
+   "dur": 19.0
+  },
+  {
+   "beat": 7,
+   "t": 65.772,
+   "film_t": 475.808,
+   "kind": "pause",
+   "what": "ГРАНТ 2: 6 с почти тишины — газ, перо, реплика Гранта; музыки нет",
+   "dur": 6.0
+  },
+  {
+   "beat": 7,
+   "t": 66.1,
+   "film_t": 476.136,
+   "kind": "sfx",
+   "what": "Джулия берёт лист",
+   "dur": 0.5
+  },
+  {
+   "beat": 7,
+   "t": 67.772,
+   "film_t": 477.808,
+   "kind": "char",
+   "what": "016 GRANT: Julia. Write to my sister. [dry]",
+   "dur": 2.29
+  },
+  {
+   "beat": 7,
+   "t": 70.4,
+   "film_t": 480.436,
+   "kind": "sfx",
+   "what": "только перо (ГРАНТ 2)",
+   "dur": 2.232
+  },
+  {
+   "beat": 7,
+   "t": 77.0,
+   "film_t": 487.036,
+   "kind": "music",
+   "what": "холодный пэд (смазанные строки)",
+   "dur": 5.5
+  },
+  {
+   "beat": 7,
+   "t": 81.2,
+   "film_t": 491.236,
+   "kind": "music",
+   "what": "удар барабана на «rebuke»",
+   "dur": 1.5
+  },
+  {
+   "beat": 7,
+   "t": 83.0,
+   "film_t": 493.036,
+   "kind": "sfx",
+   "what": "шлепок печатки (сургуч)"
+  },
+  {
+   "beat": 7,
+   "t": 86.25,
+   "film_t": 496.286,
+   "kind": "music",
+   "what": "«тень» струнных (Гулд пишет)",
+   "dur": 2.097
+  },
+  {
+   "beat": 7,
+   "t": 88.347,
+   "film_t": 498.383,
+   "kind": "music",
+   "what": "Шепард возвращается",
+   "dur": 4.4
+  },
+  {
+   "beat": 7,
+   "t": 88.347,
+   "film_t": 498.383,
+   "kind": "music",
+   "what": "на «But in New York…» — марш в мажоре + Гулд (ре)",
+   "dur": 4.34
+  },
+  {
+   "beat": 7,
+   "t": 88.347,
+   "film_t": 498.383,
+   "kind": "amb",
+   "what": "зал ликует",
+   "dur": 4.34
+  },
+  {
+   "beat": 7,
+   "t": 91.447,
+   "film_t": 501.483,
+   "kind": "sfx",
+   "what": "колокол на «beautiful»"
+  },
+  {
+   "beat": 8,
+   "t": 0.0,
+   "film_t": 502.723,
+   "kind": "amb",
+   "what": "Gold Room: гул",
+   "dur": 5.7
+  },
+  {
+   "beat": 8,
+   "t": 0.0,
+   "film_t": 502.723,
+   "kind": "music",
+   "what": "полный марш-победа: медь + все струнные, ре мажор",
+   "dur": 22.43
+  },
+  {
+   "beat": 8,
+   "t": 1.0,
+   "film_t": 503.723,
+   "kind": "sfx",
+   "what": "колокол: табло 141"
+  },
+  {
+   "beat": 8,
+   "t": 4.41,
+   "film_t": 507.133,
+   "kind": "sfx",
+   "what": "табло-щелчки (4 щелчков)",
+   "dur": 0.34
+  },
+  {
+   "beat": 8,
+   "t": 5.7,
+   "film_t": 508.423,
+   "kind": "amb",
+   "what": "офис Erie / гостиная: газ",
+   "dur": 41.9
+  },
+  {
+   "beat": 8,
+   "t": 6.0,
+   "film_t": 508.723,
+   "kind": "sfx",
+   "what": "трещотка счётчиков (4 щелчков)",
+   "dur": 0.34
+  },
+  {
+   "beat": 8,
+   "t": 6.6,
+   "film_t": 509.323,
+   "kind": "sfx",
+   "what": "трещотка счётчиков (4 щелчков)",
+   "dur": 0.34
+  },
+  {
+   "beat": 8,
+   "t": 7.2,
+   "film_t": 509.923,
+   "kind": "sfx",
+   "what": "трещотка счётчиков (4 щелчков)",
+   "dur": 0.34
+  },
+  {
+   "beat": 8,
+   "t": 7.8,
+   "film_t": 510.523,
+   "kind": "sfx",
+   "what": "трещотка счётчиков (4 щелчков)",
+   "dur": 0.34
+  },
+  {
+   "beat": 8,
+   "t": 9.0,
+   "film_t": 511.723,
+   "kind": "sfx",
+   "what": "слетает листок",
+   "dur": 0.6
+  },
+  {
+   "beat": 8,
+   "t": 11.1,
+   "film_t": 513.823,
+   "kind": "music",
+   "what": "«смешок» пиццикато",
+   "dur": 1.2
+  },
+  {
+   "beat": 8,
+   "t": 14.95,
+   "film_t": 517.673,
+   "kind": "sfx",
+   "what": "хлопок пробки",
+   "dur": 0.5
+  },
+  {
+   "beat": 8,
+   "t": 15.0,
+   "film_t": 517.723,
+   "kind": "amb",
+   "what": "вечеринка (глуше на «Not yet»)",
+   "dur": 7.4
+  },
+  {
+   "beat": 8,
+   "t": 15.1,
+   "film_t": 517.823,
+   "kind": "sfx",
+   "what": "«ура»",
+   "dur": 2.0
+  },
+  {
+   "beat": 8,
+   "t": 15.137,
+   "film_t": 517.86,
+   "kind": "char",
+   "what": "017 FISK: Boys, we own this town! [dry]",
+   "dur": 2.11
+  },
+  {
+   "beat": 8,
+   "t": 17.747,
+   "film_t": 520.47,
+   "kind": "char",
+   "what": "018 GOULD: Not yet. [dry]",
+   "dur": 0.873
+  },
+  {
+   "beat": 8,
+   "t": 22.43,
+   "film_t": 525.153,
+   "kind": "music",
+   "what": "на «But you know…» марш обрывается на сильной доле — одна струнная",
+   "dur": 2.0
+  },
+  {
+   "beat": 8,
+   "t": 24.03,
+   "film_t": 526.753,
+   "kind": "music",
+   "what": "холодный пэд струнных (флажолеты, тремоло)",
+   "dur": 13.92
+  },
+  {
+   "beat": 8,
+   "t": 24.5,
+   "film_t": 527.223,
+   "kind": "music",
+   "what": "Грант: барабан, 2 удара",
+   "dur": 2.1
+  },
+  {
+   "beat": 8,
+   "t": 25.3,
+   "film_t": 528.023,
+   "kind": "sfx",
+   "what": "конверт на поднос",
+   "dur": 0.5
+  },
+  {
+   "beat": 8,
+   "t": 27.4,
+   "film_t": 530.123,
+   "kind": "sfx",
+   "what": "хруст сургуча (нож)",
+   "dur": 0.4
+  },
+  {
+   "beat": 8,
+   "t": 28.0,
+   "film_t": 530.723,
+   "kind": "sfx",
+   "what": "лист",
+   "dur": 0.5
+  },
+  {
+   "beat": 8,
+   "t": 32.03,
+   "film_t": 534.753,
+   "kind": "char",
+   "what": "019 CORBIN: He knows. Good God, he knows. [dry]",
+   "dur": 3.05
+  },
+  {
+   "beat": 8,
+   "t": 35.6,
+   "film_t": 538.323,
+   "kind": "sfx",
+   "what": "Гулд входит",
+   "dur": 0.9
+  },
+  {
+   "beat": 8,
+   "t": 36.6,
+   "film_t": 539.323,
+   "kind": "sfx",
+   "what": "берёт лист",
+   "dur": 0.5
+  },
+  {
+   "beat": 8,
+   "t": 37.97,
+   "film_t": 540.693,
+   "kind": "pause",
+   "what": "Гулд читает: 3,5 с без слов и музыки — только газовый рожок",
+   "dur": 3.5
+  },
+  {
+   "beat": 8,
+   "t": 41.2,
+   "film_t": 543.923,
+   "kind": "sfx",
+   "what": "складывает лист",
+   "dur": 0.6
+  },
+  {
+   "beat": 8,
+   "t": 41.5,
+   "film_t": 544.223,
+   "kind": "music",
+   "what": "«тень» Гулда (шестой рукав)",
+   "dur": 3.7
+  },
+  {
+   "beat": 8,
+   "t": 45.3,
+   "film_t": 548.023,
+   "kind": "sfx",
+   "what": "лист во внутренний карман",
+   "dur": 0.8
+  },
+  {
+   "beat": 8,
+   "t": 47.05,
+   "film_t": 549.773,
+   "kind": "stop",
+   "what": "стоп 0,6 с (8.14, после «Right?») — подложка молчит, газ/комнатный тон ≈ −55 dBFS",
+   "dur": 0.52
+  },
+  {
+   "beat": 9,
+   "t": 0.0,
+   "film_t": 550.323,
+   "kind": "amb",
+   "what": "Gold Room: 155, гул",
+   "dur": 4.8
+  },
+  {
+   "beat": 9,
+   "t": 0.3,
+   "film_t": 550.623,
+   "kind": "clock",
+   "what": "часы, тик каждые 1 с (5 тиков)",
+   "dur": 4.5
+  },
+  {
+   "beat": 9,
+   "t": 0.4,
+   "film_t": 550.723,
+   "kind": "sfx",
+   "what": "колокол: табло 155"
+  },
+  {
+   "beat": 9,
+   "t": 4.8,
+   "film_t": 555.123,
+   "kind": "clock",
+   "what": "перемотка-тик (18 реверс-тиков)",
+   "dur": 1.5
+  },
+  {
+   "beat": 9,
+   "t": 5.0,
+   "film_t": 555.323,
+   "kind": "music",
+   "what": "Гулд уходит в минор: квартет Dm–A7–Gm–Dm, 60",
+   "dur": 13.3
+  },
+  {
+   "beat": 9,
+   "t": 8.9,
+   "film_t": 559.223,
+   "kind": "amb",
+   "what": "гостиная Корбина: газ",
+   "dur": 9.4
+  },
+  {
+   "beat": 9,
+   "t": 9.5,
+   "film_t": 559.823,
+   "kind": "sfx",
+   "what": "чек $100,000 поверх письма",
+   "dur": 0.6
+  },
+  {
+   "beat": 9,
+   "t": 14.713,
+   "film_t": 565.036,
+   "kind": "char",
+   "what": "020 GOULD: A hundred thousand. Walk away. [dry]",
+   "dur": 2.35
+  },
+  {
+   "beat": 9,
+   "t": 18.3,
+   "film_t": 568.623,
+   "kind": "amb",
+   "what": "за дверью смех",
+   "dur": 7.7
+  },
+  {
+   "beat": 9,
+   "t": 18.3,
+   "film_t": 568.623,
+   "kind": "music",
+   "what": "«тень» (гравюра) — музыка уходит к кулаку",
+   "dur": 7.414
+  },
+  {
+   "beat": 9,
+   "t": 18.6,
+   "film_t": 568.923,
+   "kind": "sfx",
+   "what": "шаги по ковру"
+  },
+  {
+   "beat": 9,
+   "t": 19.22,
+   "film_t": 569.543,
+   "kind": "sfx",
+   "what": "шаги по ковру"
+  },
+  {
+   "beat": 9,
+   "t": 19.84,
+   "film_t": 570.163,
+   "kind": "sfx",
+   "what": "шаги по ковру"
+  },
+  {
+   "beat": 9,
+   "t": 20.46,
+   "film_t": 570.783,
+   "kind": "sfx",
+   "what": "шаги по ковру"
+  },
+  {
+   "beat": 9,
+   "t": 21.08,
+   "film_t": 571.403,
+   "kind": "sfx",
+   "what": "шаги по ковру"
+  },
+  {
+   "beat": 9,
+   "t": 21.7,
+   "film_t": 572.023,
+   "kind": "sfx",
+   "what": "шаги по ковру"
+  },
+  {
+   "beat": 9,
+   "t": 22.32,
+   "film_t": 572.643,
+   "kind": "sfx",
+   "what": "шаги по ковру"
+  },
+  {
+   "beat": 9,
+   "t": 22.94,
+   "film_t": 573.263,
+   "kind": "sfx",
+   "what": "шаги по ковру"
+  },
+  {
+   "beat": 9,
+   "t": 22.974,
+   "film_t": 573.297,
+   "kind": "char",
+   "what": "021 FISK: Two hundred, boys! I can smell it! [door]",
+   "dur": 2.34
+  },
+  {
+   "beat": 9,
+   "t": 23.56,
+   "film_t": 573.883,
+   "kind": "sfx",
+   "what": "шаги по ковру"
+  },
+  {
+   "beat": 9,
+   "t": 24.18,
+   "film_t": 574.503,
+   "kind": "sfx",
+   "what": "шаги по ковру"
+  },
+  {
+   "beat": 9,
+   "t": 24.8,
+   "film_t": 575.123,
+   "kind": "sfx",
+   "what": "шаги по ковру"
+  },
+  {
+   "beat": 9,
+   "t": 27.314,
+   "film_t": 577.637,
+   "kind": "stop",
+   "what": "стоп на висящем кулаке (9.08) — подложка молчит, газ/комнатный тон ≈ −55 dBFS",
+   "dur": 0.532
+  },
+  {
+   "beat": 9,
+   "t": 28.9,
+   "film_t": 579.223,
+   "kind": "sfx",
+   "what": "шаги удаляются"
+  },
+  {
+   "beat": 9,
+   "t": 29.52,
+   "film_t": 579.843,
+   "kind": "sfx",
+   "what": "шаги удаляются"
+  },
+  {
+   "beat": 9,
+   "t": 29.9,
+   "film_t": 580.223,
+   "kind": "music",
+   "what": "низ «Сицарио»: орган + контрабас ре",
+   "dur": 4.7
+  },
+  {
+   "beat": 9,
+   "t": 30.14,
+   "film_t": 580.463,
+   "kind": "sfx",
+   "what": "шаги удаляются"
+  },
+  {
+   "beat": 9,
+   "t": 30.2,
+   "film_t": 580.523,
+   "kind": "sfx",
+   "what": "шёпот бумаги: три записки",
+   "dur": 0.57
+  },
+  {
+   "beat": 9,
+   "t": 34.6,
+   "film_t": 584.923,
+   "kind": "amb",
+   "what": "Gold Room, четверг",
+   "dur": 18.8
+  },
+  {
+   "beat": 9,
+   "t": 34.6,
+   "film_t": 584.923,
+   "kind": "music",
+   "what": "марш Фиска (мажор) + фортепиано Гулда уже в миноре — гармонии расходятся",
+   "dur": 12.0
+  },
+  {
+   "beat": 9,
+   "t": 34.6,
+   "film_t": 584.923,
+   "kind": "music",
+   "what": "давим снизу: орган, низкие томы на 2 и 4",
+   "dur": 12.0
+  },
+  {
+   "beat": 9,
+   "t": 35.0,
+   "film_t": 585.323,
+   "kind": "clock",
+   "what": "часы, тик каждые 1 с (18 тиков)",
+   "dur": 18.0
+  },
+  {
+   "beat": 9,
+   "t": 37.209,
+   "film_t": 587.532,
+   "kind": "sfx",
+   "what": "колокол: 144½"
+  },
+  {
+   "beat": 9,
+   "t": 37.409,
+   "film_t": 587.732,
+   "kind": "sfx",
+   "what": "табло-щелчки (3 щелчков)",
+   "dur": 0.255
+  },
+  {
+   "beat": 9,
+   "t": 46.6,
+   "film_t": 596.923,
+   "kind": "amb",
+   "what": "толпа стихает (пари)",
+   "dur": 5.4
+  },
+  {
+   "beat": 9,
+   "t": 46.912,
+   "film_t": 597.235,
+   "kind": "char",
+   "what": "022 FISK: Fifty thousand dollars says gold hits two hundred! …Anybody? [shout_hall]",
+   "dur": 4.52
+  },
+  {
+   "beat": 9,
+   "t": 52.912,
+   "film_t": 603.235,
+   "kind": "stop",
+   "what": "стоп-пауза 0,5 с (9.15, «Nobody takes it») — подложка молчит, газ/комнатный тон ≈ −55 dBFS",
+   "dur": 0.5
+  },
+  {
+   "beat": 9,
+   "t": 53.475,
+   "film_t": 603.798,
+   "kind": "music",
+   "what": "одна тёплая нота (кивок партнёров)",
+   "dur": 4.225
+  },
+  {
+   "beat": 9,
+   "t": 60.844,
+   "film_t": 611.167,
+   "kind": "clock",
+   "what": "перемотка-тик («watch it again»)",
+   "dur": 1.156
+  },
+  {
+   "beat": 9,
+   "t": 61.0,
+   "film_t": 611.323,
+   "kind": "amb",
+   "what": "повтор: тот же звук, глуше",
+   "dur": 13.6
+  },
+  {
+   "beat": 9,
+   "t": 61.094,
+   "film_t": 611.417,
+   "kind": "char",
+   "what": "023 FISK: …Anybody? [shout_hall]",
+   "dur": 0.64
+  },
+  {
+   "beat": 9,
+   "t": 62.134,
+   "film_t": 612.457,
+   "kind": "music",
+   "what": "на «But look under the table» — «тень» + низ",
+   "dur": 12.466
+  },
+  {
+   "beat": 9,
+   "t": 66.3,
+   "film_t": 616.623,
+   "kind": "sfx",
+   "what": "записка в руку брокера",
+   "dur": 0.537
+  },
+  {
+   "beat": 9,
+   "t": 69.077,
+   "film_t": 619.4,
+   "kind": "char",
+   "what": "024 BROKER: Sell? …Now, sir? [dry]",
+   "dur": 2.32
+  },
+  {
+   "beat": 9,
+   "t": 71.897,
+   "film_t": 622.22,
+   "kind": "char",
+   "what": "025 GOULD: Quietly. [dry]",
+   "dur": 0.86
+  },
+  {
+   "beat": 9,
+   "t": 75.0,
+   "film_t": 625.323,
+   "kind": "sfx",
+   "what": "мел: доска двух мнений",
+   "dur": 1.5
+  },
+  {
+   "beat": 9,
+   "t": 80.5,
+   "film_t": 630.823,
+   "kind": "sfx",
+   "what": "Фиск прячет пачку",
+   "dur": 0.6
+  },
+  {
+   "beat": 9,
+   "t": 82.8,
+   "film_t": 633.123,
+   "kind": "amb",
+   "what": "кабинет Гранта: газ",
+   "dur": 10.8
+  },
+  {
+   "beat": 9,
+   "t": 82.8,
+   "film_t": 633.123,
+   "kind": "music",
+   "what": "Грант: барабан + «валторна» (решение)",
+   "dur": 2.8
+  },
+  {
+   "beat": 9,
+   "t": 85.6,
+   "film_t": 635.923,
+   "kind": "music",
+   "what": "холодный пэд",
+   "dur": 9.099
+  },
+  {
+   "beat": 9,
+   "t": 90.099,
+   "film_t": 640.422,
+   "kind": "char",
+   "what": "026 BOUTWELL: And if it rises tomorrow? [dry]",
+   "dur": 1.52
+  },
+  {
+   "beat": 9,
+   "t": 92.119,
+   "film_t": 642.442,
+   "kind": "char",
+   "what": "027 GRANT: Then we sell. [dry]",
+   "dur": 0.93
+  },
+  {
+   "beat": 9,
+   "t": 93.2,
+   "film_t": 643.523,
+   "kind": "sfx",
+   "what": "стук пальцем по бланку"
+  },
+  {
+   "beat": 9,
+   "t": 94.699,
+   "film_t": 645.022,
+   "kind": "sfx",
+   "what": "рамка гравюры",
+   "dur": 0.5
+  },
+  {
+   "beat": 9,
+   "t": 94.699,
+   "film_t": 645.022,
+   "kind": "music",
+   "what": "WHAT IF #2: кривое зеркало — вальс вместо марша, воубл",
+   "dur": 10.301
+  },
+  {
+   "beat": 9,
+   "t": 95.6,
+   "film_t": 645.923,
+   "kind": "sfx",
+   "what": "тук-тук (what-if)",
+   "dur": 0.8
+  },
+  {
+   "beat": 9,
+   "t": 96.4,
+   "film_t": 646.723,
+   "kind": "sfx",
+   "what": "дверь открывается",
+   "dur": 0.807
+  },
+  {
+   "beat": 9,
+   "t": 96.699,
+   "film_t": 647.022,
+   "kind": "char",
+   "what": "028 GOULD: Jim. Grant knows. We sell. [what_if]",
+   "dur": 2.3
+  },
+  {
+   "beat": 9,
+   "t": 99.499,
+   "film_t": 649.822,
+   "kind": "char",
+   "what": "029 FISK: …Both of us? [what_if]",
+   "dur": 0.88
+  },
+  {
+   "beat": 9,
+   "t": 101.5,
+   "film_t": 651.823,
+   "kind": "sfx",
+   "what": "оба раздают записки",
+   "dur": 1.0
+  },
+  {
+   "beat": 9,
+   "t": 105.0,
+   "film_t": 655.323,
+   "kind": "pause",
+   "what": "тишина ~2 с: пустой телеграфный стол (музыки нет)",
+   "dur": 2.4
+  },
+  {
+   "beat": 9,
+   "t": 107.4,
+   "film_t": 657.723,
+   "kind": "sfx",
+   "what": "газетный лист переворачивается",
+   "dur": 0.6
+  },
+  {
+   "beat": 9,
+   "t": 110.6,
+   "film_t": 660.923,
+   "kind": "amb",
+   "what": "ночной пустой Gold Room: комнатный тон",
+   "dur": 20.444
+  },
+  {
+   "beat": 9,
+   "t": 110.6,
+   "film_t": 660.923,
+   "kind": "music",
+   "what": "передышка 2: пульс 60",
+   "dur": 20.444
+  },
+  {
+   "beat": 9,
+   "t": 111.0,
+   "film_t": 661.323,
+   "kind": "clock",
+   "what": "часы, тик каждые 1 с (16 тиков)",
+   "dur": 15.5
+  },
+  {
+   "beat": 9,
+   "t": 111.5,
+   "film_t": 661.823,
+   "kind": "sfx",
+   "what": "шорох метлы",
+   "dur": 0.8
+  },
+  {
+   "beat": 9,
+   "t": 112.8,
+   "film_t": 663.123,
+   "kind": "sfx",
+   "what": "шорох метлы",
+   "dur": 0.8
+  },
+  {
+   "beat": 9,
+   "t": 114.1,
+   "film_t": 664.423,
+   "kind": "sfx",
+   "what": "шорох метлы",
+   "dur": 0.8
+  },
+  {
+   "beat": 9,
+   "t": 115.4,
+   "film_t": 665.723,
+   "kind": "sfx",
+   "what": "шорох метлы",
+   "dur": 0.8
+  },
+  {
+   "beat": 9,
+   "t": 116.4,
+   "film_t": 666.723,
+   "kind": "music",
+   "what": "фортепиано Гулда (минор), пауза",
+   "dur": 5.9
+  },
+  {
+   "beat": 9,
+   "t": 122.3,
+   "film_t": 672.623,
+   "kind": "music",
+   "what": "корнет: колыбельная из марша (Фиск спит)",
+   "dur": 4.3
+  },
+  {
+   "beat": 9,
+   "t": 126.5,
+   "film_t": 676.823,
+   "kind": "clock",
+   "what": "тик ускоряется 60 → 240/мин (часовщик заводит MINUTES)",
+   "dur": 4.5
+  },
+  {
+   "beat": 10,
+   "t": 0.0,
+   "film_t": 681.367,
+   "kind": "clock",
+   "what": "часы, тик каждые 1 с (69 тиков)",
+   "dur": 69.0
+  },
+  {
+   "beat": 10,
+   "t": 0.0,
+   "film_t": 681.367,
+   "kind": "clock",
+   "what": "тиканье непрерывно (11:30 → 11:40 → …) до телеграммы"
+  },
+  {
+   "beat": 10,
+   "t": 0.0,
+   "film_t": 681.367,
+   "kind": "amb",
+   "what": "Gold Room полон: гул нарастает",
+   "dur": 81.74
+  },
+  {
+   "beat": 10,
+   "t": 0.25,
+   "film_t": 681.617,
+   "kind": "sfx",
+   "what": "засвет титра IV. THE STING"
+  },
+  {
+   "beat": 10,
+   "t": 0.3,
+   "film_t": 681.667,
+   "kind": "music",
+   "what": "кульминация: пульс 120 + пиццикато баса",
+   "dur": 70.32
+  },
+  {
+   "beat": 10,
+   "t": 4.3,
+   "film_t": 685.667,
+   "kind": "music",
+   "what": "тон Шепарда под ростом цены — обрывается телеграммой",
+   "dur": 66.32
+  },
+  {
+   "beat": 10,
+   "t": 10.2,
+   "film_t": 691.567,
+   "kind": "sfx",
+   "what": "страница",
+   "dur": 0.5
+  },
+  {
+   "beat": 10,
+   "t": 11.7,
+   "film_t": 693.067,
+   "kind": "amb",
+   "what": "+ второй слой толпы (топот, гул)",
+   "dur": 26.8
+  },
+  {
+   "beat": 10,
+   "t": 17.9,
+   "film_t": 699.267,
+   "kind": "music",
+   "what": "удар тубы (записка BUY)",
+   "dur": 1.4
+  },
+  {
+   "beat": 10,
+   "t": 19.81,
+   "film_t": 701.177,
+   "kind": "char",
+   "what": "030 SPEYERS: One forty-five! I'm buying! [shout_hall]",
+   "dur": 1.9
+  },
+  {
+   "beat": 10,
+   "t": 22.21,
+   "film_t": 703.577,
+   "kind": "char",
+   "what": "031 SPEYERS: One fifty! Who sells? [shout_hall]",
+   "dur": 1.68
+  },
+  {
+   "beat": 10,
+   "t": 24.4,
+   "film_t": 705.767,
+   "kind": "sfx",
+   "what": "табло-щелчки (3 щелчков)",
+   "dur": 0.255
+  },
+  {
+   "beat": 10,
+   "t": 25.5,
+   "film_t": 706.867,
+   "kind": "sfx",
+   "what": "биржевой колокол"
+  },
+  {
+   "beat": 10,
+   "t": 26.473,
+   "film_t": 707.84,
+   "kind": "sfx",
+   "what": "табло-щелчки (3 щелчков)",
+   "dur": 0.255
+  },
+  {
+   "beat": 10,
+   "t": 29.0,
+   "film_t": 710.367,
+   "kind": "sfx",
+   "what": "толпа: угрозы, визг",
+   "dur": 0.831
+  },
+  {
+   "beat": 10,
+   "t": 30.14,
+   "film_t": 711.507,
+   "kind": "char",
+   "what": "032 CROWD 1: Somebody shoot that man! [shout_hall]",
+   "dur": 1.72
+  },
+  {
+   "beat": 10,
+   "t": 32.36,
+   "film_t": 713.727,
+   "kind": "char",
+   "what": "033 SPEYERS: Then shoot! One fifty-four! [shout_hall]",
+   "dur": 1.83
+  },
+  {
+   "beat": 10,
+   "t": 35.33,
+   "film_t": 716.697,
+   "kind": "sfx",
+   "what": "табло-щелчки (3 щелчков)",
+   "dur": 0.255
+  },
+  {
+   "beat": 10,
+   "t": 36.077,
+   "film_t": 717.444,
+   "kind": "sfx",
+   "what": "табло-щелчки (3 щелчков)",
+   "dur": 0.255
+  },
+  {
+   "beat": 10,
+   "t": 36.823,
+   "film_t": 718.19,
+   "kind": "sfx",
+   "what": "табло-щелчки (3 щелчков)",
+   "dur": 0.255
+  },
+  {
+   "beat": 10,
+   "t": 38.55,
+   "film_t": 719.917,
+   "kind": "music",
+   "what": "давим снизу: орган ре + контрабас + низкие томы",
+   "dur": 32.07
+  },
+  {
+   "beat": 10,
+   "t": 38.6,
+   "film_t": 719.967,
+   "kind": "sfx",
+   "what": "колокол хука (155)"
+  },
+  {
+   "beat": 10,
+   "t": 42.03,
+   "film_t": 723.397,
+   "kind": "music",
+   "what": "медь входит слоями (марш Фиска, мажор)",
+   "dur": 28.59
+  },
+  {
+   "beat": 10,
+   "t": 42.28,
+   "film_t": 723.647,
+   "kind": "char",
+   "what": "034 FISK: Take all of it! Two hundred! [shout_hall]",
+   "dur": 2.03
+  },
+  {
+   "beat": 10,
+   "t": 45.66,
+   "film_t": 727.027,
+   "kind": "music",
+   "what": "фортепиано Гулда в миноре гаснет (счётчик тёмный)",
+   "dur": 3.94
+  },
+  {
+   "beat": 10,
+   "t": 45.8,
+   "film_t": 727.167,
+   "kind": "sfx",
+   "what": "барабаны-счётчики (4 щелчков)",
+   "dur": 0.34
+  },
+  {
+   "beat": 10,
+   "t": 46.2,
+   "film_t": 727.567,
+   "kind": "sfx",
+   "what": "барабаны-счётчики (4 щелчков)",
+   "dur": 0.34
+  },
+  {
+   "beat": 10,
+   "t": 46.6,
+   "film_t": 727.967,
+   "kind": "sfx",
+   "what": "барабаны-счётчики (4 щелчков)",
+   "dur": 0.34
+  },
+  {
+   "beat": 10,
+   "t": 47.0,
+   "film_t": 728.367,
+   "kind": "sfx",
+   "what": "барабаны-счётчики (4 щелчков)",
+   "dur": 0.34
+  },
+  {
+   "beat": 10,
+   "t": 47.4,
+   "film_t": 728.767,
+   "kind": "sfx",
+   "what": "барабаны-счётчики (4 щелчков)",
+   "dur": 0.34
+  },
+  {
+   "beat": 10,
+   "t": 47.8,
+   "film_t": 729.167,
+   "kind": "sfx",
+   "what": "барабаны-счётчики (4 щелчков)",
+   "dur": 0.34
+  },
+  {
+   "beat": 10,
+   "t": 48.68,
+   "film_t": 730.047,
+   "kind": "amb",
+   "what": "шипение газа обрывается (10.16)"
+  },
+  {
+   "beat": 10,
+   "t": 49.6,
+   "film_t": 730.967,
+   "kind": "amb",
+   "what": "10.17: пустой кабинет — зал глухо за дверью (НЧ 450 Гц)",
+   "dur": 1.4
+  },
+  {
+   "beat": 10,
+   "t": 51.0,
+   "film_t": 732.367,
+   "kind": "sfx",
+   "what": "рёв толпы (160)",
+   "dur": 3.5
+  },
+  {
+   "beat": 10,
+   "t": 54.65,
+   "film_t": 736.017,
+   "kind": "music",
+   "what": "струнные тремоло (все струнные)",
+   "dur": 15.97
+  },
+  {
+   "beat": 10,
+   "t": 57.0,
+   "film_t": 738.367,
+   "kind": "sfx",
+   "what": "карандаш: пометки «160»",
+   "dur": 1.5
+  },
+  {
+   "beat": 10,
+   "t": 61.62,
+   "film_t": 742.987,
+   "kind": "music",
+   "what": "Грант: барабан + «валторна» (24 сентября)",
+   "dur": 2.88
+  },
+  {
+   "beat": 10,
+   "t": 65.68,
+   "film_t": 747.047,
+   "kind": "char",
+   "what": "035 GRANT: Sell. [dry]",
+   "dur": 0.65
+  },
+  {
+   "beat": 10,
+   "t": 66.75,
+   "film_t": 748.117,
+   "kind": "sfx",
+   "what": "перо Бутвелла: SELL $4,000,000 GOLD",
+   "dur": 1.8
+  },
+  {
+   "beat": 10,
+   "t": 69.0,
+   "film_t": 750.367,
+   "kind": "clock",
+   "what": "тик трёх часов сливается в один (10.24)",
+   "dur": 1.45
+  },
+  {
+   "beat": 10,
+   "t": 70.62,
+   "film_t": 751.987,
+   "kind": "morse",
+   "what": "морзе S-E-L-L (American), ключ близко; по нажатиям 10.25 (первое и последнее)",
+   "dur": 1.914,
+   "unit": 0.0638
+  },
+  {
+   "beat": 10,
+   "t": 72.559,
+   "film_t": 753.926,
+   "kind": "stop",
+   "what": "ГЛАВНЫЙ СТОП фильма: 0,8 с полной тишины после S-E-L-L (тик оборван) — подложка молчит, газ/комнатный тон ≈ −55 dBFS",
+   "dur": 0.841
+  },
+  {
+   "beat": 10,
+   "t": 73.4,
+   "film_t": 754.767,
+   "kind": "clock",
+   "what": "один удар часов (10.26)"
+  },
+  {
+   "beat": 10,
+   "t": 73.4,
+   "film_t": 754.767,
+   "kind": "music",
+   "what": "низкая педаль под «Months. Days. Minutes.»",
+   "dur": 6.4
+  },
+  {
+   "beat": 10,
+   "t": 80.0,
+   "film_t": 761.367,
+   "kind": "sfx",
+   "what": "рассыльный бежит (топот)"
+  },
+  {
+   "beat": 10,
+   "t": 80.18,
+   "film_t": 761.547,
+   "kind": "sfx",
+   "what": "рассыльный бежит (топот)"
+  },
+  {
+   "beat": 10,
+   "t": 80.36,
+   "film_t": 761.727,
+   "kind": "sfx",
+   "what": "рассыльный бежит (топот)"
+  },
+  {
+   "beat": 10,
+   "t": 80.54,
+   "film_t": 761.907,
+   "kind": "sfx",
+   "what": "рассыльный бежит (топот)"
+  },
+  {
+   "beat": 10,
+   "t": 80.72,
+   "film_t": 762.087,
+   "kind": "sfx",
+   "what": "рассыльный бежит (топот)"
+  },
+  {
+   "beat": 10,
+   "t": 80.9,
+   "film_t": 762.267,
+   "kind": "sfx",
+   "what": "рассыльный бежит (топот)"
+  },
+  {
+   "beat": 10,
+   "t": 81.08,
+   "film_t": 762.447,
+   "kind": "sfx",
+   "what": "рассыльный бежит (топот)"
+  },
+  {
+   "beat": 10,
+   "t": 81.26,
+   "film_t": 762.627,
+   "kind": "sfx",
+   "what": "рассыльный бежит (топот)"
+  },
+  {
+   "beat": 10,
+   "t": 81.44,
+   "film_t": 762.807,
+   "kind": "sfx",
+   "what": "рассыльный бежит (топот)"
+  },
+  {
+   "beat": 10,
+   "t": 81.62,
+   "film_t": 762.987,
+   "kind": "sfx",
+   "what": "рассыльный бежит (топот)"
+  },
+  {
+   "beat": 10,
+   "t": 81.74,
+   "film_t": 763.107,
+   "kind": "amb",
+   "what": "обвал: зал",
+   "dur": 34.634
+  },
+  {
+   "beat": 10,
+   "t": 81.74,
+   "film_t": 763.107,
+   "kind": "pause",
+   "what": "обвал: 3,4 с без музыки — табло и толпа",
+   "dur": 3.37
+  },
+  {
+   "beat": 10,
+   "t": 81.99,
+   "film_t": 763.357,
+   "kind": "char",
+   "what": "036 CROWD 2: Treasury's selling! Treasury's selling! [dry]",
+   "dur": 2.72
+  },
+  {
+   "beat": 10,
+   "t": 82.2,
+   "film_t": 763.567,
+   "kind": "sfx",
+   "what": "вздох толпы",
+   "dur": 0.963
+  },
+  {
+   "beat": 10,
+   "t": 85.11,
+   "film_t": 766.477,
+   "kind": "sfx",
+   "what": "табло щёлкает вниз 160→133 очередью (4 щелчков)",
+   "dur": 0.34
+  },
+  {
+   "beat": 10,
+   "t": 85.2,
+   "film_t": 766.567,
+   "kind": "sfx",
+   "what": "колокол без остановки"
+  },
+  {
+   "beat": 10,
+   "t": 85.49,
+   "film_t": 766.857,
+   "kind": "sfx",
+   "what": "табло щёлкает вниз 160→133 очередью (4 щелчков)",
+   "dur": 0.34
+  },
+  {
+   "beat": 10,
+   "t": 85.87,
+   "film_t": 767.237,
+   "kind": "sfx",
+   "what": "табло щёлкает вниз 160→133 очередью (4 щелчков)",
+   "dur": 0.34
+  },
+  {
+   "beat": 10,
+   "t": 85.9,
+   "film_t": 767.267,
+   "kind": "sfx",
+   "what": "колокол без остановки"
+  },
+  {
+   "beat": 10,
+   "t": 86.25,
+   "film_t": 767.617,
+   "kind": "sfx",
+   "what": "табло щёлкает вниз 160→133 очередью (4 щелчков)",
+   "dur": 0.34
+  },
+  {
+   "beat": 10,
+   "t": 86.5,
+   "film_t": 767.867,
+   "kind": "sfx",
+   "what": "колокол без остановки"
+  },
+  {
+   "beat": 10,
+   "t": 86.5,
+   "film_t": 767.867,
+   "kind": "sfx",
+   "what": "грохот/рёв (тряска 10.29)",
+   "dur": 3.0
+  },
+  {
+   "beat": 10,
+   "t": 86.63,
+   "film_t": 767.997,
+   "kind": "sfx",
+   "what": "табло щёлкает вниз 160→133 очередью (4 щелчков)",
+   "dur": 0.34
+  },
+  {
+   "beat": 10,
+   "t": 87.01,
+   "film_t": 768.377,
+   "kind": "sfx",
+   "what": "табло щёлкает вниз 160→133 очередью (4 щелчков)",
+   "dur": 0.34
+  },
+  {
+   "beat": 10,
+   "t": 87.3,
+   "film_t": 768.667,
+   "kind": "sfx",
+   "what": "колокол без остановки"
+  },
+  {
+   "beat": 10,
+   "t": 87.39,
+   "film_t": 768.757,
+   "kind": "sfx",
+   "what": "табло щёлкает вниз 160→133 очередью (4 щелчков)",
+   "dur": 0.34
+  },
+  {
+   "beat": 10,
+   "t": 87.77,
+   "film_t": 769.137,
+   "kind": "sfx",
+   "what": "табло щёлкает вниз 160→133 очередью (4 щелчков)",
+   "dur": 0.34
+  },
+  {
+   "beat": 10,
+   "t": 88.1,
+   "film_t": 769.467,
+   "kind": "sfx",
+   "what": "колокол без остановки"
+  },
+  {
+   "beat": 10,
+   "t": 88.15,
+   "film_t": 769.517,
+   "kind": "sfx",
+   "what": "табло щёлкает вниз 160→133 очередью (4 щелчков)",
+   "dur": 0.34
+  },
+  {
+   "beat": 10,
+   "t": 88.53,
+   "film_t": 769.897,
+   "kind": "sfx",
+   "what": "табло щёлкает вниз 160→133 очередью (4 щелчков)",
+   "dur": 0.34
+  },
+  {
+   "beat": 10,
+   "t": 88.9,
+   "film_t": 770.267,
+   "kind": "sfx",
+   "what": "скрип петли",
+   "dur": 1.2
+  },
+  {
+   "beat": 10,
+   "t": 88.91,
+   "film_t": 770.277,
+   "kind": "sfx",
+   "what": "табло щёлкает вниз 160→133 очередью (4 щелчков)",
+   "dur": 0.34
+  },
+  {
+   "beat": 10,
+   "t": 89.29,
+   "film_t": 770.657,
+   "kind": "sfx",
+   "what": "табло щёлкает вниз 160→133 очередью (4 щелчков)",
+   "dur": 0.34
+  },
+  {
+   "beat": 10,
+   "t": 89.67,
+   "film_t": 771.037,
+   "kind": "sfx",
+   "what": "табло щёлкает вниз 160→133 очередью (4 щелчков)",
+   "dur": 0.34
+  },
+  {
+   "beat": 10,
+   "t": 90.05,
+   "film_t": 771.417,
+   "kind": "sfx",
+   "what": "табло щёлкает вниз 160→133 очередью (4 щелчков)",
+   "dur": 0.34
+  },
+  {
+   "beat": 10,
+   "t": 90.8,
+   "film_t": 772.167,
+   "kind": "sfx",
+   "what": "бумага сыплется",
+   "dur": 2.5
+  },
+  {
+   "beat": 10,
+   "t": 94.08,
+   "film_t": 775.447,
+   "kind": "music",
+   "what": "марш распадается: ре-питч вниз до одной трубы",
+   "dur": 3.22
+  },
+  {
+   "beat": 10,
+   "t": 97.5,
+   "film_t": 778.867,
+   "kind": "sfx",
+   "what": "монета, бумага",
+   "dur": 0.8
+  },
+  {
+   "beat": 10,
+   "t": 100.52,
+   "film_t": 781.887,
+   "kind": "music",
+   "what": "тишина зала, одна труба — тема медленно",
+   "dur": 5.48
+  },
+  {
+   "beat": 10,
+   "t": 103.124,
+   "film_t": 784.491,
+   "kind": "char",
+   "what": "037 FISK: Somebody has run a saw right into us. [dry]",
+   "dur": 2.49
+  },
+  {
+   "beat": 10,
+   "t": 106.0,
+   "film_t": 787.367,
+   "kind": "music",
+   "what": "эхо марша",
+   "dur": 2.95
+  },
+  {
+   "beat": 10,
+   "t": 108.95,
+   "film_t": 790.317,
+   "kind": "amb",
+   "what": "зал редеет",
+   "dur": 6.9
+  },
+  {
+   "beat": 10,
+   "t": 115.85,
+   "film_t": 797.217,
+   "kind": "stop",
+   "what": "стоп 0,5 с (10.37) — подложка молчит, газ/комнатный тон ≈ −55 dBFS",
+   "dur": 0.524
+  },
+  {
+   "beat": 11,
+   "t": 0.0,
+   "film_t": 797.741,
+   "kind": "amb",
+   "what": "Gold Room после обвала: пустой зал",
+   "dur": 14.2
+  },
+  {
+   "beat": 11,
+   "t": 0.0,
+   "film_t": 797.741,
+   "kind": "clock",
+   "what": "тик вернулся, 60 в минуту"
+  },
+  {
+   "beat": 11,
+   "t": 0.5,
+   "film_t": 798.241,
+   "kind": "clock",
+   "what": "часы, тик каждые 1 с (14 тиков)",
+   "dur": 13.7
+  },
+  {
+   "beat": 11,
+   "t": 2.0,
+   "film_t": 799.741,
+   "kind": "sfx",
+   "what": "листы по полу",
+   "dur": 1.044
+  },
+  {
+   "beat": 11,
+   "t": 7.45,
+   "film_t": 805.191,
+   "kind": "sfx",
+   "what": "штамп"
+  },
+  {
+   "beat": 11,
+   "t": 10.0,
+   "film_t": 807.741,
+   "kind": "sfx",
+   "what": "мел",
+   "dur": 1.2
+  },
+  {
+   "beat": 11,
+   "t": 14.19,
+   "film_t": 811.931,
+   "kind": "amb",
+   "what": "ветер (синтез) — «leaves Wall Street» → поле",
+   "dur": 27.8
+  },
+  {
+   "beat": 11,
+   "t": 16.69,
+   "film_t": 814.431,
+   "kind": "amb",
+   "what": "ферма: редкие птицы",
+   "dur": 18.01
+  },
+  {
+   "beat": 11,
+   "t": 20.2,
+   "film_t": 817.941,
+   "kind": "sfx",
+   "what": "мешок о доски",
+   "dur": 0.415
+  },
+  {
+   "beat": 11,
+   "t": 25.1,
+   "film_t": 822.841,
+   "kind": "sfx",
+   "what": "мел: 77¢",
+   "dur": 0.6
+  },
+  {
+   "beat": 11,
+   "t": 26.76,
+   "film_t": 824.501,
+   "kind": "stop",
+   "what": "стоп 0,4 с (11.07, после «seventy-seven cents») — подложка молчит, газ/комнатный тон ≈ −55 dBFS",
+   "dur": 0.4
+  },
+  {
+   "beat": 11,
+   "t": 28.31,
+   "film_t": 826.051,
+   "kind": "music",
+   "what": "одна нота пиано (ре)",
+   "dur": 6.29
+  },
+  {
+   "beat": 11,
+   "t": 34.696,
+   "film_t": 832.437,
+   "kind": "pause",
+   "what": "5 с тишины: только ветер (окно wind)",
+   "dur": 5.0
+  },
+  {
+   "beat": 11,
+   "t": 39.9,
+   "film_t": 837.641,
+   "kind": "sfx",
+   "what": "зерно",
+   "dur": 1.5
+  },
+  {
+   "beat": 11,
+   "t": 40.176,
+   "film_t": 837.917,
+   "kind": "music",
+   "what": "струнные входят на «paid» (ре минор)",
+   "dur": 1.806
+  },
+  {
+   "beat": 12,
+   "t": 0.25,
+   "film_t": 839.973,
+   "kind": "sfx",
+   "what": "засвет титра V. THE BLOW-OFF"
+  },
+  {
+   "beat": 12,
+   "t": 0.3,
+   "film_t": 840.023,
+   "kind": "music",
+   "what": "марш Фиска как карикатура: 100 BPM, корнет чуть фальшивит",
+   "dur": 11.815
+  },
+  {
+   "beat": 12,
+   "t": 5.95,
+   "film_t": 845.673,
+   "kind": "amb",
+   "what": "опера: толпа за дверями",
+   "dur": 6.15
+  },
+  {
+   "beat": 12,
+   "t": 6.4,
+   "film_t": 846.123,
+   "kind": "sfx",
+   "what": "стук в стекло"
+  },
+  {
+   "beat": 12,
+   "t": 6.9,
+   "film_t": 846.623,
+   "kind": "sfx",
+   "what": "стук в стекло"
+  },
+  {
+   "beat": 12,
+   "t": 7.6,
+   "film_t": 847.323,
+   "kind": "sfx",
+   "what": "стук в стекло"
+  },
+  {
+   "beat": 12,
+   "t": 8.1,
+   "film_t": 847.823,
+   "kind": "sfx",
+   "what": "стук в стекло"
+  },
+  {
+   "beat": 12,
+   "t": 9.6,
+   "film_t": 849.323,
+   "kind": "sfx",
+   "what": "шаги громил",
+   "dur": 0.4
+  },
+  {
+   "beat": 12,
+   "t": 10.4,
+   "film_t": 850.123,
+   "kind": "sfx",
+   "what": "шаги громил",
+   "dur": 0.4
+  },
+  {
+   "beat": 12,
+   "t": 11.2,
+   "film_t": 850.923,
+   "kind": "sfx",
+   "what": "шаги громил",
+   "dur": 0.4
+  },
+  {
+   "beat": 12,
+   "t": 12.115,
+   "film_t": 851.838,
+   "kind": "music",
+   "what": "«And now, the third turn» — корнет бодро",
+   "dur": 5.115
+  },
+  {
+   "beat": 12,
+   "t": 17.23,
+   "film_t": 856.953,
+   "kind": "amb",
+   "what": "офис Erie: газ",
+   "dur": 12.71
+  },
+  {
+   "beat": 12,
+   "t": 17.23,
+   "film_t": 856.953,
+   "kind": "music",
+   "what": "холодно: «тень»",
+   "dur": 5.2
+  },
+  {
+   "beat": 12,
+   "t": 17.6,
+   "film_t": 857.323,
+   "kind": "sfx",
+   "what": "бумага рвётся (приказы «off»)",
+   "dur": 1.0
+  },
+  {
+   "beat": 12,
+   "t": 22.677,
+   "film_t": 862.4,
+   "kind": "char",
+   "what": "038 FISK: My orders? Never gave them. [dry]",
+   "dur": 1.9
+  },
+  {
+   "beat": 12,
+   "t": 25.077,
+   "film_t": 864.8,
+   "kind": "char",
+   "what": "039 SPEYERS: You stood right beside me! [dry]",
+   "dur": 1.58
+  },
+  {
+   "beat": 12,
+   "t": 27.5,
+   "film_t": 867.223,
+   "kind": "sfx",
+   "what": "ключ (собирает долги)",
+   "dur": 0.6
+  },
+  {
+   "beat": 12,
+   "t": 29.94,
+   "film_t": 869.663,
+   "kind": "amb",
+   "what": "зал суда",
+   "dur": 6.33
+  },
+  {
+   "beat": 12,
+   "t": 33.735,
+   "film_t": 873.458,
+   "kind": "sfx",
+   "what": "молоток ×1",
+   "dur": 0.6
+  },
+  {
+   "beat": 12,
+   "t": 36.27,
+   "film_t": 875.993,
+   "kind": "music",
+   "what": "холодная «валторна» (Гарфилд, без мотива)",
+   "dur": 3.33
+  },
+  {
+   "beat": 12,
+   "t": 36.27,
+   "film_t": 875.993,
+   "kind": "amb",
+   "what": "зал комитета: гул",
+   "dur": 18.16
+  },
+  {
+   "beat": 12,
+   "t": 40.028,
+   "film_t": 879.751,
+   "kind": "char",
+   "what": "040 GARFIELD: The President is cleared. [dry]",
+   "dur": 2.0
+  },
+  {
+   "beat": 12,
+   "t": 42.45,
+   "film_t": 882.173,
+   "kind": "music",
+   "what": "удар контрабаса (схема краснеет)",
+   "dur": 2.05
+  },
+  {
+   "beat": 12,
+   "t": 48.0,
+   "film_t": 887.723,
+   "kind": "sfx",
+   "what": "шаги клерка",
+   "dur": 0.35
+  },
+  {
+   "beat": 12,
+   "t": 48.5,
+   "film_t": 888.223,
+   "kind": "sfx",
+   "what": "шаги клерка",
+   "dur": 0.35
+  },
+  {
+   "beat": 12,
+   "t": 49.0,
+   "film_t": 888.723,
+   "kind": "sfx",
+   "what": "шаги клерка",
+   "dur": 0.35
+  },
+  {
+   "beat": 12,
+   "t": 50.1,
+   "film_t": 889.823,
+   "kind": "sfx",
+   "what": "книга о дерево",
+   "dur": 0.428
+  },
+  {
+   "beat": 12,
+   "t": 54.43,
+   "film_t": 894.153,
+   "kind": "music",
+   "what": "фортепиано Гулда, минор (Did Gould get rich?)",
+   "dur": 10.17
+  },
+  {
+   "beat": 12,
+   "t": 59.4,
+   "film_t": 899.123,
+   "kind": "sfx",
+   "what": "два слабых щелчка счётчиков"
+  },
+  {
+   "beat": 12,
+   "t": 59.4,
+   "film_t": 899.123,
+   "kind": "sfx",
+   "what": "два слабых щелчка счётчиков"
+  },
+  {
+   "beat": 12,
+   "t": 64.85,
+   "film_t": 904.573,
+   "kind": "sfx",
+   "what": "рамка гравюры (WHAT IF #3)",
+   "dur": 0.5
+  },
+  {
+   "beat": 12,
+   "t": 65.093,
+   "film_t": 904.816,
+   "kind": "music",
+   "what": "WHAT IF #3: марш и фортепиано снова вместе — кривое зеркало",
+   "dur": 8.035
+  },
+  {
+   "beat": 12,
+   "t": 65.2,
+   "film_t": 904.923,
+   "kind": "sfx",
+   "what": "одна точка морзе (what-if #3)"
+  },
+  {
+   "beat": 12,
+   "t": 68.0,
+   "film_t": 907.723,
+   "kind": "sfx",
+   "what": "звон монет",
+   "dur": 1.5
+  },
+  {
+   "beat": 12,
+   "t": 73.15,
+   "film_t": 912.873,
+   "kind": "sfx",
+   "what": "перелистывание — выход",
+   "dur": 0.6
+  },
+  {
+   "beat": 12,
+   "t": 74.82,
+   "film_t": 914.543,
+   "kind": "music",
+   "what": "марш замедляется (вопрос «what did happen…?»)",
+   "dur": 4.23
+  },
+  {
+   "beat": 13,
+   "t": 0.0,
+   "film_t": 918.773,
+   "kind": "music",
+   "what": "марш Фиска медленно, одна туба",
+   "dur": 6.21
+  },
+  {
+   "beat": 13,
+   "t": 0.0,
+   "film_t": 918.773,
+   "kind": "amb",
+   "what": "Grand Central Hotel: коридор, зима",
+   "dur": 18.17
+  },
+  {
+   "beat": 13,
+   "t": 0.0,
+   "film_t": 918.773,
+   "kind": "amb",
+   "what": "зимний ветер за окнами",
+   "dur": 18.2
+  },
+  {
+   "beat": 13,
+   "t": 6.21,
+   "film_t": 924.983,
+   "kind": "music",
+   "what": "вальс без баса (из зала отеля)",
+   "dur": 4.83
+  },
+  {
+   "beat": 13,
+   "t": 11.1,
+   "film_t": 929.873,
+   "kind": "sfx",
+   "what": "шаги по лестнице",
+   "dur": 0.4
+  },
+  {
+   "beat": 13,
+   "t": 11.55,
+   "film_t": 930.323,
+   "kind": "sfx",
+   "what": "шаги по лестнице",
+   "dur": 0.4
+  },
+  {
+   "beat": 13,
+   "t": 12.0,
+   "film_t": 930.773,
+   "kind": "sfx",
+   "what": "шаги по лестнице",
+   "dur": 0.4
+  },
+  {
+   "beat": 13,
+   "t": 12.45,
+   "film_t": 931.223,
+   "kind": "sfx",
+   "what": "шаги по лестнице",
+   "dur": 0.4
+  },
+  {
+   "beat": 13,
+   "t": 12.6,
+   "film_t": 931.373,
+   "kind": "sfx",
+   "what": "выстрел — глухой толчок с эхом коридора (без натурализма)",
+   "dur": 1.75
+  },
+  {
+   "beat": 13,
+   "t": 13.3,
+   "film_t": 932.073,
+   "kind": "sfx",
+   "what": "выстрел — глухой толчок с эхом коридора (без натурализма)",
+   "dur": 1.75
+  },
+  {
+   "beat": 13,
+   "t": 13.9,
+   "film_t": 932.673,
+   "kind": "stop",
+   "what": "тишина 2 с после выстрела (голос продолжается, подложка молчит) — подложка молчит, газ/комнатный тон ≈ −55 dBFS",
+   "dur": 2.0
+  },
+  {
+   "beat": 13,
+   "t": 14.6,
+   "film_t": 933.373,
+   "kind": "clock",
+   "what": "тишина, часы (13.05)"
+  },
+  {
+   "beat": 13,
+   "t": 16.0,
+   "film_t": 934.773,
+   "kind": "clock",
+   "what": "часы, тик каждые 1 с (3 тиков)",
+   "dur": 2.1
+  },
+  {
+   "beat": 13,
+   "t": 18.17,
+   "film_t": 936.943,
+   "kind": "music",
+   "what": "похоронный марш Фиска (медленно, туба + приглушённый малый + корнет)",
+   "dur": 5.619
+  },
+  {
+   "beat": 13,
+   "t": 18.17,
+   "film_t": 936.943,
+   "kind": "amb",
+   "what": "толпа у гроба: шёпот-гул",
+   "dur": 5.62
+  },
+  {
+   "beat": 13,
+   "t": 23.789,
+   "film_t": 942.562,
+   "kind": "music",
+   "what": "«And the quiet one?» — фортепиано Гулда соло",
+   "dur": 10.111
+  },
+  {
+   "beat": 13,
+   "t": 23.79,
+   "film_t": 942.563,
+   "kind": "amb",
+   "what": "кабинет Гулда: одна лампа",
+   "dur": 16.55
+  },
+  {
+   "beat": 13,
+   "t": 24.5,
+   "film_t": 943.273,
+   "kind": "sfx",
+   "what": "табличка WESTERN UNION"
+  },
+  {
+   "beat": 13,
+   "t": 26.0,
+   "film_t": 944.773,
+   "kind": "sfx",
+   "what": "UNION PACIFIC"
+  },
+  {
+   "beat": 13,
+   "t": 28.41,
+   "film_t": 947.183,
+   "kind": "sfx",
+   "what": "кашля нет (CC0-записи на диске нет) — тишина, лампа слабеет"
+  },
+  {
+   "beat": 13,
+   "t": 33.95,
+   "film_t": 952.723,
+   "kind": "sfx",
+   "what": "один чистый щелчок (GOULD загорается)"
+  },
+  {
+   "beat": 13,
+   "t": 34.0,
+   "film_t": 952.773,
+   "kind": "music",
+   "what": "тихая «тень» (наследство)",
+   "dur": 6.34
+  },
+  {
+   "beat": 13,
+   "t": 40.34,
+   "film_t": 959.113,
+   "kind": "amb",
+   "what": "гул — как в хуке",
+   "dur": 2.79
+  },
+  {
+   "beat": 13,
+   "t": 40.5,
+   "film_t": 959.273,
+   "kind": "clock",
+   "what": "часы, тик каждые 1 с (10 тиков)",
+   "dur": 9.5
+  },
+  {
+   "beat": 13,
+   "t": 40.5,
+   "film_t": 959.273,
+   "kind": "sfx",
+   "what": "колокол (155)"
+  },
+  {
+   "beat": 13,
+   "t": 43.13,
+   "film_t": 961.903,
+   "kind": "amb",
+   "what": "гул глохнет: зал за дверью (НЧ 450 Гц)",
+   "dur": 6.9
+  },
+  {
+   "beat": 13,
+   "t": 43.13,
+   "film_t": 961.903,
+   "kind": "amb",
+   "what": "кабинет хука: газ",
+   "dur": 6.9
+  },
+  {
+   "beat": 13,
+   "t": 45.281,
+   "film_t": 964.054,
+   "kind": "char",
+   "what": "041 FISK: Buy! Take all of it! [door]",
+   "dur": 1.59
+  },
+  {
+   "beat": 13,
+   "t": 47.2,
+   "film_t": 965.973,
+   "kind": "sfx",
+   "what": "перо",
+   "dur": 1.2
+  },
+  {
+   "beat": 13,
+   "t": 47.371,
+   "film_t": 966.144,
+   "kind": "char",
+   "what": "042 BROKER: …All of it, sir? [dry]",
+   "dur": 0.9
+  },
+  {
+   "beat": 13,
+   "t": 48.771,
+   "film_t": 967.544,
+   "kind": "char",
+   "what": "043 GOULD: Quietly. [dry]",
+   "dur": 0.86
+  },
+  {
+   "beat": 13,
+   "t": 48.9,
+   "film_t": 967.673,
+   "kind": "morse",
+   "what": "морзе G-O-L-D (American), тихо, за стеной (эхо хука, 13.15)",
+   "dur": 1.3,
+   "unit": 0.0342
+  },
+  {
+   "beat": 13,
+   "t": 50.03,
+   "film_t": 968.803,
+   "kind": "music",
+   "what": "марш (ре мажор) и фортепиано (до-диез минор) в разных тональностях",
+   "dur": 8.32
+  },
+  {
+   "beat": 13,
+   "t": 58.35,
+   "film_t": 977.123,
+   "kind": "music",
+   "what": "финал: тема Гулда одна (фортепиано соло)",
+   "dur": 12.29
+  },
+  {
+   "beat": 13,
+   "t": 62.23,
+   "film_t": 981.003,
+   "kind": "music",
+   "what": "последняя фраза темы (ответ на D)",
+   "dur": 5.37
+  },
+  {
+   "beat": 13,
+   "t": 67.7,
+   "film_t": 986.473,
+   "kind": "sfx",
+   "what": "монета звенит",
+   "dur": 0.628
+  },
+  {
+   "beat": 13,
+   "t": 70.64,
+   "film_t": 989.413,
+   "kind": "music",
+   "what": "низкая нота (мост к L005 — своей темы L005 в коде нет: контрабас+литавра D)",
+   "dur": 4.16
+  },
+  {
+   "beat": 13,
+   "t": 71.0,
+   "film_t": 989.773,
+   "kind": "sfx",
+   "what": "«серебряный» колокольчик — мост к Хантам (тот же колокол, далеко) (далеко)"
+  },
+  {
+   "beat": 13,
+   "t": 74.9,
+   "film_t": 993.673,
+   "kind": "morse",
+   "what": "морзе G-O-L-D (American), ключ близко; по нажатиям 13.21 (первое и последнее)",
+   "dur": 1.89,
+   "unit": 0.0497
+  },
+  {
+   "beat": 13,
+   "t": 76.815,
+   "film_t": 995.588,
+   "kind": "stop",
+   "what": "стоп после G-O-L-D (конец фильма) — подложка молчит, газ/комнатный тон ≈ −55 dBFS",
+   "dur": 0.089
+  }
+ ],
+ "morse": [
+  {
+   "word": "SELL",
+   "start": 70.62,
+   "end": 72.534,
+   "unit": 0.0638,
+   "elements": [
+    [
+     70.62,
+     70.6838,
+     "."
+    ],
+    [
+     70.7476,
+     70.8114,
+     "."
+    ],
+    [
+     70.8752,
+     70.939,
+     "."
+    ],
+    [
+     71.1942,
+     71.258,
+     "."
+    ],
+    [
+     71.5132,
+     71.896,
+     "_"
+    ],
+    [
+     72.1512,
+     72.534,
+     "_"
+    ]
+   ],
+   "picture": {
+    "code": "... . .-.. .-..",
+    "t0": 70.62,
+    "u": 0.058,
+    "last_release": 72.534
+   },
+   "beat": 10,
+   "film_start": 751.987
+  },
+  {
+   "word": "GOLD",
+   "start": 48.9,
+   "end": 50.2,
+   "unit": 0.0342,
+   "elements": [
+    [
+     48.9,
+     49.0026,
+     "-"
+    ],
+    [
+     49.0368,
+     49.1395,
+     "-"
+    ],
+    [
+     49.1737,
+     49.2079,
+     "."
+    ],
+    [
+     49.3447,
+     49.3789,
+     "."
+    ],
+    [
+     49.4474,
+     49.4816,
+     "."
+    ],
+    [
+     49.6184,
+     49.8237,
+     "_"
+    ],
+    [
+     49.9605,
+     50.0632,
+     "-"
+    ],
+    [
+     50.0974,
+     50.1316,
+     "."
+    ],
+    [
+     50.1658,
+     50.2,
+     "."
+    ]
+   ],
+   "picture": null,
+   "beat": 13,
+   "film_start": 967.673
+  },
+  {
+   "word": "GOLD",
+   "start": 74.9,
+   "end": 76.79000000000008,
+   "unit": 0.0497,
+   "elements": [
+    [
+     74.9,
+     75.0492,
+     "-"
+    ],
+    [
+     75.0989,
+     75.2482,
+     "-"
+    ],
+    [
+     75.2979,
+     75.3476,
+     "."
+    ],
+    [
+     75.5466,
+     75.5963,
+     "."
+    ],
+    [
+     75.6958,
+     75.7455,
+     "."
+    ],
+    [
+     75.9445,
+     76.2429,
+     "_"
+    ],
+    [
+     76.4418,
+     76.5911,
+     "-"
+    ],
+    [
+     76.6408,
+     76.6905,
+     "."
+    ],
+    [
+     76.7403,
+     76.79,
+     "."
+    ]
+   ],
+   "picture": {
+    "code": "--. --- .-.. -..",
+    "t0": 74.9,
+    "u": 0.042,
+    "last_release": 76.79
+   },
+   "beat": 13,
+   "film_start": 993.673
+  }
+ ],
+ "variant": "A",
+ "sr": 48000,
+ "master_gain_db": 2.3,
+ "voice_gain_db": -2.84,
+ "scene1_dur": 77.181,
+ "total_2_13": 995.678
+}

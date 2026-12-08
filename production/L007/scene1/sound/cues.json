@@ -1,0 +1,547 @@
+{
+ "scene": "L007 scene1",
+ "variant": "A",
+ "duration": 77.181,
+ "voice_duration": 75.681,
+ "tail": 1.5,
+ "sr": 48000,
+ "chars_included": true,
+ "shift_lines_11_15": 0.93,
+ "lines": [
+  {
+   "line": 1,
+   "start": 0.25,
+   "end": 4.77,
+   "text": "New York. Friday, September 24th, 1869."
+  },
+  {
+   "line": 2,
+   "start": 5.42,
+   "end": 8.081,
+   "text": "In this room, men are screaming for gold."
+  },
+  {
+   "line": 3,
+   "start": 8.681,
+   "end": 12.401,
+   "text": "The loudest of them is Jim Fisk. He's buying everything."
+  },
+  {
+   "line": 4,
+   "start": 13.151,
+   "end": 18.901,
+   "text": "Behind that door sits his partner, Jay Gould. He isn't screaming. He's whispering."
+  },
+  {
+   "line": 5,
+   "start": 19.601,
+   "end": 24.141,
+   "text": "And by most accounts, what he's whispering is: sell."
+  },
+  {
+   "line": 6,
+   "start": 27.341,
+   "end": 32.601,
+   "text": "Only one of these two men knows that the President of the United States is about to ruin them both."
+  },
+  {
+   "line": 7,
+   "start": 33.401,
+   "end": 35.867,
+   "text": "He decided not to tell the other one."
+  },
+  {
+   "line": 8,
+   "start": 37.867,
+   "end": 44.607,
+   "text": "Rewind ninety minutes. Gold is at one forty-five. By noon, fortunes will be gone."
+  },
+  {
+   "line": 9,
+   "start": 45.207,
+   "end": 51.287,
+   "text": "To understand this morning, we have to go back — to a dairy farm, and a boy nobody noticed."
+  },
+  {
+   "line": 10,
+   "start": 51.887,
+   "end": 56.167,
+   "text": "Along the way, you'll see a fifty-thousand-dollar bet that nobody would take."
+  },
+  {
+   "line": 11,
+   "start": 60.097,
+   "end": 63.097,
+   "text": "A bank account opened in the name of the President's secretary."
+  },
+  {
+   "line": 12,
+   "start": 63.497,
+   "end": 66.887,
+   "text": "A dinner on a steamboat. A letter from the First Lady."
+  },
+  {
+   "line": 13,
+   "start": 67.287,
+   "end": 69.277,
+   "text": "A four-million-dollar telegram."
+  },
+  {
+   "line": 14,
+   "start": 69.677,
+   "end": 71.761,
+   "text": "And an opera house guarded by thugs."
+  },
+  {
+   "line": 15,
+   "start": 72.561,
+   "end": 75.181,
+   "text": "Okay. Let's start with the quiet one."
+  }
+ ],
+ "chars": [
+  {
+   "id": "crowd1",
+   "n": 1,
+   "hero": "CROWD1",
+   "text": "One fifty-five! Who's selling?",
+   "file": "01_crowd1.wav",
+   "start": 5.651,
+   "end": 7.858,
+   "kind": "bg"
+  },
+  {
+   "id": "crowd2",
+   "n": 2,
+   "hero": "CROWD2",
+   "text": "Fifty-six! I'll take fifty-six!",
+   "file": "02_crowd2.wav",
+   "start": 7.055,
+   "end": 9.49,
+   "kind": "bg"
+  },
+  {
+   "id": "fisk_buy",
+   "n": 3,
+   "hero": "FISK",
+   "text": "Buy! Take all of it! She's going to two hundred!",
+   "file": "03_fisk.wav",
+   "start": 9.022,
+   "end": 11.812,
+   "kind": "bg"
+  },
+  {
+   "id": "gould_sell",
+   "n": 4,
+   "hero": "GOULD",
+   "text": "Sell.",
+   "file": "04_gould.wav",
+   "start": 24.328,
+   "end": 24.949,
+   "kind": "dry"
+  },
+  {
+   "id": "broker_all",
+   "n": 5,
+   "hero": "BROKER_GOULD",
+   "text": "...All of it, sir?",
+   "file": "05_broker_gould.wav",
+   "start": 25.303,
+   "end": 26.099,
+   "kind": "dry"
+  },
+  {
+   "id": "gould_quietly",
+   "n": 6,
+   "hero": "GOULD",
+   "text": "Quietly.",
+   "file": "06_gould.wav",
+   "start": 26.456,
+   "end": 27.206,
+   "kind": "dry"
+  },
+  {
+   "id": "fisk_bet",
+   "n": 7,
+   "hero": "FISK",
+   "text": "Fifty thousand dollars says gold hits two hundred! Anybody?",
+   "file": "07_fisk.wav",
+   "start": 56.108,
+   "end": 59.879,
+   "kind": "dry",
+   "anybody_start": 59.187,
+   "pause_trimmed_s": 0.67
+  }
+ ],
+ "stops": [
+  {
+   "name": "stop_line7",
+   "start": 35.897,
+   "end": 37.397,
+   "dur": 1.5
+  },
+  {
+   "name": "stop_before_okay",
+   "start": 71.761,
+   "end": 72.561,
+   "dur": 0.8
+  }
+ ],
+ "bell_after_stop": {
+  "t": 37.397,
+  "solo": 0.4
+ },
+ "morse_unit": 0.0625,
+ "windows": [
+  {
+   "window": "gap_after_5",
+   "purpose": "реплики героев (dialogue.md)",
+   "start": 24.141,
+   "end": 27.341,
+   "dur": 3.2
+  },
+  {
+   "window": "gap_after_10",
+   "purpose": "реплики героев (dialogue.md)",
+   "start": 56.167,
+   "end": 60.097,
+   "dur": 3.93
+  }
+ ],
+ "duck_db": 5.0,
+ "cues": [
+  {
+   "t": 0.0,
+   "kind": "clock",
+   "what": "часы 60/мин, тик каждую целую секунду (±3 мс)",
+   "dur": 35.897
+  },
+  {
+   "t": 0.0,
+   "kind": "amb",
+   "what": "гул Gold Room"
+  },
+  {
+   "t": 5.42,
+   "kind": "music",
+   "what": "низкий пульс 120 BPM (сухой большой барабан, срез 900 Гц) тихо входит, 2 с",
+   "dur": 30.477
+  },
+  {
+   "t": 5.651,
+   "kind": "char",
+   "what": "crowd1: One fifty-five! Who's selling?",
+   "dur": 2.206
+  },
+  {
+   "t": 5.72,
+   "kind": "amb",
+   "what": "выкрики/волна толпы (план 2)",
+   "dur": 4.5
+  },
+  {
+   "t": 6.91,
+   "kind": "sfx",
+   "what": "биржевой колокол + щелчок табло: табло 155→156 (план 2)"
+  },
+  {
+   "t": 7.055,
+   "kind": "char",
+   "what": "crowd2: Fifty-six! I'll take fifty-six!",
+   "dur": 2.435
+  },
+  {
+   "t": 8.681,
+   "kind": "amb",
+   "what": "выкрики (Фиск, план 3a–3b)",
+   "dur": 4.0
+  },
+  {
+   "t": 9.022,
+   "kind": "char",
+   "what": "fisk_buy: Buy! Take all of it! She's going to two hundred!",
+   "dur": 2.79
+  },
+  {
+   "t": 11.551,
+   "kind": "sfx",
+   "what": "биржевой колокол + щелчок табло: табло 156→157 (план 3b)"
+  },
+  {
+   "t": 13.391,
+   "kind": "amb",
+   "what": "зал уходит за стену: НЧ 450 Гц, −10 дБ (за 0.6 с); остаётся тик"
+  },
+  {
+   "t": 16.261,
+   "kind": "clock",
+   "what": "тик глуше (кабинет Гулда: срез 1.8 кГц, комната)"
+  },
+  {
+   "t": 16.261,
+   "kind": "amb",
+   "what": "кабинет: шипение газового рожка",
+   "dur": 19.636
+  },
+  {
+   "t": 20.321,
+   "kind": "sfx",
+   "what": "перо по бумаге (записка)",
+   "dur": 1.4
+  },
+  {
+   "t": 23.401,
+   "kind": "morse",
+   "what": "морзе G-O-L-D (American), тихо, за стеной — на «sell»",
+   "dur": 2.375,
+   "elements": [
+    [
+     23.401,
+     23.5885,
+     "-"
+    ],
+    [
+     23.651,
+     23.8385,
+     "-"
+    ],
+    [
+     23.901,
+     23.9635,
+     "."
+    ],
+    [
+     24.2135,
+     24.276,
+     "."
+    ],
+    [
+     24.401,
+     24.4635,
+     "."
+    ],
+    [
+     24.7135,
+     25.0885,
+     "_"
+    ],
+    [
+     25.3385,
+     25.526,
+     "-"
+    ],
+    [
+     25.5885,
+     25.651,
+     "."
+    ],
+    [
+     25.7135,
+     25.776,
+     "."
+    ]
+   ]
+  },
+  {
+   "t": 24.241,
+   "kind": "sfx",
+   "what": "перо по бумаге (записка)",
+   "dur": 0.9
+  },
+  {
+   "t": 24.328,
+   "kind": "char",
+   "what": "gould_sell: Sell.",
+   "dur": 0.621
+  },
+  {
+   "t": 25.303,
+   "kind": "char",
+   "what": "broker_all: ...All of it, sir?",
+   "dur": 0.796
+  },
+  {
+   "t": 26.456,
+   "kind": "char",
+   "what": "gould_quietly: Quietly.",
+   "dur": 0.75
+  },
+  {
+   "t": 27.141,
+   "kind": "music",
+   "what": "«тень» — низкий диссонанс струнных (альты D, скрипки Eb/G#, виолончели)",
+   "dur": 8.556
+  },
+  {
+   "t": 28.941,
+   "kind": "music",
+   "what": "мотив Гранта: дробь малого → удар на «President» (+0.0) + «валторна» D–A–G–D, 2.8 с",
+   "dur": 2.8,
+   "accent_on": 29.691
+  },
+  {
+   "t": 35.897,
+   "kind": "stop",
+   "what": "СТОП 1.5 с: остаётся только газ ≈ −55 dBFS",
+   "dur": 1.5
+  },
+  {
+   "t": 37.397,
+   "kind": "sfx",
+   "what": "удар биржевого колокола; 0.4 с только колокол (чёрное)",
+   "dur": 0.4
+  },
+  {
+   "t": 37.867,
+   "kind": "clock",
+   "what": "«перемотка»: 18 реверс-тиков, ускоряются",
+   "dur": 1.5
+  },
+  {
+   "t": 38.067,
+   "kind": "amb",
+   "what": "зал спокойнее (другой гул, −7 дБ к хуку)",
+   "dur": 7.14
+  },
+  {
+   "t": 39.217,
+   "kind": "sfx",
+   "what": "табло-щелчки 155→145 (10 щелчков по 85 мс)",
+   "dur": 0.85
+  },
+  {
+   "t": 40.0,
+   "kind": "clock",
+   "what": "часы снова 60/мин, тише (зал спокойнее)",
+   "dur": 5.007
+  },
+  {
+   "t": 45.007,
+   "kind": "music",
+   "what": "тема Гулда: фортепиано соло, 60 BPM, ре мажор (вальс 3/4, сдержанно)",
+   "dur": 26.754
+  },
+  {
+   "t": 45.007,
+   "kind": "amb",
+   "what": "ферма, утро: птицы (CC0) + ветер (синтез); коровы нет — CC0-записи на диске нет",
+   "dur": 7.28
+  },
+  {
+   "t": 51.887,
+   "kind": "amb",
+   "what": "строка 10: зал (гул + волна), обрыв в паузу на конце строки",
+   "dur": 4.28
+  },
+  {
+   "t": 56.108,
+   "kind": "char",
+   "what": "fisk_bet: Fifty thousand dollars says gold hits two hundred! Anybody?",
+   "dur": 3.771
+  },
+  {
+   "t": 59.187,
+   "kind": "amb",
+   "what": "после «Anybody?» зал затихает (−12 дБ за 0.4 с)"
+  },
+  {
+   "t": 60.297,
+   "kind": "sfx",
+   "what": "перо выводит строку в гроссбухе",
+   "dur": 1.6
+  },
+  {
+   "t": 63.657,
+   "kind": "sfx",
+   "what": "пароходный гудок вдали (срез 900 Гц, большая реверберация)",
+   "dur": 2.4
+  },
+  {
+   "t": 64.807,
+   "kind": "sfx",
+   "what": "бокал (дзынь)"
+  },
+  {
+   "t": 66.707,
+   "kind": "sfx",
+   "what": "сургуч-шлепок (печать)"
+  },
+  {
+   "t": 67.287,
+   "kind": "morse",
+   "what": "морзе G-O-L-D (American), ключ близко — строка 13",
+   "dur": 2.375,
+   "elements": [
+    [
+     67.287,
+     67.4745,
+     "-"
+    ],
+    [
+     67.537,
+     67.7245,
+     "-"
+    ],
+    [
+     67.787,
+     67.8495,
+     "."
+    ],
+    [
+     68.0995,
+     68.162,
+     "."
+    ],
+    [
+     68.287,
+     68.3495,
+     "."
+    ],
+    [
+     68.5995,
+     68.9745,
+     "_"
+    ],
+    [
+     69.2245,
+     69.412,
+     "-"
+    ],
+    [
+     69.4745,
+     69.537,
+     "."
+    ],
+    [
+     69.5995,
+     69.662,
+     "."
+    ]
+   ]
+  },
+  {
+   "t": 68.187,
+   "kind": "sfx",
+   "what": "телеграфная лента выползает",
+   "dur": 1.5
+  },
+  {
+   "t": 69.677,
+   "kind": "music",
+   "what": "медный мотив Фиска 2 такта (2/4, 120 BPM) + гул оперного театра",
+   "dur": 2.084
+  },
+  {
+   "t": 71.761,
+   "kind": "stop",
+   "what": "СТОП 0.8 с перед «Okay.»: только газ ≈ −55 dBFS; музыка молчит и под «Okay.»",
+   "dur": 0.8
+  },
+  {
+   "t": 72.971,
+   "kind": "music",
+   "what": "один аккорд темы Гулда (ре мажор, фортепиано) + «тень» (струнные D/Eb) — на титр «I. THE MARK»",
+   "dur": 4.21
+  }
+ ]
+}

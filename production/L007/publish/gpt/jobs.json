@@ -1,0 +1,5 @@
+[
+ {"out":"gpt/A_sold_partner.png","promptFile":"gpt/prompts/A_sold_partner.txt","refs":["frames/f_20.jpg","frames/f_4.jpg"],"refMode":"match"},
+ {"out":"gpt/B_crash.png","promptFile":"gpt/prompts/B_crash.txt","refs":["frames/f_4.jpg","frames/f_20.jpg"],"refMode":"match"},
+ {"out":"gpt/C_all_gold.png","promptFile":"gpt/prompts/C_all_gold.txt","refs":["frames/f_20.jpg","frames/f_105.jpg"],"refMode":"match"}
+]

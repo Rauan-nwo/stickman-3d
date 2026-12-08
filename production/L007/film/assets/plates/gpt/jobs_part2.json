@@ -1,0 +1,29 @@
+[
+ {
+  "refMode": "material",
+  "promptFile": "prompt_legislature.txt",
+  "out": "raw/legislature.png",
+  "refs": [
+   "refs/bg_goldroom.png",
+   "refs/bg_study.png"
+  ]
+ },
+ {
+  "refMode": "material",
+  "promptFile": "prompt_corbin.txt",
+  "out": "raw/corbin.png",
+  "refs": [
+   "refs/bg_study.png",
+   "refs/bg_salon.png"
+  ]
+ },
+ {
+  "refMode": "material",
+  "promptFile": "prompt_hotel.txt",
+  "out": "raw/hotel.png",
+  "refs": [
+   "refs/bg_opera.png",
+   "refs/bg_grant.png"
+  ]
+ }
+]

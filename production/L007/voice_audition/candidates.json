@@ -1,0 +1,35 @@
+[
+ {
+  "key": "A",
+  "name": "Wade 2.0",
+  "id": "fbf7d2ec-ebea-49f2-8889-a482b9b0a7ed",
+  "why": "голос фильма; «warm, unhurried, slightly playful, built for telling a story» — контроль: та же новая режиссура"
+ },
+ {
+  "key": "B",
+  "name": "Damon",
+  "id": "dbfa416f-d5c3-4006-854b-235ef6bdf4fd",
+  "why": "«Deep and serious male voice with steady gravitas, ideal for documentaries and impactful storytelling»"
+ },
+ {
+  "key": "C",
+  "name": "Carl",
+  "id": "ed82c17b-4704-4d34-be43-5d19065acdf1",
+  "why": "«Matured male voice with calm depth and measured pacing, perfect for narrations and documentaries»"
+ },
+ {
+  "key": "D",
+  "name": "Sterling",
+  "id": "b134c304-d095-4d2b-a77a-914f5e8e84e7",
+  "why": "«Deep voice with commanding presence and dignified tone, perfect for narrations and authoritative storytelling»",
+  "takes": {
+   "5": "2"
+  }
+ },
+ {
+  "key": "E",
+  "name": "Darius",
+  "id": "23112795-d54e-4560-9568-791a87c30201",
+  "why": "«Husky matured male voice with rich texture and commanding tone, ideal for engaging story telling and narrations»"
+ }
+]

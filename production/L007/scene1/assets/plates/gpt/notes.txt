@@ -1,0 +1,1 @@
+[golddoor.png] путь из лога распознан скриптом с хвостом markdown — файл существовал, перенесён вручную из ~/.codex/generated_images/01a230be.../exec-d40e89e2....png

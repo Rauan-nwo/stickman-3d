@@ -1,0 +1,312 @@
+{
+ "mix": {
+  "I": -14.0,
+  "LRA": 4.3,
+  "TP": -1.5
+ },
+ "music_sfx": {
+  "I": -30.8,
+  "LRA": 6.1,
+  "TP": -8.8
+ },
+ "duration": 77.181,
+ "expected": 77.181,
+ "shift_lines_11_15": 0.93,
+ "clip_samples": {
+  "mix": 0,
+  "music_sfx": 0
+ },
+ "limiter": {
+  "gr_max_dB": -0.33,
+  "over1dB_pct": 0.0
+ },
+ "stops": [
+  {
+   "name": "stop_line7",
+   "t": "35.897–37.397",
+   "dur": 1.5,
+   "mix_rms": -55.0,
+   "mix_peak": -42.3,
+   "music_sfx_rms": -55.0,
+   "voice_peak": -240.0,
+   "stems_peak_except_gas": {
+    "music": -240.0,
+    "hall": -240.0,
+    "amb": -240.0,
+    "sfx": -240.0,
+    "clock": -240.0,
+    "morse": -240.0
+   },
+   "before_1s_LUFS": -21.5,
+   "after_200ms_peak": -8.8
+  },
+  {
+   "name": "stop_before_okay",
+   "t": "71.761–72.561",
+   "dur": 0.8,
+   "mix_rms": -55.0,
+   "mix_peak": -42.5,
+   "music_sfx_rms": -55.0,
+   "voice_peak": -240.0,
+   "stems_peak_except_gas": {
+    "music": -240.0,
+    "hall": -240.0,
+    "amb": -240.0,
+    "sfx": -240.0,
+    "clock": -240.0,
+    "morse": -240.0
+   },
+   "before_1s_LUFS": -16.1,
+   "after_200ms_peak": -2.3
+  }
+ ],
+ "bell_solo": {
+  "t": 37.397,
+  "other_stems_peak": {
+   "music": -240.0,
+   "hall": -240.0,
+   "amb": -240.0,
+   "clock": -240.0,
+   "morse": -240.0
+  }
+ },
+ "voice_vs_bed_lines": [
+  {
+   "line": 1,
+   "t": "0.25–4.77",
+   "voice": -15.6,
+   "bed": -33.9,
+   "gap": 18.3
+  },
+  {
+   "line": 2,
+   "t": "5.42–8.08",
+   "voice": -13.4,
+   "bed": -29.9,
+   "gap": 16.5
+  },
+  {
+   "line": 3,
+   "t": "8.68–12.40",
+   "voice": -14.1,
+   "bed": -30.6,
+   "gap": 16.5
+  },
+  {
+   "line": 4,
+   "t": "13.15–18.90",
+   "voice": -14.2,
+   "bed": -33.7,
+   "gap": 19.5
+  },
+  {
+   "line": 5,
+   "t": "19.60–24.14",
+   "voice": -13.5,
+   "bed": -33.1,
+   "gap": 19.6
+  },
+  {
+   "line": 6,
+   "t": "27.34–32.60",
+   "voice": -13.7,
+   "bed": -31.7,
+   "gap": 18.0
+  },
+  {
+   "line": 7,
+   "t": "33.40–35.87",
+   "voice": -13.4,
+   "bed": -38.7,
+   "gap": 25.3
+  },
+  {
+   "line": 8,
+   "t": "37.87–44.61",
+   "voice": -13.3,
+   "bed": -32.2,
+   "gap": 18.9
+  },
+  {
+   "line": 9,
+   "t": "45.21–51.29",
+   "voice": -13.1,
+   "bed": -31.0,
+   "gap": 17.9
+  },
+  {
+   "line": 10,
+   "t": "51.89–56.17",
+   "voice": -13.9,
+   "bed": -30.6,
+   "gap": 16.7
+  },
+  {
+   "line": 11,
+   "t": "60.10–63.10",
+   "voice": -13.2,
+   "bed": -31.3,
+   "gap": 18.1
+  },
+  {
+   "line": 12,
+   "t": "63.50–66.89",
+   "voice": -13.3,
+   "bed": -29.8,
+   "gap": 16.5
+  },
+  {
+   "line": 13,
+   "t": "67.29–69.28",
+   "voice": -12.0,
+   "bed": -30.3,
+   "gap": 18.3
+  },
+  {
+   "line": 14,
+   "t": "69.68–71.76",
+   "voice": -14.3,
+   "bed": -30.8,
+   "gap": 16.5
+  },
+  {
+   "line": 15,
+   "t": "72.56–75.18",
+   "voice": -14.7,
+   "bed": -31.5,
+   "gap": 16.8
+  }
+ ],
+ "voice_vs_bed_summary": {
+  "median": 18.0,
+  "min": 16.5,
+  "max": 25.3,
+  "lines_below_16": [],
+  "lines_above_20": [
+   7
+  ]
+ },
+ "voice_vs_bed_3s_windows": {
+  "n": 75,
+  "min": -3.7,
+  "worst": [
+   [
+    35.0,
+    -3.7
+   ],
+   [
+    36.0,
+    9.1
+   ],
+   [
+    37.0,
+    9.6
+   ]
+  ]
+ },
+ "sections_LUFS": {
+  "hall 1–3": {
+   "mix": -14.3,
+   "bed": -31.1
+  },
+  "wall+office 4–5": {
+   "mix": -14.7,
+   "bed": -33.8
+  },
+  "6–7": {
+   "mix": -13.6,
+   "bed": -32.6
+  },
+  "rewind 8": {
+   "mix": -13.3,
+   "bed": -32.5
+  },
+  "farm 9": {
+   "mix": -13.2,
+   "bed": -31.0
+  },
+  "list 10–14": {
+   "mix": -13.9,
+   "bed": -30.4
+  },
+  "title chord": {
+   "mix": -15.6,
+   "bed": -31.7
+  }
+ },
+ "morse": [
+  {
+   "t": 23.401,
+   "decoded": "GOLD"
+  },
+  {
+   "t": 67.287,
+   "decoded": "GOLD"
+  }
+ ],
+ "chars": [
+  {
+   "id": "crowd1",
+   "t": "5.651-7.858",
+   "kind": "bg",
+   "char_LUFS": -27.1,
+   "mix_momentary_max": null,
+   "bed_LUFS": null,
+   "narrator_LUFS": -13.5
+  },
+  {
+   "id": "crowd2",
+   "t": "7.055-9.490",
+   "kind": "bg",
+   "char_LUFS": -26.3,
+   "mix_momentary_max": null,
+   "bed_LUFS": null,
+   "narrator_LUFS": -13.9
+  },
+  {
+   "id": "fisk_buy",
+   "t": "9.022-11.812",
+   "kind": "bg",
+   "char_LUFS": -28.0,
+   "mix_momentary_max": null,
+   "bed_LUFS": null,
+   "narrator_LUFS": -15.3
+  },
+  {
+   "id": "gould_sell",
+   "t": "24.328-24.949",
+   "kind": "dry",
+   "char_LUFS": -17.1,
+   "mix_momentary_max": -16.5,
+   "bed_LUFS": -32.7,
+   "narrator_LUFS": null
+  },
+  {
+   "id": "broker_all",
+   "t": "25.303-26.099",
+   "kind": "dry",
+   "char_LUFS": -16.4,
+   "mix_momentary_max": -14.9,
+   "bed_LUFS": -36.2,
+   "narrator_LUFS": null
+  },
+  {
+   "id": "gould_quietly",
+   "t": "26.456-27.206",
+   "kind": "dry",
+   "char_LUFS": -18.3,
+   "mix_momentary_max": -16.2,
+   "bed_LUFS": -38.5,
+   "narrator_LUFS": null
+  },
+  {
+   "id": "fisk_bet",
+   "t": "56.108-59.879",
+   "kind": "dry",
+   "char_LUFS": -14.3,
+   "mix_momentary_max": -12.7,
+   "bed_LUFS": -31.5,
+   "narrator_LUFS": null
+  }
+ ]
+}

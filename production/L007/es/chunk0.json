@@ -1,0 +1,947 @@
+[
+ {
+  "line": 1,
+  "sp": "NARRATOR",
+  "start": 0.0,
+  "en_dur": 0.84,
+  "slot": 1.56,
+  "budget": 25,
+  "en": "New York."
+ },
+ {
+  "line": 2,
+  "sp": "NARRATOR",
+  "start": 1.56,
+  "en_dur": 3.0,
+  "slot": 3.96,
+  "budget": 67,
+  "en": "Friday, September 24th, 1869."
+ },
+ {
+  "line": 3,
+  "sp": "NARRATOR",
+  "start": 5.52,
+  "en_dur": 2.38,
+  "slot": 2.8,
+  "budget": 46,
+  "en": "In this room, men are screaming for gold."
+ },
+ {
+  "line": 4,
+  "sp": "NARRATOR",
+  "start": 8.32,
+  "en_dur": 2.16,
+  "slot": 3.0,
+  "budget": 50,
+  "en": "The loudest of them is Jim Fisk."
+ },
+ {
+  "line": 5,
+  "sp": "NARRATOR",
+  "start": 11.32,
+  "en_dur": 0.92,
+  "slot": 1.86,
+  "budget": 30,
+  "en": "He's buying everything."
+ },
+ {
+  "line": 6,
+  "sp": "NARRATOR",
+  "start": 13.18,
+  "en_dur": 2.66,
+  "slot": 3.36,
+  "budget": 56,
+  "en": "Behind that door sits his partner, Jay Gould."
+ },
+ {
+  "line": 7,
+  "sp": "NARRATOR",
+  "start": 16.54,
+  "en_dur": 2.14,
+  "slot": 3.08,
+  "budget": 51,
+  "en": "He isn't screaming, he's whispering."
+ },
+ {
+  "line": 8,
+  "sp": "NARRATOR",
+  "start": 19.62,
+  "en_dur": 3.38,
+  "slot": 4.08,
+  "budget": 69,
+  "en": "And by most accounts, what he's whispering is..."
+ },
+ {
+  "line": 9,
+  "sp": "NARRATOR",
+  "start": 23.7,
+  "en_dur": 0.22,
+  "slot": 0.8,
+  "budget": 11,
+  "en": "Sell."
+ },
+ {
+  "line": 10,
+  "sp": "NARRATOR",
+  "start": 24.5,
+  "en_dur": 0.24,
+  "slot": 0.72,
+  "budget": 10,
+  "en": "Sell."
+ },
+ {
+  "line": 11,
+  "sp": "NARRATOR",
+  "start": 25.22,
+  "en_dur": 0.84,
+  "slot": 1.32,
+  "budget": 21,
+  "en": "All of it, sir?"
+ },
+ {
+  "line": 12,
+  "sp": "NARRATOR",
+  "start": 26.54,
+  "en_dur": 6.12,
+  "slot": 6.94,
+  "budget": 119,
+  "en": "Quietly. Only one of these two men knows that the President of the United States is about to ruin them both."
+ },
+ {
+  "line": 13,
+  "sp": "NARRATOR",
+  "start": 33.48,
+  "en_dur": 2.6,
+  "slot": 4.5,
+  "budget": 76,
+  "en": "He decided not to tell the other one."
+ },
+ {
+  "line": 14,
+  "sp": "NARRATOR",
+  "start": 37.98,
+  "en_dur": 1.28,
+  "slot": 2.18,
+  "budget": 36,
+  "en": "Rewind 90 minutes."
+ },
+ {
+  "line": 15,
+  "sp": "NARRATOR",
+  "start": 40.16,
+  "en_dur": 1.52,
+  "slot": 2.2,
+  "budget": 36,
+  "en": "Gold is at 1 .45."
+ },
+ {
+  "line": 16,
+  "sp": "NARRATOR",
+  "start": 42.36,
+  "en_dur": 2.08,
+  "slot": 2.86,
+  "budget": 47,
+  "en": "By noon, fortunes will be gone."
+ },
+ {
+  "line": 17,
+  "sp": "NARRATOR",
+  "start": 45.22,
+  "en_dur": 5.88,
+  "slot": 6.7,
+  "budget": 115,
+  "en": "To understand this morning, we have to go back to a dairy farm and a boy nobody noticed."
+ },
+ {
+  "line": 18,
+  "sp": "NARRATOR",
+  "start": 51.92,
+  "en_dur": 0.66,
+  "slot": 1.32,
+  "budget": 21,
+  "en": "Along the way,"
+ },
+ {
+  "line": 19,
+  "sp": "NARRATOR",
+  "start": 53.24,
+  "en_dur": 5.54,
+  "slot": 6.12,
+  "budget": 104,
+  "en": "you'll see a $50 ,000 bet that nobody would take. $50 ,000 says gold hits 200."
+ },
+ {
+  "line": 20,
+  "sp": "NARRATOR",
+  "start": 59.36,
+  "en_dur": 0.34,
+  "slot": 0.76,
+  "budget": 11,
+  "en": "Anybody?"
+ },
+ {
+  "line": 21,
+  "sp": "NARRATOR",
+  "start": 60.12,
+  "en_dur": 2.78,
+  "slot": 3.38,
+  "budget": 57,
+  "en": "A bank account opened in the name of the President's secretary."
+ },
+ {
+  "line": 22,
+  "sp": "NARRATOR",
+  "start": 63.5,
+  "en_dur": 1.24,
+  "slot": 1.9,
+  "budget": 31,
+  "en": "A dinner on a steamboat."
+ },
+ {
+  "line": 23,
+  "sp": "NARRATOR",
+  "start": 65.4,
+  "en_dur": 1.36,
+  "slot": 1.82,
+  "budget": 29,
+  "en": "A letter from the First Lady."
+ },
+ {
+  "line": 24,
+  "sp": "NARRATOR",
+  "start": 67.22,
+  "en_dur": 1.88,
+  "slot": 2.28,
+  "budget": 37,
+  "en": "A $4 million telegram."
+ },
+ {
+  "line": 25,
+  "sp": "NARRATOR",
+  "start": 69.5,
+  "en_dur": 2.0,
+  "slot": 2.76,
+  "budget": 46,
+  "en": "And an opera house guarded by thugs."
+ },
+ {
+  "line": 26,
+  "sp": "NARRATOR",
+  "start": 72.26,
+  "en_dur": 0.64,
+  "slot": 1.38,
+  "budget": 22,
+  "en": "Okay,"
+ },
+ {
+  "line": 27,
+  "sp": "NARRATOR",
+  "start": 73.64,
+  "en_dur": 1.6,
+  "slot": 4.76,
+  "budget": 81,
+  "en": "let's start with the quiet one."
+ },
+ {
+  "line": 28,
+  "sp": "NARRATOR",
+  "start": 78.4,
+  "en_dur": 2.72,
+  "slot": 3.26,
+  "budget": 54,
+  "en": "Roxbury, New York, 1836."
+ },
+ {
+  "line": 29,
+  "sp": "NARRATOR",
+  "start": 81.66,
+  "en_dur": 1.14,
+  "slot": 2.08,
+  "budget": 34,
+  "en": "A poor dairy farm."
+ },
+ {
+  "line": 30,
+  "sp": "NARRATOR",
+  "start": 83.74,
+  "en_dur": 4.6,
+  "slot": 5.62,
+  "budget": 96,
+  "en": "A boy is born here, Jason Gould. Later, he trims the name down to Jay."
+ },
+ {
+  "line": 31,
+  "sp": "NARRATOR",
+  "start": 89.36,
+  "en_dur": 3.86,
+  "slot": 4.76,
+  "budget": 81,
+  "en": "He pays for his own schooling by keeping the books at a blacksmith's shop."
+ },
+ {
+  "line": 32,
+  "sp": "NARRATOR",
+  "start": 94.12,
+  "en_dur": 4.16,
+  "slot": 5.16,
+  "budget": 88,
+  "en": "A kid who learns early that the man with the ledger knows more than the man with the hammer."
+ },
+ {
+  "line": 33,
+  "sp": "NARRATOR",
+  "start": 99.28,
+  "en_dur": 1.1,
+  "slot": 1.52,
+  "budget": 24,
+  "en": "And remember this farm."
+ },
+ {
+  "line": 34,
+  "sp": "NARRATOR",
+  "start": 100.8,
+  "en_dur": 0.96,
+  "slot": 1.98,
+  "budget": 32,
+  "en": "We're coming back to it."
+ },
+ {
+  "line": 35,
+  "sp": "NARRATOR",
+  "start": 102.78,
+  "en_dur": 3.22,
+  "slot": 3.98,
+  "budget": 67,
+  "en": "By 1856, he's a partner in a tannery in Pennsylvania."
+ },
+ {
+  "line": 36,
+  "sp": "NARRATOR",
+  "start": 106.76,
+  "en_dur": 2.98,
+  "slot": 3.62,
+  "budget": 61,
+  "en": "He buys out one partner, then finds another,"
+ },
+ {
+  "line": 37,
+  "sp": "NARRATOR",
+  "start": 110.38,
+  "en_dur": 0.52,
+  "slot": 1.24,
+  "budget": 19,
+  "en": "Charles Loop."
+ },
+ {
+  "line": 38,
+  "sp": "NARRATOR",
+  "start": 111.62,
+  "en_dur": 2.48,
+  "slot": 3.08,
+  "budget": 51,
+  "en": "Then comes the panic of 1857."
+ },
+ {
+  "line": 39,
+  "sp": "NARRATOR",
+  "start": 114.7,
+  "en_dur": 0.94,
+  "slot": 2.04,
+  "budget": 33,
+  "en": "Léop is ruined."
+ },
+ {
+  "line": 40,
+  "sp": "NARRATOR",
+  "start": 116.74,
+  "en_dur": 0.36,
+  "slot": 1.06,
+  "budget": 16,
+  "en": "And Gould?"
+ },
+ {
+  "line": 41,
+  "sp": "NARRATOR",
+  "start": 117.8,
+  "en_dur": 1.52,
+  "slot": 2.1,
+  "budget": 34,
+  "en": "He buys up the partnership's property."
+ },
+ {
+  "line": 42,
+  "sp": "NARRATOR",
+  "start": 119.9,
+  "en_dur": 0.16,
+  "slot": 1.34,
+  "budget": 21,
+  "en": "Cheap."
+ },
+ {
+  "line": 43,
+  "sp": "NARRATOR",
+  "start": 121.24,
+  "en_dur": 1.52,
+  "slot": 2.02,
+  "budget": 33,
+  "en": "Okay, notice the pattern?"
+ },
+ {
+  "line": 44,
+  "sp": "NARRATOR",
+  "start": 123.26,
+  "en_dur": 2.86,
+  "slot": 3.86,
+  "budget": 65,
+  "en": "A partner goes down, and Gould ends up with the property."
+ },
+ {
+  "line": 45,
+  "sp": "NARRATOR",
+  "start": 127.12,
+  "en_dur": 0.78,
+  "slot": 1.98,
+  "budget": 32,
+  "en": "Hold on to that."
+ },
+ {
+  "line": 46,
+  "sp": "NARRATOR",
+  "start": 129.1,
+  "en_dur": 4.42,
+  "slot": 5.54,
+  "budget": 94,
+  "en": "About ten years later, he's on Wall Street, fighting over a railroad called the Erie."
+ },
+ {
+  "line": 47,
+  "sp": "NARRATOR",
+  "start": 134.64,
+  "en_dur": 2.16,
+  "slot": 2.86,
+  "budget": 47,
+  "en": "Cornelius Vanderbilt wants to buy it."
+ },
+ {
+  "line": 48,
+  "sp": "NARRATOR",
+  "start": 137.5,
+  "en_dur": 4.86,
+  "slot": 5.88,
+  "budget": 100,
+  "en": "So Gould and his partners simply issue new shares. The more he buys, the more they make."
+ },
+ {
+  "line": 49,
+  "sp": "NARRATOR",
+  "start": 143.38,
+  "en_dur": 6.0,
+  "slot": 6.9,
+  "budget": 118,
+  "en": "Arrest warrants go out, so they run across the Hudson to a hotel in Jersey City, out of New York's reach."
+ },
+ {
+  "line": 50,
+  "sp": "NARRATOR",
+  "start": 150.28,
+  "en_dur": 3.64,
+  "slot": 4.78,
+  "budget": 81,
+  "en": "With six million dollars, or seven, the sources can't agree."
+ },
+ {
+  "line": 51,
+  "sp": "NARRATOR",
+  "start": 155.06,
+  "en_dur": 5.74,
+  "slot": 6.66,
+  "budget": 114,
+  "en": "Then Gould travels to Albany, to the state legislature, reportedly with about half a million dollars in cash."
+ },
+ {
+  "line": 52,
+  "sp": "NARRATOR",
+  "start": 161.72,
+  "en_dur": 3.26,
+  "slot": 4.22,
+  "budget": 71,
+  "en": "And the legislature makes the new shares legal."
+ },
+ {
+  "line": 53,
+  "sp": "NARRATOR",
+  "start": 165.94,
+  "en_dur": 6.62,
+  "slot": 7.88,
+  "budget": 135,
+  "en": "And Jay Gould becomes president of the Erie. But a quiet man needs somebody loud, right?"
+ },
+ {
+  "line": 54,
+  "sp": "NARRATOR",
+  "start": 173.82,
+  "en_dur": 1.1,
+  "slot": 1.42,
+  "budget": 22,
+  "en": "Meet Jim Fiske."
+ },
+ {
+  "line": 55,
+  "sp": "FISK",
+  "start": 175.24,
+  "en_dur": 1.76,
+  "slot": 2.54,
+  "budget": 42,
+  "en": "Colonel Fiske, at your service!"
+ },
+ {
+  "line": 56,
+  "sp": "NARRATOR",
+  "start": 177.78,
+  "en_dur": 3.58,
+  "slot": 4.64,
+  "budget": 79,
+  "en": "He's called Colonel, nominal commander of a National Guard regiment."
+ },
+ {
+  "line": 57,
+  "sp": "NARRATOR",
+  "start": 182.42,
+  "en_dur": 1.78,
+  "slot": 2.32,
+  "budget": 38,
+  "en": "He owns an actual opera house."
+ },
+ {
+  "line": 58,
+  "sp": "NARRATOR",
+  "start": 184.74,
+  "en_dur": 1.96,
+  "slot": 2.52,
+  "budget": 41,
+  "en": "The railroad's offices are inside it."
+ },
+ {
+  "line": 59,
+  "sp": "NARRATOR",
+  "start": 187.26,
+  "en_dur": 3.8,
+  "slot": 4.24,
+  "budget": 72,
+  "en": "Next door, he keeps an apartment for his mistress, Josie Mansfield."
+ },
+ {
+  "line": 60,
+  "sp": "NARRATOR",
+  "start": 191.5,
+  "en_dur": 2.78,
+  "slot": 3.14,
+  "budget": 52,
+  "en": "And he builds a covered passage between the two buildings."
+ },
+ {
+  "line": 61,
+  "sp": "FISK",
+  "start": 194.64,
+  "en_dur": 1.4,
+  "slot": 1.8,
+  "budget": 29,
+  "en": "Back in ten minutes, gentlemen."
+ },
+ {
+  "line": 62,
+  "sp": "GOULD",
+  "start": 196.44,
+  "en_dur": 1.14,
+  "slot": 1.14,
+  "budget": 17,
+  "en": "He won't be."
+ },
+ {
+  "line": 63,
+  "sp": "NARRATOR",
+  "start": 197.58,
+  "en_dur": 2.24,
+  "slot": 2.68,
+  "budget": 44,
+  "en": "Polite society can't stand him."
+ },
+ {
+  "line": 64,
+  "sp": "NARRATOR",
+  "start": 200.26,
+  "en_dur": 1.84,
+  "slot": 2.72,
+  "budget": 45,
+  "en": "The working men of New York love him."
+ },
+ {
+  "line": 65,
+  "sp": "NARRATOR",
+  "start": 202.98,
+  "en_dur": 0.7,
+  "slot": 1.26,
+  "budget": 19,
+  "en": "So that's the team."
+ },
+ {
+  "line": 66,
+  "sp": "NARRATOR",
+  "start": 204.24,
+  "en_dur": 0.8,
+  "slot": 1.46,
+  "budget": 23,
+  "en": "One you never see,"
+ },
+ {
+  "line": 67,
+  "sp": "NARRATOR",
+  "start": 205.7,
+  "en_dur": 1.0,
+  "slot": 2.02,
+  "budget": 33,
+  "en": "and one you can't miss."
+ },
+ {
+  "line": 68,
+  "sp": "NARRATOR",
+  "start": 207.72,
+  "en_dur": 1.1,
+  "slot": 1.7,
+  "budget": 27,
+  "en": "They've survived Vanderbilt."
+ },
+ {
+  "line": 69,
+  "sp": "NARRATOR",
+  "start": 209.42,
+  "en_dur": 1.48,
+  "slot": 2.4,
+  "budget": 39,
+  "en": "Now Gould wants something bigger."
+ },
+ {
+  "line": 70,
+  "sp": "NARRATOR",
+  "start": 211.82,
+  "en_dur": 1.58,
+  "slot": 3.52,
+  "budget": 59,
+  "en": "But what's bigger than a railroad?"
+ },
+ {
+  "line": 71,
+  "sp": "NARRATOR",
+  "start": 215.34,
+  "en_dur": 0.34,
+  "slot": 0.8,
+  "budget": 11,
+  "en": "Gold."
+ },
+ {
+  "line": 72,
+  "sp": "NARRATOR",
+  "start": 216.14,
+  "en_dur": 1.44,
+  "slot": 1.8,
+  "budget": 29,
+  "en": "Give me sixty seconds on money."
+ },
+ {
+  "line": 73,
+  "sp": "NARRATOR",
+  "start": 217.94,
+  "en_dur": 0.62,
+  "slot": 2.0,
+  "budget": 32,
+  "en": "Stay with me."
+ },
+ {
+  "line": 74,
+  "sp": "NARRATOR",
+  "start": 219.94,
+  "en_dur": 3.08,
+  "slot": 3.78,
+  "budget": 64,
+  "en": "After the Civil War, America runs on paper dollars."
+ },
+ {
+  "line": 75,
+  "sp": "NARRATOR",
+  "start": 223.72,
+  "en_dur": 0.46,
+  "slot": 1.0,
+  "budget": 15,
+  "en": "Greenbacks."
+ },
+ {
+  "line": 76,
+  "sp": "NARRATOR",
+  "start": 224.72,
+  "en_dur": 1.38,
+  "slot": 2.58,
+  "budget": 43,
+  "en": "And you can't trade them in for gold."
+ },
+ {
+  "line": 77,
+  "sp": "NARRATOR",
+  "start": 227.3,
+  "en_dur": 2.7,
+  "slot": 4.42,
+  "budget": 75,
+  "en": "So gold has a price of its own in paper."
+ },
+ {
+  "line": 78,
+  "sp": "NARRATOR",
+  "start": 231.72,
+  "en_dur": 4.54,
+  "slot": 5.92,
+  "budget": 101,
+  "en": "In August 1869, the board in the gold room says about 132."
+ },
+ {
+  "line": 79,
+  "sp": "NARRATOR",
+  "start": 237.64,
+  "en_dur": 3.68,
+  "slot": 5.28,
+  "budget": 90,
+  "en": "Meaning 132 paper dollars buys 100 dollars in gold."
+ },
+ {
+  "line": 80,
+  "sp": "NARRATOR",
+  "start": 242.92,
+  "en_dur": 0.64,
+  "slot": 1.06,
+  "budget": 16,
+  "en": "Here's the trick."
+ },
+ {
+  "line": 81,
+  "sp": "NARRATOR",
+  "start": 243.98,
+  "en_dur": 1.14,
+  "slot": 2.82,
+  "budget": 47,
+  "en": "This market is small."
+ },
+ {
+  "line": 82,
+  "sp": "NARRATOR",
+  "start": 246.8,
+  "en_dur": 7.42,
+  "slot": 8.84,
+  "budget": 152,
+  "en": "Brokers here sell gold they've only borrowed. So if one buyer quietly holds more claims than there's gold in town, they all pay his price."
+ },
+ {
+  "line": 83,
+  "sp": "NARRATOR",
+  "start": 255.64,
+  "en_dur": 0.96,
+  "slot": 1.72,
+  "budget": 28,
+  "en": "That's a corner."
+ },
+ {
+  "line": 84,
+  "sp": "NARRATOR",
+  "start": 257.36,
+  "en_dur": 2.72,
+  "slot": 4.48,
+  "budget": 76,
+  "en": "It's like owning every umbrella in town on the day it rains."
+ },
+ {
+  "line": 85,
+  "sp": "NARRATOR",
+  "start": 261.84,
+  "en_dur": 3.8,
+  "slot": 4.18,
+  "budget": 71,
+  "en": "Gould's ring will end up with claims on 50 to 60 million dollars."
+ },
+ {
+  "line": 86,
+  "sp": "NARRATOR",
+  "start": 266.02,
+  "en_dur": 2.82,
+  "slot": 4.42,
+  "budget": 75,
+  "en": "About three times the gold publicly on offer in New York."
+ },
+ {
+  "line": 87,
+  "sp": "NARRATOR",
+  "start": 270.44,
+  "en_dur": 0.72,
+  "slot": 1.2,
+  "budget": 18,
+  "en": "So who's the mark?"
+ },
+ {
+  "line": 88,
+  "sp": "NARRATOR",
+  "start": 271.64,
+  "en_dur": 1.14,
+  "slot": 1.48,
+  "budget": 23,
+  "en": "Not one rich fool."
+ },
+ {
+  "line": 89,
+  "sp": "NARRATOR",
+  "start": 273.12,
+  "en_dur": 0.76,
+  "slot": 2.2,
+  "budget": 36,
+  "en": "The whole market."
+ },
+ {
+  "line": 90,
+  "sp": "NARRATOR",
+  "start": 275.32,
+  "en_dur": 0.74,
+  "slot": 1.28,
+  "budget": 20,
+  "en": "One problem."
+ },
+ {
+  "line": 91,
+  "sp": "NARRATOR",
+  "start": 276.6,
+  "en_dur": 1.04,
+  "slot": 2.64,
+  "budget": 44,
+  "en": "It's sitting in a vault."
+ },
+ {
+  "line": 92,
+  "sp": "NARRATOR",
+  "start": 279.24,
+  "en_dur": 0.46,
+  "slot": 0.82,
+  "budget": 12,
+  "en": "The U .S."
+ },
+ {
+  "line": 93,
+  "sp": "NARRATOR",
+  "start": 280.06,
+  "en_dur": 5.24,
+  "slot": 6.46,
+  "budget": 110,
+  "en": "Treasury holds about 100 million dollars in gold. And Secretary Boutwell has been selling it."
+ },
+ {
+  "line": 94,
+  "sp": "NARRATOR",
+  "start": 286.52,
+  "en_dur": 2.42,
+  "slot": 4.0,
+  "budget": 67,
+  "en": "If Washington sells, the corner is dead."
+ },
+ {
+  "line": 95,
+  "sp": "NARRATOR",
+  "start": 290.52,
+  "en_dur": 1.8,
+  "slot": 2.24,
+  "budget": 37,
+  "en": "So Gould doesn't have to beat the government."
+ },
+ {
+  "line": 96,
+  "sp": "NARRATOR",
+  "start": 292.76,
+  "en_dur": 1.26,
+  "slot": 2.68,
+  "budget": 44,
+  "en": "He needs it to do nothing."
+ },
+ {
+  "line": 97,
+  "sp": "NARRATOR",
+  "start": 295.44,
+  "en_dur": 2.44,
+  "slot": 4.82,
+  "budget": 82,
+  "en": "But how do you get a president to do nothing?"
+ },
+ {
+  "line": 98,
+  "sp": "NARRATOR",
+  "start": 300.26,
+  "en_dur": 1.58,
+  "slot": 2.64,
+  "budget": 44,
+  "en": "You start with his family."
+ },
+ {
+  "line": 99,
+  "sp": "NARRATOR",
+  "start": 302.9,
+  "en_dur": 2.9,
+  "slot": 3.54,
+  "budget": 59,
+  "en": "This is Abel Corbin, a former Washington official."
+ },
+ {
+  "line": 100,
+  "sp": "NARRATOR",
+  "start": 306.44,
+  "en_dur": 3.18,
+  "slot": 3.78,
+  "budget": 64,
+  "en": "And more to the point, he's married to Jenny Grant,"
+ },
+ {
+  "line": 101,
+  "sp": "NARRATOR",
+  "start": 310.22,
+  "en_dur": 0.94,
+  "slot": 0.94,
+  "budget": 14,
+  "en": "the president's sister."
+ },
+ {
+  "line": 102,
+  "sp": "CORBIN",
+  "start": 311.16,
+  "en_dur": 2.42,
+  "slot": 3.28,
+  "budget": 55,
+  "en": "The president dines with us Sunday."
+ },
+ {
+  "line": 103,
+  "sp": "GOULD",
+  "start": 314.44,
+  "en_dur": 0.66,
+  "slot": 1.44,
+  "budget": 23,
+  "en": "How convenient."
+ },
+ {
+  "line": 104,
+  "sp": "NARRATOR",
+  "start": 315.88,
+  "en_dur": 3.8,
+  "slot": 4.36,
+  "budget": 74,
+  "en": "With Corbin's backing, a new man lands in the Treasury's New York office."
+ },
+ {
+  "line": 105,
+  "sp": "NARRATOR",
+  "start": 320.24,
+  "en_dur": 1.28,
+  "slot": 2.34,
+  "budget": 38,
+  "en": "General Daniel Butterfield."
+ }
+]

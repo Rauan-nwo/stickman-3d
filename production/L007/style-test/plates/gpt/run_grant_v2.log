@@ -1,0 +1,6 @@
+[grant.png] генерирую...
+[grant.png] ОШИБКА: в выводе Codex нет пути к изображению (похоже на лимит квоты); лог: C:\dev\projects\youtube-video\production\L007\style-test\plates\gpt\raw\grant.png.codex-fail.log
+
+итого: готово 0, пропущено 0, с ошибкой 1
+не получилось: grant.png
+перезапусти ту же команду — уже готовые кадры пропустятся, догенерится только остаток

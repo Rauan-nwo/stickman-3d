@@ -1,0 +1,14 @@
+[goldroom.png] генерирую...
+[goldroom.png] готово -> C:\dev\projects\youtube-video\production\L007\style-test\plates\gpt\raw\goldroom.png
+[study.png] генерирую...
+[study.png] ОШИБКА: Codex сообщил путь, но файла нет: C:\Users\velar\.codex\generated_images\01a23078-33d4-7780-8de2-33a9fdaef1f9\exec-eeaa70d6-1506-47d8-a975-a23a96bfc7ad.png](C:/Users/velar/.codex/generated_images/01a23078-33d4-7780-8de2-33a9fdaef1f9/exec-eeaa70d6-1506-47d8-a975-a23a96bfc7ad.png
+[salon.png] генерирую...
+[salon.png] готово -> C:\dev\projects\youtube-video\production\L007\style-test\plates\gpt\raw\salon.png
+[grant.png] генерирую...
+[grant.png] готово -> C:\dev\projects\youtube-video\production\L007\style-test\plates\gpt\raw\grant.png
+
+итого: готово 3, пропущено 0, с ошибкой 1
+не получилось: study.png
+перезапусти ту же команду — уже готовые кадры пропустятся, догенерится только остаток
+
+[exited with code 1]

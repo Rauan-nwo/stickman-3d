@@ -1,0 +1,36 @@
+[
+ {
+  "refMode": "material",
+  "promptFile": "prompt_pier.txt",
+  "out": "raw/pier.png",
+  "refs": [
+   "refs/bg_salon.png",
+   "refs/bg_farm.png"
+  ]
+ },
+ {
+  "refMode": "material",
+  "promptFile": "prompt_corridor.txt",
+  "out": "raw/corridor.png",
+  "refs": [
+   "refs/bg_golddoor.png",
+   "refs/bg_opera.png"
+  ]
+ },
+ {
+  "refMode": "material",
+  "promptFile": "prompt_goldroom_night.txt",
+  "out": "raw/goldroom_night.png",
+  "refs": [
+   "refs/bg_goldroom.png"
+  ]
+ },
+ {
+  "refMode": "material",
+  "promptFile": "prompt_salon_reverse.txt",
+  "out": "raw/salon_reverse.png",
+  "refs": [
+   "refs/bg_salon.png"
+  ]
+ }
+]

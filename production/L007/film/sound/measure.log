@@ -1,0 +1,456 @@
+{
+ "film_2_13": {
+  "I": -14.0,
+  "LRA": 4.9,
+  "TP": -1.5
+ },
+ "music_sfx": {
+  "I": -30.8,
+  "LRA": 7.9,
+  "TP": -4.4
+ },
+ "full_L007": {
+  "I": -14.0,
+  "LRA": 4.9,
+  "TP": -1.5
+ },
+ "beats": [
+  {
+   "beat": 2,
+   "I": -13.8,
+   "LRA": 3.4,
+   "TP": -1.5,
+   "dur": 137.013,
+   "voice_dur": 137.0126,
+   "diff": 0.0004,
+   "clip": 0
+  },
+  {
+   "beat": 3,
+   "I": -13.6,
+   "LRA": 4.8,
+   "TP": -1.5,
+   "dur": 84.5,
+   "voice_dur": 84.5,
+   "diff": 0.0,
+   "clip": 0
+  },
+  {
+   "beat": 4,
+   "I": -14.0,
+   "LRA": 4.6,
+   "TP": -1.5,
+   "dur": 87.375,
+   "voice_dur": 87.375,
+   "diff": -0.0,
+   "clip": 0
+  },
+  {
+   "beat": 5,
+   "I": -13.8,
+   "LRA": 4.0,
+   "TP": -1.5,
+   "dur": 76.969,
+   "voice_dur": 76.969,
+   "diff": -0.0,
+   "clip": 0
+  },
+  {
+   "beat": 6,
+   "I": -13.7,
+   "LRA": 5.4,
+   "TP": -1.5,
+   "dur": 24.18,
+   "voice_dur": 24.1798,
+   "diff": 0.0002,
+   "clip": 0
+  },
+  {
+   "beat": 7,
+   "I": -14.0,
+   "LRA": 5.2,
+   "TP": -1.5,
+   "dur": 92.687,
+   "voice_dur": 92.6867,
+   "diff": 0.0003,
+   "clip": 0
+  },
+  {
+   "beat": 8,
+   "I": -14.3,
+   "LRA": 5.4,
+   "TP": -1.5,
+   "dur": 47.6,
+   "voice_dur": 47.5996,
+   "diff": 0.0004,
+   "clip": 0
+  },
+  {
+   "beat": 9,
+   "I": -14.4,
+   "LRA": 4.8,
+   "TP": -1.5,
+   "dur": 131.044,
+   "voice_dur": 131.0441,
+   "diff": -0.0001,
+   "clip": 0
+  },
+  {
+   "beat": 10,
+   "I": -14.4,
+   "LRA": 4.3,
+   "TP": -1.5,
+   "dur": 116.374,
+   "voice_dur": 116.3743,
+   "diff": -0.0003,
+   "clip": 0
+  },
+  {
+   "beat": 11,
+   "I": -14.0,
+   "LRA": 9.1,
+   "TP": -1.5,
+   "dur": 41.982,
+   "voice_dur": 41.9816,
+   "diff": 0.0004,
+   "clip": 0
+  },
+  {
+   "beat": 12,
+   "I": -14.0,
+   "LRA": 4.4,
+   "TP": -1.5,
+   "dur": 79.05,
+   "voice_dur": 79.0504,
+   "diff": -0.0004,
+   "clip": 0
+  },
+  {
+   "beat": 13,
+   "I": -14.1,
+   "LRA": 6.2,
+   "TP": -1.5,
+   "dur": 76.904,
+   "voice_dur": 76.9039,
+   "diff": 0.0001,
+   "clip": 0
+  }
+ ],
+ "film_len": {
+  "mix": 995.678,
+  "voice": 995.677
+ },
+ "clip_film": 0,
+ "limiter": {
+  "gr_max_dB": -1.67,
+  "over1dB_s": 0.09
+ },
+ "stops": [
+  {
+   "beat": 2,
+   "t": "43.174–43.674",
+   "dur": 0.5,
+   "what": "стоп 0,5 с (2.11, после «Cheap.»)",
+   "voice_inside": false,
+   "mix_rms": -55.0,
+   "mix_peak": -41.5,
+   "bed_rms": -55.0
+  },
+  {
+   "beat": 2,
+   "t": "83.842–84.342",
+   "dur": 0.5,
+   "what": "стоп 0,5 с (2.25, перед «And the legislature…»)",
+   "voice_inside": false,
+   "mix_rms": -55.0,
+   "mix_peak": -42.8,
+   "bed_rms": -55.0
+  },
+  {
+   "beat": 4,
+   "t": "28.522–29.022",
+   "dur": 0.5,
+   "what": "стоп 0,5 с (4.08, перед «His salary?»)",
+   "voice_inside": false,
+   "mix_rms": -55.0,
+   "mix_peak": -42.3,
+   "bed_rms": -55.0
+  },
+  {
+   "beat": 4,
+   "t": "43.315–43.715",
+   "dur": 0.4,
+   "what": "стоп 0,4 с (4.13, перед «And Porter says no»)",
+   "voice_inside": false,
+   "mix_rms": -55.0,
+   "mix_peak": -41.9,
+   "bed_rms": -55.0
+  },
+  {
+   "beat": 5,
+   "t": "48.438–49.038",
+   "dur": 0.6,
+   "what": "стоп 0,6 с (5.13, после «wet blanket»)",
+   "voice_inside": false,
+   "mix_rms": -55.0,
+   "mix_peak": -42.5,
+   "bed_rms": -55.0
+  },
+  {
+   "beat": 5,
+   "t": "67.528–67.628",
+   "dur": 0.1,
+   "what": "стоп после «No.» (5.19): окно озвучки 0,17 с — меньше нужных 0,6 с",
+   "voice_inside": false,
+   "mix_rms": -54.9,
+   "mix_peak": -43.6,
+   "bed_rms": -54.9
+  },
+  {
+   "beat": 6,
+   "t": "18.559–19.059",
+   "dur": 0.5,
+   "what": "стоп 0,5 с на вопросе «would you stop?»",
+   "voice_inside": false,
+   "mix_rms": -55.0,
+   "mix_peak": -42.2,
+   "bed_rms": -55.0
+  },
+  {
+   "beat": 8,
+   "t": "47.050–47.570",
+   "dur": 0.52,
+   "what": "стоп 0,6 с (8.14, после «Right?»)",
+   "voice_inside": false,
+   "mix_rms": -55.0,
+   "mix_peak": -42.6,
+   "bed_rms": -55.0
+  },
+  {
+   "beat": 9,
+   "t": "27.314–27.846",
+   "dur": 0.532,
+   "what": "стоп на висящем кулаке (9.08)",
+   "voice_inside": false,
+   "mix_rms": -55.0,
+   "mix_peak": -42.0,
+   "bed_rms": -55.0
+  },
+  {
+   "beat": 9,
+   "t": "52.912–53.412",
+   "dur": 0.5,
+   "what": "стоп-пауза 0,5 с (9.15, «Nobody takes it»)",
+   "voice_inside": false,
+   "mix_rms": -55.0,
+   "mix_peak": -41.9,
+   "bed_rms": -55.0
+  },
+  {
+   "beat": 10,
+   "t": "72.559–73.400",
+   "dur": 0.841,
+   "what": "ГЛАВНЫЙ СТОП фильма: 0,8 с полной тишины после S-E-L-L (тик оборван)",
+   "voice_inside": false,
+   "mix_rms": -55.0,
+   "mix_peak": -42.5,
+   "bed_rms": -55.0
+  },
+  {
+   "beat": 10,
+   "t": "115.850–116.374",
+   "dur": 0.524,
+   "what": "стоп 0,5 с (10.37)",
+   "voice_inside": false,
+   "mix_rms": -55.0,
+   "mix_peak": -42.7,
+   "bed_rms": -55.0
+  },
+  {
+   "beat": 11,
+   "t": "26.760–27.160",
+   "dur": 0.4,
+   "what": "стоп 0,4 с (11.07, после «seventy-seven cents»)",
+   "voice_inside": false,
+   "mix_rms": -55.0,
+   "mix_peak": -41.3,
+   "bed_rms": -55.0
+  },
+  {
+   "beat": 13,
+   "t": "13.900–15.900",
+   "dur": 2.0,
+   "what": "тишина 2 с после выстрела (голос продолжается, подложка молчит)",
+   "voice_inside": true,
+   "mix_rms": null,
+   "mix_peak": null,
+   "bed_rms": -55.0
+  },
+  {
+   "beat": 13,
+   "t": "76.815–76.904",
+   "dur": 0.089,
+   "what": "стоп после G-O-L-D (конец фильма)",
+   "voice_inside": false,
+   "mix_rms": -54.9,
+   "mix_peak": -44.0,
+   "bed_rms": -54.9
+  }
+ ],
+ "voice_vs_bed": {
+  "n": 175,
+  "median": 18.0,
+  "min": 15.9,
+  "max": 37.9,
+  "below_14": [],
+  "below_16": [
+   184
+  ],
+  "above_20": [
+   56,
+   87,
+   103,
+   113,
+   119,
+   135,
+   151,
+   173
+  ],
+  "above_20_quiet_by_design": [
+   56,
+   87,
+   103,
+   113,
+   119,
+   135,
+   151
+  ]
+ },
+ "voice_vs_bed_3s": {
+  "n": 889,
+  "min": 7.1,
+  "worst": [
+   [
+    372.0,
+    7.1
+   ],
+   [
+    992.0,
+    7.7
+   ],
+   [
+    548.0,
+    8.0
+   ],
+   [
+    501.0,
+    8.1
+   ],
+   [
+    860.0,
+    10.2
+   ]
+  ],
+  "below_14": 59
+ },
+ "chars_dry_below_-22": [],
+ "morse": [
+  {
+   "beat": 10,
+   "word": "SELL",
+   "decoded": "SELL",
+   "film_t": 751.987,
+   "unit": 0.0638,
+   "picture_first_press": 70.62,
+   "sound_first": 70.62,
+   "err_first_frames": 0.0,
+   "picture_last_release": 72.534,
+   "sound_last": 72.534,
+   "err_last_frames": -0.0,
+   "picture_code_note": "в film.js морзе по международной азбуке (... . .-.. .-..); звук — American; совпадают первое нажатие и конец последнего"
+  },
+  {
+   "beat": 13,
+   "word": "GOLD",
+   "decoded": "G?D",
+   "film_t": 967.673,
+   "unit": 0.0342
+  },
+  {
+   "beat": 13,
+   "word": "GOLD",
+   "decoded": "GOLD",
+   "film_t": 993.673,
+   "unit": 0.0497,
+   "picture_first_press": 74.9,
+   "sound_first": 74.9,
+   "err_first_frames": -0.0,
+   "picture_last_release": 76.79,
+   "sound_last": 76.792,
+   "err_last_frames": 0.06,
+   "picture_code_note": "в film.js морзе по международной азбуке (--. --- .-.. -..); звук — American; совпадают первое нажатие и конец последнего"
+  }
+ ],
+ "junction": {
+  "scene1_last3s": -21.4,
+  "film_first3s": -12.7,
+  "scene1_last1s": -38.1,
+  "film_first1s": -33.1,
+  "scene1_last400ms": -58.0,
+  "film_first400ms": -39.5,
+  "scene1_last10s": -14.0,
+  "film_first10s": -13.9,
+  "scene1_I": -14.0,
+  "diff_10s": 0.1,
+  "diff_3s": 8.7,
+  "diff_1s": 5.0
+ },
+ "full_len": {
+  "full": 1072.859,
+  "sum": 1072.859
+ }
+}
+chars:
+{'n': 1, 'role': 'FISK', 'kind': 'shout_room', 't': 98.02, 'mix_momentary_max': -12.6, 'bed': -26.4, 'char_vs_bed': 13.8}
+{'n': 2, 'role': 'FISK', 'kind': 'shout_room', 't': 117.45, 'mix_momentary_max': -14.1, 'bed': None, 'char_vs_bed': 55.9}
+{'n': 3, 'role': 'GOULD', 'kind': 'dry', 't': 119.67, 'mix_momentary_max': -15.3, 'bed': -44.1, 'char_vs_bed': 28.8}
+{'n': 4, 'role': 'CORBIN', 'kind': 'dry', 't': 234.37, 'mix_momentary_max': -12.7, 'bed': -29.9, 'char_vs_bed': 17.2}
+{'n': 5, 'role': 'GOULD', 'kind': 'dry', 't': 237.1, 'mix_momentary_max': -15.4, 'bed': -30.0, 'char_vs_bed': 14.6}
+{'n': 6, 'role': 'BUTTERFIELD', 'kind': 'dry', 't': 254.35, 'mix_momentary_max': -12.6, 'bed': -33.2, 'char_vs_bed': 20.6}
+{'n': 7, 'role': 'JULIA GRANT', 'kind': 'dry', 't': 278.2, 'mix_momentary_max': -11.7, 'bed': -31.1, 'char_vs_bed': 19.4}
+{'n': 8, 'role': 'GOULD', 'kind': 'dry', 't': 338.33, 'mix_momentary_max': -13.5, 'bed': -31.3, 'char_vs_bed': 17.8}
+{'n': 9, 'role': 'GRANT', 'kind': 'dry', 't': 352.37, 'mix_momentary_max': -13.3, 'bed': -28.6, 'char_vs_bed': 15.3}
+{'n': 10, 'role': 'FISK', 'kind': 'shout_room', 't': 373.38, 'mix_momentary_max': -13.3, 'bed': -26.7, 'char_vs_bed': 13.4}
+{'n': 11, 'role': 'GRANT', 'kind': 'dry', 't': 375.49, 'mix_momentary_max': -15.3, 'bed': -33.6, 'char_vs_bed': 18.3}
+{'n': 12, 'role': 'BROKER', 'kind': 'dry', 't': 430.98, 'mix_momentary_max': -13.9, 'bed': -36.6, 'char_vs_bed': 22.7}
+{'n': 13, 'role': 'GOULD', 'kind': 'dry', 't': 433.68, 'mix_momentary_max': -15.4, 'bed': -34.0, 'char_vs_bed': 18.6}
+{'n': 14, 'role': 'FISK', 'kind': 'shout_room', 't': 445.22, 'mix_momentary_max': -13.2, 'bed': -25.1, 'char_vs_bed': 11.9}
+{'n': 15, 'role': 'GRANT', 'kind': 'dry', 't': 456.16, 'mix_momentary_max': -13.1, 'bed': -49.1, 'char_vs_bed': 36.0}
+{'n': 16, 'role': 'GRANT', 'kind': 'dry', 't': 477.81, 'mix_momentary_max': -13.6, 'bed': -46.2, 'char_vs_bed': 32.6}
+{'n': 17, 'role': 'FISK', 'kind': 'dry', 't': 517.86, 'mix_momentary_max': -13.0, 'bed': -30.1, 'char_vs_bed': 17.1}
+{'n': 18, 'role': 'GOULD', 'kind': 'dry', 't': 520.47, 'mix_momentary_max': -15.2, 'bed': -31.4, 'char_vs_bed': 16.2}
+{'n': 19, 'role': 'CORBIN', 'kind': 'dry', 't': 534.75, 'mix_momentary_max': -12.3, 'bed': -39.4, 'char_vs_bed': 27.1}
+{'n': 20, 'role': 'GOULD', 'kind': 'dry', 't': 565.04, 'mix_momentary_max': -14.2, 'bed': -33.2, 'char_vs_bed': 19.0}
+{'n': 21, 'role': 'FISK', 'kind': 'door', 't': 573.3, 'mix_momentary_max': -20.6, 'bed': -29.0, 'char_vs_bed': 8.4}
+{'n': 22, 'role': 'FISK', 'kind': 'shout_hall', 't': 597.24, 'mix_momentary_max': -14.2, 'bed': -31.2, 'char_vs_bed': 17.0}
+{'n': 23, 'role': 'FISK', 'kind': 'shout_hall', 't': 611.42, 'mix_momentary_max': -14.5, 'bed': -37.5, 'char_vs_bed': 23.0}
+{'n': 24, 'role': 'BROKER', 'kind': 'dry', 't': 619.4, 'mix_momentary_max': -13.4, 'bed': -31.2, 'char_vs_bed': 17.8}
+{'n': 25, 'role': 'GOULD', 'kind': 'dry', 't': 622.22, 'mix_momentary_max': -15.9, 'bed': -30.9, 'char_vs_bed': 15.0}
+{'n': 26, 'role': 'BOUTWELL', 'kind': 'dry', 't': 640.42, 'mix_momentary_max': -14.2, 'bed': -37.1, 'char_vs_bed': 22.9}
+{'n': 27, 'role': 'GRANT', 'kind': 'dry', 't': 642.44, 'mix_momentary_max': -14.6, 'bed': -34.8, 'char_vs_bed': 20.2}
+{'n': 28, 'role': 'GOULD', 'kind': 'what_if', 't': 647.02, 'mix_momentary_max': -13.5, 'bed': -32.1, 'char_vs_bed': 18.6}
+{'n': 29, 'role': 'FISK', 'kind': 'what_if', 't': 649.82, 'mix_momentary_max': -14.5, 'bed': -32.2, 'char_vs_bed': 17.7}
+{'n': 30, 'role': 'SPEYERS', 'kind': 'shout_hall', 't': 701.18, 'mix_momentary_max': -13.9, 'bed': -28.3, 'char_vs_bed': 14.4}
+{'n': 31, 'role': 'SPEYERS', 'kind': 'shout_hall', 't': 703.58, 'mix_momentary_max': -13.5, 'bed': -27.4, 'char_vs_bed': 13.9}
+{'n': 32, 'role': 'CROWD 1', 'kind': 'shout_hall', 't': 711.51, 'mix_momentary_max': -14.6, 'bed': -27.8, 'char_vs_bed': 13.2}
+{'n': 33, 'role': 'SPEYERS', 'kind': 'shout_hall', 't': 713.73, 'mix_momentary_max': -14.0, 'bed': -28.0, 'char_vs_bed': 14.0}
+{'n': 34, 'role': 'FISK', 'kind': 'shout_hall', 't': 723.65, 'mix_momentary_max': -13.3, 'bed': -25.7, 'char_vs_bed': 12.4}
+{'n': 35, 'role': 'GRANT', 'kind': 'dry', 't': 747.05, 'mix_momentary_max': -15.9, 'bed': -29.1, 'char_vs_bed': 13.2}
+{'n': 36, 'role': 'CROWD 2', 'kind': 'dry', 't': 763.36, 'mix_momentary_max': -14.8, 'bed': -36.6, 'char_vs_bed': 21.8}
+{'n': 37, 'role': 'FISK', 'kind': 'dry', 't': 784.49, 'mix_momentary_max': -13.4, 'bed': -35.5, 'char_vs_bed': 22.1}
+{'n': 38, 'role': 'FISK', 'kind': 'dry', 't': 862.4, 'mix_momentary_max': -13.5, 'bed': -44.8, 'char_vs_bed': 31.3}
+{'n': 39, 'role': 'SPEYERS', 'kind': 'dry', 't': 864.8, 'mix_momentary_max': -14.1, 'bed': -44.2, 'char_vs_bed': 30.1}
+{'n': 40, 'role': 'GARFIELD', 'kind': 'dry', 't': 879.75, 'mix_momentary_max': -12.5, 'bed': -42.4, 'char_vs_bed': 29.9}
+{'n': 41, 'role': 'FISK', 'kind': 'door', 't': 964.05, 'mix_momentary_max': -22.2, 'bed': -34.6, 'char_vs_bed': 12.4}
+{'n': 42, 'role': 'BROKER', 'kind': 'dry', 't': 966.14, 'mix_momentary_max': -14.7, 'bed': -32.5, 'char_vs_bed': 17.8}
+{'n': 43, 'role': 'GOULD', 'kind': 'dry', 't': 967.54, 'mix_momentary_max': -16.0, 'bed': -36.5, 'char_vs_bed': 20.5}

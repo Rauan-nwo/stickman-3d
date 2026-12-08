@@ -1,0 +1,11 @@
+[
+ {
+  "refMode": "material",
+  "promptFile": "prompt_committee.txt",
+  "out": "raw/committee.png",
+  "refs": [
+   "raw/legislature.png",
+   "refs/bg_grant.png"
+  ]
+ }
+]

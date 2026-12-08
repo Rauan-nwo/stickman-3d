@@ -1,0 +1,34 @@
+[
+  {
+    "refs": [
+      "refs/goldroom_v1.png"
+    ],
+    "refMode": "material",
+    "out": "raw/goldroom_v2.png",
+    "prompt": "EDIT OF THE ATTACHED IMAGE: keep the attached plate EXACTLY — same room, same camera, same composition, same positions and sizes of every object, same painted cel style and palette, same resolution and aspect. Change ONLY the following: replace the modern abstract wave-pattern picture on the left wall with an 1860s oil painting in a gilt frame: a Hudson River landscape with cliffs, river and a small paddle steamer, painted in the same flat cel style with ink outlines. Keep its frame size and position. Absolutely no letters, numbers, words or logos. No people, no figures."
+  },
+  {
+    "refs": [
+      "refs/study_v1.png"
+    ],
+    "refMode": "material",
+    "out": "raw/study_v2.png",
+    "prompt": "EDIT OF THE ATTACHED IMAGE: keep the attached plate EXACTLY — same room, same camera, same composition, same positions and sizes of every object, same painted cel style and palette, same resolution and aspect. Change ONLY the following: (1) remove the brass wall sconce lamp completely — plain striped wallpaper in its place, no lamp, no glow on the wall; (2) replace the modern abstract wave-pattern picture with an 1860s oil painting in a gilt frame: a dark sea landscape with a sailing ship, same flat cel style with ink outlines; (3) the desk top is lit evenly and dimly, no bright yellow pool on the right half. Absolutely no letters, numbers, words or logos. No people, no figures."
+  },
+  {
+    "refs": [
+      "refs/salon_v1.png"
+    ],
+    "refMode": "material",
+    "out": "raw/salon_v2.png",
+    "prompt": "EDIT OF THE ATTACHED IMAGE: keep the attached plate EXACTLY — same room, same camera, same composition, same positions and sizes of every object, same painted cel style and palette, same resolution and aspect. Change ONLY the following: fill the large empty moulded panel in the centre of the back wall with a tall gilt-framed mirror reflecting soft warm chandelier light (abstract warm reflections only, no people, no reflected figures). Absolutely no letters, numbers, words or logos. No people, no figures."
+  },
+  {
+    "refs": [
+      "refs/grant_v1.png"
+    ],
+    "refMode": "material",
+    "out": "raw/grant_v2.png",
+    "prompt": "EDIT OF THE ATTACHED IMAGE: keep the attached plate EXACTLY — same room, same camera, same composition, same positions and sizes of every object, same painted cel style and palette, same resolution and aspect. Change ONLY the following: (1) all oil lamps are UNLIT: clear glass chimneys without flames, no warm glow around them; the fireplace holds only cold grey ashes, no fire; the room is lit only by the cold grey-blue morning light from the window, so the walls are cooler and dimmer; (2) fill every empty picture frame on the wall with 1860s paintings: a large landscape with a river and hills, a small portrait shown only as a dark silhouette profile, a small sailing ship, a small horse. Absolutely no letters, numbers, words or logos. No people, no figures."
+  }
+]

@@ -1,0 +1,42 @@
+{
+ "_note": "Кандидаты — официальные голоса Cartesia в VoiceGen (vg_catalog_official.json, поле display). Не двойники. Эмоции — теги Cartesia <emotion value/>, громкость <volume ratio/>, скорость <speed ratio/> + speed задачи. Тексты: сцена 1 — реплики из scene1/dialogue.md; Грант/Корбин/Джулия — пробные фразы каста; Спейер/толпа 3/чиновник — свои пробные фразы (не текст фильма).",
+ "GOULD": {"label": "Jay Gould", "text": "<emotion value=\"calm\"/><volume ratio=\"0.55\"/><speed ratio=\"0.9\"/>Sell. <break time=\"0.6s\"/> Quietly.", "cands": [
+   ["a924b0e6-9253-4711-8fc3-5cb8e0188c94", "Noah", "медленный, тёплый, тихий (ASMR) — шёпот без нажима"],
+   ["dbfa416f-d5c3-4006-854b-235ef6bdf4fd", "Damon", "низкий, серьёзный, ровный — сухость"],
+   ["68fb6747-b6ea-4c44-a18e-4e29921424d3", "Derek", "низкий регистр, спокойный, сдержанный"]]},
+ "FISK": {"label": "Jim Fisk", "text": "<emotion value=\"excited\"/><volume ratio=\"1.6\"/>Fifty thousand dollars says gold hits two hundred! <break time=\"0.7s\"/> <emotion value=\"confused\"/><volume ratio=\"1.0\"/>Anybody?", "cands": [
+   ["59697755-8cfb-4ccf-9da4-f2201d06b067", "Dominic", "сильная подача, проекция голоса, энергия — зазывала"],
+   ["1ce291a1-0771-4732-a3f7-8cca29bf055f", "Ralph", "зрелый, мощная проекция — толстый балаганный «полковник»"],
+   ["23112795-d54e-4560-9568-791a87c30201", "Darius", "хрипловатый, сочный, зрелый"]]},
+ "GRANT": {"label": "Ulysses Grant", "text": "<emotion value=\"tired\"/>The bubble might as well be tapped.", "cands": [
+   ["db69127a-dbaf-4fa9-b425-2fe67680c348", "Clint", "хриплый, грубоватый — усталый генерал"],
+   ["ed82c17b-4704-4d34-be43-5d19065acdf1", "Carl", "зрелый, спокойная глубина, размеренный"],
+   ["b134c304-d095-4d2b-a77a-914f5e8e84e7", "Sterling", "низкий, весомый, сдержанный"]]},
+ "CORBIN": {"label": "Abel Corbin", "text": "<emotion value=\"calm\"/>The President is... <break time=\"0.5s\"/> sympathetic, Mr. Gould.", "cands": [
+   ["c99d36f3-5ffd-4253-803a-535c1bc9c306", "Griffin", "пожилой мужской — старик-зять"],
+   ["d2c66146-c1c8-4c3a-9870-38e5a6b72442", "Lawson", "зрелый, обаятельный, вкрадчиво-гладкий"],
+   ["bb7e8daa-8b79-47a2-8408-a7a1cc72b53c", "Arthur", "изысканно-вежливый, формальный"]]},
+ "JULIA": {"label": "Julia Grant", "text": "<emotion value=\"calm\"/>Tell them the President is very much annoyed.", "cands": [
+   ["26403c37-80c1-4a1a-8692-540551ca2ae5", "Marian", "зрелый, спокойная власть"],
+   ["f0377496-2708-4cc9-b2f8-1b7fdb5e1a2a", "Elaine", "уверенный, ясный, спокойный"],
+   ["19e399df-5b30-4fba-9d1d-99434f993614", "Edna", "зрелый, мудрый, сдержанный"]]},
+ "BROKER_GOULD": {"label": "Gould's broker", "text": "<emotion value=\"anxious\"/><volume ratio=\"0.7\"/>...All of it, sir?", "cands": [
+   ["30894953-bcce-41fe-892c-15ce19c843ff", "Parker", "молодой, мягкий, разговорный"],
+   ["8cbfe3ab-8364-4e72-b606-93f749519c66", "Shane", "молодой, ровный, простой"]]},
+ "SPEYER": {"label": "Albert Speyer", "text": "<emotion value=\"panicked\"/><volume ratio=\"1.5\"/>It's falling! Sell! For God's sake, sell at any price!", "cands": [
+   ["6cb8801d-259a-4bdc-978f-b45808d58cd3", "Jeremy", "высокая энергия, звонкий — сорвётся в истерику"],
+   ["2d5b8c3a-116c-4741-acaf-ba4fa289eba2", "Benji", "возбуждённый, яркий"]]},
+ "CROWD1": {"label": "Floor broker, hoarse bass", "text": "<emotion value=\"excited\"/><volume ratio=\"1.6\"/>One fifty-five! Who's selling?", "cands": [
+   ["6a176356-ada1-4b48-b2ae-3a3fdd485680", "Elias", "низкий мужской, характерный"],
+   ["5ee9feff-1265-424a-9d7f-8e4d431a12c7", "Ronald", "интенсивный, низкий"]]},
+ "CROWD2": {"label": "Floor broker, high tenor", "text": "<emotion value=\"excited\"/><volume ratio=\"1.6\"/>Fifty-six! I'll take fifty-six!", "cands": [
+   ["c58bda25-abd5-4c72-97a2-4dbe049b368d", "Garrett", "яркий, бодрый, выше по тону"],
+   ["2f22b9bc-b0eb-4cb6-b5ae-0c099a0fdfad", "Scott", "американский, азарт спорткомментатора"]]},
+ "CROWD3": {"label": "Floor broker, middle", "text": "<emotion value=\"excited\"/><volume ratio=\"1.5\"/>Fifty-four bid! Fifty-four!", "cands": [
+   ["18f8d87b-0da9-4efa-b504-4580e303f7db", "Colby", "средний, живой, разговорный"],
+   ["92c41dd4-04aa-45de-8504-a92b40cb8818", "Connor", "американский, выразительный, твёрдый"]]},
+ "OFFICIAL": {"label": "Boutwell / Butterfield / Garfield", "text": "<emotion value=\"neutral\"/>The Treasury will sell four million in gold tomorrow.", "cands": [
+   ["74f42072-6245-4fe2-b5dc-3dc9b56fdbd0", "Regis", "авторитетный, гладкий, формальный — объявления"],
+   ["9a0894a9-28f0-436e-9a1d-e92bccbce4dd", "Albert", "твёрдый, официальный"],
+   ["921034a2-aace-4ef7-87b1-b9bc455c9a15", "Edric", "зрелый, размеренный, чёткий"]]}
+}

@@ -1,0 +1,38 @@
+[
+ {
+  "refMode": "material",
+  "promptFile": "prompt_tannery.txt",
+  "out": "raw/tannery.png",
+  "refs": [
+   "refs/bg_farm.png",
+   "refs/bg_goldroom.png"
+  ]
+ },
+ {
+  "refMode": "material",
+  "promptFile": "prompt_erie.txt",
+  "out": "raw/erie.png",
+  "refs": [
+   "refs/bg_opera.png",
+   "refs/bg_study.png"
+  ]
+ },
+ {
+  "refMode": "material",
+  "promptFile": "prompt_subtreasury.txt",
+  "out": "raw/subtreasury.png",
+  "refs": [
+   "refs/bg_grant.png",
+   "refs/bg_study.png"
+  ]
+ },
+ {
+  "refMode": "material",
+  "promptFile": "prompt_study_reverse.txt",
+  "out": "raw/study_reverse.png",
+  "refs": [
+   "refs/bg_study.png",
+   "refs/bg_golddoor.png"
+  ]
+ }
+]

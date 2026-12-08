@@ -1,0 +1,38 @@
+[
+  {
+    "refMode": "material",
+    "promptFile": "prompt_goldroom.txt",
+    "out": "raw/goldroom.png",
+    "refs": [
+      "refs/l6_garage.png",
+      "refs/l5_hl_office.png"
+    ]
+  },
+  {
+    "refMode": "material",
+    "promptFile": "prompt_study.txt",
+    "out": "raw/study.png",
+    "refs": [
+      "refs/l6_garage.png",
+      "refs/l5_hl_office.png"
+    ]
+  },
+  {
+    "refMode": "material",
+    "promptFile": "prompt_salon.txt",
+    "out": "raw/salon.png",
+    "refs": [
+      "refs/l6_garage.png",
+      "refs/l5_hl_office.png"
+    ]
+  },
+  {
+    "refMode": "material",
+    "promptFile": "prompt_grant.txt",
+    "out": "raw/grant.png",
+    "refs": [
+      "refs/l6_garage.png",
+      "refs/l5_hl_office.png"
+    ]
+  }
+]
