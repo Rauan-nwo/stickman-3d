@@ -1,0 +1,227 @@
+# L006 — режиссура озвучки VoiceGen (Wade 2.0). Строка = один запрос. Параметры — см. make_narration.py.
+# Слова = script.md (проверка: make_narration.py --check). gap — тишина перед строкой.
+
+# --- 0. Hook
+{beat=0 spk=NARRATOR speed=88 gap=0.2} This is a video... of a guy standing in front of some elephants.
+{beat=0 spk=NARRATOR speed=88 gap=0.6} It's nineteen seconds long. <break time="0.35s"/> He says elephants have really, really long trunks.
+{beat=0 spk=NARRATOR speed=88 gap=0.6} And that's it. <break time="0.3s"/> That's the whole video.
+{beat=0 spk=NARRATOR speed=88 gap=0.7} So. <break time="0.4s"/> How much do you think this is worth?
+{beat=0 spk=NARRATOR speed=92 gap=0.6} Twenty bucks? <break time="0.5s"/> A like and a pity comment?
+{beat=0 spk=NARRATOR speed=88 gap=0.6} Try... <speed ratio="0.85"/> one point six five billion dollars.
+{beat=0 spk=NARRATOR speed=88 gap=1} Okay — not the video itself. The website it was uploaded to.
+{beat=0 spk=NARRATOR speed=86 gap=0.55} A website that, twenty months later... <break time="0.4s"/> was about to die.
+
+# --- 1. Рамка и обещание
+{beat=1 spk=NARRATOR speed=86 gap=1} Three a.m. <break time="0.4s"/> A Denny's, somewhere off a California highway.
+{beat=1 spk=NARRATOR speed=86 gap=0.55} Two guys in a booth. <break time="0.3s"/> A plate of mozzarella sticks.
+{beat=1 spk=NARRATOR speed=86 gap=0.55} In a few minutes they're going to become very, very rich. <break time="0.5s"/> And they look terrified.
+{beat=1 spk=NARRATOR speed=88 gap=0.6} Also — there were supposed to be three of them.
+{beat=1 spk=NARRATOR speed=100 gap=0.7 fit=0.88} In the next fifteen minutes you'll find out:
+{beat=1 spk=NARRATOR speed=88 gap=0.6 fit=0.88} why a birthday cake once wished a company dead, how a dating site ended up full of airplanes, why nobody wanted twenty free dollars,
+{beat=1 spk=NARRATOR speed=88 gap=0.6 fit=0.88} how a credit card got pushed to three times its limit, what a pipe factory in Ohio has to do with any of this, and why a billion-dollar deal got signed in a parking lot.
+{beat=1 spk=NARRATOR speed=92 gap=0.6} But first — we need to go back. <break time="0.3s"/> To the weirdest office in Silicon Valley.
+
+# --- 2. PayPal: школа
+{beat=2 spk=NARRATOR speed=92 gap=1} Nineteen ninety-nine. A design student in Pennsylvania named Chad Hurley reads about a tiny startup — that beams money between Palm Pilots.
+{beat=2 spk=NARRATOR speed=92 gap=0.45} He sends a résumé. <break time="0.4s"/> They fly him out, sit him down, and say:
+{beat=2 spk=INTERVIEWER speed=96 gap=0.35} Okay... Draw us a logo.
+{beat=2 spk=NARRATOR speed=92 gap=0.55} He draws one. <break time="0.4s"/> By Sunday, he's the first designer at a company called PayPal!
+{beat=2 spk=NARRATOR speed=92 gap=0.45} He's also... sleeping on a friend's floor, and scraping together money for pizza.
+{beat=2 spk=NARRATOR speed=92 gap=0.7} Meanwhile, in Illinois, a kid named Jawed Karim applies to study computer science. The university accepts him… <break time="0.5s"/> into ceramics engineering.
+{beat=2 spk=NARRATOR speed=92 gap=0.45} His words: "I'm not saying there isn't a future in pottery... but it's not what I signed up for."
+{beat=2 spk=NARRATOR speed=92 gap=0.45} He writes a letter. They fix it. Two years later he drops out anyway — mid-semester — to join PayPal.
+{beat=2 spk=NARRATOR speed=92 gap=0.7} And a few desks over, there's Steve Chen. Leaves college a semester and a half early — for the same company.
+{beat=2 spk=NARRATOR speed=88 gap=0.5} When Steve was six, a fortune teller told him he would never be rich. <break time="0.5s"/> Remember that.
+{beat=2 spk=NARRATOR speed=98 gap=0.7} So — what was PayPal like? Picture a college dorm that handles other people's money.
+{beat=2 spk=NARRATOR speed=98 gap=0.35} People ate junk all day and slept under their desks. Arguments sometimes ended in actual wrestling.
+{beat=2 spk=NEW_HIRE speed=98 gap=0.45} Where's my desk?
+{beat=2 spk=ENGINEER speed=98 gap=0.35} You're standing on my bedroom.
+{beat=2 spk=NARRATOR speed=96 gap=0.6} Down the street there's a rival, run by a young guy named Elon Musk.
+{beat=2 spk=NARRATOR speed=96 gap=0.35} The two companies hate each other so much that, as the story goes, somebody orders a birthday cake that says: <break time="0.3s"/> "Die, X dot com, die." [laughter]
+{beat=2 spk=NARRATOR speed=90 gap=0.5} A few months later… <break time="0.5s"/> they merge. Fifty-fifty.
+{beat=2 spk=NARRATOR speed=92 gap=0.45} Musk becomes CEO. Then he flies off on his honeymoon — and while he's still in the air, the board replaces him.
+{beat=2 spk=FLIGHT_ATTENDANT speed=98 gap=0.45} Chicken or fish?
+{beat=2 spk=MUSK speed=98 gap=0.3} I'm the CEO of—
+{beat=2 spk=MUSK speed=92 gap=0.9} ...Chicken.
+{beat=2 spk=NARRATOR speed=86 gap=0.8} And then there's Igor. <break time="0.3s"/> A fraudster who emails the founders to brag about how many fake accounts he opened that day.
+{beat=2 spk=NARRATOR speed=86 gap=0.5} At one point, fraud is eating more than ten million dollars a month.
+{beat=2 spk=NARRATOR speed=88 gap=0.5} Jawed helps build the system that stops it.
+{beat=2 spk=NARRATOR speed=86 gap=0.5} And one day Igor sends his last email. <break time="0.4s"/> Two words. <break time="0.5s"/> The second one is "you."
+{beat=2 spk=NARRATOR speed=92 gap=0.8} Somewhere in that chaos, a designer and two engineers start trading startup ideas.
+{beat=2 spk=CHAD speed=98 gap=0.45} What if we made something simple?
+{beat=2 spk=STEVE speed=98 gap=0.3} What if we made it fast?
+{beat=2 spk=JAWED speed=98 gap=0.3} What if it actually worked?
+{beat=2 spk=ALL_THREE speed=92 gap=0.5} ...Nah.
+{beat=2 spk=NARRATOR speed=92 gap=0.7} In 2002, eBay buys PayPal for <speed ratio="0.88"/> one and a half billion dollars.
+{beat=2 spk=NARRATOR speed=92 gap=0.45} The three of them walk away with some money. Not private-jet money. More like… nice-watch money.
+{beat=2 spk=NARRATOR speed=90 gap=0.6} But the new owner brings something worse than fraud. <break time="0.5s"/> PowerPoint.
+{beat=2 spk=NARRATOR speed=92 gap=0.4} Meetings about meetings. The fun is over.
+{beat=2 spk=NARRATOR speed=90 gap=0.55} So what do you do — when the best job of your life just ended?
+
+# --- 3. Толчок
+{beat=3 spk=NARRATOR speed=90 gap=1} Here's where the story splits in two.
+{beat=3 spk=NARRATOR speed=92 gap=0.5} Version one — the official one. A dinner party at Steve's apartment. They shoot some video, try to share it... can't. <break time="0.3s"/> Lightbulb.
+{beat=3 spk=NARRATOR speed=92 gap=0.55} Version two — Jawed's. He says the dinner party never happened.
+{beat=3 spk=NARRATOR speed=92 gap=0.4} He says the idea came from two things nobody could find online: a certain Super Bowl halftime show… and the first disaster ever filmed on cell phones.
+{beat=3 spk=NARRATOR speed=92 gap=0.6} And Steve? Years later he admits the party story was — his words — "very strengthened by marketing."
+{beat=3 spk=NARRATOR speed=92 gap=0.5} So which one is true? <break time="0.5s"/> Honestly? Probably a bit of both. And a bit of neither.
+{beat=3 spk=NARRATOR speed=92 gap=0.5} What we do know: on Valentine's Day, 2005, they register a domain.
+{beat=3 spk=NARRATOR speed=92 gap=0.4} Jawed's explanation: for a computer science major, Valentine's Day is just another day.
+{beat=3 spk=NARRATOR speed=90 gap=0.6} But a domain is not a website. And their first idea… <break time="0.5s"/> oh boy.
+
+# --- 4. Первая попытка и провал
+{beat=4 spk=NARRATOR speed=94 gap=1} The first version of YouTube... is a dating site.
+{beat=4 spk=NARRATOR speed=94 gap=0.45} Slogan: "Tune in, hook up." You upload a video of yourself, strangers fall in love. Simple.
+{beat=4 spk=NARRATOR speed=94 gap=0.45} Jawed, later: "Because let's face it — the one thing the internet needs more of is another dating site."
+{beat=4 spk=NARRATOR speed=90 gap=0.5} They launch it. <break time="0.5s"/> And nobody comes.
+{beat=4 spk=NARRATOR speed=92 gap=0.6} So they try something desperate. They post ads on Craigslist in Los Angeles and Las Vegas: upload a video of yourself — we'll pay you twenty dollars.
+{beat=4 spk=NARRATOR speed=90 gap=0.5} How many women take the free money? <break time="0.5s"/> Hm?
+{beat=4 spk=NARRATOR speed=88 gap=0.55} Zero. <break time="0.3s"/> Not a single reply.
+{beat=4 spk=WOMAN speed=96 gap=0.5} "Three guys in a garage will pay you to send them a video."
+{beat=4 spk=NARRATOR speed=90 gap=1.2} The site still needs videos. So Jawed uploads the only thing he has: clips of Boeing 747s taking off and landing.
+{beat=4 spk=NARRATOR speed=90 gap=0.45} That's the dating site now. Airplanes. <break time="0.5s"/> And Steve's cat.
+{beat=4 spk=NARRATOR speed=92 gap=0.45} His line: "Who wants to date airplanes?" [laughter]
+{beat=4 spk=NARRATOR speed=88 gap=0.8} But what if it had worked? What if people showed up?
+{beat=4 spk=NARRATOR speed=88 gap=0.5} Today you'd open YouTube to find a soulmate. Your grandma would have a profile.
+{beat=4 spk=NARRATOR speed=88 gap=0.45} MrBeast would be giving away… <break time="0.5s"/> husbands.
+{beat=4 spk=NARRATOR speed=88 gap=0.6} That's not what happened.
+{beat=4 spk=NARRATOR speed=78 gap=0.9 fit=0.93 cap=0.8} What happened is this.
+{beat=4 spk=NARRATOR speed=78 gap=0.95 fit=0.93 cap=0.8} Jawed sits and stares at the server log.
+{beat=4 spk=NARRATOR speed=78 gap=1.05 fit=0.93 cap=0.8} And some days, there isn't one visit. <break time="0.5s"/> Not even from the three of them.
+{beat=4 spk=NARRATOR speed=78 gap=1.1 fit=0.93 cap=0.8} Steve says, on camera, that he's getting pretty depressed.
+{beat=4 spk=NARRATOR speed=78 gap=1.1 fit=0.93 cap=0.8} They have a site nobody wants... and savings that won't last.
+{beat=4 spk=NARRATOR speed=80 gap=1.25 fit=0.93 cap=0.8} So what's left to try?
+
+# --- 5. Точка невозврата
+{beat=5 spk=NARRATOR speed=90 gap=1.1 fit=0.96} April twenty-third, 2005. Jawed goes to the San Diego Zoo. A friend holds the camera.
+{beat=5 spk=NARRATOR speed=90 gap=0.6 fit=0.96} He says his line about the trunks. Nineteen seconds. He uploads it that evening.
+{beat=5 spk=NARRATOR speed=92 gap=0.8 fit=0.96} And then they make the decision that changes everything. They stop telling people what the site is for.
+{beat=5 spk=NARRATOR speed=94 gap=0.55 fit=0.96} No more dating. Upload anything. A cat. A wedding. A guy at the zoo.
+{beat=5 spk=NARRATOR speed=84 gap=0.9 fit=0.96} But one of them won't be around to see what happens next.
+{beat=5 spk=NARRATOR speed=86 gap=0.8 fit=0.96} Jawed had already decided to go back to school. <break time="0.3s"/> Stanford.
+{beat=5 spk=NARRATOR speed=86 gap=0.6 fit=0.96} He'll stay as an adviser — and take a much smaller share.
+{beat=5 spk=STEVE speed=98 gap=0.5} You're leaving? Now?
+{beat=5 spk=JAWED speed=96 gap=0.3} It's grad school. It's not the moon.
+{beat=5 spk=CHAD speed=98 gap=0.35} What if this thing gets huge?
+{beat=5 spk=JAWED speed=92 gap=0.4} Then you'll know where to find me.
+
+# --- 6. Передышка 1
+{beat=6 spk=NARRATOR speed=84 gap=1.2 cap=0.9} Pause for a second.
+{beat=6 spk=NARRATOR speed=84 gap=1 cap=0.9} Think of the first video you ever watched on YouTube.
+{beat=6 spk=NARRATOR speed=84 gap=1 cap=0.9} Not the best one. <break time="0.5s"/> The first one.
+{beat=6 spk=NARRATOR speed=84 gap=1 cap=0.9} You probably can't. <break time="0.6s"/> It was just… there.
+{beat=6 spk=NARRATOR speed=84 gap=0.8 cap=0.9} Like it had always been there.
+{beat=6 spk=NARRATOR speed=86 gap=1 cap=0.9} It hadn't.
+{beat=6 spk=NARRATOR speed=88 gap=0.7 cap=0.9} In the summer of 2005 it was two guys, a rented server at a hundred dollars a month... and a counter that barely moved.
+{beat=6 spk=NARRATOR speed=86 gap=0.9 cap=0.9} Then somebody copied a little piece of code.
+
+# --- 7. Взлёт
+{beat=7 spk=NARRATOR speed=98 gap=1} Here's the trick. They let you take a YouTube video and stick it on any other page. Your blog. Your MySpace.
+{beat=7 spk=NARRATOR speed=98 gap=0.35} So every teenager decorating a profile becomes a free salesman. Marketing budget: zero dollars.
+{beat=7 spk=NARRATOR speed=96 gap=0.4} They also give away an iPod. Every. Single. Day.
+{beat=7 spk=NARRATOR speed=98 gap=0.4} Then a video of a Brazilian footballer hitting the crossbar again and again becomes — reportedly — the first one to pass a million views.
+{beat=7 spk=NARRATOR speed=92 gap=0.7} Investors had called the site "cute." Then one firm, Sequoia, noticed something.
+{beat=7 spk=NARRATOR speed=92 gap=0.35} Their whole office had signed up. Even the secretaries were watching.
+{beat=7 spk=NARRATOR speed=88 gap=0.5} Three and a half million dollars.
+{beat=7 spk=NARRATOR speed=92 gap=0.5} And who signs off on it? <break time="0.3s"/> A guy they knew from PayPal.
+{beat=7 spk=NARRATOR speed=94 gap=0.7} They move into a real office. Above a pizzeria. By one account... with rats.
+{beat=7 spk=NARRATOR speed=94 gap=0.4} When the company's first lawyer arrives, her desk is waiting — in a sealed box from Ikea.
+{beat=7 spk=LAWYER speed=98 gap=0.45} Where do I sit?
+{beat=7 spk=STEVE speed=98 gap=0.3} Wherever you build.
+{beat=7 spk=LAWYER speed=98 gap=0.9} Is he an employee?
+{beat=7 spk=CHAD speed=96 gap=0.35} He's senior to you.
+{beat=7 spk=NARRATOR speed=100 gap=0.7} December 2005. A comedy sketch from TV lands on the site — and explodes. Millions of views in days. Traffic jumps eighty-three percent.
+{beat=7 spk=NARRATOR speed=86 gap=0.7} It's working. It's finally, really working. <break time="0.5s"/> And that is exactly the problem.
+
+# --- 8. Мидпойнт
+{beat=8 spk=NARRATOR speed=88 gap=1.1 fit=0.96} Summer 2006. <break time="0.3s"/> One hundred million views. <break time="0.5s"/> Every day.
+{beat=8 spk=NARRATOR speed=90 gap=0.6 fit=0.96} Sixty-five thousand new videos, every day.
+{beat=8 spk=NARRATOR speed=90 gap=0.6 fit=0.96} A company of fewer than seventy people is now one of the busiest places on the internet.
+{beat=8 spk=NARRATOR speed=86 gap=0.9 fit=0.96} Now look at the other number.
+{beat=8 spk=NARRATOR speed=88 gap=0.7 fit=0.96} Every one of those views has to travel down a wire. And somebody pays for the wire.
+{beat=8 spk=NARRATOR speed=88 gap=0.6 fit=0.96} By one estimate, the bill is approaching a million dollars a month.
+{beat=8 spk=NARRATOR speed=88 gap=0.6 fit=0.96} Their income? <break time="0.5s"/> A few banner ads.
+{beat=8 spk=NARRATOR speed=94 gap=0.8 fit=0.96} Imagine opening a lemonade stand where the lemonade is free, a million people show up, and you pay for every cup. <break time="0.5s"/> That's YouTube.
+{beat=8 spk=NARRATOR speed=94 gap=0.6 fit=0.96} Steve is paying bills with his own credit card. He learns that if you pay it off several times a month, you can run it to three times the limit.
+{beat=8 spk=NARRATOR speed=88 gap=0.7 fit=0.96} The more people love them... the faster they go broke.
+
+# --- 9. Кольцо сжимается
+{beat=9 spk=NARRATOR speed=90 gap=1.1 fit=0.96} Four mozzarella sticks left.
+{beat=9 spk=NARRATOR speed=90 gap=1 fit=0.96} And now the lawyers show up.
+{beat=9 spk=NARRATOR speed=92 gap=0.6 fit=0.96} That TV sketch? The network wants it gone. Along with hundreds of other clips.
+{beat=9 spk=NARRATOR speed=92 gap=0.55 fit=0.96} A music label sits them down, and — as one person in the room tells it — an executive shouts that YouTube was built on the backs of his artists, and owes them hundreds of millions of dollars.
+{beat=9 spk=NARRATOR speed=90 gap=0.6 fit=0.96} Their investor calls it the single worst business meeting of his life.
+{beat=9 spk=NARRATOR speed=94 gap=0.8 fit=0.96} The founders knew this was coming. A year earlier Chad had ended an email with: "save your meal money for some lawsuits." <break time="0.4s"/> Winky face. [laughter]
+{beat=9 spk=NARRATOR speed=96 gap=0.9 fit=0.96} And then there's Ohio.
+{beat=9 spk=NARRATOR speed=98 gap=0.5 fit=0.96} There's a company there that sells machines for making pipes. Its website, since 1996: u-tube dot com. The letter U.
+{beat=9 spk=NARRATOR speed=98 gap=0.5 fit=0.96} You can guess what happens. Millions of people type the wrong address. The pipe company's site crashes.
+{beat=9 spk=PIPE_GUY speed=98 gap=0.45} No, sir, we don't have the cat video.
+{beat=9 spk=PIPE_GUY speed=98 gap=0.35} No, ma'am, I can't play it again.
+{beat=9 spk=PIPE_GUY speed=92 gap=0.5} ...Which cat?
+{beat=9 spk=NARRATOR speed=96 gap=0.7 fit=0.96} Eventually they sue, too. <break time="0.4s"/> Get in line. [laughter]
+{beat=9 spk=NARRATOR speed=86 gap=1 fit=0.96} Back in January, Steve had typed a little dream into a chat window.
+{beat=9 spk=NARRATOR speed=86 gap=0.6 fit=0.96} Maybe, if everything goes right, they could sell this thing for <speed ratio="0.9"/> two hundred and fifty to five hundred million dollars.
+{beat=9 spk=NARRATOR speed=86 gap=0.9 fit=0.96} And what if someone had said yes that day? Steve takes the money. Buys his mom a house.
+{beat=9 spk=NARRATOR speed=86 gap=0.55 fit=0.96} The fortune teller is wrong, everybody's happy…
+{beat=9 spk=NARRATOR speed=84 gap=0.7 fit=0.96} …and he spends the rest of his life knowing he sold it for a fifth of the price.
+{beat=9 spk=NARRATOR speed=86 gap=0.9 fit=0.96} Nobody said yes. <break time="0.4s"/> Not then.
+
+# --- 10. Всё потеряно
+{beat=10 spk=NARRATOR speed=78 gap=1.2 fit=0.93 cap=0.8} So here's where they are, in the fall of 2006.
+{beat=10 spk=NARRATOR speed=78 gap=1.15 fit=0.93 cap=0.8} A bill that grows every time someone presses play.
+{beat=10 spk=NARRATOR speed=78 gap=1.15 fit=0.93 cap=0.8} Lawyers from television. <break time="0.45s"/> Lawyers from music. <break time="0.45s"/> Lawyers from the pipe industry.
+{beat=10 spk=NARRATOR speed=78 gap=1.15 fit=0.93 cap=0.8} Almost no income.
+{beat=10 spk=NARRATOR speed=78 gap=1.15 fit=0.93 cap=0.8} And a site so big that, by Steve's own account, it's eating a serious chunk of the entire internet's bandwidth.
+{beat=10 spk=NARRATOR speed=76 gap=1.25 fit=0.93 cap=0.8} They built the most popular thing in the world. <break time="0.7s"/> <speed ratio="0.88"/> And it's going to kill them.
+
+# --- 11. Передышка 2 -> решение (перед строкой 5 с тишины)
+{beat=11 spk=NARRATOR speed=88 gap=5 fit=0.94} There are buyers. Big ones.
+{beat=11 spk=NARRATOR speed=88 gap=0.8 fit=0.94} But the moment anyone sees those buyers walking into the office, the news is everywhere.
+{beat=11 spk=NARRATOR speed=90 gap=0.9 fit=0.94} So Steve picks a place for the meetings. His logic — and I love this:
+{beat=11 spk=NARRATOR speed=90 gap=0.75 fit=0.94} "If there is a restaurant we won't find any investors in... it will be Denny's."
+
+# --- 12. Кульминация: Denny's
+{beat=12 spk=NARRATOR speed=92 gap=1.1} One day, they sit down with Yahoo.
+{beat=12 spk=NARRATOR speed=92 gap=0.45} Another day, same restaurant — the two men who run Google.
+{beat=12 spk=NARRATOR speed=92 gap=0.5} Picture it. Some of the most powerful people in technology, under a laminated menu... with a picture of pancakes.
+{beat=12 spk=WAITRESS speed=98 gap=0.5} You boys celebrating something?
+{beat=12 spk=STEVE speed=96 gap=0.35} We don't know yet.
+{beat=12 spk=WAITRESS speed=98 gap=0.35} More sticks?
+{beat=12 spk=GOOGLE speed=96 gap=0.4} How many do you have?
+{beat=12 spk=WAITRESS speed=94 gap=0.4} ...All of them?
+{beat=12 spk=GOOGLE speed=94 gap=0.3} We'll take all of them.
+{beat=12 spk=NARRATOR speed=88 gap=0.9} Google's offer comes down to one sentence.
+{beat=12 spk=NARRATOR speed=88 gap=0.5} You'll have unlimited resources. Just bring us an endless number of happy users.
+{beat=12 spk=NARRATOR speed=88 gap=0.6} The wire. <break time="0.3s"/> The bills. <break time="0.3s"/> The lawyers. <break time="0.4s"/> All of it becomes somebody else's problem.
+{beat=12 spk=NARRATOR speed=92 gap=0.6} And Google moves fast. The whole thing takes about a week.
+{beat=12 spk=NARRATOR speed=88 gap=0.7} As the story goes, the papers get signed out in the parking lot. <break time="0.35s"/> Around three in the morning.
+{beat=12 spk=NARRATOR speed=84 gap=1.2} One point six five billion dollars. <break time="0.4s"/> In Google stock.
+{beat=12 spk=NARRATOR speed=92 gap=0.9} October ninth, 2006. They almost forget to tell their own users. So they run outside and film a message — in front of a TGI Friday's.
+{beat=12 spk=NARRATOR speed=92 gap=0.45} Chad makes a joke about two kings getting together. Steve, by his own account, is half-drunk and half-tired. They can't stop laughing.
+{beat=12 spk=NARRATOR speed=90 gap=0.5} It becomes the most popular video Steve ever uploaded.
+{beat=12 spk=NARRATOR speed=84 gap=0.9} Twenty months. <break time="0.4s"/> From a domain name... to that parking lot.
+
+# --- 13. Цена
+{beat=13 spk=NARRATOR speed=92 gap=1.1 fit=0.96} So — who got what?
+{beat=13 spk=NARRATOR speed=92 gap=0.6 fit=0.96} A few months later, Chad's shares are worth about three hundred and forty-five million dollars. Steve's, about three hundred and twenty-six.
+{beat=13 spk=NARRATOR speed=90 gap=0.7 fit=0.96} And the guy at the zoo? <break time="0.5s"/> About sixty-four.
+{beat=13 spk=NARRATOR speed=92 gap=0.7 fit=0.96} A reporter finds Jawed in a small dorm room at Stanford and asks what he thought of the price.
+{beat=13 spk=NARRATOR speed=88 gap=0.6 fit=0.96} "It sounded good to me."
+{beat=13 spk=NARRATOR speed=92 gap=0.9 fit=0.96} The fortune teller, by the way, was wrong. Although Steve said afterwards he kept waiting for some legal complication to take it all away.
+{beat=13 spk=NARRATOR speed=92 gap=0.6 fit=0.96} And it nearly came. A year later, a media giant sues for one billion dollars. The fight lasts seven years.
+{beat=13 spk=NARRATOR speed=92 gap=0.5 fit=0.96} It ends in a settlement — reportedly, with no money changing hands.
+{beat=13 spk=NARRATOR speed=86 gap=1 fit=0.96} And what if they'd said no? Kept it. Stayed independent.
+{beat=13 spk=NARRATOR speed=88 gap=0.6 fit=0.96} Maybe they'd own something analysts now value at around half a trillion dollars.
+{beat=13 spk=NARRATOR speed=88 gap=0.6 fit=0.96} Or maybe that wire bill arrives one more time… <break time="0.5s"/> and today you're watching this on something called Google Video.
+{beat=13 spk=NARRATOR speed=90 gap=0.9 fit=0.96} What we know is what they sold. Today YouTube makes more than eleven billion dollars from ads. <break time="0.5s"/> Every three months.
+{beat=13 spk=NARRATOR speed=88 gap=0.6 fit=0.96} That's the whole purchase price… about every two weeks.
+
+# --- 14. Замыкающий образ
+{beat=14 spk=NARRATOR speed=84 gap=1.2 fit=0.94} And the elephants are still there.
+{beat=14 spk=NARRATOR speed=84 gap=0.8 fit=0.94} Nineteen seconds. <break time="0.3s"/> Hundreds of millions of views.
+{beat=14 spk=NARRATOR speed=86 gap=0.8 fit=0.94} The most-liked comment in YouTube's history sits right under it. <break time="0.4s"/> It's from the zoo.
+{beat=14 spk=NARRATOR speed=86 gap=0.8 fit=0.94} And every few years, when YouTube does something he hates, Jawed edits the description to say so.
+{beat=14 spk=NARRATOR speed=84 gap=0.7 fit=0.94} It's the one corner of the site that's still his.
+{beat=14 spk=NARRATOR speed=90 gap=1 fit=0.94} Three guys didn't set out to change how the world watches things. They built a dating site nobody wanted, ran out of money twice, and kept going one more week. <break time="0.4s"/> Then one more.
+{beat=14 spk=NARRATOR speed=86 gap=0.8 fit=0.94} None of them knew what they were making. <break time="0.5s"/> Maybe nobody ever does.
+{beat=14 spk=NARRATOR speed=86 gap=1 fit=0.94} So tell me. If someone slid one point six five billion dollars across a sticky table at three in the morning — <break time="0.5s"/> would you sign?

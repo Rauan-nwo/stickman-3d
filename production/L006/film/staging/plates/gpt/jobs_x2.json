@@ -1,0 +1,10 @@
+[
+ {
+  "out": "raw/bar_street.png",
+  "promptFile": "prompts/bar_street.txt",
+  "refs": [
+   "refs/l6_garage.png"
+  ],
+  "refMode": "material"
+ }
+]

@@ -1,0 +1,5 @@
+[
+ {"out":"gpt/D_these_3_guys.png","promptFile":"gpt/prompts/D_these_3_guys.txt","refs":["frames/f_trio.jpg","frames/f_1.jpg"],"refMode":"match"},
+ {"out":"gpt/E_these_3_guys.png","promptFile":"gpt/prompts/E_these_3_guys.txt","refs":["frames/f_trio.jpg","frames/f_6.jpg"],"refMode":"match"},
+ {"out":"gpt/F_these_3_guys.png","promptFile":"gpt/prompts/F_these_3_guys.txt","refs":["frames/f_trio.jpg","frames/f_1.jpg"],"refMode":"match"}
+]

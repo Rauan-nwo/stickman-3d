@@ -1,0 +1,5 @@
+[
+ {"out":"gpt/A_billion.png","promptFile":"gpt/prompts/A_billion.txt","refs":["frames/f_trio.jpg","frames/f_63.4.jpg","frames/f_1.jpg"],"refMode":"match"},
+ {"out":"gpt/B_almost_broke.png","promptFile":"gpt/prompts/B_almost_broke.txt","refs":["frames/f_trio.jpg","frames/f_6.jpg"],"refMode":"match"},
+ {"out":"gpt/C_diner.png","promptFile":"gpt/prompts/C_diner.txt","refs":["frames/f_trio.jpg","frames/f_63.4.jpg"],"refMode":"match"}
+]

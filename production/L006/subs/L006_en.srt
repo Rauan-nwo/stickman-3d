@@ -1,0 +1,1320 @@
+1
+00:00:00,880 --> 00:00:03,080
+These three guys created YouTube.
+
+2
+00:00:03,120 --> 00:00:05,090
+20 months later,
+
+3
+00:00:05,600 --> 00:00:11,460
+they were almost broke…
+and about to sell it for $1.65 billion.
+
+4
+00:00:11,500 --> 00:00:13,150
+Here's how it all started.
+
+5
+00:00:13,633 --> 00:00:17,403
+This is a video... of a guy
+standing in front of some elephants.
+
+6
+00:00:18,133 --> 00:00:19,963
+It's 19 seconds long.
+
+7
+00:00:20,343 --> 00:00:23,893
+He says elephants have really,
+really long trunks.
+
+8
+00:00:24,413 --> 00:00:26,633
+And that's it.
+That's the whole video.
+
+9
+00:00:27,333 --> 00:00:29,803
+So. How much do you think this is worth?
+
+10
+00:00:30,313 --> 00:00:31,343
+Twenty bucks?
+
+11
+00:00:31,743 --> 00:00:33,273
+A like and a pity comment?
+
+12
+00:00:33,903 --> 00:00:37,922
+Try... $1.65 billion.
+
+13
+00:00:38,572 --> 00:00:42,682
+Okay — not the video itself.
+The website it was uploaded to.
+
+14
+00:00:43,022 --> 00:00:47,242
+A website that, 20 months later...
+was about to die.
+
+15
+00:00:48,132 --> 00:00:52,142
+Three a.m. A Denny's,
+somewhere off a California highway.
+
+16
+00:00:52,662 --> 00:00:55,812
+Two guys in a booth.
+A plate of mozzarella sticks.
+
+17
+00:00:56,372 --> 00:01:00,012
+In a few minutes they're going
+to become very, very rich.
+
+18
+00:01:00,192 --> 00:01:01,652
+And they look terrified.
+
+19
+00:01:02,262 --> 00:01:04,932
+Also — there were supposed
+to be three of them.
+
+20
+00:01:05,472 --> 00:01:08,004
+In the next 15 minutes you'll find out:
+
+21
+00:01:08,319 --> 00:01:11,589
+why a birthday cake once
+wished a company dead,
+
+22
+00:01:11,785 --> 00:01:14,567
+how a dating site ended
+up full of airplanes,
+
+23
+00:01:15,148 --> 00:01:16,930
+why nobody wanted $20 for free,
+
+24
+00:01:18,182 --> 00:01:21,635
+how a credit card got pushed
+to three times its limit,
+
+25
+00:01:21,955 --> 00:01:25,419
+what a pipe factory in Ohio
+has to do with any of this,
+
+26
+00:01:25,501 --> 00:01:29,169
+and why a billion-dollar deal
+got signed in a parking lot.
+
+27
+00:01:29,492 --> 00:01:34,472
+But first — we need to go back.
+To the weirdest office in Silicon Valley.
+
+28
+00:01:35,392 --> 00:01:36,292
+1999.
+
+29
+00:01:36,942 --> 00:01:40,962
+A design student in Pennsylvania named
+Chad Hurley reads about a tiny startup —
+
+30
+00:01:41,002 --> 00:01:43,672
+that beams money between Palm Pilots.
+
+31
+00:01:43,973 --> 00:01:48,693
+He sends a résumé.
+They fly him out, sit him down, and say:
+
+32
+00:01:48,733 --> 00:01:50,473
+Okay... Draw us a logo.
+
+33
+00:01:50,943 --> 00:01:56,143
+He draws one. By Sunday, he's the first
+designer at a company called PayPal!
+
+34
+00:01:56,668 --> 00:02:01,638
+He's also... sleeping on a friend's floor,
+and scraping together money for pizza.
+
+35
+00:02:02,318 --> 00:02:04,018
+Meanwhile, in Illinois,
+
+36
+00:02:04,288 --> 00:02:07,978
+a kid named Jawed Karim applies
+to study computer science.
+
+37
+00:02:08,188 --> 00:02:11,838
+The university accepts him…
+into ceramics engineering.
+
+38
+00:02:12,265 --> 00:02:15,955
+His words: "I'm not saying there
+isn't a future in pottery...
+
+39
+00:02:15,995 --> 00:02:17,825
+but it's not what I signed up for."
+
+40
+00:02:18,125 --> 00:02:20,315
+He writes a letter. They fix it.
+
+41
+00:02:20,485 --> 00:02:24,135
+Two years later he drops out anyway —
+mid-semester — to join PayPal.
+
+42
+00:02:24,845 --> 00:02:27,305
+And a few desks over,
+there's Steve Chen.
+
+43
+00:02:27,435 --> 00:02:30,725
+Leaves college a semester
+and a half early — for the same company.
+
+44
+00:02:31,125 --> 00:02:36,405
+When Steve was six, a fortune teller told
+him he would never be rich. Remember that.
+
+45
+00:02:36,855 --> 00:02:38,825
+So — what was PayPal like?
+
+46
+00:02:39,235 --> 00:02:41,865
+Picture a college dorm
+that handles other people's money.
+
+47
+00:02:42,055 --> 00:02:45,045
+People ate junk all day
+and slept under their desks.
+
+48
+00:02:45,395 --> 00:02:47,805
+Arguments sometimes ended
+in actual wrestling.
+
+49
+00:02:48,175 --> 00:02:49,175
+Where's my desk?
+
+50
+00:02:49,435 --> 00:02:50,815
+You're standing on my bedroom.
+
+51
+00:02:51,365 --> 00:02:55,145
+Down the street there's a rival,
+run by a young guy named Elon Musk.
+
+52
+00:02:55,374 --> 00:02:59,374
+The two companies hate each other
+so much that, as the story goes,
+
+53
+00:02:59,744 --> 00:03:01,854
+somebody orders a birthday cake that says:
+
+54
+00:03:03,964 --> 00:03:05,914
+"Die, X.com, die."
+
+55
+00:03:06,064 --> 00:03:07,294
+A few months later…
+
+56
+00:03:07,674 --> 00:03:09,464
+they merge. Fifty-fifty.
+
+57
+00:03:09,814 --> 00:03:11,374
+Musk becomes CEO.
+
+58
+00:03:11,804 --> 00:03:13,544
+Then he flies off on his honeymoon —
+
+59
+00:03:13,584 --> 00:03:16,394
+and while he's still in the air,
+the board replaces him.
+
+60
+00:03:16,624 --> 00:03:17,774
+Chicken or fish?
+
+61
+00:03:18,024 --> 00:03:19,954
+I'm the CEO of—
+
+62
+00:03:20,524 --> 00:03:21,424
+...Chicken.
+
+63
+00:03:21,824 --> 00:03:23,014
+And then there's Igor.
+
+64
+00:03:23,504 --> 00:03:25,344
+A fraudster who emails the founders
+
+65
+00:03:25,384 --> 00:03:28,694
+to brag about how many
+fake accounts he opened that day.
+
+66
+00:03:29,034 --> 00:03:33,064
+At one point, fraud is eating
+more than $10 million a month.
+
+67
+00:03:33,304 --> 00:03:36,254
+Jawed helps build
+the system that stops it.
+
+68
+00:03:36,474 --> 00:03:42,474
+And one day Igor sends his last email.
+Two words. The second one is "you."
+
+69
+00:03:43,104 --> 00:03:44,604
+Somewhere in that chaos,
+
+70
+00:03:44,734 --> 00:03:47,984
+a designer and two engineers
+start trading startup ideas.
+
+71
+00:03:48,393 --> 00:03:49,913
+What if we made something simple?
+
+72
+00:03:50,183 --> 00:03:51,643
+What if we made it fast?
+
+73
+00:03:52,023 --> 00:03:53,513
+What if it actually worked?
+
+74
+00:03:53,993 --> 00:03:54,893
+...Nah.
+
+75
+00:03:55,413 --> 00:04:00,643
+In 2002,
+eBay buys PayPal for $1.5 billion.
+
+76
+00:04:01,072 --> 00:04:03,072
+The three of them walk
+away with some money.
+
+77
+00:04:03,422 --> 00:04:07,152
+Not private-jet money.
+More like… nice-watch money.
+
+78
+00:04:07,542 --> 00:04:11,552
+But the new owner brings something
+worse than fraud. PowerPoint.
+
+79
+00:04:11,932 --> 00:04:14,852
+Meetings about meetings.
+The fun is over.
+
+80
+00:04:15,272 --> 00:04:18,612
+So what do you do —
+when the best job of your life just ended?
+
+81
+00:04:19,502 --> 00:04:21,472
+Here's where the story splits in two.
+
+82
+00:04:21,812 --> 00:04:26,222
+Version one — the official one.
+A dinner party at Steve's apartment.
+
+83
+00:04:26,512 --> 00:04:30,982
+They shoot some video,
+try to share it... can't. Lightbulb.
+
+84
+00:04:31,442 --> 00:04:35,512
+Version two — Jawed's.
+He says the dinner party never happened.
+
+85
+00:04:35,832 --> 00:04:39,462
+He says the idea came
+from two things nobody could find online:
+
+86
+00:04:39,502 --> 00:04:41,442
+a certain Super Bowl halftime show…
+
+87
+00:04:41,482 --> 00:04:44,912
+and the first disaster
+ever filmed on cell phones.
+
+88
+00:04:45,492 --> 00:04:49,322
+And Steve? Years later
+he admits the party story was —
+
+89
+00:04:49,392 --> 00:04:52,462
+his words —
+"very strengthened by marketing."
+
+90
+00:04:52,842 --> 00:04:54,352
+So which one is true?
+
+91
+00:04:54,752 --> 00:04:58,022
+Honestly? Probably a bit of both.
+And a bit of neither.
+
+92
+00:04:58,502 --> 00:05:03,222
+What we do know: on Valentine's Day, 2005,
+they register a domain.
+
+93
+00:05:03,603 --> 00:05:06,893
+Jawed's explanation:
+for a computer science major,
+
+94
+00:05:07,123 --> 00:05:09,033
+Valentine's Day is just another day.
+
+95
+00:05:09,453 --> 00:05:14,133
+But a domain is not a website.
+And their first idea… oh boy.
+
+96
+00:05:15,043 --> 00:05:18,123
+The first version of YouTube...
+is a dating site.
+
+97
+00:05:18,373 --> 00:05:20,523
+Slogan: "Tune in, hook up."
+
+98
+00:05:20,593 --> 00:05:24,203
+You upload a video of yourself,
+strangers fall in love. Simple.
+
+99
+00:05:24,563 --> 00:05:27,383
+Jawed, later:
+"Because let's face it —
+
+100
+00:05:27,423 --> 00:05:30,553
+the one thing the internet needs
+more of is another dating site."
+
+101
+00:05:30,843 --> 00:05:33,363
+They launch it. And nobody comes.
+
+102
+00:05:33,973 --> 00:05:35,553
+So they try something desperate.
+
+103
+00:05:35,593 --> 00:05:39,143
+They post ads on Craigslist
+in Los Angeles and Las Vegas:
+
+104
+00:05:39,433 --> 00:05:42,063
+upload a video of yourself —
+we'll pay you $20.
+
+105
+00:05:42,813 --> 00:05:45,533
+How many women take the free money? Hm?
+
+106
+00:05:45,963 --> 00:05:48,583
+Zero. Not a single reply.
+
+107
+00:05:48,963 --> 00:05:52,003
+"Three guys in a garage will
+pay you to send them a video."
+
+108
+00:05:53,083 --> 00:05:57,293
+The site still needs videos.
+So Jawed uploads the only thing he has:
+
+109
+00:05:57,343 --> 00:06:00,853
+clips of Boeing 747s
+taking off and landing.
+
+110
+00:06:01,223 --> 00:06:05,393
+That's the dating site now.
+Airplanes. And Steve's cat.
+
+111
+00:06:05,613 --> 00:06:08,003
+His line: "Who wants to date airplanes?"
+
+112
+00:06:09,353 --> 00:06:12,653
+But what if it had worked?
+What if people showed up?
+
+113
+00:06:13,013 --> 00:06:15,543
+Today you'd open YouTube
+to find a soulmate.
+
+114
+00:06:15,583 --> 00:06:17,253
+Your grandma would have a profile.
+
+115
+00:06:17,643 --> 00:06:20,623
+MrBeast would be giving away… husbands.
+
+116
+00:06:21,223 --> 00:06:22,493
+That's not what happened.
+
+117
+00:06:23,293 --> 00:06:24,740
+What happened is this.
+
+118
+00:06:25,670 --> 00:06:28,623
+Jawed sits and stares at the server log.
+
+119
+00:06:29,531 --> 00:06:32,300
+And some days,
+there isn't one visit.
+
+120
+00:06:32,767 --> 00:06:34,515
+Not even from the three of them.
+
+121
+00:06:35,446 --> 00:06:39,334
+Steve says, on camera,
+that he's getting pretty depressed.
+
+122
+00:06:40,468 --> 00:06:44,721
+They have a site nobody wants...
+and savings that won't last.
+
+123
+00:06:45,982 --> 00:06:47,483
+So what's left to try?
+
+124
+00:06:48,413 --> 00:06:50,826
+April 23, 2005.
+
+125
+00:06:51,288 --> 00:06:54,888
+Jawed goes to the San Diego Zoo.
+A friend holds the camera.
+
+126
+00:06:55,385 --> 00:07:00,130
+He says his line about the trunks.
+19 seconds. He uploads it that evening.
+
+127
+00:07:00,860 --> 00:07:03,418
+And then they make
+the decision that changes everything.
+
+128
+00:07:03,631 --> 00:07:06,064
+They stop telling people
+what the site is for.
+
+129
+00:07:06,428 --> 00:07:07,382
+No more dating.
+
+130
+00:07:07,761 --> 00:07:11,361
+Upload anything. A cat.
+A wedding. A guy at the zoo.
+
+131
+00:07:12,147 --> 00:07:15,341
+But one of them won't be around
+to see what happens next.
+
+132
+00:07:15,939 --> 00:07:19,851
+Jawed had already decided
+to go back to school. Stanford.
+
+133
+00:07:20,461 --> 00:07:23,925
+He'll stay as an adviser —
+and take a much smaller share.
+
+134
+00:07:24,276 --> 00:07:25,856
+You're leaving? Now?
+
+135
+00:07:26,116 --> 00:07:28,256
+It's grad school.
+It's not the moon.
+
+136
+00:07:28,526 --> 00:07:30,356
+What if this thing gets huge?
+
+137
+00:07:30,796 --> 00:07:32,476
+Then you'll know where to find me.
+
+138
+00:07:33,436 --> 00:07:34,676
+Pause for a second.
+
+139
+00:07:35,536 --> 00:07:38,386
+Think of the first video
+you ever watched on YouTube.
+
+140
+00:07:39,416 --> 00:07:42,306
+Not the best one. The first one.
+
+141
+00:07:43,166 --> 00:07:46,876
+You probably can't.
+It was just… there.
+
+142
+00:07:47,616 --> 00:07:49,196
+Like it had always been there.
+
+143
+00:07:49,996 --> 00:07:50,986
+It hadn't.
+
+144
+00:07:51,492 --> 00:07:57,202
+In the summer of 2005 it was two guys,
+a rented server at $100 a month...
+
+145
+00:07:57,312 --> 00:07:59,162
+and a counter that barely moved.
+
+146
+00:07:59,982 --> 00:08:02,382
+Then somebody copied
+a little piece of code.
+
+147
+00:08:03,282 --> 00:08:04,192
+Here's the trick.
+
+148
+00:08:04,262 --> 00:08:07,392
+They let you take a YouTube video
+and stick it on any other page.
+
+149
+00:08:07,582 --> 00:08:09,512
+Your blog. Your MySpace.
+
+150
+00:08:09,912 --> 00:08:13,102
+So every teenager decorating
+a profile becomes a free salesman.
+
+151
+00:08:13,392 --> 00:08:15,062
+Marketing budget: $0.
+
+152
+00:08:15,682 --> 00:08:19,162
+They also give away an iPod.
+Every. Single. Day.
+
+153
+00:08:19,492 --> 00:08:23,412
+Then a video of a Brazilian footballer
+hitting the crossbar again and again
+
+154
+00:08:23,452 --> 00:08:27,522
+becomes — reportedly —
+the first one to pass a million views.
+
+155
+00:08:28,192 --> 00:08:30,222
+Investors had called the site "cute."
+
+156
+00:08:30,632 --> 00:08:33,682
+Then one firm, Sequoia,
+noticed something.
+
+157
+00:08:33,902 --> 00:08:37,632
+Their whole office had signed up.
+Even the secretaries were watching.
+
+158
+00:08:38,062 --> 00:08:40,072
+$3.5 million.
+
+159
+00:08:40,572 --> 00:08:43,652
+And who signs off on it?
+A guy they knew from PayPal.
+
+160
+00:08:44,332 --> 00:08:47,432
+They move into a real office.
+Above a pizzeria.
+
+161
+00:08:47,522 --> 00:08:49,432
+By one account... with rats.
+
+162
+00:08:49,812 --> 00:08:51,942
+When the company's first lawyer arrives,
+
+163
+00:08:51,982 --> 00:08:55,112
+her desk is waiting —
+in a sealed box from Ikea.
+
+164
+00:08:55,302 --> 00:08:56,332
+Where do I sit?
+
+165
+00:08:56,442 --> 00:08:57,512
+Wherever you build.
+
+166
+00:08:58,292 --> 00:08:59,292
+Is he an employee?
+
+167
+00:08:59,652 --> 00:09:00,882
+He's senior to you.
+
+168
+00:09:01,372 --> 00:09:06,392
+December 2005. A comedy sketch from TV
+lands on the site — and explodes.
+
+169
+00:09:06,842 --> 00:09:10,472
+Millions of views in days.
+Traffic jumps 83%.
+
+170
+00:09:10,932 --> 00:09:14,362
+It's working.
+It's finally, really working.
+
+171
+00:09:14,752 --> 00:09:16,842
+And that is exactly the problem.
+
+172
+00:09:17,832 --> 00:09:23,318
+Summer 2006.
+100 million views. Every day.
+
+173
+00:09:23,716 --> 00:09:26,972
+65,000 new videos, every day.
+
+174
+00:09:27,370 --> 00:09:32,293
+A company of fewer than 70 people is now
+one of the busiest places on the internet.
+
+175
+00:09:33,044 --> 00:09:34,602
+Now look at the other number.
+
+176
+00:09:35,189 --> 00:09:37,997
+Every one of those views
+has to travel down a wire.
+
+177
+00:09:38,147 --> 00:09:40,081
+And somebody pays for the wire.
+
+178
+00:09:40,546 --> 00:09:44,469
+By one estimate, the bill
+is approaching $1 million a month.
+
+179
+00:09:44,769 --> 00:09:47,514
+Their income? A few banner ads.
+
+180
+00:09:48,275 --> 00:09:51,719
+Imagine opening a lemonade stand
+where the lemonade is free,
+
+181
+00:09:51,786 --> 00:09:56,209
+a million people show up,
+and you pay for every cup. That's YouTube.
+
+182
+00:09:56,831 --> 00:09:59,535
+Steve is paying bills
+with his own credit card.
+
+183
+00:09:59,747 --> 00:10:02,353
+He learns that if you pay it
+off several times a month,
+
+184
+00:10:02,393 --> 00:10:04,535
+you can run it to three times the limit.
+
+185
+00:10:05,059 --> 00:10:08,263
+The more people love them...
+the faster they go broke.
+
+186
+00:10:09,207 --> 00:10:11,046
+Four mozzarella sticks left.
+
+187
+00:10:11,938 --> 00:10:13,667
+And now the lawyers show up.
+
+188
+00:10:13,917 --> 00:10:18,569
+That TV sketch? The network wants it gone.
+Along with hundreds of other clips.
+
+189
+00:10:19,090 --> 00:10:23,951
+A music label sits them down, and —
+as one person in the room tells it —
+
+190
+00:10:24,017 --> 00:10:27,623
+an executive shouts that YouTube
+was built on the backs of his artists,
+
+191
+00:10:27,663 --> 00:10:30,472
+and owes them hundreds
+of millions of dollars.
+
+192
+00:10:31,096 --> 00:10:35,383
+Their investor calls it the single
+worst business meeting of his life.
+
+193
+00:10:36,062 --> 00:10:39,501
+The founders knew this was coming.
+A year earlier Chad had ended
+
+194
+00:10:39,541 --> 00:10:44,787
+an email with: "save your meal money
+for some lawsuits." Winky face.
+
+195
+00:10:46,848 --> 00:10:48,010
+And then there's Ohio.
+
+196
+00:10:48,482 --> 00:10:51,478
+There's a company there
+that sells machines for making pipes.
+
+197
+00:10:51,712 --> 00:10:54,041
+Its website, since 1996:
+
+198
+00:10:54,399 --> 00:10:56,874
+utube.com. The letter U.
+
+199
+00:10:57,219 --> 00:10:58,537
+You can guess what happens.
+
+200
+00:10:58,917 --> 00:11:03,121
+Millions of people type the wrong address.
+The pipe company's site crashes.
+
+201
+00:11:03,638 --> 00:11:06,178
+No, sir, we don't have the cat video.
+
+202
+00:11:06,438 --> 00:11:08,648
+No, ma'am, I can't play it again.
+
+203
+00:11:09,058 --> 00:11:09,988
+...Which cat?
+
+204
+00:11:10,458 --> 00:11:13,433
+Eventually they sue, too. Get in line.
+
+205
+00:11:15,148 --> 00:11:19,394
+Back in January, Steve had typed
+a little dream into a chat window.
+
+206
+00:11:19,852 --> 00:11:22,244
+Maybe, if everything goes right,
+
+207
+00:11:22,352 --> 00:11:28,019
+they could sell this thing
+for $250 to $500 million.
+
+208
+00:11:28,569 --> 00:11:30,711
+And what if someone had said yes that day?
+
+209
+00:11:31,152 --> 00:11:33,711
+Steve takes the money.
+Buys his mom a house.
+
+210
+00:11:34,225 --> 00:11:37,106
+The fortune teller is wrong,
+everybody's happy…
+
+211
+00:11:37,686 --> 00:11:39,479
+…and he spends the rest
+of his life knowing
+
+212
+00:11:39,519 --> 00:11:41,661
+he sold it for a fifth of the price.
+
+213
+00:11:42,532 --> 00:11:45,111
+Nobody said yes. Not then.
+
+214
+00:11:46,145 --> 00:11:49,441
+So here's where they are,
+in the fall of 2006.
+
+215
+00:11:50,769 --> 00:11:54,442
+A bill that grows every
+time someone presses play.
+
+216
+00:11:55,478 --> 00:11:57,162
+Lawyers from television.
+
+217
+00:11:57,887 --> 00:11:59,183
+Lawyers from music.
+
+218
+00:11:59,693 --> 00:12:01,463
+Lawyers from the pipe industry.
+
+219
+00:12:02,443 --> 00:12:03,890
+Almost no income.
+
+220
+00:12:04,960 --> 00:12:08,439
+And a site so big that,
+by Steve's own account,
+
+221
+00:12:08,626 --> 00:12:12,353
+it's eating a serious chunk
+of the entire internet's bandwidth.
+
+222
+00:12:13,512 --> 00:12:18,625
+They built the most popular thing
+in the world. And it's going to kill them.
+
+223
+00:12:23,399 --> 00:12:25,632
+There are buyers. Big ones.
+
+224
+00:12:26,439 --> 00:12:30,001
+But the moment anyone sees those
+buyers walking into the office,
+
+225
+00:12:30,162 --> 00:12:31,533
+the news is everywhere.
+
+226
+00:12:32,431 --> 00:12:36,664
+So Steve picks a place for the meetings.
+His logic — and I love this:
+
+227
+00:12:37,303 --> 00:12:41,983
+"If there is a restaurant we won't find
+any investors in... it will be Denny's."
+
+228
+00:12:42,807 --> 00:12:44,907
+One day, they sit down with Yahoo.
+
+229
+00:12:45,347 --> 00:12:48,797
+Another day, same restaurant —
+the two men who run Google.
+
+230
+00:12:49,237 --> 00:12:52,177
+Picture it. Some of the most
+powerful people in technology,
+
+231
+00:12:52,217 --> 00:12:55,627
+under a laminated menu...
+with a picture of pancakes.
+
+232
+00:12:56,177 --> 00:12:57,567
+You boys celebrating something?
+
+233
+00:12:57,837 --> 00:12:58,817
+We don't know yet.
+
+234
+00:12:58,957 --> 00:12:59,857
+More sticks?
+
+235
+00:13:00,167 --> 00:13:01,337
+How many do you have?
+
+236
+00:13:01,577 --> 00:13:02,477
+...All of them?
+
+237
+00:13:02,527 --> 00:13:03,677
+We'll take all of them.
+
+238
+00:13:04,367 --> 00:13:07,057
+Google's offer comes down to one sentence.
+
+239
+00:13:07,547 --> 00:13:09,417
+You'll have unlimited resources.
+
+240
+00:13:09,607 --> 00:13:11,917
+Just bring us an endless
+number of happy users.
+
+241
+00:13:12,507 --> 00:13:14,597
+The wire. The bills.
+
+242
+00:13:15,067 --> 00:13:15,967
+The lawyers.
+
+243
+00:13:16,457 --> 00:13:18,747
+All of it becomes somebody else's problem.
+
+244
+00:13:19,277 --> 00:13:22,547
+And Google moves fast.
+The whole thing takes about a week.
+
+245
+00:13:23,187 --> 00:13:27,067
+As the story goes, the papers get
+signed out in the parking lot.
+
+246
+00:13:27,197 --> 00:13:28,587
+Around three in the morning.
+
+247
+00:13:29,710 --> 00:13:33,910
+$1.65 billion. In Google stock.
+
+248
+00:13:34,690 --> 00:13:36,760
+October 9, 2006.
+
+249
+00:13:37,210 --> 00:13:39,330
+They almost forget
+to tell their own users.
+
+250
+00:13:39,370 --> 00:13:43,920
+So they run outside and film a message —
+in front of a TGI Friday's.
+
+251
+00:13:44,070 --> 00:13:46,840
+Chad makes a joke
+about two kings getting together.
+
+252
+00:13:47,170 --> 00:13:50,840
+Steve, by his own account,
+is half-drunk and half-tired.
+
+253
+00:13:51,070 --> 00:13:52,480
+They can't stop laughing.
+
+254
+00:13:52,870 --> 00:13:56,100
+It becomes the most popular
+video Steve ever uploaded.
+
+255
+00:13:56,889 --> 00:14:01,469
+20 months. From a domain name...
+to that parking lot.
+
+256
+00:14:02,319 --> 00:14:04,086
+So — who got what?
+
+257
+00:14:04,477 --> 00:14:09,322
+A few months later, Chad's shares
+are worth about $345 million.
+
+258
+00:14:09,362 --> 00:14:12,233
+Steve's, about $326 million.
+
+259
+00:14:12,653 --> 00:14:15,409
+And the guy at the zoo?
+About $64 million.
+
+260
+00:14:16,245 --> 00:14:18,694
+A reporter finds Jawed
+in a small dorm room
+
+261
+00:14:18,734 --> 00:14:21,376
+at Stanford and asks what
+he thought of the price.
+
+262
+00:14:21,969 --> 00:14:23,423
+"It sounded good to me."
+
+263
+00:14:24,128 --> 00:14:28,484
+The fortune teller, by the way,
+was wrong. Although Steve said afterwards
+
+264
+00:14:28,524 --> 00:14:31,894
+he kept waiting for some legal
+complication to take it all away.
+
+265
+00:14:32,378 --> 00:14:37,786
+And it nearly came. A year later,
+a media giant sues for $1 billion.
+
+266
+00:14:37,826 --> 00:14:39,967
+The fight lasts seven years.
+
+267
+00:14:40,422 --> 00:14:44,522
+It ends in a settlement — reportedly,
+with no money changing hands.
+
+268
+00:14:45,503 --> 00:14:49,208
+And what if they'd said no?
+Kept it. Stayed independent.
+
+269
+00:14:49,736 --> 00:14:53,961
+Maybe they'd own something analysts now
+value at around half a trillion dollars.
+
+270
+00:14:54,530 --> 00:14:57,188
+Or maybe that wire bill
+arrives one more time…
+
+271
+00:14:57,228 --> 00:15:01,067
+and today you're watching this
+on something called Google Video.
+
+272
+00:15:01,945 --> 00:15:03,909
+What we know is what they sold.
+
+273
+00:15:04,101 --> 00:15:07,576
+Today YouTube makes more
+than $11 billion from ads.
+
+274
+00:15:08,038 --> 00:15:09,159
+Every three months.
+
+275
+00:15:09,748 --> 00:15:13,014
+That's the whole purchase price…
+about every two weeks.
+
+276
+00:15:14,203 --> 00:15:16,043
+And the elephants are still there.
+
+277
+00:15:16,740 --> 00:15:21,015
+19 seconds.
+Hundreds of millions of views.
+
+278
+00:15:21,805 --> 00:15:25,910
+The most-liked comment
+in YouTube's history sits right under it.
+
+279
+00:15:26,050 --> 00:15:27,166
+It's from the zoo.
+
+280
+00:15:27,920 --> 00:15:31,387
+And every few years,
+when YouTube does something he hates,
+
+281
+00:15:31,760 --> 00:15:34,004
+Jawed edits the description to say so.
+
+282
+00:15:34,558 --> 00:15:37,642
+It's the one corner
+of the site that's still his.
+
+283
+00:15:38,684 --> 00:15:42,491
+Three guys didn't set out to change
+how the world watches things.
+
+284
+00:15:42,631 --> 00:15:44,739
+They built a dating site nobody wanted,
+
+285
+00:15:44,779 --> 00:15:48,151
+ran out of money twice,
+and kept going one more week.
+
+286
+00:15:48,567 --> 00:15:49,467
+Then one more.
+
+287
+00:15:50,074 --> 00:15:51,850
+None of them knew what they were making.
+
+288
+00:15:52,372 --> 00:15:53,829
+Maybe nobody ever does.
+
+289
+00:15:54,802 --> 00:15:59,219
+So tell me.
+If someone slid $1.65 billion across
+
+290
+00:15:59,259 --> 00:16:02,907
+a sticky table at three in the morning —
+would you sign?

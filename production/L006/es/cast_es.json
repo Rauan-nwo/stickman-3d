@@ -1,0 +1,77 @@
+{
+ "NARRATOR": {
+  "voice": "Manuel",
+  "id": "948196a7-fe02-417b-9b6d-c45ee0803565",
+  "speed": 108
+ },
+ "INTERVIEWER": {
+  "voice": "Carmen",
+  "id": "727f663b-0e90-4031-90f2-558b7334425b",
+  "speed": 100
+ },
+ "NEW HIRE": {
+  "voice": "Santiago",
+  "id": "bef24f4f-adc9-4cef-acbf-cc1ceb98224b",
+  "speed": 100
+ },
+ "ENGINEER": {
+  "voice": "Eduardo",
+  "id": "3efb11f3-4c0e-43c2-bad5-85ab99e993e2",
+  "speed": 100
+ },
+ "FLIGHT ATTENDANT": {
+  "voice": "Guadalupe",
+  "id": "dbaa1a0d-e004-442d-866f-5431b18d8d54",
+  "speed": 100
+ },
+ "MUSK": {
+  "voice": "Alejandro",
+  "id": "3a35daa1-ba81-451c-9b21-59332e9db2f3",
+  "speed": 100
+ },
+ "CHAD": {
+  "voice": "Octavio",
+  "id": "9aea78cb-ba89-4a82-aa15-31b55a89b75d",
+  "speed": 100
+ },
+ "STEVE": {
+  "voice": "Alonso",
+  "id": "4853bafa-52cc-48c8-86a1-1edf8c76e429",
+  "speed": 100
+ },
+ "JAWED": {
+  "voice": "Rodrigo",
+  "id": "079e3a17-5545-4bc5-93e3-e11df6fe37b8",
+  "speed": 100
+ },
+ "ALL THREE": {
+  "voice": "Javier",
+  "id": "e9f0368b-3662-4a01-b037-e13ca5203c74",
+  "speed": 100
+ },
+ "WOMAN": {
+  "voice": "Rosa",
+  "id": "fb936dd1-66ea-43a0-86bd-18a6203dcda2",
+  "speed": 100
+ },
+ "LAWYER": {
+  "voice": "Fernanda",
+  "id": "b4b8e2af-6139-466e-a93a-30c20d2e1fc5",
+  "speed": 100
+ },
+ "PIPE GUY": {
+  "voice": "Sebastian",
+  "id": "c767755c-d992-4357-8c11-bb1c0ef20c2d",
+  "speed": 100
+ },
+ "WAITRESS": {
+  "voice": "Veronica",
+  "id": "a0149de0-42cd-45b6-be89-5fb7baf6c6e7",
+  "speed": 100
+ },
+ "GOOGLE": {
+  "voice": "Miguel",
+  "id": "d813d699-27f0-4231-83b4-6bd1bce106ba",
+  "speed": 100
+ }
+}

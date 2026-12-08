@@ -1,0 +1,19 @@
+[
+ {
+  "out": "raw/dennys_booth_rev.png",
+  "promptFile": "prompts/dennys_booth_rev.txt",
+  "refs": [
+   "refs/l6_garage.png",
+   "raw/dennys_booth.png"
+  ],
+  "refMode": "material"
+ },
+ {
+  "out": "raw/pizza_office_web.png",
+  "promptFile": "prompts/pizza_office_web.txt",
+  "refs": [
+   "raw/pizza_office.png"
+  ],
+  "refMode": "match"
+ }
+]

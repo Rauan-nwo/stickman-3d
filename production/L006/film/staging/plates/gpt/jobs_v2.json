@@ -1,0 +1,10 @@
+[
+ {
+  "out": "raw/paypal_office_clean.png",
+  "promptFile": "prompts/paypal_office_clean.txt",
+  "refs": [
+   "raw/paypal_office.png"
+  ],
+  "refMode": "match"
+ }
+]

@@ -1,0 +1,204 @@
+{
+ "kyle": {
+  "id": "c961b81c-a935-4c17-bfb3-ba2239de8c2f",
+  "source": "cartesia",
+  "cases": {
+   "base": {},
+   "base_take2": {
+    "take": "r1"
+   },
+   "speed80": {
+    "speed": 80
+   },
+   "preset_expressive": {
+    "preset": "expressive"
+   },
+   "preset_stable": {
+    "preset": "stable"
+   },
+   "set_emotion_excited": {
+    "extra": {
+     "emotion": "excited"
+    }
+   },
+   "set_emotion_sad": {
+    "extra": {
+     "emotion": "sad"
+    }
+   },
+   "tag_emotion_excited": {
+    "text": "<emotion value=\"excited\" /> So what do you think happens to a kid like that? Hm? Well. Not what you'd expect."
+   },
+   "tag_emotion_sad": {
+    "text": "<emotion value=\"sad\" /> So what do you think happens to a kid like that? Hm? Well. Not what you'd expect."
+   },
+   "tag_break": {
+    "text": "So what do you think happens to a kid like that? Hm? <break time=\"1.5s\" /> Well. Not what you'd expect."
+   },
+   "tag_laughter": {
+    "text": "So what do you think happens to a kid like that? Hm? [laughter] Well. Not what you'd expect."
+   },
+   "tag_speed": {
+    "text": "<speed ratio=\"0.7\" /> So what do you think happens to a kid like that? Hm? Well. Not what you'd expect."
+   },
+   "punct": {
+    "text": "So... what do you think happens — to a kid like that? Hm?.. Well. Not what you'd expect."
+   },
+   "model_preview": {
+    "model": "sonic-preview"
+   },
+   "model_3": {
+    "model": "sonic-3"
+   }
+  }
+ },
+ "kyle_long": {
+  "id": "c961b81c-a935-4c17-bfb3-ba2239de8c2f",
+  "source": "cartesia",
+  "text": "Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+  "cases": {
+   "base_a": {},
+   "base_b": {
+    "take": "r1"
+   },
+   "base_c": {
+    "take": "r2"
+   },
+   "set_excited_a": {
+    "extra": {
+     "emotion": "excited"
+    }
+   },
+   "set_excited_b": {
+    "extra": {
+     "emotion": "excited"
+    },
+    "take": "r1"
+   },
+   "tag_excited_a": {
+    "text": "<emotion value=\"excited\" /> Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza."
+   },
+   "tag_excited_b": {
+    "text": "<emotion value=\"excited\" /> Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+    "take": "r1"
+   },
+   "tag_angry_a": {
+    "text": "<emotion value=\"angry\" /> Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza."
+   },
+   "tag_angry_b": {
+    "text": "<emotion value=\"angry\" /> Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+    "take": "r1"
+   },
+   "tag_sad_a": {
+    "text": "<emotion value=\"sad\" /> Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza."
+   },
+   "tag_sad_b": {
+    "text": "<emotion value=\"sad\" /> Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+    "take": "r1"
+   },
+   "preview_a": {
+    "model": "sonic-preview"
+   },
+   "preview_b": {
+    "model": "sonic-preview",
+    "take": "r1"
+   },
+   "preview_tag_excited": {
+    "model": "sonic-preview",
+    "text": "<emotion value=\"excited\" /> Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza."
+   },
+   "preview_tag_sad": {
+    "model": "sonic-preview",
+    "text": "<emotion value=\"sad\" /> Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza."
+   }
+  }
+ },
+ "screen_wade2": {
+  "id": "fbf7d2ec-ebea-49f2-8889-a482b9b0a7ed",
+  "source": "cartesia",
+  "text": "Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+  "cases": {
+   "base": {}
+  }
+ },
+ "screen_adrian": {
+  "id": "e2d48e7b-cd73-4c4c-bc1e-f232580e8709",
+  "source": "cartesia",
+  "text": "Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+  "cases": {
+   "base": {}
+  }
+ },
+ "screen_preston": {
+  "id": "cd6256ef-2b2a-41f6-a8d8-c1307af5061f",
+  "source": "cartesia",
+  "text": "Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+  "cases": {
+   "base": {}
+  }
+ },
+ "screen_jace": {
+  "id": "6776173b-fd72-460d-89b3-d85812ee518d",
+  "source": "cartesia",
+  "text": "Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+  "cases": {
+   "base": {}
+  }
+ },
+ "screen_chandler": {
+  "id": "356f4a89-d056-4e2e-8c73-865fa4d3af0a",
+  "source": "cartesia",
+  "text": "Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+  "cases": {
+   "base": {}
+  }
+ },
+ "screen_el_jon": {
+  "id": "MFZUKuGQUsGJPQjTS4wC",
+  "source": "elevenlabs",
+  "text": "Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+  "cases": {
+   "base": {}
+  }
+ },
+ "screen_el_mark": {
+  "id": "1SM7GgM6IMuvQlz2BwM3",
+  "source": "elevenlabs",
+  "text": "Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+  "cases": {
+   "base": {}
+  }
+ },
+ "screen_el_nate": {
+  "id": "Ifu36BnEjjIY932etsqk",
+  "source": "elevenlabs",
+  "text": "Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+  "cases": {
+   "base": {}
+  }
+ },
+ "screen_el_mike": {
+  "id": "vDchjyOZZytffNeZXfZK",
+  "source": "elevenlabs",
+  "text": "Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+  "cases": {
+   "base": {}
+  }
+ },
+ "screen_el_drew": {
+  "id": "q0IMILNRPxOgtBTS4taI",
+  "source": "elevenlabs",
+  "text": "Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+  "cases": {
+   "base": {}
+  }
+ },
+ "screen_el_davis": {
+  "id": "Z2fsAwk7IblvPhYzfslC",
+  "source": "elevenlabs",
+  "text": "Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+  "cases": {
+   "base": {}
+  }
+ }
+}

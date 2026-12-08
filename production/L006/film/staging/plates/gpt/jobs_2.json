@@ -1,0 +1,42 @@
+[
+ {
+  "out": "raw/pizza_office.png",
+  "promptFile": "prompts/pizza_office.txt",
+  "refs": [
+   "refs/l6_garage.png"
+  ],
+  "refMode": "material"
+ },
+ {
+  "out": "raw/illinois.png",
+  "promptFile": "prompts/illinois.txt",
+  "refs": [
+   "refs/l6_garage.png"
+  ],
+  "refMode": "material"
+ },
+ {
+  "out": "raw/pizza_stairs.png",
+  "promptFile": "prompts/pizza_stairs.txt",
+  "refs": [
+   "refs/l6_garage.png"
+  ],
+  "refMode": "material"
+ },
+ {
+  "out": "raw/label.png",
+  "promptFile": "prompts/label.txt",
+  "refs": [
+   "refs/l6_garage.png"
+  ],
+  "refMode": "material"
+ },
+ {
+  "out": "raw/stanford_dorm.png",
+  "promptFile": "prompts/stanford_dorm.txt",
+  "refs": [
+   "refs/l6_garage.png"
+  ],
+  "refMode": "material"
+ }
+]

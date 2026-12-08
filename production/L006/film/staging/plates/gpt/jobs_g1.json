@@ -1,0 +1,11 @@
+[
+ {
+  "out": "raw/dennys_table_cu.png",
+  "promptFile": "prompts/dennys_table_cu.txt",
+  "refs": [
+   "refs/l6_garage.png",
+   "raw/dennys_booth.png"
+  ],
+  "refMode": "material"
+ }
+]

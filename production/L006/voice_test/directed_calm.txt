@@ -1,0 +1,10 @@
+{tempo=1.0 gap=0} [calm] In nineteen ninety-nine, a design student in Pennsylvania reads about a tiny startup [break] that beams money between Palm Pilots.
+{tempo=1.0 gap=0.5} [calm] He sends a résumé.
+{tempo=1.0 gap=0.45} [amused] They fly him out, sit him down, and say: [break] okay — draw us a logo.
+{tempo=0.96 gap=0.5} [calm] He draws it.
+{tempo=1.0 gap=0.55} [confident] Two days later, Chad Hurley is the [emphasis] first designer at PayPal.
+{tempo=1.0 gap=0.45} [amused] He's also sleeping on a friend's floor [break] and borrowing money for pizza.
+{tempo=1.0 gap=0.6} [curious] So what do you think happens to a kid like that when the company sells for [emphasis] one and a half billion dollars?
+{tempo=1.0 gap=0.6} [curious] Hm?
+{tempo=0.96 gap=0.5} [calm] Well.
+{tempo=0.96 gap=0.45} [mysterious] Not what you'd expect.

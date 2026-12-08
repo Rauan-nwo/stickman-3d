@@ -1,0 +1,412 @@
+{
+ "V1": {
+  "file": "V1_wade.mp3",
+  "voice": "Wade 2.0 (Cartesia)",
+  "id": "fbf7d2ec-ebea-49f2-8889-a482b9b0a7ed",
+  "source": "cartesia",
+  "model": "sonic-3.6",
+  "speed": 70,
+  "chars": 573,
+  "words": 91,
+  "file_dur": 36.42,
+  "dur": 35.97,
+  "wpm": 152,
+  "wpm_speech_only": 193,
+  "pauses_ge_0.25": [
+   [
+    7.55,
+    0.73
+   ],
+   [
+    9.33,
+    0.39
+   ],
+   [
+    10.88,
+    0.26
+   ],
+   [
+    13.26,
+    0.26
+   ],
+   [
+    14.37,
+    0.83
+   ],
+   [
+    15.78,
+    0.8
+   ],
+   [
+    20.48,
+    0.74
+   ],
+   [
+    25.16,
+    0.83
+   ],
+   [
+    28.09,
+    0.27
+   ],
+   [
+    32.21,
+    0.8
+   ],
+   [
+    33.31,
+    0.54
+   ],
+   [
+    34.32,
+    0.61
+   ]
+  ],
+  "pause_total": 7.06,
+  "pause_before_well": 0.54,
+  "f0_median_hz": 110.0,
+  "f0_sd_st": 6.23,
+  "f0_range_st": 19.4,
+  "voiced_s": 20.71,
+  "lufs": -16.8,
+  "peak_dbfs": -1.7,
+  "asr": "In 1999, a design student in Pennsylvania reads about a tiny startup that beams money between palm pilots. He sends a resume. They fly him out, sit him down, and say, okay, draw us a logo. He draws it. Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza. So, what do you think happens to a kid like that when the company sells for one and a half billion dollars? Hmm? Well, not what you'd expect.",
+  "diff": []
+ },
+ "V2": {
+  "file": "V2_kyle.mp3",
+  "voice": "Kyle (Cartesia)",
+  "id": "c961b81c-a935-4c17-bfb3-ba2239de8c2f",
+  "source": "cartesia",
+  "model": "sonic-3.6",
+  "speed": 70,
+  "chars": 573,
+  "words": 91,
+  "file_dur": 35.63,
+  "dur": 35.18,
+  "wpm": 155,
+  "wpm_speech_only": 192,
+  "pauses_ge_0.25": [
+   [
+    7.73,
+    0.73
+   ],
+   [
+    9.53,
+    0.39
+   ],
+   [
+    10.01,
+    0.28
+   ],
+   [
+    14.51,
+    0.82
+   ],
+   [
+    15.86,
+    0.8
+   ],
+   [
+    20.41,
+    0.69
+   ],
+   [
+    24.87,
+    0.84
+   ],
+   [
+    31.47,
+    0.75
+   ],
+   [
+    32.53,
+    0.54
+   ]
+  ],
+  "pause_total": 5.84,
+  "pause_before_well": 0.54,
+  "f0_median_hz": 98.0,
+  "f0_sd_st": 5.98,
+  "f0_range_st": 18.2,
+  "voiced_s": 20.32,
+  "lufs": -16.8,
+  "peak_dbfs": -1.7,
+  "asr": "In 1999, a design student in Pennsylvania reads about a tiny startup that beams money between palm pilots. He sends a resume. They fly him out, sit him down, and say, okay, draw us a logo. He draws it. Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza. So what do you think happens to a kid like that, when the company sells for one and a half billion dollars? Hmm? Well, not what you'd expect.",
+  "diff": []
+ },
+ "V3": {
+  "file": "V3_jon.mp3",
+  "voice": "Jon — Warm & Grounded Storyteller (каталог ElevenLabs)",
+  "id": "MFZUKuGQUsGJPQjTS4wC",
+  "source": "elevenlabs",
+  "model": "sonic-3.6",
+  "speed": 80,
+  "chars": 573,
+  "words": 91,
+  "file_dur": 37.36,
+  "dur": 36.91,
+  "wpm": 148,
+  "wpm_speech_only": 180,
+  "pauses_ge_0.25": [
+   [
+    8.44,
+    0.39
+   ],
+   [
+    9.96,
+    0.39
+   ],
+   [
+    11.51,
+    0.26
+   ],
+   [
+    15.03,
+    1.0
+   ],
+   [
+    16.69,
+    0.46
+   ],
+   [
+    21.35,
+    0.87
+   ],
+   [
+    26.57,
+    0.47
+   ],
+   [
+    33.23,
+    0.79
+   ],
+   [
+    34.29,
+    0.56
+   ],
+   [
+    35.32,
+    0.55
+   ]
+  ],
+  "pause_total": 5.74,
+  "pause_before_well": 0.56,
+  "f0_median_hz": 88.8,
+  "f0_sd_st": 5.19,
+  "f0_range_st": 16.7,
+  "voiced_s": 23.42,
+  "lufs": -16.4,
+  "peak_dbfs": -1.7,
+  "asr": "In 1999, a design student in Pennsylvania reads about a tiny startup that beams money between palm pilots. He sends a resume. They fly him out, sit him down, and say, okay, draw us a logo. He draws it. Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza. So what do you think happens to a kid like that when the company sells for one and a half billion dollars? Hmm? Well, not what you'd expect.",
+  "diff": []
+ },
+ "V4": {
+  "file": "V4_davis.mp3",
+  "voice": "Davis — Casual Deeper American Male (каталог ElevenLabs)",
+  "id": "Z2fsAwk7IblvPhYzfslC",
+  "source": "elevenlabs",
+  "model": "sonic-3.6",
+  "speed": 78,
+  "chars": 573,
+  "words": 91,
+  "file_dur": 36.42,
+  "dur": 35.97,
+  "wpm": 152,
+  "wpm_speech_only": 188,
+  "pauses_ge_0.25": [
+   [
+    8.0,
+    0.71
+   ],
+   [
+    9.7,
+    0.62
+   ],
+   [
+    13.35,
+    0.27
+   ],
+   [
+    14.63,
+    0.75
+   ],
+   [
+    15.96,
+    0.79
+   ],
+   [
+    20.9,
+    0.68
+   ],
+   [
+    25.73,
+    0.83
+   ],
+   [
+    32.39,
+    0.8
+   ],
+   [
+    33.47,
+    0.54
+   ]
+  ],
+  "pause_total": 5.99,
+  "pause_before_well": 0.54,
+  "f0_median_hz": 86.3,
+  "f0_sd_st": 4.86,
+  "f0_range_st": 15.5,
+  "voiced_s": 21.38,
+  "lufs": -16.4,
+  "peak_dbfs": -1.8,
+  "asr": "In 1999, a design student in Pennsylvania reads about a tiny startup that beams money between palm pilots. He sends a resume. They fly him out, sit him down, and say, okay, draw us a logo. He draws it. Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza. So, what do you think happens to a kid like that when the company sells for one and a half billion dollars? Hmm? Well, not what you'd expect.",
+  "diff": []
+ },
+ "V5": {
+  "file": "V5_drew.mp3",
+  "voice": "Drew — Casual, Curious & Fun (каталог ElevenLabs)",
+  "id": "q0IMILNRPxOgtBTS4taI",
+  "source": "elevenlabs",
+  "model": "sonic-3.6",
+  "speed": 84,
+  "chars": 573,
+  "words": 91,
+  "file_dur": 37.62,
+  "dur": 37.17,
+  "wpm": 147,
+  "wpm_speech_only": 177,
+  "pauses_ge_0.25": [
+   [
+    8.82,
+    0.39
+   ],
+   [
+    10.29,
+    0.6
+   ],
+   [
+    15.7,
+    0.79
+   ],
+   [
+    17.21,
+    0.44
+   ],
+   [
+    21.93,
+    0.73
+   ],
+   [
+    26.9,
+    0.48
+   ],
+   [
+    33.46,
+    0.8
+   ],
+   [
+    34.56,
+    0.53
+   ],
+   [
+    35.54,
+    0.47
+   ]
+  ],
+  "pause_total": 5.23,
+  "pause_before_well": 0.53,
+  "f0_median_hz": 129.3,
+  "f0_sd_st": 5.67,
+  "f0_range_st": 18.3,
+  "voiced_s": 21.9,
+  "lufs": -16.6,
+  "peak_dbfs": -1.7,
+  "asr": "In 1999, a design student in Pennsylvania reads about a tiny startup that beams money between Palm Pilots. He sends a resume. They fly him out, sit him down, and say, okay, draw us a logo. He draws it. Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza. So what do you think happens to a kid like that when the company sells for one and a half billion dollars? Hmm? Well, not what you'd expect.",
+  "diff": []
+ },
+ "V1b": {
+  "file": "V1b_wade_live.mp3",
+  "voice": "Wade 2.0 (Cartesia)",
+  "id": "fbf7d2ec-ebea-49f2-8889-a482b9b0a7ed",
+  "source": "cartesia",
+  "model": "sonic-3.6",
+  "speed": 92,
+  "chars": 659,
+  "words": 91,
+  "file_dur": 37.9,
+  "dur": 37.45,
+  "wpm": 146,
+  "wpm_speech_only": 187,
+  "pauses_ge_0.25": [
+   [
+    7.5,
+    0.48
+   ],
+   [
+    8.86,
+    0.49
+   ],
+   [
+    12.39,
+    0.49
+   ],
+   [
+    14.44,
+    0.95
+   ],
+   [
+    15.92,
+    0.56
+   ],
+   [
+    17.32,
+    0.28
+   ],
+   [
+    20.24,
+    0.71
+   ],
+   [
+    21.75,
+    0.27
+   ],
+   [
+    26.07,
+    0.5
+   ],
+   [
+    29.26,
+    0.26
+   ],
+   [
+    31.19,
+    0.27
+   ],
+   [
+    33.59,
+    0.87
+   ],
+   [
+    34.75,
+    0.55
+   ],
+   [
+    35.76,
+    0.71
+   ]
+  ],
+  "pause_total": 7.39,
+  "pause_before_well": 0.55,
+  "f0_median_hz": 104.4,
+  "f0_sd_st": 5.91,
+  "f0_range_st": 18.6,
+  "voiced_s": 20.31,
+  "lufs": -16.9,
+  "peak_dbfs": -1.7,
+  "asr": "In 1999, a design student in Pennsylvania reads about a tiny startup that beams money between palm pilots. He sends a resume. They fly him out, sit him down, and say, okay, draw us a logo. He draws it. Two days later, Chad Hurley is the first designer at Paypal. He's also sleeping on a friend's floor and borrowing money for pizza. So what do you think happens to a kid like that when the company sells for one and a half billion dollars? Well, not what you'd expect.",
+  "diff": [
+   "delete: 'hm' -> ''"
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+[
+ {
+  "out": "raw/courtroom.png",
+  "promptFile": "prompts/courtroom.txt",
+  "refs": [
+   "refs/l6_garage.png"
+  ],
+  "refMode": "material"
+ }
+]

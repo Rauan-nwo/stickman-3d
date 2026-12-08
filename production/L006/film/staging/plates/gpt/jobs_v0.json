@@ -1,0 +1,18 @@
+[
+ {
+  "out": "raw/dennys_booth_clean.png",
+  "promptFile": "prompts/dennys_booth_clean.txt",
+  "refs": [
+   "raw/dennys_booth.png"
+  ],
+  "refMode": "match"
+ },
+ {
+  "out": "raw/paypal_office_night.png",
+  "promptFile": "prompts/paypal_office_night.txt",
+  "refs": [
+   "raw/paypal_office.png"
+  ],
+  "refMode": "match"
+ }
+]

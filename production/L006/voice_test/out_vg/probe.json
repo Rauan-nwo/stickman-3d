@@ -1,0 +1,1074 @@
+{
+ "kyle": {
+  "base": {
+   "dur": 4.76,
+   "pauses": [
+    [
+     2.43,
+     0.46
+    ],
+    [
+     3.21,
+     0.57
+    ]
+   ],
+   "f0_median_hz": 97.9,
+   "f0_sd_st": 4.51,
+   "f0_range_st": 13.74,
+   "asr": "So what do you think happens to a kid like that, hmm? Well, not what you'd expect.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3.6",
+    "cartesia_merged_mp3_path": "r2://voicegen-results/results/2026/11/30/c6760658-cf91-4dbb-9c3b-d72792b9827a/6c485239-e87c-542a-b126-37147246062a/v.mp3"
+   },
+   "chars_sent": 81,
+   "billing": {
+    "result_chars_count": 81
+   }
+  },
+  "base_take2": {
+   "dur": 4.55,
+   "pauses": [
+    [
+     1.83,
+     0.24
+    ],
+    [
+     2.34,
+     0.34
+    ],
+    [
+     3.08,
+     0.4
+    ]
+   ],
+   "f0_median_hz": 95.2,
+   "f0_sd_st": 5.01,
+   "f0_range_st": 16.04,
+   "asr": "So what do you think happens to a kid like that, hmm? Well, not what you'd expect.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3.6",
+    "cartesia_merged_mp3_path": "r2://voicegen-results/results/2026/11/30/c6760658-cf91-4dbb-9c3b-d72792b9827a/89e19ccc-f772-5464-8e82-6daf28e1d59d/v.mp3"
+   },
+   "chars_sent": 81,
+   "billing": {
+    "result_chars_count": 81
+   }
+  },
+  "speed80": {
+   "dur": 5.45,
+   "pauses": [
+    [
+     2.25,
+     0.26
+    ],
+    [
+     2.78,
+     0.37
+    ],
+    [
+     3.54,
+     0.27
+    ],
+    [
+     4.12,
+     0.28
+    ]
+   ],
+   "f0_median_hz": 101.9,
+   "f0_sd_st": 5.47,
+   "f0_range_st": 16.06,
+   "asr": "So, what do you think happens to a kid like that, hmm? Well, not what you'd expect.",
+   "settings_back": {
+    "speed": 0.8,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3.6",
+    "cartesia_merged_mp3_path": "r2://voicegen-results/results/2026/11/30/c6760658-cf91-4dbb-9c3b-d72792b9827a/7b66b8ae-5a90-5ce8-b452-2fb7e8154208/v.mp3"
+   },
+   "chars_sent": 81,
+   "billing": {
+    "result_chars_count": 81
+   }
+  },
+  "preset_expressive": {
+   "dur": 5.07,
+   "pauses": [
+    [
+     2.14,
+     0.29
+    ],
+    [
+     2.68,
+     0.42
+    ],
+    [
+     3.5,
+     0.45
+    ]
+   ],
+   "f0_median_hz": 93.3,
+   "f0_sd_st": 5.94,
+   "f0_range_st": 16.78,
+   "asr": "So, what do you think happens to a kid like that, hmm? Well, not what you'd expect.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3.6",
+    "cartesia_merged_mp3_path": "r2://voicegen-results/results/2026/11/30/c6760658-cf91-4dbb-9c3b-d72792b9827a/4379a086-c7c0-5c1d-ad9e-15a58306e392/v.mp3"
+   },
+   "chars_sent": 81,
+   "billing": {
+    "result_chars_count": 81
+   }
+  },
+  "preset_stable": {
+   "dur": 5.15,
+   "pauses": [
+    [
+     2.11,
+     0.31
+    ],
+    [
+     2.68,
+     0.46
+    ],
+    [
+     3.62,
+     0.48
+    ]
+   ],
+   "f0_median_hz": 89.9,
+   "f0_sd_st": 4.28,
+   "f0_range_st": 13.79,
+   "asr": "So what do you think happens to a kid like that, hmm? Well, not what you'd expect.",
+   "settings_back": {
+    "speed": 0.95,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3.6",
+    "cartesia_merged_mp3_path": "r2://voicegen-results/results/2026/11/30/c6760658-cf91-4dbb-9c3b-d72792b9827a/c5b9256e-daea-5cc7-88c0-fb3121e966d4/v.mp3"
+   },
+   "chars_sent": 81,
+   "billing": {
+    "result_chars_count": 81
+   }
+  },
+  "set_emotion_excited": {
+   "dur": 4.51,
+   "pauses": [
+    [
+     2.36,
+     0.36
+    ],
+    [
+     3.09,
+     0.44
+    ]
+   ],
+   "f0_median_hz": 105.4,
+   "f0_sd_st": 6.48,
+   "f0_range_st": 18.28,
+   "asr": "So what do you think happens to a kid like that, hmm? Well, not what you'd expect.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3.6",
+    "cartesia_merged_mp3_path": "r2://voicegen-results/results/2026/11/30/c6760658-cf91-4dbb-9c3b-d72792b9827a/e6cbb05b-242a-5f94-a67d-a73d3780c919/v.mp3"
+   },
+   "chars_sent": 81,
+   "billing": {
+    "result_chars_count": 81
+   }
+  },
+  "set_emotion_sad": {
+   "dur": 4.49,
+   "pauses": [
+    [
+     1.82,
+     0.21
+    ],
+    [
+     2.29,
+     0.35
+    ],
+    [
+     3.08,
+     0.38
+    ]
+   ],
+   "f0_median_hz": 89.4,
+   "f0_sd_st": 4.47,
+   "f0_range_st": 13.36,
+   "asr": "So what do you think happens to a kid like that, hmm? Well, not what you'd expect.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3.6",
+    "cartesia_merged_mp3_path": "r2://voicegen-results/results/2026/11/30/c6760658-cf91-4dbb-9c3b-d72792b9827a/5bf3eaaa-b0ab-5a4b-a3a6-52fd2f583eaa/v.mp3"
+   },
+   "chars_sent": 81,
+   "billing": {
+    "result_chars_count": 81
+   }
+  },
+  "tag_emotion_excited": {
+   "dur": 4.7,
+   "pauses": [
+    [
+     2.49,
+     0.44
+    ],
+    [
+     3.26,
+     0.46
+    ]
+   ],
+   "f0_median_hz": 93.0,
+   "f0_sd_st": 4.95,
+   "f0_range_st": 15.72,
+   "asr": "So what do you think happens to a kid like that? Hmm? Well, not what you'd expect.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3.6",
+    "cartesia_merged_mp3_path": "r2://voicegen-results/results/2026/11/30/c6760658-cf91-4dbb-9c3b-d72792b9827a/4b053d06-e29b-5f90-bfd1-3ffdbcccdeeb/v.mp3"
+   },
+   "chars_sent": 109,
+   "billing": {
+    "result_chars_count": 109
+   }
+  },
+  "tag_emotion_sad": {
+   "dur": 4.82,
+   "pauses": [
+    [
+     2.09,
+     0.22
+    ],
+    [
+     2.53,
+     0.44
+    ],
+    [
+     3.32,
+     0.53
+    ]
+   ],
+   "f0_median_hz": 99.4,
+   "f0_sd_st": 5.76,
+   "f0_range_st": 15.77,
+   "asr": "So what do you think happens to a kid like that, hmm? Well, not what you'd expect.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3.6",
+    "cartesia_merged_mp3_path": "r2://voicegen-results/results/2026/11/30/c6760658-cf91-4dbb-9c3b-d72792b9827a/ff669fff-8366-5865-a504-b52a066d7005/v.mp3"
+   },
+   "chars_sent": 105,
+   "billing": {
+    "result_chars_count": 105
+   }
+  },
+  "tag_break": {
+   "dur": 6.18,
+   "pauses": [
+    [
+     2.11,
+     0.21
+    ],
+    [
+     2.64,
+     1.72
+    ],
+    [
+     4.76,
+     0.26
+    ]
+   ],
+   "f0_median_hz": 210.5,
+   "f0_sd_st": 6.22,
+   "f0_range_st": 19.36,
+   "asr": "So what do you think happens to a kid like that, hmm? Well, not what you'd expect.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3.6",
+    "cartesia_merged_mp3_path": "r2://voicegen-results/results/2026/11/30/c6760658-cf91-4dbb-9c3b-d72792b9827a/d3a9a7cc-242a-5bad-aec0-a4757e8f710c/v.mp3"
+   },
+   "chars_sent": 103,
+   "billing": {
+    "result_chars_count": 103
+   }
+  },
+  "tag_laughter": {
+   "dur": 5.18,
+   "pauses": [
+    [
+     1.84,
+     0.21
+    ]
+   ],
+   "f0_median_hz": 88.9,
+   "f0_sd_st": 4.99,
+   "f0_range_st": 14.9,
+   "asr": "So what do you think happens to a kid like that? Hmm? Well, not what you'd expect.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3.6",
+    "cartesia_merged_mp3_path": "r2://voicegen-results/results/2026/11/30/c6760658-cf91-4dbb-9c3b-d72792b9827a/69fa86b6-1aa3-5eca-9fca-8e67717060ef/v.mp3"
+   },
+   "chars_sent": 92,
+   "billing": {
+    "result_chars_count": 92
+   }
+  },
+  "tag_speed": {
+   "dur": 5.71,
+   "pauses": [
+    [
+     2.51,
+     0.26
+    ],
+    [
+     3.12,
+     0.47
+    ],
+    [
+     4.08,
+     0.54
+    ]
+   ],
+   "f0_median_hz": 110.0,
+   "f0_sd_st": 5.96,
+   "f0_range_st": 15.69,
+   "asr": "So what do you think happens to a kid like that? Hmm? Well, not what you'd expect.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3.6",
+    "cartesia_merged_mp3_path": "r2://voicegen-results/results/2026/11/30/c6760658-cf91-4dbb-9c3b-d72792b9827a/45503701-d3e7-59f6-8e8a-d34a2d3c756a/v.mp3"
+   },
+   "chars_sent": 103,
+   "billing": {
+    "result_chars_count": 103
+   }
+  },
+  "punct": {
+   "dur": 6.47,
+   "pauses": [
+    [
+     0.68,
+     0.3
+    ],
+    [
+     3.29,
+     0.24
+    ],
+    [
+     3.86,
+     0.65
+    ],
+    [
+     4.88,
+     0.59
+    ]
+   ],
+   "f0_median_hz": 87.2,
+   "f0_sd_st": 5.35,
+   "f0_range_st": 15.18,
+   "asr": "So what do you think happens to a kid like that? Hmm? Well, not what you'd expect.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3.6",
+    "cartesia_merged_mp3_path": "r2://voicegen-results/results/2026/11/30/c6760658-cf91-4dbb-9c3b-d72792b9827a/84a4a3ca-639b-54ee-8fe0-f24428c62041/v.mp3"
+   },
+   "chars_sent": 88,
+   "billing": {
+    "result_chars_count": 88
+   }
+  },
+  "model_preview": {
+   "dur": 5.08,
+   "pauses": [
+    [
+     2.61,
+     0.61
+    ],
+    [
+     3.53,
+     0.66
+    ]
+   ],
+   "f0_median_hz": 108.1,
+   "f0_sd_st": 5.2,
+   "f0_range_st": 15.89,
+   "asr": "So, what do you think happens to a kid like that, hmm? Well, not what you'd expect.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-preview",
+    "cartesia_merged_mp3_path": "r2://voicegen-results/results/2026/11/30/c6760658-cf91-4dbb-9c3b-d72792b9827a/564c5040-c924-5ba0-805e-cfb38fa3eae3/v.mp3"
+   },
+   "chars_sent": 81,
+   "billing": {
+    "result_chars_count": 81
+   }
+  },
+  "model_3": {
+   "dur": 6.68,
+   "pauses": [
+    [
+     2.48,
+     0.38
+    ],
+    [
+     3.13,
+     0.87
+    ],
+    [
+     4.33,
+     1.04
+    ]
+   ],
+   "f0_median_hz": 152.4,
+   "f0_sd_st": 5.5,
+   "f0_range_st": 18.49,
+   "asr": "So what do you think happens to a kid like that, hmm? Well, not what you'd expect.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3",
+    "cartesia_merged_mp3_path": "r2://voicegen-results/results/2026/11/30/c6760658-cf91-4dbb-9c3b-d72792b9827a/15bf8002-f18b-553f-9570-bf46e0906392/v.mp3"
+   },
+   "chars_sent": 81,
+   "billing": {
+    "result_chars_count": 81
+   }
+  }
+ },
+ "kyle_long": {
+  "base_a": {
+   "dur": 6.8,
+   "pauses": [
+    [
+     3.58,
+     0.22
+    ]
+   ],
+   "rms_db": -23.7,
+   "asr": "Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3.6"
+   },
+   "chars_sent": 130,
+   "chars_billed": 130,
+   "f0_median_hz": 101.5,
+   "f0_sd_st": 4.77,
+   "f0_range_st": 15.52,
+   "voiced_s": 4.36
+  },
+  "base_b": {
+   "dur": 7.13,
+   "pauses": [],
+   "rms_db": -23.4,
+   "asr": "Two days later, Chad Hurley is the first designer at Paypal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3.6"
+   },
+   "chars_sent": 130,
+   "chars_billed": 130,
+   "f0_median_hz": 95.8,
+   "f0_sd_st": 5.52,
+   "f0_range_st": 17.8,
+   "voiced_s": 4.41
+  },
+  "base_c": {
+   "dur": 7.04,
+   "pauses": [
+    [
+     3.88,
+     0.24
+    ]
+   ],
+   "rms_db": -23.4,
+   "asr": "Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3.6"
+   },
+   "chars_sent": 130,
+   "chars_billed": 130,
+   "f0_median_hz": 95.8,
+   "f0_sd_st": 5.1,
+   "f0_range_st": 16.67,
+   "voiced_s": 4.67
+  },
+  "set_excited_a": {
+   "dur": 6.73,
+   "pauses": [],
+   "rms_db": -22.6,
+   "asr": "Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3.6"
+   },
+   "chars_sent": 130,
+   "chars_billed": 130,
+   "f0_median_hz": 105.0,
+   "f0_sd_st": 5.49,
+   "f0_range_st": 16.8,
+   "voiced_s": 4.54
+  },
+  "set_excited_b": {
+   "dur": 7.36,
+   "pauses": [
+    [
+     3.86,
+     0.26
+    ]
+   ],
+   "rms_db": -23.5,
+   "asr": "Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3.6"
+   },
+   "chars_sent": 130,
+   "chars_billed": 130,
+   "f0_median_hz": 96.9,
+   "f0_sd_st": 4.86,
+   "f0_range_st": 16.32,
+   "voiced_s": 4.76
+  },
+  "tag_excited_a": {
+   "dur": 6.69,
+   "pauses": [],
+   "rms_db": -22.9,
+   "asr": "Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3.6"
+   },
+   "chars_sent": 158,
+   "chars_billed": 158,
+   "f0_median_hz": 110.3,
+   "f0_sd_st": 4.78,
+   "f0_range_st": 15.45,
+   "voiced_s": 4.56
+  },
+  "tag_excited_b": {
+   "dur": 7.08,
+   "pauses": [],
+   "rms_db": -24.2,
+   "asr": "Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3.6"
+   },
+   "chars_sent": 158,
+   "chars_billed": 158,
+   "f0_median_hz": 97.7,
+   "f0_sd_st": 5.51,
+   "f0_range_st": 16.92,
+   "voiced_s": 4.5
+  },
+  "tag_angry_a": {
+   "dur": 7.08,
+   "pauses": [
+    [
+     3.74,
+     0.26
+    ]
+   ],
+   "rms_db": -23.8,
+   "asr": "Two days later, Chad Hurley is the first designer at Paypal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3.6"
+   },
+   "chars_sent": 156,
+   "chars_billed": 156,
+   "f0_median_hz": 95.8,
+   "f0_sd_st": 4.81,
+   "f0_range_st": 15.82,
+   "voiced_s": 4.45
+  },
+  "tag_angry_b": {
+   "dur": 7.12,
+   "pauses": [
+    [
+     0.79,
+     0.26
+    ],
+    [
+     3.85,
+     0.21
+    ]
+   ],
+   "rms_db": -23.6,
+   "asr": "Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3.6"
+   },
+   "chars_sent": 156,
+   "chars_billed": 156,
+   "f0_median_hz": 94.7,
+   "f0_sd_st": 4.92,
+   "f0_range_st": 16.79,
+   "voiced_s": 4.22
+  },
+  "tag_sad_a": {
+   "dur": 7.03,
+   "pauses": [
+    [
+     3.7,
+     0.29
+    ]
+   ],
+   "rms_db": -24.3,
+   "asr": "Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3.6"
+   },
+   "chars_sent": 154,
+   "chars_billed": 154,
+   "f0_median_hz": 91.2,
+   "f0_sd_st": 4.99,
+   "f0_range_st": 16.33,
+   "voiced_s": 4.34
+  },
+  "tag_sad_b": {
+   "dur": 6.99,
+   "pauses": [
+    [
+     3.72,
+     0.22
+    ]
+   ],
+   "rms_db": -23.5,
+   "asr": "Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3.6"
+   },
+   "chars_sent": 154,
+   "chars_billed": 154,
+   "f0_median_hz": 107.5,
+   "f0_sd_st": 4.59,
+   "f0_range_st": 14.0,
+   "voiced_s": 4.71
+  },
+  "preview_a": {
+   "dur": 7.62,
+   "pauses": [
+    [
+     3.76,
+     0.28
+    ]
+   ],
+   "rms_db": -25.6,
+   "asr": "Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-preview"
+   },
+   "chars_sent": 130,
+   "chars_billed": 130,
+   "f0_median_hz": 98.0,
+   "f0_sd_st": 4.41,
+   "f0_range_st": 14.69,
+   "voiced_s": 5.42
+  },
+  "preview_b": {
+   "dur": 7.37,
+   "pauses": [],
+   "rms_db": -26.6,
+   "asr": "Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-preview"
+   },
+   "chars_sent": 130,
+   "chars_billed": 130,
+   "f0_median_hz": 88.3,
+   "f0_sd_st": 4.61,
+   "f0_range_st": 14.07,
+   "voiced_s": 4.84
+  },
+  "preview_tag_excited": {
+   "dur": 7.22,
+   "pauses": [
+    [
+     3.3,
+     0.23
+    ],
+    [
+     3.69,
+     0.24
+    ]
+   ],
+   "rms_db": -25.9,
+   "asr": "Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-preview"
+   },
+   "chars_sent": 158,
+   "chars_billed": 158,
+   "f0_median_hz": 91.4,
+   "f0_sd_st": 4.78,
+   "f0_range_st": 14.8,
+   "voiced_s": 4.79
+  },
+  "preview_tag_sad": {
+   "dur": 7.29,
+   "pauses": [
+    [
+     0.84,
+     0.2
+    ],
+    [
+     3.37,
+     0.47
+    ]
+   ],
+   "rms_db": -26.5,
+   "asr": "Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-preview"
+   },
+   "chars_sent": 154,
+   "chars_billed": 154,
+   "f0_median_hz": 85.3,
+   "f0_sd_st": 5.0,
+   "f0_range_st": 15.4,
+   "voiced_s": 4.41
+  }
+ },
+ "screen_wade2": {
+  "base": {
+   "dur": 6.97,
+   "pauses": [
+    [
+     0.83,
+     0.22
+    ],
+    [
+     3.41,
+     0.5
+    ]
+   ],
+   "rms_db": -21.7,
+   "asr": "Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3.6"
+   },
+   "chars_sent": 130,
+   "chars_billed": 130,
+   "f0_median_hz": 102.0,
+   "f0_sd_st": 4.86,
+   "f0_range_st": 15.75,
+   "voiced_s": 4.19
+  }
+ },
+ "screen_adrian": {
+  "base": {
+   "dur": 7.73,
+   "pauses": [
+    [
+     0.91,
+     0.31
+    ],
+    [
+     3.93,
+     0.44
+    ]
+   ],
+   "rms_db": -19.7,
+   "asr": "Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3.6"
+   },
+   "chars_sent": 130,
+   "chars_billed": 130,
+   "f0_median_hz": 131.6,
+   "f0_sd_st": 4.7,
+   "f0_range_st": 14.46,
+   "voiced_s": 5.55
+  }
+ },
+ "screen_preston": {
+  "base": {
+   "dur": 7.76,
+   "pauses": [],
+   "rms_db": -22.6,
+   "asr": "Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3.6"
+   },
+   "chars_sent": 130,
+   "chars_billed": 130,
+   "f0_median_hz": 147.7,
+   "f0_sd_st": 4.5,
+   "f0_range_st": 13.9,
+   "voiced_s": 4.81
+  }
+ },
+ "screen_jace": {
+  "base": {
+   "dur": 6.97,
+   "pauses": [
+    [
+     3.38,
+     0.3
+    ]
+   ],
+   "rms_db": -23.7,
+   "asr": "Two days later, Chad Hurley is the first designer at Paypal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3.6"
+   },
+   "chars_sent": 130,
+   "chars_billed": 130,
+   "f0_median_hz": 108.1,
+   "f0_sd_st": 4.54,
+   "f0_range_st": 14.35,
+   "voiced_s": 4.16
+  }
+ },
+ "screen_chandler": {
+  "base": {
+   "dur": 6.82,
+   "pauses": [
+    [
+     0.75,
+     0.27
+    ]
+   ],
+   "rms_db": -21.7,
+   "asr": "Two days later, Chad Hurley is the first designer at Paypal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3.6"
+   },
+   "chars_sent": 130,
+   "chars_billed": 130,
+   "f0_median_hz": 111.9,
+   "f0_sd_st": 4.29,
+   "f0_range_st": 16.37,
+   "voiced_s": 3.84
+  }
+ },
+ "screen_el_jon": {
+  "base": {
+   "dur": 7.22,
+   "pauses": [
+    [
+     3.55,
+     0.51
+    ]
+   ],
+   "rms_db": -21.1,
+   "asr": "Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3.6"
+   },
+   "chars_sent": 130,
+   "chars_billed": 130,
+   "f0_median_hz": 88.3,
+   "f0_sd_st": 4.97,
+   "f0_range_st": 18.58,
+   "voiced_s": 5.05
+  }
+ },
+ "screen_el_mark": {
+  "base": {
+   "dur": 6.92,
+   "pauses": [],
+   "rms_db": -25.4,
+   "asr": "Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3.6"
+   },
+   "chars_sent": 130,
+   "chars_billed": 130,
+   "f0_median_hz": 99.4,
+   "f0_sd_st": 4.42,
+   "f0_range_st": 14.44,
+   "voiced_s": 4.58
+  }
+ },
+ "screen_el_nate": {
+  "base": {
+   "dur": 7.22,
+   "pauses": [
+    [
+     3.55,
+     0.47
+    ]
+   ],
+   "rms_db": -18.2,
+   "asr": "Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3.6"
+   },
+   "chars_sent": 130,
+   "chars_billed": 130,
+   "f0_median_hz": 115.9,
+   "f0_sd_st": 3.71,
+   "f0_range_st": 13.2,
+   "voiced_s": 4.95
+  }
+ },
+ "screen_el_mike": {
+  "base": {
+   "dur": 7.37,
+   "pauses": [
+    [
+     3.58,
+     0.65
+    ]
+   ],
+   "rms_db": -17.0,
+   "asr": "Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3.6"
+   },
+   "chars_sent": 130,
+   "chars_billed": 130,
+   "f0_median_hz": 103.8,
+   "f0_sd_st": 3.1,
+   "f0_range_st": 11.64,
+   "voiced_s": 4.33
+  }
+ },
+ "screen_el_drew": {
+  "base": {
+   "dur": 7.48,
+   "pauses": [
+    [
+     0.81,
+     0.2
+    ],
+    [
+     3.83,
+     0.26
+    ]
+   ],
+   "rms_db": -21.9,
+   "asr": "Two days later, Chad Hurley is the first designer at PayPal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3.6"
+   },
+   "chars_sent": 130,
+   "chars_billed": 130,
+   "f0_median_hz": 124.2,
+   "f0_sd_st": 4.45,
+   "f0_range_st": 15.31,
+   "voiced_s": 5.3
+  }
+ },
+ "screen_el_davis": {
+  "base": {
+   "dur": 7.22,
+   "pauses": [],
+   "rms_db": -27.2,
+   "asr": "Two days later, Chad Hurley is the first designer at Paypal. He's also sleeping on a friend's floor and borrowing money for pizza.",
+   "settings_back": {
+    "speed": 1.0,
+    "engine": "cartesia",
+    "volume": 1.0,
+    "model_id": "sonic-3.6"
+   },
+   "chars_sent": 130,
+   "chars_billed": 130,
+   "f0_median_hz": 84.8,
+   "f0_sd_st": 4.45,
+   "f0_range_st": 18.13,
+   "voiced_s": 4.48
+  }
+ }
+}

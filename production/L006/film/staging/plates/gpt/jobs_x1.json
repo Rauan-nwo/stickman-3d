@@ -1,0 +1,10 @@
+[
+ {
+  "out": "raw/steve_apt.png",
+  "promptFile": "prompts/steve_apt.txt",
+  "refs": [
+   "refs/l6_garage.png"
+  ],
+  "refMode": "material"
+ }
+]

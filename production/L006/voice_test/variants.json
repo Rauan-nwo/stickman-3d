@@ -1,0 +1,6 @@
+{
+ "A": {"file": "A_storyteller_150.mp3", "voice": "Engaging Storyteller", "id": "cae6bd9461f74fdb8aa965ad74faa391", "speed": 0.85, "target_wpm": 150, "text": "directed_calm.txt"},
+ "B": {"file": "B_storyteller_140.mp3", "voice": "Engaging Storyteller", "id": "cae6bd9461f74fdb8aa965ad74faa391", "speed": 0.82, "target_wpm": 140, "text": "directed_warm.txt"},
+ "C": {"file": "C_warm_storyteller.mp3", "voice": "Warm Storyteller", "id": "5c8dc6a69c0b4edfb32634db6384bf34", "speed": 0.84, "target_wpm": 150, "text": "directed_calm.txt", "take": {"8": "r1"}},
+ "D": {"file": "D_ethan.mp3", "voice": "Ethan", "id": "536d3a5e000945adb7038665781a4aca", "speed": 0.86, "target_wpm": 150, "text": "directed_calm.txt"}
+}

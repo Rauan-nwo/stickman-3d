@@ -1,0 +1,18 @@
+[
+ {
+  "out": "raw/woman_apt.png",
+  "promptFile": "prompts/woman_apt.txt",
+  "refs": [
+   "refs/l6_garage.png"
+  ],
+  "refMode": "material"
+ },
+ {
+  "out": "raw/garage_night.png",
+  "promptFile": "prompts/garage_night.txt",
+  "refs": [
+   "refs/l6_garage.png"
+  ],
+  "refMode": "match"
+ }
+]

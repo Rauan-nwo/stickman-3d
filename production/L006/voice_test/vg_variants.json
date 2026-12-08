@@ -1,0 +1,176 @@
+{
+ "V1": {
+  "file": "V1_wade.mp3",
+  "voice": "Wade 2.0 (Cartesia)",
+  "id": "fbf7d2ec-ebea-49f2-8889-a482b9b0a7ed",
+  "source": "cartesia",
+  "speed": 70,
+  "segs": [
+   {
+    "text": "In nineteen ninety-nine, a design student in Pennsylvania reads about a tiny startup that beams money between Palm Pilots.",
+    "gap": 0
+   },
+   {
+    "text": "He sends a résumé. <break time=\"0.4s\"/> They fly him out, sit him down, and say: okay — draw us a logo. <break time=\"0.5s\"/> He draws it.",
+    "gap": 0.7
+   },
+   {
+    "text": "Two days later, Chad Hurley is the first designer at PayPal. <break time=\"0.4s\"/> He's also sleeping on a friend's floor... and borrowing money for pizza.",
+    "gap": 0.75
+   },
+   {
+    "text": "So what do you think happens to a kid like that, when the company sells for one and a half billion dollars? <break time=\"0.5s\"/> Hm?",
+    "gap": 0.8
+   },
+   {
+    "text": "Well. Not what you'd expect.",
+    "gap": 0.5
+   }
+  ]
+ },
+ "V2": {
+  "file": "V2_kyle.mp3",
+  "voice": "Kyle (Cartesia)",
+  "id": "c961b81c-a935-4c17-bfb3-ba2239de8c2f",
+  "source": "cartesia",
+  "speed": 70,
+  "segs": [
+   {
+    "text": "In nineteen ninety-nine, a design student in Pennsylvania reads about a tiny startup that beams money between Palm Pilots.",
+    "gap": 0
+   },
+   {
+    "text": "He sends a résumé. <break time=\"0.4s\"/> They fly him out, sit him down, and say: okay — draw us a logo. <break time=\"0.5s\"/> He draws it.",
+    "gap": 0.7
+   },
+   {
+    "text": "Two days later, Chad Hurley is the first designer at PayPal. <break time=\"0.4s\"/> He's also sleeping on a friend's floor... and borrowing money for pizza.",
+    "gap": 0.75
+   },
+   {
+    "text": "So what do you think happens to a kid like that, when the company sells for one and a half billion dollars? <break time=\"0.5s\"/> Hm?",
+    "gap": 0.8
+   },
+   {
+    "text": "Well. Not what you'd expect.",
+    "gap": 0.5
+   }
+  ]
+ },
+ "V3": {
+  "file": "V3_jon.mp3",
+  "voice": "Jon — Warm & Grounded Storyteller (каталог ElevenLabs)",
+  "id": "MFZUKuGQUsGJPQjTS4wC",
+  "source": "elevenlabs",
+  "speed": 80,
+  "segs": [
+   {
+    "text": "In nineteen ninety-nine, a design student in Pennsylvania reads about a tiny startup that beams money between Palm Pilots.",
+    "gap": 0
+   },
+   {
+    "text": "He sends a résumé. <break time=\"0.4s\"/> They fly him out, sit him down, and say: okay — draw us a logo. <break time=\"0.5s\"/> He draws it.",
+    "gap": 0.35
+   },
+   {
+    "text": "Two days later, Chad Hurley is the first designer at PayPal. <break time=\"0.4s\"/> He's also sleeping on a friend's floor... and borrowing money for pizza.",
+    "gap": 0.4
+   },
+   {
+    "text": "So what do you think happens to a kid like that, when the company sells for one and a half billion dollars? <break time=\"0.5s\"/> Hm?",
+    "gap": 0.45
+   },
+   {
+    "text": "Well. Not what you'd expect.",
+    "gap": 0.5
+   }
+  ]
+ },
+ "V4": {
+  "file": "V4_davis.mp3",
+  "voice": "Davis — Casual Deeper American Male (каталог ElevenLabs)",
+  "id": "Z2fsAwk7IblvPhYzfslC",
+  "source": "elevenlabs",
+  "speed": 78,
+  "segs": [
+   {
+    "text": "In nineteen ninety-nine, a design student in Pennsylvania reads about a tiny startup that beams money between Palm Pilots.",
+    "gap": 0
+   },
+   {
+    "text": "He sends a résumé. <break time=\"0.4s\"/> They fly him out, sit him down, and say: okay — draw us a logo. <break time=\"0.5s\"/> He draws it.",
+    "gap": 0.7
+   },
+   {
+    "text": "Two days later, Chad Hurley is the first designer at PayPal. <break time=\"0.4s\"/> He's also sleeping on a friend's floor... and borrowing money for pizza.",
+    "gap": 0.75
+   },
+   {
+    "text": "So what do you think happens to a kid like that, when the company sells for one and a half billion dollars? <break time=\"0.5s\"/> Hm?",
+    "gap": 0.8
+   },
+   {
+    "text": "Well. Not what you'd expect.",
+    "gap": 0.5
+   }
+  ]
+ },
+ "V5": {
+  "file": "V5_drew.mp3",
+  "voice": "Drew — Casual, Curious & Fun (каталог ElevenLabs)",
+  "id": "q0IMILNRPxOgtBTS4taI",
+  "source": "elevenlabs",
+  "speed": 84,
+  "segs": [
+   {
+    "text": "In nineteen ninety-nine, a design student in Pennsylvania reads about a tiny startup that beams money between Palm Pilots.",
+    "gap": 0
+   },
+   {
+    "text": "He sends a résumé. <break time=\"0.4s\"/> They fly him out, sit him down, and say: okay — draw us a logo. <break time=\"0.5s\"/> He draws it.",
+    "gap": 0.35
+   },
+   {
+    "text": "Two days later, Chad Hurley is the first designer at PayPal. <break time=\"0.4s\"/> He's also sleeping on a friend's floor... and borrowing money for pizza.",
+    "gap": 0.4
+   },
+   {
+    "text": "So what do you think happens to a kid like that, when the company sells for one and a half billion dollars? <break time=\"0.5s\"/> Hm?",
+    "gap": 0.45
+   },
+   {
+    "text": "Well. Not what you'd expect.",
+    "gap": 0.5
+   }
+  ]
+ },
+ "V1b": {
+  "file": "V1b_wade_live.mp3",
+  "voice": "Wade 2.0 (Cartesia)",
+  "id": "fbf7d2ec-ebea-49f2-8889-a482b9b0a7ed",
+  "source": "cartesia",
+  "speed": 92,
+  "segs": [
+   {
+    "text": "In nineteen ninety-nine... a design student in Pennsylvania reads about a tiny startup — that beams money between Palm Pilots.",
+    "gap": 0
+   },
+   {
+    "text": "He sends a résumé. <break time=\"0.5s\"/> They fly him out, sit him down, and say: <break time=\"0.3s\"/> okay... draw us a logo. <break time=\"0.6s\"/> He draws it.",
+    "gap": 0.45
+   },
+   {
+    "text": "Two days later — Chad Hurley is the first designer at PayPal! <break time=\"0.5s\"/> He's also... sleeping on a friend's floor, and borrowing money for pizza. [laughter]",
+    "gap": 0.5
+   },
+   {
+    "text": "So — what do you think happens to a kid like that... when the company sells for <speed ratio=\"0.85\"/> one and a half billion dollars? <break time=\"0.6s\"/> Hm?",
+    "gap": 0.45
+   },
+   {
+    "text": "Well. <break time=\"0.4s\"/> Not what you'd expect.",
+    "gap": 0.5
+   }
+  ]
+ }
+}

@@ -1,0 +1,50 @@
+[
+ {
+  "out": "raw/dennys_booth.png",
+  "promptFile": "prompts/dennys_booth.txt",
+  "refs": [
+   "refs/l6_garage.png"
+  ],
+  "refMode": "material"
+ },
+ {
+  "out": "raw/dennys_parking.png",
+  "promptFile": "prompts/dennys_parking.txt",
+  "refs": [
+   "refs/l6_garage.png"
+  ],
+  "refMode": "material"
+ },
+ {
+  "out": "raw/paypal_kitchen.png",
+  "promptFile": "prompts/paypal_kitchen.txt",
+  "refs": [
+   "refs/l6_garage.png"
+  ],
+  "refMode": "material"
+ },
+ {
+  "out": "raw/sequoia.png",
+  "promptFile": "prompts/sequoia.txt",
+  "refs": [
+   "refs/l6_garage.png"
+  ],
+  "refMode": "material"
+ },
+ {
+  "out": "raw/ohio.png",
+  "promptFile": "prompts/ohio.txt",
+  "refs": [
+   "refs/l6_garage.png"
+  ],
+  "refMode": "material"
+ },
+ {
+  "out": "raw/garage_clean.png",
+  "promptFile": "prompts/garage_clean.txt",
+  "refs": [
+   "refs/l6_garage.png"
+  ],
+  "refMode": "match"
+ }
+]

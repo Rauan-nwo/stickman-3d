@@ -1,0 +1,724 @@
+1
+00:00:00,940 --> 00:00:07,300
+Estos tres tipos crearon YouTube. Veinte meses después, casi en bancarrota, estaban por venderlo en
+
+2
+00:00:08,840 --> 00:00:13,200
+mil seiscientos cincuenta millones de dólares. Así empezó todo.
+
+3
+00:00:13,440 --> 00:00:22,250
+Este es un video de un tipo parado frente a unos elefantes. Dura diecinueve segundos. Dice que los elefantes tienen trompas muy, muy largas.
+
+4
+00:00:23,640 --> 00:00:30,330
+Y eso es todo. Ese es el video entero. ¿Cuánto creen que vale? ¿Veinte dólares, un like y un comentario por lástima?
+
+5
+00:00:33,700 --> 00:00:36,390
+Prueben con mil seiscientos cincuenta millones.
+
+6
+00:00:38,320 --> 00:00:44,940
+Bueno, no el video en sí, sino el sitio. Se subió a un sitio web que veinte meses después estaba por morir.
+
+7
+00:00:47,840 --> 00:00:48,780
+Tres de la mañana.
+
+8
+00:00:49,540 --> 00:00:57,450
+Un Denny's junto a una carretera de California. Dos tipos en un gabinete, un plato de palitos de mozzarella. En unos minutos van a volverse
+
+9
+00:00:57,900 --> 00:01:00,920
+muy, muy ricos. Y se ven aterrados.
+
+10
+00:01:02,160 --> 00:01:02,740
+Además,
+
+11
+00:01:03,060 --> 00:01:10,280
+se suponía que eran tres. En los próximos quince minutos sabrán por qué un pastel de cumpleaños le deseó la muerte a una empresa,
+
+12
+00:01:11,380 --> 00:01:16,910
+cómo un sitio de citas terminó lleno de aviones, por qué nadie quería veinte dólares gratis,
+
+13
+00:01:18,240 --> 00:01:24,590
+cómo una tarjeta de crédito llegó al triple de su límite, qué tiene que ver una fábrica de tubos en Ohio con todo esto
+
+14
+00:01:25,780 --> 00:01:32,940
+y por qué un trato de mil millones se firmó en un estacionamiento. Pero primero volvamos a la oficina más rara de Silicon Valley.
+
+15
+00:01:35,740 --> 00:01:45,509
+Mil novecientos noventa y nueve. Un estudiante de diseño en Pensilvania, Chad Hurley, lee sobre una startup que manda dinero entre Palm Pilots. Envía su currículum,
+
+16
+00:01:45,560 --> 00:01:48,159
+lo traen en avión, lo sientan y le dicen:
+
+17
+00:01:48,200 --> 00:01:48,710
+Bien,
+
+18
+00:01:49,400 --> 00:01:49,960
+Haz un logo
+
+19
+00:01:50,200 --> 00:01:54,760
+Lo dibuja para el domingo. Es el primer diseñador de una empresa llamada PayPal.
+
+20
+00:01:56,280 --> 00:01:59,990
+También duerme en el piso de un amigo y junta monedas para la pizza.
+
+21
+00:02:02,240 --> 00:02:12,390
+Mientras tanto, en Illinois, un chico llamado Jawed Karim pide estudiar computación. La universidad lo acepta en ingeniería cerámica. Sus palabras: no digo que
+
+22
+00:02:14,100 --> 00:02:21,135
+la alfarería no tenga futuro, pero no es a lo que me inscribí. Escribe una carta, lo corrigen. Dos años después
+
+23
+00:02:21,180 --> 00:02:29,710
+abandona igual, a mitad de semestre, para unirse a PayPal. Y a unos escritorios, Steve Chen, que dejó la universidad semestre y medio antes por
+
+24
+00:02:29,820 --> 00:02:38,520
+la misma empresa. A los seis años, una adivina le dijo a Steve que nunca sería rico. Recuérdenlo. ¿Y cómo era PayPal? Imaginen
+
+25
+00:02:39,260 --> 00:02:48,265
+un dormitorio universitario que maneja dinero ajeno. Comían chatarra todo el día y dormían bajo el escritorio. Las peleas a veces acababan en lucha libre.
+
+26
+00:02:48,300 --> 00:02:49,160
+¿Y mi escritorio?
+
+27
+00:02:49,520 --> 00:02:50,280
+Es mi cuarto.
+
+28
+00:02:50,600 --> 00:02:57,380
+Calle abajo hay un rival dirigido por un joven llamado Elon Musk. Las dos empresas se odian tanto que, según
+
+29
+00:02:58,440 --> 00:03:04,300
+cuentan, alguien encarga un pastel que dice: «Muere, X.com, muere». Unos
+
+30
+00:03:06,200 --> 00:03:15,062
+meses después se fusionan, mitad y mitad. Musk queda como director. Luego se va de luna de miel y, mientras sigue en el aire, la
+
+31
+00:03:15,100 --> 00:03:16,418
+junta lo destituye
+
+32
+00:03:16,260 --> 00:03:17,380
+¿Pollo o pescado?
+
+33
+00:03:17,560 --> 00:03:18,750
+Soy el CEO de
+
+34
+00:03:20,420 --> 00:03:20,730
+Pollo.
+
+35
+00:03:20,840 --> 00:03:22,760
+Y luego está Igor, un
+
+36
+00:03:23,620 --> 00:03:31,649
+estafador que les escribe a los fundadores para presumir cuántas cuentas falsas abrió ese día. En un momento el fraude se come más de diez
+
+37
+00:03:31,680 --> 00:03:40,740
+millones de dólares al mes. Jawed ayuda a crear el sistema que lo frena, y un día Igor manda su último correo. Dos palabras, la segunda
+
+38
+00:03:41,620 --> 00:03:47,725
+es «ustedes». En medio del caos, un diseñador y dos ingenieros intercambian ideas de startups.
+
+39
+00:03:47,780 --> 00:03:49,110
+¿Y si hacemos algo simple?
+
+40
+00:03:50,360 --> 00:03:51,650
+¿Y si lo hacemos rápido?
+
+41
+00:03:52,140 --> 00:03:53,530
+¿Y si de verdad funciona?
+
+42
+00:03:54,240 --> 00:03:54,650
+Bah.
+
+43
+00:03:54,820 --> 00:04:02,460
+En dos mil dos, eBay compra PayPal por mil quinientos millones de dólares. Los tres se van con algo de dinero, no de jet privado,
+
+44
+00:04:04,640 --> 00:04:09,360
+más bien de reloj bonito. Pero el nuevo dueño trae algo peor que el fraude:
+
+45
+00:04:10,860 --> 00:04:11,650
+PowerPoint.
+
+46
+00:04:11,860 --> 00:04:15,130
+Reuniones sobre reuniones. Fin de la fiesta.
+
+47
+00:04:15,420 --> 00:04:18,900
+¿Y qué haces cuando el mejor trabajo de tu vida acaba de terminar?
+
+48
+00:04:19,600 --> 00:04:27,880
+Aquí la historia se parte en dos. Versión uno, la oficial: una cena en el departamento de Steve. Graban un video, intentan compartirlo
+
+49
+00:04:28,440 --> 00:04:28,800
+y
+
+50
+00:04:29,300 --> 00:04:39,111
+no pueden. ¡Idea! Versión dos, la de Jawed: dice que esa cena nunca existió. Que la idea salió de dos cosas que nadie encontraba en internet:
+
+51
+00:04:39,160 --> 00:04:44,650
+cierto show de medio tiempo del Super Bowl y el primer desastre filmado con celulares, y
+
+52
+00:04:45,660 --> 00:04:53,020
+Steve, años después, admite que lo de la cena fue, en sus palabras, muy reforzado por el marketing. ¿Cuál es la verdad?
+
+53
+00:04:54,840 --> 00:05:03,930
+Sinceramente, un poco de ambas y un poco de ninguna. Lo que sí sabemos: el Día de San Valentín de dos mil cinco registran un dominio. Jawed lo explica:
+
+54
+00:05:04,780 --> 00:05:12,320
+para un estudiante de informática, San Valentín es un día más. Pero un dominio no es un sitio web, y su primera idea...
+
+55
+00:05:13,160 --> 00:05:14,150
+Ay, no.
+
+56
+00:05:14,560 --> 00:05:22,620
+La primera versión de YouTube es un sitio de citas. Lema: sintoniza y ligas. Subes un video tuyo, unos extraños se enamoran. Fácil.
+
+57
+00:05:24,060 --> 00:05:32,390
+Jawed después: porque, seamos sinceros, lo que más le falta a internet es otro sitio de citas. Lo lanzan y no llega nadie. Así que
+
+58
+00:05:34,100 --> 00:05:35,589
+prueban algo desesperado
+
+59
+00:05:35,640 --> 00:05:39,930
+Ponen anuncios en Craigslist en Los Ángeles y Las Vegas: Sube un video tuyo.
+
+60
+00:05:41,000 --> 00:05:42,460
+Te pagamos veinte dólares.
+
+61
+00:05:42,760 --> 00:05:44,850
+¿Cuántas mujeres toman el dinero gratis?
+
+62
+00:05:45,280 --> 00:05:46,912
+Mmm... cero.
+
+63
+00:05:46,960 --> 00:05:48,160
+Ni una respuesta.
+
+64
+00:05:48,360 --> 00:05:51,990
+Tres tipos en un garaje te pagan por mandarles un video.
+
+65
+00:05:52,620 --> 00:05:54,200
+El sitio sigue sin videos.
+
+66
+00:05:54,840 --> 00:05:58,210
+Así que Jawed sube lo único que tiene: clips de Boeing
+
+67
+00:05:58,600 --> 00:06:07,230
+setecientos cuarenta y siete despegando y aterrizando. El sitio de citas ahora: aviones y el gato de Steve. ¿Quién quiere salir con aviones?
+
+68
+00:06:08,880 --> 00:06:10,370
+¿Y si hubiera funcionado?
+
+69
+00:06:11,320 --> 00:06:12,590
+¿Y si la gente llegaba?
+
+70
+00:06:13,180 --> 00:06:17,220
+Hoy abrirías YouTube para buscar pareja, y tu abuela tendría perfil.
+
+71
+00:06:17,360 --> 00:06:19,170
+MrBeast estaría regalando
+
+72
+00:06:20,260 --> 00:06:22,610
+maridos. Pero no fue así.
+
+73
+00:06:22,980 --> 00:06:24,050
+Lo que pasó es esto.
+
+74
+00:06:25,760 --> 00:06:29,220
+Jawed se sienta a mirar el registro del servidor, y
+
+75
+00:06:29,420 --> 00:06:32,830
+hay días sin una sola visita, ni siquiera de ellos tres.
+
+76
+00:06:35,100 --> 00:06:38,270
+Steve dice ante la cámara que se está deprimiendo bastante.
+
+77
+00:06:40,060 --> 00:06:41,020
+Tienen un sitio
+
+78
+00:06:41,460 --> 00:06:43,990
+que nadie quiere y ahorros que no durarán.
+
+79
+00:06:45,480 --> 00:06:46,420
+¿Qué queda por probar?
+
+80
+00:06:48,560 --> 00:06:57,560
+Veintitrés de abril de dos mil cinco. Jawed va al zoológico de San Diego, un amigo graba. Su frase sobre las trompas. Diecinueve segundos.
+
+81
+00:06:58,920 --> 00:07:06,350
+Lo sube esa noche, y entonces toman la decisión que lo cambia todo: dejan de decir para qué es el sitio. Se acabaron las citas.
+
+82
+00:07:07,160 --> 00:07:10,680
+Sube lo que sea: un gato, una boda, un tipo en el zoo.
+
+83
+00:07:11,760 --> 00:07:14,280
+Pero uno de ellos no estará para ver lo que viene.
+
+84
+00:07:15,820 --> 00:07:18,290
+Jawed ya había decidido volver a estudiar.
+
+85
+00:07:19,560 --> 00:07:23,040
+Stanford. Quedará como asesor, con una parte mucho menor.
+
+86
+00:07:23,700 --> 00:07:24,570
+¿Te vas ahora?
+
+87
+00:07:25,620 --> 00:07:27,430
+Es un posgrado, no la luna.
+
+88
+00:07:28,020 --> 00:07:29,610
+¿Y si esto se vuelve enorme?
+
+89
+00:07:30,220 --> 00:07:31,950
+Entonces sabrán dónde encontrarme.
+
+90
+00:07:33,140 --> 00:07:34,190
+Pausa un segundo.
+
+91
+00:07:35,180 --> 00:07:37,760
+Piensen en el primer video que vieron en YouTube.
+
+92
+00:07:39,060 --> 00:07:40,780
+No el mejor, el primero.
+
+93
+00:07:42,780 --> 00:07:45,170
+Seguro no pueden. Simplemente estaba ahí.
+
+94
+00:07:47,260 --> 00:07:55,450
+Como si siempre hubiera estado ahí. No era así: en el verano de dos mil cinco eran dos tipos, un servidor rentado a cien dólares al mes y
+
+95
+00:07:57,440 --> 00:07:59,370
+un contador que casi no se movía.
+
+96
+00:07:59,600 --> 00:08:01,920
+Luego alguien copió un pedacito de código.
+
+97
+00:08:02,960 --> 00:08:11,160
+El truco: podías tomar un video de YouTube y pegarlo en cualquier otra página, tu blog, tu MySpace. Así, cada adolescente que decoraba
+
+98
+00:08:11,200 --> 00:08:20,000
+su perfil se vuelve un vendedor gratis. Presupuesto de marketing: cero dólares. Además regalan un iPod todos los días. Luego un video de un
+
+99
+00:08:20,820 --> 00:08:28,136
+futbolista brasileño que pega en el travesaño una y otra vez se vuelve, al parecer, el primero en pasar el millón de vistas.
+
+100
+00:08:28,180 --> 00:08:38,404
+Los inversionistas decían que el sitio era lindo. Luego una firma, Sequoia, notó algo: toda su oficina se había registrado, hasta las secretarias lo veían. Tres millones
+
+101
+00:08:38,460 --> 00:08:45,520
+y medio de dólares, ¿y quién lo aprueba? Un tipo que conocían de PayPal. Se mudan a una oficina de verdad arriba de una pizzería,
+
+102
+00:08:47,140 --> 00:08:54,730
+según un relato, con ratas. Cuando llega la primera abogada de la empresa, su escritorio la espera en una caja sellada de Ikea.
+
+103
+00:08:54,940 --> 00:08:55,770
+¿Dónde me siento?
+
+104
+00:08:56,380 --> 00:08:57,397
+Donde armes.
+
+105
+00:08:57,300 --> 00:08:58,150
+¿Él es empleado?
+
+106
+00:08:59,320 --> 00:09:00,250
+Es tu superior.
+
+107
+00:09:01,100 --> 00:09:11,410
+Diciembre de dos mil cinco: un sketch de comedia de la tele llega al sitio y explota. Millones de vistas en días, el tráfico sube ochenta y tres por ciento. Funciona,
+
+108
+00:09:12,340 --> 00:09:16,150
+por fin funciona de verdad, y ese es justamente el problema.
+
+109
+00:09:18,100 --> 00:09:19,680
+Verano de dos mil seis.
+
+110
+00:09:20,120 --> 00:09:29,170
+Cien millones de vistas al día, sesenta y cinco mil videos nuevos al día. Una empresa de menos de setenta personas es ahora uno de los lugares más concurridos
+
+111
+00:09:31,380 --> 00:09:32,150
+de internet.
+
+112
+00:09:32,700 --> 00:09:39,500
+Ahora miren el otro número. Cada una de esas vistas viaja por un cable, y alguien paga ese cable. Según un
+
+113
+00:09:40,980 --> 00:09:46,840
+cálculo, la cuenta se acerca a un millón de dólares al mes. ¿Sus ingresos? Unos cuantos anuncios.
+
+114
+00:09:48,060 --> 00:09:54,280
+Imaginen un puesto de limonada donde la limonada es gratis: llega un millón de personas y ustedes pagan cada vaso.
+
+115
+00:09:55,100 --> 00:10:02,440
+Eso es YouTube. Steve paga cuentas con su propia tarjeta de crédito. Descubre que si la liquida varias veces al mes, puede
+
+116
+00:10:02,740 --> 00:10:08,080
+usarla hasta tres veces el límite. Entre más gente los ama, más rápido se quiebran.
+
+117
+00:10:08,880 --> 00:10:11,360
+Quedan cuatro palitos de mozzarella, y
+
+118
+00:10:12,080 --> 00:10:19,205
+ahora llegan los abogados. Ese sketch de la tele: la cadena quiere que lo quiten, junto con cientos de otros clips. Una
+
+119
+00:10:19,260 --> 00:10:26,330
+disquera los sienta a hablar y, según cuenta alguien que estaba ahí, un ejecutivo grita que YouTube se construyó a costa de
+
+120
+00:10:27,080 --> 00:10:36,020
+sus artistas y que les debe cientos de millones de dólares. Su inversionista la llama la peor reunión de negocios de su vida. Los fundadores lo veían
+
+121
+00:10:36,860 --> 00:10:43,620
+venir. Un año antes, Chad había cerrado un correo con: guarden su dinero de comida para unas demandas.
+
+122
+00:10:43,680 --> 00:10:45,130
+Carita guiñando el ojo.
+
+123
+00:10:46,280 --> 00:10:55,110
+Y luego está Ohio. Ahí hay una empresa que vende máquinas para hacer tubos. Su sitio, desde mil novecientos noventa y seis: utube punto com. Ya se
+
+124
+00:10:57,500 --> 00:11:02,150
+imaginan qué pasa: millones escriben mal la dirección y el sitio de tubos se cae.
+
+125
+00:11:02,960 --> 00:11:03,930
+No,
+
+126
+00:11:04,200 --> 00:11:04,923
+señor,
+
+127
+00:11:04,540 --> 00:11:10,080
+no tenemos el video del gato. No, señora, no puedo ponerlo otra vez. ¿Cuál gato?
+
+128
+00:11:10,440 --> 00:11:12,530
+Al final, demandan para hacer fila.
+
+129
+00:11:14,720 --> 00:11:22,870
+En enero, Steve había escrito un pequeño sueño en una ventana de chat: tal vez, si todo salía bien, podrían vender esto por
+
+130
+00:11:25,040 --> 00:11:28,316
+doscientos cincuenta a quinientos millones de dólares, y
+
+131
+00:11:28,360 --> 00:11:35,720
+¿y si alguien hubiera dicho que sí ese día? Steve toma el dinero, le compra una casa a su mamá. La adivina se equivoca.
+
+132
+00:11:35,940 --> 00:11:41,590
+Todos felices, y él pasa el resto de su vida sabiendo que lo vendió por una quinta parte del precio.
+
+133
+00:11:42,180 --> 00:11:44,470
+Nadie dijo que sí. No entonces.
+
+134
+00:11:45,700 --> 00:11:48,930
+Así que aquí están, en el otoño de dos mil seis: una
+
+135
+00:11:50,920 --> 00:11:53,630
+cuenta que crece cada vez que alguien le da play.
+
+136
+00:11:55,280 --> 00:11:56,700
+abogados de la televisión
+
+137
+00:11:57,600 --> 00:11:58,920
+abogados de la música
+
+138
+00:11:59,480 --> 00:12:01,630
+abogados de la industria de tuberías
+
+139
+00:12:02,360 --> 00:12:03,760
+casi sin ingresos y
+
+140
+00:12:05,100 --> 00:12:11,250
+Un sitio tan grande que, según el propio Steve, se come un buen pedazo del ancho de banda de todo Internet.
+
+141
+00:12:13,120 --> 00:12:16,270
+Crearon lo más popular del mundo y eso los va a matar.
+
+142
+00:12:22,920 --> 00:12:24,890
+Hay compradores. Grandes.
+
+143
+00:12:26,040 --> 00:12:31,490
+Pero en cuanto alguien vea entrar a esos compradores a la oficina, la noticia estará en todos lados.
+
+144
+00:12:32,020 --> 00:12:39,540
+Así que Steve elige un lugar para las reuniones. Su lógica, y me encanta: si hay un restaurante donde no encontraremos inversionistas,
+
+145
+00:12:40,280 --> 00:12:41,280
+será Denny's.
+
+146
+00:12:42,440 --> 00:12:50,100
+Un día se sientan con Yahoo. Otro día, mismo restaurante, los dos que dirigen Google. Imagínenlo: de los más poderosos
+
+147
+00:12:51,440 --> 00:12:55,450
+de la tecnología, bajo un menú plastificado con foto de panqueques.
+
+148
+00:12:55,520 --> 00:12:57,020
+¿Celebran algo, muchachos?
+
+149
+00:12:57,760 --> 00:12:58,690
+No sabemos.
+
+150
+00:12:58,640 --> 00:12:59,480
+¿Más palitos?
+
+151
+00:13:00,240 --> 00:13:00,950
+¿Y cuántos?
+
+152
+00:13:01,080 --> 00:13:01,610
+¿Todos?
+
+153
+00:13:02,640 --> 00:13:03,500
+Denos todos.
+
+154
+00:13:03,720 --> 00:13:06,150
+La oferta de Google se resume en una frase.
+
+155
+00:13:07,100 --> 00:13:16,040
+Tendrán recursos ilimitados. Solo tráigannos usuarios felices sin fin. El cable, las cuentas, los abogados, todo eso pasa a ser
+
+156
+00:13:18,160 --> 00:13:19,500
+problema ajeno, y
+
+157
+00:13:19,440 --> 00:13:20,550
+Google va rápido.
+
+158
+00:13:20,940 --> 00:13:27,190
+Todo toma como una semana. Según cuentan, los papeles se firman en el estacionamiento, como a las tres de la mañana.
+
+159
+00:13:28,750 --> 00:13:32,480
+Mil seiscientos cincuenta millones de dólares en acciones de Google.
+
+160
+00:13:34,650 --> 00:13:42,420
+Nueve de octubre de dos mil seis. Casi olvidan avisar a sus usuarios, así que salen a grabar un mensaje frente a un TGI Fridays.
+
+161
+00:13:43,430 --> 00:13:51,110
+Chad bromea sobre dos reyes que se unen. Steve, según él mismo, está medio borracho y medio cansado. No pueden parar de reír.
+
+162
+00:13:52,730 --> 00:13:55,720
+Se vuelve el video más popular que Steve haya subido.
+
+163
+00:13:56,610 --> 00:14:04,670
+Veinte meses de un dominio a ese estacionamiento. ¿Y quién se llevó qué? Meses después, las acciones de Chad valen unos trescientos
+
+164
+00:14:07,410 --> 00:14:14,510
+cuarenta y cinco millones de dólares, las de Steve unos trescientos veintiséis, y el del zoológico unos sesenta y cuatro.
+
+165
+00:14:16,410 --> 00:14:23,540
+Un reportero encuentra a Jawed en un cuartito de Stanford y le pregunta qué opina del precio. «Me pareció bien». La adivina,
+
+166
+00:14:24,570 --> 00:14:31,380
+por cierto, se equivocó. Aunque Steve dijo después que esperaba que algún lío legal se lo quitara todo. Y casi pasa:
+
+167
+00:14:32,850 --> 00:14:41,650
+un año después, un gigante de medios demanda por mil millones de dólares. La pelea dura siete años y termina en un acuerdo, al parecer sin
+
+168
+00:14:43,170 --> 00:14:51,530
+que cambie de manos dinero. ¿Y si hubieran dicho que no? ¿Independientes? Quizá serían dueños de algo que hoy valuarían en medio billón
+
+169
+00:14:53,230 --> 00:14:57,010
+de dólares. O quizá esa cuenta del cable llega una vez más.
+
+170
+00:14:57,970 --> 00:15:01,310
+Y hoy estarían viendo esto en algo llamado Google Video.
+
+171
+00:15:01,550 --> 00:15:08,800
+Lo que sabemos es qué vendieron: hoy YouTube gana más de once mil millones de dólares en anuncios cada tres meses.
+
+172
+00:15:09,330 --> 00:15:13,550
+Es el precio entero de la compra, más o menos cada dos semanas, y
+
+173
+00:15:14,350 --> 00:15:15,950
+Los elefantes siguen ahí.
+
+174
+00:15:16,610 --> 00:15:17,760
+Diecinueve segundos.
+
+175
+00:15:18,850 --> 00:15:20,740
+cientos de millones de vistas.
+
+176
+00:15:21,410 --> 00:15:27,040
+El comentario con más me gusta en la historia de YouTube está justo debajo. Es del zoológico, y
+
+177
+00:15:28,050 --> 00:15:36,230
+cada pocos años, cuando YouTube hace algo que él odia, Jawed edita la descripción para decirlo. Es el único rincón del sitio que sigue
+
+178
+00:15:37,050 --> 00:15:37,950
+siendo suyo.
+
+179
+00:15:38,450 --> 00:15:46,533
+Tres tipos no querían cambiar cómo el mundo ve las cosas. Hicieron un sitio de citas que nadie quería, se quedaron sin dinero dos veces y
+
+180
+00:15:46,570 --> 00:15:52,700
+siguieron una semana más, y otra más. Ninguno sabía qué estaba creando. Quizá nadie lo sabe.
+
+181
+00:15:54,510 --> 00:16:02,530
+Así que díganme: si alguien les desliza mil seiscientos cincuenta millones de dólares sobre una mesa pegajosa a las tres de la mañana, ¿firmarían?
+

@@ -1,0 +1,42 @@
+[
+ {
+  "out": "raw/paypal_office.png",
+  "promptFile": "prompts/paypal_office.txt",
+  "refs": [
+   "refs/l6_garage.png"
+  ],
+  "refMode": "material"
+ },
+ {
+  "out": "raw/dorm_pa.png",
+  "promptFile": "prompts/dorm_pa.txt",
+  "refs": [
+   "refs/l6_garage.png"
+  ],
+  "refMode": "material"
+ },
+ {
+  "out": "raw/plane.png",
+  "promptFile": "prompts/plane.txt",
+  "refs": [
+   "refs/l6_garage.png"
+  ],
+  "refMode": "material"
+ },
+ {
+  "out": "raw/server.png",
+  "promptFile": "prompts/server.txt",
+  "refs": [
+   "refs/l6_garage.png"
+  ],
+  "refMode": "material"
+ },
+ {
+  "out": "raw/windows3.png",
+  "promptFile": "prompts/windows3.txt",
+  "refs": [
+   "refs/l6_garage.png"
+  ],
+  "refMode": "material"
+ }
+]

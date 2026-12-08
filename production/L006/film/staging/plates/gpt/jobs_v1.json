@@ -1,0 +1,18 @@
+[
+ {
+  "out": "raw/pizza_office_clean.png",
+  "promptFile": "prompts/pizza_office_clean.txt",
+  "refs": [
+   "raw/pizza_office.png"
+  ],
+  "refMode": "match"
+ },
+ {
+  "out": "raw/pizza_office_night.png",
+  "promptFile": "prompts/pizza_office_night.txt",
+  "refs": [
+   "raw/pizza_office.png"
+  ],
+  "refMode": "match"
+ }
+]

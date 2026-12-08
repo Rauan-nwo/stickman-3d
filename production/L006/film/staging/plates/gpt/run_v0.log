@@ -1,0 +1,9 @@
+[dennys_booth_clean.png] генерирую...
+[dennys_booth_clean.png] ОШИБКА: в выводе Codex нет пути к изображению (похоже на лимит квоты); лог: C:\dev\projects\youtube-video\production\L006\film\staging\plates\gpt\raw\dennys_booth_clean.png.codex-fail.log
+[paypal_office_night.png] генерирую...
+[paypal_office_night.png] готово -> C:\dev\projects\youtube-video\production\L006\film\staging\plates\gpt\raw\paypal_office_night.png
+
+итого: готово 1, пропущено 0, с ошибкой 1
+не получилось: dennys_booth_clean.png
+перезапусти ту же команду - уже готовые кадры пропустятся, догенерится только остаток
+[dennys_booth_clean, pizza_office_night] ╨┐╤Г╤В╤М Codex ╨▓ markdown-╤Б╤Б╤Л╨╗╨║╨╡ тАФ ╤Б╨║╨╛╨┐╨╕╤А╨╛╨▓╨░╨╜╨╛ ╨▓╤А╤Г╤З╨╜╤Г╤О
