@@ -1,0 +1,857 @@
+[
+ {
+  "line": 1,
+  "sp": "NARRATOR",
+  "start": 0,
+  "en_dur": 3.62,
+  "slot": 4.02,
+  "budget": 68,
+  "en": "On Thursday, a record-breaking IPO rang the bell in New York."
+ },
+ {
+  "line": 2,
+  "sp": "NARRATOR",
+  "start": 4.021,
+  "en_dur": 4.54,
+  "slot": 4.9,
+  "budget": 83,
+  "en": "And some of that money is headed to a man who called this company's AI evil."
+ },
+ {
+  "line": 3,
+  "sp": "TRADER",
+  "start": 8.921,
+  "en_dur": 0.66,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Look at it go."
+ },
+ {
+  "line": 4,
+  "sp": "TRADER 2",
+  "start": 10.421,
+  "en_dur": 0.42,
+  "slot": 0.99,
+  "budget": 15,
+  "en": "Who's buying?"
+ },
+ {
+  "line": 5,
+  "sp": "TRADER",
+  "start": 11.415,
+  "en_dur": 0.38,
+  "slot": 0.9,
+  "budget": 13,
+  "en": "Everyone."
+ },
+ {
+  "line": 6,
+  "sp": "NARRATOR",
+  "start": 12.317,
+  "en_dur": 6.0,
+  "slot": 6.43,
+  "budget": 110,
+  "en": "Anthropic, the maker of Claude, raised eighty-one billion dollars, a record for an opening sale."
+ },
+ {
+  "line": 7,
+  "sp": "NARRATOR",
+  "start": 18.75,
+  "en_dur": 5.84,
+  "slot": 6.28,
+  "budget": 107,
+  "en": "And its own filing says it will spend up to a hundred and twenty billion renting computers… from Elon Musk."
+ },
+ {
+  "line": 8,
+  "sp": "MUSK",
+  "start": 25.031,
+  "en_dur": 1.04,
+  "slot": 1.51,
+  "budget": 24,
+  "en": "Up thirty-four percent."
+ },
+ {
+  "line": 9,
+  "sp": "AIDE",
+  "start": 26.539,
+  "en_dur": 2.82,
+  "slot": 3.27,
+  "budget": 55,
+  "en": "Sir. In February you called them evil."
+ },
+ {
+  "line": 10,
+  "sp": "MUSK",
+  "start": 29.811,
+  "en_dur": 0.48,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "That was February."
+ },
+ {
+  "line": 11,
+  "sp": "AIDE",
+  "start": 31.311,
+  "en_dur": 0.62,
+  "slot": 0.8,
+  "budget": 11,
+  "en": "And now?"
+ },
+ {
+  "line": 12,
+  "sp": "MUSK",
+  "start": 32.116,
+  "en_dur": 0.62,
+  "slot": 0.98,
+  "budget": 14,
+  "en": "Now they pay rent."
+ },
+ {
+  "line": 13,
+  "sp": "NARRATOR",
+  "start": 33.093,
+  "en_dur": 4.14,
+  "slot": 4.59,
+  "budget": 78,
+  "en": "Nine months ago, he wrote that Anthropic's AI was \"misanthropic and evil.\""
+ },
+ {
+  "line": 14,
+  "sp": "NARRATOR",
+  "start": 37.686,
+  "en_dur": 1.44,
+  "slot": 2.1,
+  "budget": 34,
+  "en": "Today, they rent his computers."
+ },
+ {
+  "line": 15,
+  "sp": "NARRATOR",
+  "start": 39.785,
+  "en_dur": 0.78,
+  "slot": 4.2,
+  "budget": 71,
+  "en": "How does that happen?"
+ },
+ {
+  "line": 16,
+  "sp": "HOST",
+  "start": 43.98,
+  "en_dur": 3.9,
+  "slot": 4.44,
+  "budget": 75,
+  "en": "Evening. Careful with that page. It's worth more than it looks."
+ },
+ {
+  "line": 17,
+  "sp": "HOST",
+  "start": 48.42,
+  "en_dur": 6.22,
+  "slot": 6.8,
+  "budget": 116,
+  "en": "One man calls a company evil. Three months later, he hands it the keys to the machine he built for his own AI."
+ },
+ {
+  "line": 18,
+  "sp": "NARRATOR",
+  "start": 55.22,
+  "en_dur": 0.74,
+  "slot": 1.4,
+  "budget": 22,
+  "en": "So what changed?"
+ },
+ {
+  "line": 19,
+  "sp": "NARRATOR",
+  "start": 56.621,
+  "en_dur": 5.68,
+  "slot": 6.3,
+  "budget": 108,
+  "en": "The answer runs through a chatbot that costs too much, a ghost in a prison cell, and a factory in Memphis."
+ },
+ {
+  "line": 20,
+  "sp": "NARRATOR",
+  "start": 62.925,
+  "en_dur": 1.48,
+  "slot": 4.16,
+  "budget": 70,
+  "en": "But it starts with a warning."
+ },
+ {
+  "line": 21,
+  "sp": "NARRATOR",
+  "start": 67.089,
+  "en_dur": 6.6,
+  "slot": 7.04,
+  "budget": 121,
+  "en": "In 2014, Musk stood up at MIT and said that building artificial intelligence was \"summoning the demon.\""
+ },
+ {
+  "line": 22,
+  "sp": "STUDENT",
+  "start": 74.126,
+  "en_dur": 0.96,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "So you're against AI?"
+ },
+ {
+  "line": 23,
+  "sp": "MUSK",
+  "start": 75.624,
+  "en_dur": 1.7,
+  "slot": 3.94,
+  "budget": 66,
+  "en": "I'm against other people doing it badly."
+ },
+ {
+  "line": 24,
+  "sp": "NARRATOR",
+  "start": 79.564,
+  "en_dur": 2.02,
+  "slot": 2.61,
+  "budget": 43,
+  "en": "A year later, he decided to do it himself."
+ },
+ {
+  "line": 25,
+  "sp": "NARRATOR",
+  "start": 82.172,
+  "en_dur": 4.52,
+  "slot": 4.89,
+  "budget": 83,
+  "en": "In 2015 he co-founded a lab called OpenAI, with Sam Altman."
+ },
+ {
+  "line": 26,
+  "sp": "NARRATOR",
+  "start": 87.058,
+  "en_dur": 2.46,
+  "slot": 2.95,
+  "budget": 49,
+  "en": "A nonprofit, built as a counterweight to Google."
+ },
+ {
+  "line": 27,
+  "sp": "NARRATOR",
+  "start": 90.008,
+  "en_dur": 2.0,
+  "slot": 2.4,
+  "budget": 39,
+  "en": "Musk pledged up to a billion dollars."
+ },
+ {
+  "line": 28,
+  "sp": "ALTMAN",
+  "start": 92.408,
+  "en_dur": 0.58,
+  "slot": 1.0,
+  "budget": 15,
+  "en": "A billion?"
+ },
+ {
+  "line": 29,
+  "sp": "MUSK",
+  "start": 93.412,
+  "en_dur": 0.22,
+  "slot": 0.69,
+  "budget": 9,
+  "en": "Eventually."
+ },
+ {
+  "line": 30,
+  "sp": "NARRATOR",
+  "start": 94.1,
+  "en_dur": 3.78,
+  "slot": 4.29,
+  "budget": 72,
+  "en": "Under oath this year, he put what he actually gave at thirty-eight million."
+ },
+ {
+  "line": 31,
+  "sp": "NARRATOR",
+  "start": 98.391,
+  "en_dur": 2.02,
+  "slot": 2.54,
+  "budget": 42,
+  "en": "Then came a fight over who would be in charge."
+ },
+ {
+  "line": 32,
+  "sp": "NARRATOR",
+  "start": 100.927,
+  "en_dur": 2.1,
+  "slot": 2.72,
+  "budget": 45,
+  "en": "OpenAI later published his old emails."
+ },
+ {
+  "line": 33,
+  "sp": "NARRATOR",
+  "start": 103.645,
+  "en_dur": 6.18,
+  "slot": 6.75,
+  "budget": 116,
+  "en": "In its version, Musk wanted majority control and the CEO job, then suggested folding the lab into Tesla."
+ },
+ {
+  "line": 34,
+  "sp": "NARRATOR",
+  "start": 110.396,
+  "en_dur": 2.5,
+  "slot": 2.85,
+  "budget": 47,
+  "en": "In his version, he was misled about where it was going."
+ },
+ {
+  "line": 35,
+  "sp": "MUSK",
+  "start": 113.25,
+  "en_dur": 0.64,
+  "slot": 1.08,
+  "budget": 16,
+  "en": "Merge with Tesla."
+ },
+ {
+  "line": 36,
+  "sp": "ALTMAN",
+  "start": 114.325,
+  "en_dur": 0.28,
+  "slot": 0.74,
+  "budget": 10,
+  "en": "No."
+ },
+ {
+  "line": 37,
+  "sp": "MUSK",
+  "start": 115.061,
+  "en_dur": 0.76,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Then your odds are zero."
+ },
+ {
+  "line": 38,
+  "sp": "ALTMAN",
+  "start": 116.561,
+  "en_dur": 0.38,
+  "slot": 0.82,
+  "budget": 12,
+  "en": "Zero?"
+ },
+ {
+  "line": 39,
+  "sp": "MUSK",
+  "start": 117.379,
+  "en_dur": 0.26,
+  "slot": 2.47,
+  "budget": 41,
+  "en": "Zero."
+ },
+ {
+  "line": 40,
+  "sp": "NARRATOR",
+  "start": 119.848,
+  "en_dur": 1.66,
+  "slot": 2.11,
+  "budget": 34,
+  "en": "In 2018 he left the board."
+ },
+ {
+  "line": 41,
+  "sp": "NARRATOR",
+  "start": 121.962,
+  "en_dur": 2.2,
+  "slot": 2.65,
+  "budget": 44,
+  "en": "He wasn't the last one to walk out of that building."
+ },
+ {
+  "line": 42,
+  "sp": "NARRATOR",
+  "start": 124.61,
+  "en_dur": 7.22,
+  "slot": 7.72,
+  "budget": 132,
+  "en": "Two years later, one of OpenAI's top researchers, Dario Amodei, left with his sister Daniela and a group of colleagues."
+ },
+ {
+  "line": 43,
+  "sp": "NARRATOR",
+  "start": 132.328,
+  "en_dur": 0.24,
+  "slot": 1.3,
+  "budget": 20,
+  "en": "Why?"
+ },
+ {
+  "line": 44,
+  "sp": "NARRATOR",
+  "start": 133.628,
+  "en_dur": 0.78,
+  "slot": 1.8,
+  "budget": 29,
+  "en": "He has said it plainly."
+ },
+ {
+  "line": 45,
+  "sp": "DANIELA",
+  "start": 135.428,
+  "en_dur": 0.7,
+  "slot": 1.31,
+  "budget": 20,
+  "en": "Where do we go?"
+ },
+ {
+  "line": 46,
+  "sp": "DARIO",
+  "start": 136.736,
+  "en_dur": 1.22,
+  "slot": 1.63,
+  "budget": 26,
+  "en": "Somewhere we can say no."
+ },
+ {
+  "line": 47,
+  "sp": "DANIELA",
+  "start": 138.37,
+  "en_dur": 0.4,
+  "slot": 0.83,
+  "budget": 12,
+  "en": "To what?"
+ },
+ {
+  "line": 48,
+  "sp": "DARIO",
+  "start": 139.204,
+  "en_dur": 0.56,
+  "slot": 0.93,
+  "budget": 14,
+  "en": "We'll find out."
+ },
+ {
+  "line": 49,
+  "sp": "NARRATOR",
+  "start": 140.132,
+  "en_dur": 2.86,
+  "slot": 3.3,
+  "budget": 55,
+  "en": "In 2021, they started their own company."
+ },
+ {
+  "line": 50,
+  "sp": "NARRATOR",
+  "start": 143.43,
+  "en_dur": 0.58,
+  "slot": 1.3,
+  "budget": 20,
+  "en": "Anthropic."
+ },
+ {
+  "line": 51,
+  "sp": "NARRATOR",
+  "start": 144.73,
+  "en_dur": 2.56,
+  "slot": 3.01,
+  "budget": 50,
+  "en": "The pitch was simple: the careful AI lab."
+ },
+ {
+  "line": 52,
+  "sp": "NARRATOR",
+  "start": 147.741,
+  "en_dur": 2.98,
+  "slot": 3.49,
+  "budget": 59,
+  "en": "So now there were two sets of exiles from the same building."
+ },
+ {
+  "line": 53,
+  "sp": "NARRATOR",
+  "start": 151.233,
+  "en_dur": 1.18,
+  "slot": 1.74,
+  "budget": 28,
+  "en": "Both had left OpenAI."
+ },
+ {
+  "line": 54,
+  "sp": "NARRATOR",
+  "start": 152.975,
+  "en_dur": 2.18,
+  "slot": 2.47,
+  "budget": 41,
+  "en": "Both had stopped trusting the people running it."
+ },
+ {
+  "line": 55,
+  "sp": "NARRATOR",
+  "start": 155.445,
+  "en_dur": 1.38,
+  "slot": 1.99,
+  "budget": 32,
+  "en": "You'd think that would make them allies."
+ },
+ {
+  "line": 56,
+  "sp": "NARRATOR",
+  "start": 157.434,
+  "en_dur": 0.44,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "It didn't."
+ },
+ {
+  "line": 57,
+  "sp": "DARIO",
+  "start": 158.934,
+  "en_dur": 0.56,
+  "slot": 0.86,
+  "budget": 12,
+  "en": "Have you met him?"
+ },
+ {
+  "line": 58,
+  "sp": "DANIELA",
+  "start": 159.794,
+  "en_dur": 0.28,
+  "slot": 0.81,
+  "budget": 12,
+  "en": "Once."
+ },
+ {
+  "line": 59,
+  "sp": "DARIO",
+  "start": 160.605,
+  "en_dur": 0.22,
+  "slot": 0.59,
+  "budget": 8,
+  "en": "And?"
+ },
+ {
+  "line": 60,
+  "sp": "DANIELA",
+  "start": 161.197,
+  "en_dur": 0.76,
+  "slot": 1.28,
+  "budget": 20,
+  "en": "Once was enough."
+ },
+ {
+  "line": 61,
+  "sp": "NARRATOR",
+  "start": 162.479,
+  "en_dur": 8.16,
+  "slot": 8.67,
+  "budget": 149,
+  "en": "In March 2023, Musk signed an open letter asking the whole industry to pause training its most powerful AI for six months."
+ },
+ {
+  "line": 62,
+  "sp": "NARRATOR",
+  "start": 171.154,
+  "en_dur": 4.42,
+  "slot": 6.4,
+  "budget": 109,
+  "en": "That same month, his own AI company, X.AI, began operations."
+ },
+ {
+  "line": 63,
+  "sp": "REPORTER",
+  "start": 177.558,
+  "en_dur": 1.34,
+  "slot": 1.89,
+  "budget": 31,
+  "en": "You asked everyone to pause."
+ },
+ {
+  "line": 64,
+  "sp": "MUSK",
+  "start": 179.45,
+  "en_dur": 0.46,
+  "slot": 0.84,
+  "budget": 12,
+  "en": "Everyone else."
+ },
+ {
+  "line": 65,
+  "sp": "NARRATOR",
+  "start": 180.295,
+  "en_dur": 2.96,
+  "slot": 3.53,
+  "budget": 59,
+  "en": "On TV he promised a \"maximum truth-seeking AI.\""
+ },
+ {
+  "line": 66,
+  "sp": "NARRATOR",
+  "start": 183.822,
+  "en_dur": 1.48,
+  "slot": 2.03,
+  "budget": 33,
+  "en": "And in November, it arrived."
+ },
+ {
+  "line": 67,
+  "sp": "NARRATOR",
+  "start": 185.848,
+  "en_dur": 3.26,
+  "slot": 3.77,
+  "budget": 63,
+  "en": "Fast, cheeky, and named after a word from science fiction."
+ },
+ {
+  "line": 68,
+  "sp": "GROK",
+  "start": 189.623,
+  "en_dur": 0.76,
+  "slot": 1.32,
+  "budget": 20,
+  "en": "Hello, humans."
+ },
+ {
+  "line": 69,
+  "sp": "MUSK",
+  "start": 190.942,
+  "en_dur": 0.26,
+  "slot": 0.66,
+  "budget": 9,
+  "en": "Be funny."
+ },
+ {
+  "line": 70,
+  "sp": "GROK",
+  "start": 191.602,
+  "en_dur": 0.96,
+  "slot": 1.38,
+  "budget": 22,
+  "en": "Define funny."
+ },
+ {
+  "line": 71,
+  "sp": "MUSK",
+  "start": 192.984,
+  "en_dur": 0.14,
+  "slot": 0.48,
+  "budget": 6,
+  "en": "Me."
+ },
+ {
+  "line": 72,
+  "sp": "NARRATOR",
+  "start": 193.462,
+  "en_dur": 3.56,
+  "slot": 4.16,
+  "budget": 70,
+  "en": "Musk said the goal was to \"understand the true nature of the universe.\""
+ },
+ {
+  "line": 73,
+  "sp": "NARRATOR",
+  "start": 197.623,
+  "en_dur": 4.84,
+  "slot": 5.23,
+  "budget": 89,
+  "en": "And he gave Grok a home: right inside X, the social network he already owned."
+ },
+ {
+  "line": 74,
+  "sp": "USER",
+  "start": 202.857,
+  "en_dur": 0.92,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Grok, tell me a joke."
+ },
+ {
+  "line": 75,
+  "sp": "GROK",
+  "start": 204.357,
+  "en_dur": 1.08,
+  "slot": 1.63,
+  "budget": 26,
+  "en": "Your subscription renewed."
+ },
+ {
+  "line": 76,
+  "sp": "USER",
+  "start": 205.987,
+  "en_dur": 0.46,
+  "slot": 0.9,
+  "budget": 13,
+  "en": "That's not a joke."
+ },
+ {
+  "line": 77,
+  "sp": "GROK",
+  "start": 206.888,
+  "en_dur": 0.62,
+  "slot": 1.06,
+  "budget": 16,
+  "en": "It is to me."
+ },
+ {
+  "line": 78,
+  "sp": "NARRATOR",
+  "start": 207.953,
+  "en_dur": 1.26,
+  "slot": 1.63,
+  "budget": 26,
+  "en": "Its name was Grok."
+ },
+ {
+  "line": 79,
+  "sp": "NARRATOR",
+  "start": 209.587,
+  "en_dur": 2.82,
+  "slot": 3.43,
+  "budget": 57,
+  "en": "And to make Grok smarter, Musk needed a machine."
+ },
+ {
+  "line": 80,
+  "sp": "NARRATOR",
+  "start": 213.016,
+  "en_dur": 2.54,
+  "slot": 3.12,
+  "budget": 52,
+  "en": "He built one in Memphis, inside an old factory."
+ },
+ {
+  "line": 81,
+  "sp": "NARRATOR",
+  "start": 216.132,
+  "en_dur": 4.16,
+  "slot": 4.65,
+  "budget": 79,
+  "en": "A hundred thousand Nvidia chips, switched on in a hundred and twenty-two days."
+ },
+ {
+  "line": 82,
+  "sp": "NARRATOR",
+  "start": 220.785,
+  "en_dur": 0.88,
+  "slot": 1.6,
+  "budget": 25,
+  "en": "He called it Colossus."
+ },
+ {
+  "line": 83,
+  "sp": "WORKER",
+  "start": 222.389,
+  "en_dur": 0.72,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Where does this one go?"
+ },
+ {
+  "line": 84,
+  "sp": "FOREMAN",
+  "start": 223.889,
+  "en_dur": 1.04,
+  "slot": 1.61,
+  "budget": 26,
+  "en": "Wherever there's room."
+ },
+ {
+  "line": 85,
+  "sp": "WORKER",
+  "start": 225.499,
+  "en_dur": 0.64,
+  "slot": 1.1,
+  "budget": 17,
+  "en": "There's no room."
+ },
+ {
+  "line": 86,
+  "sp": "FOREMAN",
+  "start": 226.597,
+  "en_dur": 0.54,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Make room."
+ },
+ {
+  "line": 87,
+  "sp": "NARRATOR",
+  "start": 228.097,
+  "en_dur": 0.76,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Remember that name."
+ },
+ {
+  "line": 88,
+  "sp": "NARRATOR",
+  "start": 229.597,
+  "en_dur": 0.36,
+  "slot": 0.97,
+  "budget": 14,
+  "en": "Colossus."
+ },
+ {
+  "line": 89,
+  "sp": "NARRATOR",
+  "start": 230.572,
+  "en_dur": 0.94,
+  "slot": 1.24,
+  "budget": 19,
+  "en": "Built for Grok."
+ },
+ {
+  "line": 90,
+  "sp": "NARRATOR",
+  "start": 231.81,
+  "en_dur": 5.5,
+  "slot": 6.02,
+  "budget": 103,
+  "en": "Meanwhile, Musk sued OpenAI and Altman, saying they had turned his charity into a business."
+ },
+ {
+  "line": 91,
+  "sp": "NARRATOR",
+  "start": 237.828,
+  "en_dur": 6.76,
+  "slot": 7.3,
+  "budget": 125,
+  "en": "In February 2025, his group even offered ninety-seven billion dollars to buy OpenAI's nonprofit outright."
+ },
+ {
+  "line": 92,
+  "sp": "MUSK",
+  "start": 245.125,
+  "en_dur": 1.18,
+  "slot": 1.57,
+  "budget": 25,
+  "en": "Ninety-seven point four billion."
+ },
+ {
+  "line": 93,
+  "sp": "ALTMAN",
+  "start": 246.698,
+  "en_dur": 3.16,
+  "slot": 3.72,
+  "budget": 63,
+  "en": "No thank you. But we'll buy Twitter for nine point seven four."
+ },
+ {
+  "line": 94,
+  "sp": "NARRATOR",
+  "start": 250.42,
+  "en_dur": 0.92,
+  "slot": 1.8,
+  "budget": 29,
+  "en": "The board said no."
+ },
+ {
+  "line": 95,
+  "sp": "NARRATOR",
+  "start": 252.22,
+  "en_dur": 0.3,
+  "slot": 1.3,
+  "budget": 20,
+  "en": "Unanimously."
+ }
+]

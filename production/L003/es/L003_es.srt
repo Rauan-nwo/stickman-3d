@@ -1,0 +1,888 @@
+1
+00:00:00,000 --> 00:00:01,070
+Este es Jensen.
+
+2
+00:00:01,429 --> 00:00:04,149
+Durante treinta y tres años dirigió una empresa.
+
+3
+00:00:04,292 --> 00:00:05,512
+La salvó de la quiebra.
+
+4
+00:00:06,123 --> 00:00:09,793
+Apostó por un software que nadie quería y esperó diez años.
+
+5
+00:00:10,424 --> 00:00:14,684
+Convirtió un fabricante de chips de juegos en un gigante de cinco billones.
+
+6
+00:00:15,028 --> 00:00:16,958
+Y el doce de noviembre, se fue.
+
+7
+00:00:17,650 --> 00:00:18,750
+Aceptamos su renuncia.
+
+8
+00:00:19,099 --> 00:00:19,819
+¿Y la chaqueta?
+
+9
+00:00:20,316 --> 00:00:20,794
+No.
+
+10
+00:00:20,835 --> 00:00:24,242
+En una mañana, la acción de Nvidia cayó catorce por ciento
+
+11
+00:00:24,282 --> 00:00:27,335
+En un mes, se esfumó más de un billón de dólares.
+
+12
+00:00:27,374 --> 00:00:27,984
+¿La razón?
+
+13
+00:00:28,228 --> 00:00:29,048
+Un amorío.
+
+14
+00:00:29,133 --> 00:00:32,766
+Con una mujer que la inteligencia de EE. UU. cree espía china.
+
+15
+00:00:32,799 --> 00:00:34,459
+¿Y quién dirige Nvidia ahora?
+
+16
+00:00:34,772 --> 00:00:36,262
+Yo. Por ahora.
+
+17
+00:00:36,468 --> 00:00:40,638
+Cinco días después, Nvidia tuvo el mejor trimestre de su historia.
+
+18
+00:00:40,716 --> 00:00:44,646
+Y ayer, el presidente de Estados Unidos pidió a la junta que lo regrese.
+
+19
+00:00:45,294 --> 00:00:46,374
+La junta dice que no.
+
+20
+00:00:46,692 --> 00:00:53,142
+¿Cómo pierde la empresa más valiosa del planeta al hombre en torno al cual se construyó? ¿Y sobrevivirá sin él?
+
+21
+00:00:54,210 --> 00:00:55,550
+Veintinueve de octubre.
+
+22
+00:00:55,683 --> 00:01:02,407
+El New York Times revela que el gobierno cree que Jensen tiene una "relación cercana" con una tal Alice Huang.
+
+23
+00:01:02,448 --> 00:01:03,448
+Sin parentesco.
+
+24
+00:01:03,602 --> 00:01:10,272
+Era directiva de Megaspeed, empresa de Singapur ya investigada en EE. UU. por desviar chips de Nvidia a China.
+
+25
+00:01:11,586 --> 00:01:12,316
+El cinco.
+
+26
+00:01:12,604 --> 00:01:18,384
+Tres presidentes de comités del Congreso, exterior, China e inteligencia, le envían una carta.
+
+27
+00:01:19,271 --> 00:01:23,231
+La llaman "una agente de inteligencia china, según informes públicos".
+
+28
+00:01:23,467 --> 00:01:24,647
+Informes públicos.
+
+29
+00:01:24,854 --> 00:01:26,374
+Eso es lo que debe asustarte.
+
+30
+00:01:26,735 --> 00:01:27,345
+El ocho.
+
+31
+00:01:27,739 --> 00:01:29,649
+Jensen escribe a cada empleado.
+
+32
+00:01:29,881 --> 00:01:31,331
+"Le fui infiel a mi esposa".
+
+33
+00:01:31,873 --> 00:01:33,993
+"Una disculpa no deshace lo que hice".
+
+34
+00:01:34,551 --> 00:01:39,871
+La junta abre una investigación y dice no tener "razones para creer" que se filtraron secretos.
+
+35
+00:01:40,546 --> 00:01:41,236
+El nueve.
+
+36
+00:01:41,681 --> 00:01:42,951
+Demandan accionistas.
+
+37
+00:01:43,132 --> 00:01:44,202
+Once de noviembre.
+
+38
+00:01:44,457 --> 00:01:50,037
+El Times revela una segunda relación, con Kimberly Powell, vicepresidenta de salud de Nvidia.
+
+39
+00:01:50,552 --> 00:01:51,452
+¿Cuántas más hay?
+
+40
+00:01:51,873 --> 00:01:52,963
+Doce de noviembre
+
+41
+00:01:53,015 --> 00:01:54,706
+Reuters revela una tercera.
+
+42
+00:01:54,744 --> 00:01:59,504
+Esa misma mañana, Jensen Huang renuncia como presidente, CEO y director.
+
+43
+00:01:59,598 --> 00:02:00,778
+Con efecto inmediato.
+
+44
+00:02:01,016 --> 00:02:03,702
+Antes del mediodía, cae catorce por ciento.
+
+45
+00:02:03,740 --> 00:02:06,410
+Hasta seiscientos mil millones, en horas.
+
+46
+00:02:06,788 --> 00:02:10,578
+Y el fiscal general interino dice que no hay pruebas de espionaje.
+
+47
+00:02:10,929 --> 00:02:11,609
+Sin cargos.
+
+48
+00:02:12,075 --> 00:02:12,805
+Sin pruebas.
+
+49
+00:02:13,029 --> 00:02:14,779
+Solo una empresa sin jefe.
+
+50
+00:02:15,909 --> 00:02:19,769
+Para entenderlo, volvamos a abril de mil novecientos noventa y tres.
+
+51
+00:02:19,962 --> 00:02:24,642
+Tres ingenieros, una mesa en un Denny's y una empresa de chips gráficos: Nvidia.
+
+52
+00:02:24,850 --> 00:02:27,360
+Su primer gran chip estaba mal diseñado.
+
+53
+00:02:27,443 --> 00:02:31,923
+Su mayor cliente, Sega, pagaba el siguiente, hecho con el mismo error.
+
+54
+00:02:32,088 --> 00:02:34,006
+Así que Jensen voló a Japón.
+
+55
+00:02:34,047 --> 00:02:37,627
+Nuestro chip no tiene futuro. Cancelen el contrato. Busquen a otro.
+
+56
+00:02:38,527 --> 00:02:40,277
+¿Viniste a despedirte a ti mismo?
+
+57
+00:02:40,899 --> 00:02:43,849
+Sí. Y que mi último pago sea una parte de Nvidia.
+
+58
+00:02:44,531 --> 00:02:45,541
+Sega dijo que sí.
+
+59
+00:02:46,055 --> 00:02:49,180
+Cinco millones de dólares. Nvidia sobrevivió.
+
+60
+00:02:49,219 --> 00:02:50,089
+¿Cuánto tenemos?
+
+61
+00:02:50,330 --> 00:02:52,110
+Treinta días. Como siempre.
+
+62
+00:02:52,504 --> 00:02:56,364
+En dos mil seis gastó una fortuna en algo que los gamers nunca verían.
+
+63
+00:02:57,308 --> 00:02:57,758
+CUDA.
+
+64
+00:02:58,013 --> 00:03:01,873
+Tres años. Sigue plano. Se come nuestros márgenes.
+
+65
+00:03:02,286 --> 00:03:05,036
+Entonces sácalo del pronóstico. Pero se queda.
+
+66
+00:03:05,636 --> 00:03:11,146
+En dos mil doce, un equipo de Toronto arrasó en un concurso de imágenes con dos tarjetas Nvidia.
+
+67
+00:03:12,310 --> 00:03:14,630
+Todos los laboratorios de IA lo vieron.
+
+68
+00:03:14,715 --> 00:03:19,445
+Hoy, según analistas, unos ocho de cada diez chips de IA son de Nvidia.
+
+69
+00:03:20,008 --> 00:03:23,715
+Cada año CUDA perdía dinero. Lo sensato era cortarlo.
+
+70
+00:03:23,758 --> 00:03:25,568
+Solo un hombre se negó a hacerlo.
+
+71
+00:03:26,605 --> 00:03:29,105
+Casi toda gran empresa es un rascacielos.
+
+72
+00:03:29,389 --> 00:03:31,629
+Nvidia era como la rueda de una bici.
+
+73
+00:03:31,802 --> 00:03:34,352
+Unas sesenta personas reportaban a Jensen.
+
+74
+00:03:34,694 --> 00:03:36,224
+Sin director de operaciones.
+
+75
+00:03:36,649 --> 00:03:37,729
+Sin número dos.
+
+76
+00:03:37,935 --> 00:03:38,715
+¿Quién decide?
+
+77
+00:03:38,989 --> 00:03:42,291
+Yo. Sí. Sí. No. Sí. Siguiente.
+
+78
+00:03:42,329 --> 00:03:43,789
+Ni siquiera hacía uno a uno.
+
+79
+00:03:44,239 --> 00:03:48,329
+En sus palabras: «No tengo reuniones uno a uno porque es imposible».
+
+80
+00:03:48,744 --> 00:03:51,354
+Revisaba en persona el sueldo de cada empleado.
+
+81
+00:03:51,605 --> 00:03:53,125
+Eso hizo rápida a Nvidia.
+
+82
+00:03:53,255 --> 00:03:57,855
+Como dijo Jensen a Bloomberg: «Mi estilo de gestión permitió que la empresa creciera».
+
+83
+00:03:59,302 --> 00:04:00,552
+Y no había plan B.
+
+84
+00:04:01,607 --> 00:04:02,347
+¿Y el segundo?
+
+85
+00:04:02,609 --> 00:04:03,339
+No hay ninguno.
+
+86
+00:04:03,657 --> 00:04:05,522
+Y el centro no solo era gente.
+
+87
+00:04:05,567 --> 00:04:06,757
+Tenía a los clientes.
+
+88
+00:04:06,915 --> 00:04:12,755
+En el primer semestre, tres compradores directos dieron cuarenta y cuatro centavos de cada dólar de Nvidia.
+
+89
+00:04:13,323 --> 00:04:13,933
+¿Y con quién?
+
+90
+00:04:14,466 --> 00:04:15,046
+Adivina.
+
+91
+00:04:15,167 --> 00:04:21,067
+Un inversionista lo dijo así: «No sé si alguna vez un solo hombre sostuvo tanto de esta industria».
+
+92
+00:04:21,980 --> 00:04:25,980
+Treinta y tres años, empresa de billones sin presidente del consejo.
+
+93
+00:04:26,180 --> 00:04:28,200
+Y esta rueda sostiene más que chips.
+
+94
+00:04:28,408 --> 00:04:29,398
+Yo no tengo Nvidia.
+
+95
+00:04:29,927 --> 00:04:31,197
+¿Tienes un fondo indexado?
+
+96
+00:04:31,957 --> 00:04:32,327
+Sí.
+
+97
+00:04:32,727 --> 00:04:34,137
+Entonces tienes Nvidia.
+
+98
+00:04:34,301 --> 00:04:39,571
+Pon diez mil dólares en un fondo del S&P 500, y varios cientos son de Nvidia.
+
+99
+00:04:40,009 --> 00:04:42,109
+Tu jubilación depende de una empresa.
+
+100
+00:04:42,455 --> 00:04:44,575
+Y esa empresa, de un solo hombre.
+
+101
+00:04:44,801 --> 00:04:46,131
+Nunca elegí a este tipo.
+
+102
+00:04:46,330 --> 00:04:49,380
+No hacía falta. Solo debías ahorrar para el retiro.
+
+103
+00:04:49,498 --> 00:04:53,388
+O sea, mi retiro dependía de su vida privada. Y ni siquiera voté.
+
+104
+00:04:54,723 --> 00:04:56,602
+Jueves, doce de noviembre.
+
+105
+00:04:56,639 --> 00:04:59,129
+La nueva jefa de Nvidia es Colette Kress.
+
+106
+00:04:59,314 --> 00:05:01,215
+Trece años manejando su dinero.
+
+107
+00:05:01,262 --> 00:05:04,434
+Ahora CEO interina, y sigue siendo CFO.
+
+108
+00:05:04,475 --> 00:05:06,606
+Finanzas se reporta a sí misma.
+
+109
+00:05:06,648 --> 00:05:08,048
+Pido dinero para algo audaz.
+
+110
+00:05:08,478 --> 00:05:09,708
+Muéstrame los números.
+
+111
+00:05:09,956 --> 00:05:10,616
+Aún no hay.
+
+112
+00:05:11,075 --> 00:05:12,385
+Vuelvan cuando los haya.
+
+113
+00:05:12,951 --> 00:05:14,201
+Ya vimos esta jugada.
+
+114
+00:05:14,745 --> 00:05:16,307
+Agosto, dos mil diez.
+
+115
+00:05:16,283 --> 00:05:21,288
+El CEO de HP renuncia por una «relación personal cercana» con una contratista.
+
+116
+00:05:21,326 --> 00:05:22,846
+¿Y quién dirige HP ahora?
+
+117
+00:05:23,078 --> 00:05:25,102
+Yo. De manera temporal.
+
+118
+00:05:25,156 --> 00:05:28,969
+En dos semanas, HP valía quince mil millones de dólares menos.
+
+119
+00:05:29,007 --> 00:05:32,567
+En el año siguiente, la acción de HP perdió casi un tercio.
+
+120
+00:05:32,730 --> 00:05:33,980
+Y el mercado subió.
+
+121
+00:05:34,606 --> 00:05:35,776
+Dos mil dieciocho.
+
+122
+00:05:35,879 --> 00:05:39,909
+El CEO de Intel renuncia por una relación pasada con una empleada.
+
+123
+00:05:40,193 --> 00:05:41,693
+¿Y quién dirige Intel ahora?
+
+124
+00:05:42,280 --> 00:05:44,260
+Yo. De manera temporal.
+
+125
+00:05:44,359 --> 00:05:45,119
+¿Y ya fijo?
+
+126
+00:05:45,428 --> 00:05:45,988
+Claro.
+
+127
+00:05:46,113 --> 00:05:51,643
+Con su exjefe de finanzas, el siguiente paso de fabricación de Intel se retrasó, y otra vez.
+
+128
+00:05:51,838 --> 00:05:54,888
+En dos mil veintiuno, trajo de vuelta a un ingeniero.
+
+129
+00:05:55,487 --> 00:05:56,187
+Muy tarde.
+
+130
+00:05:56,326 --> 00:06:01,789
+El año pasado, Nvidia, la que la rebasó, invirtió cinco mil millones de dólares en Intel.
+
+131
+00:06:01,821 --> 00:06:03,731
+Una hamburguesería va con Excel.
+
+132
+00:06:04,112 --> 00:06:06,222
+Un restaurante Michelin, no.
+
+133
+00:06:06,599 --> 00:06:08,069
+Nvidia es esa cocina.
+
+134
+00:06:08,608 --> 00:06:09,998
+Y el chef acaba de irse.
+
+135
+00:06:10,549 --> 00:06:11,939
+Los rivales lo huelen.
+
+136
+00:06:12,087 --> 00:06:18,467
+Tres días antes de que Jensen renunciara, Google presentó un chip de IA para gobiernos e industrias reguladas.
+
+137
+00:06:19,456 --> 00:06:23,846
+Y cada mes que Nvidia pasa sin jefe fijo, vender contra ella es más fácil.
+
+138
+00:06:24,855 --> 00:06:27,109
+El trabajo es estabilizar el barco.
+
+139
+00:06:27,155 --> 00:06:28,745
+Miren lo que cuesta la calma.
+
+140
+00:06:28,981 --> 00:06:32,381
+Colette, ¿apostarías las ganancias a algo sin clientes por años?
+
+141
+00:06:33,422 --> 00:06:34,512
+¿Cuál es el retorno?
+
+142
+00:06:34,825 --> 00:06:35,455
+Nadie sabe.
+
+143
+00:06:35,989 --> 00:06:36,859
+Entonces no.
+
+144
+00:06:36,938 --> 00:06:37,928
+Respuesta ideal.
+
+145
+00:06:38,089 --> 00:06:40,329
+Y es la respuesta que habría matado a CUDA.
+
+146
+00:06:41,506 --> 00:06:43,746
+Llegó el martes diecisiete de noviembre.
+
+147
+00:06:44,103 --> 00:06:45,983
+El primer informe sin Jensen.
+
+148
+00:06:46,340 --> 00:06:49,710
+Ciento quince mil ochocientos millones de dólares en ventas.
+
+149
+00:06:50,300 --> 00:06:51,910
+Ciento tres por ciento más.
+
+150
+00:06:52,381 --> 00:06:54,171
+Más de mil millones al día.
+
+151
+00:06:54,265 --> 00:06:57,505
+Y prevén unos ciento treinta mil millones para el siguiente.
+
+152
+00:06:58,012 --> 00:06:59,142
+O sea, todo bien.
+
+153
+00:06:59,229 --> 00:07:00,293
+Esa es la trampa.
+
+154
+00:07:00,327 --> 00:07:04,487
+Esos chips se diseñaron, pidieron y vendieron con Jensen al mando.
+
+155
+00:07:04,822 --> 00:07:09,172
+El primer informe sin el fundador cobra las últimas apuestas del fundador.
+
+156
+00:07:09,586 --> 00:07:12,826
+Intel ganó dinero por años mientras perdía la delantera.
+
+157
+00:07:13,011 --> 00:07:15,821
+Antes del informe, Wall Street se dividió en tres.
+
+158
+00:07:16,488 --> 00:07:21,605
+Un bajista dijo que Jensen armó la empresa a su medida y nadie interno podría llevarla.
+
+159
+00:07:21,641 --> 00:07:26,691
+Un inversionista compró en la caída: la acción de Apple subió tras la salida de Steve Jobs.
+
+160
+00:07:27,183 --> 00:07:30,733
+Y otro dijo que Nvidia valía un cuarto menos sin Jensen.
+
+161
+00:07:30,777 --> 00:07:31,643
+¿Y la acción?
+
+162
+00:07:31,692 --> 00:07:32,742
+Subió al cierre.
+
+163
+00:07:32,973 --> 00:07:34,053
+Bajó al otro día.
+
+164
+00:07:34,312 --> 00:07:36,512
+Wall Street no valuaba el trimestre.
+
+165
+00:07:36,564 --> 00:07:38,844
+Estaba poniéndole precio a la silla vacía.
+
+166
+00:07:39,614 --> 00:07:41,938
+Apple perdió a Steve Jobs dos veces.
+
+167
+00:07:41,972 --> 00:07:43,812
+La primera vez, casi quebró.
+
+168
+00:07:44,444 --> 00:07:47,964
+La segunda, se volvió de las empresas más ricas del mundo.
+
+169
+00:07:48,089 --> 00:07:50,809
+La diferencia fue quién eligió al nuevo jefe.
+
+170
+00:07:51,127 --> 00:07:52,497
+Año ochenta y cinco.
+
+171
+00:07:52,774 --> 00:07:55,254
+La junta de Apple le quita el mando a Jobs.
+
+172
+00:07:55,370 --> 00:07:58,116
+Apostamos por el profesional, Steve. Seguimos.
+
+173
+00:07:58,154 --> 00:07:58,834
+Claro que sí.
+
+174
+00:07:59,079 --> 00:08:02,929
+Apple pasa por tres CEO en doce años y casi se queda sin dinero.
+
+175
+00:08:04,050 --> 00:08:05,654
+Dos mil once: lo opuesto.
+
+176
+00:08:05,693 --> 00:08:08,503
+Jobs elige a su sucesor él mismo: Tim Cook.
+
+177
+00:08:08,782 --> 00:08:11,422
+Es tuya, Tim. Ya sabes dónde está todo.
+
+178
+00:08:11,784 --> 00:08:15,474
+Cook recibió una firma de unos trescientos cincuenta mil millones.
+
+179
+00:08:15,771 --> 00:08:17,501
+Llegó a valer billones.
+
+180
+00:08:17,744 --> 00:08:21,039
+Nvidia, este mes, es mil novecientos ochenta y cinco.
+
+181
+00:08:21,074 --> 00:08:25,214
+En marzo, en un pódcast, Jensen descartó los planes de sucesión.
+
+182
+00:08:25,809 --> 00:08:30,099
+Su idea: transmitir lo que sabía "lo más seguido y continuo posible".
+
+183
+00:08:30,523 --> 00:08:33,137
+Y la lista real de candidatos no existía.
+
+184
+00:08:33,172 --> 00:08:35,352
+La junta contrató a una firma externa.
+
+185
+00:08:35,952 --> 00:08:36,592
+¿Y quiénes?
+
+186
+00:08:36,819 --> 00:08:40,599
+Colette. Algunos ingenieros de Jensen. Quizá Lisa Su.
+
+187
+00:08:40,919 --> 00:08:43,109
+¿No dirige AMD? ¿La rival?
+
+188
+00:08:43,284 --> 00:08:46,174
+Sí. Y también es pariente lejana de Jensen.
+
+189
+00:08:46,447 --> 00:08:50,507
+El sucesor también hereda Washington, donde Jensen negociaba en persona.
+
+190
+00:08:51,192 --> 00:08:56,462
+El año pasado, el Presidente quiso el veinte por ciento de las ventas de Nvidia a China.
+
+191
+00:08:56,596 --> 00:08:58,156
+Jensen lo bajó a quince.
+
+192
+00:08:58,798 --> 00:09:00,303
+Ese trato era personal.
+
+193
+00:09:00,352 --> 00:09:03,882
+Un nuevo jefe hereda las audiencias, no la amistad.
+
+194
+00:09:04,924 --> 00:09:06,044
+La junta no espera.
+
+195
+00:09:06,354 --> 00:09:09,604
+Nombró a su primer presidente del consejo: Harvey Jones.
+
+196
+00:09:09,812 --> 00:09:13,962
+Contrató a cazatalentos, Heidrick & Struggles, para un nuevo CEO.
+
+197
+00:09:14,387 --> 00:09:16,417
+No traeremos de vuelta a Jensen.
+
+198
+00:09:16,486 --> 00:09:18,236
+Pero Washington tiene otro plan.
+
+199
+00:09:18,509 --> 00:09:19,699
+Y siguen cambiando.
+
+200
+00:09:19,914 --> 00:09:26,974
+El día que Jensen renunció, el Presidente ya tenía su elegido: "TIM COOK de Apple. ¡Una leyenda reemplaza a otra!"
+
+201
+00:09:27,074 --> 00:09:28,674
+¿Tim Cook no tiene ya un trabajo?
+
+202
+00:09:29,186 --> 00:09:32,876
+Dejó de ser CEO de Apple en septiembre. Ahora es presidente.
+
+203
+00:09:33,405 --> 00:09:37,625
+O sea, para reemplazar a un CEO que se fue… un CEO que se fue.
+
+204
+00:09:38,270 --> 00:09:39,577
+Dieciséis de noviembre.
+
+205
+00:09:39,606 --> 00:09:43,116
+El Presidente: "Nadie ha probado que ella sea espía".
+
+206
+00:09:43,571 --> 00:09:49,151
+Veintitrés de noviembre, otra idea: "Ojalá la junta de Nvidia recontrate a Jensen Huang".
+
+207
+00:09:50,059 --> 00:09:54,499
+En menos de dos semanas, el elegido pasó de Tim Cook… al hombre que acaba de irse.
+
+208
+00:09:55,453 --> 00:09:56,023
+¿Y puede?
+
+209
+00:09:56,319 --> 00:09:59,319
+No. Pero puede hacer muy difícil decirle que no.
+
+210
+00:09:59,645 --> 00:10:02,205
+Porque el próximo jefe no solo hereda los chips.
+
+211
+00:10:02,697 --> 00:10:06,076
+Hereda China, las reglas de exportación y el Congreso.
+
+212
+00:10:06,117 --> 00:10:10,027
+Y el primero de diciembre, Jensen debe ir ante tres comités de la Cámara.
+
+213
+00:10:10,781 --> 00:10:13,021
+El que se fue todavía tiene que responder.
+
+214
+00:10:14,499 --> 00:10:21,489
+En dos mil trece, el fundador de TSMC, la empresa que fabrica los chips de Nvidia, le ofreció a Jensen dirigirla.
+
+215
+00:10:21,846 --> 00:10:23,086
+Jensen dijo que no.
+
+216
+00:10:23,265 --> 00:10:24,415
+Ya tenía un trabajo.
+
+217
+00:10:24,715 --> 00:10:25,675
+Ya no lo tiene.
+
+218
+00:10:25,931 --> 00:10:28,428
+Nvidia seguirá ganando dinero por años.
+
+219
+00:10:28,483 --> 00:10:30,803
+Chips planeados hasta dos mil veintiocho.
+
+220
+00:10:31,208 --> 00:10:32,778
+El peligro no es caer.
+
+221
+00:10:32,832 --> 00:10:36,492
+Es que nadie al mando cobra por hacer la próxima apuesta como CUDA.
+
+222
+00:10:37,061 --> 00:10:40,611
+Y ahora mismo, nadie sabe quién tendrá el derecho de hacerla.
+

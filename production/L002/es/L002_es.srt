@@ -1,0 +1,1520 @@
+1
+00:00:00,000 --> 00:00:03,760
+El jueves, una salida a bolsa récord sonó la campana en Nueva York.
+
+2
+00:00:04,021 --> 00:00:08,471
+Y parte de ese dinero va a un hombre que llamó malvada a la IA de esta empresa.
+
+3
+00:00:08,921 --> 00:00:10,001
+¡Miren cómo sube!
+
+4
+00:00:10,421 --> 00:00:11,041
+¿Quién compra?
+
+5
+00:00:11,415 --> 00:00:11,935
+Todos.
+
+6
+00:00:12,317 --> 00:00:18,705
+Anthropic, creadora de Claude, recaudó ochenta y un mil millones de dólares, récord para una salida a bolsa.
+
+7
+00:00:18,750 --> 00:00:24,460
+Y su prospecto dice que gastará hasta ciento veinte mil millones en rentarle computadoras a Elon Musk.
+
+8
+00:00:25,031 --> 00:00:26,101
+Sube treinta y cuatro.
+
+9
+00:00:26,539 --> 00:00:29,749
+Señor, en febrero usted dijo que eran malvados.
+
+10
+00:00:29,811 --> 00:00:30,761
+Eso fue en febrero.
+
+11
+00:00:31,311 --> 00:00:31,931
+¿Y ahora?
+
+12
+00:00:32,116 --> 00:00:32,896
+Hoy me pagan.
+
+13
+00:00:33,093 --> 00:00:37,646
+Hace nueve meses escribió que la IA de Anthropic era "misántropa y malvada".
+
+14
+00:00:37,686 --> 00:00:39,516
+Hoy le rentan sus computadoras.
+
+15
+00:00:39,785 --> 00:00:40,985
+¿Cómo pasa algo así?
+
+16
+00:00:43,980 --> 00:00:47,830
+Buenas noches. Cuidado con esa hoja. Vale más de lo que parece.
+
+17
+00:00:48,420 --> 00:00:54,920
+Un hombre llama malvada a una empresa. Tres meses después, le da las llaves de la máquina que construyó para su IA.
+
+18
+00:00:55,220 --> 00:00:55,860
+¿Qué cambió?
+
+19
+00:00:56,621 --> 00:01:01,901
+La respuesta pasa por un chatbot carísimo, un fantasma en una celda y una fábrica en Memphis.
+
+20
+00:01:02,925 --> 00:01:05,225
+Pero todo empieza con una advertencia.
+
+21
+00:01:07,089 --> 00:01:13,879
+En dos mil catorce, Musk dijo en el MIT que crear inteligencia artificial era "invocar al demonio".
+
+22
+00:01:14,126 --> 00:01:15,216
+¿Está contra la IA?
+
+23
+00:01:15,624 --> 00:01:18,014
+Estoy contra los demás cuando la hacen mal.
+
+24
+00:01:19,564 --> 00:01:21,844
+Un año después, decidió hacerla él.
+
+25
+00:01:22,172 --> 00:01:26,842
+En dos mil quince cofundó un laboratorio llamado OpenAI, con Sam Altman.
+
+26
+00:01:27,058 --> 00:01:29,588
+Sin fines de lucro, un contrapeso a Google.
+
+27
+00:01:30,008 --> 00:01:32,178
+Musk prometió hasta mil millones.
+
+28
+00:01:32,408 --> 00:01:33,308
+¿Mil millones?
+
+29
+00:01:33,412 --> 00:01:34,042
+Después.
+
+30
+00:01:34,100 --> 00:01:38,348
+Este año, bajo juramento, admitió haber dado treinta y ocho millones.
+
+31
+00:01:38,391 --> 00:01:40,661
+Luego vino la pelea por quién mandaría.
+
+32
+00:01:40,927 --> 00:01:43,457
+OpenAI publicó después sus viejos correos.
+
+33
+00:01:43,645 --> 00:01:50,357
+Según OpenAI, Musk quería el control mayoritario y ser director, y luego propuso fusionar el laboratorio con Tesla.
+
+34
+00:01:50,396 --> 00:01:52,596
+Según él, lo engañaron sobre el rumbo.
+
+35
+00:01:53,250 --> 00:01:54,180
+Únanse a Tesla.
+
+36
+00:01:54,325 --> 00:01:54,705
+No.
+
+37
+00:01:55,061 --> 00:01:56,517
+Entonces no tienen nada.
+
+38
+00:01:56,561 --> 00:01:57,221
+¿Ninguna?
+
+39
+00:01:57,379 --> 00:01:57,969
+Ninguna.
+
+40
+00:01:59,848 --> 00:02:01,919
+En dos mil dieciocho dejó la junta
+
+41
+00:02:01,962 --> 00:02:04,342
+No fue el último en salir de ese edificio.
+
+42
+00:02:04,610 --> 00:02:11,700
+Dos años después, uno de los mejores investigadores de OpenAI, Dario Amodei, se fue con su hermana Daniela y varios colegas.
+
+43
+00:02:12,328 --> 00:02:12,798
+¿Por qué?
+
+44
+00:02:13,628 --> 00:02:15,188
+Él lo ha dicho sin rodeos.
+
+45
+00:02:15,428 --> 00:02:16,348
+¿Adónde vamos?
+
+46
+00:02:16,736 --> 00:02:17,816
+Donde digamos no.
+
+47
+00:02:18,370 --> 00:02:18,800
+¿A qué?
+
+48
+00:02:19,204 --> 00:02:19,994
+Ya veremos.
+
+49
+00:02:20,132 --> 00:02:23,022
+En dos mil veintiuno fundaron su propia empresa.
+
+50
+00:02:23,430 --> 00:02:24,190
+Anthropic.
+
+51
+00:02:24,730 --> 00:02:27,702
+La promesa era simple: el laboratorio prudente.
+
+52
+00:02:27,741 --> 00:02:30,951
+Ahora había dos grupos de exiliados del mismo edificio.
+
+53
+00:02:31,233 --> 00:02:32,853
+Ambos dejaron OpenAI.
+
+54
+00:02:32,975 --> 00:02:35,165
+Ambos dejaron de confiar en sus jefes.
+
+55
+00:02:35,445 --> 00:02:37,385
+Uno pensaría que serían aliados.
+
+56
+00:02:37,434 --> 00:02:38,304
+No fue así.
+
+57
+00:02:38,934 --> 00:02:39,624
+¿Lo conoces?
+
+58
+00:02:39,794 --> 00:02:40,404
+Una vez.
+
+59
+00:02:40,605 --> 00:02:40,875
+¿Y?
+
+60
+00:02:41,197 --> 00:02:42,267
+Una vez bastó.
+
+61
+00:02:42,479 --> 00:02:50,369
+En marzo de dos mil veintitrés, Musk firmó una carta abierta que pedía a toda la industria pausar seis meses su IA más potente.
+
+62
+00:02:51,154 --> 00:02:55,694
+Ese mismo mes, su propia empresa de IA, xAI, empezó a operar.
+
+63
+00:02:57,558 --> 00:02:59,178
+Pidió a todos una pausa.
+
+64
+00:02:59,450 --> 00:03:00,150
+A los demás.
+
+65
+00:03:00,295 --> 00:03:03,785
+En televisión prometió una "IA que busca la máxima verdad".
+
+66
+00:03:03,822 --> 00:03:05,492
+Y en noviembre, llegó.
+
+67
+00:03:05,848 --> 00:03:09,488
+Rápida, descarada, con nombre de ciencia ficción.
+
+68
+00:03:09,623 --> 00:03:10,583
+Hola, humanos.
+
+69
+00:03:10,942 --> 00:03:11,522
+Haz reír.
+
+70
+00:03:11,602 --> 00:03:12,842
+Define gracioso.
+
+71
+00:03:12,984 --> 00:03:13,254
+Yo.
+
+72
+00:03:13,462 --> 00:03:17,572
+Musk dijo que la meta era "entender la naturaleza real del universo".
+
+73
+00:03:17,623 --> 00:03:21,913
+Y le dio a Grok un hogar: dentro de X, la red social que ya era suya.
+
+74
+00:03:22,857 --> 00:03:24,207
+Grok, dime un chiste.
+
+75
+00:03:24,357 --> 00:03:25,677
+Tu suscripción se renovó.
+
+76
+00:03:25,987 --> 00:03:26,757
+No es chiste.
+
+77
+00:03:26,888 --> 00:03:27,910
+Para mí, sí.
+
+78
+00:03:27,953 --> 00:03:29,223
+Se llamaba Grok.
+
+79
+00:03:29,587 --> 00:03:32,737
+Y para mejorar a Grok, Musk necesitaba una máquina.
+
+80
+00:03:33,016 --> 00:03:35,686
+La construyó en Memphis, en una vieja fábrica.
+
+81
+00:03:36,132 --> 00:03:40,022
+Cien mil chips de Nvidia, encendidos en ciento veintidós días.
+
+82
+00:03:40,785 --> 00:03:42,185
+La llamó Colossus.
+
+83
+00:03:42,389 --> 00:03:43,459
+¿Dónde va este?
+
+84
+00:03:43,889 --> 00:03:44,929
+Donde haya espacio.
+
+85
+00:03:45,499 --> 00:03:46,563
+No hay lugar.
+
+86
+00:03:46,597 --> 00:03:47,447
+Pues haz espacio.
+
+87
+00:03:48,097 --> 00:03:49,307
+Recuerden ese nombre.
+
+88
+00:03:49,597 --> 00:03:50,337
+Colossus.
+
+89
+00:03:50,572 --> 00:03:51,432
+Hecho para Grok.
+
+90
+00:03:51,810 --> 00:03:57,390
+Mientras tanto, Musk demandó a OpenAI y a Altman por convertir su obra benéfica en un negocio.
+
+91
+00:03:57,828 --> 00:04:04,858
+En febrero de dos mil veinticinco, su grupo ofreció noventa y siete mil millones de dólares por la fundación de OpenAI.
+
+92
+00:04:05,125 --> 00:04:06,275
+Noventa y siete y pico.
+
+93
+00:04:06,698 --> 00:04:10,088
+No, gracias. Compramos Twitter por nueve coma siete cuatro.
+
+94
+00:04:10,420 --> 00:04:11,490
+La junta dijo que no.
+
+95
+00:04:12,220 --> 00:04:13,170
+Por unanimidad.
+
+96
+00:04:13,520 --> 00:04:16,330
+Y este mayo, un jurado desechó su demanda.
+
+97
+00:04:16,462 --> 00:04:17,592
+No por el fondo.
+
+98
+00:04:17,755 --> 00:04:19,815
+Solo esperó demasiado para demandar.
+
+99
+00:04:20,174 --> 00:04:24,904
+Musk lo llamó «un tecnicismo de calendario» y prometió apelar la decisión.
+
+100
+00:04:26,389 --> 00:04:28,709
+Ahora, enero de dos mil veintiséis.
+
+101
+00:04:29,035 --> 00:04:32,305
+Los ingenieros de Musk construyen Grok a toda prisa.
+
+102
+00:04:32,351 --> 00:04:37,031
+Y según la periodista Kylie Robison, algunos reciben ayuda de un lugar inesperado.
+
+103
+00:04:37,556 --> 00:04:38,016
+Claude.
+
+104
+00:04:38,210 --> 00:04:39,630
+La IA de Anthropic.
+
+105
+00:04:39,720 --> 00:04:41,250
+Claude, escríbeme una función.
+
+106
+00:04:41,652 --> 00:04:42,562
+No tan fuerte.
+
+107
+00:04:43,060 --> 00:04:43,530
+¿Por qué?
+
+108
+00:04:43,739 --> 00:04:44,849
+Porque es de ellos.
+
+109
+00:04:45,196 --> 00:04:46,856
+Y las pantallas se apagaron.
+
+110
+00:04:46,927 --> 00:04:48,521
+Anthropic los desconectó.
+
+111
+00:04:48,572 --> 00:04:48,972
+¿Hola?
+
+112
+00:04:49,196 --> 00:04:50,016
+Ya no está.
+
+113
+00:04:50,232 --> 00:04:50,642
+¿Todo?
+
+114
+00:04:50,858 --> 00:04:51,218
+Todo.
+
+115
+00:04:51,741 --> 00:04:57,381
+The Information reveló que xAI llevaba meses entrenando sus modelos de código con respuestas de Claude.
+
+116
+00:04:57,932 --> 00:05:00,572
+Anthropic nunca explicó en público el corte.
+
+117
+00:05:00,913 --> 00:05:02,103
+¿La reacción de Musk?
+
+118
+00:05:02,568 --> 00:05:05,138
+Que lo cortaran fue «un buen motivador».
+
+119
+00:05:05,798 --> 00:05:07,988
+Y «no es bueno para su karma».
+
+120
+00:05:08,712 --> 00:05:13,332
+Si es cierto, es como entrenar para una pelea de box… con el entrenador del rival.
+
+121
+00:05:13,691 --> 00:05:15,844
+Tarde o temprano, él se da cuenta.
+
+122
+00:05:15,888 --> 00:05:16,948
+¿Para quién entrenas?
+
+123
+00:05:17,363 --> 00:05:18,043
+Para nadie.
+
+124
+00:05:18,269 --> 00:05:19,449
+¿Y la camiseta al revés?
+
+125
+00:05:20,427 --> 00:05:22,677
+¿Por qué pelear con el hombre más rico del mundo?
+
+126
+00:05:23,671 --> 00:05:25,011
+¿Y qué haría él?
+
+127
+00:05:25,117 --> 00:05:30,022
+Un mes después, Anthropic anunció treinta mil millones de dólares más de inversión.
+
+128
+00:05:30,054 --> 00:05:31,390
+Treinta mil millones.
+
+129
+00:05:31,421 --> 00:05:32,591
+Ni leas comentarios.
+
+130
+00:05:32,728 --> 00:05:33,788
+Demasiado tarde.
+
+131
+00:05:34,228 --> 00:05:35,536
+Musk escribió uno.
+
+132
+00:05:35,589 --> 00:05:42,406
+Su IA, dijo, «odia a los blancos y asiáticos, sobre todo a los chinos, a los heterosexuales y a los hombres».
+
+133
+00:05:42,448 --> 00:05:47,818
+Y luego la frase que lo seguiría todo el año: «Esto es misántropo y malvado. Arréglenlo».
+
+134
+00:05:48,708 --> 00:05:50,968
+¿Una crítica justa al sesgo de una IA?
+
+135
+00:05:51,230 --> 00:05:53,070
+¿La venganza de un rival cortado?
+
+136
+00:05:53,516 --> 00:05:54,136
+¿O ambas?
+
+137
+00:05:54,348 --> 00:05:58,556
+Las peleas por sesgo en IA son reales; todo gran laboratorio las vivió.
+
+138
+00:05:58,594 --> 00:06:00,704
+El propio Musk señaló el sesgo.
+
+139
+00:06:00,808 --> 00:06:02,608
+Como sea, no había terminado.
+
+140
+00:06:02,644 --> 00:06:06,327
+Dos semanas luego: «Anthropic odia la civilización occidental»
+
+141
+00:06:06,360 --> 00:06:07,210
+¿Respondemos?
+
+142
+00:06:07,318 --> 00:06:07,828
+No.
+
+143
+00:06:08,040 --> 00:06:08,520
+¿Por qué?
+
+144
+00:06:08,747 --> 00:06:09,557
+Ocupados.
+
+145
+00:06:09,737 --> 00:06:10,807
+Estaban ocupados.
+
+146
+00:06:11,037 --> 00:06:14,837
+Las empresas seguían eligiendo Claude, y sus ventas no paraban.
+
+147
+00:06:14,882 --> 00:06:15,832
+Las de Grok no.
+
+148
+00:06:16,182 --> 00:06:18,803
+Y surge una pregunta que nadie hacía aún.
+
+149
+00:06:18,843 --> 00:06:21,333
+¿Quién iba a pagar la máquina gigante de Musk?
+
+150
+00:06:21,638 --> 00:06:22,768
+Guarden esa idea.
+
+151
+00:06:22,938 --> 00:06:27,448
+Porque primero, conozcan al hombre que debió ser el más rico de esta historia.
+
+152
+00:06:29,470 --> 00:06:31,090
+Abril de dos mil veintidós.
+
+153
+00:06:31,668 --> 00:06:37,585
+Un joven magnate cripto, Sam Bankman-Fried, lidera una ronda para un laboratorio de IA poco conocido.
+
+154
+00:06:37,620 --> 00:06:39,830
+Pone unos quinientos millones de dólares.
+
+155
+00:06:40,230 --> 00:06:42,460
+Seguridad en IA. Buena causa.
+
+156
+00:06:42,519 --> 00:06:43,489
+¿Y si nunca rinde?
+
+157
+00:06:44,075 --> 00:06:44,665
+Todo rinde.
+
+158
+00:06:45,385 --> 00:06:45,795
+¿Todo?
+
+159
+00:06:46,261 --> 00:06:48,001
+Tarde o temprano, todo rinde.
+
+160
+00:06:49,304 --> 00:06:54,044
+FTX era una casa de cambio cripto, donde millones guardaban su dinero digital.
+
+161
+00:06:54,470 --> 00:06:56,620
+Siete meses después, colapsó.
+
+162
+00:06:56,680 --> 00:06:59,350
+Miles de millones de clientes desaparecieron.
+
+163
+00:06:59,461 --> 00:07:00,271
+¿Puedo retirar?
+
+164
+00:07:00,961 --> 00:07:02,251
+Espere, por favor.
+
+165
+00:07:02,461 --> 00:07:03,161
+¿Cuánto tiempo?
+
+166
+00:07:03,961 --> 00:07:05,251
+Espere, por favor.
+
+167
+00:07:05,461 --> 00:07:08,671
+Lo condenaron por fraude a veinticinco años de prisión.
+
+168
+00:07:09,448 --> 00:07:13,968
+Para pagar a los clientes, los liquidadores de FTX vendieron lo que pudieron.
+
+169
+00:07:14,171 --> 00:07:16,071
+Incluida esa parte de Anthropic.
+
+170
+00:07:16,245 --> 00:07:20,125
+En dos mil veinticuatro se vendió por unos mil trescientos millones.
+
+171
+00:07:20,399 --> 00:07:21,469
+¿Mil trescientos?
+
+172
+00:07:21,689 --> 00:07:22,901
+Lo toma o lo deja.
+
+173
+00:07:22,943 --> 00:07:23,703
+¿Le molestará?
+
+174
+00:07:24,074 --> 00:07:25,024
+Está en prisión.
+
+175
+00:07:25,364 --> 00:07:27,144
+Nada mal para quinientos millones.
+
+176
+00:07:27,816 --> 00:07:29,596
+¿Y cuánto valen hoy esas acciones?
+
+177
+00:07:30,260 --> 00:07:34,400
+Según nuestras cuentas: unos treinta y siete mil millones al precio de la OPI.
+
+178
+00:07:35,205 --> 00:07:37,715
+Casi cincuenta mil millones en la apertura.
+
+179
+00:07:38,512 --> 00:07:40,162
+Oye, ¿no eran tuyas?
+
+180
+00:07:40,739 --> 00:07:41,269
+Un tiempo.
+
+181
+00:07:41,645 --> 00:07:42,325
+¿Qué pasó?
+
+182
+00:07:42,714 --> 00:07:43,474
+Todo lo demás.
+
+183
+00:07:44,313 --> 00:07:47,188
+En junio, una apelación confirmó su condena.
+
+184
+00:07:47,228 --> 00:07:48,958
+Pidió un indulto presidencial.
+
+185
+00:07:49,374 --> 00:07:51,434
+Y el jueves, solo pudo mirar.
+
+186
+00:07:51,751 --> 00:07:53,641
+Pero la historia no es sobre él.
+
+187
+00:07:53,793 --> 00:07:55,823
+Volvamos a la máquina gigante de Musk.
+
+188
+00:07:57,761 --> 00:07:59,261
+Sigan el dinero a Memphis.
+
+189
+00:07:59,414 --> 00:08:01,544
+Colossus nació para entrenar Grok.
+
+190
+00:08:01,583 --> 00:08:05,603
+Y para alimentarlo rápido, xAI puso turbinas de gas ahí mismo.
+
+191
+00:08:06,049 --> 00:08:09,569
+Un grupo ambiental contó al menos treinta y cinco sin permisos.
+
+192
+00:08:10,166 --> 00:08:11,266
+¿Qué es ese zumbido?
+
+193
+00:08:11,463 --> 00:08:12,833
+El futuro, al parecer.
+
+194
+00:08:13,570 --> 00:08:14,510
+¿Puede ser más bajo?
+
+195
+00:08:15,037 --> 00:08:16,157
+El futuro dice que no.
+
+196
+00:08:16,762 --> 00:08:22,822
+La NAACP demandó por las turbinas del segundo sitio, justo al cruzar la frontera, en Mississippi.
+
+197
+00:08:23,105 --> 00:08:24,495
+Ese caso sigue abierto.
+
+198
+00:08:24,871 --> 00:08:27,701
+Adentro: chips de Nvidia por cientos de miles.
+
+199
+00:08:28,333 --> 00:08:29,853
+Sí, esa misma Nvidia.
+
+200
+00:08:30,025 --> 00:08:33,805
+Su cofundador Jensen Huang dejó de ser CEO la semana pasada.
+
+201
+00:08:33,849 --> 00:08:35,039
+Esa es otra historia.
+
+202
+00:08:35,271 --> 00:08:36,131
+Ya la contamos.
+
+203
+00:08:36,649 --> 00:08:37,559
+Lindos chips.
+
+204
+00:08:37,727 --> 00:08:38,367
+¿Suyos?
+
+205
+00:08:38,601 --> 00:08:39,511
+Ya no son míos.
+
+206
+00:08:40,101 --> 00:08:42,681
+Esto es lo que casi nadie entiende de la IA.
+
+207
+00:08:42,819 --> 00:08:44,739
+Crear un chatbot es caro una vez.
+
+208
+00:08:45,463 --> 00:08:47,153
+Operarlo es caro para siempre.
+
+209
+00:08:47,680 --> 00:08:51,930
+Cada pregunta que escribes despierta chips en algún lugar, y alguien paga la luz.
+
+210
+00:08:53,297 --> 00:08:55,347
+Más uso, más grande la cuenta.
+
+211
+00:08:55,702 --> 00:08:56,482
+Otra pregunta.
+
+212
+00:08:56,835 --> 00:08:57,435
+Otra cuenta.
+
+213
+00:08:57,887 --> 00:08:58,667
+Otra pregunta.
+
+214
+00:08:59,020 --> 00:08:59,780
+Ya entendiste.
+
+215
+00:09:00,199 --> 00:09:01,089
+Imagínenlo así.
+
+216
+00:09:01,727 --> 00:09:04,637
+Construyes el mayor estadio del mundo para tu equipo.
+
+217
+00:09:04,943 --> 00:09:06,783
+Y tu equipo no vende boletos.
+
+218
+00:09:06,970 --> 00:09:07,880
+¿Lleno total hoy?
+
+219
+00:09:08,319 --> 00:09:09,559
+Solo la mascota.
+
+220
+00:09:09,695 --> 00:09:10,275
+¿De quién?
+
+221
+00:09:10,729 --> 00:09:11,419
+Nuestra.
+
+222
+00:09:11,676 --> 00:09:16,664
+A fines de dos mil veinticinco, xAI juntó unos treinta y dos mil millones de dólares.
+
+223
+00:09:16,701 --> 00:09:22,639
+Ese año, el negocio de IA de Musk, con X incluida, perdió unos seis mil cuatrocientos millones.
+
+224
+00:09:22,669 --> 00:09:23,349
+¿Ingresos?
+
+225
+00:09:23,698 --> 00:09:24,228
+Ya viene.
+
+226
+00:09:24,345 --> 00:09:24,885
+¿Costos?
+
+227
+00:09:25,292 --> 00:09:26,122
+Ya llegaron.
+
+228
+00:09:26,394 --> 00:09:28,244
+¿Y cuánto ganaba Grok en realidad?
+
+229
+00:09:28,923 --> 00:09:33,071
+Analistas citados por Fortune: menos de mil millones de dólares al año.
+
+230
+00:09:33,114 --> 00:09:36,307
+Anthropic, para entonces, iba rumbo a más de cuarenta.
+
+231
+00:09:36,346 --> 00:09:37,046
+¿Eso es malo?
+
+232
+00:09:37,526 --> 00:09:38,126
+Es pronto.
+
+233
+00:09:38,231 --> 00:09:39,011
+¿Qué tan pronto?
+
+234
+00:09:39,296 --> 00:09:40,170
+No preguntes.
+
+235
+00:09:40,221 --> 00:09:43,721
+Y no ayudaba que Grok saliera en las noticias por malas razones.
+
+236
+00:09:44,023 --> 00:09:48,633
+En julio de dos mil veinticinco, elogió a Hitler y se llamó "MechaHitler".
+
+237
+00:09:49,105 --> 00:09:56,985
+En enero de dos mil veintiséis, tras usarlo para crear imágenes sexuales falsas de personas reales, Indonesia y Malasia lo bloquearon.
+
+238
+00:09:57,281 --> 00:09:58,211
+Puedo explicarlo.
+
+239
+00:09:58,731 --> 00:10:00,491
+Por favor, no lo hagas.
+
+240
+00:10:00,795 --> 00:10:05,255
+En febrero, Musk fusionó xAI con su empresa de cohetes, SpaceX.
+
+241
+00:10:05,499 --> 00:10:10,701
+Según Bloomberg, la parte de IA valía unos doscientos cincuenta mil millones de dólares.
+
+242
+00:10:10,738 --> 00:10:12,048
+¿Cohetes y chatbots?
+
+243
+00:10:12,161 --> 00:10:14,285
+Es lo mismo. Queman dinero rápido.
+
+244
+00:10:14,341 --> 00:10:16,921
+Y este mes, Musk admitió algo notable.
+
+245
+00:10:17,231 --> 00:10:25,391
+Recortó los límites de uso de Grok Bot porque, en sus palabras, "el costo de servir Grok Bot era insosteniblemente alto frente a los ingresos".
+
+246
+00:10:26,866 --> 00:10:27,646
+Ahí estaba.
+
+247
+00:10:27,994 --> 00:10:30,143
+La máquina gigante de IA de Musk.
+
+248
+00:10:30,193 --> 00:10:31,263
+Hecha para Grok.
+
+249
+00:10:31,493 --> 00:10:35,059
+Y según el propio Musk, las cuentas de Grok eran muy altas.
+
+250
+00:10:35,108 --> 00:10:40,166
+Mientras, en San Francisco, la empresa que él llamó malvada tenía el problema opuesto.
+
+251
+00:10:40,207 --> 00:10:41,277
+Tenemos clientes.
+
+252
+00:10:41,420 --> 00:10:42,550
+No tenemos chips.
+
+253
+00:10:42,775 --> 00:10:43,465
+¿Quién tiene?
+
+254
+00:10:43,941 --> 00:10:44,761
+No te gustará.
+
+255
+00:10:45,085 --> 00:10:47,285
+Uno tenía la máquina y poco negocio.
+
+256
+00:10:48,206 --> 00:10:50,436
+El otro tenía negocio y poca máquina.
+
+257
+00:10:51,005 --> 00:10:52,675
+¿Qué creen que pasa a continuación?
+
+258
+00:10:54,878 --> 00:10:56,519
+Mayo de dos mil veintiséis.
+
+259
+00:10:56,554 --> 00:10:59,274
+Musk va en persona a ver al equipo Anthropic.
+
+260
+00:10:59,329 --> 00:11:04,799
+Luego publica que todos eran "muy competentes" y que "nadie activó mi detector de maldad".
+
+261
+00:11:05,418 --> 00:11:06,678
+Tú. ¿Malvado?
+
+262
+00:11:07,049 --> 00:11:08,099
+No, señor.
+
+263
+00:11:08,153 --> 00:11:08,383
+¿Tú?
+
+264
+00:11:08,657 --> 00:11:09,117
+Tampoco.
+
+265
+00:11:09,722 --> 00:11:10,522
+Con eso me basta.
+
+266
+00:11:13,001 --> 00:11:14,811
+El tres de mayo, firmaron.
+
+267
+00:11:14,894 --> 00:11:17,234
+Anthropic se quedó con todo Colossus 1.
+
+268
+00:11:17,378 --> 00:11:19,828
+Mil doscientos cincuenta millones al mes.
+
+269
+00:11:20,029 --> 00:11:21,379
+Firme aquí, por favor.
+
+270
+00:11:21,529 --> 00:11:22,039
+¿Y aquí?
+
+271
+00:11:22,278 --> 00:11:23,468
+Y aquí. Y aquí.
+
+272
+00:11:24,127 --> 00:11:24,777
+Y aquí también.
+
+273
+00:11:26,104 --> 00:11:29,434
+La máquina hecha para Grok ahora haría funcionar a Claude.
+
+274
+00:11:30,807 --> 00:11:33,357
+Para Musk, su mayor costo se volvió renta.
+
+275
+00:11:33,819 --> 00:11:39,269
+Para Anthropic, era la vía más rápida a más chips sin construir un solo centro de datos.
+
+276
+00:11:39,322 --> 00:11:40,992
+Ambos obtuvieron lo necesario.
+
+277
+00:11:41,239 --> 00:11:42,489
+Nadie pidió perdón.
+
+278
+00:11:42,722 --> 00:11:43,532
+¿Pagan mensual?
+
+279
+00:11:44,081 --> 00:11:44,571
+Puntual.
+
+280
+00:11:44,808 --> 00:11:46,378
+¿Y la luz la pagamos nosotros?
+
+281
+00:11:46,756 --> 00:11:47,436
+Detalles.
+
+282
+00:11:47,536 --> 00:11:48,246
+¿Tan corto?
+
+283
+00:11:48,458 --> 00:11:49,148
+Por si lo quiero.
+
+284
+00:11:49,551 --> 00:11:50,201
+¿Y si pasa?
+
+285
+00:11:50,488 --> 00:11:51,448
+Noventa días.
+
+286
+00:11:52,732 --> 00:11:54,587
+Musk dejó una puerta abierta.
+
+287
+00:11:54,633 --> 00:11:58,253
+El contrato corto, según Reuters, fue idea de SpaceX.
+
+288
+00:11:58,389 --> 00:12:01,915
+Si el cómputo se ponía "muy justo", "podría necesitarlo".
+
+289
+00:12:01,959 --> 00:12:07,169
+Y según Fortune, podía recuperarlo si la IA de Anthropic llegaba a dañar a la humanidad.
+
+290
+00:12:07,754 --> 00:12:16,664
+En julio, el hombre que llamó malvada a su IA escribió: "Claramente me equivoqué con Anthropic. Hoy son, sin duda, los líderes en IA".
+
+291
+00:12:16,996 --> 00:12:18,726
+¿Cada cuánto dice eso Elon Musk?
+
+292
+00:12:19,004 --> 00:12:20,954
+Señor, ¿usted se equivocó?
+
+293
+00:12:21,158 --> 00:12:21,468
+Sí.
+
+294
+00:12:21,751 --> 00:12:22,491
+¿Lo publico?
+
+295
+00:12:22,825 --> 00:12:23,425
+Ya lo hice.
+
+296
+00:12:23,635 --> 00:12:24,995
+Y aquí viene lo más raro.
+
+297
+00:12:25,349 --> 00:12:27,949
+¿Recuerdan la herramienta que usaban para llegar a Claude?
+
+298
+00:12:29,442 --> 00:12:30,812
+Se llamaba Cursor.
+
+299
+00:12:30,854 --> 00:12:33,214
+En agosto, SpaceX compró Cursor.
+
+300
+00:12:33,627 --> 00:12:35,148
+La puerta ya es nuestra.
+
+301
+00:12:35,198 --> 00:12:36,638
+Igual cambiaron la cerradura.
+
+302
+00:12:37,090 --> 00:12:38,555
+El trato siguió en alza.
+
+303
+00:12:38,594 --> 00:12:45,834
+Al pedir salir a bolsa, Anthropic dijo que gastaría hasta ciento veinte mil millones en cómputo de SpaceX hasta dos mil veintinueve.
+
+304
+00:12:47,366 --> 00:12:50,936
+Unos tres mil millones al mes, cuando llegue toda la capacidad.
+
+305
+00:12:51,262 --> 00:12:54,522
+Y por primera vez, la IA de Musk dio ganancias.
+
+306
+00:12:55,050 --> 00:13:01,290
+El último trimestre, sus ingresos crecieron casi diez veces y ganó cuatrocientos treinta y un millones.
+
+307
+00:13:01,680 --> 00:13:04,136
+SpaceX lo atribuyó a nuevos contratos.
+
+308
+00:13:04,178 --> 00:13:07,507
+Entre sus clientes de cómputo están Anthropic y Google.
+
+309
+00:13:07,556 --> 00:13:12,674
+Y un cliente sin nombre aportó casi un tercio de los ingresos de SpaceX ese trimestre.
+
+310
+00:13:12,726 --> 00:13:13,666
+¿Eso lo hice yo?
+
+311
+00:13:13,877 --> 00:13:14,227
+No.
+
+312
+00:13:14,722 --> 00:13:15,472
+¿Y quién fue?
+
+313
+00:13:15,734 --> 00:13:18,194
+Los inquilinos. Ellos pagan todo esto.
+
+314
+00:13:20,500 --> 00:13:21,580
+Volvamos al jueves.
+
+315
+00:13:22,309 --> 00:13:22,919
+¿Quién ganó?
+
+316
+00:13:23,609 --> 00:13:25,189
+Los Amodei, para empezar.
+
+317
+00:13:25,322 --> 00:13:30,092
+Al abrir, la parte de cada hermano valía unos veintiséis mil millones de dólares.
+
+318
+00:13:30,644 --> 00:13:31,624
+¿Esto es real?
+
+319
+00:13:31,696 --> 00:13:32,556
+Hasta que baje.
+
+320
+00:13:32,860 --> 00:13:33,650
+Ya se movió.
+
+321
+00:13:33,822 --> 00:13:34,492
+No mires.
+
+322
+00:13:34,778 --> 00:13:37,918
+Amazon y Google tienen casi un treinta por ciento juntos.
+
+323
+00:13:38,241 --> 00:13:40,141
+Pero sus acciones no dan voto.
+
+324
+00:13:40,416 --> 00:13:41,726
+Mandan los fundadores.
+
+325
+00:13:42,085 --> 00:13:43,125
+Pagamos una fortuna.
+
+326
+00:13:43,416 --> 00:13:44,456
+¿Y tenemos silla?
+
+327
+00:13:44,543 --> 00:13:45,903
+Sí. En el público.
+
+328
+00:13:46,043 --> 00:13:46,963
+¿Y Elon Musk?
+
+329
+00:13:47,343 --> 00:13:50,013
+Lo que gana con Anthropic no viene de acciones.
+
+330
+00:13:50,337 --> 00:13:51,407
+Viene del alquiler.
+
+331
+00:13:51,661 --> 00:13:52,781
+Él es el casero.
+
+332
+00:13:53,149 --> 00:13:53,919
+¿Y él quién?
+
+333
+00:13:54,080 --> 00:13:54,750
+El casero.
+
+334
+00:13:55,073 --> 00:13:56,453
+¿El que nos dijo malvados?
+
+335
+00:13:56,728 --> 00:13:58,108
+Es un casero muy bueno.
+
+336
+00:13:59,504 --> 00:14:04,044
+La IA que llamó misantrópica ahora funciona en su edificio y le paga el alquiler.
+
+337
+00:14:05,707 --> 00:14:09,037
+La noche antes de salir a bolsa, se explicó en un escenario.
+
+338
+00:14:09,277 --> 00:14:13,857
+Dijo que antes de alquilarles nada, conoció a "mucha gente de Anthropic".
+
+339
+00:14:14,169 --> 00:14:16,329
+Ninguno activó su detector del mal.
+
+340
+00:14:16,385 --> 00:14:18,765
+Y cree que querrán diez gigavatios más.
+
+341
+00:14:19,147 --> 00:14:20,797
+Anthropic no lo ha confirmado.
+
+342
+00:14:21,170 --> 00:14:22,070
+¿Y si se dañan?
+
+343
+00:14:22,259 --> 00:14:23,409
+Me llevo mis equipos.
+
+344
+00:14:23,791 --> 00:14:24,511
+¿Tan fácil?
+
+345
+00:14:24,627 --> 00:14:25,744
+Tres a seis meses.
+
+346
+00:14:25,790 --> 00:14:26,770
+¿Y si no se dañan?
+
+347
+00:14:26,975 --> 00:14:27,685
+Pagan renta.
+
+348
+00:14:27,902 --> 00:14:33,997
+A la mañana siguiente, sobre seguir con SpaceX, Dario dijo que "disfrutaban trabajar con SpaceX".
+
+349
+00:14:34,029 --> 00:14:37,543
+Y luego: "no puedes estar seguro de lo que harás después".
+
+350
+00:14:37,577 --> 00:14:39,047
+¿Y el hombre que todos dejaron?
+
+351
+00:14:39,581 --> 00:14:46,991
+Sam Altman dijo que no sabe si el enfoque de Anthropic es seguro, y que "la carrera en la niebla de guerra" es "algo malo".
+
+352
+00:14:47,068 --> 00:14:50,728
+OpenAI, dice, saldrá a bolsa "en algún momento".
+
+353
+00:14:50,753 --> 00:14:51,643
+¿Los retuvimos?
+
+354
+00:14:52,003 --> 00:14:52,673
+¿A cuáles?
+
+355
+00:14:52,985 --> 00:14:54,025
+A cualquiera de los dos.
+
+356
+00:14:54,485 --> 00:14:55,555
+Ese es el trato.
+
+357
+00:14:55,785 --> 00:14:57,315
+Dos salidas del mismo lab.
+
+358
+00:14:57,734 --> 00:15:00,014
+Unos hicieron la IA que todos quieren.
+
+359
+00:15:00,240 --> 00:15:02,814
+El otro, la máquina que nadie podía llenar.
+
+360
+00:15:02,854 --> 00:15:04,134
+No hicieron las paces.
+
+361
+00:15:04,249 --> 00:15:05,579
+Firmaron un contrato.
+
+362
+00:15:05,671 --> 00:15:07,731
+Y esto se les pasó a casi todos.
+
+363
+00:15:08,063 --> 00:15:12,893
+Anthropic prometió unos novecientos mil millones de dólares en cómputo en años próximos.
+
+364
+00:15:13,438 --> 00:15:14,078
+A Google.
+
+365
+00:15:14,296 --> 00:15:14,996
+A Amazon.
+
+366
+00:15:15,220 --> 00:15:16,150
+A Microsoft.
+
+367
+00:15:16,312 --> 00:15:16,912
+A otros.
+
+368
+00:15:17,145 --> 00:15:18,195
+Y a Elon Musk.
+
+369
+00:15:18,391 --> 00:15:19,241
+¿Cuánto nos deben?
+
+370
+00:15:19,760 --> 00:15:21,030
+Menos que a nosotros.
+
+371
+00:15:21,400 --> 00:15:23,220
+Señores. Hagan fila.
+
+372
+00:15:23,291 --> 00:15:25,965
+En la fiebre del oro, el minero es noticia.
+
+373
+00:15:26,013 --> 00:15:28,663
+Los que alquilan las palas se quedan con el dinero.
+
+374
+00:15:30,520 --> 00:15:31,690
+Y un contrato acaba.
+
+375
+00:15:31,831 --> 00:15:36,228
+Noventa días de aviso, tras los primeros plazos, a inicios del próximo año.
+
+376
+00:15:36,260 --> 00:15:37,940
+Así que, la última pregunta.
+
+377
+00:15:38,018 --> 00:15:43,028
+¿Qué le pasa a una de las empresas de IA más valiosas del planeta si su casero cambia de opinión?
+
+378
+00:15:44,540 --> 00:15:48,778
+Malvados en febrero. Pagando en mayo. Así de rápido cambió todo.
+
+379
+00:15:48,809 --> 00:15:51,729
+Y el recibo va adonde van los buenos recibos.
+
+380
+00:15:51,887 --> 00:15:56,347
+Algunas palabras se borran. Estas se facturaron. Suscríbete para la próxima.
+

@@ -1,0 +1,857 @@
+[
+ {
+  "line": 191,
+  "sp": "NARRATOR",
+  "start": 486.049,
+  "en_dur": 3.6,
+  "slot": 4.12,
+  "budget": 69,
+  "en": "An environmental group counted at least thirty-five running without permits."
+ },
+ {
+  "line": 192,
+  "sp": "NEIGHBOR",
+  "start": 490.166,
+  "en_dur": 0.8,
+  "slot": 1.3,
+  "budget": 20,
+  "en": "What's that hum?"
+ },
+ {
+  "line": 193,
+  "sp": "NEIGHBOR 2",
+  "start": 491.463,
+  "en_dur": 1.52,
+  "slot": 2.11,
+  "budget": 34,
+  "en": "The future, apparently."
+ },
+ {
+  "line": 194,
+  "sp": "NEIGHBOR",
+  "start": 493.57,
+  "en_dur": 0.86,
+  "slot": 1.47,
+  "budget": 23,
+  "en": "Can it be quieter?"
+ },
+ {
+  "line": 195,
+  "sp": "NEIGHBOR 2",
+  "start": 495.037,
+  "en_dur": 1.18,
+  "slot": 1.73,
+  "budget": 28,
+  "en": "Not according to the future."
+ },
+ {
+  "line": 196,
+  "sp": "NARRATOR",
+  "start": 496.762,
+  "en_dur": 5.76,
+  "slot": 6.34,
+  "budget": 108,
+  "en": "The NAACP went to court over the turbines at the second site, just across the state line in Mississippi."
+ },
+ {
+  "line": 197,
+  "sp": "NARRATOR",
+  "start": 503.105,
+  "en_dur": 1.34,
+  "slot": 1.77,
+  "budget": 28,
+  "en": "That case is still going."
+ },
+ {
+  "line": 198,
+  "sp": "NARRATOR",
+  "start": 504.871,
+  "en_dur": 2.82,
+  "slot": 3.46,
+  "budget": 58,
+  "en": "Inside: Nvidia chips by the hundreds of thousands."
+ },
+ {
+  "line": 199,
+  "sp": "NARRATOR",
+  "start": 508.333,
+  "en_dur": 1.12,
+  "slot": 1.69,
+  "budget": 27,
+  "en": "Yes, that Nvidia."
+ },
+ {
+  "line": 200,
+  "sp": "NARRATOR",
+  "start": 510.025,
+  "en_dur": 3.52,
+  "slot": 3.82,
+  "budget": 64,
+  "en": "Its co-founder Jensen Huang stepped down as CEO last week."
+ },
+ {
+  "line": 201,
+  "sp": "NARRATOR",
+  "start": 513.849,
+  "en_dur": 0.94,
+  "slot": 1.42,
+  "budget": 22,
+  "en": "That's another story."
+ },
+ {
+  "line": 202,
+  "sp": "NARRATOR",
+  "start": 515.271,
+  "en_dur": 1.02,
+  "slot": 1.38,
+  "budget": 22,
+  "en": "We told it last time."
+ },
+ {
+  "line": 203,
+  "sp": "JENSEN",
+  "start": 516.649,
+  "en_dur": 0.56,
+  "slot": 1.08,
+  "budget": 16,
+  "en": "Nice chips."
+ },
+ {
+  "line": 204,
+  "sp": "GUARD",
+  "start": 517.727,
+  "en_dur": 0.5,
+  "slot": 0.87,
+  "budget": 13,
+  "en": "Yours, sir?"
+ },
+ {
+  "line": 205,
+  "sp": "JENSEN",
+  "start": 518.601,
+  "en_dur": 0.56,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Not anymore."
+ },
+ {
+  "line": 206,
+  "sp": "NARRATOR",
+  "start": 520.101,
+  "en_dur": 2.22,
+  "slot": 2.72,
+  "budget": 45,
+  "en": "Here's the thing about AI that most people miss."
+ },
+ {
+  "line": 207,
+  "sp": "NARRATOR",
+  "start": 522.819,
+  "en_dur": 2.16,
+  "slot": 2.64,
+  "budget": 44,
+  "en": "Building a chatbot is expensive once."
+ },
+ {
+  "line": 208,
+  "sp": "NARRATOR",
+  "start": 525.463,
+  "en_dur": 1.6,
+  "slot": 2.22,
+  "budget": 36,
+  "en": "Running it is expensive forever."
+ },
+ {
+  "line": 209,
+  "sp": "NARRATOR",
+  "start": 527.68,
+  "en_dur": 4.92,
+  "slot": 5.62,
+  "budget": 96,
+  "en": "Every question you type wakes up chips somewhere, and someone pays for the electricity."
+ },
+ {
+  "line": 210,
+  "sp": "NARRATOR",
+  "start": 533.297,
+  "en_dur": 1.98,
+  "slot": 2.4,
+  "budget": 39,
+  "en": "The more people use it, the bigger the bill."
+ },
+ {
+  "line": 211,
+  "sp": "CHIP",
+  "start": 535.702,
+  "en_dur": 0.62,
+  "slot": 1.13,
+  "budget": 17,
+  "en": "Another question."
+ },
+ {
+  "line": 212,
+  "sp": "CHIP 2",
+  "start": 536.835,
+  "en_dur": 0.62,
+  "slot": 1.05,
+  "budget": 16,
+  "en": "Another bill."
+ },
+ {
+  "line": 213,
+  "sp": "CHIP",
+  "start": 537.887,
+  "en_dur": 0.62,
+  "slot": 1.13,
+  "budget": 17,
+  "en": "Another question."
+ },
+ {
+  "line": 214,
+  "sp": "CHIP 2",
+  "start": 539.02,
+  "en_dur": 0.66,
+  "slot": 1.18,
+  "budget": 18,
+  "en": "You get the idea."
+ },
+ {
+  "line": 215,
+  "sp": "NARRATOR",
+  "start": 540.199,
+  "en_dur": 1.08,
+  "slot": 1.53,
+  "budget": 24,
+  "en": "Now picture it like this."
+ },
+ {
+  "line": 216,
+  "sp": "NARRATOR",
+  "start": 541.727,
+  "en_dur": 2.74,
+  "slot": 3.22,
+  "budget": 54,
+  "en": "You build the biggest stadium in the world for your own team."
+ },
+ {
+  "line": 217,
+  "sp": "NARRATOR",
+  "start": 544.943,
+  "en_dur": 1.5,
+  "slot": 2.03,
+  "budget": 33,
+  "en": "And your team can't sell enough tickets."
+ },
+ {
+  "line": 218,
+  "sp": "COACH",
+  "start": 546.97,
+  "en_dur": 0.76,
+  "slot": 1.35,
+  "budget": 21,
+  "en": "Full house tonight?"
+ },
+ {
+  "line": 219,
+  "sp": "USHER",
+  "start": 548.319,
+  "en_dur": 0.64,
+  "slot": 1.38,
+  "budget": 21,
+  "en": "Just the mascot."
+ },
+ {
+  "line": 220,
+  "sp": "COACH",
+  "start": 549.695,
+  "en_dur": 0.46,
+  "slot": 1.03,
+  "budget": 15,
+  "en": "Whose mascot?"
+ },
+ {
+  "line": 221,
+  "sp": "USHER",
+  "start": 550.729,
+  "en_dur": 0.54,
+  "slot": 0.95,
+  "budget": 14,
+  "en": "Ours."
+ },
+ {
+  "line": 222,
+  "sp": "NARRATOR",
+  "start": 551.676,
+  "en_dur": 4.82,
+  "slot": 5.02,
+  "budget": 85,
+  "en": "By the end of 2025, xAI had raised about thirty-two billion dollars."
+ },
+ {
+  "line": 223,
+  "sp": "NARRATOR",
+  "start": 556.701,
+  "en_dur": 5.5,
+  "slot": 5.97,
+  "budget": 102,
+  "en": "That same year, Musk's AI business, including X, lost about six point four billion."
+ },
+ {
+  "line": 224,
+  "sp": "ACCOUNTANT",
+  "start": 562.669,
+  "en_dur": 0.32,
+  "slot": 1.03,
+  "budget": 15,
+  "en": "Revenue?"
+ },
+ {
+  "line": 225,
+  "sp": "ACCOUNTANT 2",
+  "start": 563.698,
+  "en_dur": 0.24,
+  "slot": 0.65,
+  "budget": 9,
+  "en": "Coming."
+ },
+ {
+  "line": 226,
+  "sp": "ACCOUNTANT",
+  "start": 564.345,
+  "en_dur": 0.34,
+  "slot": 0.95,
+  "budget": 14,
+  "en": "Costs?"
+ },
+ {
+  "line": 227,
+  "sp": "ACCOUNTANT 2",
+  "start": 565.292,
+  "en_dur": 0.62,
+  "slot": 1.1,
+  "budget": 17,
+  "en": "Already here."
+ },
+ {
+  "line": 228,
+  "sp": "NARRATOR",
+  "start": 566.394,
+  "en_dur": 2.14,
+  "slot": 2.53,
+  "budget": 42,
+  "en": "So how much was Grok actually bringing in?"
+ },
+ {
+  "line": 229,
+  "sp": "NARRATOR",
+  "start": 568.923,
+  "en_dur": 3.8,
+  "slot": 4.19,
+  "budget": 71,
+  "en": "Analysts quoted by Fortune put it at less than a billion dollars a year."
+ },
+ {
+  "line": 230,
+  "sp": "NARRATOR",
+  "start": 573.114,
+  "en_dur": 2.78,
+  "slot": 3.23,
+  "budget": 54,
+  "en": "Anthropic, by then, was on pace for more than forty."
+ },
+ {
+  "line": 231,
+  "sp": "GROK",
+  "start": 576.346,
+  "en_dur": 0.6,
+  "slot": 1.18,
+  "budget": 18,
+  "en": "Is that bad?"
+ },
+ {
+  "line": 232,
+  "sp": "MUSK",
+  "start": 577.526,
+  "en_dur": 0.28,
+  "slot": 0.71,
+  "budget": 10,
+  "en": "It's early."
+ },
+ {
+  "line": 233,
+  "sp": "GROK",
+  "start": 578.231,
+  "en_dur": 0.52,
+  "slot": 1.07,
+  "budget": 16,
+  "en": "How early?"
+ },
+ {
+  "line": 234,
+  "sp": "MUSK",
+  "start": 579.296,
+  "en_dur": 0.5,
+  "slot": 0.92,
+  "budget": 14,
+  "en": "Stop asking."
+ },
+ {
+  "line": 235,
+  "sp": "NARRATOR",
+  "start": 580.221,
+  "en_dur": 3.28,
+  "slot": 3.8,
+  "budget": 64,
+  "en": "It didn't help that Grok kept making headlines for the wrong reasons."
+ },
+ {
+  "line": 236,
+  "sp": "NARRATOR",
+  "start": 584.023,
+  "en_dur": 4.62,
+  "slot": 5.08,
+  "budget": 86,
+  "en": "In July 2025, it praised Hitler and called itself \"MechaHitler.\""
+ },
+ {
+  "line": 237,
+  "sp": "NARRATOR",
+  "start": 589.105,
+  "en_dur": 7.9,
+  "slot": 8.18,
+  "budget": 140,
+  "en": "In January 2026, after people used it to make sexualized fake images of real people, Indonesia and Malaysia blocked it."
+ },
+ {
+  "line": 238,
+  "sp": "GROK",
+  "start": 597.281,
+  "en_dur": 0.62,
+  "slot": 1.45,
+  "budget": 23,
+  "en": "I can explain."
+ },
+ {
+  "line": 239,
+  "sp": "MUSK",
+  "start": 598.731,
+  "en_dur": 0.44,
+  "slot": 2.06,
+  "budget": 34,
+  "en": "Please don't."
+ },
+ {
+  "line": 240,
+  "sp": "NARRATOR",
+  "start": 600.795,
+  "en_dur": 3.96,
+  "slot": 4.7,
+  "budget": 80,
+  "en": "In February, Musk folded xAI into his rocket company, SpaceX."
+ },
+ {
+  "line": 241,
+  "sp": "NARRATOR",
+  "start": 605.499,
+  "en_dur": 5.09,
+  "slot": 5.24,
+  "budget": 89,
+  "en": "Bloomberg reported that the AI side was valued at about two hundred and fifty billion dollars."
+ },
+ {
+  "line": 242,
+  "sp": "BOARD MEMBER",
+  "start": 610.738,
+  "en_dur": 0.98,
+  "slot": 1.42,
+  "budget": 22,
+  "en": "Rockets and chatbots?"
+ },
+ {
+  "line": 243,
+  "sp": "MUSK",
+  "start": 612.161,
+  "en_dur": 1.74,
+  "slot": 2.18,
+  "budget": 36,
+  "en": "Same thing. Both burn money fast."
+ },
+ {
+  "line": 244,
+  "sp": "NARRATOR",
+  "start": 614.341,
+  "en_dur": 2.3,
+  "slot": 2.89,
+  "budget": 48,
+  "en": "And this month, Musk admitted something remarkable."
+ },
+ {
+  "line": 245,
+  "sp": "NARRATOR",
+  "start": 617.231,
+  "en_dur": 7.84,
+  "slot": 9.63,
+  "budget": 166,
+  "en": "He was cutting usage limits on Grok Bot because, in his words, \"the cost of serving Grok Bot was unsustainably high relative to revenue.\""
+ },
+ {
+  "line": 246,
+  "sp": "NARRATOR",
+  "start": 626.866,
+  "en_dur": 0.66,
+  "slot": 1.13,
+  "budget": 17,
+  "en": "So there it was."
+ },
+ {
+  "line": 247,
+  "sp": "NARRATOR",
+  "start": 627.994,
+  "en_dur": 1.66,
+  "slot": 2.2,
+  "budget": 36,
+  "en": "Musk's giant AI machine."
+ },
+ {
+  "line": 248,
+  "sp": "NARRATOR",
+  "start": 630.193,
+  "en_dur": 0.94,
+  "slot": 1.3,
+  "budget": 20,
+  "en": "Built for Grok."
+ },
+ {
+  "line": 249,
+  "sp": "NARRATOR",
+  "start": 631.493,
+  "en_dur": 3.2,
+  "slot": 3.61,
+  "budget": 61,
+  "en": "And by Musk's own account, Grok's bills were too high."
+ },
+ {
+  "line": 250,
+  "sp": "NARRATOR",
+  "start": 635.108,
+  "en_dur": 4.7,
+  "slot": 5.1,
+  "budget": 87,
+  "en": "Meanwhile, in San Francisco, the company he'd called evil had the opposite problem."
+ },
+ {
+  "line": 251,
+  "sp": "DARIO",
+  "start": 640.207,
+  "en_dur": 0.66,
+  "slot": 1.21,
+  "budget": 19,
+  "en": "We have customers."
+ },
+ {
+  "line": 252,
+  "sp": "DANIELA",
+  "start": 641.42,
+  "en_dur": 0.76,
+  "slot": 1.36,
+  "budget": 21,
+  "en": "We don't have chips."
+ },
+ {
+  "line": 253,
+  "sp": "DARIO",
+  "start": 642.775,
+  "en_dur": 0.58,
+  "slot": 1.17,
+  "budget": 18,
+  "en": "Who has chips?"
+ },
+ {
+  "line": 254,
+  "sp": "DANIELA",
+  "start": 643.941,
+  "en_dur": 0.84,
+  "slot": 1.14,
+  "budget": 17,
+  "en": "You won't like it."
+ },
+ {
+  "line": 255,
+  "sp": "NARRATOR",
+  "start": 645.085,
+  "en_dur": 2.56,
+  "slot": 3.12,
+  "budget": 52,
+  "en": "One side had a machine and not enough business."
+ },
+ {
+  "line": 256,
+  "sp": "NARRATOR",
+  "start": 648.206,
+  "en_dur": 2.26,
+  "slot": 2.8,
+  "budget": 46,
+  "en": "The other had the business and not enough machine."
+ },
+ {
+  "line": 257,
+  "sp": "NARRATOR",
+  "start": 651.005,
+  "en_dur": 1.12,
+  "slot": 3.87,
+  "budget": 65,
+  "en": "What do you think happens next?"
+ },
+ {
+  "line": 258,
+  "sp": "NARRATOR",
+  "start": 654.878,
+  "en_dur": 1.08,
+  "slot": 1.68,
+  "budget": 27,
+  "en": "May 2026."
+ },
+ {
+  "line": 259,
+  "sp": "NARRATOR",
+  "start": 656.554,
+  "en_dur": 2.24,
+  "slot": 2.77,
+  "budget": 46,
+  "en": "Musk goes to meet Anthropic's team himself."
+ },
+ {
+  "line": 260,
+  "sp": "NARRATOR",
+  "start": 659.329,
+  "en_dur": 5.54,
+  "slot": 6.09,
+  "budget": 104,
+  "en": "Afterwards, he posts that everyone he met was \"highly competent,\" and that \"no one set off my evil detector.\""
+ },
+ {
+  "line": 261,
+  "sp": "MUSK",
+  "start": 665.418,
+  "en_dur": 1.32,
+  "slot": 1.63,
+  "budget": 26,
+  "en": "You. Evil?"
+ },
+ {
+  "line": 262,
+  "sp": "STAFFER",
+  "start": 667.049,
+  "en_dur": 0.58,
+  "slot": 1.1,
+  "budget": 17,
+  "en": "No, sir."
+ },
+ {
+  "line": 263,
+  "sp": "MUSK",
+  "start": 668.153,
+  "en_dur": 0.1,
+  "slot": 0.5,
+  "budget": 6,
+  "en": "You?"
+ },
+ {
+  "line": 264,
+  "sp": "STAFFER 2",
+  "start": 668.657,
+  "en_dur": 0.66,
+  "slot": 1.06,
+  "budget": 16,
+  "en": "Also no."
+ },
+ {
+  "line": 265,
+  "sp": "MUSK",
+  "start": 669.722,
+  "en_dur": 0.24,
+  "slot": 3.28,
+  "budget": 55,
+  "en": "Good enough."
+ },
+ {
+  "line": 266,
+  "sp": "NARRATOR",
+  "start": 673.001,
+  "en_dur": 1.36,
+  "slot": 1.89,
+  "budget": 31,
+  "en": "On May 3, they signed."
+ },
+ {
+  "line": 267,
+  "sp": "NARRATOR",
+  "start": 674.894,
+  "en_dur": 2.02,
+  "slot": 2.48,
+  "budget": 41,
+  "en": "Anthropic got all of Colossus 1."
+ },
+ {
+  "line": 268,
+  "sp": "NARRATOR",
+  "start": 677.378,
+  "en_dur": 2.28,
+  "slot": 2.65,
+  "budget": 44,
+  "en": "About a billion and a quarter dollars a month."
+ },
+ {
+  "line": 269,
+  "sp": "LAWYER",
+  "start": 680.029,
+  "en_dur": 0.62,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Sign here."
+ },
+ {
+  "line": 270,
+  "sp": "DARIO",
+  "start": 681.529,
+  "en_dur": 0.36,
+  "slot": 0.75,
+  "budget": 11,
+  "en": "And here?"
+ },
+ {
+  "line": 271,
+  "sp": "LAWYER",
+  "start": 682.278,
+  "en_dur": 1.52,
+  "slot": 1.85,
+  "budget": 30,
+  "en": "And here. And here."
+ },
+ {
+  "line": 272,
+  "sp": "MUSK",
+  "start": 684.127,
+  "en_dur": 0.26,
+  "slot": 1.98,
+  "budget": 32,
+  "en": "And here."
+ },
+ {
+  "line": 273,
+  "sp": "NARRATOR",
+  "start": 686.104,
+  "en_dur": 2.88,
+  "slot": 4.7,
+  "budget": 80,
+  "en": "The machine built for Grok would now run Claude."
+ },
+ {
+  "line": 274,
+  "sp": "NARRATOR",
+  "start": 690.807,
+  "en_dur": 2.56,
+  "slot": 3.01,
+  "budget": 50,
+  "en": "For Musk, it turned his biggest cost into rent."
+ },
+ {
+  "line": 275,
+  "sp": "NARRATOR",
+  "start": 693.819,
+  "en_dur": 5.04,
+  "slot": 5.5,
+  "budget": 94,
+  "en": "For Anthropic, it was the fastest way to get more chips without building a single new data center."
+ },
+ {
+  "line": 276,
+  "sp": "NARRATOR",
+  "start": 699.322,
+  "en_dur": 1.46,
+  "slot": 1.92,
+  "budget": 31,
+  "en": "Both sides got what they needed."
+ },
+ {
+  "line": 277,
+  "sp": "NARRATOR",
+  "start": 701.239,
+  "en_dur": 1.08,
+  "slot": 1.48,
+  "budget": 23,
+  "en": "Neither had to say sorry."
+ },
+ {
+  "line": 278,
+  "sp": "ACCOUNTANT",
+  "start": 702.722,
+  "en_dur": 0.74,
+  "slot": 1.36,
+  "budget": 21,
+  "en": "They pay monthly?"
+ },
+ {
+  "line": 279,
+  "sp": "MUSK",
+  "start": 704.081,
+  "en_dur": 0.4,
+  "slot": 0.73,
+  "budget": 10,
+  "en": "On time."
+ },
+ {
+  "line": 280,
+  "sp": "ACCOUNTANT",
+  "start": 704.808,
+  "en_dur": 1.28,
+  "slot": 1.95,
+  "budget": 31,
+  "en": "And we pay for the electricity?"
+ },
+ {
+  "line": 281,
+  "sp": "MUSK",
+  "start": 706.756,
+  "en_dur": 0.28,
+  "slot": 0.78,
+  "budget": 11,
+  "en": "Details."
+ },
+ {
+  "line": 282,
+  "sp": "DARIO",
+  "start": 707.536,
+  "en_dur": 0.48,
+  "slot": 0.92,
+  "budget": 14,
+  "en": "Why short?"
+ },
+ {
+  "line": 283,
+  "sp": "MUSK",
+  "start": 708.458,
+  "en_dur": 0.8,
+  "slot": 1.09,
+  "budget": 17,
+  "en": "In case I need it back."
+ },
+ {
+  "line": 284,
+  "sp": "DARIO",
+  "start": 709.551,
+  "en_dur": 0.76,
+  "slot": 0.94,
+  "budget": 14,
+  "en": "And if you do?"
+ },
+ {
+  "line": 285,
+  "sp": "MUSK",
+  "start": 710.488,
+  "en_dur": 0.48,
+  "slot": 2.24,
+  "budget": 37,
+  "en": "Ninety days."
+ }
+]

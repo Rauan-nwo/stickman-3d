@@ -1,0 +1,1 @@
+[{"out": "gpt/C2_cartoon.png", "promptFile": "gpt/prompts/C2_cartoon.txt", "refs": ["gpt/C_120_billion.png"], "refMode": "match"}]

@@ -1,0 +1,2882 @@
+[
+ {
+  "line": 1,
+  "sp": "NARRATOR",
+  "start": 0,
+  "en_dur": 0.44,
+  "slot": 0.92,
+  "budget": 14,
+  "en": "Picture this."
+ },
+ {
+  "line": 2,
+  "sp": "NARRATOR",
+  "start": 0.92,
+  "en_dur": 8.62,
+  "slot": 9.15,
+  "budget": 157,
+  "en": "In Singapore, the man who runs the most valuable company on Earth sits down to dinner across from a woman American intelligence believes is a Chinese spy."
+ },
+ {
+  "line": 3,
+  "sp": "NARRATOR",
+  "start": 10.07,
+  "en_dur": 3.22,
+  "slot": 3.75,
+  "budget": 63,
+  "en": "He's Jensen Huang, the man in the leather jacket who runs Nvidia."
+ },
+ {
+  "line": 4,
+  "sp": "NARRATOR",
+  "start": 13.82,
+  "en_dur": 0.76,
+  "slot": 1.3,
+  "budget": 20,
+  "en": "She's Alice Huang."
+ },
+ {
+  "line": 5,
+  "sp": "NARRATOR",
+  "start": 15.12,
+  "en_dur": 1.68,
+  "slot": 2.33,
+  "budget": 38,
+  "en": "Same last name, no relation."
+ },
+ {
+  "line": 6,
+  "sp": "NARRATOR",
+  "start": 17.45,
+  "en_dur": 2.32,
+  "slot": 2.75,
+  "budget": 45,
+  "en": "Her company is one of his biggest customers in Asia."
+ },
+ {
+  "line": 7,
+  "sp": "JENSEN",
+  "start": 20.2,
+  "en_dur": 0.78,
+  "slot": 1.21,
+  "budget": 19,
+  "en": "To the next shipment."
+ },
+ {
+  "line": 8,
+  "sp": "ALICE",
+  "start": 21.41,
+  "en_dur": 0.58,
+  "slot": 1.3,
+  "budget": 20,
+  "en": "To good partners."
+ },
+ {
+  "line": 9,
+  "sp": "NARRATOR",
+  "start": 22.71,
+  "en_dur": 5.08,
+  "slot": 5.4,
+  "budget": 92,
+  "en": "Her company buys his chips by the warehouse, the exact kind China is forbidden to have."
+ },
+ {
+  "line": 10,
+  "sp": "NARRATOR",
+  "start": 28.11,
+  "en_dur": 2.14,
+  "slot": 2.61,
+  "budget": 43,
+  "en": "And across the street, someone is listening."
+ },
+ {
+  "line": 11,
+  "sp": "NARRATOR",
+  "start": 30.72,
+  "en_dur": 3.2,
+  "slot": 3.54,
+  "budget": 59,
+  "en": "American intelligence has been tapping her calls for more than a year."
+ },
+ {
+  "line": 12,
+  "sp": "AGENT",
+  "start": 34.26,
+  "en_dur": 1.72,
+  "slot": 2.28,
+  "budget": 37,
+  "en": "She's talking to an American."
+ },
+ {
+  "line": 13,
+  "sp": "AGENT 2",
+  "start": 36.53,
+  "en_dur": 0.5,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Which American?"
+ },
+ {
+  "line": 14,
+  "sp": "AGENT",
+  "start": 38.03,
+  "en_dur": 1.02,
+  "slot": 1.62,
+  "budget": 26,
+  "en": "The one in the jacket."
+ },
+ {
+  "line": 15,
+  "sp": "NARRATOR",
+  "start": 39.65,
+  "en_dur": 1.1,
+  "slot": 1.54,
+  "budget": 24,
+  "en": "Jensen has no idea."
+ },
+ {
+  "line": 16,
+  "sp": "AGENT 2",
+  "start": 41.19,
+  "en_dur": 0.8,
+  "slot": 1.16,
+  "budget": 18,
+  "en": "Do we warn him?"
+ },
+ {
+  "line": 17,
+  "sp": "AGENT",
+  "start": 42.35,
+  "en_dur": 0.64,
+  "slot": 2.18,
+  "budget": 36,
+  "en": "Not tonight."
+ },
+ {
+  "line": 18,
+  "sp": "HOST",
+  "start": 44.53,
+  "en_dur": 2.72,
+  "slot": 3.62,
+  "budget": 61,
+  "en": "Evening. Mind the box, it's expensive."
+ },
+ {
+  "line": 19,
+  "sp": "HOST",
+  "start": 48.15,
+  "en_dur": 2.62,
+  "slot": 2.94,
+  "budget": 49,
+  "en": "Inside, the most wanted chips on Earth."
+ },
+ {
+  "line": 20,
+  "sp": "HOST",
+  "start": 51.09,
+  "en_dur": 2.58,
+  "slot": 3.31,
+  "budget": 55,
+  "en": "Thirty grand apiece, by the maker's own count."
+ },
+ {
+  "line": 21,
+  "sp": "HOST",
+  "start": 54.4,
+  "en_dur": 3.1,
+  "slot": 3.36,
+  "budget": 56,
+  "en": "And the man at that table held the key to every one of them."
+ },
+ {
+  "line": 22,
+  "sp": "NARRATOR",
+  "start": 57.76,
+  "en_dur": 2.48,
+  "slot": 2.83,
+  "budget": 47,
+  "en": "So how did China get someone into the seat next to him?"
+ },
+ {
+  "line": 23,
+  "sp": "NARRATOR",
+  "start": 60.59,
+  "en_dur": 1.6,
+  "slot": 3.75,
+  "budget": 63,
+  "en": "It starts with a decision in Washington."
+ },
+ {
+  "line": 24,
+  "sp": "NARRATOR",
+  "start": 64.34,
+  "en_dur": 1.84,
+  "slot": 2.31,
+  "budget": 38,
+  "en": "But first, meet the man at the table."
+ },
+ {
+  "line": 25,
+  "sp": "NARRATOR",
+  "start": 66.64,
+  "en_dur": 3.1,
+  "slot": 5.91,
+  "budget": 101,
+  "en": "His first job in America was scrubbing toilets in Kentucky."
+ },
+ {
+  "line": 26,
+  "sp": "NARRATOR",
+  "start": 72.55,
+  "en_dur": 1.42,
+  "slot": 2.08,
+  "budget": 34,
+  "en": "Jensen was born in Taiwan."
+ },
+ {
+  "line": 27,
+  "sp": "NARRATOR",
+  "start": 74.63,
+  "en_dur": 6.5,
+  "slot": 7.02,
+  "budget": 120,
+  "en": "At nine, his parents sent him and his older brother to relatives in America, who picked a boarding school in rural Kentucky."
+ },
+ {
+  "line": 28,
+  "sp": "NARRATOR",
+  "start": 81.65,
+  "en_dur": 5.2,
+  "slot": 5.57,
+  "budget": 95,
+  "en": "To pay for it, according to biographer Tae Kim, his parents sold nearly everything they owned."
+ },
+ {
+  "line": 29,
+  "sp": "AUNT",
+  "start": 87.22,
+  "en_dur": 2.48,
+  "slot": 2.9,
+  "budget": 48,
+  "en": "Oneida Baptist Institute. Very strict."
+ },
+ {
+  "line": 30,
+  "sp": "UNCLE",
+  "start": 90.12,
+  "en_dur": 1.36,
+  "slot": 1.86,
+  "budget": 30,
+  "en": "Strict sounds perfect."
+ },
+ {
+  "line": 31,
+  "sp": "NARRATOR",
+  "start": 91.98,
+  "en_dur": 1.18,
+  "slot": 1.8,
+  "budget": 29,
+  "en": "It was strict, all right."
+ },
+ {
+  "line": 32,
+  "sp": "NARRATOR",
+  "start": 93.78,
+  "en_dur": 3.76,
+  "slot": 4.28,
+  "budget": 72,
+  "en": "It was a school for troubled kids, and the family had chosen it by mistake."
+ },
+ {
+  "line": 33,
+  "sp": "NARRATOR",
+  "start": 98.06,
+  "en_dur": 2.04,
+  "slot": 2.37,
+  "budget": 39,
+  "en": "The older boys were sent out to do farm work."
+ },
+ {
+  "line": 34,
+  "sp": "NARRATOR",
+  "start": 100.43,
+  "en_dur": 2.52,
+  "slot": 3.2,
+  "budget": 53,
+  "en": "Jensen, one of the youngest, got the bathrooms."
+ },
+ {
+  "line": 35,
+  "sp": "NARRATOR",
+  "start": 103.63,
+  "en_dur": 1.12,
+  "slot": 1.61,
+  "budget": 26,
+  "en": "Every bathroom in the dorm."
+ },
+ {
+  "line": 36,
+  "sp": "NARRATOR",
+  "start": 105.24,
+  "en_dur": 0.86,
+  "slot": 1.3,
+  "budget": 20,
+  "en": "Every single day."
+ },
+ {
+  "line": 37,
+  "sp": "NARRATOR",
+  "start": 106.54,
+  "en_dur": 4.78,
+  "slot": 5.38,
+  "budget": 92,
+  "en": "His roommate was seventeen, covered in tattoos and knife scars, and he couldn't read."
+ },
+ {
+  "line": 38,
+  "sp": "NARRATOR",
+  "start": 111.92,
+  "en_dur": 1.04,
+  "slot": 1.8,
+  "budget": 29,
+  "en": "So they made a trade."
+ },
+ {
+  "line": 39,
+  "sp": "ROOMMATE",
+  "start": 113.72,
+  "en_dur": 0.94,
+  "slot": 1.48,
+  "budget": 23,
+  "en": "You teach me to read."
+ },
+ {
+  "line": 40,
+  "sp": "YOUNG JENSEN",
+  "start": 115.2,
+  "en_dur": 1.58,
+  "slot": 2.18,
+  "budget": 36,
+  "en": "You teach me the bench press."
+ },
+ {
+  "line": 41,
+  "sp": "ROOMMATE",
+  "start": 117.38,
+  "en_dur": 1.12,
+  "slot": 1.6,
+  "budget": 25,
+  "en": "Deal. Reading first."
+ },
+ {
+  "line": 42,
+  "sp": "NARRATOR",
+  "start": 118.98,
+  "en_dur": 6.64,
+  "slot": 7.05,
+  "budget": 121,
+  "en": "Decades later he'd put it simply: he used to clean bathrooms, and later he ran one of the most valuable companies on Earth."
+ },
+ {
+  "line": 43,
+  "sp": "NARRATOR",
+  "start": 126.03,
+  "en_dur": 5.12,
+  "slot": 5.59,
+  "budget": 95,
+  "en": "Years later he gave the school two million dollars, and its new girls' dorm is called Huang Hall."
+ },
+ {
+  "line": 44,
+  "sp": "NARRATOR",
+  "start": 131.62,
+  "en_dur": 2.94,
+  "slot": 3.5,
+  "budget": 59,
+  "en": "At fifteen he took the night shift at Denny's, washing dishes."
+ },
+ {
+  "line": 45,
+  "sp": "NARRATOR",
+  "start": 135.12,
+  "en_dur": 2.76,
+  "slot": 3.15,
+  "budget": 53,
+  "en": "He started at the sink and worked his way up to busboy."
+ },
+ {
+  "line": 46,
+  "sp": "NARRATOR",
+  "start": 138.27,
+  "en_dur": 3.78,
+  "slot": 4.33,
+  "budget": 73,
+  "en": "In 1993 he walked back into one, this time as a customer."
+ },
+ {
+  "line": 47,
+  "sp": "NARRATOR",
+  "start": 142.6,
+  "en_dur": 8.14,
+  "slot": 8.69,
+  "budget": 149,
+  "en": "In a booth in San Jose, he and two engineer friends, Chris Malachowsky and Curtis Priem, planned a company that would build chips for 3D graphics."
+ },
+ {
+  "line": 48,
+  "sp": "WAITRESS",
+  "start": 151.29,
+  "en_dur": 0.96,
+  "slot": 1.36,
+  "budget": 21,
+  "en": "What can I get you?"
+ },
+ {
+  "line": 49,
+  "sp": "JENSEN",
+  "start": 152.65,
+  "en_dur": 1.58,
+  "slot": 2.03,
+  "budget": 33,
+  "en": "Coffee, and a new industry."
+ },
+ {
+  "line": 50,
+  "sp": "WAITRESS",
+  "start": 154.69,
+  "en_dur": 0.84,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Coffee's on the menu."
+ },
+ {
+  "line": 51,
+  "sp": "NARRATOR",
+  "start": 156.19,
+  "en_dur": 6.0,
+  "slot": 6.43,
+  "budget": 110,
+  "en": "Thirty years later, Denny's hung a plaque over that booth, calling it the booth that launched a trillion-dollar company."
+ },
+ {
+  "line": 52,
+  "sp": "NARRATOR",
+  "start": 162.61,
+  "en_dur": 3.1,
+  "slot": 3.6,
+  "budget": 60,
+  "en": "They named it Nvidia, and it came very close to dying."
+ },
+ {
+  "line": 53,
+  "sp": "NARRATOR",
+  "start": 166.21,
+  "en_dur": 6.46,
+  "slot": 6.97,
+  "budget": 119,
+  "en": "When its make-or-break chip finally shipped in 1997, the company had cash for about one more month of salaries."
+ },
+ {
+  "line": 54,
+  "sp": "CHRIS",
+  "start": 173.18,
+  "en_dur": 0.98,
+  "slot": 1.52,
+  "budget": 24,
+  "en": "How long can we last?"
+ },
+ {
+  "line": 55,
+  "sp": "JENSEN",
+  "start": 174.7,
+  "en_dur": 0.44,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "One month."
+ },
+ {
+  "line": 56,
+  "sp": "CHRIS",
+  "start": 176.2,
+  "en_dur": 1.04,
+  "slot": 1.47,
+  "budget": 23,
+  "en": "And if the chip flops?"
+ },
+ {
+  "line": 57,
+  "sp": "JENSEN",
+  "start": 177.67,
+  "en_dur": 1.02,
+  "slot": 1.53,
+  "budget": 24,
+  "en": "Then we save on lunch."
+ },
+ {
+  "line": 58,
+  "sp": "NARRATOR",
+  "start": 179.2,
+  "en_dur": 3.88,
+  "slot": 4.47,
+  "budget": 76,
+  "en": "He's said ever since that Nvidia is always thirty days from going out of business."
+ },
+ {
+  "line": 59,
+  "sp": "NARRATOR",
+  "start": 183.67,
+  "en_dur": 0.88,
+  "slot": 1.3,
+  "budget": 20,
+  "en": "The chip was a hit."
+ },
+ {
+  "line": 60,
+  "sp": "NARRATOR",
+  "start": 184.97,
+  "en_dur": 1.96,
+  "slot": 2.43,
+  "budget": 40,
+  "en": "And the trick inside it changed everything."
+ },
+ {
+  "line": 61,
+  "sp": "NARRATOR",
+  "start": 187.4,
+  "en_dur": 4.62,
+  "slot": 5.1,
+  "budget": 87,
+  "en": "An ordinary processor is like one brilliant cook preparing a banquet plate by plate."
+ },
+ {
+  "line": 62,
+  "sp": "NARRATOR",
+  "start": 192.5,
+  "en_dur": 6.48,
+  "slot": 6.92,
+  "budget": 118,
+  "en": "Nvidia's chip is like a kitchen with thousands of cooks, each doing one tiny job at exactly the same moment."
+ },
+ {
+  "line": 63,
+  "sp": "NARRATOR",
+  "start": 199.42,
+  "en_dur": 2.96,
+  "slot": 3.39,
+  "budget": 57,
+  "en": "In 2006, Jensen made his biggest bet."
+ },
+ {
+  "line": 64,
+  "sp": "NARRATOR",
+  "start": 202.81,
+  "en_dur": 6.58,
+  "slot": 7.19,
+  "budget": 123,
+  "en": "He released software called CUDA, so scientists could put all those cooks to work on any kind of math, not just games."
+ },
+ {
+  "line": 65,
+  "sp": "NARRATOR",
+  "start": 209.99,
+  "en_dur": 1.38,
+  "slot": 1.8,
+  "budget": 29,
+  "en": "Wall Street didn't get it."
+ },
+ {
+  "line": 66,
+  "sp": "INVESTOR",
+  "start": 211.79,
+  "en_dur": 1.46,
+  "slot": 1.78,
+  "budget": 29,
+  "en": "Who exactly is this for?"
+ },
+ {
+  "line": 67,
+  "sp": "JENSEN",
+  "start": 213.58,
+  "en_dur": 1.08,
+  "slot": 1.53,
+  "budget": 24,
+  "en": "People who don't know yet."
+ },
+ {
+  "line": 68,
+  "sp": "NARRATOR",
+  "start": 215.1,
+  "en_dur": 1.8,
+  "slot": 2.28,
+  "budget": 37,
+  "en": "For years it looked like an expensive hobby."
+ },
+ {
+  "line": 69,
+  "sp": "NARRATOR",
+  "start": 217.39,
+  "en_dur": 6.1,
+  "slot": 6.63,
+  "budget": 113,
+  "en": "Then AI turned out to need exactly that math, and every AI lab on Earth wanted Nvidia chips."
+ },
+ {
+  "line": 70,
+  "sp": "NARRATOR",
+  "start": 224.02,
+  "en_dur": 5.92,
+  "slot": 6.4,
+  "budget": 109,
+  "en": "ChatGPT itself was trained on a Microsoft supercomputer built from tens of thousands of Nvidia chips."
+ },
+ {
+  "line": 71,
+  "sp": "CUSTOMER",
+  "start": 230.42,
+  "en_dur": 0.94,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "How soon can you deliver?"
+ },
+ {
+  "line": 72,
+  "sp": "SALESMAN",
+  "start": 231.92,
+  "en_dur": 1.6,
+  "slot": 1.92,
+  "budget": 31,
+  "en": "How patient are you?"
+ },
+ {
+  "line": 73,
+  "sp": "NARRATOR",
+  "start": 233.84,
+  "en_dur": 7.88,
+  "slot": 8.34,
+  "budget": 143,
+  "en": "In October 2025, Nvidia became the first company ever worth five trillion dollars, and Jensen became the man with the key."
+ },
+ {
+  "line": 74,
+  "sp": "NARRATOR",
+  "start": 242.19,
+  "en_dur": 3.7,
+  "slot": 4.14,
+  "budget": 70,
+  "en": "When he talked about who should be allowed to buy them, Washington picked up the phone."
+ },
+ {
+  "line": 75,
+  "sp": "NARRATOR",
+  "start": 246.33,
+  "en_dur": 2.18,
+  "slot": 2.8,
+  "budget": 46,
+  "en": "So, it turned out, did Beijing."
+ },
+ {
+  "line": 76,
+  "sp": "AIDE",
+  "start": 249.12,
+  "en_dur": 1.18,
+  "slot": 1.65,
+  "budget": 26,
+  "en": "Get me Jensen Huang."
+ },
+ {
+  "line": 77,
+  "sp": "OFFICER",
+  "start": 250.78,
+  "en_dur": 1.26,
+  "slot": 1.65,
+  "budget": 26,
+  "en": "Find out who else calls him."
+ },
+ {
+  "line": 78,
+  "sp": "NARRATOR",
+  "start": 252.42,
+  "en_dur": 3.2,
+  "slot": 3.56,
+  "budget": 60,
+  "en": "That made him the one man China most wanted to get close to."
+ },
+ {
+  "line": 79,
+  "sp": "NARRATOR",
+  "start": 255.98,
+  "en_dur": 3.7,
+  "slot": 6.14,
+  "budget": 105,
+  "en": "Because in October 2022, Washington slammed a door."
+ },
+ {
+  "line": 80,
+  "sp": "NARRATOR",
+  "start": 262.12,
+  "en_dur": 5.22,
+  "slot": 5.7,
+  "budget": 97,
+  "en": "That autumn, the US government banned sales of Nvidia's most powerful AI chips to China."
+ },
+ {
+  "line": 81,
+  "sp": "NARRATOR",
+  "start": 267.82,
+  "en_dur": 4.2,
+  "slot": 4.56,
+  "budget": 77,
+  "en": "The worry was simple: chips that train AI can also help an army."
+ },
+ {
+  "line": 82,
+  "sp": "OFFICIAL",
+  "start": 272.38,
+  "en_dur": 1.64,
+  "slot": 2.08,
+  "budget": 34,
+  "en": "Your best chips can't go to China."
+ },
+ {
+  "line": 83,
+  "sp": "JENSEN",
+  "start": 274.46,
+  "en_dur": 1.26,
+  "slot": 1.75,
+  "budget": 28,
+  "en": "Which ones count as best?"
+ },
+ {
+  "line": 84,
+  "sp": "OFFICIAL",
+  "start": 276.21,
+  "en_dur": 0.74,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "The ones they want."
+ },
+ {
+  "line": 85,
+  "sp": "NARRATOR",
+  "start": 277.71,
+  "en_dur": 2.52,
+  "slot": 3.01,
+  "budget": 50,
+  "en": "Nvidia designed slower versions just for China."
+ },
+ {
+  "line": 86,
+  "sp": "NARRATOR",
+  "start": 280.72,
+  "en_dur": 2.98,
+  "slot": 3.41,
+  "budget": 57,
+  "en": "Washington tightened the rules, and those were blocked too."
+ },
+ {
+  "line": 87,
+  "sp": "NARRATOR",
+  "start": 284.13,
+  "en_dur": 2.02,
+  "slot": 2.4,
+  "budget": 39,
+  "en": "So Nvidia made an even slower one."
+ },
+ {
+  "line": 88,
+  "sp": "NARRATOR",
+  "start": 286.53,
+  "en_dur": 6.2,
+  "slot": 6.75,
+  "budget": 116,
+  "en": "In April 2025, that one was blocked as well, and Nvidia took a five-and-a-half-billion-dollar charge."
+ },
+ {
+  "line": 89,
+  "sp": "JENSEN",
+  "start": 293.28,
+  "en_dur": 0.78,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "What about this one?"
+ },
+ {
+  "line": 90,
+  "sp": "OFFICIAL",
+  "start": 294.78,
+  "en_dur": 0.8,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Absolutely not."
+ },
+ {
+  "line": 91,
+  "sp": "JENSEN",
+  "start": 296.28,
+  "en_dur": 0.84,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "It's really slow."
+ },
+ {
+  "line": 92,
+  "sp": "OFFICIAL",
+  "start": 297.78,
+  "en_dur": 0.6,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Still no."
+ },
+ {
+  "line": 93,
+  "sp": "NARRATOR",
+  "start": 299.28,
+  "en_dur": 2.1,
+  "slot": 2.68,
+  "budget": 44,
+  "en": "China had been one of Nvidia's biggest markets."
+ },
+ {
+  "line": 94,
+  "sp": "NARRATOR",
+  "start": 301.96,
+  "en_dur": 4.64,
+  "slot": 5.06,
+  "budget": 86,
+  "en": "Nvidia's own filings showed seventeen billion dollars of sales in China in one year."
+ },
+ {
+  "line": 95,
+  "sp": "NARRATOR",
+  "start": 307.02,
+  "en_dur": 6.4,
+  "slot": 6.76,
+  "budget": 116,
+  "en": "In Jensen's own words, Nvidia's share of China's AI chip market went from ninety-five percent to zero."
+ },
+ {
+  "line": 96,
+  "sp": "ASSISTANT",
+  "start": 313.79,
+  "en_dur": 0.94,
+  "slot": 1.48,
+  "budget": 23,
+  "en": "Here's our China business."
+ },
+ {
+  "line": 97,
+  "sp": "JENSEN",
+  "start": 315.27,
+  "en_dur": 0.86,
+  "slot": 1.34,
+  "budget": 21,
+  "en": "I don't see anything."
+ },
+ {
+  "line": 98,
+  "sp": "ASSISTANT",
+  "start": 316.61,
+  "en_dur": 0.66,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "That's the chart."
+ },
+ {
+  "line": 99,
+  "sp": "NARRATOR",
+  "start": 318.11,
+  "en_dur": 1.64,
+  "slot": 2.08,
+  "budget": 34,
+  "en": "Jensen didn't hide how he felt."
+ },
+ {
+  "line": 100,
+  "sp": "NARRATOR",
+  "start": 320.19,
+  "en_dur": 6.42,
+  "slot": 7.05,
+  "budget": 121,
+  "en": "On stage after stage, he argued that the rules were hurting American companies and handing the market to Chinese rivals."
+ },
+ {
+  "line": 101,
+  "sp": "NARRATOR",
+  "start": 327.24,
+  "en_dur": 1.92,
+  "slot": 2.41,
+  "budget": 40,
+  "en": "Let American chips compete everywhere."
+ },
+ {
+  "line": 102,
+  "sp": "JENSEN",
+  "start": 329.65,
+  "en_dur": 1.46,
+  "slot": 1.85,
+  "budget": 30,
+  "en": "They're nanoseconds behind us."
+ },
+ {
+  "line": 103,
+  "sp": "NARRATOR",
+  "start": 331.5,
+  "en_dur": 1.46,
+  "slot": 1.98,
+  "budget": 32,
+  "en": "So here was Beijing's problem."
+ },
+ {
+  "line": 104,
+  "sp": "NARRATOR",
+  "start": 333.48,
+  "en_dur": 1.32,
+  "slot": 1.88,
+  "budget": 30,
+  "en": "China couldn't buy the chips."
+ },
+ {
+  "line": 105,
+  "sp": "NARRATOR",
+  "start": 335.36,
+  "en_dur": 6.16,
+  "slot": 6.51,
+  "budget": 111,
+  "en": "But it could try to get close to the man who made them, the same man arguing with Washington about who gets to buy them."
+ },
+ {
+  "line": 106,
+  "sp": "NARRATOR",
+  "start": 341.87,
+  "en_dur": 2.08,
+  "slot": 2.67,
+  "budget": 44,
+  "en": "Why pick a lock when the locksmith takes meetings?"
+ },
+ {
+  "line": 107,
+  "sp": "OFFICER",
+  "start": 344.54,
+  "en_dur": 0.98,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "We can't buy his chips."
+ },
+ {
+  "line": 108,
+  "sp": "OFFICER 2",
+  "start": 346.04,
+  "en_dur": 1.06,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Then become his customer."
+ },
+ {
+  "line": 109,
+  "sp": "NARRATOR",
+  "start": 347.54,
+  "en_dur": 1.56,
+  "slot": 4.03,
+  "budget": 68,
+  "en": "And for that, you would need a company."
+ },
+ {
+  "line": 110,
+  "sp": "NARRATOR",
+  "start": 351.57,
+  "en_dur": 11.94,
+  "slot": 12.27,
+  "budget": 212,
+  "en": "In March 2023, a small Singapore company called 7Road International, registered back in 2015 as the overseas arm of a Chinese video game business, got a new name: Megaspeed."
+ },
+ {
+  "line": 111,
+  "sp": "NARRATOR",
+  "start": 363.84,
+  "en_dur": 2.3,
+  "slot": 2.72,
+  "budget": 45,
+  "en": "Its new managing director was Alice Huang."
+ },
+ {
+  "line": 112,
+  "sp": "CLERK",
+  "start": 366.56,
+  "en_dur": 0.68,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Previous business?"
+ },
+ {
+  "line": 113,
+  "sp": "STAFFER",
+  "start": 368.06,
+  "en_dur": 0.74,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Video games."
+ },
+ {
+  "line": 114,
+  "sp": "CLERK",
+  "start": 369.56,
+  "en_dur": 0.56,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "New business?"
+ },
+ {
+  "line": 115,
+  "sp": "STAFFER",
+  "start": 371.06,
+  "en_dur": 1.44,
+  "slot": 2.02,
+  "budget": 33,
+  "en": "Now, supercomputers."
+ },
+ {
+  "line": 116,
+  "sp": "CLERK",
+  "start": 373.09,
+  "en_dur": 0.58,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Big change."
+ },
+ {
+  "line": 117,
+  "sp": "STAFFER",
+  "start": 374.59,
+  "en_dur": 1.36,
+  "slot": 1.81,
+  "budget": 29,
+  "en": "Bigger electricity bill."
+ },
+ {
+  "line": 118,
+  "sp": "NARRATOR",
+  "start": 376.4,
+  "en_dur": 2.04,
+  "slot": 2.47,
+  "budget": 41,
+  "en": "Megaspeed called itself a cloud company."
+ },
+ {
+  "line": 119,
+  "sp": "NARRATOR",
+  "start": 378.87,
+  "en_dur": 6.08,
+  "slot": 6.49,
+  "budget": 111,
+  "en": "That's the perfect business for buying chips, because a cloud company needs mountains of them and nobody asks why."
+ },
+ {
+  "line": 120,
+  "sp": "NARRATOR",
+  "start": 385.36,
+  "en_dur": 2.4,
+  "slot": 2.99,
+  "budget": 50,
+  "en": "The data centers sat in Malaysia and Indonesia."
+ },
+ {
+  "line": 121,
+  "sp": "NARRATOR",
+  "start": 388.35,
+  "en_dur": 1.58,
+  "slot": 2.04,
+  "budget": 33,
+  "en": "Not one chip had to enter China."
+ },
+ {
+  "line": 122,
+  "sp": "NARRATOR",
+  "start": 390.39,
+  "en_dur": 3.44,
+  "slot": 3.92,
+  "budget": 66,
+  "en": "Chinese customers could simply rent the computing power over the internet."
+ },
+ {
+  "line": 123,
+  "sp": "NARRATOR",
+  "start": 394.32,
+  "en_dur": 5.24,
+  "slot": 5.98,
+  "budget": 102,
+  "en": "According to the Financial Times, its biggest customer from the start was the Chinese giant Alibaba."
+ },
+ {
+  "line": 124,
+  "sp": "NARRATOR",
+  "start": 400.29,
+  "en_dur": 2.06,
+  "slot": 2.44,
+  "budget": 40,
+  "en": "Imagine you're not allowed to own a certain book."
+ },
+ {
+  "line": 125,
+  "sp": "NARRATOR",
+  "start": 402.74,
+  "en_dur": 6.14,
+  "slot": 6.58,
+  "budget": 112,
+  "en": "So your neighbor buys it, keeps it in his house, and lets you read it through the window, one page at a time, for a fee."
+ },
+ {
+  "line": 126,
+  "sp": "NARRATOR",
+  "start": 409.32,
+  "en_dur": 1.26,
+  "slot": 1.73,
+  "budget": 28,
+  "en": "The book never leaves his house."
+ },
+ {
+  "line": 127,
+  "sp": "NARRATOR",
+  "start": 411.05,
+  "en_dur": 1.18,
+  "slot": 1.54,
+  "budget": 24,
+  "en": "You still read every word."
+ },
+ {
+  "line": 128,
+  "sp": "RENTER",
+  "start": 412.59,
+  "en_dur": 1.22,
+  "slot": 1.8,
+  "budget": 29,
+  "en": "Can we buy your chips?"
+ },
+ {
+  "line": 129,
+  "sp": "REP",
+  "start": 414.39,
+  "en_dur": 1.64,
+  "slot": 1.94,
+  "budget": 31,
+  "en": "No. You can borrow them."
+ },
+ {
+  "line": 130,
+  "sp": "RENTER",
+  "start": 416.33,
+  "en_dur": 0.58,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "For how long?"
+ },
+ {
+  "line": 131,
+  "sp": "REP",
+  "start": 417.83,
+  "en_dur": 1.86,
+  "slot": 2.23,
+  "budget": 36,
+  "en": "By the hour. Or the year."
+ },
+ {
+  "line": 132,
+  "sp": "NARRATOR",
+  "start": 420.06,
+  "en_dur": 6.06,
+  "slot": 6.5,
+  "budget": 111,
+  "en": "On paper, renting computing power isn't exporting chips, and Megaspeed has always said it follows the law."
+ },
+ {
+  "line": 133,
+  "sp": "NARRATOR",
+  "start": 426.56,
+  "en_dur": 6.18,
+  "slot": 6.6,
+  "budget": 113,
+  "en": "After eight months, Alice Huang stepped down as managing director, but by most accounts she kept a leading role."
+ },
+ {
+  "line": 134,
+  "sp": "CLERK",
+  "start": 433.16,
+  "en_dur": 1.14,
+  "slot": 1.68,
+  "budget": 27,
+  "en": "New title for Alice?"
+ },
+ {
+  "line": 135,
+  "sp": "STAFFER",
+  "start": 434.84,
+  "en_dur": 1.04,
+  "slot": 1.51,
+  "budget": 24,
+  "en": "Same office, though."
+ },
+ {
+  "line": 136,
+  "sp": "NARRATOR",
+  "start": 436.35,
+  "en_dur": 5.12,
+  "slot": 5.73,
+  "budget": 98,
+  "en": "At the end of 2023, the company's filings showed about thirty-three million dollars in assets."
+ },
+ {
+  "line": 137,
+  "sp": "NARRATOR",
+  "start": 442.08,
+  "en_dur": 3.24,
+  "slot": 3.75,
+  "budget": 63,
+  "en": "Not the kind whose people end up in photos next to the boss of Nvidia."
+ },
+ {
+  "line": 138,
+  "sp": "NARRATOR",
+  "start": 445.83,
+  "en_dur": 1.0,
+  "slot": 4.51,
+  "budget": 76,
+  "en": "That was about to change."
+ },
+ {
+  "line": 139,
+  "sp": "NARRATOR",
+  "start": 450.34,
+  "en_dur": 1.82,
+  "slot": 2.23,
+  "budget": 36,
+  "en": "Jensen Huang is not hard to meet."
+ },
+ {
+  "line": 140,
+  "sp": "NARRATOR",
+  "start": 452.57,
+  "en_dur": 5.46,
+  "slot": 5.95,
+  "budget": 101,
+  "en": "He shakes every hand, poses for every selfie, and treats big customers like regulars at a diner."
+ },
+ {
+  "line": 141,
+  "sp": "NARRATOR",
+  "start": 458.51,
+  "en_dur": 4.9,
+  "slot": 5.26,
+  "budget": 89,
+  "en": "Nvidia later said meeting customers is simply part of his job, thousands of them a year."
+ },
+ {
+  "line": 142,
+  "sp": "FAN",
+  "start": 463.77,
+  "en_dur": 0.72,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Can I get a selfie?"
+ },
+ {
+  "line": 143,
+  "sp": "JENSEN",
+  "start": 465.27,
+  "en_dur": 0.3,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Of course."
+ },
+ {
+  "line": 144,
+  "sp": "FAN 2",
+  "start": 466.77,
+  "en_dur": 0.9,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Can you sign my laptop?"
+ },
+ {
+  "line": 145,
+  "sp": "JENSEN",
+  "start": 468.27,
+  "en_dur": 1.36,
+  "slot": 1.77,
+  "budget": 28,
+  "en": "Only if it has our chip."
+ },
+ {
+  "line": 146,
+  "sp": "NARRATOR",
+  "start": 470.05,
+  "en_dur": 1.76,
+  "slot": 2.37,
+  "budget": 39,
+  "en": "Alice Huang was one of those thousands."
+ },
+ {
+  "line": 147,
+  "sp": "NARRATOR",
+  "start": 472.42,
+  "en_dur": 5.9,
+  "slot": 6.28,
+  "budget": 107,
+  "en": "In early 2024, she turned up at an Nvidia event in California, representing Megaspeed."
+ },
+ {
+  "line": 148,
+  "sp": "NARRATOR",
+  "start": 478.7,
+  "en_dur": 6.7,
+  "slot": 7.12,
+  "budget": 122,
+  "en": "In June 2024, Taipei hosted Computex, the giant computer show where Jensen is treated like a rock star."
+ },
+ {
+  "line": 149,
+  "sp": "NARRATOR",
+  "start": 485.82,
+  "en_dur": 3.42,
+  "slot": 4.05,
+  "budget": 68,
+  "en": "That same month, at a party in the city, a camera flashed."
+ },
+ {
+  "line": 150,
+  "sp": "NARRATOR",
+  "start": 489.87,
+  "en_dur": 3.34,
+  "slot": 3.8,
+  "budget": 64,
+  "en": "In the photo, standing right beside Jensen, is Alice Huang."
+ },
+ {
+  "line": 151,
+  "sp": "PHOTOGRAPHER",
+  "start": 493.67,
+  "en_dur": 1.1,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Everyone, squeeze in!"
+ },
+ {
+  "line": 152,
+  "sp": "JENSEN",
+  "start": 495.17,
+  "en_dur": 1.08,
+  "slot": 1.61,
+  "budget": 26,
+  "en": "Customers in the front!"
+ },
+ {
+  "line": 153,
+  "sp": "PHOTOGRAPHER",
+  "start": 496.78,
+  "en_dur": 0.6,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Say \"GPU\"!"
+ },
+ {
+  "line": 154,
+  "sp": "CROWD",
+  "start": 498.28,
+  "en_dur": 1.66,
+  "slot": 2.65,
+  "budget": 44,
+  "en": "GPU! GPU!"
+ },
+ {
+  "line": 155,
+  "sp": "NARRATOR",
+  "start": 500.93,
+  "en_dur": 1.86,
+  "slot": 2.51,
+  "budget": 41,
+  "en": "A company later posted the picture online."
+ },
+ {
+  "line": 156,
+  "sp": "NARRATOR",
+  "start": 503.44,
+  "en_dur": 4.32,
+  "slot": 4.76,
+  "budget": 81,
+  "en": "To everyone in that room, it was one more snapshot from one more busy night."
+ },
+ {
+  "line": 157,
+  "sp": "NARRATOR",
+  "start": 508.2,
+  "en_dur": 1.18,
+  "slot": 1.75,
+  "budget": 28,
+  "en": "Nobody looked at it twice."
+ },
+ {
+  "line": 158,
+  "sp": "NARRATOR",
+  "start": 509.95,
+  "en_dur": 1.6,
+  "slot": 1.97,
+  "budget": 32,
+  "en": "Later, a lot of people would."
+ },
+ {
+  "line": 159,
+  "sp": "NARRATOR",
+  "start": 511.92,
+  "en_dur": 4.02,
+  "slot": 4.52,
+  "budget": 76,
+  "en": "Because that same month, Megaspeed's sister company in Malaysia started buying."
+ },
+ {
+  "line": 160,
+  "sp": "NARRATOR",
+  "start": 516.44,
+  "en_dur": 0.28,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "A lot."
+ },
+ {
+  "line": 161,
+  "sp": "ACCOUNTANT",
+  "start": 517.94,
+  "en_dur": 1.26,
+  "slot": 1.76,
+  "budget": 28,
+  "en": "Another order from Malaysia."
+ },
+ {
+  "line": 162,
+  "sp": "ACCOUNTANT 2",
+  "start": 519.7,
+  "en_dur": 0.94,
+  "slot": 1.56,
+  "budget": 25,
+  "en": "Didn't they order yesterday?"
+ },
+ {
+  "line": 163,
+  "sp": "ACCOUNTANT",
+  "start": 521.26,
+  "en_dur": 1.06,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "That was the small one."
+ },
+ {
+  "line": 164,
+  "sp": "NARRATOR",
+  "start": 522.76,
+  "en_dur": 5.18,
+  "slot": 5.38,
+  "budget": 92,
+  "en": "By the end of 2024, the little company's assets had jumped to about three billion dollars."
+ },
+ {
+  "line": 165,
+  "sp": "NARRATOR",
+  "start": 528.14,
+  "en_dur": 3.2,
+  "slot": 3.66,
+  "budget": 61,
+  "en": "Its revenue that year: about two hundred ninety-four million."
+ },
+ {
+  "line": 166,
+  "sp": "BANKER",
+  "start": 531.8,
+  "en_dur": 1.58,
+  "slot": 2.0,
+  "budget": 32,
+  "en": "Last year, a small firm."
+ },
+ {
+  "line": 167,
+  "sp": "BANKER 2",
+  "start": 533.8,
+  "en_dur": 0.54,
+  "slot": 0.99,
+  "budget": 15,
+  "en": "And this year?"
+ },
+ {
+  "line": 168,
+  "sp": "BANKER",
+  "start": 534.79,
+  "en_dur": 0.96,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Ninety times bigger."
+ },
+ {
+  "line": 169,
+  "sp": "BANKER 2",
+  "start": 536.29,
+  "en_dur": 1.16,
+  "slot": 1.57,
+  "budget": 25,
+  "en": "Did they sell a hit game?"
+ },
+ {
+  "line": 170,
+  "sp": "NARRATOR",
+  "start": 537.86,
+  "en_dur": 7.2,
+  "slot": 7.82,
+  "budget": 134,
+  "en": "The Financial Times later reported that its Malaysian arm had borrowed from an Alibaba subsidiary, pledging the whole business as collateral."
+ },
+ {
+  "line": 171,
+  "sp": "NARRATOR",
+  "start": 545.68,
+  "en_dur": 4.42,
+  "slot": 4.96,
+  "budget": 84,
+  "en": "If a corner bakery grew like that in a year, the neighbors would start asking about the flour."
+ },
+ {
+  "line": 172,
+  "sp": "NARRATOR",
+  "start": 550.64,
+  "en_dur": 1.78,
+  "slot": 4.16,
+  "budget": 70,
+  "en": "So where was all that hardware coming from?"
+ },
+ {
+  "line": 173,
+  "sp": "NARRATOR",
+  "start": 554.8,
+  "en_dur": 2.24,
+  "slot": 2.69,
+  "budget": 44,
+  "en": "Much of it came from a company called Aivres."
+ },
+ {
+  "line": 174,
+  "sp": "NARRATOR",
+  "start": 557.49,
+  "en_dur": 6.5,
+  "slot": 7.21,
+  "budget": 124,
+  "en": "Aivres is the American arm of Inspur, a Chinese server giant that the United States had put on its trade blacklist."
+ },
+ {
+  "line": 175,
+  "sp": "NARRATOR",
+  "start": 564.71,
+  "en_dur": 2.14,
+  "slot": 2.69,
+  "budget": 45,
+  "en": "Inspur couldn't buy Nvidia's best chips."
+ },
+ {
+  "line": 176,
+  "sp": "NARRATOR",
+  "start": 567.4,
+  "en_dur": 4.18,
+  "slot": 4.6,
+  "budget": 78,
+  "en": "Its American branch could, and it built them into servers and shipped them abroad."
+ },
+ {
+  "line": 177,
+  "sp": "CLERK",
+  "start": 572.0,
+  "en_dur": 1.92,
+  "slot": 2.41,
+  "budget": 40,
+  "en": "Inspur? You're blacklisted."
+ },
+ {
+  "line": 178,
+  "sp": "REP",
+  "start": 574.4,
+  "en_dur": 1.3,
+  "slot": 1.9,
+  "budget": 31,
+  "en": "I'm Aivres. California."
+ },
+ {
+  "line": 179,
+  "sp": "CLERK",
+  "start": 576.3,
+  "en_dur": 1.34,
+  "slot": 1.77,
+  "budget": 28,
+  "en": "Then welcome, Aivres."
+ },
+ {
+  "line": 180,
+  "sp": "NARRATOR",
+  "start": 578.07,
+  "en_dur": 0.82,
+  "slot": 1.36,
+  "budget": 21,
+  "en": "Follow one box."
+ },
+ {
+  "line": 181,
+  "sp": "NARRATOR",
+  "start": 579.43,
+  "en_dur": 5.96,
+  "slot": 6.61,
+  "budget": 113,
+  "en": "It's packed in a factory, loaded onto a ship, cleared through customs, and delivered to a data center in Malaysia."
+ },
+ {
+  "line": 182,
+  "sp": "NARRATOR",
+  "start": 586.04,
+  "en_dur": 1.26,
+  "slot": 1.79,
+  "budget": 29,
+  "en": "Every step has paperwork."
+ },
+ {
+  "line": 183,
+  "sp": "NARRATOR",
+  "start": 587.83,
+  "en_dur": 1.02,
+  "slot": 1.52,
+  "budget": 24,
+  "en": "Every step looks legal."
+ },
+ {
+  "line": 184,
+  "sp": "CUSTOMS",
+  "start": 589.35,
+  "en_dur": 1.02,
+  "slot": 1.53,
+  "budget": 24,
+  "en": "Destination, please?"
+ },
+ {
+  "line": 185,
+  "sp": "DRIVER",
+  "start": 590.87,
+  "en_dur": 0.72,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Malaysia, sir."
+ },
+ {
+  "line": 186,
+  "sp": "CUSTOMS",
+  "start": 592.37,
+  "en_dur": 0.74,
+  "slot": 1.36,
+  "budget": 21,
+  "en": "Final destination?"
+ },
+ {
+  "line": 187,
+  "sp": "DRIVER",
+  "start": 593.73,
+  "en_dur": 0.62,
+  "slot": 1.12,
+  "budget": 17,
+  "en": "Still Malaysia."
+ },
+ {
+  "line": 188,
+  "sp": "CUSTOMS",
+  "start": 594.85,
+  "en_dur": 0.9,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Enjoy your stay."
+ },
+ {
+  "line": 189,
+  "sp": "NARRATOR",
+  "start": 596.35,
+  "en_dur": 4.7,
+  "slot": 5.18,
+  "budget": 88,
+  "en": "One count put the haul at nearly two billion dollars of Nvidia's most advanced chips."
+ },
+ {
+  "line": 190,
+  "sp": "NARRATOR",
+  "start": 601.53,
+  "en_dur": 9.9,
+  "slot": 10.2,
+  "budget": 176,
+  "en": "A later look at trade records found more than four point eight billion dollars of AI equipment with Nvidia inside, all flowing to one company most people had never heard of."
+ },
+ {
+  "line": 191,
+  "sp": "NARRATOR",
+  "start": 611.73,
+  "en_dur": 6.7,
+  "slot": 7.08,
+  "budget": 121,
+  "en": "Late in 2024, inspectors from the US Commerce Department walked into one of those Malaysian data centers."
+ },
+ {
+  "line": 192,
+  "sp": "NARRATOR",
+  "start": 618.81,
+  "en_dur": 2.48,
+  "slot": 2.97,
+  "budget": 49,
+  "en": "A data center is supposed to hum with busy servers."
+ },
+ {
+  "line": 193,
+  "sp": "NARRATOR",
+  "start": 621.78,
+  "en_dur": 3.16,
+  "slot": 3.74,
+  "budget": 63,
+  "en": "What they found were servers still sealed in their packaging."
+ },
+ {
+  "line": 194,
+  "sp": "INSPECTOR",
+  "start": 625.51,
+  "en_dur": 0.86,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Is it switched on?"
+ },
+ {
+  "line": 195,
+  "sp": "GUIDE",
+  "start": 627.01,
+  "en_dur": 0.56,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "It's still wrapped."
+ },
+ {
+  "line": 196,
+  "sp": "INSPECTOR",
+  "start": 628.51,
+  "en_dur": 0.6,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Since when?"
+ },
+ {
+  "line": 197,
+  "sp": "GUIDE",
+  "start": 630.01,
+  "en_dur": 0.4,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Since delivery."
+ },
+ {
+  "line": 198,
+  "sp": "NARRATOR",
+  "start": 631.51,
+  "en_dur": 2.24,
+  "slot": 2.66,
+  "budget": 44,
+  "en": "Still, on paper, nothing was wrong."
+ },
+ {
+  "line": 199,
+  "sp": "NARRATOR",
+  "start": 634.17,
+  "en_dur": 3.24,
+  "slot": 3.76,
+  "budget": 63,
+  "en": "Every sale went to Singapore or Malaysia, never to China."
+ },
+ {
+  "line": 200,
+  "sp": "NARRATOR",
+  "start": 637.93,
+  "en_dur": 2.7,
+  "slot": 3.44,
+  "budget": 58,
+  "en": "Megaspeed said every review found no violations."
+ },
+ {
+  "line": 201,
+  "sp": "NARRATOR",
+  "start": 641.37,
+  "en_dur": 2.76,
+  "slot": 3.46,
+  "budget": 58,
+  "en": "Jensen later said Nvidia had studied all its deployments."
+ },
+ {
+  "line": 202,
+  "sp": "JENSEN",
+  "start": 644.83,
+  "en_dur": 1.0,
+  "slot": 1.63,
+  "budget": 26,
+  "en": "We counted every one."
+ },
+ {
+  "line": 203,
+  "sp": "NARRATOR",
+  "start": 646.47,
+  "en_dur": 1.68,
+  "slot": 2.2,
+  "budget": 36,
+  "en": "That's what made it so hard to catch."
+ },
+ {
+  "line": 204,
+  "sp": "NARRATOR",
+  "start": 648.67,
+  "en_dur": 3.0,
+  "slot": 3.46,
+  "budget": 58,
+  "en": "Ordinary smugglers sweat at customs, and some get caught."
+ },
+ {
+  "line": 205,
+  "sp": "NARRATOR",
+  "start": 652.13,
+  "en_dur": 5.66,
+  "slot": 6.12,
+  "budget": 105,
+  "en": "In 2023, Hong Kong customs found seventy graphics cards packed among live lobsters."
+ },
+ {
+  "line": 206,
+  "sp": "NARRATOR",
+  "start": 658.26,
+  "en_dur": 6.82,
+  "slot": 7.34,
+  "budget": 126,
+  "en": "Another ring, broken up in December 2025, had moved at least a hundred and sixty million dollars of Nvidia chips."
+ },
+ {
+  "line": 207,
+  "sp": "NARRATOR",
+  "start": 665.6,
+  "en_dur": 4.98,
+  "slot": 5.52,
+  "budget": 94,
+  "en": "Prosecutors charged one Chinese national over nine hundred and seventeen smuggled servers."
+ },
+ {
+  "line": 208,
+  "sp": "NARRATOR",
+  "start": 671.11,
+  "en_dur": 1.7,
+  "slot": 2.12,
+  "budget": 35,
+  "en": "This operation never had to sweat."
+ },
+ {
+  "line": 209,
+  "sp": "NARRATOR",
+  "start": 673.24,
+  "en_dur": 2.72,
+  "slot": 3.16,
+  "budget": 53,
+  "en": "Every box was exactly where the paperwork said it was."
+ },
+ {
+  "line": 210,
+  "sp": "NARRATOR",
+  "start": 676.4,
+  "en_dur": 3.88,
+  "slot": 6.48,
+  "budget": 111,
+  "en": "But in the eyes of American intelligence, the chips were never the real prize."
+ },
+ {
+  "line": 211,
+  "sp": "NARRATOR",
+  "start": 682.88,
+  "en_dur": 4.22,
+  "slot": 4.84,
+  "budget": 82,
+  "en": "Nvidia insists its customers never get anything that matters for national security."
+ },
+ {
+  "line": 212,
+  "sp": "NARRATOR",
+  "start": 687.72,
+  "en_dur": 1.4,
+  "slot": 2.13,
+  "budget": 35,
+  "en": "The prize was influence."
+ },
+ {
+  "line": 213,
+  "sp": "NARRATOR",
+  "start": 689.85,
+  "en_dur": 1.92,
+  "slot": 2.39,
+  "budget": 39,
+  "en": "Because Washington could not make up its mind."
+ },
+ {
+  "line": 214,
+  "sp": "NARRATOR",
+  "start": 692.24,
+  "en_dur": 6.6,
+  "slot": 7.05,
+  "budget": 121,
+  "en": "In April 2025, the China chip was blocked, and Nvidia wrote off billions in chips it suddenly couldn't sell."
+ },
+ {
+  "line": 215,
+  "sp": "NARRATOR",
+  "start": 699.28,
+  "en_dur": 4.28,
+  "slot": 4.83,
+  "budget": 82,
+  "en": "In August came a deal: sales could resume if the government got fifteen percent."
+ },
+ {
+  "line": 216,
+  "sp": "NARRATOR",
+  "start": 704.11,
+  "en_dur": 4.8,
+  "slot": 5.29,
+  "budget": 90,
+  "en": "In December, the president went further and allowed a stronger chip, for twenty-five percent."
+ },
+ {
+  "line": 217,
+  "sp": "OFFICIAL",
+  "start": 709.41,
+  "en_dur": 1.72,
+  "slot": 2.07,
+  "budget": 34,
+  "en": "China chip: blocked."
+ },
+ {
+  "line": 218,
+  "sp": "JENSEN",
+  "start": 711.47,
+  "en_dur": 1.2,
+  "slot": 1.74,
+  "budget": 28,
+  "en": "Understood. Blocked."
+ },
+ {
+  "line": 219,
+  "sp": "OFFICIAL",
+  "start": 713.21,
+  "en_dur": 2.7,
+  "slot": 3.19,
+  "budget": 53,
+  "en": "Now allowed. Fifteen percent, please."
+ },
+ {
+  "line": 220,
+  "sp": "JENSEN",
+  "start": 716.41,
+  "en_dur": 0.92,
+  "slot": 1.55,
+  "budget": 25,
+  "en": "Wait. Understood?"
+ },
+ {
+  "line": 221,
+  "sp": "OFFICIAL",
+  "start": 717.96,
+  "en_dur": 2.32,
+  "slot": 2.69,
+  "budget": 44,
+  "en": "Stronger chip allowed. Bigger cut."
+ },
+ {
+  "line": 222,
+  "sp": "JENSEN",
+  "start": 720.65,
+  "en_dur": 1.46,
+  "slot": 1.95,
+  "budget": 32,
+  "en": "Does anyone have a calendar?"
+ },
+ {
+  "line": 223,
+  "sp": "NARRATOR",
+  "start": 722.6,
+  "en_dur": 7.26,
+  "slot": 7.69,
+  "budget": 132,
+  "en": "Later, when the New York Times checked one of the Chinese firms cleared to handle that chip, its Beijing address was an empty building."
+ },
+ {
+  "line": 224,
+  "sp": "NARRATOR",
+  "start": 730.29,
+  "en_dur": 3.14,
+  "slot": 3.74,
+  "budget": 63,
+  "en": "Through every twist, Jensen made the same case, loudly."
+ },
+ {
+  "line": 225,
+  "sp": "NARRATOR",
+  "start": 734.02,
+  "en_dur": 3.96,
+  "slot": 4.48,
+  "budget": 76,
+  "en": "In Taipei that May, he told reporters exactly what he thought of the rules."
+ },
+ {
+  "line": 226,
+  "sp": "JENSEN",
+  "start": 738.5,
+  "en_dur": 1.5,
+  "slot": 1.93,
+  "budget": 31,
+  "en": "The export control was a failure."
+ },
+ {
+  "line": 227,
+  "sp": "NARRATOR",
+  "start": 740.44,
+  "en_dur": 6.24,
+  "slot": 6.55,
+  "budget": 112,
+  "en": "He warned that China's AI market was heading toward fifty billion dollars, and American companies were locked out of it."
+ },
+ {
+  "line": 228,
+  "sp": "NARRATOR",
+  "start": 746.99,
+  "en_dur": 7.56,
+  "slot": 7.97,
+  "budget": 137,
+  "en": "Footage aired later by a Taiwanese channel shows the two Huangs leaving a group dinner in Taipei that same month, in the same car."
+ },
+ {
+  "line": 229,
+  "sp": "NARRATOR",
+  "start": 754.96,
+  "en_dur": 1.18,
+  "slot": 1.77,
+  "budget": 28,
+  "en": "Now look at it from Beijing."
+ },
+ {
+  "line": 230,
+  "sp": "NARRATOR",
+  "start": 756.73,
+  "en_dur": 1.14,
+  "slot": 1.71,
+  "budget": 27,
+  "en": "One chip is valuable."
+ },
+ {
+  "line": 231,
+  "sp": "NARRATOR",
+  "start": 758.44,
+  "en_dur": 5.28,
+  "slot": 5.69,
+  "budget": 97,
+  "en": "But one conversation between Jensen and the White House could open or close an entire market."
+ },
+ {
+  "line": 232,
+  "sp": "NARRATOR",
+  "start": 764.14,
+  "en_dur": 1.5,
+  "slot": 1.81,
+  "budget": 29,
+  "en": "Which would you rather sit next to?"
+ },
+ {
+  "line": 233,
+  "sp": "OFFICER",
+  "start": 765.94,
+  "en_dur": 1.38,
+  "slot": 1.94,
+  "budget": 31,
+  "en": "A chip, or a conversation?"
+ },
+ {
+  "line": 234,
+  "sp": "OFFICER 2",
+  "start": 767.88,
+  "en_dur": 1.44,
+  "slot": 1.9,
+  "budget": 31,
+  "en": "The conversation. It's cheaper."
+ },
+ {
+  "line": 235,
+  "sp": "NARRATOR",
+  "start": 769.78,
+  "en_dur": 3.26,
+  "slot": 3.75,
+  "budget": 63,
+  "en": "Then Megaspeed suddenly went quiet and stopped placing orders."
+ },
+ {
+  "line": 236,
+  "sp": "NARRATOR",
+  "start": 773.53,
+  "en_dur": 2.72,
+  "slot": 3.23,
+  "budget": 54,
+  "en": "Nvidia later said it had cut Megaspeed off itself."
+ },
+ {
+  "line": 237,
+  "sp": "NARRATOR",
+  "start": 776.76,
+  "en_dur": 7.0,
+  "slot": 7.42,
+  "budget": 127,
+  "en": "That October, Senator Tom Cotton asked the Commerce Department to investigate it, and Singapore police opened a case of their own."
+ },
+ {
+  "line": 238,
+  "sp": "NARRATOR",
+  "start": 784.18,
+  "en_dur": 2.66,
+  "slot": 3.18,
+  "budget": 53,
+  "en": "Then the Commerce probe was handed over to the Justice Department."
+ },
+ {
+  "line": 239,
+  "sp": "SENATOR",
+  "start": 787.36,
+  "en_dur": 1.08,
+  "slot": 1.48,
+  "budget": 23,
+  "en": "Look into Megaspeed."
+ },
+ {
+  "line": 240,
+  "sp": "COMMERCE",
+  "start": 788.84,
+  "en_dur": 0.32,
+  "slot": 0.73,
+  "budget": 10,
+  "en": "We're looking."
+ },
+ {
+  "line": 241,
+  "sp": "JUSTICE",
+  "start": 789.57,
+  "en_dur": 0.82,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "We'll take it from here."
+ },
+ {
+  "line": 242,
+  "sp": "NARRATOR",
+  "start": 791.07,
+  "en_dur": 9.1,
+  "slot": 9.59,
+  "budget": 165,
+  "en": "In early 2026, Bloomberg reported, Megaspeed's Malaysian landlord, a data-center firm backed by Bain Capital, gave its space to another tenant."
+ },
+ {
+  "line": 243,
+  "sp": "NARRATOR",
+  "start": 800.65,
+  "en_dur": 4.56,
+  "slot": 7.11,
+  "budget": 122,
+  "en": "And by then, the people listening to Alice Huang's calls had put everything in writing."
+ },
+ {
+  "line": 244,
+  "sp": "NARRATOR",
+  "start": 807.77,
+  "en_dur": 6.44,
+  "slot": 6.96,
+  "budget": 119,
+  "en": "In the spring of 2026, a highly classified memo was written under the watch of Secretary of State Marco Rubio."
+ },
+ {
+  "line": 245,
+  "sp": "NARRATOR",
+  "start": 814.73,
+  "en_dur": 2.52,
+  "slot": 3.01,
+  "budget": 50,
+  "en": "It was built on electronic surveillance of Alice Huang."
+ },
+ {
+  "line": 246,
+  "sp": "NARRATOR",
+  "start": 817.74,
+  "en_dur": 9.68,
+  "slot": 10.15,
+  "budget": 175,
+  "en": "Its conclusion: China's Ministry of State Security had recruited her to gather information on American AI chips, and to nudge Jensen to keep lobbying for looser rules."
+ },
+ {
+  "line": 247,
+  "sp": "NARRATOR",
+  "start": 827.89,
+  "en_dur": 7.58,
+  "slot": 7.81,
+  "budget": 134,
+  "en": "According to CNN, the intercepts first referred only to \"a U.S. person.\" Officials asked for the name to be unmasked."
+ },
+ {
+  "line": 248,
+  "sp": "NARRATOR",
+  "start": 835.7,
+  "en_dur": 1.48,
+  "slot": 1.97,
+  "budget": 32,
+  "en": "It was Jensen Huang."
+ },
+ {
+  "line": 249,
+  "sp": "NARRATOR",
+  "start": 837.67,
+  "en_dur": 5.6,
+  "slot": 5.99,
+  "budget": 102,
+  "en": "The Ministry of State Security is China's main spy service, working both abroad and at home."
+ },
+ {
+  "line": 250,
+  "sp": "AIDE",
+  "start": 843.67,
+  "en_dur": 0.78,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Who gets a copy?"
+ },
+ {
+  "line": 251,
+  "sp": "AIDE 2",
+  "start": 845.17,
+  "en_dur": 1.16,
+  "slot": 1.65,
+  "budget": 26,
+  "en": "Only the top clearances."
+ },
+ {
+  "line": 252,
+  "sp": "AIDE",
+  "start": 846.82,
+  "en_dur": 1.16,
+  "slot": 1.53,
+  "budget": 24,
+  "en": "Does Jensen get one?"
+ },
+ {
+  "line": 253,
+  "sp": "AIDE 2",
+  "start": 848.35,
+  "en_dur": 0.46,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "He's in it."
+ },
+ {
+  "line": 254,
+  "sp": "NARRATOR",
+  "start": 849.85,
+  "en_dur": 3.12,
+  "slot": 3.56,
+  "budget": 60,
+  "en": "The memo went around before the president's trip to Beijing in May."
+ },
+ {
+  "line": 255,
+  "sp": "NARRATOR",
+  "start": 853.41,
+  "en_dur": 4.04,
+  "slot": 4.43,
+  "budget": 75,
+  "en": "According to Axios, even Commerce Secretary Howard Lutnick got a copy."
+ },
+ {
+  "line": 256,
+  "sp": "NARRATOR",
+  "start": 857.83,
+  "en_dur": 4.36,
+  "slot": 4.77,
+  "budget": 81,
+  "en": "CNN reported that Rubio briefed the president himself aboard Air Force One."
+ },
+ {
+  "line": 257,
+  "sp": "NARRATOR",
+  "start": 862.6,
+  "en_dur": 2.08,
+  "slot": 2.4,
+  "budget": 39,
+  "en": "The president has said he hadn't heard about it."
+ },
+ {
+  "line": 258,
+  "sp": "NARRATOR",
+  "start": 865.0,
+  "en_dur": 5.26,
+  "slot": 5.7,
+  "budget": 97,
+  "en": "Then, on October 29, 2026, the New York Times broke the story."
+ },
+ {
+  "line": 259,
+  "sp": "NARRATOR",
+  "start": 870.7,
+  "en_dur": 1.04,
+  "slot": 1.54,
+  "budget": 24,
+  "en": "China called it a smear."
+ },
+ {
+  "line": 260,
+  "sp": "NARRATOR",
+  "start": 872.23,
+  "en_dur": 2.32,
+  "slot": 2.83,
+  "budget": 47,
+  "en": "Jensen said his contacts with her were about business."
+ },
+ {
+  "line": 261,
+  "sp": "JENSEN",
+  "start": 875.07,
+  "en_dur": 1.74,
+  "slot": 2.25,
+  "budget": 37,
+  "en": "Completely normal and not unusual."
+ },
+ {
+  "line": 262,
+  "sp": "NARRATOR",
+  "start": 877.31,
+  "en_dur": 3.0,
+  "slot": 3.62,
+  "budget": 61,
+  "en": "In early November, the Times got hold of the memo's details."
+ },
+ {
+  "line": 263,
+  "sp": "NARRATOR",
+  "start": 880.94,
+  "en_dur": 4.18,
+  "slot": 4.72,
+  "budget": 80,
+  "en": "And the memo said one more thing: the relationship had gone beyond business."
+ },
+ {
+  "line": 264,
+  "sp": "REPORTER",
+  "start": 885.65,
+  "en_dur": 0.8,
+  "slot": 1.39,
+  "budget": 22,
+  "en": "Beyond business?"
+ },
+ {
+  "line": 265,
+  "sp": "EDITOR",
+  "start": 887.04,
+  "en_dur": 0.96,
+  "slot": 1.37,
+  "budget": 21,
+  "en": "Read page two."
+ },
+ {
+  "line": 266,
+  "sp": "NARRATOR",
+  "start": 888.41,
+  "en_dur": 2.7,
+  "slot": 5.2,
+  "budget": 88,
+  "en": "That left one question that still has no good answer."
+ },
+ {
+  "line": 267,
+  "sp": "NARRATOR",
+  "start": 893.61,
+  "en_dur": 1.22,
+  "slot": 1.76,
+  "budget": 28,
+  "en": "Why did nobody tell Jensen?"
+ },
+ {
+  "line": 268,
+  "sp": "NARRATOR",
+  "start": 895.38,
+  "en_dur": 5.62,
+  "slot": 6.06,
+  "budget": 103,
+  "en": "When American spies find a foreign agent getting close to an American, there's a tool for exactly this."
+ },
+ {
+  "line": 269,
+  "sp": "NARRATOR",
+  "start": 901.43,
+  "en_dur": 1.26,
+  "slot": 1.85,
+  "budget": 30,
+  "en": "It's called a defensive briefing."
+ },
+ {
+  "line": 270,
+  "sp": "NARRATOR",
+  "start": 903.29,
+  "en_dur": 2.86,
+  "slot": 3.17,
+  "budget": 53,
+  "en": "Agents quietly explain who your new friend works for."
+ },
+ {
+  "line": 271,
+  "sp": "AGENT",
+  "start": 906.46,
+  "en_dur": 0.66,
+  "slot": 1.16,
+  "budget": 18,
+  "en": "Got a minute?"
+ },
+ {
+  "line": 272,
+  "sp": "CITIZEN",
+  "start": 907.61,
+  "en_dur": 0.66,
+  "slot": 1.16,
+  "budget": 18,
+  "en": "Am I in trouble?"
+ },
+ {
+  "line": 273,
+  "sp": "AGENT",
+  "start": 908.78,
+  "en_dur": 2.8,
+  "slot": 2.98,
+  "budget": 50,
+  "en": "No. Your new friend is."
+ },
+ {
+  "line": 274,
+  "sp": "NARRATOR",
+  "start": 911.76,
+  "en_dur": 0.86,
+  "slot": 1.8,
+  "budget": 29,
+  "en": "It has happened before."
+ },
+ {
+  "line": 275,
+  "sp": "NARRATOR",
+  "start": 913.56,
+  "en_dur": 7.58,
+  "slot": 8.07,
+  "budget": 139,
+  "en": "In 2015, the FBI gave exactly that briefing to a California congressman about a suspected Chinese spy in his circle."
+ },
+ {
+  "line": 276,
+  "sp": "NARRATOR",
+  "start": 921.63,
+  "en_dur": 1.24,
+  "slot": 1.56,
+  "budget": 25,
+  "en": "Jensen never got that knock."
+ },
+ {
+  "line": 277,
+  "sp": "NARRATOR",
+  "start": 923.19,
+  "en_dur": 4.48,
+  "slot": 4.92,
+  "budget": 84,
+  "en": "The people who knew listened to the calls, wrote the memo, and briefed the White House."
+ },
+ {
+  "line": 278,
+  "sp": "NARRATOR",
+  "start": 928.11,
+  "en_dur": 1.9,
+  "slot": 2.32,
+  "budget": 38,
+  "en": "Nobody told the man at the table."
+ },
+ {
+  "line": 279,
+  "sp": "NARRATOR",
+  "start": 930.43,
+  "en_dur": 5.6,
+  "slot": 6.11,
+  "budget": 104,
+  "en": "That May, he even boarded Air Force One in Alaska, for the last leg of the president's trip to China."
+ },
+ {
+  "line": 280,
+  "sp": "NARRATOR",
+  "start": 936.54,
+  "en_dur": 2.78,
+  "slot": 3.27,
+  "budget": 55,
+  "en": "On November 8, Jensen wrote a letter to his staff."
+ },
+ {
+  "line": 281,
+  "sp": "NARRATOR",
+  "start": 939.81,
+  "en_dur": 2.86,
+  "slot": 3.31,
+  "budget": 55,
+  "en": "In it, he admitted he had been unfaithful to his wife."
+ },
+ {
+  "line": 282,
+  "sp": "NARRATOR",
+  "start": 943.11,
+  "en_dur": 0.86,
+  "slot": 1.38,
+  "budget": 21,
+  "en": "He didn't name anyone."
+ },
+ {
+  "line": 283,
+  "sp": "NARRATOR",
+  "start": 944.49,
+  "en_dur": 0.84,
+  "slot": 1.15,
+  "budget": 18,
+  "en": "The press soon did."
+ },
+ {
+  "line": 284,
+  "sp": "JENSEN",
+  "start": 945.64,
+  "en_dur": 1.46,
+  "slot": 1.87,
+  "budget": 30,
+  "en": "I was unfaithful to my wife."
+ },
+ {
+  "line": 285,
+  "sp": "JENSEN",
+  "start": 947.51,
+  "en_dur": 2.0,
+  "slot": 2.6,
+  "budget": 43,
+  "en": "I am proud and grateful to be an American."
+ },
+ {
+  "line": 286,
+  "sp": "NARRATOR",
+  "start": 950.11,
+  "en_dur": 1.38,
+  "slot": 1.84,
+  "budget": 30,
+  "en": "Then everything moved at once."
+ },
+ {
+  "line": 287,
+  "sp": "BOARD",
+  "start": 951.95,
+  "en_dur": 1.86,
+  "slot": 2.4,
+  "budget": 39,
+  "en": "We're opening an independent investigation."
+ },
+ {
+  "line": 288,
+  "sp": "CONGRESSMAN",
+  "start": 954.35,
+  "en_dur": 1.52,
+  "slot": 1.96,
+  "budget": 32,
+  "en": "We'd like a closed-door briefing."
+ },
+ {
+  "line": 289,
+  "sp": "IMMIGRATION",
+  "start": 956.31,
+  "en_dur": 1.88,
+  "slot": 2.46,
+  "budget": 41,
+  "en": "Alice Huang? Entry denied."
+ },
+ {
+  "line": 290,
+  "sp": "NARRATOR",
+  "start": 958.77,
+  "en_dur": 2.54,
+  "slot": 2.8,
+  "budget": 46,
+  "en": "President Trump said the FBI was looking into it."
+ },
+ {
+  "line": 291,
+  "sp": "NARRATOR",
+  "start": 961.58,
+  "en_dur": 6.56,
+  "slot": 7.15,
+  "budget": 122,
+  "en": "On November 12, Jensen Huang resigned as CEO, president, and board member, effective immediately."
+ },
+ {
+  "line": 292,
+  "sp": "NARRATOR",
+  "start": 968.72,
+  "en_dur": 3.02,
+  "slot": 3.49,
+  "budget": 58,
+  "en": "Thirty-three years at the top, over in one press release."
+ },
+ {
+  "line": 293,
+  "sp": "NARRATOR",
+  "start": 972.21,
+  "en_dur": 3.48,
+  "slot": 4.09,
+  "budget": 69,
+  "en": "Chief financial officer Colette Kress became interim CEO."
+ },
+ {
+  "line": 294,
+  "sp": "REPORTER",
+  "start": 976.3,
+  "en_dur": 0.8,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Any reason given?"
+ },
+ {
+  "line": 295,
+  "sp": "SPOKESMAN",
+  "start": 977.8,
+  "en_dur": 0.6,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "None at all."
+ },
+ {
+  "line": 296,
+  "sp": "NARRATOR",
+  "start": 979.3,
+  "en_dur": 4.14,
+  "slot": 4.55,
+  "budget": 77,
+  "en": "In San Jose, the Denny's where Nvidia began took down its plaque that day."
+ },
+ {
+  "line": 297,
+  "sp": "NARRATOR",
+  "start": 983.85,
+  "en_dur": 2.32,
+  "slot": 2.75,
+  "budget": 46,
+  "en": "A day later, Denny's said it would put it back."
+ },
+ {
+  "line": 298,
+  "sp": "NARRATOR",
+  "start": 986.6,
+  "en_dur": 3.16,
+  "slot": 3.72,
+  "budget": 63,
+  "en": "That day, Nvidia's stock fell as much as fourteen percent."
+ },
+ {
+  "line": 299,
+  "sp": "NARRATOR",
+  "start": 990.32,
+  "en_dur": 1.44,
+  "slot": 1.92,
+  "budget": 31,
+  "en": "It wasn't even its worst day."
+ },
+ {
+  "line": 300,
+  "sp": "NARRATOR",
+  "start": 992.23,
+  "en_dur": 8.92,
+  "slot": 9.31,
+  "budget": 160,
+  "en": "When China's DeepSeek released a cheap AI model in January 2025, Nvidia lost nearly six hundred billion dollars in a single day."
+ },
+ {
+  "line": 301,
+  "sp": "NARRATOR",
+  "start": 1001.55,
+  "en_dur": 2.74,
+  "slot": 3.16,
+  "budget": 53,
+  "en": "And its next earnings report was due five days later."
+ },
+ {
+  "line": 302,
+  "sp": "ANALYST",
+  "start": 1004.71,
+  "en_dur": 1.06,
+  "slot": 1.57,
+  "budget": 25,
+  "en": "What did the affair cost?"
+ },
+ {
+  "line": 303,
+  "sp": "ANALYST 2",
+  "start": 1006.27,
+  "en_dur": 1.0,
+  "slot": 1.46,
+  "budget": 23,
+  "en": "About fourteen percent."
+ },
+ {
+  "line": 304,
+  "sp": "ANALYST",
+  "start": 1007.74,
+  "en_dur": 0.32,
+  "slot": 0.74,
+  "budget": 10,
+  "en": "Of him?"
+ },
+ {
+  "line": 305,
+  "sp": "ANALYST 2",
+  "start": 1008.48,
+  "en_dur": 1.0,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Of your retirement fund."
+ },
+ {
+  "line": 306,
+  "sp": "NARRATOR",
+  "start": 1009.98,
+  "en_dur": 6.2,
+  "slot": 6.86,
+  "budget": 117,
+  "en": "Nvidia is one of the largest companies in the S&P 500, the index behind millions of retirement savings."
+ },
+ {
+  "line": 307,
+  "sp": "NARRATOR",
+  "start": 1016.83,
+  "en_dur": 4.1,
+  "slot": 4.6,
+  "budget": 78,
+  "en": "Nobody has charged Jensen, Nvidia, or Alice Huang with any crime."
+ },
+ {
+  "line": 308,
+  "sp": "NARRATOR",
+  "start": 1021.43,
+  "en_dur": 3.4,
+  "slot": 4.19,
+  "budget": 71,
+  "en": "Megaspeed now says she left the company in August 2025."
+ },
+ {
+  "line": 309,
+  "sp": "NARRATOR",
+  "start": 1025.62,
+  "en_dur": 5.86,
+  "slot": 6.27,
+  "budget": 107,
+  "en": "CNN later reported that US intelligence isn't sure she spied at all, though sources call her a risk."
+ },
+ {
+  "line": 310,
+  "sp": "NARRATOR",
+  "start": 1031.89,
+  "en_dur": 2.38,
+  "slot": 2.79,
+  "budget": 46,
+  "en": "Singapore has barred her from entering the country."
+ },
+ {
+  "line": 311,
+  "sp": "NARRATOR",
+  "start": 1034.68,
+  "en_dur": 2.1,
+  "slot": 2.57,
+  "budget": 42,
+  "en": "Where she is now, nobody will say."
+ },
+ {
+  "line": 312,
+  "sp": "NARRATOR",
+  "start": 1037.24,
+  "en_dur": 1.38,
+  "slot": 1.93,
+  "budget": 31,
+  "en": "Go back to that dinner in Singapore."
+ },
+ {
+  "line": 313,
+  "sp": "NARRATOR",
+  "start": 1039.18,
+  "en_dur": 0.6,
+  "slot": 1.02,
+  "budget": 15,
+  "en": "The candles."
+ },
+ {
+  "line": 314,
+  "sp": "NARRATOR",
+  "start": 1040.19,
+  "en_dur": 1.3,
+  "slot": 1.91,
+  "budget": 31,
+  "en": "The toast to good partners."
+ },
+ {
+  "line": 315,
+  "sp": "NARRATOR",
+  "start": 1042.11,
+  "en_dur": 1.24,
+  "slot": 1.6,
+  "budget": 25,
+  "en": "Both chairs are empty now."
+ },
+ {
+  "line": 316,
+  "sp": "NARRATOR",
+  "start": 1043.71,
+  "en_dur": 4.7,
+  "slot": 5.02,
+  "budget": 85,
+  "en": "America watched that table for more than a year and never said a word to the man sitting at it."
+ },
+ {
+  "line": 317,
+  "sp": "NARRATOR",
+  "start": 1048.73,
+  "en_dur": 6.28,
+  "slot": 7.42,
+  "budget": 127,
+  "en": "So the next time someone friendly pulls up a chair beside the people building America's AI, who's going to warn them?"
+ },
+ {
+  "line": 318,
+  "sp": "HOST",
+  "start": 1056.15,
+  "en_dur": 2.36,
+  "slot": 3.07,
+  "budget": 51,
+  "en": "Some keys are too heavy to carry."
+ },
+ {
+  "line": 319,
+  "sp": "HOST",
+  "start": 1059.22,
+  "en_dur": 1.64,
+  "slot": 2.45,
+  "budget": 40,
+  "en": "So this one goes in the safe."
+ },
+ {
+  "line": 320,
+  "sp": "HOST",
+  "start": 1061.67,
+  "en_dur": 2.4,
+  "slot": 9.6,
+  "budget": 165,
+  "en": "The question is who opens it next."
+ }
+]

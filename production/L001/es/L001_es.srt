@@ -1,0 +1,1280 @@
+1
+00:00:00,000 --> 00:00:02,330
+Al otro lado de la calle, alguien escucha.
+
+2
+00:00:02,587 --> 00:00:04,847
+Hace más de un año que pinchan sus llamadas.
+
+3
+00:00:06,127 --> 00:00:07,547
+Está hablando con un americano.
+
+4
+00:00:08,397 --> 00:00:09,077
+¿Qué americano?
+
+5
+00:00:09,897 --> 00:00:10,797
+El de la chaqueta.
+
+6
+00:00:11,533 --> 00:00:12,283
+Imagínenlo.
+
+7
+00:00:12,453 --> 00:00:20,383
+En Singapur, el hombre que dirige la empresa más valiosa del mundo cena frente a una mujer que la inteligencia estadounidense cree que es espía china.
+
+8
+00:00:21,603 --> 00:00:25,317
+Él es Jensen Huang, el de la chaqueta de cuero, jefe de Nvidia.
+
+9
+00:00:25,353 --> 00:00:26,413
+Alice Huang.
+
+10
+00:00:26,653 --> 00:00:28,583
+Mismo apellido, sin parentesco.
+
+11
+00:00:28,983 --> 00:00:31,103
+Es uno de sus mayores clientes en Asia.
+
+12
+00:00:31,733 --> 00:00:32,733
+¡Por más envíos!
+
+13
+00:00:32,943 --> 00:00:33,983
+Por buenos socios.
+
+14
+00:00:34,243 --> 00:00:38,053
+Compra sus chips por almacenes, justo los que China tiene prohibido tener.
+
+15
+00:00:39,667 --> 00:00:41,171
+Jensen no tiene idea.
+
+16
+00:00:41,190 --> 00:00:41,860
+¿Le avisamos?
+
+17
+00:00:42,350 --> 00:00:43,050
+Esta noche no.
+
+18
+00:00:44,530 --> 00:00:47,630
+Buenas noches. Cuidado con la caja, es carísima.
+
+19
+00:00:48,150 --> 00:00:51,036
+Adentro, los chips más buscados del mundo.
+
+20
+00:00:51,090 --> 00:00:53,800
+Treinta mil cada uno, según su propio fabricante.
+
+21
+00:00:54,400 --> 00:00:57,350
+Y el hombre de esa mesa tenía la llave de todos.
+
+22
+00:00:57,760 --> 00:00:59,920
+¿Cómo sentó China a alguien a su lado?
+
+23
+00:01:00,590 --> 00:01:02,900
+Todo empieza con una decisión en Washington.
+
+24
+00:01:04,340 --> 00:01:06,350
+Pero antes, el hombre de la mesa.
+
+25
+00:01:06,640 --> 00:01:10,280
+Su primer trabajo en Estados Unidos fue limpiar baños en Kentucky.
+
+26
+00:01:12,550 --> 00:01:14,060
+Jensen nació en Taiwán.
+
+27
+00:01:14,630 --> 00:01:20,710
+A los nueve, lo enviaron con su hermano mayor con parientes en Estados Unidos, que eligieron un internado en Kentucky.
+
+28
+00:01:21,650 --> 00:01:27,160
+Para pagarlo, según su biógrafo Tae Kim, sus padres vendieron casi todo lo que tenían.
+
+29
+00:01:27,220 --> 00:01:29,850
+Oneida Baptist Institute. Muy estricto.
+
+30
+00:01:30,120 --> 00:01:31,750
+Estricto suena perfecto.
+
+31
+00:01:31,980 --> 00:01:33,540
+Y vaya que era estricto.
+
+32
+00:01:33,780 --> 00:01:37,500
+Era una escuela para chicos problemáticos. La eligieron por error.
+
+33
+00:01:38,060 --> 00:01:40,090
+A los mayores los mandaban al campo.
+
+34
+00:01:40,430 --> 00:01:43,450
+A Jensen, de los más chicos, le tocaron los baños.
+
+35
+00:01:43,630 --> 00:01:45,090
+Cada baño del internado.
+
+36
+00:01:45,240 --> 00:01:46,210
+Todos los días.
+
+37
+00:01:46,540 --> 00:01:51,883
+Su compañero tenía diecisiete años, tatuajes, cicatrices de cuchillo, y no sabía leer.
+
+38
+00:01:51,920 --> 00:01:53,510
+Así que hicieron un trato.
+
+39
+00:01:53,720 --> 00:01:55,050
+Tú me enseñas a leer.
+
+40
+00:01:55,200 --> 00:01:57,040
+Y tú me enseñas press de banca.
+
+41
+00:01:57,380 --> 00:01:58,900
+Trato. Primero leer.
+
+42
+00:01:58,980 --> 00:02:05,994
+Décadas después lo resumió así: antes limpiaba baños, y luego dirigió una de las empresas más valiosas del mundo.
+
+43
+00:02:06,030 --> 00:02:11,577
+Años después donó dos millones de dólares a la escuela. Su nuevo dormitorio es Huang Hall.
+
+44
+00:02:11,620 --> 00:02:14,630
+A los quince lavaba platos en el turno nocturno de Denny's.
+
+45
+00:02:15,120 --> 00:02:18,235
+Empezó en el fregadero y llegó a ayudante de mesero.
+
+46
+00:02:18,270 --> 00:02:22,160
+En mil novecientos noventa y tres volvió a uno, ahora como cliente.
+
+47
+00:02:22,600 --> 00:02:30,590
+En un gabinete de San José, con dos amigos ingenieros, Chris Malachowsky y Curtis Priem, planeó una empresa de chips para gráficos 3D.
+
+48
+00:02:31,290 --> 00:02:32,100
+¿Qué les sirvo?
+
+49
+00:02:32,650 --> 00:02:34,430
+Café, y una industria nueva.
+
+50
+00:02:34,690 --> 00:02:36,139
+El café está en el menú.
+
+51
+00:02:36,190 --> 00:02:42,370
+Treinta años después, Denny's colgó una placa allí: el gabinete que lanzó una empresa de un billón de dólares.
+
+52
+00:02:42,610 --> 00:02:45,690
+La llamaron Nvidia, y estuvo a punto de morir.
+
+53
+00:02:46,210 --> 00:02:52,050
+Cuando su chip decisivo salió en mil novecientos noventa y siete, quedaba dinero para un mes más de sueldos.
+
+54
+00:02:53,180 --> 00:02:54,230
+¿Cuánto aguantamos?
+
+55
+00:02:54,700 --> 00:02:55,250
+Un mes.
+
+56
+00:02:56,200 --> 00:02:57,460
+¿Y si el chip fracasa?
+
+57
+00:02:57,670 --> 00:02:58,890
+Ahorramos en almuerzos.
+
+58
+00:02:59,200 --> 00:03:03,060
+Desde entonces dice que Nvidia siempre está a treinta días de la quiebra.
+
+59
+00:03:03,670 --> 00:03:04,750
+El chip triunfó.
+
+60
+00:03:04,970 --> 00:03:07,310
+Y su truco interno lo cambió todo.
+
+61
+00:03:07,400 --> 00:03:12,040
+Un procesador común es como un chef brillante que sirve un banquete plato por plato.
+
+62
+00:03:12,500 --> 00:03:19,140
+El chip de Nvidia es una cocina con miles de cocineros, cada uno con una tarea mínima, todos al mismo tiempo.
+
+63
+00:03:19,420 --> 00:03:22,280
+En dos mil seis, Jensen hizo su mayor apuesta.
+
+64
+00:03:22,810 --> 00:03:29,060
+Lanzó el software CUDA para que los científicos pusieran a esos cocineros a hacer cualquier cálculo, no solo juegos.
+
+65
+00:03:29,990 --> 00:03:31,720
+Wall Street no lo entendió.
+
+66
+00:03:31,790 --> 00:03:33,060
+¿Y esto para quién es?
+
+67
+00:03:33,580 --> 00:03:34,680
+Para quien aún no sabe.
+
+68
+00:03:35,100 --> 00:03:37,120
+Por años pareció un pasatiempo caro.
+
+69
+00:03:37,390 --> 00:03:43,870
+Luego la IA necesitó justo esos cálculos, y todos los laboratorios de IA del mundo querían chips de Nvidia.
+
+70
+00:03:44,020 --> 00:03:50,200
+El propio ChatGPT se entrenó en una supercomputadora de Microsoft con decenas de miles de chips de Nvidia.
+
+71
+00:03:50,420 --> 00:03:51,390
+¿Cuándo me los entregan?
+
+72
+00:03:51,920 --> 00:03:53,230
+¿Qué tan paciente es usted?
+
+73
+00:03:53,840 --> 00:04:01,650
+En octubre de dos mil veinticinco, Nvidia fue la primera empresa en valer cinco billones de dólares, y Jensen, el hombre de la llave.
+
+74
+00:04:02,190 --> 00:04:06,020
+Cuando opinaba sobre quién podía comprarlos, Washington lo llamaba.
+
+75
+00:04:06,330 --> 00:04:08,080
+Y resulta que Pekín también.
+
+76
+00:04:09,120 --> 00:04:10,250
+Comuníqueme con Jensen.
+
+77
+00:04:10,780 --> 00:04:12,210
+Averigüe quién más llama.
+
+78
+00:04:12,420 --> 00:04:15,850
+Así se volvió el hombre al que China más quería acercarse.
+
+79
+00:04:15,980 --> 00:04:20,140
+Porque en octubre de dos mil veintidós, Washington cerró una puerta de golpe.
+
+80
+00:04:22,120 --> 00:04:27,360
+Ese otoño, Estados Unidos prohibió vender a China los chips de IA más potentes de Nvidia.
+
+81
+00:04:27,820 --> 00:04:32,200
+El temor era simple: los chips que entrenan IA también ayudan a un ejército.
+
+82
+00:04:32,380 --> 00:04:34,180
+Sus mejores chips no van a China.
+
+83
+00:04:34,460 --> 00:04:35,580
+¿Y cuáles son los mejores?
+
+84
+00:04:36,210 --> 00:04:37,250
+Los que ellos quieren.
+
+85
+00:04:37,710 --> 00:04:40,620
+Nvidia diseñó versiones más lentas para China.
+
+86
+00:04:40,720 --> 00:04:43,960
+Washington endureció las reglas y también las bloqueó.
+
+87
+00:04:44,130 --> 00:04:46,350
+Nvidia hizo una aún más lenta.
+
+88
+00:04:46,530 --> 00:04:52,550
+En abril de dos mil veinticinco, la bloquearon también, y Nvidia perdió cinco mil quinientos millones.
+
+89
+00:04:53,280 --> 00:04:53,840
+¿Y esta?
+
+90
+00:04:54,780 --> 00:04:55,570
+En absoluto.
+
+91
+00:04:56,280 --> 00:04:57,310
+Es muy lenta.
+
+92
+00:04:57,780 --> 00:04:58,660
+Igual no.
+
+93
+00:04:59,280 --> 00:05:01,740
+China era de los mayores mercados de Nvidia.
+
+94
+00:05:01,960 --> 00:05:06,540
+Sus propios informes mostraban diecisiete mil millones en ventas en China en un año.
+
+95
+00:05:07,020 --> 00:05:13,736
+Según Jensen, la cuota de Nvidia en el mercado chino de chips de IA pasó del noventa y cinco por ciento a cero.
+
+96
+00:05:13,790 --> 00:05:15,180
+El negocio en China.
+
+97
+00:05:15,270 --> 00:05:15,980
+No veo nada.
+
+98
+00:05:16,610 --> 00:05:17,780
+Esa es la gráfica.
+
+99
+00:05:18,110 --> 00:05:20,110
+Jensen no ocultó lo que sentía.
+
+100
+00:05:20,190 --> 00:05:26,850
+Escenario tras escenario, dijo que las reglas dañaban a las empresas estadounidenses y regalaban el mercado a China.
+
+101
+00:05:27,240 --> 00:05:29,290
+Que los chips americanos compitan.
+
+102
+00:05:29,650 --> 00:05:31,150
+Están a nanosegundos.
+
+103
+00:05:31,500 --> 00:05:33,030
+Ese era el problema de Pekín.
+
+104
+00:05:33,480 --> 00:05:35,220
+China no podía comprar chips.
+
+105
+00:05:35,360 --> 00:05:41,550
+Pero podía acercarse al hombre que los fabricaba, el mismo que discutía con Washington quién podía comprarlos.
+
+106
+00:05:41,870 --> 00:05:44,320
+¿Ganzúa? El cerrajero da citas.
+
+107
+00:05:44,540 --> 00:05:45,750
+No podemos comprarle.
+
+108
+00:05:46,040 --> 00:05:47,370
+Pues seamos clientes.
+
+109
+00:05:47,540 --> 00:05:49,710
+Y para eso, hacía falta una empresa.
+
+110
+00:05:51,570 --> 00:06:02,310
+En marzo de dos mil veintitrés, una pequeña empresa de Singapur, Seven Road International, registrada en dos mil quince como filial de un negocio chino de videojuegos, cambió de nombre: Megaspeed.
+
+111
+00:06:03,840 --> 00:06:06,370
+Su nueva directora era Alice Huang.
+
+112
+00:06:06,560 --> 00:06:07,420
+¿Giro anterior?
+
+113
+00:06:08,060 --> 00:06:09,060
+Videojuegos.
+
+114
+00:06:09,560 --> 00:06:10,320
+¿Giro nuevo?
+
+115
+00:06:11,060 --> 00:06:13,041
+Ahora, supercomputadoras.
+
+116
+00:06:13,090 --> 00:06:14,040
+Gran cambio.
+
+117
+00:06:14,590 --> 00:06:15,700
+Y más luz que pagar.
+
+118
+00:06:16,400 --> 00:06:18,430
+Megaspeed: «empresa de nube».
+
+119
+00:06:18,870 --> 00:06:25,160
+El negocio ideal para comprar chips: una empresa de nube necesita montañas de ellos y nadie pregunta por qué.
+
+120
+00:06:25,360 --> 00:06:28,160
+Los centros de datos: en Malasia e Indonesia.
+
+121
+00:06:28,350 --> 00:06:30,080
+Ni un chip entraba a China.
+
+122
+00:06:30,390 --> 00:06:33,640
+Los clientes chinos solo alquilaban la potencia por internet.
+
+123
+00:06:34,320 --> 00:06:39,440
+Según el Financial Times, su mayor cliente desde el inicio fue el gigante chino Alibaba.
+
+124
+00:06:40,290 --> 00:06:42,220
+Imagina que te prohíben cierto libro.
+
+125
+00:06:42,740 --> 00:06:49,070
+Tu vecino lo compra, lo guarda en su casa y te deja leerlo por la ventana, página por página, a cambio de pago.
+
+126
+00:06:49,320 --> 00:06:51,010
+El libro nunca sale de ahí.
+
+127
+00:06:51,050 --> 00:06:52,490
+Pero lo lees completo.
+
+128
+00:06:52,590 --> 00:06:53,690
+¿Nos venden sus chips?
+
+129
+00:06:54,390 --> 00:06:56,260
+No. Se los prestamos.
+
+130
+00:06:56,330 --> 00:06:57,140
+¿Por cuánto tiempo?
+
+131
+00:06:57,830 --> 00:06:59,440
+Por hora. O por año.
+
+132
+00:07:00,060 --> 00:07:05,960
+En papel, alquilar potencia no es exportar chips, y Megaspeed siempre ha dicho que cumple la ley.
+
+133
+00:07:06,560 --> 00:07:12,670
+A los ocho meses, Alice Huang dejó la dirección, pero según casi todos, siguió teniendo un papel clave.
+
+134
+00:07:13,160 --> 00:07:14,380
+¿Nuevo cargo para Alice?
+
+135
+00:07:14,840 --> 00:07:16,200
+Misma oficina, eso sí.
+
+136
+00:07:16,350 --> 00:07:21,440
+A fines de dos mil veintitrés, sus registros mostraban unos treinta y tres millones en activos.
+
+137
+00:07:22,080 --> 00:07:24,940
+No de las que salen en fotos junto al jefe de Nvidia.
+
+138
+00:07:25,830 --> 00:07:27,120
+Eso estaba por cambiar.
+
+139
+00:07:30,340 --> 00:07:32,370
+Conocer a Jensen Huang es fácil.
+
+140
+00:07:32,570 --> 00:07:38,180
+Da la mano a todos, posa en cada selfi y trata a los grandes clientes como habituales de su fonda.
+
+141
+00:07:38,510 --> 00:07:43,500
+Nvidia dijo después que reunirse con clientes es parte de su trabajo: miles al año.
+
+142
+00:07:43,770 --> 00:07:44,450
+¿Una selfi?
+
+143
+00:07:45,270 --> 00:07:45,660
+Claro.
+
+144
+00:07:46,770 --> 00:07:47,880
+¿Me firma la laptop?
+
+145
+00:07:48,270 --> 00:07:49,380
+Si tiene nuestro chip.
+
+146
+00:07:50,050 --> 00:07:52,377
+Alice Huang era una de esos miles.
+
+147
+00:07:52,420 --> 00:07:58,370
+A inicios de dos mil veinticuatro, apareció en un evento de Nvidia en California, en nombre de Megaspeed.
+
+148
+00:07:58,700 --> 00:08:05,766
+En junio de dos mil veinticuatro, Taipéi recibió Computex, la gran feria de computación donde Jensen es estrella de rock.
+
+149
+00:08:05,820 --> 00:08:09,260
+Ese mismo mes, en una fiesta en la ciudad, saltó un flash.
+
+150
+00:08:09,870 --> 00:08:13,610
+En la foto, justo al lado de Jensen, está Alice Huang.
+
+151
+00:08:13,670 --> 00:08:14,970
+¡Todos, júntense!
+
+152
+00:08:15,170 --> 00:08:16,470
+¡Clientes adelante!
+
+153
+00:08:16,780 --> 00:08:18,070
+¡Digan "GPU"!
+
+154
+00:08:18,280 --> 00:08:19,390
+¡GPU! ¡GPU!
+
+155
+00:08:20,930 --> 00:08:22,920
+Una empresa luego subió la foto a la red.
+
+156
+00:08:23,440 --> 00:08:27,460
+Para todos en esa sala, era otra foto más de otra noche ajetreada.
+
+157
+00:08:28,200 --> 00:08:29,780
+Nadie la miró dos veces.
+
+158
+00:08:29,950 --> 00:08:31,870
+Después, muchos lo harían.
+
+159
+00:08:31,920 --> 00:08:36,190
+Ese mismo mes, la empresa hermana de Megaspeed en Malasia empezó a comprar.
+
+160
+00:08:36,440 --> 00:08:36,990
+Mucho.
+
+161
+00:08:37,940 --> 00:08:39,230
+Otro pedido de Malasia.
+
+162
+00:08:39,700 --> 00:08:40,690
+¿No pidieron ayer?
+
+163
+00:08:41,260 --> 00:08:42,010
+Ese era el chico.
+
+164
+00:08:42,760 --> 00:08:47,560
+A fines de dos mil veinticuatro, sus activos eran unos tres mil millones de dólares.
+
+165
+00:08:48,140 --> 00:08:51,630
+Sus ingresos ese año: doscientos noventa y cuatro millones.
+
+166
+00:08:51,800 --> 00:08:53,670
+Hace un año, una firmita.
+
+167
+00:08:53,800 --> 00:08:54,690
+¿Y este año?
+
+168
+00:08:54,790 --> 00:08:56,070
+Noventa veces más.
+
+169
+00:08:56,290 --> 00:08:57,590
+¿Vendieron un juego hit?
+
+170
+00:08:57,860 --> 00:09:05,360
+El Financial Times reportó que su filial malaya pidió prestado a una subsidiaria de Alibaba, dando todo el negocio como garantía.
+
+171
+00:09:05,680 --> 00:09:09,960
+Si una panadería creciera así en un año, los vecinos preguntarían por la harina.
+
+172
+00:09:10,640 --> 00:09:12,690
+¿Y de dónde salía todo ese hardware?
+
+173
+00:09:14,800 --> 00:09:17,190
+Gran parte venía de una empresa: Aivres.
+
+174
+00:09:17,490 --> 00:09:24,220
+Aivres es el brazo estadounidense de Inspur, gigante chino de servidores que Estados Unidos había puesto en su lista negra.
+
+175
+00:09:24,710 --> 00:09:27,100
+Inspur no podía comprar los mejores chips.
+
+176
+00:09:27,400 --> 00:09:31,760
+Su filial estadounidense sí, los montaba en servidores y los enviaba afuera.
+
+177
+00:09:32,000 --> 00:09:34,210
+¿Inspur? Estás en la lista negra.
+
+178
+00:09:34,400 --> 00:09:36,255
+Aivres, de California.
+
+179
+00:09:36,300 --> 00:09:37,920
+Entonces, bienvenido.
+
+180
+00:09:38,070 --> 00:09:39,120
+Sigan una caja.
+
+181
+00:09:39,430 --> 00:09:45,480
+La empacan en una fábrica, la suben a un barco, pasa la aduana y llega a un centro de datos en Malasia.
+
+182
+00:09:46,040 --> 00:09:47,540
+Cada paso tiene papeles.
+
+183
+00:09:47,830 --> 00:09:49,308
+Cada paso parece legal.
+
+184
+00:09:49,350 --> 00:09:50,480
+¿Destino, por favor?
+
+185
+00:09:50,870 --> 00:09:52,080
+Malasia, señor.
+
+186
+00:09:52,370 --> 00:09:53,190
+¿Destino final?
+
+187
+00:09:53,730 --> 00:09:54,640
+Sigue Malasia.
+
+188
+00:09:54,850 --> 00:09:56,140
+Disfrute su estadía.
+
+189
+00:09:56,350 --> 00:10:01,488
+Un recuento estimó el botín en casi dos mil millones de dólares en chips de punta de Nvidia.
+
+190
+00:10:01,530 --> 00:10:11,090
+Luego, registros comerciales mostraron más de cuatro mil ochocientos millones de dólares en equipos de IA con Nvidia adentro, todo hacia una empresa casi desconocida.
+
+191
+00:10:11,730 --> 00:10:17,840
+A fines de dos mil veinticuatro, inspectores de Comercio de Estados Unidos entraron a uno de esos centros en Malasia.
+
+192
+00:10:18,810 --> 00:10:21,560
+Un centro de datos debería zumbar de servidores.
+
+193
+00:10:21,780 --> 00:10:24,740
+Encontraron servidores todavía sellados en sus empaques.
+
+194
+00:10:25,510 --> 00:10:26,350
+¿Está encendido?
+
+195
+00:10:27,010 --> 00:10:28,000
+Sigue envuelto.
+
+196
+00:10:28,510 --> 00:10:29,250
+¿Desde cuándo?
+
+197
+00:10:30,010 --> 00:10:30,920
+Desde que llegó.
+
+198
+00:10:31,510 --> 00:10:34,127
+Aun así, en papel, todo estaba en orden.
+
+199
+00:10:34,170 --> 00:10:37,530
+Cada venta iba a Singapur o Malasia, nunca a China.
+
+200
+00:10:37,930 --> 00:10:41,060
+Megaspeed dijo que ninguna revisión halló infracciones.
+
+201
+00:10:41,370 --> 00:10:44,792
+Jensen dijo que Nvidia había revisado cada instalación.
+
+202
+00:10:44,830 --> 00:10:45,820
+Contamos cada uno.
+
+203
+00:10:46,470 --> 00:10:48,460
+Por eso era tan difícil atraparlos.
+
+204
+00:10:48,670 --> 00:10:52,097
+Los contrabandistas comunes sudan en la aduana, y caen.
+
+205
+00:10:52,130 --> 00:10:58,060
+En dos mil veintitrés, la aduana de Hong Kong halló setenta tarjetas gráficas entre langostas vivas.
+
+206
+00:10:58,260 --> 00:11:05,549
+Otra red, desmantelada en diciembre de dos mil veinticinco, movió al menos ciento sesenta millones de dólares en chips Nvidia.
+
+207
+00:11:05,600 --> 00:11:10,770
+La fiscalía acusó a un ciudadano chino por novecientos diecisiete servidores de contrabando.
+
+208
+00:11:11,110 --> 00:11:12,880
+Esta operación nunca sudó.
+
+209
+00:11:13,240 --> 00:11:16,010
+Cada caja estaba justo donde decían los papeles.
+
+210
+00:11:16,400 --> 00:11:21,080
+Pero para la inteligencia estadounidense, los chips nunca fueron el verdadero premio.
+
+211
+00:11:22,880 --> 00:11:27,230
+Nvidia jura que sus clientes no reciben nada clave para la seguridad nacional.
+
+212
+00:11:27,720 --> 00:11:29,690
+El premio era la influencia.
+
+213
+00:11:29,850 --> 00:11:31,850
+Porque Washington no se decidía.
+
+214
+00:11:32,240 --> 00:11:39,200
+En abril de dos mil veinticinco, bloquearon el chip para China, y Nvidia perdió miles de millones en chips invendibles.
+
+215
+00:11:39,280 --> 00:11:43,830
+En agosto, un trato: podían vender si el gobierno se llevaba el quince por ciento.
+
+216
+00:11:44,110 --> 00:11:49,368
+En diciembre, el presidente fue más allá: un chip más potente, por veinticinco por ciento.
+
+217
+00:11:49,410 --> 00:11:50,960
+Chip para China: bloqueado.
+
+218
+00:11:51,470 --> 00:11:53,010
+Entendido. Bloqueado.
+
+219
+00:11:53,210 --> 00:11:56,240
+Ahora sí se permite. Quince por ciento, por favor.
+
+220
+00:11:56,410 --> 00:11:57,850
+Espere. ¿Entendido?
+
+221
+00:11:57,960 --> 00:12:00,580
+Chip más potente permitido. Más comisión.
+
+222
+00:12:00,650 --> 00:12:01,720
+¿Alguien tiene un calendario?
+
+223
+00:12:02,600 --> 00:12:09,470
+Cuando el New York Times revisó una de las firmas chinas autorizadas para ese chip, su dirección en Pekín era un edificio vacío.
+
+224
+00:12:10,290 --> 00:12:13,800
+En cada giro, Jensen defendió lo mismo, y en voz alta.
+
+225
+00:12:14,020 --> 00:12:18,456
+En Taipéi, ese mayo, les dijo a los periodistas qué pensaba de las reglas.
+
+226
+00:12:18,500 --> 00:12:19,900
+Los controles fracasaron.
+
+227
+00:12:20,440 --> 00:12:26,730
+Advirtió que el mercado chino de IA iba a cincuenta mil millones de dólares, y Estados Unidos quedaba afuera.
+
+228
+00:12:26,990 --> 00:12:34,630
+Imágenes emitidas luego por un canal taiwanés muestran a los dos Huang saliendo de una cena en Taipéi ese mismo mes, en el mismo auto.
+
+229
+00:12:34,960 --> 00:12:36,660
+Ahora mírenlo desde Pekín.
+
+230
+00:12:36,730 --> 00:12:38,240
+Un chip vale mucho.
+
+231
+00:12:38,440 --> 00:12:43,290
+Pero una conversación entre Jensen y la Casa Blanca puede abrir o cerrar un mercado entero.
+
+232
+00:12:44,140 --> 00:12:45,550
+¿Junto a cuál se sentarían?
+
+233
+00:12:45,940 --> 00:12:47,780
+¿Un chip o una conversación?
+
+234
+00:12:47,880 --> 00:12:49,550
+Hablar. Es más barato.
+
+235
+00:12:49,780 --> 00:12:53,280
+Entonces Megaspeed se quedó callada y dejó de hacer pedidos.
+
+236
+00:12:53,530 --> 00:12:56,620
+Nvidia dijo luego que ella misma cortó a Megaspeed.
+
+237
+00:12:56,760 --> 00:13:03,570
+Ese octubre, el senador Tom Cotton pidió a Comercio investigarla, y la policía de Singapur abrió su propio caso.
+
+238
+00:13:04,180 --> 00:13:06,840
+Luego Comercio pasó la investigación a Justicia.
+
+239
+00:13:07,360 --> 00:13:08,670
+Investiguen Megaspeed.
+
+240
+00:13:08,840 --> 00:13:09,430
+Ya vamos.
+
+241
+00:13:09,570 --> 00:13:11,032
+Nosotros nos encargamos.
+
+242
+00:13:11,070 --> 00:13:19,850
+A inicios de dos mil veintiséis, según Bloomberg, el casero malasio de Megaspeed, una firma respaldada por Bain Capital, le dio su espacio a otro inquilino.
+
+243
+00:13:20,650 --> 00:13:26,020
+Y para entonces, quienes escuchaban las llamadas de Alice Huang ya lo habían puesto todo por escrito.
+
+244
+00:13:27,770 --> 00:13:33,900
+En primavera de dos mil veintiséis se escribió un memo ultrasecreto bajo el mando del secretario de Estado Marco Rubio.
+
+245
+00:13:34,730 --> 00:13:37,640
+Se basaba en espionaje electrónico de Alice Huang.
+
+246
+00:13:37,740 --> 00:13:47,720
+Su conclusión: el Ministerio de Seguridad del Estado chino la había reclutado para reunir datos sobre chips de IA estadounidenses y empujar a Jensen a pedir reglas más laxas.
+
+247
+00:13:47,890 --> 00:13:55,665
+Según CNN, las intercepciones al principio solo hablaban de «una persona estadounidense». Los funcionarios pidieron revelar el nombre.
+
+248
+00:13:55,700 --> 00:13:57,170
+Era Jensen Huang.
+
+249
+00:13:57,670 --> 00:14:03,240
+El Ministerio de Seguridad del Estado es el principal servicio de espionaje chino, afuera y adentro.
+
+250
+00:14:03,670 --> 00:14:04,770
+¿Quién recibe copia?
+
+251
+00:14:05,170 --> 00:14:06,330
+Solo los de máximo nivel.
+
+252
+00:14:06,820 --> 00:14:07,980
+¿Y Jensen recibe una?
+
+253
+00:14:08,350 --> 00:14:09,560
+Él sale en el informe.
+
+254
+00:14:09,850 --> 00:14:13,060
+El memo circuló antes de la visita del presidente a Pekín.
+
+255
+00:14:13,410 --> 00:14:17,789
+Según Axios, hasta el secretario de Comercio, Howard Lutnick, tuvo copia.
+
+256
+00:14:17,830 --> 00:14:22,290
+CNN reportó que Rubio informó al propio presidente a bordo del Air Force One.
+
+257
+00:14:22,600 --> 00:14:24,700
+El presidente dijo no saber nada.
+
+258
+00:14:25,000 --> 00:14:30,620
+Entonces, el veintinueve de octubre de dos mil veintiséis, el New York Times publicó la historia.
+
+259
+00:14:30,700 --> 00:14:32,020
+China: «calumnia».
+
+260
+00:14:32,230 --> 00:14:34,990
+Jensen dijo que lo suyo con ella era negocio.
+
+261
+00:14:35,070 --> 00:14:37,120
+Totalmente normal, nada inusual.
+
+262
+00:14:37,310 --> 00:14:40,340
+A inicios de noviembre, el Times obtuvo los detalles.
+
+263
+00:14:40,940 --> 00:14:45,430
+Y el memo decía algo más: la relación había ido más allá de los negocios.
+
+264
+00:14:45,650 --> 00:14:46,850
+¿Más allá de negocios?
+
+265
+00:14:47,040 --> 00:14:48,240
+Lee la página dos.
+
+266
+00:14:48,410 --> 00:14:51,580
+Eso dejó una pregunta que todavía no tiene una buena respuesta.
+
+267
+00:14:53,610 --> 00:14:54,960
+¿Nadie le avisó a Jensen?
+
+268
+00:14:55,380 --> 00:15:01,010
+Si espías estadounidenses ven a un agente extranjero cerca de un estadounidense, hay una herramienta.
+
+269
+00:15:01,430 --> 00:15:03,210
+Se llama aviso defensivo.
+
+270
+00:15:03,290 --> 00:15:06,250
+Agentes te dicen para quién trabaja tu nuevo amigo.
+
+271
+00:15:06,460 --> 00:15:07,230
+¿Tiene un minuto?
+
+272
+00:15:07,610 --> 00:15:08,470
+¿Tengo problemas?
+
+273
+00:15:08,780 --> 00:15:10,840
+No. Su nuevo amigo, sí.
+
+274
+00:15:11,760 --> 00:15:12,930
+Ya ha pasado antes.
+
+275
+00:15:13,560 --> 00:15:20,890
+En dos mil quince, el FBI dio justo esa advertencia a un congresista de California sobre un presunto espía chino en su círculo.
+
+276
+00:15:21,630 --> 00:15:23,130
+A Jensen nadie lo buscó.
+
+277
+00:15:23,190 --> 00:15:27,820
+Los que sabían oyeron las llamadas, hicieron el memo e informaron a la Casa Blanca.
+
+278
+00:15:28,110 --> 00:15:30,070
+Nadie le avisó al hombre de la mesa.
+
+279
+00:15:30,430 --> 00:15:35,920
+Ese mayo, hasta subió al Air Force One en Alaska para el último tramo del viaje del presidente a China.
+
+280
+00:15:36,540 --> 00:15:39,490
+El ocho de noviembre, Jensen escribió a su personal.
+
+281
+00:15:39,810 --> 00:15:42,580
+En ella admitió que le había sido infiel a su esposa.
+
+282
+00:15:43,110 --> 00:15:44,300
+No nombró a nadie.
+
+283
+00:15:44,490 --> 00:15:45,606
+La prensa, sí.
+
+284
+00:15:45,640 --> 00:15:46,950
+Le fui infiel a mi esposa.
+
+285
+00:15:47,510 --> 00:15:49,420
+Me enorgullece ser estadounidense.
+
+286
+00:15:50,110 --> 00:15:51,610
+Y todo se movió a la vez.
+
+287
+00:15:51,950 --> 00:15:53,990
+Habrá una investigación independiente.
+
+288
+00:15:54,350 --> 00:15:56,030
+Pedimos una sesión privada.
+
+289
+00:15:56,310 --> 00:15:58,540
+¿Alice Huang? Entrada denegada.
+
+290
+00:15:58,770 --> 00:16:01,535
+Trump dijo que el FBI lo estaba investigando.
+
+291
+00:16:01,580 --> 00:16:08,140
+El doce de noviembre, Jensen Huang renunció como director ejecutivo, presidente y consejero, con efecto inmediato.
+
+292
+00:16:08,720 --> 00:16:12,060
+Treinta y tres años en la cima, acabados en un comunicado.
+
+293
+00:16:12,210 --> 00:16:15,950
+La directora financiera Colette Kress quedó como directora interina.
+
+294
+00:16:16,300 --> 00:16:17,420
+¿Dieron algún motivo?
+
+295
+00:16:17,800 --> 00:16:18,590
+Ninguno.
+
+296
+00:16:19,300 --> 00:16:23,700
+En San José, el Denny's donde nació Nvidia retiró su placa ese mismo día.
+
+297
+00:16:23,850 --> 00:16:26,556
+Un día después, Denny's dijo que la repondría.
+
+298
+00:16:26,600 --> 00:16:30,285
+Ese día, la acción de Nvidia llegó a caer catorce por ciento.
+
+299
+00:16:30,320 --> 00:16:31,630
+Y ni fue su peor día.
+
+300
+00:16:32,230 --> 00:16:41,340
+Cuando la china DeepSeek lanzó un modelo de IA barato en enero de dos mil veinticinco, Nvidia perdió casi seiscientos mil millones de dólares en un solo día.
+
+301
+00:16:41,550 --> 00:16:44,630
+Y su próximo informe trimestral venía en cinco días.
+
+302
+00:16:44,710 --> 00:16:45,680
+¿Cuánto costó el affaire?
+
+303
+00:16:46,270 --> 00:16:47,677
+Catorce por ciento.
+
+304
+00:16:47,740 --> 00:16:48,250
+¿De él?
+
+305
+00:16:48,480 --> 00:16:49,910
+De tu fondo de retiro.
+
+306
+00:16:49,980 --> 00:16:56,520
+Nvidia es una de las mayores empresas del S&P quinientos, el índice detrás de millones de ahorros para el retiro.
+
+307
+00:16:56,830 --> 00:17:01,378
+Nadie ha acusado de ningún delito a Jensen, a Nvidia ni a Alice Huang.
+
+308
+00:17:01,430 --> 00:17:05,120
+Megaspeed dice ahora que ella se fue en agosto de dos mil veinticinco.
+
+309
+00:17:05,620 --> 00:17:11,848
+Luego CNN dijo que la inteligencia estadounidense duda que haya espiado, aunque fuentes la ven como riesgo.
+
+310
+00:17:11,890 --> 00:17:14,340
+Singapur le prohibió la entrada al país.
+
+311
+00:17:14,680 --> 00:17:16,880
+Dónde está ahora, nadie lo dice.
+
+312
+00:17:17,240 --> 00:17:19,010
+Vuelvan a esa cena en Singapur.
+
+313
+00:17:19,180 --> 00:17:20,030
+Las velas.
+
+314
+00:17:20,190 --> 00:17:22,065
+El brindis por buenos socios.
+
+315
+00:17:22,110 --> 00:17:23,350
+Dos sillas vacías.
+
+316
+00:17:23,710 --> 00:17:28,530
+Estados Unidos vigiló esa mesa más de un año y nunca avisó al hombre sentado ahí.
+
+317
+00:17:28,730 --> 00:17:35,620
+Así que la próxima vez que alguien amable se siente junto a quienes construyen la IA de Estados Unidos, ¿quién les va a avisar?
+
+318
+00:17:36,150 --> 00:17:38,860
+Algunas llaves pesan demasiado para cargarlas.
+
+319
+00:17:39,220 --> 00:17:41,450
+Así que esta va a la caja fuerte.
+
+320
+00:17:41,670 --> 00:17:44,250
+La pregunta es quién la abre después.
+

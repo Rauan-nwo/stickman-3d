@@ -1,0 +1,677 @@
+[
+ {
+  "line": 246,
+  "sp": "NARRATOR",
+  "start": 817.74,
+  "en_dur": 9.68,
+  "slot": 10.15,
+  "budget": 175,
+  "en": "Its conclusion: China's Ministry of State Security had recruited her to gather information on American AI chips, and to nudge Jensen to keep lobbying for looser rules."
+ },
+ {
+  "line": 247,
+  "sp": "NARRATOR",
+  "start": 827.89,
+  "en_dur": 7.58,
+  "slot": 7.81,
+  "budget": 134,
+  "en": "According to CNN, the intercepts first referred only to \"a U.S. person.\" Officials asked for the name to be unmasked."
+ },
+ {
+  "line": 248,
+  "sp": "NARRATOR",
+  "start": 835.7,
+  "en_dur": 1.48,
+  "slot": 1.97,
+  "budget": 32,
+  "en": "It was Jensen Huang."
+ },
+ {
+  "line": 249,
+  "sp": "NARRATOR",
+  "start": 837.67,
+  "en_dur": 5.6,
+  "slot": 5.99,
+  "budget": 102,
+  "en": "The Ministry of State Security is China's main spy service, working both abroad and at home."
+ },
+ {
+  "line": 250,
+  "sp": "AIDE",
+  "start": 843.67,
+  "en_dur": 0.78,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Who gets a copy?"
+ },
+ {
+  "line": 251,
+  "sp": "AIDE 2",
+  "start": 845.17,
+  "en_dur": 1.16,
+  "slot": 1.65,
+  "budget": 26,
+  "en": "Only the top clearances."
+ },
+ {
+  "line": 252,
+  "sp": "AIDE",
+  "start": 846.82,
+  "en_dur": 1.16,
+  "slot": 1.53,
+  "budget": 24,
+  "en": "Does Jensen get one?"
+ },
+ {
+  "line": 253,
+  "sp": "AIDE 2",
+  "start": 848.35,
+  "en_dur": 0.46,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "He's in it."
+ },
+ {
+  "line": 254,
+  "sp": "NARRATOR",
+  "start": 849.85,
+  "en_dur": 3.12,
+  "slot": 3.56,
+  "budget": 60,
+  "en": "The memo went around before the president's trip to Beijing in May."
+ },
+ {
+  "line": 255,
+  "sp": "NARRATOR",
+  "start": 853.41,
+  "en_dur": 4.04,
+  "slot": 4.43,
+  "budget": 75,
+  "en": "According to Axios, even Commerce Secretary Howard Lutnick got a copy."
+ },
+ {
+  "line": 256,
+  "sp": "NARRATOR",
+  "start": 857.83,
+  "en_dur": 4.36,
+  "slot": 4.77,
+  "budget": 81,
+  "en": "CNN reported that Rubio briefed the president himself aboard Air Force One."
+ },
+ {
+  "line": 257,
+  "sp": "NARRATOR",
+  "start": 862.6,
+  "en_dur": 2.08,
+  "slot": 2.4,
+  "budget": 39,
+  "en": "The president has said he hadn't heard about it."
+ },
+ {
+  "line": 258,
+  "sp": "NARRATOR",
+  "start": 865.0,
+  "en_dur": 5.26,
+  "slot": 5.7,
+  "budget": 97,
+  "en": "Then, on October 29, 2026, the New York Times broke the story."
+ },
+ {
+  "line": 259,
+  "sp": "NARRATOR",
+  "start": 870.7,
+  "en_dur": 1.04,
+  "slot": 1.54,
+  "budget": 24,
+  "en": "China called it a smear."
+ },
+ {
+  "line": 260,
+  "sp": "NARRATOR",
+  "start": 872.23,
+  "en_dur": 2.32,
+  "slot": 2.83,
+  "budget": 47,
+  "en": "Jensen said his contacts with her were about business."
+ },
+ {
+  "line": 261,
+  "sp": "JENSEN",
+  "start": 875.07,
+  "en_dur": 1.74,
+  "slot": 2.25,
+  "budget": 37,
+  "en": "Completely normal and not unusual."
+ },
+ {
+  "line": 262,
+  "sp": "NARRATOR",
+  "start": 877.31,
+  "en_dur": 3.0,
+  "slot": 3.62,
+  "budget": 61,
+  "en": "In early November, the Times got hold of the memo's details."
+ },
+ {
+  "line": 263,
+  "sp": "NARRATOR",
+  "start": 880.94,
+  "en_dur": 4.18,
+  "slot": 4.72,
+  "budget": 80,
+  "en": "And the memo said one more thing: the relationship had gone beyond business."
+ },
+ {
+  "line": 264,
+  "sp": "REPORTER",
+  "start": 885.65,
+  "en_dur": 0.8,
+  "slot": 1.39,
+  "budget": 22,
+  "en": "Beyond business?"
+ },
+ {
+  "line": 265,
+  "sp": "EDITOR",
+  "start": 887.04,
+  "en_dur": 0.96,
+  "slot": 1.37,
+  "budget": 21,
+  "en": "Read page two."
+ },
+ {
+  "line": 266,
+  "sp": "NARRATOR",
+  "start": 888.41,
+  "en_dur": 2.7,
+  "slot": 5.2,
+  "budget": 88,
+  "en": "That left one question that still has no good answer."
+ },
+ {
+  "line": 267,
+  "sp": "NARRATOR",
+  "start": 893.61,
+  "en_dur": 1.22,
+  "slot": 1.76,
+  "budget": 28,
+  "en": "Why did nobody tell Jensen?"
+ },
+ {
+  "line": 268,
+  "sp": "NARRATOR",
+  "start": 895.38,
+  "en_dur": 5.62,
+  "slot": 6.06,
+  "budget": 103,
+  "en": "When American spies find a foreign agent getting close to an American, there's a tool for exactly this."
+ },
+ {
+  "line": 269,
+  "sp": "NARRATOR",
+  "start": 901.43,
+  "en_dur": 1.26,
+  "slot": 1.85,
+  "budget": 30,
+  "en": "It's called a defensive briefing."
+ },
+ {
+  "line": 270,
+  "sp": "NARRATOR",
+  "start": 903.29,
+  "en_dur": 2.86,
+  "slot": 3.17,
+  "budget": 53,
+  "en": "Agents quietly explain who your new friend works for."
+ },
+ {
+  "line": 271,
+  "sp": "AGENT",
+  "start": 906.46,
+  "en_dur": 0.66,
+  "slot": 1.16,
+  "budget": 18,
+  "en": "Got a minute?"
+ },
+ {
+  "line": 272,
+  "sp": "CITIZEN",
+  "start": 907.61,
+  "en_dur": 0.66,
+  "slot": 1.16,
+  "budget": 18,
+  "en": "Am I in trouble?"
+ },
+ {
+  "line": 273,
+  "sp": "AGENT",
+  "start": 908.78,
+  "en_dur": 2.8,
+  "slot": 2.98,
+  "budget": 50,
+  "en": "No. Your new friend is."
+ },
+ {
+  "line": 274,
+  "sp": "NARRATOR",
+  "start": 911.76,
+  "en_dur": 0.86,
+  "slot": 1.8,
+  "budget": 29,
+  "en": "It has happened before."
+ },
+ {
+  "line": 275,
+  "sp": "NARRATOR",
+  "start": 913.56,
+  "en_dur": 7.58,
+  "slot": 8.07,
+  "budget": 139,
+  "en": "In 2015, the FBI gave exactly that briefing to a California congressman about a suspected Chinese spy in his circle."
+ },
+ {
+  "line": 276,
+  "sp": "NARRATOR",
+  "start": 921.63,
+  "en_dur": 1.24,
+  "slot": 1.56,
+  "budget": 25,
+  "en": "Jensen never got that knock."
+ },
+ {
+  "line": 277,
+  "sp": "NARRATOR",
+  "start": 923.19,
+  "en_dur": 4.48,
+  "slot": 4.92,
+  "budget": 84,
+  "en": "The people who knew listened to the calls, wrote the memo, and briefed the White House."
+ },
+ {
+  "line": 278,
+  "sp": "NARRATOR",
+  "start": 928.11,
+  "en_dur": 1.9,
+  "slot": 2.32,
+  "budget": 38,
+  "en": "Nobody told the man at the table."
+ },
+ {
+  "line": 279,
+  "sp": "NARRATOR",
+  "start": 930.43,
+  "en_dur": 5.6,
+  "slot": 6.11,
+  "budget": 104,
+  "en": "That May, he even boarded Air Force One in Alaska, for the last leg of the president's trip to China."
+ },
+ {
+  "line": 280,
+  "sp": "NARRATOR",
+  "start": 936.54,
+  "en_dur": 2.78,
+  "slot": 3.27,
+  "budget": 55,
+  "en": "On November 8, Jensen wrote a letter to his staff."
+ },
+ {
+  "line": 281,
+  "sp": "NARRATOR",
+  "start": 939.81,
+  "en_dur": 2.86,
+  "slot": 3.31,
+  "budget": 55,
+  "en": "In it, he admitted he had been unfaithful to his wife."
+ },
+ {
+  "line": 282,
+  "sp": "NARRATOR",
+  "start": 943.11,
+  "en_dur": 0.86,
+  "slot": 1.38,
+  "budget": 21,
+  "en": "He didn't name anyone."
+ },
+ {
+  "line": 283,
+  "sp": "NARRATOR",
+  "start": 944.49,
+  "en_dur": 0.84,
+  "slot": 1.15,
+  "budget": 18,
+  "en": "The press soon did."
+ },
+ {
+  "line": 284,
+  "sp": "JENSEN",
+  "start": 945.64,
+  "en_dur": 1.46,
+  "slot": 1.87,
+  "budget": 30,
+  "en": "I was unfaithful to my wife."
+ },
+ {
+  "line": 285,
+  "sp": "JENSEN",
+  "start": 947.51,
+  "en_dur": 2.0,
+  "slot": 2.6,
+  "budget": 43,
+  "en": "I am proud and grateful to be an American."
+ },
+ {
+  "line": 286,
+  "sp": "NARRATOR",
+  "start": 950.11,
+  "en_dur": 1.38,
+  "slot": 1.84,
+  "budget": 30,
+  "en": "Then everything moved at once."
+ },
+ {
+  "line": 287,
+  "sp": "BOARD",
+  "start": 951.95,
+  "en_dur": 1.86,
+  "slot": 2.4,
+  "budget": 39,
+  "en": "We're opening an independent investigation."
+ },
+ {
+  "line": 288,
+  "sp": "CONGRESSMAN",
+  "start": 954.35,
+  "en_dur": 1.52,
+  "slot": 1.96,
+  "budget": 32,
+  "en": "We'd like a closed-door briefing."
+ },
+ {
+  "line": 289,
+  "sp": "IMMIGRATION",
+  "start": 956.31,
+  "en_dur": 1.88,
+  "slot": 2.46,
+  "budget": 41,
+  "en": "Alice Huang? Entry denied."
+ },
+ {
+  "line": 290,
+  "sp": "NARRATOR",
+  "start": 958.77,
+  "en_dur": 2.54,
+  "slot": 2.8,
+  "budget": 46,
+  "en": "President Trump said the FBI was looking into it."
+ },
+ {
+  "line": 291,
+  "sp": "NARRATOR",
+  "start": 961.58,
+  "en_dur": 6.56,
+  "slot": 7.15,
+  "budget": 122,
+  "en": "On November 12, Jensen Huang resigned as CEO, president, and board member, effective immediately."
+ },
+ {
+  "line": 292,
+  "sp": "NARRATOR",
+  "start": 968.72,
+  "en_dur": 3.02,
+  "slot": 3.49,
+  "budget": 58,
+  "en": "Thirty-three years at the top, over in one press release."
+ },
+ {
+  "line": 293,
+  "sp": "NARRATOR",
+  "start": 972.21,
+  "en_dur": 3.48,
+  "slot": 4.09,
+  "budget": 69,
+  "en": "Chief financial officer Colette Kress became interim CEO."
+ },
+ {
+  "line": 294,
+  "sp": "REPORTER",
+  "start": 976.3,
+  "en_dur": 0.8,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Any reason given?"
+ },
+ {
+  "line": 295,
+  "sp": "SPOKESMAN",
+  "start": 977.8,
+  "en_dur": 0.6,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "None at all."
+ },
+ {
+  "line": 296,
+  "sp": "NARRATOR",
+  "start": 979.3,
+  "en_dur": 4.14,
+  "slot": 4.55,
+  "budget": 77,
+  "en": "In San Jose, the Denny's where Nvidia began took down its plaque that day."
+ },
+ {
+  "line": 297,
+  "sp": "NARRATOR",
+  "start": 983.85,
+  "en_dur": 2.32,
+  "slot": 2.75,
+  "budget": 46,
+  "en": "A day later, Denny's said it would put it back."
+ },
+ {
+  "line": 298,
+  "sp": "NARRATOR",
+  "start": 986.6,
+  "en_dur": 3.16,
+  "slot": 3.72,
+  "budget": 63,
+  "en": "That day, Nvidia's stock fell as much as fourteen percent."
+ },
+ {
+  "line": 299,
+  "sp": "NARRATOR",
+  "start": 990.32,
+  "en_dur": 1.44,
+  "slot": 1.92,
+  "budget": 31,
+  "en": "It wasn't even its worst day."
+ },
+ {
+  "line": 300,
+  "sp": "NARRATOR",
+  "start": 992.23,
+  "en_dur": 8.92,
+  "slot": 9.31,
+  "budget": 160,
+  "en": "When China's DeepSeek released a cheap AI model in January 2025, Nvidia lost nearly six hundred billion dollars in a single day."
+ },
+ {
+  "line": 301,
+  "sp": "NARRATOR",
+  "start": 1001.55,
+  "en_dur": 2.74,
+  "slot": 3.16,
+  "budget": 53,
+  "en": "And its next earnings report was due five days later."
+ },
+ {
+  "line": 302,
+  "sp": "ANALYST",
+  "start": 1004.71,
+  "en_dur": 1.06,
+  "slot": 1.57,
+  "budget": 25,
+  "en": "What did the affair cost?"
+ },
+ {
+  "line": 303,
+  "sp": "ANALYST 2",
+  "start": 1006.27,
+  "en_dur": 1.0,
+  "slot": 1.46,
+  "budget": 23,
+  "en": "About fourteen percent."
+ },
+ {
+  "line": 304,
+  "sp": "ANALYST",
+  "start": 1007.74,
+  "en_dur": 0.32,
+  "slot": 0.74,
+  "budget": 10,
+  "en": "Of him?"
+ },
+ {
+  "line": 305,
+  "sp": "ANALYST 2",
+  "start": 1008.48,
+  "en_dur": 1.0,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Of your retirement fund."
+ },
+ {
+  "line": 306,
+  "sp": "NARRATOR",
+  "start": 1009.98,
+  "en_dur": 6.2,
+  "slot": 6.86,
+  "budget": 117,
+  "en": "Nvidia is one of the largest companies in the S&P 500, the index behind millions of retirement savings."
+ },
+ {
+  "line": 307,
+  "sp": "NARRATOR",
+  "start": 1016.83,
+  "en_dur": 4.1,
+  "slot": 4.6,
+  "budget": 78,
+  "en": "Nobody has charged Jensen, Nvidia, or Alice Huang with any crime."
+ },
+ {
+  "line": 308,
+  "sp": "NARRATOR",
+  "start": 1021.43,
+  "en_dur": 3.4,
+  "slot": 4.19,
+  "budget": 71,
+  "en": "Megaspeed now says she left the company in August 2025."
+ },
+ {
+  "line": 309,
+  "sp": "NARRATOR",
+  "start": 1025.62,
+  "en_dur": 5.86,
+  "slot": 6.27,
+  "budget": 107,
+  "en": "CNN later reported that US intelligence isn't sure she spied at all, though sources call her a risk."
+ },
+ {
+  "line": 310,
+  "sp": "NARRATOR",
+  "start": 1031.89,
+  "en_dur": 2.38,
+  "slot": 2.79,
+  "budget": 46,
+  "en": "Singapore has barred her from entering the country."
+ },
+ {
+  "line": 311,
+  "sp": "NARRATOR",
+  "start": 1034.68,
+  "en_dur": 2.1,
+  "slot": 2.57,
+  "budget": 42,
+  "en": "Where she is now, nobody will say."
+ },
+ {
+  "line": 312,
+  "sp": "NARRATOR",
+  "start": 1037.24,
+  "en_dur": 1.38,
+  "slot": 1.93,
+  "budget": 31,
+  "en": "Go back to that dinner in Singapore."
+ },
+ {
+  "line": 313,
+  "sp": "NARRATOR",
+  "start": 1039.18,
+  "en_dur": 0.6,
+  "slot": 1.02,
+  "budget": 15,
+  "en": "The candles."
+ },
+ {
+  "line": 314,
+  "sp": "NARRATOR",
+  "start": 1040.19,
+  "en_dur": 1.3,
+  "slot": 1.91,
+  "budget": 31,
+  "en": "The toast to good partners."
+ },
+ {
+  "line": 315,
+  "sp": "NARRATOR",
+  "start": 1042.11,
+  "en_dur": 1.24,
+  "slot": 1.6,
+  "budget": 25,
+  "en": "Both chairs are empty now."
+ },
+ {
+  "line": 316,
+  "sp": "NARRATOR",
+  "start": 1043.71,
+  "en_dur": 4.7,
+  "slot": 5.02,
+  "budget": 85,
+  "en": "America watched that table for more than a year and never said a word to the man sitting at it."
+ },
+ {
+  "line": 317,
+  "sp": "NARRATOR",
+  "start": 1048.73,
+  "en_dur": 6.28,
+  "slot": 7.42,
+  "budget": 127,
+  "en": "So the next time someone friendly pulls up a chair beside the people building America's AI, who's going to warn them?"
+ },
+ {
+  "line": 318,
+  "sp": "HOST",
+  "start": 1056.15,
+  "en_dur": 2.36,
+  "slot": 3.07,
+  "budget": 51,
+  "en": "Some keys are too heavy to carry."
+ },
+ {
+  "line": 319,
+  "sp": "HOST",
+  "start": 1059.22,
+  "en_dur": 1.64,
+  "slot": 2.45,
+  "budget": 40,
+  "en": "So this one goes in the safe."
+ },
+ {
+  "line": 320,
+  "sp": "HOST",
+  "start": 1061.67,
+  "en_dur": 2.4,
+  "slot": 9.6,
+  "budget": 165,
+  "en": "The question is who opens it next."
+ }
+]

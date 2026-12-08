@@ -1,0 +1,2000 @@
+[
+ {
+  "line": 1,
+  "sp": "NARRATOR",
+  "start": 0,
+  "en_dur": 0.82,
+  "slot": 1.43,
+  "budget": 22,
+  "en": "This is Jensen."
+ },
+ {
+  "line": 2,
+  "sp": "NARRATOR",
+  "start": 1.429,
+  "en_dur": 2.38,
+  "slot": 2.86,
+  "budget": 48,
+  "en": "For thirty-three years, he ran one company."
+ },
+ {
+  "line": 3,
+  "sp": "NARRATOR",
+  "start": 4.292,
+  "en_dur": 1.36,
+  "slot": 1.83,
+  "budget": 29,
+  "en": "He saved it from going broke."
+ },
+ {
+  "line": 4,
+  "sp": "NARRATOR",
+  "start": 6.123,
+  "en_dur": 3.9,
+  "slot": 4.3,
+  "budget": 73,
+  "en": "He bet on software nobody wanted, and waited ten years to be right."
+ },
+ {
+  "line": 5,
+  "sp": "NARRATOR",
+  "start": 10.424,
+  "en_dur": 4.4,
+  "slot": 4.6,
+  "budget": 78,
+  "en": "He turned a gaming-chip maker into a company worth five trillion dollars."
+ },
+ {
+  "line": 6,
+  "sp": "NARRATOR",
+  "start": 15.028,
+  "en_dur": 2.34,
+  "slot": 2.62,
+  "budget": 43,
+  "en": "And on November twelfth, he walked out of it."
+ },
+ {
+  "line": 7,
+  "sp": "BOARD",
+  "start": 17.65,
+  "en_dur": 0.86,
+  "slot": 1.45,
+  "budget": 23,
+  "en": "We accept your resignation."
+ },
+ {
+  "line": 8,
+  "sp": "JENSEN",
+  "start": 19.099,
+  "en_dur": 0.78,
+  "slot": 1.22,
+  "budget": 19,
+  "en": "Can I keep the jacket?"
+ },
+ {
+  "line": 9,
+  "sp": "BOARD",
+  "start": 20.316,
+  "en_dur": 0.2,
+  "slot": 0.52,
+  "budget": 6,
+  "en": "No."
+ },
+ {
+  "line": 10,
+  "sp": "NARRATOR",
+  "start": 20.835,
+  "en_dur": 2.84,
+  "slot": 3.45,
+  "budget": 58,
+  "en": "In one morning, Nvidia's stock fell fourteen percent."
+ },
+ {
+  "line": 11,
+  "sp": "NARRATOR",
+  "start": 24.282,
+  "en_dur": 2.6,
+  "slot": 3.09,
+  "budget": 52,
+  "en": "Over a month, more than a trillion dollars was gone."
+ },
+ {
+  "line": 12,
+  "sp": "NARRATOR",
+  "start": 27.374,
+  "en_dur": 0.28,
+  "slot": 0.85,
+  "budget": 12,
+  "en": "The reason?"
+ },
+ {
+  "line": 13,
+  "sp": "NARRATOR",
+  "start": 28.228,
+  "en_dur": 0.2,
+  "slot": 0.9,
+  "budget": 13,
+  "en": "An affair."
+ },
+ {
+  "line": 14,
+  "sp": "NARRATOR",
+  "start": 29.133,
+  "en_dur": 3.18,
+  "slot": 3.67,
+  "budget": 62,
+  "en": "With a woman US intelligence suspects of working for China."
+ },
+ {
+  "line": 15,
+  "sp": "AIDE",
+  "start": 32.799,
+  "en_dur": 1.56,
+  "slot": 1.97,
+  "budget": 32,
+  "en": "So who runs Nvidia now?"
+ },
+ {
+  "line": 16,
+  "sp": "COLETTE",
+  "start": 34.772,
+  "en_dur": 1.1,
+  "slot": 1.7,
+  "budget": 27,
+  "en": "Me. Temporarily."
+ },
+ {
+  "line": 17,
+  "sp": "NARRATOR",
+  "start": 36.468,
+  "en_dur": 3.86,
+  "slot": 4.25,
+  "budget": 72,
+  "en": "Five days later, Nvidia posted the best quarter in its history."
+ },
+ {
+  "line": 18,
+  "sp": "NARRATOR",
+  "start": 40.716,
+  "en_dur": 4.22,
+  "slot": 4.58,
+  "budget": 78,
+  "en": "And yesterday, the President of the United States asked the board to take him back."
+ },
+ {
+  "line": 19,
+  "sp": "NARRATOR",
+  "start": 45.294,
+  "en_dur": 0.88,
+  "slot": 1.4,
+  "budget": 22,
+  "en": "The board says no."
+ },
+ {
+  "line": 20,
+  "sp": "NARRATOR",
+  "start": 46.692,
+  "en_dur": 6.36,
+  "slot": 7.52,
+  "budget": 129,
+  "en": "So how does the most valuable company on Earth lose the one man it was built around — and can it survive without him?"
+ },
+ {
+  "line": 21,
+  "sp": "NARRATOR",
+  "start": 54.21,
+  "en_dur": 1.24,
+  "slot": 1.47,
+  "budget": 23,
+  "en": "October twenty-ninth."
+ },
+ {
+  "line": 22,
+  "sp": "NARRATOR",
+  "start": 55.683,
+  "en_dur": 6.26,
+  "slot": 6.77,
+  "budget": 116,
+  "en": "The New York Times reports that the US government believes Jensen has a \"close relationship\" with a woman named Alice Huang."
+ },
+ {
+  "line": 23,
+  "sp": "NARRATOR",
+  "start": 62.448,
+  "en_dur": 0.44,
+  "slot": 1.15,
+  "budget": 18,
+  "en": "No relation."
+ },
+ {
+  "line": 24,
+  "sp": "NARRATOR",
+  "start": 63.602,
+  "en_dur": 7.48,
+  "slot": 7.98,
+  "budget": 137,
+  "en": "She was an executive at Megaspeed — a Singapore company US investigators were already looking at for moving Nvidia chips into China."
+ },
+ {
+  "line": 25,
+  "sp": "NARRATOR",
+  "start": 71.586,
+  "en_dur": 0.78,
+  "slot": 1.02,
+  "budget": 15,
+  "en": "November fifth."
+ },
+ {
+  "line": 26,
+  "sp": "NARRATOR",
+  "start": 72.604,
+  "en_dur": 6.2,
+  "slot": 6.67,
+  "budget": 114,
+  "en": "Three chairmen in Congress — foreign affairs, the China committee, and intelligence — send Jensen a letter."
+ },
+ {
+  "line": 27,
+  "sp": "NARRATOR",
+  "start": 79.271,
+  "en_dur": 3.72,
+  "slot": 4.2,
+  "budget": 71,
+  "en": "They call her \"a publicly reported PRC intelligence asset.\""
+ },
+ {
+  "line": 28,
+  "sp": "JENSEN",
+  "start": 83.467,
+  "en_dur": 0.74,
+  "slot": 1.39,
+  "budget": 22,
+  "en": "Publicly reported."
+ },
+ {
+  "line": 29,
+  "sp": "AIDE",
+  "start": 84.854,
+  "en_dur": 1.58,
+  "slot": 1.88,
+  "budget": 30,
+  "en": "That's the part that should worry you."
+ },
+ {
+  "line": 30,
+  "sp": "NARRATOR",
+  "start": 86.735,
+  "en_dur": 0.78,
+  "slot": 1.0,
+  "budget": 15,
+  "en": "November eighth."
+ },
+ {
+  "line": 31,
+  "sp": "NARRATOR",
+  "start": 87.739,
+  "en_dur": 1.56,
+  "slot": 2.14,
+  "budget": 35,
+  "en": "Jensen writes to every employee."
+ },
+ {
+  "line": 32,
+  "sp": "NARRATOR",
+  "start": 89.881,
+  "en_dur": 1.58,
+  "slot": 1.99,
+  "budget": 32,
+  "en": "\"I was unfaithful to my wife.\""
+ },
+ {
+  "line": 33,
+  "sp": "NARRATOR",
+  "start": 91.873,
+  "en_dur": 2.24,
+  "slot": 2.68,
+  "budget": 44,
+  "en": "\"An apology cannot undo what I have done.\""
+ },
+ {
+  "line": 34,
+  "sp": "NARRATOR",
+  "start": 94.551,
+  "en_dur": 5.3,
+  "slot": 6.0,
+  "budget": 102,
+  "en": "The board opens an investigation, and says it has \"no reason to believe\" any secrets were compromised."
+ },
+ {
+  "line": 35,
+  "sp": "NARRATOR",
+  "start": 100.546,
+  "en_dur": 0.9,
+  "slot": 1.13,
+  "budget": 17,
+  "en": "November ninth."
+ },
+ {
+  "line": 36,
+  "sp": "NARRATOR",
+  "start": 101.681,
+  "en_dur": 0.98,
+  "slot": 1.45,
+  "budget": 23,
+  "en": "Shareholders sue."
+ },
+ {
+  "line": 37,
+  "sp": "NARRATOR",
+  "start": 103.132,
+  "en_dur": 1.1,
+  "slot": 1.32,
+  "budget": 21,
+  "en": "November eleventh."
+ },
+ {
+  "line": 38,
+  "sp": "NARRATOR",
+  "start": 104.457,
+  "en_dur": 5.74,
+  "slot": 6.1,
+  "budget": 104,
+  "en": "The Times reports a second relationship — with Kimberly Powell, Nvidia's vice president of healthcare."
+ },
+ {
+  "line": 39,
+  "sp": "BOARD MEMBER",
+  "start": 110.552,
+  "en_dur": 0.96,
+  "slot": 1.32,
+  "budget": 21,
+  "en": "How many more are there?"
+ },
+ {
+  "line": 40,
+  "sp": "NARRATOR",
+  "start": 111.873,
+  "en_dur": 0.92,
+  "slot": 1.14,
+  "budget": 17,
+  "en": "November twelfth."
+ },
+ {
+  "line": 41,
+  "sp": "NARRATOR",
+  "start": 113.015,
+  "en_dur": 1.24,
+  "slot": 1.73,
+  "budget": 28,
+  "en": "Reuters reports a third."
+ },
+ {
+  "line": 42,
+  "sp": "NARRATOR",
+  "start": 114.744,
+  "en_dur": 4.3,
+  "slot": 4.85,
+  "budget": 82,
+  "en": "That same morning, Jensen Huang resigns as president, CEO and director."
+ },
+ {
+  "line": 43,
+  "sp": "NARRATOR",
+  "start": 119.598,
+  "en_dur": 0.8,
+  "slot": 1.42,
+  "budget": 22,
+  "en": "Effective immediately."
+ },
+ {
+  "line": 44,
+  "sp": "NARRATOR",
+  "start": 121.016,
+  "en_dur": 2.26,
+  "slot": 2.72,
+  "budget": 45,
+  "en": "The stock drops fourteen percent before lunch."
+ },
+ {
+  "line": 45,
+  "sp": "NARRATOR",
+  "start": 123.74,
+  "en_dur": 2.58,
+  "slot": 3.05,
+  "budget": 51,
+  "en": "Up to six hundred billion dollars, in hours."
+ },
+ {
+  "line": 46,
+  "sp": "NARRATOR",
+  "start": 126.788,
+  "en_dur": 3.32,
+  "slot": 4.14,
+  "budget": 70,
+  "en": "And the acting attorney general says there is no finding of espionage."
+ },
+ {
+  "line": 47,
+  "sp": "NARRATOR",
+  "start": 130.929,
+  "en_dur": 0.6,
+  "slot": 1.15,
+  "budget": 17,
+  "en": "No charges."
+ },
+ {
+  "line": 48,
+  "sp": "NARRATOR",
+  "start": 132.075,
+  "en_dur": 0.46,
+  "slot": 0.95,
+  "budget": 14,
+  "en": "No proof."
+ },
+ {
+  "line": 49,
+  "sp": "NARRATOR",
+  "start": 133.029,
+  "en_dur": 1.54,
+  "slot": 2.88,
+  "budget": 48,
+  "en": "Just a company with no boss."
+ },
+ {
+  "line": 50,
+  "sp": "NARRATOR",
+  "start": 135.909,
+  "en_dur": 3.22,
+  "slot": 4.05,
+  "budget": 68,
+  "en": "To see why that matters, go back to April nineteen ninety-three."
+ },
+ {
+  "line": 51,
+  "sp": "NARRATOR",
+  "start": 139.962,
+  "en_dur": 4.22,
+  "slot": 4.89,
+  "budget": 83,
+  "en": "Three engineers, a booth at Denny's, and a graphics chip company called Nvidia."
+ },
+ {
+  "line": 52,
+  "sp": "NARRATOR",
+  "start": 144.85,
+  "en_dur": 2.18,
+  "slot": 2.59,
+  "budget": 43,
+  "en": "Their first big chip was built the wrong way."
+ },
+ {
+  "line": 53,
+  "sp": "NARRATOR",
+  "start": 147.443,
+  "en_dur": 4.24,
+  "slot": 4.64,
+  "budget": 79,
+  "en": "Its biggest customer, Sega, was paying for the next one — built the same wrong way."
+ },
+ {
+  "line": 54,
+  "sp": "NARRATOR",
+  "start": 152.088,
+  "en_dur": 1.42,
+  "slot": 1.96,
+  "budget": 32,
+  "en": "So Jensen flew to Japan."
+ },
+ {
+  "line": 55,
+  "sp": "JENSEN",
+  "start": 154.047,
+  "en_dur": 4.0,
+  "slot": 4.48,
+  "budget": 76,
+  "en": "Our chip is a dead end. Cancel our contract. Hire someone else."
+ },
+ {
+  "line": 56,
+  "sp": "SEGA",
+  "start": 158.527,
+  "en_dur": 1.82,
+  "slot": 2.37,
+  "budget": 39,
+  "en": "You flew here to fire yourself?"
+ },
+ {
+  "line": 57,
+  "sp": "JENSEN",
+  "start": 160.899,
+  "en_dur": 3.16,
+  "slot": 3.63,
+  "budget": 61,
+  "en": "Yes. And turn your last payment into a stake in Nvidia."
+ },
+ {
+  "line": 58,
+  "sp": "NARRATOR",
+  "start": 164.531,
+  "en_dur": 1.06,
+  "slot": 1.52,
+  "budget": 24,
+  "en": "Sega said yes."
+ },
+ {
+  "line": 59,
+  "sp": "NARRATOR",
+  "start": 166.055,
+  "en_dur": 2.72,
+  "slot": 3.16,
+  "budget": 53,
+  "en": "Five million dollars, and it kept Nvidia alive."
+ },
+ {
+  "line": 60,
+  "sp": "ENGINEER",
+  "start": 169.219,
+  "en_dur": 0.8,
+  "slot": 1.11,
+  "budget": 17,
+  "en": "How long have we got?"
+ },
+ {
+  "line": 61,
+  "sp": "JENSEN",
+  "start": 170.33,
+  "en_dur": 1.8,
+  "slot": 2.17,
+  "budget": 35,
+  "en": "Thirty days. Same as always."
+ },
+ {
+  "line": 62,
+  "sp": "NARRATOR",
+  "start": 172.504,
+  "en_dur": 4.38,
+  "slot": 4.8,
+  "budget": 81,
+  "en": "In two thousand six, he spent a fortune on something gamers would never see."
+ },
+ {
+  "line": 63,
+  "sp": "NARRATOR",
+  "start": 177.308,
+  "en_dur": 0.36,
+  "slot": 0.71,
+  "budget": 10,
+  "en": "CUDA."
+ },
+ {
+  "line": 64,
+  "sp": "CFO",
+  "start": 178.013,
+  "en_dur": 3.74,
+  "slot": 4.27,
+  "budget": 72,
+  "en": "Three years. Still flat. It's eating our margins."
+ },
+ {
+  "line": 65,
+  "sp": "JENSEN",
+  "start": 182.286,
+  "en_dur": 2.92,
+  "slot": 3.35,
+  "budget": 56,
+  "en": "Then leave it out of the forecast. Keep it in the company."
+ },
+ {
+  "line": 66,
+  "sp": "NARRATOR",
+  "start": 185.636,
+  "en_dur": 6.18,
+  "slot": 6.67,
+  "budget": 114,
+  "en": "In twenty twelve, a team in Toronto won an image contest by a mile — on two Nvidia gaming cards."
+ },
+ {
+  "line": 67,
+  "sp": "NARRATOR",
+  "start": 192.31,
+  "en_dur": 1.82,
+  "slot": 2.41,
+  "budget": 39,
+  "en": "Every AI lab on Earth noticed."
+ },
+ {
+  "line": 68,
+  "sp": "NARRATOR",
+  "start": 194.715,
+  "en_dur": 4.78,
+  "slot": 5.29,
+  "budget": 90,
+  "en": "Today, analysts say roughly eight of every ten AI chips are Nvidia's."
+ },
+ {
+  "line": 69,
+  "sp": "NARRATOR",
+  "start": 200.008,
+  "en_dur": 3.28,
+  "slot": 3.75,
+  "budget": 63,
+  "en": "Every year CUDA lost money, cutting it was the sensible call."
+ },
+ {
+  "line": 70,
+  "sp": "NARRATOR",
+  "start": 203.758,
+  "en_dur": 1.72,
+  "slot": 2.85,
+  "budget": 47,
+  "en": "Only one man wouldn't make it."
+ },
+ {
+  "line": 71,
+  "sp": "NARRATOR",
+  "start": 206.605,
+  "en_dur": 2.34,
+  "slot": 2.78,
+  "budget": 46,
+  "en": "Most big companies are built like an office tower."
+ },
+ {
+  "line": 72,
+  "sp": "NARRATOR",
+  "start": 209.389,
+  "en_dur": 1.94,
+  "slot": 2.41,
+  "budget": 40,
+  "en": "Nvidia was built like a bicycle wheel."
+ },
+ {
+  "line": 73,
+  "sp": "NARRATOR",
+  "start": 211.802,
+  "en_dur": 2.3,
+  "slot": 2.89,
+  "budget": 48,
+  "en": "About sixty people reported straight to Jensen."
+ },
+ {
+  "line": 74,
+  "sp": "NARRATOR",
+  "start": 214.694,
+  "en_dur": 1.42,
+  "slot": 1.96,
+  "budget": 32,
+  "en": "No chief operating officer."
+ },
+ {
+  "line": 75,
+  "sp": "NARRATOR",
+  "start": 216.649,
+  "en_dur": 0.9,
+  "slot": 1.29,
+  "budget": 20,
+  "en": "No number two."
+ },
+ {
+  "line": 76,
+  "sp": "EXEC",
+  "start": 217.935,
+  "en_dur": 0.58,
+  "slot": 1.05,
+  "budget": 16,
+  "en": "Who needs a decision?"
+ },
+ {
+  "line": 77,
+  "sp": "JENSEN",
+  "start": 218.989,
+  "en_dur": 2.88,
+  "slot": 3.34,
+  "budget": 56,
+  "en": "Me. Yes. Yes. No. Yes. Next."
+ },
+ {
+  "line": 78,
+  "sp": "NARRATOR",
+  "start": 222.329,
+  "en_dur": 0.98,
+  "slot": 1.91,
+  "budget": 31,
+  "en": "He didn't even hold one-on-ones."
+ },
+ {
+  "line": 79,
+  "sp": "NARRATOR",
+  "start": 224.239,
+  "en_dur": 3.86,
+  "slot": 4.5,
+  "budget": 76,
+  "en": "In his words: \"I don't have one-on-ones with them because it's impossible.\""
+ },
+ {
+  "line": 80,
+  "sp": "NARRATOR",
+  "start": 228.744,
+  "en_dur": 2.32,
+  "slot": 2.86,
+  "budget": 47,
+  "en": "He personally reviewed the pay of every employee."
+ },
+ {
+  "line": 81,
+  "sp": "NARRATOR",
+  "start": 231.605,
+  "en_dur": 1.06,
+  "slot": 1.65,
+  "budget": 26,
+  "en": "It made Nvidia fast."
+ },
+ {
+  "line": 82,
+  "sp": "NARRATOR",
+  "start": 233.255,
+  "en_dur": 5.62,
+  "slot": 6.05,
+  "budget": 103,
+  "en": "As Jensen told Bloomberg, \"My management style is what made it possible for the company to grow.\""
+ },
+ {
+  "line": 83,
+  "sp": "NARRATOR",
+  "start": 239.302,
+  "en_dur": 1.9,
+  "slot": 2.31,
+  "budget": 38,
+  "en": "It also meant there was no plan B."
+ },
+ {
+  "line": 84,
+  "sp": "EXEC",
+  "start": 241.607,
+  "en_dur": 0.7,
+  "slot": 1.0,
+  "budget": 15,
+  "en": "So who's number two?"
+ },
+ {
+  "line": 85,
+  "sp": "AIDE",
+  "start": 242.609,
+  "en_dur": 0.68,
+  "slot": 1.05,
+  "budget": 16,
+  "en": "There isn't one."
+ },
+ {
+  "line": 86,
+  "sp": "NARRATOR",
+  "start": 243.657,
+  "en_dur": 1.38,
+  "slot": 1.91,
+  "budget": 31,
+  "en": "And the hub held more than people."
+ },
+ {
+  "line": 87,
+  "sp": "NARRATOR",
+  "start": 245.567,
+  "en_dur": 0.78,
+  "slot": 1.35,
+  "budget": 21,
+  "en": "It held the customers."
+ },
+ {
+  "line": 88,
+  "sp": "NARRATOR",
+  "start": 246.915,
+  "en_dur": 5.98,
+  "slot": 6.41,
+  "budget": 110,
+  "en": "In the first half of this year, just three direct buyers brought in forty-four cents of every dollar Nvidia made."
+ },
+ {
+  "line": 89,
+  "sp": "EXEC",
+  "start": 253.323,
+  "en_dur": 0.86,
+  "slot": 1.14,
+  "budget": 17,
+  "en": "And who did they deal with?"
+ },
+ {
+  "line": 90,
+  "sp": "AIDE",
+  "start": 254.466,
+  "en_dur": 0.28,
+  "slot": 0.7,
+  "budget": 10,
+  "en": "Guess."
+ },
+ {
+  "line": 91,
+  "sp": "NARRATOR",
+  "start": 255.167,
+  "en_dur": 6.42,
+  "slot": 6.81,
+  "budget": 117,
+  "en": "One investor put it this way: \"I don't know if there's ever been such a key man holding so much of this industry up.\""
+ },
+ {
+  "line": 92,
+  "sp": "NARRATOR",
+  "start": 261.98,
+  "en_dur": 3.68,
+  "slot": 4.2,
+  "budget": 71,
+  "en": "For thirty-three years, a company worth trillions had no board chair."
+ },
+ {
+  "line": 93,
+  "sp": "NARRATOR",
+  "start": 266.18,
+  "en_dur": 1.7,
+  "slot": 2.23,
+  "budget": 36,
+  "en": "And this wheel holds more than chips."
+ },
+ {
+  "line": 94,
+  "sp": "VIEWER",
+  "start": 268.408,
+  "en_dur": 1.14,
+  "slot": 1.52,
+  "budget": 24,
+  "en": "I don't own Nvidia."
+ },
+ {
+  "line": 95,
+  "sp": "NARRATOR",
+  "start": 269.927,
+  "en_dur": 1.66,
+  "slot": 2.03,
+  "budget": 33,
+  "en": "Got an S&P 500 fund?"
+ },
+ {
+  "line": 96,
+  "sp": "VIEWER",
+  "start": 271.957,
+  "en_dur": 0.26,
+  "slot": 0.77,
+  "budget": 11,
+  "en": "Yes."
+ },
+ {
+  "line": 97,
+  "sp": "NARRATOR",
+  "start": 272.727,
+  "en_dur": 0.86,
+  "slot": 1.57,
+  "budget": 25,
+  "en": "Then you own Nvidia."
+ },
+ {
+  "line": 98,
+  "sp": "NARRATOR",
+  "start": 274.301,
+  "en_dur": 5.12,
+  "slot": 5.71,
+  "budget": 97,
+  "en": "Put ten thousand dollars in an S&P 500 fund, and several hundred of it is Nvidia."
+ },
+ {
+  "line": 99,
+  "sp": "NARRATOR",
+  "start": 280.009,
+  "en_dur": 1.92,
+  "slot": 2.45,
+  "budget": 40,
+  "en": "Your retirement rides on one company."
+ },
+ {
+  "line": 100,
+  "sp": "NARRATOR",
+  "start": 282.455,
+  "en_dur": 1.88,
+  "slot": 2.35,
+  "budget": 38,
+  "en": "And that company rode on one man."
+ },
+ {
+  "line": 101,
+  "sp": "VIEWER",
+  "start": 284.801,
+  "en_dur": 0.96,
+  "slot": 1.53,
+  "budget": 24,
+  "en": "I never picked this guy."
+ },
+ {
+  "line": 102,
+  "sp": "NARRATOR",
+  "start": 286.33,
+  "en_dur": 2.54,
+  "slot": 3.17,
+  "budget": 53,
+  "en": "You didn't have to. You just had to save for retirement."
+ },
+ {
+  "line": 103,
+  "sp": "VIEWER",
+  "start": 289.498,
+  "en_dur": 4.02,
+  "slot": 5.23,
+  "budget": 89,
+  "en": "So my retirement rode on his private life. And I didn't even get a vote."
+ },
+ {
+  "line": 104,
+  "sp": "NARRATOR",
+  "start": 294.723,
+  "en_dur": 1.68,
+  "slot": 1.92,
+  "budget": 31,
+  "en": "Thursday, November twelfth."
+ },
+ {
+  "line": 105,
+  "sp": "NARRATOR",
+  "start": 296.639,
+  "en_dur": 2.22,
+  "slot": 2.68,
+  "budget": 44,
+  "en": "Nvidia's new boss is Colette Kress."
+ },
+ {
+  "line": 106,
+  "sp": "NARRATOR",
+  "start": 299.314,
+  "en_dur": 1.52,
+  "slot": 1.95,
+  "budget": 31,
+  "en": "Thirteen years running its money."
+ },
+ {
+  "line": 107,
+  "sp": "NARRATOR",
+  "start": 301.262,
+  "en_dur": 2.7,
+  "slot": 3.21,
+  "budget": 54,
+  "en": "Now interim CEO — and still CFO."
+ },
+ {
+  "line": 108,
+  "sp": "NARRATOR",
+  "start": 304.475,
+  "en_dur": 1.7,
+  "slot": 2.17,
+  "budget": 35,
+  "en": "The finance chief reports to herself."
+ },
+ {
+  "line": 109,
+  "sp": "ENGINEER",
+  "start": 306.648,
+  "en_dur": 1.34,
+  "slot": 1.83,
+  "budget": 29,
+  "en": "I'd like money for something bold."
+ },
+ {
+  "line": 110,
+  "sp": "COLETTE",
+  "start": 308.478,
+  "en_dur": 0.98,
+  "slot": 1.48,
+  "budget": 23,
+  "en": "Show me the numbers."
+ },
+ {
+  "line": 111,
+  "sp": "ENGINEER",
+  "start": 309.956,
+  "en_dur": 0.82,
+  "slot": 1.12,
+  "budget": 17,
+  "en": "There aren't any yet."
+ },
+ {
+  "line": 112,
+  "sp": "COLETTE",
+  "start": 311.075,
+  "en_dur": 1.46,
+  "slot": 1.88,
+  "budget": 30,
+  "en": "Then come back when there are."
+ },
+ {
+  "line": 113,
+  "sp": "NARRATOR",
+  "start": 312.951,
+  "en_dur": 1.22,
+  "slot": 1.79,
+  "budget": 29,
+  "en": "We've seen this move before."
+ },
+ {
+  "line": 114,
+  "sp": "NARRATOR",
+  "start": 314.745,
+  "en_dur": 0.74,
+  "slot": 1.54,
+  "budget": 24,
+  "en": "August twenty ten."
+ },
+ {
+  "line": 115,
+  "sp": "NARRATOR",
+  "start": 316.283,
+  "en_dur": 4.44,
+  "slot": 5.04,
+  "budget": 86,
+  "en": "HP's CEO resigns over a \"close personal relationship\" with a contractor."
+ },
+ {
+  "line": 116,
+  "sp": "AIDE",
+  "start": 321.326,
+  "en_dur": 1.34,
+  "slot": 1.75,
+  "budget": 28,
+  "en": "So who runs HP now?"
+ },
+ {
+  "line": 117,
+  "sp": "CFO_HP",
+  "start": 323.078,
+  "en_dur": 1.44,
+  "slot": 2.08,
+  "budget": 34,
+  "en": "Me. Temporarily."
+ },
+ {
+  "line": 118,
+  "sp": "NARRATOR",
+  "start": 325.156,
+  "en_dur": 3.28,
+  "slot": 3.85,
+  "budget": 65,
+  "en": "In two weeks, HP was fifteen billion dollars lighter."
+ },
+ {
+  "line": 119,
+  "sp": "NARRATOR",
+  "start": 329.007,
+  "en_dur": 3.22,
+  "slot": 3.72,
+  "budget": 63,
+  "en": "Over the next year, HP's stock lost almost a third."
+ },
+ {
+  "line": 120,
+  "sp": "NARRATOR",
+  "start": 332.73,
+  "en_dur": 1.5,
+  "slot": 1.88,
+  "budget": 30,
+  "en": "The market, meanwhile, went up."
+ },
+ {
+  "line": 121,
+  "sp": "NARRATOR",
+  "start": 334.606,
+  "en_dur": 0.24,
+  "slot": 1.27,
+  "budget": 20,
+  "en": "Twenty eighteen."
+ },
+ {
+  "line": 122,
+  "sp": "NARRATOR",
+  "start": 335.879,
+  "en_dur": 3.72,
+  "slot": 4.31,
+  "budget": 73,
+  "en": "Intel's CEO resigns over a past relationship with an employee."
+ },
+ {
+  "line": 123,
+  "sp": "AIDE",
+  "start": 340.193,
+  "en_dur": 1.72,
+  "slot": 2.09,
+  "budget": 34,
+  "en": "So who runs Intel now?"
+ },
+ {
+  "line": 124,
+  "sp": "CFO",
+  "start": 342.28,
+  "en_dur": 1.44,
+  "slot": 2.08,
+  "budget": 34,
+  "en": "Me. Temporarily."
+ },
+ {
+  "line": 125,
+  "sp": "BOARD",
+  "start": 344.359,
+  "en_dur": 0.66,
+  "slot": 1.07,
+  "budget": 16,
+  "en": "Want to make it permanent?"
+ },
+ {
+  "line": 126,
+  "sp": "CFO",
+  "start": 345.428,
+  "en_dur": 0.28,
+  "slot": 0.69,
+  "budget": 9,
+  "en": "Sure."
+ },
+ {
+  "line": 127,
+  "sp": "NARRATOR",
+  "start": 346.113,
+  "en_dur": 5.24,
+  "slot": 5.73,
+  "budget": 98,
+  "en": "Under its former finance chief, Intel's next manufacturing step slipped, and slipped again."
+ },
+ {
+  "line": 128,
+  "sp": "NARRATOR",
+  "start": 351.838,
+  "en_dur": 3.3,
+  "slot": 3.65,
+  "budget": 61,
+  "en": "In twenty twenty-one, it brought back an engineer to run it."
+ },
+ {
+  "line": 129,
+  "sp": "NARRATOR",
+  "start": 355.487,
+  "en_dur": 0.42,
+  "slot": 0.84,
+  "budget": 12,
+  "en": "Too late."
+ },
+ {
+  "line": 130,
+  "sp": "NARRATOR",
+  "start": 356.326,
+  "en_dur": 5.04,
+  "slot": 5.5,
+  "budget": 94,
+  "en": "Last year, Nvidia — the company that passed it — put five billion dollars into Intel."
+ },
+ {
+  "line": 131,
+  "sp": "NARRATOR",
+  "start": 361.821,
+  "en_dur": 1.62,
+  "slot": 2.29,
+  "budget": 37,
+  "en": "A burger chain can run on a spreadsheet."
+ },
+ {
+  "line": 132,
+  "sp": "NARRATOR",
+  "start": 364.112,
+  "en_dur": 2.26,
+  "slot": 2.49,
+  "budget": 41,
+  "en": "A kitchen with three Michelin stars can't."
+ },
+ {
+  "line": 133,
+  "sp": "NARRATOR",
+  "start": 366.599,
+  "en_dur": 1.48,
+  "slot": 2.01,
+  "budget": 33,
+  "en": "Nvidia is that kitchen."
+ },
+ {
+  "line": 134,
+  "sp": "NARRATOR",
+  "start": 368.608,
+  "en_dur": 1.54,
+  "slot": 1.94,
+  "budget": 31,
+  "en": "And the chef just walked out."
+ },
+ {
+  "line": 135,
+  "sp": "NARRATOR",
+  "start": 370.549,
+  "en_dur": 1.2,
+  "slot": 1.54,
+  "budget": 24,
+  "en": "Rivals can smell it."
+ },
+ {
+  "line": 136,
+  "sp": "NARRATOR",
+  "start": 372.087,
+  "en_dur": 6.76,
+  "slot": 7.37,
+  "budget": 126,
+  "en": "Three days before Jensen quit, Google unveiled a new AI chip system built for governments and regulated industries."
+ },
+ {
+  "line": 137,
+  "sp": "NARRATOR",
+  "start": 379.456,
+  "en_dur": 4.88,
+  "slot": 5.4,
+  "budget": 92,
+  "en": "And every month Nvidia goes without a permanent boss, a rival's sales pitch gets easier."
+ },
+ {
+  "line": 138,
+  "sp": "NARRATOR",
+  "start": 384.855,
+  "en_dur": 1.84,
+  "slot": 2.3,
+  "budget": 38,
+  "en": "Steadying the ship is the job."
+ },
+ {
+  "line": 139,
+  "sp": "NARRATOR",
+  "start": 387.155,
+  "en_dur": 1.3,
+  "slot": 1.83,
+  "budget": 29,
+  "en": "Look at what calm costs."
+ },
+ {
+  "line": 140,
+  "sp": "ENGINEER",
+  "start": 388.981,
+  "en_dur": 3.96,
+  "slot": 4.44,
+  "budget": 75,
+  "en": "Colette — would you bet our profits on something with no customers for years?"
+ },
+ {
+  "line": 141,
+  "sp": "COLETTE",
+  "start": 393.422,
+  "en_dur": 0.72,
+  "slot": 1.4,
+  "budget": 22,
+  "en": "What's the return?"
+ },
+ {
+  "line": 142,
+  "sp": "ENGINEER",
+  "start": 394.825,
+  "en_dur": 0.62,
+  "slot": 1.16,
+  "budget": 18,
+  "en": "Nobody knows."
+ },
+ {
+  "line": 143,
+  "sp": "COLETTE",
+  "start": 395.989,
+  "en_dur": 0.54,
+  "slot": 0.95,
+  "budget": 14,
+  "en": "Then no."
+ },
+ {
+  "line": 144,
+  "sp": "NARRATOR",
+  "start": 396.938,
+  "en_dur": 0.6,
+  "slot": 1.15,
+  "budget": 18,
+  "en": "Perfect answer."
+ },
+ {
+  "line": 145,
+  "sp": "NARRATOR",
+  "start": 398.089,
+  "en_dur": 2.22,
+  "slot": 3.42,
+  "budget": 57,
+  "en": "It's also the answer that would have killed CUDA."
+ },
+ {
+  "line": 146,
+  "sp": "NARRATOR",
+  "start": 401.506,
+  "en_dur": 2.36,
+  "slot": 2.6,
+  "budget": 43,
+  "en": "Then came Tuesday, November seventeenth."
+ },
+ {
+  "line": 147,
+  "sp": "NARRATOR",
+  "start": 404.103,
+  "en_dur": 1.62,
+  "slot": 2.24,
+  "budget": 37,
+  "en": "The first report without Jensen."
+ },
+ {
+  "line": 148,
+  "sp": "NARRATOR",
+  "start": 406.34,
+  "en_dur": 3.42,
+  "slot": 3.96,
+  "budget": 67,
+  "en": "One hundred fifteen point eight billion dollars in sales for the quarter."
+ },
+ {
+  "line": 149,
+  "sp": "NARRATOR",
+  "start": 410.3,
+  "en_dur": 1.48,
+  "slot": 2.08,
+  "budget": 34,
+  "en": "Up a hundred and three percent."
+ },
+ {
+  "line": 150,
+  "sp": "NARRATOR",
+  "start": 412.381,
+  "en_dur": 1.42,
+  "slot": 1.88,
+  "budget": 30,
+  "en": "More than a billion dollars a day."
+ },
+ {
+  "line": 151,
+  "sp": "NARRATOR",
+  "start": 414.265,
+  "en_dur": 3.44,
+  "slot": 3.75,
+  "budget": 63,
+  "en": "And a forecast of around one hundred thirty billion for the next one."
+ },
+ {
+  "line": 152,
+  "sp": "VIEWER",
+  "start": 418.012,
+  "en_dur": 0.86,
+  "slot": 1.22,
+  "budget": 19,
+  "en": "So it's fine."
+ },
+ {
+  "line": 153,
+  "sp": "NARRATOR",
+  "start": 419.229,
+  "en_dur": 0.62,
+  "slot": 1.1,
+  "budget": 17,
+  "en": "That's the trap."
+ },
+ {
+  "line": 154,
+  "sp": "NARRATOR",
+  "start": 420.327,
+  "en_dur": 3.98,
+  "slot": 4.5,
+  "budget": 76,
+  "en": "Those chips were designed, ordered and sold while Jensen was in charge."
+ },
+ {
+  "line": 155,
+  "sp": "NARRATOR",
+  "start": 424.822,
+  "en_dur": 4.36,
+  "slot": 4.76,
+  "budget": 81,
+  "en": "The first report after a founder leaves is the founder's last bets paying out."
+ },
+ {
+  "line": 156,
+  "sp": "NARRATOR",
+  "start": 429.586,
+  "en_dur": 2.96,
+  "slot": 3.43,
+  "budget": 57,
+  "en": "Intel kept making money for years while it lost its lead."
+ },
+ {
+  "line": 157,
+  "sp": "NARRATOR",
+  "start": 433.011,
+  "en_dur": 2.96,
+  "slot": 3.48,
+  "budget": 58,
+  "en": "Before the report, Wall Street was split three ways."
+ },
+ {
+  "line": 158,
+  "sp": "NARRATOR",
+  "start": 436.488,
+  "en_dur": 4.92,
+  "slot": 5.15,
+  "budget": 88,
+  "en": "One bear said Jensen built the company around himself, and no insider could run all of it."
+ },
+ {
+  "line": 159,
+  "sp": "NARRATOR",
+  "start": 441.641,
+  "en_dur": 5.12,
+  "slot": 5.54,
+  "budget": 94,
+  "en": "One investor bought the dip, pointing to how Apple's stock rose after Steve Jobs stepped down."
+ },
+ {
+  "line": 160,
+  "sp": "NARRATOR",
+  "start": 447.183,
+  "en_dur": 3.0,
+  "slot": 3.59,
+  "budget": 60,
+  "en": "And one said Nvidia was worth a quarter less without Jensen."
+ },
+ {
+  "line": 161,
+  "sp": "NARRATOR",
+  "start": 450.777,
+  "en_dur": 0.46,
+  "slot": 0.92,
+  "budget": 13,
+  "en": "And the stock?"
+ },
+ {
+  "line": 162,
+  "sp": "NARRATOR",
+  "start": 451.692,
+  "en_dur": 0.82,
+  "slot": 1.28,
+  "budget": 20,
+  "en": "Up after the bell."
+ },
+ {
+  "line": 163,
+  "sp": "NARRATOR",
+  "start": 452.973,
+  "en_dur": 0.92,
+  "slot": 1.34,
+  "budget": 21,
+  "en": "Down the next day."
+ },
+ {
+  "line": 164,
+  "sp": "NARRATOR",
+  "start": 454.312,
+  "en_dur": 1.72,
+  "slot": 2.25,
+  "budget": 37,
+  "en": "Wall Street wasn't pricing the quarter."
+ },
+ {
+  "line": 165,
+  "sp": "NARRATOR",
+  "start": 456.564,
+  "en_dur": 1.74,
+  "slot": 3.05,
+  "budget": 51,
+  "en": "It was pricing the empty chair."
+ },
+ {
+  "line": 166,
+  "sp": "NARRATOR",
+  "start": 459.614,
+  "en_dur": 1.74,
+  "slot": 2.36,
+  "budget": 39,
+  "en": "Apple lost Steve Jobs twice."
+ },
+ {
+  "line": 167,
+  "sp": "NARRATOR",
+  "start": 461.972,
+  "en_dur": 2.0,
+  "slot": 2.47,
+  "budget": 41,
+  "en": "The first time, it nearly went broke."
+ },
+ {
+  "line": 168,
+  "sp": "NARRATOR",
+  "start": 464.444,
+  "en_dur": 3.28,
+  "slot": 3.64,
+  "budget": 61,
+  "en": "The second time, it became one of the richest companies on Earth."
+ },
+ {
+  "line": 169,
+  "sp": "NARRATOR",
+  "start": 468.089,
+  "en_dur": 2.52,
+  "slot": 3.04,
+  "budget": 51,
+  "en": "The difference was who picked the next boss."
+ },
+ {
+  "line": 170,
+  "sp": "NARRATOR",
+  "start": 471.127,
+  "en_dur": 0.28,
+  "slot": 1.65,
+  "budget": 26,
+  "en": "Nineteen eighty-five."
+ },
+ {
+  "line": 171,
+  "sp": "NARRATOR",
+  "start": 472.774,
+  "en_dur": 2.02,
+  "slot": 2.6,
+  "budget": 43,
+  "en": "Apple's board strips Jobs of his duties."
+ },
+ {
+  "line": 172,
+  "sp": "BOARD",
+  "start": 475.37,
+  "en_dur": 2.48,
+  "slot": 2.78,
+  "budget": 46,
+  "en": "We're backing the professional, Steve. We'll take it from here."
+ },
+ {
+  "line": 173,
+  "sp": "JOBS",
+  "start": 478.154,
+  "en_dur": 0.58,
+  "slot": 0.93,
+  "budget": 14,
+  "en": "Sure you will."
+ },
+ {
+  "line": 174,
+  "sp": "NARRATOR",
+  "start": 479.079,
+  "en_dur": 4.5,
+  "slot": 4.97,
+  "budget": 84,
+  "en": "Apple goes through three CEOs in twelve years, and nearly runs out of money."
+ },
+ {
+  "line": 175,
+  "sp": "NARRATOR",
+  "start": 484.05,
+  "en_dur": 1.18,
+  "slot": 1.64,
+  "budget": 26,
+  "en": "Twenty eleven is the opposite."
+ },
+ {
+  "line": 176,
+  "sp": "NARRATOR",
+  "start": 485.693,
+  "en_dur": 2.72,
+  "slot": 3.09,
+  "budget": 51,
+  "en": "Jobs picks his successor himself: Tim Cook."
+ },
+ {
+  "line": 177,
+  "sp": "JOBS",
+  "start": 488.782,
+  "en_dur": 2.64,
+  "slot": 3.0,
+  "budget": 50,
+  "en": "It's yours, Tim. You already know where everything is."
+ },
+ {
+  "line": 178,
+  "sp": "NARRATOR",
+  "start": 491.784,
+  "en_dur": 3.79,
+  "slot": 3.99,
+  "budget": 67,
+  "en": "Cook took over a company worth about three hundred and fifty billion dollars."
+ },
+ {
+  "line": 179,
+  "sp": "NARRATOR",
+  "start": 495.771,
+  "en_dur": 1.34,
+  "slot": 1.97,
+  "budget": 32,
+  "en": "It went on to be worth trillions."
+ },
+ {
+  "line": 180,
+  "sp": "NARRATOR",
+  "start": 497.744,
+  "en_dur": 2.5,
+  "slot": 3.33,
+  "budget": 56,
+  "en": "Nvidia, this month, is nineteen eighty-five."
+ },
+ {
+  "line": 181,
+  "sp": "NARRATOR",
+  "start": 501.074,
+  "en_dur": 4.14,
+  "slot": 4.74,
+  "budget": 80,
+  "en": "In March, on a podcast, Jensen waved off classic succession plans."
+ },
+ {
+  "line": 182,
+  "sp": "NARRATOR",
+  "start": 505.809,
+  "en_dur": 4.26,
+  "slot": 4.71,
+  "budget": 80,
+  "en": "His idea was to pass on what he knew \"as often and continuously as you can.\""
+ },
+ {
+  "line": 183,
+  "sp": "NARRATOR",
+  "start": 510.523,
+  "en_dur": 2.02,
+  "slot": 2.65,
+  "budget": 44,
+  "en": "And the real list of candidates didn't exist."
+ },
+ {
+  "line": 184,
+  "sp": "NARRATOR",
+  "start": 513.172,
+  "en_dur": 2.5,
+  "slot": 2.78,
+  "budget": 46,
+  "en": "The board had to hire an outside firm to write it."
+ },
+ {
+  "line": 185,
+  "sp": "EXEC",
+  "start": 515.952,
+  "en_dur": 0.68,
+  "slot": 0.87,
+  "budget": 13,
+  "en": "So who's on it?"
+ },
+ {
+  "line": 186,
+  "sp": "AIDE",
+  "start": 516.819,
+  "en_dur": 3.72,
+  "slot": 4.1,
+  "budget": 69,
+  "en": "Colette. A few of Jensen's engineers. Maybe Lisa Su."
+ },
+ {
+  "line": 187,
+  "sp": "EXEC",
+  "start": 520.919,
+  "en_dur": 1.88,
+  "slot": 2.37,
+  "budget": 39,
+  "en": "Doesn't she run AMD? The rival?"
+ },
+ {
+  "line": 188,
+  "sp": "AIDE",
+  "start": 523.284,
+  "en_dur": 2.98,
+  "slot": 3.16,
+  "budget": 53,
+  "en": "Yes. She's also a distant relative of Jensen's."
+ },
+ {
+  "line": 189,
+  "sp": "NARRATOR",
+  "start": 526.447,
+  "en_dur": 4.2,
+  "slot": 4.75,
+  "budget": 80,
+  "en": "Whoever gets the job also inherits Washington — where Jensen did the talking himself."
+ },
+ {
+  "line": 190,
+  "sp": "NARRATOR",
+  "start": 531.192,
+  "en_dur": 4.88,
+  "slot": 5.4,
+  "budget": 92,
+  "en": "Last year, the President wanted twenty percent of Nvidia's China chip sales for the government."
+ },
+ {
+  "line": 191,
+  "sp": "NARRATOR",
+  "start": 536.596,
+  "en_dur": 1.6,
+  "slot": 2.2,
+  "budget": 36,
+  "en": "Jensen talked him down to fifteen."
+ },
+ {
+  "line": 192,
+  "sp": "NARRATOR",
+  "start": 538.798,
+  "en_dur": 0.96,
+  "slot": 1.55,
+  "budget": 25,
+  "en": "That deal was personal."
+ },
+ {
+  "line": 193,
+  "sp": "NARRATOR",
+  "start": 540.352,
+  "en_dur": 3.22,
+  "slot": 4.57,
+  "budget": 77,
+  "en": "A new boss inherits the hearings, not the friendship."
+ },
+ {
+  "line": 194,
+  "sp": "NARRATOR",
+  "start": 544.924,
+  "en_dur": 0.92,
+  "slot": 1.43,
+  "budget": 22,
+  "en": "The board isn't waiting."
+ },
+ {
+  "line": 195,
+  "sp": "NARRATOR",
+  "start": 546.354,
+  "en_dur": 2.88,
+  "slot": 3.46,
+  "budget": 58,
+  "en": "It named its first chairman ever: Harvey Jones."
+ },
+ {
+  "line": 196,
+  "sp": "NARRATOR",
+  "start": 549.812,
+  "en_dur": 4.02,
+  "slot": 4.57,
+  "budget": 77,
+  "en": "It hired headhunters, Heidrick & Struggles, to find a new CEO."
+ },
+ {
+  "line": 197,
+  "sp": "JONES",
+  "start": 554.387,
+  "en_dur": 1.76,
+  "slot": 2.1,
+  "budget": 34,
+  "en": "We are not planning to bring Jensen back."
+ },
+ {
+  "line": 198,
+  "sp": "NARRATOR",
+  "start": 556.486,
+  "en_dur": 1.48,
+  "slot": 2.02,
+  "budget": 33,
+  "en": "But Washington has other plans."
+ },
+ {
+  "line": 199,
+  "sp": "NARRATOR",
+  "start": 558.509,
+  "en_dur": 0.92,
+  "slot": 1.4,
+  "budget": 22,
+  "en": "And they keep changing."
+ },
+ {
+  "line": 200,
+  "sp": "NARRATOR",
+  "start": 559.914,
+  "en_dur": 6.7,
+  "slot": 7.16,
+  "budget": 123,
+  "en": "The same day Jensen resigned, the President had his own pick: \"TIM COOK of Apple. A Legend replaces a Legend!\""
+ },
+ {
+  "line": 201,
+  "sp": "EXEC",
+  "start": 567.074,
+  "en_dur": 1.68,
+  "slot": 2.11,
+  "budget": 34,
+  "en": "Doesn't Tim Cook already have a job?"
+ },
+ {
+  "line": 202,
+  "sp": "AIDE",
+  "start": 569.186,
+  "en_dur": 3.88,
+  "slot": 4.22,
+  "budget": 71,
+  "en": "He stepped down as Apple's CEO in September. He's chairman now."
+ },
+ {
+  "line": 203,
+  "sp": "NARRATOR",
+  "start": 573.405,
+  "en_dur": 4.42,
+  "slot": 4.87,
+  "budget": 83,
+  "en": "So the pick to replace a CEO who just left… is a CEO who just left."
+ },
+ {
+  "line": 204,
+  "sp": "NARRATOR",
+  "start": 578.27,
+  "en_dur": 1.1,
+  "slot": 1.34,
+  "budget": 21,
+  "en": "November sixteenth."
+ },
+ {
+  "line": 205,
+  "sp": "NARRATOR",
+  "start": 579.606,
+  "en_dur": 3.46,
+  "slot": 3.97,
+  "budget": 67,
+  "en": "The President: \"Nobody's proven that she's a spy.\""
+ },
+ {
+  "line": 206,
+  "sp": "NARRATOR",
+  "start": 583.571,
+  "en_dur": 6.02,
+  "slot": 6.49,
+  "budget": 111,
+  "en": "November twenty-third, a new idea: \"I hope the Board of Nvidia rehires Jensen Huang.\""
+ },
+ {
+  "line": 207,
+  "sp": "NARRATOR",
+  "start": 590.059,
+  "en_dur": 5.02,
+  "slot": 5.39,
+  "budget": 92,
+  "en": "In under two weeks, the President's pick went from Tim Cook… back to the man who just quit."
+ },
+ {
+  "line": 208,
+  "sp": "BOARD MEMBER",
+  "start": 595.453,
+  "en_dur": 0.6,
+  "slot": 0.87,
+  "budget": 13,
+  "en": "Can he do that?"
+ },
+ {
+  "line": 209,
+  "sp": "BOARD MEMBER 2",
+  "start": 596.319,
+  "en_dur": 3.02,
+  "slot": 3.33,
+  "budget": 56,
+  "en": "No. But he can make it very hard to say no."
+ },
+ {
+  "line": 210,
+  "sp": "NARRATOR",
+  "start": 599.645,
+  "en_dur": 2.5,
+  "slot": 3.05,
+  "budget": 51,
+  "en": "Because the next boss doesn't just inherit the chips."
+ },
+ {
+  "line": 211,
+  "sp": "NARRATOR",
+  "start": 602.697,
+  "en_dur": 2.84,
+  "slot": 3.42,
+  "budget": 57,
+  "en": "They inherit China, export rules, and Congress."
+ },
+ {
+  "line": 212,
+  "sp": "NARRATOR",
+  "start": 606.117,
+  "en_dur": 4.02,
+  "slot": 4.66,
+  "budget": 79,
+  "en": "And on December first, Jensen is due to sit down with three House committees."
+ },
+ {
+  "line": 213,
+  "sp": "NARRATOR",
+  "start": 610.781,
+  "en_dur": 2.28,
+  "slot": 3.72,
+  "budget": 62,
+  "en": "The man who left still has to answer the questions."
+ },
+ {
+  "line": 214,
+  "sp": "NARRATOR",
+  "start": 614.499,
+  "en_dur": 7.0,
+  "slot": 7.35,
+  "budget": 126,
+  "en": "In twenty thirteen, the founder of TSMC — the company that makes Nvidia's chips — offered Jensen the top job there."
+ },
+ {
+  "line": 215,
+  "sp": "NARRATOR",
+  "start": 621.846,
+  "en_dur": 0.98,
+  "slot": 1.42,
+  "budget": 22,
+  "en": "Jensen said no."
+ },
+ {
+  "line": 216,
+  "sp": "NARRATOR",
+  "start": 623.265,
+  "en_dur": 1.02,
+  "slot": 1.45,
+  "budget": 23,
+  "en": "He already had a job."
+ },
+ {
+  "line": 217,
+  "sp": "NARRATOR",
+  "start": 624.715,
+  "en_dur": 0.62,
+  "slot": 1.22,
+  "budget": 19,
+  "en": "He doesn't anymore."
+ },
+ {
+  "line": 218,
+  "sp": "NARRATOR",
+  "start": 625.931,
+  "en_dur": 2.02,
+  "slot": 2.55,
+  "budget": 42,
+  "en": "Nvidia will keep making money for years."
+ },
+ {
+  "line": 219,
+  "sp": "NARRATOR",
+  "start": 628.483,
+  "en_dur": 2.26,
+  "slot": 2.73,
+  "budget": 45,
+  "en": "The chips are mapped out through twenty twenty-eight."
+ },
+ {
+  "line": 220,
+  "sp": "NARRATOR",
+  "start": 631.208,
+  "en_dur": 1.08,
+  "slot": 1.62,
+  "budget": 26,
+  "en": "The danger isn't a crash."
+ },
+ {
+  "line": 221,
+  "sp": "NARRATOR",
+  "start": 632.832,
+  "en_dur": 3.88,
+  "slot": 4.23,
+  "budget": 71,
+  "en": "It's that nobody left in charge is paid to make the next bet like CUDA."
+ },
+ {
+  "line": 222,
+  "sp": "NARRATOR",
+  "start": 637.061,
+  "en_dur": 2.9,
+  "slot": 5.43,
+  "budget": 92,
+  "en": "And right now, nobody knows who gets to make it."
+ }
+]

@@ -1,0 +1,5 @@
+[
+ {"out": "gpt/A_said_no.png", "promptFile": "gpt/prompts/A_said_no.txt", "refs": ["frames/f_33.2.jpg"], "refMode": "match"},
+ {"out": "gpt/B_140_billion.png", "promptFile": "gpt/prompts/B_140_billion.txt", "refs": ["frames/f_33.2.jpg", "frames/f_10.5.jpg"], "refMode": "match"},
+ {"out": "gpt/C_iphone.png", "promptFile": "gpt/prompts/C_iphone.txt", "refs": ["frames/f_36.5.jpg"], "refMode": "match"}
+]

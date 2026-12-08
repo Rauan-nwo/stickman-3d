@@ -1,0 +1,5 @@
+[
+ {"out": "gpt/A_called_it_evil.png", "promptFile": "gpt/prompts/A_called_it_evil.txt"},
+ {"out": "gpt/B_now_they_pay.png", "promptFile": "gpt/prompts/B_now_they_pay.txt"},
+ {"out": "gpt/C_120_billion.png", "promptFile": "gpt/prompts/C_120_billion.txt"}
+]

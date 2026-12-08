@@ -1,0 +1,3163 @@
+[
+ {
+  "id": "3597a26f-80ef-4bd5-8101-9699bc764917",
+  "voice_id": "3597a26f-80ef-4bd5-8101-9699bc764917",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "3597a26f-80ef-4bd5-8101-9699bc764917",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Ximena",
+  "display": "Steady, clear Latina female ideal for guided experiences.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/3597a26f-80ef-4bd5-8101-9699bc764917/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-03-27T20:17:39.071000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "35b2cfc1-e6fb-4d69-a598-c1780612be4a",
+  "voice_id": "35b2cfc1-e6fb-4d69-a598-c1780612be4a",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "35b2cfc1-e6fb-4d69-a598-c1780612be4a",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Darío",
+  "display": "Delivering with steady confidence and a composed tone, this voice excels in professional advising and clear explanations.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/35b2cfc1-e6fb-4d69-a598-c1780612be4a/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-08-04T20:48:36.050000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "1cc00672-e9d4-455e-b3fb-31dfb7aad231",
+  "voice_id": "1cc00672-e9d4-455e-b3fb-31dfb7aad231",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "1cc00672-e9d4-455e-b3fb-31dfb7aad231",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Laura",
+  "display": "Laura provides a steady and reliable presence, making complex information accessible with her calm, authoritative, and friendly delivery.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/1cc00672-e9d4-455e-b3fb-31dfb7aad231/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-07-10T16:44:59.045000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "b4b8e2af-6139-466e-a93a-30c20d2e1fc5",
+  "voice_id": "b4b8e2af-6139-466e-a93a-30c20d2e1fc5",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "b4b8e2af-6139-466e-a93a-30c20d2e1fc5",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Fernanda",
+  "display": "Approachable, Mexican female ideal for customer care and support.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/b4b8e2af-6139-466e-a93a-30c20d2e1fc5/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-03-12T23:31:53.046000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "3c1c7da2-8f3f-4966-a76d-1f5e484865b5",
+  "voice_id": "3c1c7da2-8f3f-4966-a76d-1f5e484865b5",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "3c1c7da2-8f3f-4966-a76d-1f5e484865b5",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Gonzalo",
+  "display": "Crisp and personable, this hospitable cadence is tailor-made for automated phone menus, dispatch notifications, and day-to-day service desk tasks.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/3c1c7da2-8f3f-4966-a76d-1f5e484865b5/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-10-10T04:47:03.228000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "4663e61a-a9c2-40e1-94c5-c461ed9d3d31",
+  "voice_id": "4663e61a-a9c2-40e1-94c5-c461ed9d3d31",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "4663e61a-a9c2-40e1-94c5-c461ed9d3d31",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Sofía",
+  "display": "This clear and composed voice guides listeners through processes, offering precise information with a friendly, digital presence.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/4663e61a-a9c2-40e1-94c5-c461ed9d3d31/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-08-10T23:58:45.184000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "a7beff01-8f8b-4809-bfe6-e2166e57e0c2",
+  "voice_id": "a7beff01-8f8b-4809-bfe6-e2166e57e0c2",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "a7beff01-8f8b-4809-bfe6-e2166e57e0c2",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Iria",
+  "display": "Her measured and thoughtful delivery creates an engaging experience, perfect for detailed explanations and educational content.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/a7beff01-8f8b-4809-bfe6-e2166e57e0c2/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-08-04T20:53:05.120000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "9b67072c-d46c-465d-87dc-f7a1c6db2bf3",
+  "voice_id": "9b67072c-d46c-465d-87dc-f7a1c6db2bf3",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "9b67072c-d46c-465d-87dc-f7a1c6db2bf3",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Ramon",
+  "display": "With a measured pace and clear articulation, Ramon brings a professional calm coordinator voice to corporate and service contexts.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/9b67072c-d46c-465d-87dc-f7a1c6db2bf3/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-07-15T22:26:32.997000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "b0689631-eee7-4a6c-bb86-195f1d267c2e",
+  "voice_id": "b0689631-eee7-4a6c-bb86-195f1d267c2e",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "b0689631-eee7-4a6c-bb86-195f1d267c2e",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Emilio",
+  "display": "Upbeat voice with a friendly tone for positive customer service interactions",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/b0689631-eee7-4a6c-bb86-195f1d267c2e/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-01-30T15:24:31.102000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "ad38904c-0ce9-42b1-9159-5ad5352ef089",
+  "voice_id": "ad38904c-0ce9-42b1-9159-5ad5352ef089",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "ad38904c-0ce9-42b1-9159-5ad5352ef089",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Celia",
+  "display": "With a thoughtful and analytical tone, this voice simplifies issues and provides actionable insights.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/ad38904c-0ce9-42b1-9159-5ad5352ef089/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-08-10T23:56:31.029000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "cbb6fdf0-30dd-49f6-af7d-bbb1185c1fa5",
+  "voice_id": "cbb6fdf0-30dd-49f6-af7d-bbb1185c1fa5",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "cbb6fdf0-30dd-49f6-af7d-bbb1185c1fa5",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Rafael",
+  "display": "A composed and reliable presence, ideal for important updates or detailed instructions with a calm, authoritative tone.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/cbb6fdf0-30dd-49f6-af7d-bbb1185c1fa5/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-08-04T20:51:25.988000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "2fc4f1ec-bfd0-46f1-8e6d-d4279eaaf838",
+  "voice_id": "2fc4f1ec-bfd0-46f1-8e6d-d4279eaaf838",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "2fc4f1ec-bfd0-46f1-8e6d-d4279eaaf838",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Mateo",
+  "display": "Warm, genuine Mexican male perfect for conversational platforms.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/2fc4f1ec-bfd0-46f1-8e6d-d4279eaaf838/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-03-25T23:37:09.554000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "f4d6bb07-f876-4464-ba70-cd48d8701890",
+  "voice_id": "f4d6bb07-f876-4464-ba70-cd48d8701890",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "f4d6bb07-f876-4464-ba70-cd48d8701890",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Adriana",
+  "display": "Bright, expressive voice for promotional and entertainment use",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/f4d6bb07-f876-4464-ba70-cd48d8701890/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-02-02T17:31:35.616000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "21c2f7ab-dacb-4847-a593-3cd20668c4b3",
+  "voice_id": "21c2f7ab-dacb-4847-a593-3cd20668c4b3",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "21c2f7ab-dacb-4847-a593-3cd20668c4b3",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Thiago",
+  "display": "With a composed and clear presence, this speaker excels in delivering information accurately and engagingly for any corporate setting.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/21c2f7ab-dacb-4847-a593-3cd20668c4b3/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-08-04T20:49:16.632000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "4b5112be-c461-44a2-a66b-0dd7f98db4a0",
+  "voice_id": "4b5112be-c461-44a2-a66b-0dd7f98db4a0",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "4b5112be-c461-44a2-a66b-0dd7f98db4a0",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Cesar",
+  "display": "With steady clarity and warmth, Cesar fits service specialist use cases that need confident delivery.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/4b5112be-c461-44a2-a66b-0dd7f98db4a0/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-07-10T16:46:26.637000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "13ff5deb-2591-42ad-a356-63a04e524411",
+  "voice_id": "13ff5deb-2591-42ad-a356-63a04e524411",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "13ff5deb-2591-42ad-a356-63a04e524411",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Marcos",
+  "display": "Calm, measured Spanish male suited for professional communication.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/13ff5deb-2591-42ad-a356-63a04e524411/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-03-29T08:14:14.236000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "5f62aab4-c423-4ef8-ab37-5e0d7a0c430e",
+  "voice_id": "5f62aab4-c423-4ef8-ab37-5e0d7a0c430e",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "5f62aab4-c423-4ef8-ab37-5e0d7a0c430e",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Danna",
+  "display": "Delivering insights with friendly precision, this voice expertly navigates listeners through processes and provides seamless assistance.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/5f62aab4-c423-4ef8-ab37-5e0d7a0c430e/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-09-15T18:10:37.834000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "de38f545-c574-44e8-9b54-a7d6fec1c6b1",
+  "voice_id": "de38f545-c574-44e8-9b54-a7d6fec1c6b1",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "de38f545-c574-44e8-9b54-a7d6fec1c6b1",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Marta",
+  "display": "Approachable Spanish female ideal for customer care and support.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/de38f545-c574-44e8-9b54-a7d6fec1c6b1/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-03-27T20:37:32.701000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "ae823354-f9be-4aef-8543-f569644136b4",
+  "voice_id": "ae823354-f9be-4aef-8543-f569644136b4",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "ae823354-f9be-4aef-8543-f569644136b4",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Mariana",
+  "display": "Motherly voice with a calm, nurturing tone",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/ae823354-f9be-4aef-8543-f569644136b4/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-01-28T21:54:03.221000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "162e0f37-8504-474c-bb33-c606c01890dc",
+  "voice_id": "162e0f37-8504-474c-bb33-c606c01890dc",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "162e0f37-8504-474c-bb33-c606c01890dc",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Catalina",
+  "display": "Natural, approachable for everyday conversations",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/162e0f37-8504-474c-bb33-c606c01890dc/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-01-28T14:26:19.114000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "46d7f6db-4541-482d-96d9-34a1f87561be",
+  "voice_id": "46d7f6db-4541-482d-96d9-34a1f87561be",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "46d7f6db-4541-482d-96d9-34a1f87561be",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Joel",
+  "display": "Crisp, welcoming diction paired with a cheerful cadence delivers efficient assistance across call routing and interactive customer service workflows.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/46d7f6db-4541-482d-96d9-34a1f87561be/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-10-10T04:44:13.005000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "06cce9d4-865f-4ebc-ae1d-c72b0ab7f646",
+  "voice_id": "06cce9d4-865f-4ebc-ae1d-c72b0ab7f646",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "06cce9d4-865f-4ebc-ae1d-c72b0ab7f646",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Felipe",
+  "display": "With a steady and reassuring delivery, this voice is ideal for detailed explanations and guiding users through processes.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/06cce9d4-865f-4ebc-ae1d-c72b0ab7f646/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-10-02T00:03:41.795000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "80ae4708-744d-459d-bd80-58964af17905",
+  "voice_id": "80ae4708-744d-459d-bd80-58964af17905",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "80ae4708-744d-459d-bd80-58964af17905",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Maritza",
+  "display": "Crisp and welcoming, this voice delivers pleasant pacing and genuine helpfulness suited for live reception and customer workflows.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/80ae4708-744d-459d-bd80-58964af17905/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-10-10T04:47:11.402000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "voice_id": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Dariel",
+  "display": "Smooth customer support pacing combined with a warm demeanor ensures efficient navigation through booking changes and order confirmations.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/b3098d5f-e98c-44ce-94d4-6938bc6a2f54/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-10-10T04:42:15.321000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "27b45b29-7194-49a6-ac2d-3766a18b1452",
+  "voice_id": "27b45b29-7194-49a6-ac2d-3766a18b1452",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "27b45b29-7194-49a6-ac2d-3766a18b1452",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Matias",
+  "display": "Its precise and dependable delivery provides crucial information, ideal for detailed explanations and essential updates.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/27b45b29-7194-49a6-ac2d-3766a18b1452/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-10-02T00:03:41.008000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "692279a6-ebcc-4735-a21e-9b8e31f6b3de",
+  "voice_id": "692279a6-ebcc-4735-a21e-9b8e31f6b3de",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "692279a6-ebcc-4735-a21e-9b8e31f6b3de",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Gael",
+  "display": "This voice delivers clear, composed support, offering resourceful assistance to navigate information and address inquiries efficiently.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/692279a6-ebcc-4735-a21e-9b8e31f6b3de/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-10-02T00:02:56.123000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "c2ad6195-75f5-4f87-9843-c2b2dbb80a83",
+  "voice_id": "c2ad6195-75f5-4f87-9843-c2b2dbb80a83",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "c2ad6195-75f5-4f87-9843-c2b2dbb80a83",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Yulisa",
+  "display": "Smooth, reassuring clarity pairs with an upbeat demeanor to navigate caller menus, shipping updates, and day-to-day service workflows effortlessly.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/c2ad6195-75f5-4f87-9843-c2b2dbb80a83/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-10-10T04:41:34.924000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "c3692dc1-cf56-4d99-b0d8-5558e8172d84",
+  "voice_id": "c3692dc1-cf56-4d99-b0d8-5558e8172d84",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "c3692dc1-cf56-4d99-b0d8-5558e8172d84",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Micaela",
+  "display": "A lighthearted, melodious cadence brings genuine hospitality to account inquiries, passenger alerts, and transactional self-service menus.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/c3692dc1-cf56-4d99-b0d8-5558e8172d84/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-10-10T04:40:33.299000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "b1357b81-11db-40e4-8a94-894675e40734",
+  "voice_id": "b1357b81-11db-40e4-8a94-894675e40734",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "b1357b81-11db-40e4-8a94-894675e40734",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Emiliano",
+  "display": "Guides listeners through intricate systems with a steady and informative delivery, offering clarity and ease.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/b1357b81-11db-40e4-8a94-894675e40734/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-10-02T00:02:53.660000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "c4680a72-a9d5-4c16-8858-6f6caf761e7b",
+  "voice_id": "c4680a72-a9d5-4c16-8858-6f6caf761e7b",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "c4680a72-a9d5-4c16-8858-6f6caf761e7b",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Gerard",
+  "display": "Provides a considerate and clear approach, making intricate topics easily understandable for any listener.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/c4680a72-a9d5-4c16-8858-6f6caf761e7b/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-09-15T18:08:26.209000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "e4411d96-83e8-4e3a-b336-1d55a6f5eb31",
+  "voice_id": "e4411d96-83e8-4e3a-b336-1d55a6f5eb31",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "e4411d96-83e8-4e3a-b336-1d55a6f5eb31",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Iker",
+  "display": "Delivers information with a thoughtful and warm approach, making complex topics accessible and engaging for listeners.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/e4411d96-83e8-4e3a-b336-1d55a6f5eb31/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-06-22T02:25:19.548000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "7446527c-8c89-4257-8135-c661313ec72a",
+  "voice_id": "7446527c-8c89-4257-8135-c661313ec72a",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "7446527c-8c89-4257-8135-c661313ec72a",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Candela",
+  "display": "A friendly, conversational delivery that clarifies user requests and navigates service logistics with genuine care.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/7446527c-8c89-4257-8135-c661313ec72a/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-10-28T00:42:34.925000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "3aec8507-9c75-4744-b915-b445810c1290",
+  "voice_id": "3aec8507-9c75-4744-b915-b445810c1290",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "3aec8507-9c75-4744-b915-b445810c1290",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Lisandra",
+  "display": "Brisk and engaging with a natural conversational flow, well suited for interactive service desks, daily workflows, and outbound updates.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/3aec8507-9c75-4744-b915-b445810c1290/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-10-27T02:14:18.007000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "9c667b0b-a7e6-4ccf-a19d-06b426b769b9",
+  "voice_id": "9c667b0b-a7e6-4ccf-a19d-06b426b769b9",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "9c667b0b-a7e6-4ccf-a19d-06b426b769b9",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Claribel",
+  "display": "Brisk pacing and a genuinely attentive cadence make this voice ideal for active problem resolution and interactive intake flows.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/9c667b0b-a7e6-4ccf-a19d-06b426b769b9/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-10-27T02:11:58.402000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "0f2012ed-ed16-4a16-a00a-4895417b4299",
+  "voice_id": "0f2012ed-ed16-4a16-a00a-4895417b4299",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "0f2012ed-ed16-4a16-a00a-4895417b4299",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Raisa",
+  "display": "Articulate and polite, delivering accurate transaction prompts and verification instructions with immediate clarity and warmth.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/0f2012ed-ed16-4a16-a00a-4895417b4299/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-10-10T04:46:52.293000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "61510db3-e266-4dfb-8dd6-e4f976b1351e",
+  "voice_id": "61510db3-e266-4dfb-8dd6-e4f976b1351e",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "61510db3-e266-4dfb-8dd6-e4f976b1351e",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Pablo",
+  "display": "Pablo's inviting and clear voice offers a friendly presence, perfect for guiding listeners with the feel of a reliable contact.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/61510db3-e266-4dfb-8dd6-e4f976b1351e/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-07-15T22:14:20.706000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "c9251f0b-3097-4771-bfe9-b77a9bbdb5d1",
+  "voice_id": "c9251f0b-3097-4771-bfe9-b77a9bbdb5d1",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "c9251f0b-3097-4771-bfe9-b77a9bbdb5d1",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Edwin",
+  "display": "Engaged and brisk, this conversational voice delivers agile problem-solving and immediate clarity across fast-paced customer service interactions.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/c9251f0b-3097-4771-bfe9-b77a9bbdb5d1/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-10-27T02:14:51.883000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "833df093-a608-41f6-be61-ce77f5d22ff3",
+  "voice_id": "833df093-a608-41f6-be61-ce77f5d22ff3",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "833df093-a608-41f6-be61-ce77f5d22ff3",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Elian",
+  "display": "A bright, everyday vocal style that brings relatable warmth and efficiency to dynamic customer service dialogues and assistance prompts.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/833df093-a608-41f6-be61-ce77f5d22ff3/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-10-27T02:14:19.194000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "cd0140c9-7160-4232-bf8a-5107a4ea438e",
+  "voice_id": "cd0140c9-7160-4232-bf8a-5107a4ea438e",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "cd0140c9-7160-4232-bf8a-5107a4ea438e",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Yeison",
+  "display": "Crisp and helpful, this voice provides courteous assistance across phone trees, service hotlines, and routine account management.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/cd0140c9-7160-4232-bf8a-5107a4ea438e/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-10-10T04:45:28.176000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "ffd984de-0b16-49f7-8a1a-13b2806a8ad0",
+  "voice_id": "ffd984de-0b16-49f7-8a1a-13b2806a8ad0",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "ffd984de-0b16-49f7-8a1a-13b2806a8ad0",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Kenia",
+  "display": "This voice delivers complex information with efficient clarity and a steady pace, perfect for making detailed content easily understood.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/ffd984de-0b16-49f7-8a1a-13b2806a8ad0/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-08-18T16:37:01.819000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "b738fa95-b787-4529-9170-34be41e95b95",
+  "voice_id": "b738fa95-b787-4529-9170-34be41e95b95",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "b738fa95-b787-4529-9170-34be41e95b95",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Maite",
+  "display": "Tuned for support desks and demos, with a bridge desk feel that holds clarity across longer scripts.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/b738fa95-b787-4529-9170-34be41e95b95/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-07-22T19:15:02.121000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "392e340d-bf73-4199-9f46-8baca484f4cb",
+  "voice_id": "392e340d-bf73-4199-9f46-8baca484f4cb",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "392e340d-bf73-4199-9f46-8baca484f4cb",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Esteban",
+  "display": "Esteban holds consistency across alphanumerics and sales pitches, with the focused feel of a crisp operator.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/392e340d-bf73-4199-9f46-8baca484f4cb/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-07-15T22:29:57.990000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "e5e5c8d7-3924-4ff6-981a-cb667034be29",
+  "voice_id": "e5e5c8d7-3924-4ff6-981a-cb667034be29",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "e5e5c8d7-3924-4ff6-981a-cb667034be29",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Regina",
+  "display": "Regina delivers measured, professional support with calm authority and crisp Mexican Spanish articulation.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/e5e5c8d7-3924-4ff6-981a-cb667034be29/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-07-10T16:41:20.032000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "079e3a17-5545-4bc5-93e3-e11df6fe37b8",
+  "voice_id": "079e3a17-5545-4bc5-93e3-e11df6fe37b8",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "079e3a17-5545-4bc5-93e3-e11df6fe37b8",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Rodrigo",
+  "display": "Gentle, reassuring Latino male perfect for customer service.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/079e3a17-5545-4bc5-93e3-e11df6fe37b8/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-03-27T19:43:06.411000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "58e531e3-b212-49df-adee-c335a19c2429",
+  "voice_id": "58e531e3-b212-49df-adee-c335a19c2429",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "58e531e3-b212-49df-adee-c335a19c2429",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Gonzalo",
+  "display": "Warm, authentic Spanish male perfect for natural communication.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/58e531e3-b212-49df-adee-c335a19c2429/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-03-27T19:28:08.430000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "fcb78168-69b3-4e31-806f-8ac9d013c163",
+  "voice_id": "fcb78168-69b3-4e31-806f-8ac9d013c163",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "fcb78168-69b3-4e31-806f-8ac9d013c163",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Danilo",
+  "display": "An engaging, responsive delivery that brings warm clarity and conversational ease to customer service inquiries and order tracking.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/fcb78168-69b3-4e31-806f-8ac9d013c163/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-10-27T02:13:58.394000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "2c0a6de4-a619-4428-8559-2e7c2bb93448",
+  "voice_id": "2c0a6de4-a619-4428-8559-2e7c2bb93448",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "2c0a6de4-a619-4428-8559-2e7c2bb93448",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Dayana",
+  "display": "Cheerful and nimble, this speaker offers clear, conversational pacing well-suited for service queues and virtual assistant prompts.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/2c0a6de4-a619-4428-8559-2e7c2bb93448/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-10-10T04:20:01.076000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "d813d699-27f0-4231-83b4-6bd1bce106ba",
+  "voice_id": "d813d699-27f0-4231-83b4-6bd1bce106ba",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "d813d699-27f0-4231-83b4-6bd1bce106ba",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Miguel",
+  "display": "A composed, soft, and articulate delivery makes this voice ideal for complex explanations and dependable customer interactions.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/d813d699-27f0-4231-83b4-6bd1bce106ba/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-08-04T20:47:12.087000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "d26313b0-ddd1-4daf-9cd1-d9b39c026a3a",
+  "voice_id": "d26313b0-ddd1-4daf-9cd1-d9b39c026a3a",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "d26313b0-ddd1-4daf-9cd1-d9b39c026a3a",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Nayeli",
+  "display": "With steady clarity and warmth, Nayeli fits service specialist use cases that need confident delivery.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/d26313b0-ddd1-4daf-9cd1-d9b39c026a3a/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-07-10T16:48:45.084000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "4853bafa-52cc-48c8-86a1-1edf8c76e429",
+  "voice_id": "4853bafa-52cc-48c8-86a1-1edf8c76e429",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "4853bafa-52cc-48c8-86a1-1edf8c76e429",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Alonso",
+  "display": "Alonso delivers engaging clear explainer narration with professional pacing and friendly presence.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/4853bafa-52cc-48c8-86a1-1edf8c76e429/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-07-10T15:43:51.390000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "a0149de0-42cd-45b6-be89-5fb7baf6c6e7",
+  "voice_id": "a0149de0-42cd-45b6-be89-5fb7baf6c6e7",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "a0149de0-42cd-45b6-be89-5fb7baf6c6e7",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Veronica",
+  "display": "Veronica offers a clear warm guide delivery for Mexican Spanish service and sales use cases.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/a0149de0-42cd-45b6-be89-5fb7baf6c6e7/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-07-10T15:39:57.230000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "d46e87a1-7c6d-4b18-9359-926f4a35ffdf",
+  "voice_id": "d46e87a1-7c6d-4b18-9359-926f4a35ffdf",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "d46e87a1-7c6d-4b18-9359-926f4a35ffdf",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Andres",
+  "display": "Dependable, measured Mexican male ideal for professional communication.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/d46e87a1-7c6d-4b18-9359-926f4a35ffdf/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-03-27T19:40:08.274000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "87017c63-e64d-4797-969b-3cde1462383c",
+  "voice_id": "87017c63-e64d-4797-969b-3cde1462383c",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "87017c63-e64d-4797-969b-3cde1462383c",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Lisbeth",
+  "display": "Brings an engaging, attentive clarity to frontline support calls, keeping complex transactional updates structured and effortlessly manageable.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/87017c63-e64d-4797-969b-3cde1462383c/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-10-27T02:10:46.340000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "c767755c-d992-4357-8c11-bb1c0ef20c2d",
+  "voice_id": "c767755c-d992-4357-8c11-bb1c0ef20c2d",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "c767755c-d992-4357-8c11-bb1c0ef20c2d",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Sebastian",
+  "display": "With a composed and articulate tone, this voice clarifies intricate policies, making information accessible for professional and educational settings.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/c767755c-d992-4357-8c11-bb1c0ef20c2d/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-10-02T00:06:04.927000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "bef24f4f-adc9-4cef-acbf-cc1ceb98224b",
+  "voice_id": "bef24f4f-adc9-4cef-acbf-cc1ceb98224b",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "bef24f4f-adc9-4cef-acbf-cc1ceb98224b",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Santiago",
+  "display": "Crisp, approachable Mexican male ideal for guided communication.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/bef24f4f-adc9-4cef-acbf-cc1ceb98224b/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-03-27T19:08:16.159000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "e361b786-2768-4308-9369-a09793d4dd73",
+  "voice_id": "e361b786-2768-4308-9369-a09793d4dd73",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "e361b786-2768-4308-9369-a09793d4dd73",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Paola",
+  "display": "Bold and lively voice for expressive performances and engaging content",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/e361b786-2768-4308-9369-a09793d4dd73/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-02-02T16:57:38.058000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "5e0c410b-ec4a-4162-90ed-860ca9d47aad",
+  "voice_id": "5e0c410b-ec4a-4162-90ed-860ca9d47aad",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "5e0c410b-ec4a-4162-90ed-860ca9d47aad",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Lidia",
+  "display": "Her tone is clear and inviting, making every interaction feel personal and efficient, ideal for customer-facing communication.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/5e0c410b-ec4a-4162-90ed-860ca9d47aad/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-10-02T00:04:34.128000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "d5225a22-5ecd-4564-ac87-ab77eb5d424f",
+  "voice_id": "d5225a22-5ecd-4564-ac87-ab77eb5d424f",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "d5225a22-5ecd-4564-ac87-ab77eb5d424f",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Luciana",
+  "display": "Guides effortlessly with a calm and assuring tone, perfect for navigating customers through various service options.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/d5225a22-5ecd-4564-ac87-ab77eb5d424f/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-09-15T18:38:43.528000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "e52c4915-8320-4215-9c1f-81bad7ca0d5d",
+  "voice_id": "e52c4915-8320-4215-9c1f-81bad7ca0d5d",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "e52c4915-8320-4215-9c1f-81bad7ca0d5d",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Julia",
+  "display": "Delivering with thoughtful articulation, this voice simplifies complex information, ensuring every step is clearly understood.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/e52c4915-8320-4215-9c1f-81bad7ca0d5d/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-09-15T11:57:31.781000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "85b356c1-c638-404d-b986-f54a53d957d6",
+  "voice_id": "85b356c1-c638-404d-b986-f54a53d957d6",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "85b356c1-c638-404d-b986-f54a53d957d6",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Lara",
+  "display": "Providing thoughtful support and clear insights, this voice connects effectively in customer-facing roles and problem-solving scenarios.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/85b356c1-c638-404d-b986-f54a53d957d6/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-08-10T23:55:13.803000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "5539dace-8bf7-44c1-a603-160e69e740ca",
+  "voice_id": "5539dace-8bf7-44c1-a603-160e69e740ca",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "5539dace-8bf7-44c1-a603-160e69e740ca",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Cedric",
+  "display": "Cedric keeps guidance clear and human, well suited to day-to-day support with a coach desk character.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/5539dace-8bf7-44c1-a603-160e69e740ca/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-07-15T22:31:00.419000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "538a8872-3799-4df5-b373-b78493b766c6",
+  "voice_id": "538a8872-3799-4df5-b373-b78493b766c6",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "538a8872-3799-4df5-b373-b78493b766c6",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Blanca",
+  "display": "Warm, welcoming Spanish female that puts listeners at ease instantly.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/538a8872-3799-4df5-b373-b78493b766c6/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-03-29T08:12:08.777000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "d4db5fb9-f44b-4bd1-85fa-192e0f0d75f9",
+  "voice_id": "d4db5fb9-f44b-4bd1-85fa-192e0f0d75f9",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "d4db5fb9-f44b-4bd1-85fa-192e0f0d75f9",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Paloma",
+  "display": "Clear and professional adult woman for reports, public speaking and customer assistance",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/d4db5fb9-f44b-4bd1-85fa-192e0f0d75f9/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "1970-04-19T06:00:00Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "dba2b45c-0f0d-452e-8e08-a682211d2bb5",
+  "voice_id": "dba2b45c-0f0d-452e-8e08-a682211d2bb5",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "dba2b45c-0f0d-452e-8e08-a682211d2bb5",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Juan",
+  "display": "This voice offers clear, confident assistance, perfect for guiding listeners through processes and providing dependable support.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/dba2b45c-0f0d-452e-8e08-a682211d2bb5/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-10-02T00:04:46.391000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "23da166b-9675-425a-a56f-10d92da2e35f",
+  "voice_id": "23da166b-9675-425a-a56f-10d92da2e35f",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "23da166b-9675-425a-a56f-10d92da2e35f",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Eva",
+  "display": "A professional and composed presence, adept at providing efficient and clear responses in a variety of service-oriented scenarios.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/23da166b-9675-425a-a56f-10d92da2e35f/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-08-04T20:45:23.957000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "b8f073cd-cb60-43ef-aa01-feb59a8b7394",
+  "voice_id": "b8f073cd-cb60-43ef-aa01-feb59a8b7394",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "b8f073cd-cb60-43ef-aa01-feb59a8b7394",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Flor",
+  "display": "With steady clarity and warmth, Flor fits hold companion use cases that need confident, natural support.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/b8f073cd-cb60-43ef-aa01-feb59a8b7394/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-07-15T22:12:32.015000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "9aea78cb-ba89-4a82-aa15-31b55a89b75d",
+  "voice_id": "9aea78cb-ba89-4a82-aa15-31b55a89b75d",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "9aea78cb-ba89-4a82-aa15-31b55a89b75d",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Octavio",
+  "display": "Octavio stays natural without losing professionalism, a reliable service anchor for explainers and follow-ups.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/9aea78cb-ba89-4a82-aa15-31b55a89b75d/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-07-15T22:08:06.241000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "4a25dee4-d62c-4418-8ad5-886103b940fa",
+  "voice_id": "4a25dee4-d62c-4418-8ad5-886103b940fa",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "4a25dee4-d62c-4418-8ad5-886103b940fa",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Natalia",
+  "display": "Her clear and thoughtful delivery offers precise assistance, ideal for resolving customer inquiries with a reassuring tone.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/4a25dee4-d62c-4418-8ad5-886103b940fa/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-09-15T18:10:22.683000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "3408d527-179f-434a-94cb-962d5578642d",
+  "voice_id": "3408d527-179f-434a-94cb-962d5578642d",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "3408d527-179f-434a-94cb-962d5578642d",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Noa",
+  "display": "With a polished and capable tone, Noa excels in delivering support and detailed information with ease.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/3408d527-179f-434a-94cb-962d5578642d/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-07-28T19:45:34.298000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "3efb11f3-4c0e-43c2-bad5-85ab99e993e2",
+  "voice_id": "3efb11f3-4c0e-43c2-bad5-85ab99e993e2",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "3efb11f3-4c0e-43c2-bad5-85ab99e993e2",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Eduardo",
+  "display": "Eduardo offers an approachable service specialist style for clear, natural Latin American conversations.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/3efb11f3-4c0e-43c2-bad5-85ab99e993e2/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-07-10T15:36:52.685000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "b5aa8098-49ef-475d-89b0-c9262ecf33fd",
+  "voice_id": "b5aa8098-49ef-475d-89b0-c9262ecf33fd",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "b5aa8098-49ef-475d-89b0-c9262ecf33fd",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Luis",
+  "display": "Clear and distinctive male with a refined Castilian accent for clear communication",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/b5aa8098-49ef-475d-89b0-c9262ecf33fd/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "1970-04-19T05:00:00Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "fcec1357-4b1f-43f6-aeed-07bffa0e4cbc",
+  "voice_id": "fcec1357-4b1f-43f6-aeed-07bffa0e4cbc",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "fcec1357-4b1f-43f6-aeed-07bffa0e4cbc",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Emilia",
+  "display": "With a steady and articulate delivery, this voice simplifies instructions, providing dependable guidance for any operational flow especially suited for process clarifier use cases.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/fcec1357-4b1f-43f6-aeed-07bffa0e4cbc/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-10-02T00:04:19.362000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "60756a43-e015-4c84-927b-6a02ed32d0b4",
+  "voice_id": "60756a43-e015-4c84-927b-6a02ed32d0b4",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "60756a43-e015-4c84-927b-6a02ed32d0b4",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Matias",
+  "display": "An engaging and articulate voice that brings stories and content to life with a natural, flowing delivery.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/60756a43-e015-4c84-927b-6a02ed32d0b4/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-09-15T18:38:08.195000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "5ba248b0-29d8-4c62-a8af-366eaa17a310",
+  "voice_id": "5ba248b0-29d8-4c62-a8af-366eaa17a310",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "5ba248b0-29d8-4c62-a8af-366eaa17a310",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Yadira",
+  "display": "Easy to place in commerce, care, and onboarding scripts, Yadira brings a policy explainer presence without sounding stiff.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/5ba248b0-29d8-4c62-a8af-366eaa17a310/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-07-15T22:33:51.022000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "80256320-7688-4ad3-a062-39b37bbfab33",
+  "voice_id": "80256320-7688-4ad3-a062-39b37bbfab33",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "80256320-7688-4ad3-a062-39b37bbfab33",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Aitana",
+  "display": "Aitana stays natural without losing professionalism, a reliable direct assistant for explainers and follow-ups.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/80256320-7688-4ad3-a062-39b37bbfab33/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-07-15T22:25:00.781000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "5522c839-bbd9-4485-8d84-ba3d75cd3330",
+  "voice_id": "5522c839-bbd9-4485-8d84-ba3d75cd3330",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "5522c839-bbd9-4485-8d84-ba3d75cd3330",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Alicia",
+  "display": "Alicia offers a calm, reassuring delivery that works well for appointment reminders, care updates, and walkthrough guide flows.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/5522c839-bbd9-4485-8d84-ba3d75cd3330/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-07-15T22:06:18.977000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "80eecbdf-85d5-403e-b08f-0aa1dd3f7a12",
+  "voice_id": "80eecbdf-85d5-403e-b08f-0aa1dd3f7a12",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "80eecbdf-85d5-403e-b08f-0aa1dd3f7a12",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Xavier",
+  "display": "Bright, brisk, and friendly, this vocal profile excels at fielding inquiries, scheduling requests, and account updates with ease.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/80eecbdf-85d5-403e-b08f-0aa1dd3f7a12/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-10-10T04:46:40.837000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "2273bd5f-6b29-4f6f-8ec9-90cf2ca5d221",
+  "voice_id": "2273bd5f-6b29-4f6f-8ec9-90cf2ca5d221",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "2273bd5f-6b29-4f6f-8ec9-90cf2ca5d221",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Salvador",
+  "display": "Stays supportive and direct when walking someone through a problem.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/2273bd5f-6b29-4f6f-8ec9-90cf2ca5d221/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-09-22T18:11:56.677000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "f82acaf6-ee56-417f-8f7f-bcd72dad3022",
+  "voice_id": "f82acaf6-ee56-417f-8f7f-bcd72dad3022",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "f82acaf6-ee56-417f-8f7f-bcd72dad3022",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "David",
+  "display": "With an analytical and composed delivery, this voice excels in structuring information and offering clear, reliable insights.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/f82acaf6-ee56-417f-8f7f-bcd72dad3022/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-09-15T18:10:40.708000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "db74bd0c-9ea6-4d08-b78e-c3c0a54dfd2d",
+  "voice_id": "db74bd0c-9ea6-4d08-b78e-c3c0a54dfd2d",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "db74bd0c-9ea6-4d08-b78e-c3c0a54dfd2d",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Ines",
+  "display": "Easy to place in commerce, care, and onboarding scripts, Ines brings a route guide presence without sounding stiff.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/db74bd0c-9ea6-4d08-b78e-c3c0a54dfd2d/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-07-15T22:05:12.456000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "3797b3c0-ab71-40dc-bfa0-a8c6ff9c1e8b",
+  "voice_id": "3797b3c0-ab71-40dc-bfa0-a8c6ff9c1e8b",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "3797b3c0-ab71-40dc-bfa0-a8c6ff9c1e8b",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Carolina",
+  "display": "Warm, approachable presence for friendly service, guided support, and clear next-step conversations.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/3797b3c0-ab71-40dc-bfa0-a8c6ff9c1e8b/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-05-15T19:49:36.788000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "1f5e31f9-6ff7-4752-b09e-875dce67b87f",
+  "voice_id": "1f5e31f9-6ff7-4752-b09e-875dce67b87f",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "1f5e31f9-6ff7-4752-b09e-875dce67b87f",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Amaury",
+  "display": "Balances professional clarity with casual ease, making automated service prompts feel personal and direct.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/1f5e31f9-6ff7-4752-b09e-875dce67b87f/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-10-10T04:41:54.071000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "3ca54c01-ef9a-4f44-9f73-adbde3a26ef8",
+  "voice_id": "3ca54c01-ef9a-4f44-9f73-adbde3a26ef8",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "3ca54c01-ef9a-4f44-9f73-adbde3a26ef8",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Jose",
+  "display": "Offers a calm and even delivery, ensuring clarity and comprehension for listeners learning new or intricate subjects.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/3ca54c01-ef9a-4f44-9f73-adbde3a26ef8/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-08-10T23:58:21.934000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "c50d415d-a023-4cf2-817f-6b05c1be9d35",
+  "voice_id": "c50d415d-a023-4cf2-817f-6b05c1be9d35",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "c50d415d-a023-4cf2-817f-6b05c1be9d35",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Ursula",
+  "display": "Ursula is tuned for support desks and demos, with a travel desk feel that holds clarity across longer scripts.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/c50d415d-a023-4cf2-817f-6b05c1be9d35/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-07-15T22:22:47.211000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "9d8c6b2e-0a23-4a15-ae1b-121d5b5af417",
+  "voice_id": "9d8c6b2e-0a23-4a15-ae1b-121d5b5af417",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "9d8c6b2e-0a23-4a15-ae1b-121d5b5af417",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Nuria",
+  "display": "Calm, dependable Spanish female perfect for professional communication.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/9d8c6b2e-0a23-4a15-ae1b-121d5b5af417/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-03-29T08:19:34.341000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "0fc84357-a273-4ee0-b19e-b7a924f9a4d6",
+  "voice_id": "0fc84357-a273-4ee0-b19e-b7a924f9a4d6",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "0fc84357-a273-4ee0-b19e-b7a924f9a4d6",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Cristian",
+  "display": "This voice provides clear and courteous assistance, perfect for guiding users through processes with calm professionalism.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/0fc84357-a273-4ee0-b19e-b7a924f9a4d6/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-10-02T00:06:09.839000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "d6032980-a170-4fdc-adfc-aabc93db0ae4",
+  "voice_id": "d6032980-a170-4fdc-adfc-aabc93db0ae4",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "d6032980-a170-4fdc-adfc-aabc93db0ae4",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Ainsley",
+  "display": "Ainsley pairs welcoming tone with precise delivery, ideal for troubleshooting calls and commerce support as a training host.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/d6032980-a170-4fdc-adfc-aabc93db0ae4/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-07-15T22:10:49.571000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "cda9a0ca-0378-420a-9697-2241be5db771",
+  "voice_id": "cda9a0ca-0378-420a-9697-2241be5db771",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "cda9a0ca-0378-420a-9697-2241be5db771",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Jimena",
+  "display": "Jimena offers a clear clear explainer delivery for Mexican Spanish service and sales use cases.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/cda9a0ca-0378-420a-9697-2241be5db771/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-07-10T15:42:14.354000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "2f84ee95-7ffe-4365-b1c1-ea1ebff267fb",
+  "voice_id": "2f84ee95-7ffe-4365-b1c1-ea1ebff267fb",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "2f84ee95-7ffe-4365-b1c1-ea1ebff267fb",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Valentina",
+  "display": "Offering a helpful and precise tone, this voice efficiently attends to inquiries, providing clear answers with calm authority.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/2f84ee95-7ffe-4365-b1c1-ea1ebff267fb/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-10-02T00:06:15.807000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "c0c374aa-09be-42d9-9828-4d2d7df86962",
+  "voice_id": "c0c374aa-09be-42d9-9828-4d2d7df86962",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "c0c374aa-09be-42d9-9828-4d2d7df86962",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Isabel",
+  "display": "Smooth and approachable female with a gentle Castilian accent for guidance and teaching",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/c0c374aa-09be-42d9-9828-4d2d7df86962/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2025-03-31T19:08:17.687000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "ccfea4bf-b3f4-421e-87ed-dd05dae01431",
+  "voice_id": "ccfea4bf-b3f4-421e-87ed-dd05dae01431",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "ccfea4bf-b3f4-421e-87ed-dd05dae01431",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Alondra",
+  "display": "Warm, friendly voice with a supportive, big-sister tone",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/ccfea4bf-b3f4-421e-87ed-dd05dae01431/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-01-27T17:23:45.299000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "02aeee94-c02b-456e-be7a-659672acf82d",
+  "voice_id": "02aeee94-c02b-456e-be7a-659672acf82d",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "02aeee94-c02b-456e-be7a-659672acf82d",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Benito",
+  "display": "Consistent voice for clear, conversational exchanges",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/02aeee94-c02b-456e-be7a-659672acf82d/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2025-12-22T17:36:35.410000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "ca526927-b7c8-4a64-95d7-235d30b7771f",
+  "voice_id": "ca526927-b7c8-4a64-95d7-235d30b7771f",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "ca526927-b7c8-4a64-95d7-235d30b7771f",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Álvaro",
+  "display": "Natural delivery without dropping the professionalism, a clear, even voice for product explainers and follow-up calls.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/ca526927-b7c8-4a64-95d7-235d30b7771f/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-09-08T14:24:10.470000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "c0925108-d541-4dc4-bbae-39f4e57ba10c",
+  "voice_id": "c0925108-d541-4dc4-bbae-39f4e57ba10c",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "c0925108-d541-4dc4-bbae-39f4e57ba10c",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Lucia",
+  "display": "Bright, welcoming Spanish female that captures attention for events.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/c0925108-d541-4dc4-bbae-39f4e57ba10c/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-03-27T19:32:21.683000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "7c1ecd2d-1c83-4d5d-a25c-b3820a274a2e",
+  "voice_id": "7c1ecd2d-1c83-4d5d-a25c-b3820a274a2e",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "7c1ecd2d-1c83-4d5d-a25c-b3820a274a2e",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Jeronimo",
+  "display": "Friendly, emotionally aware voice for trust-based customer interactions",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/7c1ecd2d-1c83-4d5d-a25c-b3820a274a2e/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-02-02T17:16:26.707000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "dbaa1a0d-e004-442d-866f-5431b18d8d54",
+  "voice_id": "dbaa1a0d-e004-442d-866f-5431b18d8d54",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "dbaa1a0d-e004-442d-866f-5431b18d8d54",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Guadalupe",
+  "display": "Character-rich voice for storytelling and dramatic narration",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/dbaa1a0d-e004-442d-866f-5431b18d8d54/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-01-30T13:14:15.887000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "c68a8bd0-f99e-4e7f-915d-a097da6d024c",
+  "voice_id": "c68a8bd0-f99e-4e7f-915d-a097da6d024c",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "c68a8bd0-f99e-4e7f-915d-a097da6d024c",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Juanita",
+  "display": "Friendly, reassuring voice for customer support and assistance",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/c68a8bd0-f99e-4e7f-915d-a097da6d024c/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2026-01-30T12:43:38.831000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "bef2ba57-5c10-433b-b215-3bef35110a81",
+  "voice_id": "bef2ba57-5c10-433b-b215-3bef35110a81",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "bef2ba57-5c10-433b-b215-3bef35110a81",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Camila",
+  "display": "Lively voice for relaxed, casual conversations and light support.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/bef2ba57-5c10-433b-b215-3bef35110a81/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2025-11-10T21:06:56.421000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "30212483-5c20-479c-8121-f93cd24e30a6",
+  "voice_id": "30212483-5c20-479c-8121-f93cd24e30a6",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "30212483-5c20-479c-8121-f93cd24e30a6",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Camila",
+  "display": "Lively voice for relaxed, casual conversations and light support.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/30212483-5c20-479c-8121-f93cd24e30a6/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2025-09-16T23:20:52.863000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "d3793b7b-4996-409c-9d59-96dd09f47717",
+  "voice_id": "d3793b7b-4996-409c-9d59-96dd09f47717",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "d3793b7b-4996-409c-9d59-96dd09f47717",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Renata",
+  "display": "Lively and upbeat matured voice, ideal for ads and narrations",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/d3793b7b-4996-409c-9d59-96dd09f47717/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2025-09-16T21:23:19.118000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "7b001dff-b8b2-4da7-92e4-5c794798effa",
+  "voice_id": "7b001dff-b8b2-4da7-92e4-5c794798effa",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "7b001dff-b8b2-4da7-92e4-5c794798effa",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Jorge",
+  "display": "Seasoned, relaxed voice with a warm tone, ideal for casual narration and conversational support.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/7b001dff-b8b2-4da7-92e4-5c794798effa/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2025-09-13T06:12:37.803000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "3a35daa1-ba81-451c-9b21-59332e9db2f3",
+  "voice_id": "3a35daa1-ba81-451c-9b21-59332e9db2f3",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "3a35daa1-ba81-451c-9b21-59332e9db2f3",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Alejandro",
+  "display": "Warm voice with a rich tone and calm cadence, ideal for reflective narration, heartfelt campaigns, and cultural storytelling.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/3a35daa1-ba81-451c-9b21-59332e9db2f3/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2025-09-13T05:58:57.404000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "948196a7-fe02-417b-9b6d-c45ee0803565",
+  "voice_id": "948196a7-fe02-417b-9b6d-c45ee0803565",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "948196a7-fe02-417b-9b6d-c45ee0803565",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Manuel",
+  "display": "Clear, mature male voice with a steady tone and authoritative presence, ideal for narrations, news-style delivery, and formal announcements.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/948196a7-fe02-417b-9b6d-c45ee0803565/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2025-09-13T04:56:13.998000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "b503f001-80b8-49d3-8666-8d7700fc5ca2",
+  "voice_id": "b503f001-80b8-49d3-8666-8d7700fc5ca2",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "b503f001-80b8-49d3-8666-8d7700fc5ca2",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Liliana",
+  "display": "Gentle, motherly middle-aged female voice for nurturing conversations, wellness guidance, and emotionally supportive experiences.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/b503f001-80b8-49d3-8666-8d7700fc5ca2/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2025-09-13T04:52:52.795000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "fb936dd1-66ea-43a0-86bd-18a6203dcda2",
+  "voice_id": "fb936dd1-66ea-43a0-86bd-18a6203dcda2",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "fb936dd1-66ea-43a0-86bd-18a6203dcda2",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Rosa",
+  "display": "Happy, approachable middle-aged female voice for cheerful narration and casual conversations.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/fb936dd1-66ea-43a0-86bd-18a6203dcda2/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2025-09-13T04:46:05.507000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "399002e9-7f7d-42d4-a6a8-9b91bd809b9d",
+  "voice_id": "399002e9-7f7d-42d4-a6a8-9b91bd809b9d",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "399002e9-7f7d-42d4-a6a8-9b91bd809b9d",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Diego",
+  "display": "Lively young adult male voice for energetic, natural-sounding conversations and product-forward moments.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/399002e9-7f7d-42d4-a6a8-9b91bd809b9d/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2025-09-13T04:35:57.342000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "ad8eee76-d702-4a1f-a1bd-7596755ae4c9",
+  "voice_id": "ad8eee76-d702-4a1f-a1bd-7596755ae4c9",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "ad8eee76-d702-4a1f-a1bd-7596755ae4c9",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Valeria",
+  "display": "Expressive and upbeat young adult female voice for energetic commercials, entertainment, and lifestyle content.",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/ad8eee76-d702-4a1f-a1bd-7596755ae4c9/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2025-09-13T04:25:16.572000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "e9f0368b-3662-4a01-b037-e13ca5203c74",
+  "voice_id": "e9f0368b-3662-4a01-b037-e13ca5203c74",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "e9f0368b-3662-4a01-b037-e13ca5203c74",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Javier",
+  "display": "Approachable adult male voice for casual conversations and natural dialogue",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "male",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/e9f0368b-3662-4a01-b037-e13ca5203c74/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2025-08-29T20:17:24.954000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ },
+ {
+  "id": "727f663b-0e90-4031-90f2-558b7334425b",
+  "voice_id": "727f663b-0e90-4031-90f2-558b7334425b",
+  "elevenlabs_voice_id": "",
+  "cartesia_voice_id": "727f663b-0e90-4031-90f2-558b7334425b",
+  "provider": "cartesia",
+  "voice_source": "cartesia",
+  "category": "official",
+  "author_username": null,
+  "is_published": false,
+  "name": "Carmen",
+  "display": "Natural adult female voice for casual conversations and everyday interactions",
+  "language": "es",
+  "supported_languages": [
+   "es"
+  ],
+  "gender": "female",
+  "age": "",
+  "preview_url": "https://api.qw1voicegencore.pro/api/v1/client/cartesia/voices/727f663b-0e90-4031-90f2-558b7334425b/preview",
+  "cloned_by_count": 0,
+  "usage_character_count_1y": 0,
+  "created_at": "2025-08-29T20:16:11.138000Z",
+  "is_favorite": false,
+  "source_type": "public",
+  "voice_engines": [
+   "cartesia"
+  ],
+  "default_voice_engine": "cartesia"
+ }
+]

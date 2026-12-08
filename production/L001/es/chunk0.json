@@ -1,0 +1,704 @@
+[
+ {
+  "line": 18,
+  "sp": "HOST",
+  "start": 44.53,
+  "en_dur": 2.72,
+  "slot": 3.62,
+  "budget": 61,
+  "en": "Evening. Mind the box, it's expensive."
+ },
+ {
+  "line": 19,
+  "sp": "HOST",
+  "start": 48.15,
+  "en_dur": 2.62,
+  "slot": 2.94,
+  "budget": 49,
+  "en": "Inside, the most wanted chips on Earth."
+ },
+ {
+  "line": 20,
+  "sp": "HOST",
+  "start": 51.09,
+  "en_dur": 2.58,
+  "slot": 3.31,
+  "budget": 55,
+  "en": "Thirty grand apiece, by the maker's own count."
+ },
+ {
+  "line": 21,
+  "sp": "HOST",
+  "start": 54.4,
+  "en_dur": 3.1,
+  "slot": 3.36,
+  "budget": 56,
+  "en": "And the man at that table held the key to every one of them."
+ },
+ {
+  "line": 22,
+  "sp": "NARRATOR",
+  "start": 57.76,
+  "en_dur": 2.48,
+  "slot": 2.83,
+  "budget": 47,
+  "en": "So how did China get someone into the seat next to him?"
+ },
+ {
+  "line": 23,
+  "sp": "NARRATOR",
+  "start": 60.59,
+  "en_dur": 1.6,
+  "slot": 3.75,
+  "budget": 63,
+  "en": "It starts with a decision in Washington."
+ },
+ {
+  "line": 24,
+  "sp": "NARRATOR",
+  "start": 64.34,
+  "en_dur": 1.84,
+  "slot": 2.31,
+  "budget": 38,
+  "en": "But first, meet the man at the table."
+ },
+ {
+  "line": 25,
+  "sp": "NARRATOR",
+  "start": 66.64,
+  "en_dur": 3.1,
+  "slot": 5.91,
+  "budget": 101,
+  "en": "His first job in America was scrubbing toilets in Kentucky."
+ },
+ {
+  "line": 26,
+  "sp": "NARRATOR",
+  "start": 72.55,
+  "en_dur": 1.42,
+  "slot": 2.08,
+  "budget": 34,
+  "en": "Jensen was born in Taiwan."
+ },
+ {
+  "line": 27,
+  "sp": "NARRATOR",
+  "start": 74.63,
+  "en_dur": 6.5,
+  "slot": 7.02,
+  "budget": 120,
+  "en": "At nine, his parents sent him and his older brother to relatives in America, who picked a boarding school in rural Kentucky."
+ },
+ {
+  "line": 28,
+  "sp": "NARRATOR",
+  "start": 81.65,
+  "en_dur": 5.2,
+  "slot": 5.57,
+  "budget": 95,
+  "en": "To pay for it, according to biographer Tae Kim, his parents sold nearly everything they owned."
+ },
+ {
+  "line": 29,
+  "sp": "AUNT",
+  "start": 87.22,
+  "en_dur": 2.48,
+  "slot": 2.9,
+  "budget": 48,
+  "en": "Oneida Baptist Institute. Very strict."
+ },
+ {
+  "line": 30,
+  "sp": "UNCLE",
+  "start": 90.12,
+  "en_dur": 1.36,
+  "slot": 1.86,
+  "budget": 30,
+  "en": "Strict sounds perfect."
+ },
+ {
+  "line": 31,
+  "sp": "NARRATOR",
+  "start": 91.98,
+  "en_dur": 1.18,
+  "slot": 1.8,
+  "budget": 29,
+  "en": "It was strict, all right."
+ },
+ {
+  "line": 32,
+  "sp": "NARRATOR",
+  "start": 93.78,
+  "en_dur": 3.76,
+  "slot": 4.28,
+  "budget": 72,
+  "en": "It was a school for troubled kids, and the family had chosen it by mistake."
+ },
+ {
+  "line": 33,
+  "sp": "NARRATOR",
+  "start": 98.06,
+  "en_dur": 2.04,
+  "slot": 2.37,
+  "budget": 39,
+  "en": "The older boys were sent out to do farm work."
+ },
+ {
+  "line": 34,
+  "sp": "NARRATOR",
+  "start": 100.43,
+  "en_dur": 2.52,
+  "slot": 3.2,
+  "budget": 53,
+  "en": "Jensen, one of the youngest, got the bathrooms."
+ },
+ {
+  "line": 35,
+  "sp": "NARRATOR",
+  "start": 103.63,
+  "en_dur": 1.12,
+  "slot": 1.61,
+  "budget": 26,
+  "en": "Every bathroom in the dorm."
+ },
+ {
+  "line": 36,
+  "sp": "NARRATOR",
+  "start": 105.24,
+  "en_dur": 0.86,
+  "slot": 1.3,
+  "budget": 20,
+  "en": "Every single day."
+ },
+ {
+  "line": 37,
+  "sp": "NARRATOR",
+  "start": 106.54,
+  "en_dur": 4.78,
+  "slot": 5.38,
+  "budget": 92,
+  "en": "His roommate was seventeen, covered in tattoos and knife scars, and he couldn't read."
+ },
+ {
+  "line": 38,
+  "sp": "NARRATOR",
+  "start": 111.92,
+  "en_dur": 1.04,
+  "slot": 1.8,
+  "budget": 29,
+  "en": "So they made a trade."
+ },
+ {
+  "line": 39,
+  "sp": "ROOMMATE",
+  "start": 113.72,
+  "en_dur": 0.94,
+  "slot": 1.48,
+  "budget": 23,
+  "en": "You teach me to read."
+ },
+ {
+  "line": 40,
+  "sp": "YOUNG JENSEN",
+  "start": 115.2,
+  "en_dur": 1.58,
+  "slot": 2.18,
+  "budget": 36,
+  "en": "You teach me the bench press."
+ },
+ {
+  "line": 41,
+  "sp": "ROOMMATE",
+  "start": 117.38,
+  "en_dur": 1.12,
+  "slot": 1.6,
+  "budget": 25,
+  "en": "Deal. Reading first."
+ },
+ {
+  "line": 42,
+  "sp": "NARRATOR",
+  "start": 118.98,
+  "en_dur": 6.64,
+  "slot": 7.05,
+  "budget": 121,
+  "en": "Decades later he'd put it simply: he used to clean bathrooms, and later he ran one of the most valuable companies on Earth."
+ },
+ {
+  "line": 43,
+  "sp": "NARRATOR",
+  "start": 126.03,
+  "en_dur": 5.12,
+  "slot": 5.59,
+  "budget": 95,
+  "en": "Years later he gave the school two million dollars, and its new girls' dorm is called Huang Hall."
+ },
+ {
+  "line": 44,
+  "sp": "NARRATOR",
+  "start": 131.62,
+  "en_dur": 2.94,
+  "slot": 3.5,
+  "budget": 59,
+  "en": "At fifteen he took the night shift at Denny's, washing dishes."
+ },
+ {
+  "line": 45,
+  "sp": "NARRATOR",
+  "start": 135.12,
+  "en_dur": 2.76,
+  "slot": 3.15,
+  "budget": 53,
+  "en": "He started at the sink and worked his way up to busboy."
+ },
+ {
+  "line": 46,
+  "sp": "NARRATOR",
+  "start": 138.27,
+  "en_dur": 3.78,
+  "slot": 4.33,
+  "budget": 73,
+  "en": "In 1993 he walked back into one, this time as a customer."
+ },
+ {
+  "line": 47,
+  "sp": "NARRATOR",
+  "start": 142.6,
+  "en_dur": 8.14,
+  "slot": 8.69,
+  "budget": 149,
+  "en": "In a booth in San Jose, he and two engineer friends, Chris Malachowsky and Curtis Priem, planned a company that would build chips for 3D graphics."
+ },
+ {
+  "line": 48,
+  "sp": "WAITRESS",
+  "start": 151.29,
+  "en_dur": 0.96,
+  "slot": 1.36,
+  "budget": 21,
+  "en": "What can I get you?"
+ },
+ {
+  "line": 49,
+  "sp": "JENSEN",
+  "start": 152.65,
+  "en_dur": 1.58,
+  "slot": 2.03,
+  "budget": 33,
+  "en": "Coffee, and a new industry."
+ },
+ {
+  "line": 50,
+  "sp": "WAITRESS",
+  "start": 154.69,
+  "en_dur": 0.84,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Coffee's on the menu."
+ },
+ {
+  "line": 51,
+  "sp": "NARRATOR",
+  "start": 156.19,
+  "en_dur": 6.0,
+  "slot": 6.43,
+  "budget": 110,
+  "en": "Thirty years later, Denny's hung a plaque over that booth, calling it the booth that launched a trillion-dollar company."
+ },
+ {
+  "line": 52,
+  "sp": "NARRATOR",
+  "start": 162.61,
+  "en_dur": 3.1,
+  "slot": 3.6,
+  "budget": 60,
+  "en": "They named it Nvidia, and it came very close to dying."
+ },
+ {
+  "line": 53,
+  "sp": "NARRATOR",
+  "start": 166.21,
+  "en_dur": 6.46,
+  "slot": 6.97,
+  "budget": 119,
+  "en": "When its make-or-break chip finally shipped in 1997, the company had cash for about one more month of salaries."
+ },
+ {
+  "line": 54,
+  "sp": "CHRIS",
+  "start": 173.18,
+  "en_dur": 0.98,
+  "slot": 1.52,
+  "budget": 24,
+  "en": "How long can we last?"
+ },
+ {
+  "line": 55,
+  "sp": "JENSEN",
+  "start": 174.7,
+  "en_dur": 0.44,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "One month."
+ },
+ {
+  "line": 56,
+  "sp": "CHRIS",
+  "start": 176.2,
+  "en_dur": 1.04,
+  "slot": 1.47,
+  "budget": 23,
+  "en": "And if the chip flops?"
+ },
+ {
+  "line": 57,
+  "sp": "JENSEN",
+  "start": 177.67,
+  "en_dur": 1.02,
+  "slot": 1.53,
+  "budget": 24,
+  "en": "Then we save on lunch."
+ },
+ {
+  "line": 58,
+  "sp": "NARRATOR",
+  "start": 179.2,
+  "en_dur": 3.88,
+  "slot": 4.47,
+  "budget": 76,
+  "en": "He's said ever since that Nvidia is always thirty days from going out of business."
+ },
+ {
+  "line": 59,
+  "sp": "NARRATOR",
+  "start": 183.67,
+  "en_dur": 0.88,
+  "slot": 1.3,
+  "budget": 20,
+  "en": "The chip was a hit."
+ },
+ {
+  "line": 60,
+  "sp": "NARRATOR",
+  "start": 184.97,
+  "en_dur": 1.96,
+  "slot": 2.43,
+  "budget": 40,
+  "en": "And the trick inside it changed everything."
+ },
+ {
+  "line": 61,
+  "sp": "NARRATOR",
+  "start": 187.4,
+  "en_dur": 4.62,
+  "slot": 5.1,
+  "budget": 87,
+  "en": "An ordinary processor is like one brilliant cook preparing a banquet plate by plate."
+ },
+ {
+  "line": 62,
+  "sp": "NARRATOR",
+  "start": 192.5,
+  "en_dur": 6.48,
+  "slot": 6.92,
+  "budget": 118,
+  "en": "Nvidia's chip is like a kitchen with thousands of cooks, each doing one tiny job at exactly the same moment."
+ },
+ {
+  "line": 63,
+  "sp": "NARRATOR",
+  "start": 199.42,
+  "en_dur": 2.96,
+  "slot": 3.39,
+  "budget": 57,
+  "en": "In 2006, Jensen made his biggest bet."
+ },
+ {
+  "line": 64,
+  "sp": "NARRATOR",
+  "start": 202.81,
+  "en_dur": 6.58,
+  "slot": 7.19,
+  "budget": 123,
+  "en": "He released software called CUDA, so scientists could put all those cooks to work on any kind of math, not just games."
+ },
+ {
+  "line": 65,
+  "sp": "NARRATOR",
+  "start": 209.99,
+  "en_dur": 1.38,
+  "slot": 1.8,
+  "budget": 29,
+  "en": "Wall Street didn't get it."
+ },
+ {
+  "line": 66,
+  "sp": "INVESTOR",
+  "start": 211.79,
+  "en_dur": 1.46,
+  "slot": 1.78,
+  "budget": 29,
+  "en": "Who exactly is this for?"
+ },
+ {
+  "line": 67,
+  "sp": "JENSEN",
+  "start": 213.58,
+  "en_dur": 1.08,
+  "slot": 1.53,
+  "budget": 24,
+  "en": "People who don't know yet."
+ },
+ {
+  "line": 68,
+  "sp": "NARRATOR",
+  "start": 215.1,
+  "en_dur": 1.8,
+  "slot": 2.28,
+  "budget": 37,
+  "en": "For years it looked like an expensive hobby."
+ },
+ {
+  "line": 69,
+  "sp": "NARRATOR",
+  "start": 217.39,
+  "en_dur": 6.1,
+  "slot": 6.63,
+  "budget": 113,
+  "en": "Then AI turned out to need exactly that math, and every AI lab on Earth wanted Nvidia chips."
+ },
+ {
+  "line": 70,
+  "sp": "NARRATOR",
+  "start": 224.02,
+  "en_dur": 5.92,
+  "slot": 6.4,
+  "budget": 109,
+  "en": "ChatGPT itself was trained on a Microsoft supercomputer built from tens of thousands of Nvidia chips."
+ },
+ {
+  "line": 71,
+  "sp": "CUSTOMER",
+  "start": 230.42,
+  "en_dur": 0.94,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "How soon can you deliver?"
+ },
+ {
+  "line": 72,
+  "sp": "SALESMAN",
+  "start": 231.92,
+  "en_dur": 1.6,
+  "slot": 1.92,
+  "budget": 31,
+  "en": "How patient are you?"
+ },
+ {
+  "line": 73,
+  "sp": "NARRATOR",
+  "start": 233.84,
+  "en_dur": 7.88,
+  "slot": 8.34,
+  "budget": 143,
+  "en": "In October 2025, Nvidia became the first company ever worth five trillion dollars, and Jensen became the man with the key."
+ },
+ {
+  "line": 74,
+  "sp": "NARRATOR",
+  "start": 242.19,
+  "en_dur": 3.7,
+  "slot": 4.14,
+  "budget": 70,
+  "en": "When he talked about who should be allowed to buy them, Washington picked up the phone."
+ },
+ {
+  "line": 75,
+  "sp": "NARRATOR",
+  "start": 246.33,
+  "en_dur": 2.18,
+  "slot": 2.8,
+  "budget": 46,
+  "en": "So, it turned out, did Beijing."
+ },
+ {
+  "line": 76,
+  "sp": "AIDE",
+  "start": 249.12,
+  "en_dur": 1.18,
+  "slot": 1.65,
+  "budget": 26,
+  "en": "Get me Jensen Huang."
+ },
+ {
+  "line": 77,
+  "sp": "OFFICER",
+  "start": 250.78,
+  "en_dur": 1.26,
+  "slot": 1.65,
+  "budget": 26,
+  "en": "Find out who else calls him."
+ },
+ {
+  "line": 78,
+  "sp": "NARRATOR",
+  "start": 252.42,
+  "en_dur": 3.2,
+  "slot": 3.56,
+  "budget": 60,
+  "en": "That made him the one man China most wanted to get close to."
+ },
+ {
+  "line": 79,
+  "sp": "NARRATOR",
+  "start": 255.98,
+  "en_dur": 3.7,
+  "slot": 6.14,
+  "budget": 105,
+  "en": "Because in October 2022, Washington slammed a door."
+ },
+ {
+  "line": 80,
+  "sp": "NARRATOR",
+  "start": 262.12,
+  "en_dur": 5.22,
+  "slot": 5.7,
+  "budget": 97,
+  "en": "That autumn, the US government banned sales of Nvidia's most powerful AI chips to China."
+ },
+ {
+  "line": 81,
+  "sp": "NARRATOR",
+  "start": 267.82,
+  "en_dur": 4.2,
+  "slot": 4.56,
+  "budget": 77,
+  "en": "The worry was simple: chips that train AI can also help an army."
+ },
+ {
+  "line": 82,
+  "sp": "OFFICIAL",
+  "start": 272.38,
+  "en_dur": 1.64,
+  "slot": 2.08,
+  "budget": 34,
+  "en": "Your best chips can't go to China."
+ },
+ {
+  "line": 83,
+  "sp": "JENSEN",
+  "start": 274.46,
+  "en_dur": 1.26,
+  "slot": 1.75,
+  "budget": 28,
+  "en": "Which ones count as best?"
+ },
+ {
+  "line": 84,
+  "sp": "OFFICIAL",
+  "start": 276.21,
+  "en_dur": 0.74,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "The ones they want."
+ },
+ {
+  "line": 85,
+  "sp": "NARRATOR",
+  "start": 277.71,
+  "en_dur": 2.52,
+  "slot": 3.01,
+  "budget": 50,
+  "en": "Nvidia designed slower versions just for China."
+ },
+ {
+  "line": 86,
+  "sp": "NARRATOR",
+  "start": 280.72,
+  "en_dur": 2.98,
+  "slot": 3.41,
+  "budget": 57,
+  "en": "Washington tightened the rules, and those were blocked too."
+ },
+ {
+  "line": 87,
+  "sp": "NARRATOR",
+  "start": 284.13,
+  "en_dur": 2.02,
+  "slot": 2.4,
+  "budget": 39,
+  "en": "So Nvidia made an even slower one."
+ },
+ {
+  "line": 88,
+  "sp": "NARRATOR",
+  "start": 286.53,
+  "en_dur": 6.2,
+  "slot": 6.75,
+  "budget": 116,
+  "en": "In April 2025, that one was blocked as well, and Nvidia took a five-and-a-half-billion-dollar charge."
+ },
+ {
+  "line": 89,
+  "sp": "JENSEN",
+  "start": 293.28,
+  "en_dur": 0.78,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "What about this one?"
+ },
+ {
+  "line": 90,
+  "sp": "OFFICIAL",
+  "start": 294.78,
+  "en_dur": 0.8,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Absolutely not."
+ },
+ {
+  "line": 91,
+  "sp": "JENSEN",
+  "start": 296.28,
+  "en_dur": 0.84,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "It's really slow."
+ },
+ {
+  "line": 92,
+  "sp": "OFFICIAL",
+  "start": 297.78,
+  "en_dur": 0.6,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Still no."
+ },
+ {
+  "line": 93,
+  "sp": "NARRATOR",
+  "start": 299.28,
+  "en_dur": 2.1,
+  "slot": 2.68,
+  "budget": 44,
+  "en": "China had been one of Nvidia's biggest markets."
+ },
+ {
+  "line": 94,
+  "sp": "NARRATOR",
+  "start": 301.96,
+  "en_dur": 4.64,
+  "slot": 5.06,
+  "budget": 86,
+  "en": "Nvidia's own filings showed seventeen billion dollars of sales in China in one year."
+ },
+ {
+  "line": 95,
+  "sp": "NARRATOR",
+  "start": 307.02,
+  "en_dur": 6.4,
+  "slot": 6.76,
+  "budget": 116,
+  "en": "In Jensen's own words, Nvidia's share of China's AI chip market went from ninety-five percent to zero."
+ }
+]

@@ -1,0 +1,677 @@
+[
+ {
+  "line": 171,
+  "sp": "NARRATOR",
+  "start": 545.68,
+  "en_dur": 4.42,
+  "slot": 4.96,
+  "budget": 84,
+  "en": "If a corner bakery grew like that in a year, the neighbors would start asking about the flour."
+ },
+ {
+  "line": 172,
+  "sp": "NARRATOR",
+  "start": 550.64,
+  "en_dur": 1.78,
+  "slot": 4.16,
+  "budget": 70,
+  "en": "So where was all that hardware coming from?"
+ },
+ {
+  "line": 173,
+  "sp": "NARRATOR",
+  "start": 554.8,
+  "en_dur": 2.24,
+  "slot": 2.69,
+  "budget": 44,
+  "en": "Much of it came from a company called Aivres."
+ },
+ {
+  "line": 174,
+  "sp": "NARRATOR",
+  "start": 557.49,
+  "en_dur": 6.5,
+  "slot": 7.21,
+  "budget": 124,
+  "en": "Aivres is the American arm of Inspur, a Chinese server giant that the United States had put on its trade blacklist."
+ },
+ {
+  "line": 175,
+  "sp": "NARRATOR",
+  "start": 564.71,
+  "en_dur": 2.14,
+  "slot": 2.69,
+  "budget": 45,
+  "en": "Inspur couldn't buy Nvidia's best chips."
+ },
+ {
+  "line": 176,
+  "sp": "NARRATOR",
+  "start": 567.4,
+  "en_dur": 4.18,
+  "slot": 4.6,
+  "budget": 78,
+  "en": "Its American branch could, and it built them into servers and shipped them abroad."
+ },
+ {
+  "line": 177,
+  "sp": "CLERK",
+  "start": 572.0,
+  "en_dur": 1.92,
+  "slot": 2.41,
+  "budget": 40,
+  "en": "Inspur? You're blacklisted."
+ },
+ {
+  "line": 178,
+  "sp": "REP",
+  "start": 574.4,
+  "en_dur": 1.3,
+  "slot": 1.9,
+  "budget": 31,
+  "en": "I'm Aivres. California."
+ },
+ {
+  "line": 179,
+  "sp": "CLERK",
+  "start": 576.3,
+  "en_dur": 1.34,
+  "slot": 1.77,
+  "budget": 28,
+  "en": "Then welcome, Aivres."
+ },
+ {
+  "line": 180,
+  "sp": "NARRATOR",
+  "start": 578.07,
+  "en_dur": 0.82,
+  "slot": 1.36,
+  "budget": 21,
+  "en": "Follow one box."
+ },
+ {
+  "line": 181,
+  "sp": "NARRATOR",
+  "start": 579.43,
+  "en_dur": 5.96,
+  "slot": 6.61,
+  "budget": 113,
+  "en": "It's packed in a factory, loaded onto a ship, cleared through customs, and delivered to a data center in Malaysia."
+ },
+ {
+  "line": 182,
+  "sp": "NARRATOR",
+  "start": 586.04,
+  "en_dur": 1.26,
+  "slot": 1.79,
+  "budget": 29,
+  "en": "Every step has paperwork."
+ },
+ {
+  "line": 183,
+  "sp": "NARRATOR",
+  "start": 587.83,
+  "en_dur": 1.02,
+  "slot": 1.52,
+  "budget": 24,
+  "en": "Every step looks legal."
+ },
+ {
+  "line": 184,
+  "sp": "CUSTOMS",
+  "start": 589.35,
+  "en_dur": 1.02,
+  "slot": 1.53,
+  "budget": 24,
+  "en": "Destination, please?"
+ },
+ {
+  "line": 185,
+  "sp": "DRIVER",
+  "start": 590.87,
+  "en_dur": 0.72,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Malaysia, sir."
+ },
+ {
+  "line": 186,
+  "sp": "CUSTOMS",
+  "start": 592.37,
+  "en_dur": 0.74,
+  "slot": 1.36,
+  "budget": 21,
+  "en": "Final destination?"
+ },
+ {
+  "line": 187,
+  "sp": "DRIVER",
+  "start": 593.73,
+  "en_dur": 0.62,
+  "slot": 1.12,
+  "budget": 17,
+  "en": "Still Malaysia."
+ },
+ {
+  "line": 188,
+  "sp": "CUSTOMS",
+  "start": 594.85,
+  "en_dur": 0.9,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Enjoy your stay."
+ },
+ {
+  "line": 189,
+  "sp": "NARRATOR",
+  "start": 596.35,
+  "en_dur": 4.7,
+  "slot": 5.18,
+  "budget": 88,
+  "en": "One count put the haul at nearly two billion dollars of Nvidia's most advanced chips."
+ },
+ {
+  "line": 190,
+  "sp": "NARRATOR",
+  "start": 601.53,
+  "en_dur": 9.9,
+  "slot": 10.2,
+  "budget": 176,
+  "en": "A later look at trade records found more than four point eight billion dollars of AI equipment with Nvidia inside, all flowing to one company most people had never heard of."
+ },
+ {
+  "line": 191,
+  "sp": "NARRATOR",
+  "start": 611.73,
+  "en_dur": 6.7,
+  "slot": 7.08,
+  "budget": 121,
+  "en": "Late in 2024, inspectors from the US Commerce Department walked into one of those Malaysian data centers."
+ },
+ {
+  "line": 192,
+  "sp": "NARRATOR",
+  "start": 618.81,
+  "en_dur": 2.48,
+  "slot": 2.97,
+  "budget": 49,
+  "en": "A data center is supposed to hum with busy servers."
+ },
+ {
+  "line": 193,
+  "sp": "NARRATOR",
+  "start": 621.78,
+  "en_dur": 3.16,
+  "slot": 3.74,
+  "budget": 63,
+  "en": "What they found were servers still sealed in their packaging."
+ },
+ {
+  "line": 194,
+  "sp": "INSPECTOR",
+  "start": 625.51,
+  "en_dur": 0.86,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Is it switched on?"
+ },
+ {
+  "line": 195,
+  "sp": "GUIDE",
+  "start": 627.01,
+  "en_dur": 0.56,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "It's still wrapped."
+ },
+ {
+  "line": 196,
+  "sp": "INSPECTOR",
+  "start": 628.51,
+  "en_dur": 0.6,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Since when?"
+ },
+ {
+  "line": 197,
+  "sp": "GUIDE",
+  "start": 630.01,
+  "en_dur": 0.4,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Since delivery."
+ },
+ {
+  "line": 198,
+  "sp": "NARRATOR",
+  "start": 631.51,
+  "en_dur": 2.24,
+  "slot": 2.66,
+  "budget": 44,
+  "en": "Still, on paper, nothing was wrong."
+ },
+ {
+  "line": 199,
+  "sp": "NARRATOR",
+  "start": 634.17,
+  "en_dur": 3.24,
+  "slot": 3.76,
+  "budget": 63,
+  "en": "Every sale went to Singapore or Malaysia, never to China."
+ },
+ {
+  "line": 200,
+  "sp": "NARRATOR",
+  "start": 637.93,
+  "en_dur": 2.7,
+  "slot": 3.44,
+  "budget": 58,
+  "en": "Megaspeed said every review found no violations."
+ },
+ {
+  "line": 201,
+  "sp": "NARRATOR",
+  "start": 641.37,
+  "en_dur": 2.76,
+  "slot": 3.46,
+  "budget": 58,
+  "en": "Jensen later said Nvidia had studied all its deployments."
+ },
+ {
+  "line": 202,
+  "sp": "JENSEN",
+  "start": 644.83,
+  "en_dur": 1.0,
+  "slot": 1.63,
+  "budget": 26,
+  "en": "We counted every one."
+ },
+ {
+  "line": 203,
+  "sp": "NARRATOR",
+  "start": 646.47,
+  "en_dur": 1.68,
+  "slot": 2.2,
+  "budget": 36,
+  "en": "That's what made it so hard to catch."
+ },
+ {
+  "line": 204,
+  "sp": "NARRATOR",
+  "start": 648.67,
+  "en_dur": 3.0,
+  "slot": 3.46,
+  "budget": 58,
+  "en": "Ordinary smugglers sweat at customs, and some get caught."
+ },
+ {
+  "line": 205,
+  "sp": "NARRATOR",
+  "start": 652.13,
+  "en_dur": 5.66,
+  "slot": 6.12,
+  "budget": 105,
+  "en": "In 2023, Hong Kong customs found seventy graphics cards packed among live lobsters."
+ },
+ {
+  "line": 206,
+  "sp": "NARRATOR",
+  "start": 658.26,
+  "en_dur": 6.82,
+  "slot": 7.34,
+  "budget": 126,
+  "en": "Another ring, broken up in December 2025, had moved at least a hundred and sixty million dollars of Nvidia chips."
+ },
+ {
+  "line": 207,
+  "sp": "NARRATOR",
+  "start": 665.6,
+  "en_dur": 4.98,
+  "slot": 5.52,
+  "budget": 94,
+  "en": "Prosecutors charged one Chinese national over nine hundred and seventeen smuggled servers."
+ },
+ {
+  "line": 208,
+  "sp": "NARRATOR",
+  "start": 671.11,
+  "en_dur": 1.7,
+  "slot": 2.12,
+  "budget": 35,
+  "en": "This operation never had to sweat."
+ },
+ {
+  "line": 209,
+  "sp": "NARRATOR",
+  "start": 673.24,
+  "en_dur": 2.72,
+  "slot": 3.16,
+  "budget": 53,
+  "en": "Every box was exactly where the paperwork said it was."
+ },
+ {
+  "line": 210,
+  "sp": "NARRATOR",
+  "start": 676.4,
+  "en_dur": 3.88,
+  "slot": 6.48,
+  "budget": 111,
+  "en": "But in the eyes of American intelligence, the chips were never the real prize."
+ },
+ {
+  "line": 211,
+  "sp": "NARRATOR",
+  "start": 682.88,
+  "en_dur": 4.22,
+  "slot": 4.84,
+  "budget": 82,
+  "en": "Nvidia insists its customers never get anything that matters for national security."
+ },
+ {
+  "line": 212,
+  "sp": "NARRATOR",
+  "start": 687.72,
+  "en_dur": 1.4,
+  "slot": 2.13,
+  "budget": 35,
+  "en": "The prize was influence."
+ },
+ {
+  "line": 213,
+  "sp": "NARRATOR",
+  "start": 689.85,
+  "en_dur": 1.92,
+  "slot": 2.39,
+  "budget": 39,
+  "en": "Because Washington could not make up its mind."
+ },
+ {
+  "line": 214,
+  "sp": "NARRATOR",
+  "start": 692.24,
+  "en_dur": 6.6,
+  "slot": 7.05,
+  "budget": 121,
+  "en": "In April 2025, the China chip was blocked, and Nvidia wrote off billions in chips it suddenly couldn't sell."
+ },
+ {
+  "line": 215,
+  "sp": "NARRATOR",
+  "start": 699.28,
+  "en_dur": 4.28,
+  "slot": 4.83,
+  "budget": 82,
+  "en": "In August came a deal: sales could resume if the government got fifteen percent."
+ },
+ {
+  "line": 216,
+  "sp": "NARRATOR",
+  "start": 704.11,
+  "en_dur": 4.8,
+  "slot": 5.29,
+  "budget": 90,
+  "en": "In December, the president went further and allowed a stronger chip, for twenty-five percent."
+ },
+ {
+  "line": 217,
+  "sp": "OFFICIAL",
+  "start": 709.41,
+  "en_dur": 1.72,
+  "slot": 2.07,
+  "budget": 34,
+  "en": "China chip: blocked."
+ },
+ {
+  "line": 218,
+  "sp": "JENSEN",
+  "start": 711.47,
+  "en_dur": 1.2,
+  "slot": 1.74,
+  "budget": 28,
+  "en": "Understood. Blocked."
+ },
+ {
+  "line": 219,
+  "sp": "OFFICIAL",
+  "start": 713.21,
+  "en_dur": 2.7,
+  "slot": 3.19,
+  "budget": 53,
+  "en": "Now allowed. Fifteen percent, please."
+ },
+ {
+  "line": 220,
+  "sp": "JENSEN",
+  "start": 716.41,
+  "en_dur": 0.92,
+  "slot": 1.55,
+  "budget": 25,
+  "en": "Wait. Understood?"
+ },
+ {
+  "line": 221,
+  "sp": "OFFICIAL",
+  "start": 717.96,
+  "en_dur": 2.32,
+  "slot": 2.69,
+  "budget": 44,
+  "en": "Stronger chip allowed. Bigger cut."
+ },
+ {
+  "line": 222,
+  "sp": "JENSEN",
+  "start": 720.65,
+  "en_dur": 1.46,
+  "slot": 1.95,
+  "budget": 32,
+  "en": "Does anyone have a calendar?"
+ },
+ {
+  "line": 223,
+  "sp": "NARRATOR",
+  "start": 722.6,
+  "en_dur": 7.26,
+  "slot": 7.69,
+  "budget": 132,
+  "en": "Later, when the New York Times checked one of the Chinese firms cleared to handle that chip, its Beijing address was an empty building."
+ },
+ {
+  "line": 224,
+  "sp": "NARRATOR",
+  "start": 730.29,
+  "en_dur": 3.14,
+  "slot": 3.74,
+  "budget": 63,
+  "en": "Through every twist, Jensen made the same case, loudly."
+ },
+ {
+  "line": 225,
+  "sp": "NARRATOR",
+  "start": 734.02,
+  "en_dur": 3.96,
+  "slot": 4.48,
+  "budget": 76,
+  "en": "In Taipei that May, he told reporters exactly what he thought of the rules."
+ },
+ {
+  "line": 226,
+  "sp": "JENSEN",
+  "start": 738.5,
+  "en_dur": 1.5,
+  "slot": 1.93,
+  "budget": 31,
+  "en": "The export control was a failure."
+ },
+ {
+  "line": 227,
+  "sp": "NARRATOR",
+  "start": 740.44,
+  "en_dur": 6.24,
+  "slot": 6.55,
+  "budget": 112,
+  "en": "He warned that China's AI market was heading toward fifty billion dollars, and American companies were locked out of it."
+ },
+ {
+  "line": 228,
+  "sp": "NARRATOR",
+  "start": 746.99,
+  "en_dur": 7.56,
+  "slot": 7.97,
+  "budget": 137,
+  "en": "Footage aired later by a Taiwanese channel shows the two Huangs leaving a group dinner in Taipei that same month, in the same car."
+ },
+ {
+  "line": 229,
+  "sp": "NARRATOR",
+  "start": 754.96,
+  "en_dur": 1.18,
+  "slot": 1.77,
+  "budget": 28,
+  "en": "Now look at it from Beijing."
+ },
+ {
+  "line": 230,
+  "sp": "NARRATOR",
+  "start": 756.73,
+  "en_dur": 1.14,
+  "slot": 1.71,
+  "budget": 27,
+  "en": "One chip is valuable."
+ },
+ {
+  "line": 231,
+  "sp": "NARRATOR",
+  "start": 758.44,
+  "en_dur": 5.28,
+  "slot": 5.69,
+  "budget": 97,
+  "en": "But one conversation between Jensen and the White House could open or close an entire market."
+ },
+ {
+  "line": 232,
+  "sp": "NARRATOR",
+  "start": 764.14,
+  "en_dur": 1.5,
+  "slot": 1.81,
+  "budget": 29,
+  "en": "Which would you rather sit next to?"
+ },
+ {
+  "line": 233,
+  "sp": "OFFICER",
+  "start": 765.94,
+  "en_dur": 1.38,
+  "slot": 1.94,
+  "budget": 31,
+  "en": "A chip, or a conversation?"
+ },
+ {
+  "line": 234,
+  "sp": "OFFICER 2",
+  "start": 767.88,
+  "en_dur": 1.44,
+  "slot": 1.9,
+  "budget": 31,
+  "en": "The conversation. It's cheaper."
+ },
+ {
+  "line": 235,
+  "sp": "NARRATOR",
+  "start": 769.78,
+  "en_dur": 3.26,
+  "slot": 3.75,
+  "budget": 63,
+  "en": "Then Megaspeed suddenly went quiet and stopped placing orders."
+ },
+ {
+  "line": 236,
+  "sp": "NARRATOR",
+  "start": 773.53,
+  "en_dur": 2.72,
+  "slot": 3.23,
+  "budget": 54,
+  "en": "Nvidia later said it had cut Megaspeed off itself."
+ },
+ {
+  "line": 237,
+  "sp": "NARRATOR",
+  "start": 776.76,
+  "en_dur": 7.0,
+  "slot": 7.42,
+  "budget": 127,
+  "en": "That October, Senator Tom Cotton asked the Commerce Department to investigate it, and Singapore police opened a case of their own."
+ },
+ {
+  "line": 238,
+  "sp": "NARRATOR",
+  "start": 784.18,
+  "en_dur": 2.66,
+  "slot": 3.18,
+  "budget": 53,
+  "en": "Then the Commerce probe was handed over to the Justice Department."
+ },
+ {
+  "line": 239,
+  "sp": "SENATOR",
+  "start": 787.36,
+  "en_dur": 1.08,
+  "slot": 1.48,
+  "budget": 23,
+  "en": "Look into Megaspeed."
+ },
+ {
+  "line": 240,
+  "sp": "COMMERCE",
+  "start": 788.84,
+  "en_dur": 0.32,
+  "slot": 0.73,
+  "budget": 10,
+  "en": "We're looking."
+ },
+ {
+  "line": 241,
+  "sp": "JUSTICE",
+  "start": 789.57,
+  "en_dur": 0.82,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "We'll take it from here."
+ },
+ {
+  "line": 242,
+  "sp": "NARRATOR",
+  "start": 791.07,
+  "en_dur": 9.1,
+  "slot": 9.59,
+  "budget": 165,
+  "en": "In early 2026, Bloomberg reported, Megaspeed's Malaysian landlord, a data-center firm backed by Bain Capital, gave its space to another tenant."
+ },
+ {
+  "line": 243,
+  "sp": "NARRATOR",
+  "start": 800.65,
+  "en_dur": 4.56,
+  "slot": 7.11,
+  "budget": 122,
+  "en": "And by then, the people listening to Alice Huang's calls had put everything in writing."
+ },
+ {
+  "line": 244,
+  "sp": "NARRATOR",
+  "start": 807.77,
+  "en_dur": 6.44,
+  "slot": 6.96,
+  "budget": 119,
+  "en": "In the spring of 2026, a highly classified memo was written under the watch of Secretary of State Marco Rubio."
+ },
+ {
+  "line": 245,
+  "sp": "NARRATOR",
+  "start": 814.73,
+  "en_dur": 2.52,
+  "slot": 3.01,
+  "budget": 50,
+  "en": "It was built on electronic surveillance of Alice Huang."
+ }
+]

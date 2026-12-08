@@ -1,0 +1,2351 @@
+[
+ {
+  "line": 1,
+  "sp": "NARRATOR",
+  "start": 0,
+  "en_dur": 0.74,
+  "slot": 1.36,
+  "budget": 21,
+  "en": "Look at this chart."
+ },
+ {
+  "line": 2,
+  "sp": "NARRATOR",
+  "start": 1.356,
+  "en_dur": 0.3,
+  "slot": 1.2,
+  "budget": 18,
+  "en": "Bitcoin?"
+ },
+ {
+  "line": 3,
+  "sp": "NARRATOR",
+  "start": 2.557,
+  "en_dur": 0.84,
+  "slot": 1.67,
+  "budget": 27,
+  "en": "My sleep schedule?"
+ },
+ {
+  "line": 4,
+  "sp": "NARRATOR",
+  "start": 4.225,
+  "en_dur": 0.24,
+  "slot": 0.66,
+  "budget": 9,
+  "en": "No."
+ },
+ {
+  "line": 5,
+  "sp": "NARRATOR",
+  "start": 4.888,
+  "en_dur": 0.7,
+  "slot": 1.17,
+  "budget": 18,
+  "en": "This is Intel."
+ },
+ {
+  "line": 6,
+  "sp": "NARRATOR",
+  "start": 6.061,
+  "en_dur": 2.92,
+  "slot": 3.16,
+  "budget": 53,
+  "en": "The company that's probably inside the computer you're watching this on."
+ },
+ {
+  "line": 7,
+  "sp": "NARRATOR",
+  "start": 9.219,
+  "en_dur": 2.54,
+  "slot": 2.93,
+  "budget": 49,
+  "en": "In June, Intel hit an all-time record."
+ },
+ {
+  "line": 8,
+  "sp": "NARRATOR",
+  "start": 12.151,
+  "en_dur": 2.06,
+  "slot": 2.51,
+  "budget": 41,
+  "en": "The stock had almost quadrupled in six months."
+ },
+ {
+  "line": 9,
+  "sp": "NARRATOR",
+  "start": 14.662,
+  "en_dur": 4.06,
+  "slot": 4.8,
+  "budget": 81,
+  "en": "Then, on October thirtieth, it had its worst day since 1974."
+ },
+ {
+  "line": 10,
+  "sp": "NARRATOR",
+  "start": 19.46,
+  "en_dur": 0.76,
+  "slot": 1.3,
+  "budget": 20,
+  "en": "One afternoon."
+ },
+ {
+  "line": 11,
+  "sp": "NARRATOR",
+  "start": 20.763,
+  "en_dur": 2.76,
+  "slot": 3.35,
+  "budget": 56,
+  "en": "One hundred and forty billion dollars — gone."
+ },
+ {
+  "line": 12,
+  "sp": "NARRATOR",
+  "start": 24.116,
+  "en_dur": 3.7,
+  "slot": 4.13,
+  "budget": 70,
+  "en": "That's like every person in America losing four hundred dollars before dinner."
+ },
+ {
+  "line": 13,
+  "sp": "NARRATOR",
+  "start": 28.242,
+  "en_dur": 1.04,
+  "slot": 1.7,
+  "budget": 27,
+  "en": "And here's the crazy part."
+ },
+ {
+  "line": 14,
+  "sp": "NARRATOR",
+  "start": 29.947,
+  "en_dur": 2.12,
+  "slot": 2.48,
+  "budget": 41,
+  "en": "Intel saw almost every disaster coming."
+ },
+ {
+  "line": 15,
+  "sp": "NARRATOR",
+  "start": 32.428,
+  "en_dur": 1.18,
+  "slot": 1.62,
+  "budget": 26,
+  "en": "And said \"no, thanks.\""
+ },
+ {
+  "line": 16,
+  "sp": "OTELLINI",
+  "start": 34.05,
+  "en_dur": 0.38,
+  "slot": 0.87,
+  "budget": 13,
+  "en": "No, thanks."
+ },
+ {
+  "line": 17,
+  "sp": "JOBS",
+  "start": 34.922,
+  "en_dur": 0.46,
+  "slot": 0.88,
+  "budget": 13,
+  "en": "It's a phone."
+ },
+ {
+  "line": 18,
+  "sp": "OTELLINI",
+  "start": 35.797,
+  "en_dur": 1.88,
+  "slot": 2.55,
+  "budget": 42,
+  "en": "Exactly. No, thanks."
+ },
+ {
+  "line": 19,
+  "sp": "NARRATOR",
+  "start": 38.345,
+  "en_dur": 14.8,
+  "slot": 15.37,
+  "budget": 266,
+  "en": "In the next ten minutes, you'll find out: why Intel turned down the iPhone, how it could have bought Nvidia for the price of a mid-size bank, why it said no to OpenAI, why the fanciest factories on Earth fell three years behind schedule, how Apple quietly walked out, and why the US government now owns a tenth of Intel."
+ },
+ {
+  "line": 20,
+  "sp": "NARRATOR",
+  "start": 53.711,
+  "en_dur": 1.84,
+  "slot": 3.07,
+  "budget": 51,
+  "en": "But first — how do you get that big?"
+ },
+ {
+  "line": 21,
+  "sp": "NARRATOR",
+  "start": 56.777,
+  "en_dur": 0.3,
+  "slot": 1.64,
+  "budget": 26,
+  "en": "1971."
+ },
+ {
+  "line": 22,
+  "sp": "NARRATOR",
+  "start": 58.421,
+  "en_dur": 3.72,
+  "slot": 4.29,
+  "budget": 72,
+  "en": "A small company in California makes the world's first commercial microprocessor."
+ },
+ {
+  "line": 23,
+  "sp": "NARRATOR",
+  "start": 62.71,
+  "en_dur": 3.38,
+  "slot": 3.75,
+  "budget": 63,
+  "en": "A whole computer brain — on a chip the size of a fingernail."
+ },
+ {
+  "line": 24,
+  "sp": "NARRATOR",
+  "start": 66.457,
+  "en_dur": 0.7,
+  "slot": 1.31,
+  "budget": 20,
+  "en": "Then comes the PC."
+ },
+ {
+  "line": 25,
+  "sp": "NARRATOR",
+  "start": 67.771,
+  "en_dur": 2.6,
+  "slot": 3.05,
+  "budget": 51,
+  "en": "Microsoft writes the software, Intel makes the brain."
+ },
+ {
+  "line": 26,
+  "sp": "NARRATOR",
+  "start": 70.819,
+  "en_dur": 0.86,
+  "slot": 1.25,
+  "budget": 19,
+  "en": "People call it \"Wintel.\""
+ },
+ {
+  "line": 27,
+  "sp": "INTEL EXEC",
+  "start": 72.07,
+  "en_dur": 0.76,
+  "slot": 1.53,
+  "budget": 24,
+  "en": "Intel Inside."
+ },
+ {
+  "line": 28,
+  "sp": "AIDE",
+  "start": 73.602,
+  "en_dur": 0.64,
+  "slot": 1.01,
+  "budget": 15,
+  "en": "Inside what?"
+ },
+ {
+  "line": 29,
+  "sp": "INTEL EXEC",
+  "start": 74.616,
+  "en_dur": 0.38,
+  "slot": 0.81,
+  "budget": 12,
+  "en": "Everything."
+ },
+ {
+  "line": 30,
+  "sp": "NARRATOR",
+  "start": 75.429,
+  "en_dur": 2.1,
+  "slot": 2.5,
+  "budget": 41,
+  "en": "For thirty years, that was basically true."
+ },
+ {
+  "line": 31,
+  "sp": "NARRATOR",
+  "start": 77.934,
+  "en_dur": 5.16,
+  "slot": 5.52,
+  "budget": 94,
+  "en": "Intel was so dominant that its main rival, AMD, was often called \"the other one.\""
+ },
+ {
+  "line": 32,
+  "sp": "NARRATOR",
+  "start": 83.45,
+  "en_dur": 2.16,
+  "slot": 2.8,
+  "budget": 46,
+  "en": "Its sticker was on hundreds of millions of laptops."
+ },
+ {
+  "line": 33,
+  "sp": "NARRATOR",
+  "start": 86.252,
+  "en_dur": 3.36,
+  "slot": 3.83,
+  "budget": 64,
+  "en": "Its jingle — four notes — was more famous than most pop songs."
+ },
+ {
+  "line": 34,
+  "sp": "AIDE",
+  "start": 90.082,
+  "en_dur": 1.4,
+  "slot": 1.89,
+  "budget": 30,
+  "en": "Bum, bum, bum, BUM."
+ },
+ {
+  "line": 35,
+  "sp": "NARRATOR",
+  "start": 91.973,
+  "en_dur": 1.44,
+  "slot": 1.94,
+  "budget": 31,
+  "en": "Intel didn't just design chips."
+ },
+ {
+  "line": 36,
+  "sp": "NARRATOR",
+  "start": 93.911,
+  "en_dur": 2.62,
+  "slot": 2.89,
+  "budget": 48,
+  "en": "It built them in its own factories, called fabs."
+ },
+ {
+  "line": 37,
+  "sp": "NARRATOR",
+  "start": 96.802,
+  "en_dur": 2.94,
+  "slot": 3.42,
+  "budget": 57,
+  "en": "And building a fab costs about as much as an aircraft carrier."
+ },
+ {
+  "line": 38,
+  "sp": "NARRATOR",
+  "start": 100.218,
+  "en_dur": 0.9,
+  "slot": 1.38,
+  "budget": 22,
+  "en": "Nobody could catch them."
+ },
+ {
+  "line": 39,
+  "sp": "NARRATOR",
+  "start": 101.599,
+  "en_dur": 4.16,
+  "slot": 5.38,
+  "budget": 92,
+  "en": "But when you're the king for thirty years, you stop looking at the door."
+ },
+ {
+  "line": 40,
+  "sp": "NARRATOR",
+  "start": 106.978,
+  "en_dur": 0.26,
+  "slot": 1.34,
+  "budget": 21,
+  "en": "2006."
+ },
+ {
+  "line": 41,
+  "sp": "NARRATOR",
+  "start": 108.319,
+  "en_dur": 3.1,
+  "slot": 3.52,
+  "budget": 59,
+  "en": "Steve Jobs calls Intel's CEO, Paul Otellini."
+ },
+ {
+  "line": 42,
+  "sp": "NARRATOR",
+  "start": 111.838,
+  "en_dur": 1.6,
+  "slot": 2.09,
+  "budget": 34,
+  "en": "Apple is building a secret phone."
+ },
+ {
+  "line": 43,
+  "sp": "NARRATOR",
+  "start": 113.93,
+  "en_dur": 0.58,
+  "slot": 1.04,
+  "budget": 16,
+  "en": "It needs a chip."
+ },
+ {
+  "line": 44,
+  "sp": "NARRATOR",
+  "start": 114.967,
+  "en_dur": 0.9,
+  "slot": 1.2,
+  "budget": 18,
+  "en": "Would Intel make it?"
+ },
+ {
+  "line": 45,
+  "sp": "NARRATOR",
+  "start": 116.165,
+  "en_dur": 0.94,
+  "slot": 1.42,
+  "budget": 22,
+  "en": "Otellini does the math."
+ },
+ {
+  "line": 46,
+  "sp": "NARRATOR",
+  "start": 117.581,
+  "en_dur": 3.06,
+  "slot": 3.46,
+  "budget": 58,
+  "en": "Apple's price is below what Intel thinks the chip will cost to make."
+ },
+ {
+  "line": 47,
+  "sp": "NARRATOR",
+  "start": 121.043,
+  "en_dur": 1.0,
+  "slot": 1.4,
+  "budget": 22,
+  "en": "And the volume looks small."
+ },
+ {
+  "line": 48,
+  "sp": "OTELLINI",
+  "start": 122.447,
+  "en_dur": 1.62,
+  "slot": 2.03,
+  "budget": 33,
+  "en": "How many phones could you possibly sell?"
+ },
+ {
+  "line": 49,
+  "sp": "JOBS",
+  "start": 124.473,
+  "en_dur": 0.42,
+  "slot": 0.67,
+  "budget": 9,
+  "en": "Trust me."
+ },
+ {
+  "line": 50,
+  "sp": "NARRATOR",
+  "start": 125.148,
+  "en_dur": 0.7,
+  "slot": 1.26,
+  "budget": 20,
+  "en": "Intel passes."
+ },
+ {
+  "line": 51,
+  "sp": "NARRATOR",
+  "start": 126.412,
+  "en_dur": 2.44,
+  "slot": 3.05,
+  "budget": 51,
+  "en": "Apple went on to sell more than a billion iPhones."
+ },
+ {
+  "line": 52,
+  "sp": "NARRATOR",
+  "start": 129.461,
+  "en_dur": 4.34,
+  "slot": 4.73,
+  "budget": 80,
+  "en": "Years later, Otellini admitted it himself: \"My gut told me to say yes.\""
+ },
+ {
+  "line": 53,
+  "sp": "NARRATOR",
+  "start": 134.196,
+  "en_dur": 0.48,
+  "slot": 1.3,
+  "budget": 20,
+  "en": "And the volume?"
+ },
+ {
+  "line": 54,
+  "sp": "NARRATOR",
+  "start": 135.495,
+  "en_dur": 1.7,
+  "slot": 2.14,
+  "budget": 35,
+  "en": "\"A hundred times what anyone thought.\""
+ },
+ {
+  "line": 55,
+  "sp": "NARRATOR",
+  "start": 137.637,
+  "en_dur": 4.04,
+  "slot": 4.46,
+  "budget": 75,
+  "en": "To be fair, Intel's chips back then ate battery like a teenager eats pizza."
+ },
+ {
+  "line": 56,
+  "sp": "NARRATOR",
+  "start": 142.092,
+  "en_dur": 1.42,
+  "slot": 1.89,
+  "budget": 30,
+  "en": "Maybe it would never have worked anyway."
+ },
+ {
+  "line": 57,
+  "sp": "NARRATOR",
+  "start": 143.978,
+  "en_dur": 1.8,
+  "slot": 2.28,
+  "budget": 37,
+  "en": "But Intel didn't just lose one phone."
+ },
+ {
+  "line": 58,
+  "sp": "NARRATOR",
+  "start": 146.255,
+  "en_dur": 1.8,
+  "slot": 2.3,
+  "budget": 38,
+  "en": "It lost the whole phone era."
+ },
+ {
+  "line": 59,
+  "sp": "NARRATOR",
+  "start": 148.55,
+  "en_dur": 1.82,
+  "slot": 2.13,
+  "budget": 35,
+  "en": "Every phone after the iPhone copied it."
+ },
+ {
+  "line": 60,
+  "sp": "NARRATOR",
+  "start": 150.68,
+  "en_dur": 1.82,
+  "slot": 2.34,
+  "budget": 38,
+  "en": "And almost none of them had Intel inside."
+ },
+ {
+  "line": 61,
+  "sp": "NARRATOR",
+  "start": 153.025,
+  "en_dur": 2.16,
+  "slot": 2.84,
+  "budget": 47,
+  "en": "Think about how many phones are in your house right now."
+ },
+ {
+  "line": 62,
+  "sp": "NARRATOR",
+  "start": 155.865,
+  "en_dur": 2.06,
+  "slot": 2.39,
+  "budget": 39,
+  "en": "Intel gets nothing from any of them."
+ },
+ {
+  "line": 63,
+  "sp": "NARRATOR",
+  "start": 158.26,
+  "en_dur": 1.6,
+  "slot": 2.85,
+  "budget": 47,
+  "en": "And the next miss was even bigger."
+ },
+ {
+  "line": 64,
+  "sp": "NARRATOR",
+  "start": 161.112,
+  "en_dur": 0.18,
+  "slot": 1.3,
+  "budget": 20,
+  "en": "2005."
+ },
+ {
+  "line": 65,
+  "sp": "NARRATOR",
+  "start": 162.411,
+  "en_dur": 3.84,
+  "slot": 4.21,
+  "budget": 71,
+  "en": "According to the New York Times, Otellini wanted to buy a graphics company."
+ },
+ {
+  "line": 66,
+  "sp": "NARRATOR",
+  "start": 166.617,
+  "en_dur": 1.36,
+  "slot": 1.87,
+  "budget": 30,
+  "en": "Its name — Nvidia."
+ },
+ {
+  "line": 67,
+  "sp": "NARRATOR",
+  "start": 168.49,
+  "en_dur": 2.6,
+  "slot": 2.8,
+  "budget": 46,
+  "en": "The price — as much as twenty billion dollars."
+ },
+ {
+  "line": 68,
+  "sp": "NARRATOR",
+  "start": 171.288,
+  "en_dur": 0.94,
+  "slot": 1.35,
+  "budget": 21,
+  "en": "The board said no."
+ },
+ {
+  "line": 69,
+  "sp": "BOARD",
+  "start": 172.637,
+  "en_dur": 0.56,
+  "slot": 1.15,
+  "budget": 17,
+  "en": "Too expensive."
+ },
+ {
+  "line": 70,
+  "sp": "OTELLINI",
+  "start": 173.782,
+  "en_dur": 2.08,
+  "slot": 2.55,
+  "budget": 42,
+  "en": "For a company that makes chips for video games?"
+ },
+ {
+  "line": 71,
+  "sp": "BOARD",
+  "start": 176.337,
+  "en_dur": 0.3,
+  "slot": 0.68,
+  "budget": 9,
+  "en": "Exactly."
+ },
+ {
+  "line": 72,
+  "sp": "NARRATOR",
+  "start": 177.019,
+  "en_dur": 3.0,
+  "slot": 3.39,
+  "budget": 57,
+  "en": "Instead, Intel decided to build its own graphics chip."
+ },
+ {
+  "line": 73,
+  "sp": "NARRATOR",
+  "start": 180.41,
+  "en_dur": 1.42,
+  "slot": 1.81,
+  "budget": 29,
+  "en": "Code name: Larrabee."
+ },
+ {
+  "line": 74,
+  "sp": "NARRATOR",
+  "start": 182.224,
+  "en_dur": 1.02,
+  "slot": 1.9,
+  "budget": 31,
+  "en": "It was shown off in 2008."
+ },
+ {
+  "line": 75,
+  "sp": "NARRATOR",
+  "start": 184.121,
+  "en_dur": 2.58,
+  "slot": 3.06,
+  "budget": 51,
+  "en": "The first graphics card was cancelled in 2009."
+ },
+ {
+  "line": 76,
+  "sp": "NARRATOR",
+  "start": 187.184,
+  "en_dur": 2.06,
+  "slot": 2.47,
+  "budget": 41,
+  "en": "And by 2010, the dream was dead."
+ },
+ {
+  "line": 77,
+  "sp": "NARRATOR",
+  "start": 189.659,
+  "en_dur": 0.68,
+  "slot": 1.2,
+  "budget": 18,
+  "en": "And here's the twist."
+ },
+ {
+  "line": 78,
+  "sp": "NARRATOR",
+  "start": 190.859,
+  "en_dur": 4.34,
+  "slot": 5.04,
+  "budget": 86,
+  "en": "Those \"video game\" chips turned out to be perfect for something else — artificial intelligence."
+ },
+ {
+  "line": 79,
+  "sp": "NARRATOR",
+  "start": 195.898,
+  "en_dur": 3.28,
+  "slot": 3.73,
+  "budget": 63,
+  "en": "Training an AI means doing millions of simple math problems at once."
+ },
+ {
+  "line": 80,
+  "sp": "NARRATOR",
+  "start": 199.628,
+  "en_dur": 1.96,
+  "slot": 2.32,
+  "budget": 38,
+  "en": "A graphics chip does exactly that."
+ },
+ {
+  "line": 81,
+  "sp": "NARRATOR",
+  "start": 201.946,
+  "en_dur": 3.18,
+  "slot": 3.76,
+  "budget": 63,
+  "en": "So when ChatGPT arrived, the whole world ran to buy Nvidia."
+ },
+ {
+  "line": 82,
+  "sp": "NARRATOR",
+  "start": 205.707,
+  "en_dur": 0.58,
+  "slot": 1.32,
+  "budget": 20,
+  "en": "Not Intel."
+ },
+ {
+  "line": 83,
+  "sp": "NARRATOR",
+  "start": 207.026,
+  "en_dur": 3.32,
+  "slot": 4.01,
+  "budget": 68,
+  "en": "Today, Nvidia is worth more than ten Intels."
+ },
+ {
+  "line": 84,
+  "sp": "NARRATOR",
+  "start": 211.032,
+  "en_dur": 1.65,
+  "slot": 1.85,
+  "budget": 30,
+  "en": "Twenty billion dollars."
+ },
+ {
+  "line": 85,
+  "sp": "NARRATOR",
+  "start": 212.883,
+  "en_dur": 2.7,
+  "slot": 3.43,
+  "budget": 57,
+  "en": "That's less than Nvidia now makes in a single month."
+ },
+ {
+  "line": 86,
+  "sp": "NARRATOR",
+  "start": 216.317,
+  "en_dur": 3.76,
+  "slot": 4.19,
+  "budget": 71,
+  "en": "It's like being offered Bitcoin at one dollar — and saying \"I'll wait for a discount.\""
+ },
+ {
+  "line": 87,
+  "sp": "NARRATOR",
+  "start": 220.511,
+  "en_dur": 2.14,
+  "slot": 2.73,
+  "budget": 45,
+  "en": "And Intel got a second chance at AI."
+ },
+ {
+  "line": 88,
+  "sp": "NARRATOR",
+  "start": 223.239,
+  "en_dur": 0.38,
+  "slot": 1.33,
+  "budget": 21,
+  "en": "2017."
+ },
+ {
+  "line": 89,
+  "sp": "NARRATOR",
+  "start": 224.568,
+  "en_dur": 6.29,
+  "slot": 6.49,
+  "budget": 111,
+  "en": "A tiny lab called OpenAI offers Intel fifteen percent of itself — for one billion dollars."
+ },
+ {
+  "line": 90,
+  "sp": "NARRATOR",
+  "start": 231.058,
+  "en_dur": 3.06,
+  "slot": 3.45,
+  "budget": 58,
+  "en": "Intel's CEO at the time, Bob Swan, says no."
+ },
+ {
+  "line": 91,
+  "sp": "SWAN",
+  "start": 234.508,
+  "en_dur": 0.8,
+  "slot": 1.28,
+  "budget": 20,
+  "en": "What do they make?"
+ },
+ {
+  "line": 92,
+  "sp": "AIDE",
+  "start": 235.791,
+  "en_dur": 1.54,
+  "slot": 2.12,
+  "budget": 35,
+  "en": "Nothing yet. Just research."
+ },
+ {
+  "line": 93,
+  "sp": "SWAN",
+  "start": 237.911,
+  "en_dur": 0.56,
+  "slot": 1.09,
+  "budget": 16,
+  "en": "Hard pass."
+ },
+ {
+  "line": 94,
+  "sp": "NARRATOR",
+  "start": 239.001,
+  "en_dur": 3.28,
+  "slot": 3.81,
+  "budget": 64,
+  "en": "Five years later, OpenAI releases ChatGPT."
+ },
+ {
+  "line": 95,
+  "sp": "NARRATOR",
+  "start": 242.816,
+  "en_dur": 3.12,
+  "slot": 3.58,
+  "budget": 60,
+  "en": "At this point, saying no to the future was basically Intel's hobby."
+ },
+ {
+  "line": 96,
+  "sp": "NARRATOR",
+  "start": 246.398,
+  "en_dur": 1.56,
+  "slot": 2.56,
+  "budget": 42,
+  "en": "But at least Intel still had its factories."
+ },
+ {
+  "line": 97,
+  "sp": "NARRATOR",
+  "start": 248.954,
+  "en_dur": 0.22,
+  "slot": 1.45,
+  "budget": 23,
+  "en": "Right?"
+ },
+ {
+  "line": 98,
+  "sp": "NARRATOR",
+  "start": 250.408,
+  "en_dur": 1.3,
+  "slot": 1.91,
+  "budget": 31,
+  "en": "Chips are made of tiny switches."
+ },
+ {
+  "line": 99,
+  "sp": "NARRATOR",
+  "start": 252.317,
+  "en_dur": 2.46,
+  "slot": 2.98,
+  "budget": 50,
+  "en": "Smaller switches mean faster, cooler chips."
+ },
+ {
+  "line": 100,
+  "sp": "NARRATOR",
+  "start": 255.301,
+  "en_dur": 2.5,
+  "slot": 3.03,
+  "budget": 50,
+  "en": "Intel's next step was called \"ten nanometers.\""
+ },
+ {
+  "line": 101,
+  "sp": "NARRATOR",
+  "start": 258.335,
+  "en_dur": 2.4,
+  "slot": 2.86,
+  "budget": 47,
+  "en": "That's about ten thousand times thinner than a human hair."
+ },
+ {
+  "line": 102,
+  "sp": "NARRATOR",
+  "start": 261.192,
+  "en_dur": 2.0,
+  "slot": 2.53,
+  "budget": 42,
+  "en": "Intel's own schedule said 2016."
+ },
+ {
+  "line": 103,
+  "sp": "NARRATOR",
+  "start": 263.725,
+  "en_dur": 0.82,
+  "slot": 1.45,
+  "budget": 23,
+  "en": "Then 2017."
+ },
+ {
+  "line": 104,
+  "sp": "NARRATOR",
+  "start": 265.173,
+  "en_dur": 0.68,
+  "slot": 1.41,
+  "budget": 22,
+  "en": "Then 2019."
+ },
+ {
+  "line": 105,
+  "sp": "NARRATOR",
+  "start": 266.582,
+  "en_dur": 2.3,
+  "slot": 2.92,
+  "budget": 48,
+  "en": "It finally shipped in volume at the end of 2019."
+ },
+ {
+  "line": 106,
+  "sp": "NARRATOR",
+  "start": 269.5,
+  "en_dur": 0.82,
+  "slot": 1.23,
+  "budget": 19,
+  "en": "Three years late."
+ },
+ {
+  "line": 107,
+  "sp": "NARRATOR",
+  "start": 270.727,
+  "en_dur": 1.88,
+  "slot": 2.51,
+  "budget": 41,
+  "en": "In chips, three years is a lifetime."
+ },
+ {
+  "line": 108,
+  "sp": "NARRATOR",
+  "start": 273.235,
+  "en_dur": 0.22,
+  "slot": 0.94,
+  "budget": 14,
+  "en": "Why?"
+ },
+ {
+  "line": 109,
+  "sp": "NARRATOR",
+  "start": 274.17,
+  "en_dur": 2.52,
+  "slot": 3.07,
+  "budget": 51,
+  "en": "Intel tried to make switches smaller with old tools."
+ },
+ {
+  "line": 110,
+  "sp": "NARRATOR",
+  "start": 277.237,
+  "en_dur": 10.66,
+  "slot": 11.11,
+  "budget": 192,
+  "en": "Meanwhile, a company in Taiwan, TSMC, bought new, insanely expensive machines — EUV, that print with light so precise, it's like writing your name on a grain of rice — from orbit."
+ },
+ {
+  "line": 111,
+  "sp": "TSMC ENGINEER",
+  "start": 288.348,
+  "en_dur": 0.8,
+  "slot": 1.29,
+  "budget": 20,
+  "en": "We bought the laser."
+ },
+ {
+  "line": 112,
+  "sp": "INTEL ENGINEER",
+  "start": 289.638,
+  "en_dur": 1.88,
+  "slot": 2.32,
+  "budget": 38,
+  "en": "We bought… more coffee."
+ },
+ {
+  "line": 113,
+  "sp": "NARRATOR",
+  "start": 291.96,
+  "en_dur": 1.16,
+  "slot": 1.55,
+  "budget": 25,
+  "en": "TSMC jumped ahead."
+ },
+ {
+  "line": 114,
+  "sp": "NARRATOR",
+  "start": 293.513,
+  "en_dur": 3.8,
+  "slot": 4.21,
+  "budget": 71,
+  "en": "Then in 2020, Intel admitted that the next step would be late too."
+ },
+ {
+  "line": 115,
+  "sp": "NARRATOR",
+  "start": 297.718,
+  "en_dur": 0.72,
+  "slot": 1.42,
+  "budget": 22,
+  "en": "Investors panicked."
+ },
+ {
+  "line": 116,
+  "sp": "NARRATOR",
+  "start": 299.141,
+  "en_dur": 2.94,
+  "slot": 3.58,
+  "budget": 60,
+  "en": "For fifty years, Intel's factories were its superpower."
+ },
+ {
+  "line": 117,
+  "sp": "NARRATOR",
+  "start": 302.719,
+  "en_dur": 1.2,
+  "slot": 1.77,
+  "budget": 28,
+  "en": "Now they were its weakness."
+ },
+ {
+  "line": 118,
+  "sp": "NARRATOR",
+  "start": 304.49,
+  "en_dur": 2.24,
+  "slot": 3.49,
+  "budget": 59,
+  "en": "And its most famous customer was watching."
+ },
+ {
+  "line": 119,
+  "sp": "NARRATOR",
+  "start": 307.984,
+  "en_dur": 3.48,
+  "slot": 3.93,
+  "budget": 66,
+  "en": "Apple had been putting Intel chips in every Mac since 2006."
+ },
+ {
+  "line": 120,
+  "sp": "NARRATOR",
+  "start": 311.917,
+  "en_dur": 4.44,
+  "slot": 4.95,
+  "budget": 84,
+  "en": "Then, in June 2020, Apple took the stage and said: we're leaving."
+ },
+ {
+  "line": 121,
+  "sp": "NARRATOR",
+  "start": 316.864,
+  "en_dur": 2.74,
+  "slot": 3.15,
+  "budget": 52,
+  "en": "In November came the M1 — Apple's own chip."
+ },
+ {
+  "line": 122,
+  "sp": "NARRATOR",
+  "start": 320.01,
+  "en_dur": 2.02,
+  "slot": 2.5,
+  "budget": 41,
+  "en": "Built by… TSMC."
+ },
+ {
+  "line": 123,
+  "sp": "NARRATOR",
+  "start": 322.511,
+  "en_dur": 0.26,
+  "slot": 0.88,
+  "budget": 13,
+  "en": "Faster."
+ },
+ {
+  "line": 124,
+  "sp": "NARRATOR",
+  "start": 323.393,
+  "en_dur": 0.42,
+  "slot": 0.66,
+  "budget": 9,
+  "en": "Cooler."
+ },
+ {
+  "line": 125,
+  "sp": "NARRATOR",
+  "start": 324.052,
+  "en_dur": 0.86,
+  "slot": 1.39,
+  "budget": 22,
+  "en": "Way longer battery."
+ },
+ {
+  "line": 126,
+  "sp": "NARRATOR",
+  "start": 325.441,
+  "en_dur": 2.78,
+  "slot": 3.27,
+  "budget": 55,
+  "en": "In money, Apple was only a few percent of Intel's sales."
+ },
+ {
+  "line": 127,
+  "sp": "NARRATOR",
+  "start": 328.712,
+  "en_dur": 0.9,
+  "slot": 2.0,
+  "budget": 32,
+  "en": "But in reputation?"
+ },
+ {
+  "line": 128,
+  "sp": "NARRATOR",
+  "start": 330.716,
+  "en_dur": 0.82,
+  "slot": 1.13,
+  "budget": 17,
+  "en": "Everyone saw it."
+ },
+ {
+  "line": 129,
+  "sp": "NARRATOR",
+  "start": 331.844,
+  "en_dur": 3.9,
+  "slot": 4.2,
+  "budget": 71,
+  "en": "The coolest computer company on Earth said: we can do better without you."
+ },
+ {
+  "line": 130,
+  "sp": "NARRATOR",
+  "start": 336.049,
+  "en_dur": 4.7,
+  "slot": 5.18,
+  "budget": 88,
+  "en": "One former Intel engineer later claimed Apple had been Intel's number one bug reporter."
+ },
+ {
+  "line": 131,
+  "sp": "APPLE ENGINEER",
+  "start": 341.228,
+  "en_dur": 1.06,
+  "slot": 1.42,
+  "budget": 22,
+  "en": "Found another bug."
+ },
+ {
+  "line": 132,
+  "sp": "INTEL ENGINEER",
+  "start": 342.65,
+  "en_dur": 0.26,
+  "slot": 0.78,
+  "budget": 11,
+  "en": "Thanks!"
+ },
+ {
+  "line": 133,
+  "sp": "APPLE ENGINEER",
+  "start": 343.426,
+  "en_dur": 2.14,
+  "slot": 2.44,
+  "budget": 40,
+  "en": "That's the last one. We're out."
+ },
+ {
+  "line": 134,
+  "sp": "NARRATOR",
+  "start": 345.868,
+  "en_dur": 0.52,
+  "slot": 1.0,
+  "budget": 15,
+  "en": "So let's count."
+ },
+ {
+  "line": 135,
+  "sp": "NARRATOR",
+  "start": 346.866,
+  "en_dur": 1.06,
+  "slot": 1.54,
+  "budget": 24,
+  "en": "The phone — missed."
+ },
+ {
+  "line": 136,
+  "sp": "NARRATOR",
+  "start": 348.41,
+  "en_dur": 1.52,
+  "slot": 2.0,
+  "budget": 32,
+  "en": "Graphics and AI — missed."
+ },
+ {
+  "line": 137,
+  "sp": "NARRATOR",
+  "start": 350.406,
+  "en_dur": 1.02,
+  "slot": 1.62,
+  "budget": 26,
+  "en": "Factories — behind."
+ },
+ {
+  "line": 138,
+  "sp": "NARRATOR",
+  "start": 352.022,
+  "en_dur": 1.0,
+  "slot": 1.73,
+  "budget": 28,
+  "en": "Apple — gone."
+ },
+ {
+  "line": 139,
+  "sp": "NARRATOR",
+  "start": 353.754,
+  "en_dur": 1.04,
+  "slot": 1.52,
+  "budget": 24,
+  "en": "Intel needed a hero."
+ },
+ {
+  "line": 140,
+  "sp": "NARRATOR",
+  "start": 355.271,
+  "en_dur": 1.2,
+  "slot": 2.36,
+  "budget": 39,
+  "en": "And it called back an old one."
+ },
+ {
+  "line": 141,
+  "sp": "NARRATOR",
+  "start": 357.63,
+  "en_dur": 0.9,
+  "slot": 1.6,
+  "budget": 25,
+  "en": "February 2021."
+ },
+ {
+  "line": 142,
+  "sp": "NARRATOR",
+  "start": 359.228,
+  "en_dur": 1.34,
+  "slot": 1.95,
+  "budget": 32,
+  "en": "Pat Gelsinger becomes CEO."
+ },
+ {
+  "line": 143,
+  "sp": "NARRATOR",
+  "start": 361.181,
+  "en_dur": 4.26,
+  "slot": 4.65,
+  "budget": 79,
+  "en": "He joined Intel at eighteen and led the design of the legendary 486 chip."
+ },
+ {
+  "line": 144,
+  "sp": "NARRATOR",
+  "start": 365.833,
+  "en_dur": 0.94,
+  "slot": 1.27,
+  "budget": 20,
+  "en": "Engineers loved him."
+ },
+ {
+  "line": 145,
+  "sp": "NARRATOR",
+  "start": 367.102,
+  "en_dur": 2.36,
+  "slot": 2.8,
+  "budget": 46,
+  "en": "A month later, he goes on camera with a giant plan."
+ },
+ {
+  "line": 146,
+  "sp": "GELSINGER",
+  "start": 369.899,
+  "en_dur": 3.68,
+  "slot": 4.2,
+  "budget": 71,
+  "en": "We will build chips — for everyone. Even for our rivals."
+ },
+ {
+  "line": 147,
+  "sp": "NARRATOR",
+  "start": 374.104,
+  "en_dur": 2.92,
+  "slot": 3.45,
+  "budget": 58,
+  "en": "Intel would become a factory for hire, like TSMC."
+ },
+ {
+  "line": 148,
+  "sp": "NARRATOR",
+  "start": 377.554,
+  "en_dur": 1.76,
+  "slot": 2.31,
+  "budget": 38,
+  "en": "Twenty billion for new fabs in Arizona."
+ },
+ {
+  "line": 149,
+  "sp": "NARRATOR",
+  "start": 379.861,
+  "en_dur": 0.4,
+  "slot": 0.93,
+  "budget": 14,
+  "en": "Then Ohio."
+ },
+ {
+  "line": 150,
+  "sp": "NARRATOR",
+  "start": 380.793,
+  "en_dur": 0.44,
+  "slot": 0.88,
+  "budget": 13,
+  "en": "Then Europe."
+ },
+ {
+  "line": 151,
+  "sp": "NARRATOR",
+  "start": 381.669,
+  "en_dur": 4.02,
+  "slot": 4.56,
+  "budget": 77,
+  "en": "In total, Intel said it planned to invest more than a hundred billion dollars in America."
+ },
+ {
+  "line": 152,
+  "sp": "NARRATOR",
+  "start": 386.232,
+  "en_dur": 0.88,
+  "slot": 1.17,
+  "budget": 18,
+  "en": "Washington loved it."
+ },
+ {
+  "line": 153,
+  "sp": "NARRATOR",
+  "start": 387.402,
+  "en_dur": 2.06,
+  "slot": 2.53,
+  "budget": 42,
+  "en": "Almost eight billion dollars in CHIPS Act grants."
+ },
+ {
+  "line": 154,
+  "sp": "NARRATOR",
+  "start": 389.931,
+  "en_dur": 0.88,
+  "slot": 1.11,
+  "budget": 17,
+  "en": "Investors loved it."
+ },
+ {
+  "line": 155,
+  "sp": "NARRATOR",
+  "start": 391.045,
+  "en_dur": 2.28,
+  "slot": 2.9,
+  "budget": 48,
+  "en": "For a moment, it looked like the king was back on the throne."
+ },
+ {
+  "line": 156,
+  "sp": "NARRATOR",
+  "start": 393.944,
+  "en_dur": 1.92,
+  "slot": 2.65,
+  "budget": 44,
+  "en": "But a factory for hire needs one thing."
+ },
+ {
+  "line": 157,
+  "sp": "NARRATOR",
+  "start": 396.597,
+  "en_dur": 0.28,
+  "slot": 0.85,
+  "budget": 12,
+  "en": "Customers."
+ },
+ {
+  "line": 158,
+  "sp": "NARRATOR",
+  "start": 397.447,
+  "en_dur": 0.96,
+  "slot": 1.48,
+  "budget": 23,
+  "en": "And customers were nervous."
+ },
+ {
+  "line": 159,
+  "sp": "NARRATOR",
+  "start": 398.927,
+  "en_dur": 3.04,
+  "slot": 3.31,
+  "budget": 55,
+  "en": "Would you hand your secret designs to the company that competes with you?"
+ },
+ {
+  "line": 160,
+  "sp": "CUSTOMER",
+  "start": 402.24,
+  "en_dur": 0.92,
+  "slot": 1.26,
+  "budget": 19,
+  "en": "So you'll make my chip…"
+ },
+ {
+  "line": 161,
+  "sp": "INTEL",
+  "start": 403.499,
+  "en_dur": 0.28,
+  "slot": 0.7,
+  "budget": 10,
+  "en": "Yes!"
+ },
+ {
+  "line": 162,
+  "sp": "CUSTOMER",
+  "start": 404.197,
+  "en_dur": 1.64,
+  "slot": 1.86,
+  "budget": 30,
+  "en": "…and also sell a chip against it?"
+ },
+ {
+  "line": 163,
+  "sp": "INTEL",
+  "start": 406.056,
+  "en_dur": 0.28,
+  "slot": 0.99,
+  "budget": 15,
+  "en": "…Yes."
+ },
+ {
+  "line": 164,
+  "sp": "NARRATOR",
+  "start": 407.047,
+  "en_dur": 1.36,
+  "slot": 2.16,
+  "budget": 35,
+  "en": "August 2024."
+ },
+ {
+  "line": 165,
+  "sp": "NARRATOR",
+  "start": 409.207,
+  "en_dur": 2.32,
+  "slot": 2.95,
+  "budget": 49,
+  "en": "Intel cuts about fifteen percent of its workers."
+ },
+ {
+  "line": 166,
+  "sp": "NARRATOR",
+  "start": 412.154,
+  "en_dur": 1.4,
+  "slot": 1.77,
+  "budget": 28,
+  "en": "Fifteen thousand people."
+ },
+ {
+  "line": 167,
+  "sp": "NARRATOR",
+  "start": 413.922,
+  "en_dur": 2.5,
+  "slot": 2.98,
+  "budget": 50,
+  "en": "The stock falls twenty-six percent in a day."
+ },
+ {
+  "line": 168,
+  "sp": "NARRATOR",
+  "start": 416.902,
+  "en_dur": 1.6,
+  "slot": 2.11,
+  "budget": 34,
+  "en": "Its worst day in fifty years."
+ },
+ {
+  "line": 169,
+  "sp": "NARRATOR",
+  "start": 419.013,
+  "en_dur": 5.02,
+  "slot": 5.75,
+  "budget": 98,
+  "en": "In November, Intel is kicked out of the Dow Jones, where it had been since 1999."
+ },
+ {
+  "line": 170,
+  "sp": "NARRATOR",
+  "start": 424.767,
+  "en_dur": 0.5,
+  "slot": 1.42,
+  "budget": 22,
+  "en": "Its replacement?"
+ },
+ {
+  "line": 171,
+  "sp": "NARRATOR",
+  "start": 426.184,
+  "en_dur": 0.22,
+  "slot": 0.92,
+  "budget": 14,
+  "en": "Nvidia."
+ },
+ {
+  "line": 172,
+  "sp": "NARRATOR",
+  "start": 427.106,
+  "en_dur": 4.62,
+  "slot": 5.44,
+  "budget": 93,
+  "en": "That year, Intel lost almost nineteen billion dollars, mostly on write-downs."
+ },
+ {
+  "line": 173,
+  "sp": "NARRATOR",
+  "start": 432.545,
+  "en_dur": 1.64,
+  "slot": 2.32,
+  "budget": 38,
+  "en": "In December, Gelsinger is out."
+ },
+ {
+  "line": 174,
+  "sp": "NARRATOR",
+  "start": 434.87,
+  "en_dur": 2.48,
+  "slot": 3.86,
+  "budget": 65,
+  "en": "The savior lasted less time than most phone contracts."
+ },
+ {
+  "line": 175,
+  "sp": "NARRATOR",
+  "start": 438.733,
+  "en_dur": 0.8,
+  "slot": 1.6,
+  "budget": 25,
+  "en": "March 2025."
+ },
+ {
+  "line": 176,
+  "sp": "NARRATOR",
+  "start": 440.329,
+  "en_dur": 3.4,
+  "slot": 3.96,
+  "budget": 67,
+  "en": "The new CEO is Lip-Bu Tan, a veteran chip investor."
+ },
+ {
+  "line": 177,
+  "sp": "NARRATOR",
+  "start": 444.291,
+  "en_dur": 0.94,
+  "slot": 1.72,
+  "budget": 28,
+  "en": "His message is cold."
+ },
+ {
+  "line": 178,
+  "sp": "NARRATOR",
+  "start": 446.012,
+  "en_dur": 3.04,
+  "slot": 3.45,
+  "budget": 58,
+  "en": "\"I do not subscribe to the belief that if you build it, they will come.\""
+ },
+ {
+  "line": 179,
+  "sp": "NARRATOR",
+  "start": 449.46,
+  "en_dur": 1.86,
+  "slot": 2.41,
+  "budget": 40,
+  "en": "No customers — no new factory."
+ },
+ {
+  "line": 180,
+  "sp": "NARRATOR",
+  "start": 451.869,
+  "en_dur": 1.96,
+  "slot": 2.5,
+  "budget": 41,
+  "en": "Projects in Germany and Poland — frozen."
+ },
+ {
+  "line": 181,
+  "sp": "NARRATOR",
+  "start": 454.367,
+  "en_dur": 6.6,
+  "slot": 7.07,
+  "budget": 121,
+  "en": "Then, in August, President Trump calls Tan \"highly CONFLICTED\" and demands that he resign, over his ties to China."
+ },
+ {
+  "line": 182,
+  "sp": "NARRATOR",
+  "start": 461.439,
+  "en_dur": 1.8,
+  "slot": 2.25,
+  "budget": 37,
+  "en": "A week later, they meet at the White House."
+ },
+ {
+  "line": 183,
+  "sp": "NARRATOR",
+  "start": 463.694,
+  "en_dur": 2.1,
+  "slot": 2.62,
+  "budget": 43,
+  "en": "And they walk out with a deal nobody expected."
+ },
+ {
+  "line": 184,
+  "sp": "NARRATOR",
+  "start": 466.314,
+  "en_dur": 2.76,
+  "slot": 3.31,
+  "budget": 55,
+  "en": "The US government buys almost ten percent of Intel."
+ },
+ {
+  "line": 185,
+  "sp": "NARRATOR",
+  "start": 469.621,
+  "en_dur": 2.9,
+  "slot": 3.44,
+  "budget": 58,
+  "en": "Paid for with money that was already promised to Intel as grants."
+ },
+ {
+  "line": 186,
+  "sp": "NARRATOR",
+  "start": 473.056,
+  "en_dur": 2.74,
+  "slot": 3.39,
+  "budget": 57,
+  "en": "So instead of a gift, Washington took a piece of the company."
+ },
+ {
+  "line": 187,
+  "sp": "NARRATOR",
+  "start": 476.443,
+  "en_dur": 3.08,
+  "slot": 3.37,
+  "budget": 56,
+  "en": "Like a parent who lends you money — and then moves into your spare room."
+ },
+ {
+  "line": 188,
+  "sp": "NARRATOR",
+  "start": 479.816,
+  "en_dur": 1.36,
+  "slot": 1.82,
+  "budget": 29,
+  "en": "SoftBank puts in two billion."
+ },
+ {
+  "line": 189,
+  "sp": "NARRATOR",
+  "start": 481.633,
+  "en_dur": 1.56,
+  "slot": 2.39,
+  "budget": 39,
+  "en": "And in September — another investor."
+ },
+ {
+  "line": 190,
+  "sp": "NARRATOR",
+  "start": 484.021,
+  "en_dur": 0.28,
+  "slot": 0.97,
+  "budget": 14,
+  "en": "Nvidia."
+ },
+ {
+  "line": 191,
+  "sp": "NARRATOR",
+  "start": 484.991,
+  "en_dur": 1.64,
+  "slot": 1.84,
+  "budget": 30,
+  "en": "Five billion dollars."
+ },
+ {
+  "line": 192,
+  "sp": "NARRATOR",
+  "start": 486.831,
+  "en_dur": 0.2,
+  "slot": 0.75,
+  "budget": 11,
+  "en": "Remember?"
+ },
+ {
+  "line": 193,
+  "sp": "NARRATOR",
+  "start": 487.586,
+  "en_dur": 2.32,
+  "slot": 2.83,
+  "budget": 47,
+  "en": "Twenty years ago, Intel could have bought Nvidia."
+ },
+ {
+  "line": 194,
+  "sp": "NARRATOR",
+  "start": 490.415,
+  "en_dur": 1.84,
+  "slot": 2.23,
+  "budget": 36,
+  "en": "Now Nvidia was buying a piece of Intel."
+ },
+ {
+  "line": 195,
+  "sp": "JENSEN",
+  "start": 492.648,
+  "en_dur": 1.32,
+  "slot": 1.7,
+  "budget": 27,
+  "en": "Hi. I'm here to help."
+ },
+ {
+  "line": 196,
+  "sp": "TAN",
+  "start": 494.349,
+  "en_dur": 0.7,
+  "slot": 1.07,
+  "budget": 16,
+  "en": "…I hate this."
+ },
+ {
+  "line": 197,
+  "sp": "NARRATOR",
+  "start": 495.42,
+  "en_dur": 2.42,
+  "slot": 3.62,
+  "budget": 61,
+  "en": "But then, something strange happened."
+ },
+ {
+  "line": 198,
+  "sp": "NARRATOR",
+  "start": 499.036,
+  "en_dur": 0.64,
+  "slot": 1.22,
+  "budget": 19,
+  "en": "2026."
+ },
+ {
+  "line": 199,
+  "sp": "NARRATOR",
+  "start": 500.26,
+  "en_dur": 1.52,
+  "slot": 2.1,
+  "budget": 34,
+  "en": "AI gets a new trick — \"agents.\""
+ },
+ {
+  "line": 200,
+  "sp": "NARRATOR",
+  "start": 502.36,
+  "en_dur": 2.44,
+  "slot": 2.98,
+  "budget": 50,
+  "en": "Programs that don't just chat, they do tasks."
+ },
+ {
+  "line": 201,
+  "sp": "NARRATOR",
+  "start": 505.344,
+  "en_dur": 1.94,
+  "slot": 2.58,
+  "budget": 43,
+  "en": "And agents need lots of ordinary processors."
+ },
+ {
+  "line": 202,
+  "sp": "NARRATOR",
+  "start": 507.924,
+  "en_dur": 1.04,
+  "slot": 1.53,
+  "budget": 24,
+  "en": "The kind Intel makes."
+ },
+ {
+  "line": 203,
+  "sp": "NARRATOR",
+  "start": 509.458,
+  "en_dur": 3.34,
+  "slot": 3.89,
+  "budget": 65,
+  "en": "Tan says demand for data-center CPUs is bigger than supply."
+ },
+ {
+  "line": 204,
+  "sp": "NARRATOR",
+  "start": 513.346,
+  "en_dur": 0.3,
+  "slot": 0.69,
+  "budget": 9,
+  "en": "April."
+ },
+ {
+  "line": 205,
+  "sp": "NARRATOR",
+  "start": 514.034,
+  "en_dur": 3.16,
+  "slot": 3.73,
+  "budget": 63,
+  "en": "Elon Musk says Tesla will make chips on Intel's newest process."
+ },
+ {
+  "line": 206,
+  "sp": "NARRATOR",
+  "start": 517.765,
+  "en_dur": 1.18,
+  "slot": 1.67,
+  "budget": 27,
+  "en": "Intel itself says nothing."
+ },
+ {
+  "line": 207,
+  "sp": "NARRATOR",
+  "start": 519.434,
+  "en_dur": 0.24,
+  "slot": 0.79,
+  "budget": 11,
+  "en": "June."
+ },
+ {
+  "line": 208,
+  "sp": "NARRATOR",
+  "start": 520.227,
+  "en_dur": 3.48,
+  "slot": 3.96,
+  "budget": 67,
+  "en": "The Wall Street Journal reports Apple has agreed to have Intel make some of its chips."
+ },
+ {
+  "line": 209,
+  "sp": "NARRATOR",
+  "start": 524.191,
+  "en_dur": 0.88,
+  "slot": 1.42,
+  "budget": 22,
+  "en": "Trump confirms it online."
+ },
+ {
+  "line": 210,
+  "sp": "NARRATOR",
+  "start": 525.609,
+  "en_dur": 0.86,
+  "slot": 1.7,
+  "budget": 27,
+  "en": "Apple and Intel?"
+ },
+ {
+  "line": 211,
+  "sp": "NARRATOR",
+  "start": 527.311,
+  "en_dur": 0.28,
+  "slot": 0.88,
+  "budget": 13,
+  "en": "Silence."
+ },
+ {
+  "line": 212,
+  "sp": "NARRATOR",
+  "start": 528.193,
+  "en_dur": 2.12,
+  "slot": 2.47,
+  "budget": 41,
+  "en": "The stock goes up, and up, and up."
+ },
+ {
+  "line": 213,
+  "sp": "NARRATOR",
+  "start": 530.66,
+  "en_dur": 1.96,
+  "slot": 2.42,
+  "budget": 40,
+  "en": "Almost four times higher in six months."
+ },
+ {
+  "line": 214,
+  "sp": "NARRATOR",
+  "start": 533.084,
+  "en_dur": 4.38,
+  "slot": 4.71,
+  "budget": 80,
+  "en": "If you had put a thousand dollars into Intel in January, by June you'd have almost four thousand."
+ },
+ {
+  "line": 215,
+  "sp": "NARRATOR",
+  "start": 537.789,
+  "en_dur": 2.48,
+  "slot": 2.9,
+  "budget": 48,
+  "en": "The government's stake was suddenly worth several times what it paid."
+ },
+ {
+  "line": 216,
+  "sp": "INVESTOR",
+  "start": 540.688,
+  "en_dur": 1.0,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Intel is back!"
+ },
+ {
+  "line": 217,
+  "sp": "AIDE",
+  "start": 542.193,
+  "en_dur": 0.42,
+  "slot": 0.99,
+  "budget": 15,
+  "en": "What changed?"
+ },
+ {
+  "line": 218,
+  "sp": "INVESTOR",
+  "start": 543.185,
+  "en_dur": 0.46,
+  "slot": 1.12,
+  "budget": 17,
+  "en": "The chart!"
+ },
+ {
+  "line": 219,
+  "sp": "NARRATOR",
+  "start": 544.3,
+  "en_dur": 1.7,
+  "slot": 3.03,
+  "budget": 50,
+  "en": "But a chart can go both ways."
+ },
+ {
+  "line": 220,
+  "sp": "NARRATOR",
+  "start": 547.33,
+  "en_dur": 1.24,
+  "slot": 1.46,
+  "budget": 23,
+  "en": "October twenty-ninth."
+ },
+ {
+  "line": 221,
+  "sp": "NARRATOR",
+  "start": 548.794,
+  "en_dur": 1.36,
+  "slot": 1.8,
+  "budget": 29,
+  "en": "Intel's quarter is actually good."
+ },
+ {
+  "line": 222,
+  "sp": "NARRATOR",
+  "start": 550.591,
+  "en_dur": 2.46,
+  "slot": 2.98,
+  "budget": 49,
+  "en": "Data-center sales — up about eighty percent."
+ },
+ {
+  "line": 223,
+  "sp": "NARRATOR",
+  "start": 553.567,
+  "en_dur": 2.12,
+  "slot": 2.63,
+  "budget": 43,
+  "en": "And then Intel tells investors what comes next."
+ },
+ {
+  "line": 224,
+  "sp": "NARRATOR",
+  "start": 556.198,
+  "en_dur": 1.92,
+  "slot": 2.36,
+  "budget": 39,
+  "en": "The next quarter will be weaker than everyone hoped."
+ },
+ {
+  "line": 225,
+  "sp": "NARRATOR",
+  "start": 558.558,
+  "en_dur": 4.84,
+  "slot": 5.19,
+  "budget": 88,
+  "en": "PC sales are shrinking — AI data centers are eating the memory, so PCs get pricier."
+ },
+ {
+  "line": 226,
+  "sp": "NARRATOR",
+  "start": 563.75,
+  "en_dur": 3.82,
+  "slot": 4.26,
+  "budget": 72,
+  "en": "And an accident at a factory in Israel will cost about three hundred million."
+ },
+ {
+  "line": 227,
+  "sp": "TAN",
+  "start": 568.014,
+  "en_dur": 1.64,
+  "slot": 2.16,
+  "budget": 35,
+  "en": "Good news and bad news."
+ },
+ {
+  "line": 228,
+  "sp": "INVESTOR",
+  "start": 570.171,
+  "en_dur": 0.82,
+  "slot": 1.3,
+  "budget": 20,
+  "en": "Good news first."
+ },
+ {
+  "line": 229,
+  "sp": "TAN",
+  "start": 571.467,
+  "en_dur": 0.9,
+  "slot": 1.37,
+  "budget": 21,
+  "en": "That was the good news."
+ },
+ {
+  "line": 230,
+  "sp": "NARRATOR",
+  "start": 572.833,
+  "en_dur": 2.66,
+  "slot": 3.24,
+  "budget": 54,
+  "en": "The next day, minus twenty-nine percent."
+ },
+ {
+  "line": 231,
+  "sp": "NARRATOR",
+  "start": 576.068,
+  "en_dur": 1.54,
+  "slot": 2.32,
+  "budget": 38,
+  "en": "That thousand dollars from June?"
+ },
+ {
+  "line": 232,
+  "sp": "NARRATOR",
+  "start": 578.392,
+  "en_dur": 2.72,
+  "slot": 3.49,
+  "budget": 59,
+  "en": "By late November, it's worth less than four hundred."
+ },
+ {
+  "line": 233,
+  "sp": "NARRATOR",
+  "start": 581.885,
+  "en_dur": 2.3,
+  "slot": 3.23,
+  "budget": 54,
+  "en": "The worst day since 1974."
+ },
+ {
+  "line": 234,
+  "sp": "NARRATOR",
+  "start": 585.113,
+  "en_dur": 0.26,
+  "slot": 0.87,
+  "budget": 13,
+  "en": "November."
+ },
+ {
+  "line": 235,
+  "sp": "NARRATOR",
+  "start": 585.981,
+  "en_dur": 1.92,
+  "slot": 2.35,
+  "budget": 38,
+  "en": "Shareholders sue Tan and the finance chief."
+ },
+ {
+  "line": 236,
+  "sp": "NARRATOR",
+  "start": 588.327,
+  "en_dur": 0.46,
+  "slot": 1.01,
+  "budget": 15,
+  "en": "New layoffs."
+ },
+ {
+  "line": 237,
+  "sp": "NARRATOR",
+  "start": 589.334,
+  "en_dur": 3.96,
+  "slot": 4.42,
+  "budget": 75,
+  "en": "Then — Tan announces the first customer for Intel's most advanced factory process."
+ },
+ {
+  "line": 238,
+  "sp": "NARRATOR",
+  "start": 593.756,
+  "en_dur": 0.5,
+  "slot": 1.12,
+  "budget": 17,
+  "en": "Who is it?"
+ },
+ {
+  "line": 239,
+  "sp": "NARRATOR",
+  "start": 594.874,
+  "en_dur": 0.46,
+  "slot": 0.87,
+  "budget": 13,
+  "en": "He won't say."
+ },
+ {
+  "line": 240,
+  "sp": "NARRATOR",
+  "start": 595.743,
+  "en_dur": 2.2,
+  "slot": 2.81,
+  "budget": 47,
+  "en": "The stock jumps sixteen percent in a day."
+ },
+ {
+  "line": 241,
+  "sp": "NARRATOR",
+  "start": 598.556,
+  "en_dur": 4.96,
+  "slot": 6.12,
+  "budget": 104,
+  "en": "At this point, Intel's chart looks less like a company and more like my heart rate during a horror movie."
+ },
+ {
+  "line": 242,
+  "sp": "NARRATOR",
+  "start": 604.671,
+  "en_dur": 2.1,
+  "slot": 2.89,
+  "budget": 48,
+  "en": "So — how did Intel miss everything?"
+ },
+ {
+  "line": 243,
+  "sp": "NARRATOR",
+  "start": 607.562,
+  "en_dur": 1.14,
+  "slot": 1.66,
+  "budget": 26,
+  "en": "Not because it was stupid."
+ },
+ {
+  "line": 244,
+  "sp": "NARRATOR",
+  "start": 609.224,
+  "en_dur": 3.28,
+  "slot": 3.76,
+  "budget": 63,
+  "en": "Intel had the money, the engineers, and every chance."
+ },
+ {
+  "line": 245,
+  "sp": "NARRATOR",
+  "start": 612.987,
+  "en_dur": 4.26,
+  "slot": 4.61,
+  "budget": 78,
+  "en": "It just kept asking one question: will this make us money right now?"
+ },
+ {
+  "line": 246,
+  "sp": "NARRATOR",
+  "start": 617.595,
+  "en_dur": 0.36,
+  "slot": 1.11,
+  "budget": 17,
+  "en": "The iPhone?"
+ },
+ {
+  "line": 247,
+  "sp": "NARRATOR",
+  "start": 618.706,
+  "en_dur": 0.38,
+  "slot": 0.86,
+  "budget": 13,
+  "en": "Not enough."
+ },
+ {
+  "line": 248,
+  "sp": "NARRATOR",
+  "start": 619.569,
+  "en_dur": 0.24,
+  "slot": 1.05,
+  "budget": 16,
+  "en": "Nvidia?"
+ },
+ {
+  "line": 249,
+  "sp": "NARRATOR",
+  "start": 620.615,
+  "en_dur": 0.46,
+  "slot": 1.05,
+  "budget": 16,
+  "en": "Too expensive."
+ },
+ {
+  "line": 250,
+  "sp": "NARRATOR",
+  "start": 621.663,
+  "en_dur": 0.42,
+  "slot": 1.3,
+  "budget": 20,
+  "en": "New machines?"
+ },
+ {
+  "line": 251,
+  "sp": "NARRATOR",
+  "start": 622.963,
+  "en_dur": 0.42,
+  "slot": 1.14,
+  "budget": 17,
+  "en": "Too risky."
+ },
+ {
+  "line": 252,
+  "sp": "NARRATOR",
+  "start": 624.1,
+  "en_dur": 1.96,
+  "slot": 2.87,
+  "budget": 48,
+  "en": "And every \"no\" was cheap."
+ },
+ {
+  "line": 253,
+  "sp": "NARRATOR",
+  "start": 626.968,
+  "en_dur": 1.04,
+  "slot": 1.31,
+  "budget": 20,
+  "en": "Until it wasn't."
+ },
+ {
+  "line": 254,
+  "sp": "NARRATOR",
+  "start": 628.282,
+  "en_dur": 2.4,
+  "slot": 3.44,
+  "budget": 58,
+  "en": "Saying no to the iPhone cost nothing in 2006."
+ },
+ {
+  "line": 255,
+  "sp": "NARRATOR",
+  "start": 631.718,
+  "en_dur": 3.2,
+  "slot": 4.21,
+  "budget": 71,
+  "en": "Saying no to Nvidia saved twenty billion in 2005."
+ },
+ {
+  "line": 256,
+  "sp": "NARRATOR",
+  "start": 635.931,
+  "en_dur": 1.86,
+  "slot": 2.37,
+  "budget": 39,
+  "en": "Twenty years later, the bill arrived."
+ },
+ {
+  "line": 257,
+  "sp": "NARRATOR",
+  "start": 638.296,
+  "en_dur": 0.74,
+  "slot": 1.3,
+  "budget": 20,
+  "en": "All at once."
+ },
+ {
+  "line": 258,
+  "sp": "NARRATOR",
+  "start": 639.6,
+  "en_dur": 1.58,
+  "slot": 2.0,
+  "budget": 32,
+  "en": "Today, Intel runs on hope."
+ },
+ {
+  "line": 259,
+  "sp": "NARRATOR",
+  "start": 641.601,
+  "en_dur": 2.9,
+  "slot": 3.59,
+  "budget": 60,
+  "en": "The government, Nvidia, and a mystery customer."
+ },
+ {
+  "line": 260,
+  "sp": "NARRATOR",
+  "start": 645.194,
+  "en_dur": 4.5,
+  "slot": 4.86,
+  "budget": 82,
+  "en": "So what do you think — is this the comeback, or just the biggest \"no, thanks\" in tech history?"
+ },
+ {
+  "line": 261,
+  "sp": "NARRATOR",
+  "start": 650.055,
+  "en_dur": 0.76,
+  "slot": 3.42,
+  "budget": 57,
+  "en": "Tell me in the comments."
+ }
+]

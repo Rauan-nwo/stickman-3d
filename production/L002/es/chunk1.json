@@ -1,0 +1,857 @@
+[
+ {
+  "line": 96,
+  "sp": "NARRATOR",
+  "start": 253.52,
+  "en_dur": 2.32,
+  "slot": 2.94,
+  "budget": 49,
+  "en": "And this May, a jury threw out his lawsuit."
+ },
+ {
+  "line": 97,
+  "sp": "NARRATOR",
+  "start": 256.462,
+  "en_dur": 0.7,
+  "slot": 1.29,
+  "budget": 20,
+  "en": "Not on the merits."
+ },
+ {
+  "line": 98,
+  "sp": "NARRATOR",
+  "start": 257.755,
+  "en_dur": 1.88,
+  "slot": 2.42,
+  "budget": 40,
+  "en": "He had simply waited too long to file."
+ },
+ {
+  "line": 99,
+  "sp": "NARRATOR",
+  "start": 260.174,
+  "en_dur": 3.48,
+  "slot": 6.22,
+  "budget": 106,
+  "en": "Musk called it \"a calendar technicality\" and promised to appeal."
+ },
+ {
+  "line": 100,
+  "sp": "NARRATOR",
+  "start": 266.389,
+  "en_dur": 2.1,
+  "slot": 2.65,
+  "budget": 44,
+  "en": "Now jump to January 2026."
+ },
+ {
+  "line": 101,
+  "sp": "NARRATOR",
+  "start": 269.035,
+  "en_dur": 2.84,
+  "slot": 3.32,
+  "budget": 55,
+  "en": "Musk's engineers are building Grok as fast as they can."
+ },
+ {
+  "line": 102,
+  "sp": "NARRATOR",
+  "start": 272.351,
+  "en_dur": 4.72,
+  "slot": 5.2,
+  "budget": 88,
+  "en": "And according to reporter Kylie Robison, some of them are getting help from an unexpected place."
+ },
+ {
+  "line": 103,
+  "sp": "NARRATOR",
+  "start": 277.556,
+  "en_dur": 0.16,
+  "slot": 0.65,
+  "budget": 9,
+  "en": "Claude."
+ },
+ {
+  "line": 104,
+  "sp": "NARRATOR",
+  "start": 278.21,
+  "en_dur": 0.96,
+  "slot": 1.51,
+  "budget": 24,
+  "en": "Anthropic's AI."
+ },
+ {
+  "line": 105,
+  "sp": "ENGINEER",
+  "start": 279.72,
+  "en_dur": 1.48,
+  "slot": 1.93,
+  "budget": 31,
+  "en": "Claude, write me a function."
+ },
+ {
+  "line": 106,
+  "sp": "ENGINEER 2",
+  "start": 281.652,
+  "en_dur": 0.84,
+  "slot": 1.41,
+  "budget": 22,
+  "en": "Not so loud."
+ },
+ {
+  "line": 107,
+  "sp": "ENGINEER",
+  "start": 283.06,
+  "en_dur": 0.2,
+  "slot": 0.68,
+  "budget": 9,
+  "en": "Why?"
+ },
+ {
+  "line": 108,
+  "sp": "ENGINEER 2",
+  "start": 283.739,
+  "en_dur": 0.82,
+  "slot": 1.46,
+  "budget": 23,
+  "en": "Because it's theirs."
+ },
+ {
+  "line": 109,
+  "sp": "NARRATOR",
+  "start": 285.196,
+  "en_dur": 1.26,
+  "slot": 1.73,
+  "budget": 28,
+  "en": "Then the screens went grey."
+ },
+ {
+  "line": 110,
+  "sp": "NARRATOR",
+  "start": 286.927,
+  "en_dur": 1.32,
+  "slot": 1.64,
+  "budget": 26,
+  "en": "Anthropic had cut them off."
+ },
+ {
+  "line": 111,
+  "sp": "ENGINEER",
+  "start": 288.572,
+  "en_dur": 0.22,
+  "slot": 0.62,
+  "budget": 8,
+  "en": "Hello?"
+ },
+ {
+  "line": 112,
+  "sp": "ENGINEER 2",
+  "start": 289.196,
+  "en_dur": 0.5,
+  "slot": 1.04,
+  "budget": 16,
+  "en": "It's gone."
+ },
+ {
+  "line": 113,
+  "sp": "ENGINEER",
+  "start": 290.232,
+  "en_dur": 0.36,
+  "slot": 0.63,
+  "budget": 8,
+  "en": "All of it?"
+ },
+ {
+  "line": 114,
+  "sp": "ENGINEER 2",
+  "start": 290.858,
+  "en_dur": 0.5,
+  "slot": 0.88,
+  "budget": 13,
+  "en": "All of it."
+ },
+ {
+  "line": 115,
+  "sp": "NARRATOR",
+  "start": 291.741,
+  "en_dur": 5.62,
+  "slot": 6.19,
+  "budget": 106,
+  "en": "The Information later reported that xAI had been training its own coding models on Claude's answers for months."
+ },
+ {
+  "line": 116,
+  "sp": "NARRATOR",
+  "start": 297.932,
+  "en_dur": 2.56,
+  "slot": 2.98,
+  "budget": 50,
+  "en": "Anthropic never said publicly why it pulled the plug."
+ },
+ {
+  "line": 117,
+  "sp": "NARRATOR",
+  "start": 300.913,
+  "en_dur": 1.02,
+  "slot": 1.65,
+  "budget": 26,
+  "en": "Musk's public reaction?"
+ },
+ {
+  "line": 118,
+  "sp": "NARRATOR",
+  "start": 302.568,
+  "en_dur": 2.88,
+  "slot": 3.23,
+  "budget": 54,
+  "en": "Being cut off, he wrote, was \"a helpful motivator.\""
+ },
+ {
+  "line": 119,
+  "sp": "NARRATOR",
+  "start": 305.798,
+  "en_dur": 1.16,
+  "slot": 2.91,
+  "budget": 48,
+  "en": "And \"not good for their karma.\""
+ },
+ {
+  "line": 120,
+  "sp": "NARRATOR",
+  "start": 308.712,
+  "en_dur": 4.44,
+  "slot": 4.98,
+  "budget": 85,
+  "en": "If the reports are right, it's a bit like training for a boxing match… with your opponent's coach."
+ },
+ {
+  "line": 121,
+  "sp": "NARRATOR",
+  "start": 313.691,
+  "en_dur": 1.7,
+  "slot": 2.2,
+  "budget": 36,
+  "en": "Sooner or later, the coach notices."
+ },
+ {
+  "line": 122,
+  "sp": "COACH",
+  "start": 315.888,
+  "en_dur": 1.08,
+  "slot": 1.48,
+  "budget": 23,
+  "en": "Who are you training for?"
+ },
+ {
+  "line": 123,
+  "sp": "BOXER",
+  "start": 317.363,
+  "en_dur": 0.34,
+  "slot": 0.91,
+  "budget": 13,
+  "en": "Nobody."
+ },
+ {
+  "line": 124,
+  "sp": "COACH",
+  "start": 318.269,
+  "en_dur": 1.54,
+  "slot": 2.16,
+  "budget": 35,
+  "en": "Then why is your shirt on backwards?"
+ },
+ {
+  "line": 125,
+  "sp": "NARRATOR",
+  "start": 320.427,
+  "en_dur": 2.82,
+  "slot": 3.24,
+  "budget": 54,
+  "en": "So why would a company pick a fight with the richest man on Earth?"
+ },
+ {
+  "line": 126,
+  "sp": "NARRATOR",
+  "start": 323.671,
+  "en_dur": 1.14,
+  "slot": 1.45,
+  "budget": 23,
+  "en": "And what would he do about it?"
+ },
+ {
+  "line": 127,
+  "sp": "NARRATOR",
+  "start": 325.117,
+  "en_dur": 4.5,
+  "slot": 4.94,
+  "budget": 84,
+  "en": "About a month later, Anthropic announced it had raised thirty billion dollars more."
+ },
+ {
+  "line": 128,
+  "sp": "DANIELA",
+  "start": 330.054,
+  "en_dur": 0.76,
+  "slot": 1.37,
+  "budget": 21,
+  "en": "Thirty billion."
+ },
+ {
+  "line": 129,
+  "sp": "DARIO",
+  "start": 331.421,
+  "en_dur": 0.8,
+  "slot": 1.31,
+  "budget": 20,
+  "en": "Don't read the comments."
+ },
+ {
+  "line": 130,
+  "sp": "DANIELA",
+  "start": 332.728,
+  "en_dur": 0.8,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Too late."
+ },
+ {
+  "line": 131,
+  "sp": "NARRATOR",
+  "start": 334.228,
+  "en_dur": 1.0,
+  "slot": 1.36,
+  "budget": 21,
+  "en": "Musk had written one."
+ },
+ {
+  "line": 132,
+  "sp": "NARRATOR",
+  "start": 335.589,
+  "en_dur": 6.4,
+  "slot": 6.86,
+  "budget": 117,
+  "en": "Their AI, he said, \"hates Whites & Asians, especially Chinese, heterosexuals and men.\""
+ },
+ {
+  "line": 133,
+  "sp": "NARRATOR",
+  "start": 342.448,
+  "en_dur": 5.34,
+  "slot": 6.26,
+  "budget": 107,
+  "en": "And then the line that would follow him all year: \"This is misanthropic and evil. Fix it.\""
+ },
+ {
+  "line": 134,
+  "sp": "NARRATOR",
+  "start": 348.708,
+  "en_dur": 1.94,
+  "slot": 2.52,
+  "budget": 42,
+  "en": "A fair criticism of an AI's bias?"
+ },
+ {
+  "line": 135,
+  "sp": "NARRATOR",
+  "start": 351.23,
+  "en_dur": 1.9,
+  "slot": 2.29,
+  "budget": 37,
+  "en": "A rival's revenge for being cut off?"
+ },
+ {
+  "line": 136,
+  "sp": "NARRATOR",
+  "start": 353.516,
+  "en_dur": 0.28,
+  "slot": 0.83,
+  "budget": 12,
+  "en": "Or both?"
+ },
+ {
+  "line": 137,
+  "sp": "NARRATOR",
+  "start": 354.348,
+  "en_dur": 3.9,
+  "slot": 4.25,
+  "budget": 72,
+  "en": "Fights over AI bias are real, and every big lab has faced them."
+ },
+ {
+  "line": 138,
+  "sp": "NARRATOR",
+  "start": 358.594,
+  "en_dur": 1.66,
+  "slot": 2.21,
+  "budget": 36,
+  "en": "Musk himself pointed to the bias."
+ },
+ {
+  "line": 139,
+  "sp": "NARRATOR",
+  "start": 360.808,
+  "en_dur": 1.4,
+  "slot": 1.84,
+  "budget": 30,
+  "en": "Either way, he wasn't done."
+ },
+ {
+  "line": 140,
+  "sp": "NARRATOR",
+  "start": 362.644,
+  "en_dur": 2.9,
+  "slot": 3.72,
+  "budget": 62,
+  "en": "Two weeks later: \"Anthropic hates Western Civilization.\""
+ },
+ {
+  "line": 141,
+  "sp": "DARIO",
+  "start": 366.36,
+  "en_dur": 0.64,
+  "slot": 0.96,
+  "budget": 14,
+  "en": "Do we answer him?"
+ },
+ {
+  "line": 142,
+  "sp": "DANIELA",
+  "start": 367.318,
+  "en_dur": 0.26,
+  "slot": 0.72,
+  "budget": 10,
+  "en": "No."
+ },
+ {
+  "line": 143,
+  "sp": "DARIO",
+  "start": 368.04,
+  "en_dur": 0.34,
+  "slot": 0.71,
+  "budget": 10,
+  "en": "Why not?"
+ },
+ {
+  "line": 144,
+  "sp": "DANIELA",
+  "start": 368.747,
+  "en_dur": 0.44,
+  "slot": 0.99,
+  "budget": 15,
+  "en": "We're busy."
+ },
+ {
+  "line": 145,
+  "sp": "NARRATOR",
+  "start": 369.737,
+  "en_dur": 0.42,
+  "slot": 1.3,
+  "budget": 20,
+  "en": "They were busy."
+ },
+ {
+  "line": 146,
+  "sp": "NARRATOR",
+  "start": 371.037,
+  "en_dur": 3.32,
+  "slot": 3.85,
+  "budget": 65,
+  "en": "Businesses kept signing up for Claude, and its sales kept climbing."
+ },
+ {
+  "line": 147,
+  "sp": "NARRATOR",
+  "start": 374.882,
+  "en_dur": 0.72,
+  "slot": 1.3,
+  "budget": 20,
+  "en": "Grok's did not."
+ },
+ {
+  "line": 148,
+  "sp": "NARRATOR",
+  "start": 376.182,
+  "en_dur": 2.28,
+  "slot": 2.66,
+  "budget": 44,
+  "en": "Which raises a question nobody was asking yet."
+ },
+ {
+  "line": 149,
+  "sp": "NARRATOR",
+  "start": 378.843,
+  "en_dur": 2.2,
+  "slot": 2.79,
+  "budget": 46,
+  "en": "Who was going to pay for Musk's giant machine?"
+ },
+ {
+  "line": 150,
+  "sp": "NARRATOR",
+  "start": 381.638,
+  "en_dur": 0.56,
+  "slot": 1.3,
+  "budget": 20,
+  "en": "Hold that thought."
+ },
+ {
+  "line": 151,
+  "sp": "NARRATOR",
+  "start": 382.938,
+  "en_dur": 3.96,
+  "slot": 6.53,
+  "budget": 112,
+  "en": "Because first, meet the man who should have been the richest person in this story."
+ },
+ {
+  "line": 152,
+  "sp": "NARRATOR",
+  "start": 389.47,
+  "en_dur": 1.32,
+  "slot": 2.2,
+  "budget": 36,
+  "en": "Go back to April 2022."
+ },
+ {
+  "line": 153,
+  "sp": "NARRATOR",
+  "start": 391.668,
+  "en_dur": 5.5,
+  "slot": 5.95,
+  "budget": 102,
+  "en": "A young crypto billionaire named Sam Bankman-Fried leads a funding round for a little-known AI lab."
+ },
+ {
+  "line": 154,
+  "sp": "NARRATOR",
+  "start": 397.62,
+  "en_dur": 2.46,
+  "slot": 2.61,
+  "budget": 43,
+  "en": "He puts in about five hundred million dollars."
+ },
+ {
+  "line": 155,
+  "sp": "SBF",
+  "start": 400.23,
+  "en_dur": 1.8,
+  "slot": 2.29,
+  "budget": 37,
+  "en": "AI safety. Good cause."
+ },
+ {
+  "line": 156,
+  "sp": "ASSISTANT",
+  "start": 402.519,
+  "en_dur": 1.38,
+  "slot": 1.56,
+  "budget": 25,
+  "en": "And if it never pays off?"
+ },
+ {
+  "line": 157,
+  "sp": "SBF",
+  "start": 404.075,
+  "en_dur": 0.92,
+  "slot": 1.31,
+  "budget": 20,
+  "en": "Everything pays off."
+ },
+ {
+  "line": 158,
+  "sp": "ASSISTANT",
+  "start": 405.385,
+  "en_dur": 0.38,
+  "slot": 0.88,
+  "budget": 13,
+  "en": "Everything?"
+ },
+ {
+  "line": 159,
+  "sp": "SBF",
+  "start": 406.261,
+  "en_dur": 0.28,
+  "slot": 3.04,
+  "budget": 51,
+  "en": "Eventually."
+ },
+ {
+  "line": 160,
+  "sp": "NARRATOR",
+  "start": 409.304,
+  "en_dur": 4.72,
+  "slot": 5.17,
+  "budget": 88,
+  "en": "FTX was a crypto exchange, a place where millions of people kept their digital money."
+ },
+ {
+  "line": 161,
+  "sp": "NARRATOR",
+  "start": 414.47,
+  "en_dur": 1.56,
+  "slot": 2.21,
+  "budget": 36,
+  "en": "Seven months later, it collapsed."
+ },
+ {
+  "line": 162,
+  "sp": "NARRATOR",
+  "start": 416.68,
+  "en_dur": 2.32,
+  "slot": 2.78,
+  "budget": 46,
+  "en": "Billions of dollars belonging to customers were gone."
+ },
+ {
+  "line": 163,
+  "sp": "CUSTOMER",
+  "start": 419.461,
+  "en_dur": 0.56,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Can I withdraw?"
+ },
+ {
+  "line": 164,
+  "sp": "CLERK",
+  "start": 420.961,
+  "en_dur": 0.62,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Please hold."
+ },
+ {
+  "line": 165,
+  "sp": "CUSTOMER",
+  "start": 422.461,
+  "en_dur": 0.52,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "For how long?"
+ },
+ {
+  "line": 166,
+  "sp": "CLERK",
+  "start": 423.961,
+  "en_dur": 0.62,
+  "slot": 1.5,
+  "budget": 24,
+  "en": "Please hold."
+ },
+ {
+  "line": 167,
+  "sp": "NARRATOR",
+  "start": 425.461,
+  "en_dur": 3.5,
+  "slot": 3.99,
+  "budget": 67,
+  "en": "He was convicted of fraud and sentenced to twenty-five years in prison."
+ },
+ {
+  "line": 168,
+  "sp": "NARRATOR",
+  "start": 429.448,
+  "en_dur": 4.36,
+  "slot": 4.72,
+  "budget": 80,
+  "en": "To pay customers back, the people cleaning up FTX sold whatever they could."
+ },
+ {
+  "line": 169,
+  "sp": "NARRATOR",
+  "start": 434.171,
+  "en_dur": 1.74,
+  "slot": 2.07,
+  "budget": 34,
+  "en": "Including that slice of Anthropic."
+ },
+ {
+  "line": 170,
+  "sp": "NARRATOR",
+  "start": 436.245,
+  "en_dur": 4.0,
+  "slot": 4.15,
+  "budget": 70,
+  "en": "In 2024, it went for about one point three billion dollars."
+ },
+ {
+  "line": 171,
+  "sp": "BUYER",
+  "start": 440.399,
+  "en_dur": 0.88,
+  "slot": 1.29,
+  "budget": 20,
+  "en": "One point three?"
+ },
+ {
+  "line": 172,
+  "sp": "LAWYER",
+  "start": 441.689,
+  "en_dur": 0.98,
+  "slot": 1.25,
+  "budget": 19,
+  "en": "Take it or leave it."
+ },
+ {
+  "line": 173,
+  "sp": "BUYER",
+  "start": 442.943,
+  "en_dur": 0.66,
+  "slot": 1.13,
+  "budget": 17,
+  "en": "Will he mind?"
+ },
+ {
+  "line": 174,
+  "sp": "LAWYER",
+  "start": 444.074,
+  "en_dur": 0.7,
+  "slot": 1.29,
+  "budget": 20,
+  "en": "He's in prison."
+ },
+ {
+  "line": 175,
+  "sp": "NARRATOR",
+  "start": 445.364,
+  "en_dur": 2.0,
+  "slot": 2.45,
+  "budget": 40,
+  "en": "Not a bad return on five hundred million."
+ },
+ {
+  "line": 176,
+  "sp": "NARRATOR",
+  "start": 447.816,
+  "en_dur": 1.92,
+  "slot": 2.44,
+  "budget": 40,
+  "en": "So what are those same shares worth today?"
+ },
+ {
+  "line": 177,
+  "sp": "NARRATOR",
+  "start": 450.26,
+  "en_dur": 4.46,
+  "slot": 4.94,
+  "budget": 84,
+  "en": "By our math from the filing: about thirty-seven billion at the IPO price."
+ },
+ {
+  "line": 178,
+  "sp": "NARRATOR",
+  "start": 455.205,
+  "en_dur": 1.56,
+  "slot": 3.31,
+  "budget": 55,
+  "en": "Close to fifty at the opening trade."
+ },
+ {
+  "line": 179,
+  "sp": "INMATE",
+  "start": 458.512,
+  "en_dur": 1.86,
+  "slot": 2.23,
+  "budget": 36,
+  "en": "Hey. Didn't you own that?"
+ },
+ {
+  "line": 180,
+  "sp": "SBF",
+  "start": 460.739,
+  "en_dur": 0.5,
+  "slot": 0.91,
+  "budget": 13,
+  "en": "For a while."
+ },
+ {
+  "line": 181,
+  "sp": "INMATE",
+  "start": 461.645,
+  "en_dur": 0.5,
+  "slot": 1.07,
+  "budget": 16,
+  "en": "What happened?"
+ },
+ {
+  "line": 182,
+  "sp": "SBF",
+  "start": 462.714,
+  "en_dur": 1.22,
+  "slot": 1.6,
+  "budget": 25,
+  "en": "Everything else."
+ },
+ {
+  "line": 183,
+  "sp": "NARRATOR",
+  "start": 464.313,
+  "en_dur": 2.4,
+  "slot": 2.92,
+  "budget": 48,
+  "en": "An appeals court upheld his conviction in June."
+ },
+ {
+  "line": 184,
+  "sp": "NARRATOR",
+  "start": 467.228,
+  "en_dur": 1.64,
+  "slot": 2.15,
+  "budget": 35,
+  "en": "He has asked for a presidential pardon."
+ },
+ {
+  "line": 185,
+  "sp": "NARRATOR",
+  "start": 469.374,
+  "en_dur": 1.88,
+  "slot": 2.38,
+  "budget": 39,
+  "en": "And on Thursday, he could only watch."
+ },
+ {
+  "line": 186,
+  "sp": "NARRATOR",
+  "start": 471.751,
+  "en_dur": 1.58,
+  "slot": 2.04,
+  "budget": 33,
+  "en": "But he isn't the one this story is about."
+ },
+ {
+  "line": 187,
+  "sp": "NARRATOR",
+  "start": 473.793,
+  "en_dur": 1.2,
+  "slot": 3.97,
+  "budget": 67,
+  "en": "Let's go back to the machine."
+ },
+ {
+  "line": 188,
+  "sp": "NARRATOR",
+  "start": 477.761,
+  "en_dur": 1.02,
+  "slot": 1.65,
+  "budget": 26,
+  "en": "Follow the money to Memphis."
+ },
+ {
+  "line": 189,
+  "sp": "NARRATOR",
+  "start": 479.414,
+  "en_dur": 1.84,
+  "slot": 2.17,
+  "budget": 35,
+  "en": "Colossus was built to train Grok."
+ },
+ {
+  "line": 190,
+  "sp": "NARRATOR",
+  "start": 481.583,
+  "en_dur": 4.02,
+  "slot": 4.47,
+  "budget": 76,
+  "en": "And to power it fast, xAI ran gas turbines right on site."
+ }
+]
