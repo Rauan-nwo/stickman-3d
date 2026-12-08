@@ -1,0 +1,26 @@
+[
+ {
+  "out": "raw/bache_clean.png",
+  "promptFile": "prompts/bache_clean.txt",
+  "refs": [
+   "raw/bache.png"
+  ],
+  "refMode": "match"
+ },
+ {
+  "out": "raw/town80_clean.png",
+  "promptFile": "prompts/town80_clean.txt",
+  "refs": [
+   "raw/town80.png"
+  ],
+  "refMode": "match"
+ },
+ {
+  "out": "raw/congress_clean.png",
+  "promptFile": "prompts/congress_clean.txt",
+  "refs": [
+   "refs/l3_congress.png"
+  ],
+  "refMode": "match"
+ }
+]

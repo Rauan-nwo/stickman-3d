@@ -1,0 +1,255 @@
+{tempo=0.92} [mysterious] What if you tried to buy [emphasis] all the silver in the world?
+{tempo=0.92} [amused] Not a ring.
+{tempo=0.92} [amused] Not a coin.
+{tempo=0.9 gap=0.5} [mysterious] [emphasis] All of it.
+{tempo=0.98} [curious] Sounds impossible, right?
+{tempo=1.06 gap=0.3} [excited] Two brothers from Texas [emphasis] actually tried.
+{tempo=1.04} [confident] And for a few weeks in 1980, [break] it looked like they were winning.
+{tempo=1.04} [serious] March twenty-seventh, 1980.
+{tempo=1.04} [confident] New York.
+{tempo=1.02} [mysterious] The silver trading floor.
+{tempo=1.0} [shocked] The price of silver is falling by half.
+{tempo=0.9 gap=0.5} [serious] In one day.
+{tempo=1.1} [excited] Phones are ringing.
+{tempo=1.1} [excited] Brokers are running.
+{tempo=0.96} [serious] And the two richest buyers in the room… [break] just ran out of cash.
+{tempo=1.0} [surprised] By some accounts, they were losing about [emphasis] a million dollars a minute.
+[BROKER] [worried] Where are the Hunts?
+[CLERK] [indifferent] Broke.
+[BROKER] [surprised] They own a mountain of silver!
+[CLERK] [bored] That's the problem.
+{tempo=1.14 gap=0.3} [excited] In the next eleven minutes, you'll find out: why a family of oil billionaires stopped trusting money, how they piled up about two hundred million ounces of silver, why grandmas across America melted their spoons, how the exchange changed the rules in the middle of the game, and why the people they fought ended up saving them.
+{tempo=1.0 gap=0.3} [curious] But first — [break] where does a family like that even come from?
+{tempo=0.96} [warm] East Texas.
+{tempo=0.96} [warm] 1930.
+{tempo=1.0} [calm] Dust, heat, and a hole in the ground that just started [emphasis] spitting oil.
+{tempo=1.0} [confident] A gambler named H. L. Hunt buys it.
+{tempo=1.0} [amused] The legend says he won it in a poker game.
+{tempo=1.02 gap=0.45} [sarcastic] The truth is less fun: a little cash up front — and a promise to pay the rest [emphasis] out of the oil.
+[JOINER] [skeptical] Cash?
+[HUNT] [confident] Some. The rest — from the oil.
+[JOINER] [confused] What oil?
+[HUNT] [amused] Exactly.
+{tempo=1.0 gap=0.1} [surprised] That hole sat on one of the biggest oil fields in America.
+{tempo=1.04} [confident] By 1957, Fortune ranked him among the eight richest people in the country.
+{tempo=1.0} [sarcastic] And he lived like it was still 1930.
+{tempo=1.0} [amused] He reportedly carried his lunch to work in a [emphasis] paper bag.
+{tempo=1.04 gap=0.1} [confident] Fifteen children.
+{tempo=1.04} [surprised] Three wives.
+{tempo=1.0 gap=0.45} [sarcastic] Let's just say — it's complicated.
+{tempo=0.96 gap=0.1} [serious] But his real inheritance wasn't oil.
+{tempo=0.98} [mysterious] It was an idea: [break] banks can fail, governments can't be trusted, and paper money is just a promise.
+{tempo=1.0} [serious] Two of his sons took that idea [emphasis] very seriously.
+{tempo=1.04} [amused] Bunker — big, stubborn, crazy about racehorses.
+{tempo=1.0} [calm] Herbert — quiet, careful, the one with the numbers.
+{tempo=1.0 gap=0.3} [mysterious] And in the early seventies, the world gave them two reasons to believe their father.
+{tempo=1.04} [excited] Reason one: Libya.
+{tempo=1.04} [confident] 1961.
+{tempo=1.06} [excited] Bunker and the oil company BP strike oil in the Libyan desert.
+{tempo=1.0} [amused] Not a little oil.
+{tempo=1.02 gap=0.45} [delighted] The biggest field in Africa at the time.
+{tempo=1.04} [confident] By some estimates, it made him one of the richest men alive.
+{tempo=0.96} [mysterious] Then a young colonel named Gaddafi takes power.
+{tempo=0.9} [serious] June eleventh, 1973.
+{tempo=0.88} [serious] Libya takes Bunker's share.
+[RADIO] [serious] As of today — the field belongs to Libya.
+[BUNKER] [confused] Can they do that?
+[LAWYER] [indifferent] They just did.
+{tempo=0.96 gap=0.1} [serious] Reason two came from home.
+{tempo=0.96} [calm] August 1971.
+{tempo=0.98} [serious] President Nixon goes on TV: [break] from now on, dollars can't be swapped for gold.
+{tempo=1.0} [amused] Most families watching that night just shrugged.
+[WIFE] [curious] Does that change anything?
+[HUSBAND] [bored] Pass the potatoes.
+{tempo=0.96 gap=0.1} [serious] The Hunts didn't shrug.
+{tempo=0.96} [sarcastic] In their eyes, the dollar was now backed by… [break] trust.
+{tempo=0.96} [serious] One government had taken their oil.
+{tempo=0.98} [worried] The other could print money whenever it wanted.
+{tempo=0.96} [confident] So they needed something nobody could take away.
+{tempo=0.9 gap=0.45} [mysterious] [soft tone] Something you could [emphasis] hold.
+{tempo=1.02} [confident] Gold was the obvious choice.
+{tempo=1.02 gap=0.45} [sarcastic] Except Americans weren't allowed to own gold bars.
+{tempo=1.02} [surprised] Not until the end of 1974.
+{tempo=1.0} [amused] So the brothers looked at gold's little brother.
+{tempo=0.96 gap=0.45} [mysterious] Silver.
+{tempo=1.06} [excited] Silver was everywhere.
+{tempo=1.1} [delighted] Coins, rings, grandma's forks.
+{tempo=1.04} [surprised] Even photo film needed silver to work.
+{tempo=1.0} [serious] But here's the key: [break] the silver market was [emphasis] tiny next to gold.
+{tempo=1.0} [confident] One rich enough buyer could push the price all by himself.
+{tempo=0.96} [mysterious] And the Hunts didn't buy silver like Wall Street does — [break] on paper.
+{tempo=1.04} [calm] Most traders buy a contract — a promise of silver later — and sell it before the date.
+{tempo=0.98} [confident] The Hunts waited for the date [break] and said: "Give us the [emphasis] metal."
+[BROKER] [skeptical] Nobody takes delivery.
+[HERBERT] [calm] We do.
+{tempo=1.06 gap=0.1} [excited] Trucks full of bars.
+{tempo=1.06} [excited] Vaults in Switzerland.
+{tempo=1.04} [amused] Biographers even tell a story: three cargo jets, forty million ounces, and a dozen cowboys with rifles.
+{tempo=1.0} [skeptical] We did the math.
+{tempo=1.0 gap=0.45} [sarcastic] That's about [emphasis] thirty flights, not three.
+{tempo=1.0} [curious] The cowboys?
+{tempo=1.0 gap=0.45} [amused] We'll allow it.
+{tempo=1.06} [excited] They started around 1973, when an ounce cost about two dollars.
+{tempo=1.06} [confident] By the end of that year — about twenty million ounces.
+{tempo=1.0} [mysterious] As the story goes, the price soon more than doubled — to about seven dollars.
+{tempo=1.02} [serious] And then Mexico, one of the world's biggest silver producers, dumped its reserves on the market.
+{tempo=0.94 gap=0.45} [worried] The price fell back to about four.
+[MEXICO OFFICIAL] [serious] Enough.
+{tempo=1.0} [confident] A clear signal.
+{tempo=1.0 gap=0.45} [calm] Most people would have taken the profit and walked away.
+{tempo=1.0} [amused] The Hunts saw a [emphasis] discount.
+{tempo=1.02 gap=0.45} [excited] And doubled down.
+{tempo=0.92} [sad] Their father died in 1974.
+{tempo=0.96 gap=0.45} [serious] The brothers kept buying.
+{tempo=1.04} [mysterious] Then, in the summer of 1979, they found partners: [break] two Saudi sheikhs, and a new company, reportedly registered in Bermuda.
+[SHEIKH] [calm] How much silver do you want?
+[BUNKER] [confident] Yes.
+{tempo=1.0 gap=0.1} [surprised] Their main broker, Baytch, lent them more than two hundred thirty million dollars.
+{tempo=1.04} [excited] Now watch the counter.
+{tempo=1.1} [excited] July 1979: about one hundred twenty-three million ounces.
+{tempo=1.1} [delighted] New Year's Day, 1980: about one hundred ninety-five million.
+{tempo=1.0} [confident] That's six thousand tons.
+{tempo=1.0 gap=0.45} [surprised] A cube of solid silver as tall as a three-story building.
+{tempo=0.98} [serious] By some estimates, up to a third of the silver on the market.
+{tempo=1.06} [curious] And the price?
+{tempo=1.06 gap=0.45} [excited] Watch.
+{tempo=1.12} [excited] January 1979: six dollars.
+{tempo=1.12} [excited] September: eleven.
+{tempo=1.12} [delighted] New Year's Eve: thirty-four.
+{tempo=1.1} [surprised] January eighteenth, 1980: [emphasis] almost fifty.
+{tempo=1.06} [excited] Eight times more in one year.
+{tempo=1.04} [proud] On paper, the Hunts' pile was worth almost ten billion dollars.
+{tempo=1.06} [amused] And America went silver crazy.
+{tempo=1.08} [excited] Families lined up with grandma's teapots.
+{tempo=1.06} [amused] People melted old coins: a silver quarter from the sixties now held almost nine dollars of metal.
+[GRANDMA] [shocked] That's my wedding silver!
+[GRANDSON] [amused] That's my new car, Grandma.
+{tempo=1.04 gap=0.1} [surprised] In one New York suburb, home break-ins for silver shot up.
+{tempo=1.02} [worried] Photo film got pricier, and film makers took heavy losses.
+{tempo=0.96} [serious] In England, the film maker Ilford reportedly had to cut jobs.
+{tempo=0.94} [sad] Workers losing their jobs — because two Texans were buying metal on the other side of the ocean.
+{tempo=1.0} [curious] And Bunker?
+{tempo=1.02 gap=0.45} [sarcastic] Bunker kept buying.
+{tempo=0.9 gap=1.4} [MONEYMAN] Okay. [break] Let's take a breath.
+{tempo=0.9 gap=0.6} [MONEYMAN] Go to your kitchen.
+{tempo=0.9 gap=0.35} [MONEYMAN] Open the drawer with the "good" spoons.
+{tempo=0.9 gap=0.6} [MONEYMAN] [amused] You know the one.
+{tempo=0.9 gap=0.6} [MONEYMAN] [curious] Got an old silver dollar in there?
+{tempo=0.9 gap=0.4} [MONEYMAN] In January 1980, the metal in it was worth about [emphasis] thirty-eight dollars.
+{tempo=0.9 gap=0.7} [MONEYMAN] And that peak — almost fifty an ounce?
+{tempo=0.9 gap=0.6} [MONEYMAN] In today's money, that's [emphasis] over two hundred.
+{tempo=0.9 gap=0.8} [MONEYMAN] So here's my question.
+{tempo=0.9 gap=0.6} [MONEYMAN] You're Bunker Hunt.
+{tempo=0.9 gap=0.35} [MONEYMAN] You're up billions.
+{tempo=0.9 gap=0.7} [MONEYMAN] [curious] Do you sell?
+{tempo=0.9 gap=0.8} [MONEYMAN] Tell me in the comments.
+{tempo=0.9 gap=0.4} [MONEYMAN] Honestly.
+{tempo=0.9 gap=0.9} [MONEYMAN] [soft tone] Because the Hunts didn't.
+{tempo=0.96 gap=0.7} [mysterious] But somebody else was doing the math, too.
+{tempo=0.98} [mysterious] Here's what people outside didn't see.
+{tempo=1.02} [serious] For years, banks and traders had sold silver they didn't have — [break] promises to deliver later.
+{tempo=1.0} [confident] On one side of the scale — real metal.
+{tempo=1.0} [skeptical] On the other — promises.
+{tempo=0.98 gap=0.45} [sarcastic] A lot [emphasis] more promises.
+{tempo=1.02} [calm] Normally, that's fine.
+{tempo=1.02} [confident] Nobody asks for the metal.
+{tempo=0.92} [mysterious] But the Hunts [emphasis] asked.
+{tempo=1.04} [serious] According to the regulators, by the end of 1979 the Hunts and their allies held over half the silver in the exchange's warehouses.
+[TRADER] [worried] We have to buy back silver.
+[AIDE] [skeptical] From who?
+{gap=0.45} [TRADER] [resigned] From them.
+{tempo=1.02 gap=0.1} [confident] So in October 1979, the New York exchange, COMEX, set up a special silver committee.
+{tempo=1.0} [serious] Its chairman — Andrew Brimmer, a former governor of the Federal Reserve.
+{tempo=0.96} [mysterious] Meeting after meeting.
+{tempo=0.94 gap=0.45} [mysterious] [soft tone] Behind closed doors.
+{tempo=1.0} [skeptical] By some counts, more than twenty.
+{tempo=0.96 gap=0.3} [serious] And they came to one conclusion: [break] the game had to change.
+{tempo=1.02} [serious] First, they made betting on credit more expensive.
+{tempo=1.04} [confident] January seventh, 1980: [break] no one may hold more than ten million ounces in contracts.
+{tempo=1.0} [sarcastic] The Hunts held [emphasis] many times that.
+{tempo=1.04} [excited] January twenty-first: the big one.
+{tempo=0.92 gap=0.45} [serious] [emphasis] "Liquidation only."
+{tempo=1.0} [confident] You can sell.
+{tempo=0.96 gap=0.45} [serious] You [emphasis] can't buy.
+{tempo=1.04} [amused] Imagine a boxing match.
+{tempo=1.04} [excited] One guy is winning.
+{tempo=1.02} [sarcastic] And the referee says: [break] "New rule. No more punching. Only blocking."
+[BUNKER] [skeptical] Since when?
+[REFEREE] [sarcastic] Since you started winning.
+{tempo=0.96 gap=0.1} [curious] Was that saving the market — [break] or saving the players?
+{tempo=0.96 gap=0.45} [calm] People still argue.
+{tempo=1.02} [skeptical] Critics pointed out that some exchange directors came from firms on the other side of the Hunts' bets.
+{tempo=1.0} [serious] And in March, Washington tightened credit for speculation.
+{tempo=0.94} [worried] The price started sliding.
+{tempo=0.92 gap=0.45} [serious] And the Hunts' mountain had a weak spot: [break] it was built on [emphasis] borrowed money.
+{tempo=1.06} [confident] Here's how borrowing on silver works.
+{tempo=1.08} [calm] You hand the bank silver as a pledge.
+{tempo=1.08} [confident] The bank hands you cash.
+{tempo=1.06} [serious] If silver falls, the bank calls: "Your pledge is worth less. [break] Send money."
+{tempo=1.04} [confident] That call has a name: [break] a margin call.
+{tempo=0.9} [serious] March twenty-fifth.
+{tempo=0.9} [sad] Herbert tells the lenders: [break] there's no more money.
+{tempo=0.96} [serious] March twenty-sixth.
+{tempo=1.0} [surprised] Tiffany runs a full-page ad in the New York Times.
+{tempo=0.94} [serious] One word in big letters: [break] "Unconscionable."
+[BUNKER] [confused] Is that… bad?
+[HERBERT] [calm] It's not a compliment.
+{tempo=0.88 gap=0.1} [serious] March twenty-seventh.
+{tempo=0.86 gap=0.5} [shocked] Silver Thursday.
+{tempo=0.92} [serious] The Hunts owe Baytch about one hundred twenty-two million dollars they can't cover.
+{tempo=0.96} [worried] Now Baytch itself is in danger.
+{tempo=0.96} [serious] Trading in its own stock is halted.
+{tempo=1.0} [surprised] In Paul Volcker's telling, Baytch's boss called the head of the Federal Reserve and shouted: [break] "Close the market!"
+{tempo=0.88} [shocked] Silver falls from twenty-one dollars to ten-eighty.
+{tempo=0.86 gap=0.5} [serious] In one day.
+{tempo=0.96} [mysterious] Remember that trading floor from the beginning?
+{tempo=0.88 gap=0.5} [serious] [soft tone] This is that day.
+{tempo=1.0 gap=4.8} [amused] And now — [break] the strangest part.
+{tempo=1.02} [serious] If the Hunts went down, they could drag their brokers and banks down with them.
+{tempo=1.02} [mysterious] So that weekend, at a bankers' convention in Florida, thirteen banks made a deal.
+{tempo=1.0} [surprised] They lent the family's oil company [emphasis] one point one billion dollars.
+{tempo=1.0} [sarcastic] On one condition: [break] no more silver speculation.
+[BANKER] [calm] Sign here. And here. And promise — no silver.
+[BUNKER] [sad] Not even a spoon?
+{tempo=1.02 gap=0.1} [confident] The head of the Fed, Paul Volcker, was there while the deal was talked over.
+{tempo=1.0} [calm] He later testified that he didn't start it or guide it.
+{tempo=1.02} [amused] The story goes he showed up with a shirt pulled over his [emphasis] pajamas.
+{tempo=0.94 gap=0.5} [mysterious] So the system the Hunts didn't trust… [break] ended up rescuing them.
+{tempo=0.9 gap=0.5} [sarcastic] To rescue itself.
+{tempo=0.96} [calm] In Congress, Herbert said: [break] "At no time did I attempt to corner, squeeze or manipulate the silver market."
+{tempo=0.98} [amused] Asked how much he was worth, Bunker said: [break] "People who know how much they're worth aren't usually worth that much."
+{tempo=0.98} [sarcastic] And he reportedly added: [break] "A billion dollars isn't what it used to be."
+{tempo=0.94 gap=0.1} [serious] Then came the lawsuits.
+{tempo=0.94} [serious] 1988.
+{tempo=0.98} [calm] A Peruvian state metals company sued.
+{tempo=0.92} [serious] A New York jury found the brothers liable for conspiring to manipulate the silver market.
+{tempo=0.96} [confident] The bill — about one hundred thirty-four million dollars.
+{tempo=0.96} [calm] To be clear: this was a civil case.
+{tempo=0.94 gap=0.45} [serious] Nobody went to prison.
+{tempo=0.9} [sad] A month later, Bunker and Herbert filed for bankruptcy.
+{tempo=0.96} [resigned] Five hundred eighty racehorses went under the hammer — for almost forty-seven million dollars.
+{tempo=0.94} [sad] Then the ancient coins.
+{tempo=0.96} [serious] And in 1989, regulators fined them and banned them from trading commodities.
+{tempo=0.9} [serious] From more than five billion dollars… [break] to about a billion, or less.
+{tempo=1.0 gap=0.45} [amused] Which, to be fair, [break] is still a billion.
+{tempo=1.0} [mysterious] For forty-five years, the Hunts' record held.
+{tempo=1.04} [excited] Then, on October ninth, 2025, silver finally broke fifty dollars again.
+{tempo=1.06} [surprised] In January 2026, it hit about one hundred twenty-one.
+{tempo=0.96} [shocked] The very next day, it crashed by about thirty percent, as traders were forced to sell.
+{tempo=1.0} [curious] Sound familiar?
+{tempo=1.02} [confident] And it's not only silver.
+{tempo=1.02} [skeptical] In 2021, during the GameStop craze, some trading apps suddenly blocked buying.
+{tempo=1.0 gap=0.45} [curious] Selling?
+{tempo=1.02} [sarcastic] Go right ahead.
+{tempo=1.0 gap=0.1} [curious] Today?
+{tempo=1.0 gap=0.45} [calm] About forty.
+{tempo=1.04} [excited] And here's the twist.
+{tempo=1.0} [confident] In today's money, the Hunts' peak was over two hundred dollars an ounce.
+{tempo=0.96} [amused] So even that 2026 record… [break] wasn't even close.
+{tempo=0.94} [calm] So what did the Hunts really do?
+{tempo=0.96} [mysterious] They asked a simple question: if everyone is selling promises of silver… [break] is there enough real silver behind them?
+{tempo=0.9} [serious] The answer was no.
+{tempo=0.96} [calm] And when they got too close to proving it, [break] the rules changed in the middle of the game.
+{tempo=0.98 gap=0.4} [curious] So — were they greedy manipulators?
+{tempo=0.98 gap=0.45} [curious] Or the guys who found the crack in the system?
+{tempo=0.98 gap=0.3} [warm] Tell me in the comments.

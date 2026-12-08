@@ -1,0 +1,10 @@
+[
+ {
+  "out": "raw/court88.png",
+  "promptFile": "prompts/court88.txt",
+  "refs": [
+   "refs/l2_courtroom.png"
+  ],
+  "refMode": "match"
+ }
+]

@@ -1,0 +1,18 @@
+[
+ {
+  "out": "raw/mex_office_chairs_clean.png",
+  "promptFile": "prompts/mex_office_chairs_clean.txt",
+  "refs": [
+   "raw/mex_office_v2.png"
+  ],
+  "refMode": "match"
+ },
+ {
+  "out": "raw/comex_board_chairs_clean.png",
+  "promptFile": "prompts/comex_board_chairs_clean.txt",
+  "refs": [
+   "raw/comex_board.png"
+  ],
+  "refMode": "match"
+ }
+]

@@ -1,0 +1,10 @@
+[
+ {
+  "out": "raw/comex_floor_empty.png",
+  "promptFile": "prompts/comex_floor_empty.txt",
+  "refs": [
+   "raw/comex_floor.png"
+  ],
+  "refMode": "match"
+ }
+]

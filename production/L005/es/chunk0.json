@@ -1,0 +1,569 @@
+[
+ {
+  "line": 1,
+  "sp": "NARRATOR",
+  "start": 0,
+  "en_dur": 2.5,
+  "slot": 2.9,
+  "budget": 48,
+  "en": "What if you tried to buy all the silver in the world?"
+ },
+ {
+  "line": 2,
+  "sp": "NARRATOR",
+  "start": 2.905,
+  "en_dur": 0.5,
+  "slot": 1.01,
+  "budget": 15,
+  "en": "Not a ring."
+ },
+ {
+  "line": 3,
+  "sp": "NARRATOR",
+  "start": 3.918,
+  "en_dur": 0.56,
+  "slot": 1.42,
+  "budget": 22,
+  "en": "Not a coin."
+ },
+ {
+  "line": 4,
+  "sp": "NARRATOR",
+  "start": 5.335,
+  "en_dur": 0.5,
+  "slot": 0.73,
+  "budget": 10,
+  "en": "All of it."
+ },
+ {
+  "line": 5,
+  "sp": "NARRATOR",
+  "start": 6.069,
+  "en_dur": 1.3,
+  "slot": 1.83,
+  "budget": 30,
+  "en": "Sounds impossible, right?"
+ },
+ {
+  "line": 6,
+  "sp": "NARRATOR",
+  "start": 7.904,
+  "en_dur": 1.92,
+  "slot": 2.36,
+  "budget": 39,
+  "en": "Two brothers from Texas actually tried."
+ },
+ {
+  "line": 7,
+  "sp": "NARRATOR",
+  "start": 10.267,
+  "en_dur": 2.66,
+  "slot": 3.09,
+  "budget": 51,
+  "en": "And for a few weeks in 1980, it looked like they were winning."
+ },
+ {
+  "line": 8,
+  "sp": "NARRATOR",
+  "start": 13.352,
+  "en_dur": 1.8,
+  "slot": 2.25,
+  "budget": 37,
+  "en": "March twenty-seventh, 1980."
+ },
+ {
+  "line": 9,
+  "sp": "NARRATOR",
+  "start": 15.606,
+  "en_dur": 0.42,
+  "slot": 0.83,
+  "budget": 12,
+  "en": "New York."
+ },
+ {
+  "line": 10,
+  "sp": "NARRATOR",
+  "start": 16.436,
+  "en_dur": 1.08,
+  "slot": 1.52,
+  "budget": 24,
+  "en": "The silver trading floor."
+ },
+ {
+  "line": 11,
+  "sp": "NARRATOR",
+  "start": 17.953,
+  "en_dur": 1.66,
+  "slot": 2.38,
+  "budget": 39,
+  "en": "The price of silver is falling by half."
+ },
+ {
+  "line": 12,
+  "sp": "NARRATOR",
+  "start": 20.335,
+  "en_dur": 0.56,
+  "slot": 0.97,
+  "budget": 14,
+  "en": "In one day."
+ },
+ {
+  "line": 13,
+  "sp": "NARRATOR",
+  "start": 21.308,
+  "en_dur": 0.58,
+  "slot": 1.03,
+  "budget": 15,
+  "en": "Phones are ringing."
+ },
+ {
+  "line": 14,
+  "sp": "NARRATOR",
+  "start": 22.341,
+  "en_dur": 0.66,
+  "slot": 1.05,
+  "budget": 16,
+  "en": "Brokers are running."
+ },
+ {
+  "line": 15,
+  "sp": "NARRATOR",
+  "start": 23.396,
+  "en_dur": 2.94,
+  "slot": 3.49,
+  "budget": 59,
+  "en": "And the two richest buyers in the room… just ran out of cash."
+ },
+ {
+  "line": 16,
+  "sp": "NARRATOR",
+  "start": 26.89,
+  "en_dur": 2.84,
+  "slot": 3.18,
+  "budget": 53,
+  "en": "By some accounts, they were losing about a million dollars a minute."
+ },
+ {
+  "line": 17,
+  "sp": "BROKER",
+  "start": 30.067,
+  "en_dur": 0.72,
+  "slot": 1.2,
+  "budget": 18,
+  "en": "Where are the Hunts?"
+ },
+ {
+  "line": 18,
+  "sp": "CLERK",
+  "start": 31.271,
+  "en_dur": 0.18,
+  "slot": 0.73,
+  "budget": 10,
+  "en": "Broke."
+ },
+ {
+  "line": 19,
+  "sp": "BROKER",
+  "start": 32.003,
+  "en_dur": 1.22,
+  "slot": 1.71,
+  "budget": 27,
+  "en": "They own a mountain of silver!"
+ },
+ {
+  "line": 20,
+  "sp": "CLERK",
+  "start": 33.715,
+  "en_dur": 0.72,
+  "slot": 1.35,
+  "budget": 21,
+  "en": "That's the problem."
+ },
+ {
+  "line": 21,
+  "sp": "NARRATOR",
+  "start": 35.065,
+  "en_dur": 14.7,
+  "slot": 15.11,
+  "budget": 262,
+  "en": "In the next eleven minutes, you'll find out: why a family of oil billionaires stopped trusting money, how they piled up about two hundred million ounces of silver, why grandmas across America melted their spoons, how the exchange changed the rules in the middle of the game, and why the people they fought ended up saving them."
+ },
+ {
+  "line": 22,
+  "sp": "NARRATOR",
+  "start": 50.178,
+  "en_dur": 2.8,
+  "slot": 3.97,
+  "budget": 67,
+  "en": "But first — where does a family like that even come from?"
+ },
+ {
+  "line": 23,
+  "sp": "NARRATOR",
+  "start": 54.147,
+  "en_dur": 0.48,
+  "slot": 1.06,
+  "budget": 16,
+  "en": "East Texas."
+ },
+ {
+  "line": 24,
+  "sp": "NARRATOR",
+  "start": 55.204,
+  "en_dur": 0.3,
+  "slot": 1.14,
+  "budget": 17,
+  "en": "1930."
+ },
+ {
+  "line": 25,
+  "sp": "NARRATOR",
+  "start": 56.34,
+  "en_dur": 3.98,
+  "slot": 4.42,
+  "budget": 75,
+  "en": "Dust, heat, and a hole in the ground that just started spitting oil."
+ },
+ {
+  "line": 26,
+  "sp": "NARRATOR",
+  "start": 60.758,
+  "en_dur": 2.1,
+  "slot": 2.39,
+  "budget": 39,
+  "en": "A gambler named H. L. Hunt buys it."
+ },
+ {
+  "line": 27,
+  "sp": "NARRATOR",
+  "start": 63.152,
+  "en_dur": 1.7,
+  "slot": 2.29,
+  "budget": 37,
+  "en": "The legend says he won it in a poker game."
+ },
+ {
+  "line": 28,
+  "sp": "NARRATOR",
+  "start": 65.443,
+  "en_dur": 4.98,
+  "slot": 5.31,
+  "budget": 90,
+  "en": "The truth is less fun: a little cash up front — and a promise to pay the rest out of the oil."
+ },
+ {
+  "line": 29,
+  "sp": "JOINER",
+  "start": 70.757,
+  "en_dur": 0.22,
+  "slot": 0.73,
+  "budget": 10,
+  "en": "Cash?"
+ },
+ {
+  "line": 30,
+  "sp": "HUNT",
+  "start": 71.491,
+  "en_dur": 2.5,
+  "slot": 2.95,
+  "budget": 49,
+  "en": "Some. The rest — from the oil."
+ },
+ {
+  "line": 31,
+  "sp": "JOINER",
+  "start": 74.436,
+  "en_dur": 0.52,
+  "slot": 1.0,
+  "budget": 15,
+  "en": "What oil?"
+ },
+ {
+  "line": 32,
+  "sp": "HUNT",
+  "start": 75.439,
+  "en_dur": 0.24,
+  "slot": 0.88,
+  "budget": 13,
+  "en": "Exactly."
+ },
+ {
+  "line": 33,
+  "sp": "NARRATOR",
+  "start": 76.314,
+  "en_dur": 2.68,
+  "slot": 3.29,
+  "budget": 55,
+  "en": "That hole sat on one of the biggest oil fields in America."
+ },
+ {
+  "line": 34,
+  "sp": "NARRATOR",
+  "start": 79.602,
+  "en_dur": 4.2,
+  "slot": 4.53,
+  "budget": 77,
+  "en": "By 1957, Fortune ranked him among the eight richest people in the country."
+ },
+ {
+  "line": 35,
+  "sp": "NARRATOR",
+  "start": 84.136,
+  "en_dur": 1.78,
+  "slot": 2.48,
+  "budget": 41,
+  "en": "And he lived like it was still 1930."
+ },
+ {
+  "line": 36,
+  "sp": "NARRATOR",
+  "start": 86.616,
+  "en_dur": 2.64,
+  "slot": 2.98,
+  "budget": 50,
+  "en": "He reportedly carried his lunch to work in a paper bag."
+ },
+ {
+  "line": 37,
+  "sp": "NARRATOR",
+  "start": 89.6,
+  "en_dur": 0.66,
+  "slot": 1.15,
+  "budget": 17,
+  "en": "Fifteen children."
+ },
+ {
+  "line": 38,
+  "sp": "NARRATOR",
+  "start": 90.745,
+  "en_dur": 0.76,
+  "slot": 1.42,
+  "budget": 22,
+  "en": "Three wives."
+ },
+ {
+  "line": 39,
+  "sp": "NARRATOR",
+  "start": 92.17,
+  "en_dur": 1.48,
+  "slot": 2.02,
+  "budget": 33,
+  "en": "Let's just say — it's complicated."
+ },
+ {
+  "line": 40,
+  "sp": "NARRATOR",
+  "start": 94.19,
+  "en_dur": 2.16,
+  "slot": 2.63,
+  "budget": 43,
+  "en": "But his real inheritance wasn't oil."
+ },
+ {
+  "line": 41,
+  "sp": "NARRATOR",
+  "start": 96.818,
+  "en_dur": 5.78,
+  "slot": 6.25,
+  "budget": 107,
+  "en": "It was an idea: banks can fail, governments can't be trusted, and paper money is just a promise."
+ },
+ {
+  "line": 42,
+  "sp": "NARRATOR",
+  "start": 103.066,
+  "en_dur": 2.2,
+  "slot": 2.75,
+  "budget": 45,
+  "en": "Two of his sons took that idea very seriously."
+ },
+ {
+  "line": 43,
+  "sp": "NARRATOR",
+  "start": 105.811,
+  "en_dur": 3.36,
+  "slot": 3.82,
+  "budget": 64,
+  "en": "Bunker — big, stubborn, crazy about racehorses."
+ },
+ {
+  "line": 44,
+  "sp": "NARRATOR",
+  "start": 109.633,
+  "en_dur": 3.28,
+  "slot": 3.85,
+  "budget": 65,
+  "en": "Herbert — quiet, careful, the one with the numbers."
+ },
+ {
+  "line": 45,
+  "sp": "NARRATOR",
+  "start": 113.485,
+  "en_dur": 3.5,
+  "slot": 4.75,
+  "budget": 80,
+  "en": "And in the early seventies, the world gave them two reasons to believe their father."
+ },
+ {
+  "line": 46,
+  "sp": "NARRATOR",
+  "start": 118.231,
+  "en_dur": 1.38,
+  "slot": 1.81,
+  "budget": 29,
+  "en": "Reason one: Libya."
+ },
+ {
+  "line": 47,
+  "sp": "NARRATOR",
+  "start": 120.039,
+  "en_dur": 0.68,
+  "slot": 1.32,
+  "budget": 21,
+  "en": "1961."
+ },
+ {
+  "line": 48,
+  "sp": "NARRATOR",
+  "start": 121.361,
+  "en_dur": 3.0,
+  "slot": 3.43,
+  "budget": 57,
+  "en": "Bunker and the oil company BP strike oil in the Libyan desert."
+ },
+ {
+  "line": 49,
+  "sp": "NARRATOR",
+  "start": 124.79,
+  "en_dur": 0.88,
+  "slot": 1.56,
+  "budget": 25,
+  "en": "Not a little oil."
+ },
+ {
+  "line": 50,
+  "sp": "NARRATOR",
+  "start": 126.347,
+  "en_dur": 1.62,
+  "slot": 2.0,
+  "budget": 32,
+  "en": "The biggest field in Africa at the time."
+ },
+ {
+  "line": 51,
+  "sp": "NARRATOR",
+  "start": 128.349,
+  "en_dur": 2.68,
+  "slot": 3.06,
+  "budget": 51,
+  "en": "By some estimates, it made him one of the richest men alive."
+ },
+ {
+  "line": 52,
+  "sp": "NARRATOR",
+  "start": 131.411,
+  "en_dur": 2.24,
+  "slot": 2.76,
+  "budget": 46,
+  "en": "Then a young colonel named Gaddafi takes power."
+ },
+ {
+  "line": 53,
+  "sp": "NARRATOR",
+  "start": 134.17,
+  "en_dur": 2.1,
+  "slot": 2.71,
+  "budget": 45,
+  "en": "June eleventh, 1973."
+ },
+ {
+  "line": 54,
+  "sp": "NARRATOR",
+  "start": 136.88,
+  "en_dur": 1.52,
+  "slot": 1.96,
+  "budget": 32,
+  "en": "Libya takes Bunker's share."
+ },
+ {
+  "line": 55,
+  "sp": "RADIO",
+  "start": 138.844,
+  "en_dur": 2.14,
+  "slot": 2.62,
+  "budget": 43,
+  "en": "As of today — the field belongs to Libya."
+ },
+ {
+  "line": 56,
+  "sp": "BUNKER",
+  "start": 141.46,
+  "en_dur": 0.96,
+  "slot": 1.31,
+  "budget": 20,
+  "en": "Can they do that?"
+ },
+ {
+  "line": 57,
+  "sp": "LAWYER",
+  "start": 142.769,
+  "en_dur": 0.96,
+  "slot": 1.26,
+  "budget": 19,
+  "en": "They just did."
+ },
+ {
+  "line": 58,
+  "sp": "NARRATOR",
+  "start": 144.027,
+  "en_dur": 1.44,
+  "slot": 1.87,
+  "budget": 30,
+  "en": "Reason two came from home."
+ },
+ {
+  "line": 59,
+  "sp": "NARRATOR",
+  "start": 145.896,
+  "en_dur": 1.3,
+  "slot": 1.99,
+  "budget": 32,
+  "en": "August 1971."
+ },
+ {
+  "line": 60,
+  "sp": "NARRATOR",
+  "start": 147.888,
+  "en_dur": 4.64,
+  "slot": 5.15,
+  "budget": 87,
+  "en": "President Nixon goes on TV: from now on, dollars can't be swapped for gold."
+ },
+ {
+  "line": 61,
+  "sp": "NARRATOR",
+  "start": 153.035,
+  "en_dur": 2.14,
+  "slot": 2.62,
+  "budget": 43,
+  "en": "Most families watching that night just shrugged."
+ },
+ {
+  "line": 62,
+  "sp": "WIFE",
+  "start": 155.651,
+  "en_dur": 1.06,
+  "slot": 1.66,
+  "budget": 26,
+  "en": "Does that change anything?"
+ },
+ {
+  "line": 63,
+  "sp": "HUSBAND",
+  "start": 157.31,
+  "en_dur": 0.82,
+  "slot": 1.52,
+  "budget": 24,
+  "en": "Pass the potatoes."
+ }
+]

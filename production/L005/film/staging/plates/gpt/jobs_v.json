@@ -1,0 +1,42 @@
+[
+ {
+  "out": "raw/comex_floor_empty.png",
+  "promptFile": "prompts/comex_floor_empty.txt",
+  "refs": [
+   "raw/comex_floor.png"
+  ],
+  "refMode": "match"
+ },
+ {
+  "out": "raw/court88.png",
+  "promptFile": "prompts/court88.txt",
+  "refs": [
+   "refs/l2_courtroom.png"
+  ],
+  "refMode": "match"
+ },
+ {
+  "out": "raw/mex_office_v2.png",
+  "promptFile": "prompts/mex_office_v2.txt",
+  "refs": [
+   "raw/mex_office.png"
+  ],
+  "refMode": "match"
+ },
+ {
+  "out": "raw/airfield_v2.png",
+  "promptFile": "prompts/airfield_v2.txt",
+  "refs": [
+   "raw/airfield.png"
+  ],
+  "refMode": "match"
+ },
+ {
+  "out": "raw/hunt_office_night.png",
+  "promptFile": "prompts/hunt_office_night.txt",
+  "refs": [
+   "raw/hunt_office.png"
+  ],
+  "refMode": "match"
+ }
+]

@@ -1,0 +1,461 @@
+{
+ "_note": "Музыка L005 (подача Топлеса v3, как L004) по подаче Топлеса (MOOD_MAP.md). Собрано build_spec.py — не править руками. tools/music_v2.py -> out/full_v2/music.wav + out/master.wav. t0/t1 — начала фраз или слово голоса {w, near, edge, dt}; смена куска — рез 80 мс (xf_default) или стоп; src auto — ровный кусок трека с сильной доли, не повторяющий взятые; hit — сильная доля трека src попадает в кадр film; tapestop — «остановка плёнки» в конце куска; stops — тишина; risers — шум до −5 LU к голосу с обрывом на слове; forward — только музыка, вперёд до уровня голоса; ramps — подъём к финалу; tail_s — хвост после картинки.",
+ "ref_lufs": -20.0,
+ "mood_gain_db": {
+  "intrigue": 0,
+  "detective": 0,
+  "curious": 0,
+  "light": 0,
+  "tension": 0,
+  "crash": 1.0,
+  "rally": 1.0,
+  "hope": 0.5,
+  "weighty": -2.0,
+  "list": 4.5,
+  "finale": 0,
+  "warm": 0
+ },
+ "beds": [
+  {
+   "id": "m01",
+   "mood": "intrigue",
+   "t0": 7.9,
+   "t1": 17.95,
+   "file": "inc-rising-tide",
+   "gain_db": -1,
+   "xf_in": 0,
+   "src": "auto",
+   "why": "хук: «What if you tried to buy all the silver…», «Not a ring. Not a coin. All of it.» — без музыки; подложка входит на «Two brothers from Texas actually tried»; 27.03.1980, зал COMEX"
+  },
+  {
+   "id": "m02",
+   "mood": "crash",
+   "t0": 17.95,
+   "t1": 35.06,
+   "file": "inc-long-note-three",
+   "src": "auto",
+   "why": "хук-пик: райзер в «The price of silver is falling by half» (тяжёлый удар на «half»), телефоны, брокеры; «Where are the Hunts? — Broke.» → стоп на «That's the problem.»"
+  },
+  {
+   "id": "m03",
+   "mood": "list",
+   "t0": 35.06,
+   "t1": 50.18,
+   "file": "inc-limit-70",
+   "src_exact": 112.87,
+   "why": "список «In the next eleven minutes…» — самый плотный кусок (+4.5 дБ), свист на каждый пункт"
+  },
+  {
+   "id": "m04",
+   "mood": "warm",
+   "t0": 50.18,
+   "t1": 94.19,
+   "file": "inc-dreamy-flashback",
+   "gain_db": -2,
+   "src": "auto",
+   "why": "«But first — where does a family like that even come from?» → гл. 1 «Отец»: Восточный Техас 1930, пыль, нефть, легенда о покере; «What oil? — Exactly.» — в тишине; Fortune 1957, обед в бумажном пакете, 15 детей (тёплый перебор арфы)"
+  },
+  {
+   "id": "m05",
+   "mood": "detective",
+   "t0": 94.19,
+   "t1": 117.23,
+   "file": "inc-galactic-rap",
+   "gain_db": -1,
+   "src": "auto",
+   "why": "«But his real inheritance wasn't oil» — идея: банки падают, бумага — обещание; сыновья Банкер и Херберт; «two reasons» → титр гл. 2"
+  },
+  {
+   "id": "m06",
+   "mood": "weighty",
+   "t0": 117.23,
+   "t1": 144.03,
+   "file": "inc-floating-cities",
+   "gain_db": -1.5,
+   "src": "auto",
+   "why": "гл. 2, удар 1: Ливия 1961, BP, крупнейшее поле Африки, Каддафи, 11.06.1973 «Libya takes Bunker's share», радио; «Can they do that?» → стоп на «They just did.»"
+  },
+  {
+   "id": "m07",
+   "mood": "light",
+   "t0": 144.03,
+   "t1": 172.96,
+   "file": "inc-clean-soul",
+   "gain_db": 1,
+   "xf_in": 0,
+   "src": "auto",
+   "why": "удар 2 «Reason two came from home»: гостиная 1971, Никсон по ТВ; «Pass the potatoes.» — в тишине; «The Hunts didn't shrug» → «backed by… trust», «Something you could hold»; титр гл. 3 — вперёд"
+  },
+  {
+   "id": "m08",
+   "mood": "curious",
+   "t0": 172.96,
+   "t1": 210.73,
+   "file": "inc-intuit",
+   "src": "auto",
+   "why": "гл. 3 «Why Silver»: золото нельзя до 1974, серебро везде (монеты, кольца, вилки, плёнка), рынок крошечный; контракт-обещание; «Give us the metal» — «Nobody takes delivery. — We do.»"
+  },
+  {
+   "id": "m09",
+   "mood": "light",
+   "t0": 210.73,
+   "t1": 226.85,
+   "file": "inc-night-cave",
+   "xf_in": 0,
+   "src": "auto",
+   "why": "грузовики, хранилища в Швейцарии, «три самолёта и ковбои» — «We did the math… The cowboys? We'll allow it.» (светлый щипковый кусок); титр гл. 4 — вперёд"
+  },
+  {
+   "id": "m10",
+   "mood": "detective",
+   "t0": 226.85,
+   "t1": 257.14,
+   "file": "inc-unwritten-return",
+   "src": "auto",
+   "why": "гл. 4 «The Pile»: 1973, $2 → $7, Мексика сбрасывает запасы «Enough.», «The Hunts saw a discount», отец умер в 1974"
+  },
+  {
+   "id": "m11",
+   "mood": "intrigue",
+   "t0": 257.14,
+   "t1": 291.8,
+   "file": "inc-babylon",
+   "src": "auto",
+   "why": "азарт скупки: саудовские шейхи, IMIC, «How much silver do you want? — Yes.», Bache даёт $230 млн, счётчик унций, куб в три этажа, треть рынка; титр гл. 5 — вперёд"
+  },
+  {
+   "id": "m12",
+   "mood": "rally",
+   "t0": 291.8,
+   "t1": 321.29,
+   "file": "inc-beauty-flow",
+   "gain_db": -2,
+   "src": "auto",
+   "why": "гл. 5 «The Fever» — эйфория: «And the price? Watch.» $6 → $11 → $34 → ≈ $50, ×8, $10 млрд на бумаге; «America went silver crazy», чайники, монеты в тигель; бабушка и внук"
+  },
+  {
+   "id": "m13",
+   "mood": "tension",
+   "t0": 321.29,
+   "t1": 339.39,
+   "file": "inc-crypto",
+   "gain_db": -1,
+   "src": "auto",
+   "why": "пик лихорадки и его цена: кражи в пригороде, плёнка дорожает, Ilford режет рабочие места; «And Bunker? Bunker kept buying.» → ПЕРЕДЫШКА (тишина)"
+  },
+  {
+   "id": "m14",
+   "mood": "tension",
+   "t0": 380.71,
+   "t1": 409.59,
+   "file": "inc-secrets-of-the-schoolyard",
+   "gain_db": -2,
+   "xf_in": 0,
+   "src": "auto",
+   "why": "выход из передышки — «‖ But somebody else was doing the math, too.» (новый трек после тишины) → гл. 7: обещания против металла, «But the Hunts asked», CFTC: больше половины"
+  },
+  {
+   "id": "m15",
+   "mood": "detective",
+   "t0": 409.59,
+   "t1": 432.59,
+   "file": "inc-stay-the-course",
+   "src": "auto",
+   "why": "нарастание: «We have to buy back silver. — From who? — From them.»; комитет COMEX, Бриммер, встречи за закрытыми дверями; «the game had to change»"
+  },
+  {
+   "id": "m16",
+   "mood": "tension",
+   "t0": 432.59,
+   "t1": 465.08,
+   "file": "inc-chase-pulse",
+   "gain_db": -3,
+   "src": "auto",
+   "why": "гл. 8 «Changing the Rules» (титр — вперёд): маржа, лимит 10 млн унций, «Liquidation only», бокс: «New rule… — Since when? — Since you started winning.»; «saving the market — or the players?»"
+  },
+  {
+   "id": "m17",
+   "mood": "tension",
+   "t0": 465.08,
+   "t1": 496.59,
+   "file": "inc-jerry-five",
+   "gain_db": -2,
+   "src": "auto",
+   "why": "нарастание: директора биржи с другой стороны сделки, кредит зажат, цена сползает, гора на заёмных; гл. 9 — как работает залог, margin call, 25.03 «no more money»"
+  },
+  {
+   "id": "m18",
+   "mood": "tension",
+   "t0": 496.59,
+   "t1": {
+    "w": "falls",
+    "near": 525.45
+   },
+   "file": "inc-rising-tide",
+   "gain_db": -1,
+   "src": "auto",
+   "why": "к главному пику: 26.03 Tiffany «Unconscionable» («Is that… bad?»), 27.03 «Silver Thursday», Bache должен $122 млн, торги остановлены, Волкер → райзер с обрывом на «falls»"
+  },
+  {
+   "id": "m19",
+   "mood": "crash",
+   "t0": {
+    "w": "falls",
+    "near": 525.45
+   },
+   "t1": 533.58,
+   "file": "inc-long-note-three",
+   "xf_in": 0,
+   "src": "auto",
+   "why": "ГЛАВНЫЙ ПИК: «Silver falls from twenty-one dollars to ten-eighty» (тяжёлый удар), «In one day», «Remember that trading floor… This is that day.» → ПАУЗА 4.8 с (тишина)"
+  },
+  {
+   "id": "m20",
+   "mood": "light",
+   "t0": 538.38,
+   "t1": 578.4,
+   "file": "inc-covert-affair",
+   "gain_db": -3,
+   "xf_in": 0,
+   "src": "auto",
+   "why": "ирония спасения: «And now — the strangest part», 13 банков, $1.1 млрд, «no silver» — «Not even a spoon?» в тишине; Волкер в пижаме; «ended up rescuing them. To rescue itself.»; титр гл. 12 — вперёд"
+  },
+  {
+   "id": "m21",
+   "mood": "weighty",
+   "t0": 578.4,
+   "t1": 612.25,
+   "file": "inc-night-docks-sax",
+   "gain_db": -1,
+   "src": "auto",
+   "why": "спад, гл. 12 «The Fall»: Конгресс («A billion dollars isn't what it used to be»), иски 1988, присяжные, $134 млн, «civil case», «Nobody went to prison»"
+  },
+  {
+   "id": "m22",
+   "mood": "weighty",
+   "t0": 612.25,
+   "t1": 636.86,
+   "file": "inc-dreamer",
+   "gain_db": -2,
+   "src": "auto",
+   "why": "банкротство, 580 скакунов под молоток, монеты, запрет торговать; «$5 млрд → около миллиарда» — «Which, to be fair, is still a billion.»; титр гл. 13 — вперёд"
+  },
+  {
+   "id": "m23",
+   "mood": "hope",
+   "t0": 636.86,
+   "t1": 666.75,
+   "file": "inc-destiny-day",
+   "gain_db": -1,
+   "src": "auto",
+   "why": "подъём «а сегодня»: рекорд 45 лет, 09.10.2025 снова $50, январь 2026 ≈ $121 и обвал −30 %, «Sound familiar?», GameStop 2021, «Today? About forty.»"
+  },
+  {
+   "id": "m24",
+   "mood": "finale",
+   "t0": 666.75,
+   "t1": 697.02,
+   "file": "inc-i-knew-a-guy",
+   "src_exact": 30.0,
+   "xf_out": 0,
+   "tail_fade": 2.0,
+   "why": "финал — один трек (тема канала): «And here's the twist» — $215+ в сегодняшних деньгах; гл. 14: вопрос, обещания и металл, «the rules changed»; к вопросу +3 дБ; «Or the guys who found the crack in the system?» — в тишине; «Tell me in the comments» — музыка возвращается, ложка под лампой, свет гаснет"
+  }
+ ],
+ "motifs": {
+  "crash": {
+   "file": "inc-danse-macabre-big-hit-1",
+   "src_exact": 0.48,
+   "dur": 3.0,
+   "fade_out": 1.5,
+   "gain_db": 0.0,
+   "dip_db": -14,
+   "dip_s": 1.5,
+   "why": "тяжёлый оркестровый удар — только два пика: хук (серебро падает вдвое) и серебряный четверг"
+  }
+ },
+ "stings": [
+  {
+   "kind": "crash",
+   "at": {
+    "w": "half",
+    "near": 19.35
+   },
+   "why": "хук-пик: «The price of silver is falling by half»"
+  },
+  {
+   "kind": "crash",
+   "at": {
+    "w": "falls",
+    "near": 525.45
+   },
+   "why": "главный пик: «Silver falls from twenty-one dollars to ten-eighty»"
+  }
+ ],
+ "stops": [
+  {
+   "t0": 0.0,
+   "t1": 7.9,
+   "why": "хук: «What if you tried to buy all the silver in the world? Not a ring. Not a coin. All of it. Sounds impossible, right?» — без музыки"
+  },
+  {
+   "t0": 33.56,
+   "t1": 35.06,
+   "why": "панч «That's the problem.» — в тишине, дальше список"
+  },
+  {
+   "t0": 74.29,
+   "t1": 76.31,
+   "why": "панч «What oil? — Exactly.»"
+  },
+  {
+   "t0": 157.16,
+   "t1": 158.83,
+   "why": "панч «Pass the potatoes.»"
+  },
+  {
+   "t0": 339.39,
+   "t1": 380.71,
+   "why": "ПЕРЕДЫШКА (moneyman 340.8–380.0): музыки нет, только мягкий тон комнаты; выход — «‖ But somebody else…» и новый трек"
+  },
+  {
+   "t0": 533.58,
+   "t1": 538.38,
+   "why": "ПАУЗА 4.8 с после краха: тишина, пустой зал биржи (тон зала в подложке)"
+  },
+  {
+   "t0": 559.8,
+   "t1": 561.68,
+   "why": "панч «Not even a spoon?»"
+  },
+  {
+   "t0": 691.439,
+   "t1": 693.598,
+   "why": "финальный вопрос «Or the guys who found the crack in the system?» — музыка возвращается на «Tell me in the comments»"
+  }
+ ],
+ "risers": [
+  {
+   "to": {
+    "w": "falling",
+    "near": 18.89
+   },
+   "dur": 2.2,
+   "rel_db": 5.0,
+   "why": "хук-пик «The price of silver is ‖ falling by half»"
+  },
+  {
+   "to": {
+    "w": "falls",
+    "near": 525.45
+   },
+   "dur": 2.6,
+   "rel_db": 5.0,
+   "why": "главный пик «Silver ‖ falls from twenty-one dollars to ten-eighty»"
+  }
+ ],
+ "mutes": [],
+ "forward": [
+  {
+   "t0": 53.27,
+   "t1": 54.03,
+   "db": 7.0,
+   "why": "титр главы: только музыка — вперёд (до уровня голоса − 7 дБ: пауза 1 с, запас голоса в окнах 1.5 с)"
+  },
+  {
+   "t0": 117.35,
+   "t1": 118.11,
+   "db": 7.0,
+   "why": "титр главы: только музыка — вперёд (до уровня голоса − 7 дБ: пауза 1 с, запас голоса в окнах 1.5 с)"
+  },
+  {
+   "t0": 172.08,
+   "t1": 172.84,
+   "db": 7.0,
+   "why": "титр главы: только музыка — вперёд (до уровня голоса − 7 дБ: пауза 1 с, запас голоса в окнах 1.5 с)"
+  },
+  {
+   "t0": 225.97,
+   "t1": 226.73,
+   "db": 7.0,
+   "why": "титр главы: только музыка — вперёд (до уровня голоса − 7 дБ: пауза 1 с, запас голоса в окнах 1.5 с)"
+  },
+  {
+   "t0": 290.92,
+   "t1": 291.68,
+   "db": 7.0,
+   "why": "титр главы: только музыка — вперёд (до уровня голоса − 7 дБ: пауза 1 с, запас голоса в окнах 1.5 с)"
+  },
+  {
+   "t0": 383.01,
+   "t1": 383.77,
+   "db": 7.0,
+   "why": "титр главы: только музыка — вперёд (до уровня голоса − 7 дБ: пауза 1 с, запас голоса в окнах 1.5 с)"
+  },
+  {
+   "t0": 432.71,
+   "t1": 433.47,
+   "db": 7.0,
+   "why": "титр главы: только музыка — вперёд (до уровня голоса − 7 дБ: пауза 1 с, запас голоса в окнах 1.5 с)"
+  },
+  {
+   "t0": 478.81,
+   "t1": 479.57,
+   "db": 7.0,
+   "why": "титр главы: только музыка — вперёд (до уровня голоса − 7 дБ: пауза 1 с, запас голоса в окнах 1.5 с)"
+  },
+  {
+   "t0": 577.52,
+   "t1": 578.28,
+   "db": 7.0,
+   "why": "титр главы: только музыка — вперёд (до уровня голоса − 7 дБ: пауза 1 с, запас голоса в окнах 1.5 с)"
+  },
+  {
+   "t0": 635.98,
+   "t1": 636.74,
+   "db": 7.0,
+   "why": "титр главы: только музыка — вперёд (до уровня голоса − 7 дБ: пауза 1 с, запас голоса в окнах 1.5 с)"
+  },
+  {
+   "t0": 674.07,
+   "t1": 674.83,
+   "db": 7.0,
+   "why": "титр главы: только музыка — вперёд (до уровня голоса − 7 дБ: пауза 1 с, запас голоса в окнах 1.5 с)"
+  },
+  {
+   "t0": 694.75,
+   "t1": 697.02,
+   "db": 4.0,
+   "ramp": 0.3,
+   "ramp_out": false,
+   "why": "аутро: после «Tell me in the comments» — ложка под лампой, музыка вперёд до конца картинки"
+  }
+ ],
+ "ramps": [
+  {
+   "t0": 683.12,
+   "t1": 690.99,
+   "db": 3.0,
+   "why": "финал: к выводу и вопросу подложка громче на 3 дБ (правило 12)"
+  }
+ ],
+ "tail_s": 0.0,
+ "duck": {
+  "depth_db": -7.0,
+  "attack_ms": 60,
+  "release_ms": 450,
+  "hold_ms": 150,
+  "sting_depth_db": -2.0
+ },
+ "eq": {
+  "peak_hz": 2500,
+  "gain_db": -3.0,
+  "q": 0.7
+ },
+ "ceiling_dbtp": -1.6,
+ "xf_default": 0.08,
+ "guard_db": 12.0,
+ "guard_max_db": 16.0,
+ "sting_below_voice_db": 3.0,
+ "target_music_lufs": -30.0
+}

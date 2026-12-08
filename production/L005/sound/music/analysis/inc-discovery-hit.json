@@ -1,0 +1,52 @@
+{
+ "file": "inc-discovery-hit.mp3",
+ "duration_s": 15.33,
+ "samplerate": 44100,
+ "channels": 2,
+ "sounding_from_s": 0.26,
+ "sounding_to_s": 12.03,
+ "lufs_integrated": -7.7,
+ "peak_dbfs": 0.1,
+ "spectrum": {
+  "1_4k_share_pct": 14.64,
+  "1_4k_rel_dB": -8.3,
+  "below_250_share_pct": 51.7,
+  "centroid_median_hz": 1294
+ },
+ "key": {
+  "key": "C minor",
+  "corr": 0.649,
+  "runner_up": "Eb major",
+  "runner_up_corr": 0.643
+ },
+ "tempo_bpm": 136.0,
+ "tempo_raw_bpm": 136.0,
+ "tempo_fix": null,
+ "catalog_bpm": "none",
+ "pulse_clarity": 0.312,
+ "beat_interval_cv": 0.06,
+ "pulsed": false,
+ "loudness_5s_lufs": [
+  -10.3,
+  -6.6,
+  -8.3
+ ],
+ "bar_s": null,
+ "grid_unit": "2s",
+ "sections": [
+  {
+   "label": "A",
+   "start_s": 0.0,
+   "end_s": 15.33,
+   "units": 7,
+   "rel_level_db": -22.9
+  }
+ ],
+ "novelty_peaks_s": [],
+ "loops": [],
+ "section_cut_points_s": [],
+ "strong_novelty_points_s": [],
+ "quiet_bar_starts_s": [],
+ "phrase_points_s": [],
+ "id": "inc-discovery-hit"
+}

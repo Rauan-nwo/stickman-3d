@@ -1,0 +1,5697 @@
+{
+"7": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "desk",
+"face": "smug"
+},
+{
+"who": "herbert",
+"spot": "frontR",
+"face": "calm",
+"props": [
+"calculator"
+]
+}
+],
+"items": [],
+"view": "wide"
+},
+"8": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "desk",
+"face": "smug"
+},
+{
+"who": "herbert",
+"spot": "frontR",
+"face": "calm",
+"props": [
+"calculator"
+]
+}
+],
+"items": [],
+"view": [
+960.0,
+560.0,
+1.25
+],
+"insets": [
+{
+"tpl": "T-year",
+"at": [
+700.0,
+570.0,
+140.0
+],
+"frame": "cal"
+}
+]
+},
+"9": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": [
+1050.0,
+470.0,
+2.6
+],
+"insets": [
+{
+"tpl": "T-chart",
+"at": [
+1050.0,
+470.0,
+640.0
+],
+"frame": "mon"
+}
+]
+},
+"10": {
+"flags": [],
+"cast": [
+{
+"who": "broker80",
+"spot": "front",
+"face": "shock"
+},
+{
+"who": "crowd80",
+"spot": "pitL",
+"face": "worried",
+"i": 0
+},
+{
+"who": "crowd80",
+"spot": "pitC",
+"face": "shock",
+"i": 1
+},
+{
+"who": "crowd80",
+"spot": "pitR",
+"face": "worried",
+"i": 3
+},
+{
+"who": "crowd80",
+"spot": "mid",
+"face": "worried",
+"i": 2,
+"view": "side"
+}
+],
+"items": [],
+"travel": [
+"travelL",
+"hall"
+]
+},
+"11": {
+"flags": [],
+"cast": [
+{
+"who": "queue80",
+"spot": "front",
+"face": "calm",
+"i": 3,
+"view": "back"
+},
+{
+"who": "queue80",
+"spot": "winL",
+"face": "calm",
+"i": 1,
+"look": "R"
+}
+],
+"items": [],
+"travel": [
+"facade",
+"wide"
+]
+},
+"12": {
+"flags": [],
+"cast": [
+{
+"who": "crowd80",
+"spot": "pitC",
+"face": "worried",
+"i": 1
+},
+{
+"who": "crowd80",
+"spot": "pitR",
+"face": "shock",
+"i": 5
+},
+{
+"who": "clerk80",
+"spot": "aisle",
+"face": "stone"
+}
+],
+"items": [],
+"travel": [
+"hall",
+"travelR"
+]
+},
+"13": {
+"flags": [],
+"cast": [],
+"items": [
+"board"
+],
+"view": [
+1050.0,
+470.0,
+1.7
+]
+},
+"15": {
+"flags": [],
+"cast": [
+{
+"who": "broker80",
+"spot": "boothL",
+"face": "shock",
+"props": [
+"handset"
+]
+}
+],
+"items": [],
+"view": [
+420.0,
+700.0,
+1.8
+]
+},
+"16": {
+"flags": [],
+"cast": [
+{
+"who": "broker80",
+"spot": "aisle",
+"face": "shock",
+"look": "L",
+"act": "run"
+},
+{
+"who": "crowd80",
+"spot": "mid",
+"face": "worried",
+"i": 2,
+"look": "L",
+"act": "run"
+},
+{
+"who": "crowd80",
+"spot": "far",
+"face": "shock",
+"i": 5,
+"look": "R",
+"act": "run"
+},
+{
+"who": "crowd80",
+"spot": "pitL",
+"face": "shock",
+"i": 0
+}
+],
+"items": [
+"papers"
+],
+"view": "hall"
+},
+"17": {
+"flags": [
+"night"
+],
+"cast": [
+{
+"who": "bunker",
+"spot": "desk",
+"face": "stone"
+},
+{
+"who": "herbert",
+"spot": "frontL",
+"face": "worried",
+"props": [
+"calculator"
+]
+}
+],
+"items": [],
+"view": "two"
+},
+"18": {
+"flags": [
+"night"
+],
+"cast": [],
+"items": [
+"wallet"
+],
+"view": "phones"
+},
+"19": {
+"flags": [],
+"cast": [
+{
+"who": "broker80",
+"spot": "front",
+"face": "shock"
+},
+{
+"who": "clerk80",
+"spot": "aisle",
+"face": "stone"
+}
+],
+"items": [],
+"view": [
+1060.0,
+600.0,
+2.0
+]
+},
+"21": {
+"flags": [],
+"cast": [
+{
+"who": "broker80",
+"spot": "front",
+"face": "shock",
+"look": "R",
+"act": "fwd"
+},
+{
+"who": "clerk80",
+"spot": "aisle",
+"face": "stone",
+"look": "L"
+}
+],
+"items": [],
+"view": [
+1080.0,
+600.0,
+1.5
+]
+},
+"22": {
+"flags": [],
+"cast": [
+{
+"who": "broker80",
+"spot": "front",
+"face": "surprised",
+"look": "R"
+},
+{
+"who": "clerk80",
+"spot": "aisle",
+"face": "stone",
+"look": "L"
+}
+],
+"items": [],
+"view": [
+1150.0,
+540.0,
+1.85
+]
+},
+"23": {
+"flags": [],
+"cast": [
+{
+"who": "broker80",
+"spot": "front",
+"face": "shock",
+"look": "R",
+"act": "shrug",
+"ap": 0
+},
+{
+"who": "clerk80",
+"spot": "aisle",
+"face": "calm",
+"look": "L"
+}
+],
+"items": [],
+"view": [
+1010.0,
+580.0,
+1.75
+]
+},
+"24": {
+"flags": [],
+"cast": [
+{
+"who": "broker80",
+"spot": "front",
+"face": "worried",
+"look": "R"
+},
+{
+"who": "clerk80",
+"spot": "aisle",
+"face": "smug",
+"look": "L",
+"act": "give",
+"ap": 0
+}
+],
+"items": [],
+"view": [
+1120.0,
+540.0,
+1.9
+]
+},
+"26": {
+"flags": [],
+"cast": [
+{
+"who": "hl30",
+"spot": "road",
+"face": "smug"
+}
+],
+"items": [],
+"travel": [
+"wide",
+[
+1000.0,
+640.0,
+1.8
+]
+]
+},
+"27": {
+"flags": [],
+"cast": [
+{
+"who": "hl60",
+"spot": "desk",
+"face": "annoyed"
+}
+],
+"items": [
+"cash@.5,.64,.42"
+],
+"view": "desk"
+},
+"28": {
+"flags": [],
+"cast": [
+{
+"who": "herbert",
+"spot": "rackL",
+"face": "calm",
+"props": [
+"calculator"
+]
+}
+],
+"items": [],
+"travel": [
+"aisle",
+[
+960.0,
+560.0,
+1.8
+]
+]
+},
+"29": {
+"flags": [],
+"cast": [
+{
+"who": "grandma80",
+"spot": "frontL",
+"face": "annoyed",
+"act": "raise"
+},
+{
+"who": "worker5",
+"spot": "frontR",
+"face": "calm",
+"i": 0
+}
+],
+"items": [
+"spoon~toss@.3,.52,.35"
+],
+"view": "wide"
+},
+"30": {
+"flags": [],
+"cast": [
+{
+"who": "brimmer",
+"spot": "head",
+"face": "stone"
+},
+{
+"who": "congress80",
+"spot": "b2",
+"face": "annoyed",
+"i": 0
+},
+{
+"who": "banker",
+"spot": "b3",
+"face": "stone"
+},
+{
+"who": "trader80",
+"spot": "b4",
+"face": "worried"
+}
+],
+"items": [],
+"view": "table"
+},
+"31": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "refL",
+"face": "annoyed",
+"look": "R"
+},
+{
+"who": "referee",
+"spot": "center",
+"face": "smug",
+"act": "stand",
+"ap": 0
+},
+{
+"who": "trader80",
+"spot": "refR",
+"face": "worried",
+"look": "L"
+}
+],
+"items": [],
+"view": "ring"
+},
+"32": {
+"flags": [],
+"cast": [
+{
+"who": "banker",
+"spot": "b3",
+"face": "smile",
+"act": "give"
+},
+{
+"who": "bunker",
+"spot": "b4",
+"face": "surprised"
+},
+{
+"who": "congress80",
+"spot": "b5",
+"face": "stone",
+"i": 1
+}
+],
+"items": [
+"check~up@.45,.66,.5"
+],
+"view": "table"
+},
+"33": {
+"flags": [],
+"cast": [
+{
+"who": "hl30",
+"spot": "road",
+"face": "calm"
+}
+],
+"items": [],
+"travel": [
+"derricks",
+[
+1050.0,
+640.0,
+2.0
+]
+]
+},
+"36": {
+"flags": [],
+"cast": [],
+"items": [
+"gusher@.27,.62,.9"
+],
+"view": "derricks"
+},
+"37": {
+"flags": [],
+"cast": [
+{
+"who": "hl30",
+"spot": "road",
+"face": "smug"
+},
+{
+"who": "joiner",
+"spot": "shack",
+"face": "calm"
+}
+],
+"items": [],
+"travel": [
+"panR",
+[
+1050.0,
+700.0,
+2.0
+]
+]
+},
+"38": {
+"flags": [],
+"cast": [],
+"items": [
+"cards"
+],
+"view": "map"
+},
+"39": {
+"flags": [],
+"cast": [
+{
+"who": "hl30",
+"spot": "chairL",
+"face": "annoyed",
+"act": "slam",
+"ap": 0
+},
+{
+"who": "joiner",
+"spot": "chairR",
+"face": "calm"
+}
+],
+"items": [],
+"view": [
+960.0,
+560.0,
+1.2
+]
+},
+"40": {
+"flags": [],
+"cast": [],
+"items": [
+"cash"
+],
+"view": "table"
+},
+"41": {
+"flags": [],
+"cast": [
+{
+"who": "hl30",
+"spot": "chairL",
+"face": "smug"
+},
+{
+"who": "joiner",
+"spot": "chairR",
+"face": "question"
+}
+],
+"items": [],
+"view": [
+960.0,
+600.0,
+1.4
+],
+"insets": [
+{
+"tpl": "T-doc",
+"at": [
+1000.0,
+690.0,
+300.0
+],
+"frame": "paper",
+"front": true
+}
+]
+},
+"42": {
+"flags": [],
+"cast": [
+{
+"who": "hl30",
+"spot": "chairL",
+"face": "smug"
+},
+{
+"who": "joiner",
+"spot": "chairR",
+"face": "question"
+}
+],
+"items": [],
+"view": "two"
+},
+"43": {
+"flags": [],
+"cast": [
+{
+"who": "hl30",
+"spot": "chairL",
+"face": "smug",
+"act": "point",
+"ap": 0
+},
+{
+"who": "joiner",
+"spot": "chairR",
+"face": "stone"
+}
+],
+"items": [],
+"view": [
+900.0,
+560.0,
+1.55
+]
+},
+"44": {
+"flags": [],
+"cast": [
+{
+"who": "hl30",
+"spot": "chairL",
+"face": "calm"
+},
+{
+"who": "joiner",
+"spot": "chairR",
+"face": "annoyed"
+}
+],
+"items": [],
+"view": [
+1060.0,
+560.0,
+1.55
+]
+},
+"45": {
+"flags": [],
+"cast": [
+{
+"who": "hl30",
+"spot": "chairL",
+"face": "smug",
+"act": "slam",
+"ap": 0
+},
+{
+"who": "joiner",
+"spot": "chairR",
+"face": "surprised"
+}
+],
+"items": [],
+"view": "table"
+},
+"47": {
+"flags": [],
+"cast": [
+{
+"who": "hl60",
+"spot": "desk",
+"face": "smug"
+}
+],
+"items": [],
+"view": "desk",
+"insets": [
+{
+"tpl": "T-doc",
+"at": [
+1180.0,
+600.0,
+280.0
+],
+"frame": "paper",
+"front": true
+}
+]
+},
+"49": {
+"flags": [],
+"cast": [
+{
+"who": "hl60",
+"spot": "desk",
+"face": "calm"
+}
+],
+"items": [],
+"view": "wide"
+},
+"50": {
+"flags": [],
+"cast": [
+{
+"who": "hl60",
+"spot": "frontL",
+"face": "smile",
+"props": [
+"paperBag"
+],
+"look": "R",
+"act": "raise",
+"ap": 0
+}
+],
+"items": [],
+"view": "two"
+},
+"53": {
+"flags": [],
+"cast": [
+{
+"who": "hl60",
+"spot": "desk",
+"face": "worried",
+"act": "shrug",
+"ap": 0
+}
+],
+"items": [],
+"view": "desk"
+},
+"54": {
+"flags": [],
+"cast": [
+{
+"who": "hl60",
+"spot": "desk",
+"face": "stone"
+}
+],
+"items": [
+"folder@.5,.74,.75"
+],
+"view": [
+940.0,
+560.0,
+1.5
+]
+},
+"55": {
+"flags": [],
+"cast": [
+{
+"who": "hl60",
+"spot": "frontR",
+"face": "stone",
+"look": "L"
+}
+],
+"items": [],
+"view": "two"
+},
+"57": {
+"flags": [],
+"cast": [
+{
+"who": "hl60",
+"spot": "frontR",
+"face": "stone",
+"look": "L",
+"act": "point"
+}
+],
+"items": [],
+"view": "two",
+"insets": [
+{
+"tpl": "T-doc",
+"at": [
+700.0,
+560.0,
+300.0
+],
+"frame": "paper",
+"front": true
+}
+]
+},
+"58": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "desk",
+"face": "stone"
+},
+{
+"who": "herbert",
+"spot": "frontL",
+"face": "calm",
+"props": [
+"calculator"
+]
+}
+],
+"items": [],
+"view": "wide"
+},
+"59": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "desk",
+"face": "stone"
+}
+],
+"items": [],
+"view": "desk"
+},
+"60": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": "horse"
+},
+"61": {
+"flags": [],
+"cast": [
+{
+"who": "herbert",
+"spot": "frontL",
+"face": "calm",
+"props": [
+"calculator"
+],
+"look": "R"
+},
+{
+"who": "bunker",
+"spot": "desk",
+"face": "calm"
+}
+],
+"items": [],
+"view": [
+960.0,
+620.0,
+1.3
+]
+},
+"62": {
+"flags": [],
+"cast": [],
+"items": [
+"calc"
+],
+"view": "phones"
+},
+"63": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "desk",
+"face": "calm"
+},
+{
+"who": "herbert",
+"spot": "frontL",
+"face": "calm",
+"props": [
+"calculator"
+]
+}
+],
+"items": [],
+"view": "wide",
+"insets": [
+{
+"tpl": "T-year",
+"at": [
+700.0,
+570.0,
+140.0
+],
+"frame": "cal"
+}
+]
+},
+"64": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "frontR",
+"face": "worried",
+"look": "L"
+},
+{
+"who": "herbert",
+"spot": "frontL",
+"face": "worried",
+"look": "R"
+}
+],
+"items": [],
+"view": "two"
+},
+"67": {
+"flags": [],
+"cast": [
+{
+"who": "bunker61",
+"spot": "camp",
+"face": "smile"
+}
+],
+"items": [],
+"travel": [
+"panL",
+[
+560.0,
+640.0,
+2.0
+]
+]
+},
+"68": {
+"flags": [],
+"cast": [],
+"items": [
+"gusher@.5,.16,1"
+],
+"view": "rig"
+},
+"69": {
+"flags": [],
+"cast": [
+{
+"who": "bunker61",
+"spot": "camp",
+"face": "surprised",
+"act": "lookup",
+"ap": 0
+}
+],
+"items": [],
+"view": "camp"
+},
+"72": {
+"flags": [],
+"cast": [
+{
+"who": "bunker61",
+"spot": "camp",
+"face": "smug"
+}
+],
+"items": [],
+"travel": [
+"wide",
+[
+560.0,
+640.0,
+2.0
+]
+]
+},
+"73": {
+"flags": [],
+"cast": [
+{
+"who": "gaddafi69",
+"spot": "trucks",
+"face": "stone"
+}
+],
+"items": [],
+"travel": [
+"panR",
+[
+820.0,
+660.0,
+1.9
+]
+]
+},
+"74": {
+"flags": [],
+"cast": [
+{
+"who": "gaddafi69",
+"spot": "trucks",
+"face": "stone",
+"view": "front"
+}
+],
+"items": [],
+"view": [
+820.0,
+600.0,
+2.6
+]
+},
+"76": {
+"flags": [],
+"cast": [
+{
+"who": "gaddafi69",
+"spot": "rig",
+"face": "smug"
+}
+],
+"items": [],
+"view": "rig"
+},
+"77": {
+"flags": [],
+"cast": [],
+"items": [
+"radio"
+],
+"view": "phones"
+},
+"78": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "frontL",
+"face": "shock",
+"look": "R",
+"act": "stand",
+"ap": 0
+},
+{
+"who": "lawyer5",
+"spot": "frontR",
+"face": "stone",
+"look": "L"
+}
+],
+"items": [],
+"view": "two"
+},
+"79": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "frontL",
+"face": "sad",
+"look": "R"
+},
+{
+"who": "lawyer5",
+"spot": "frontR",
+"face": "stone",
+"props": [
+"briefcase"
+],
+"look": "L"
+}
+],
+"items": [],
+"view": [
+980.0,
+640.0,
+1.45
+]
+},
+"80": {
+"flags": [],
+"cast": [
+{
+"who": "wife71",
+"spot": "chairL",
+"face": "calm"
+},
+{
+"who": "husband71",
+"spot": "chairC",
+"face": "stone",
+"props": [
+"newspaper"
+]
+}
+],
+"items": [
+"tv:nixon71"
+],
+"view": "wide"
+},
+"81": {
+"flags": [],
+"cast": [
+{
+"who": "wife71",
+"spot": "chairL",
+"face": "calm"
+},
+{
+"who": "husband71",
+"spot": "chairC",
+"face": "stone",
+"props": [
+"newspaper"
+]
+}
+],
+"items": [
+"tv:nixon71"
+],
+"view": "table",
+"insets": [
+{
+"tpl": "T-year",
+"at": [
+420.0,
+250.0,
+150.0
+],
+"frame": "cal"
+}
+]
+},
+"82": {
+"flags": [],
+"cast": [],
+"items": [
+"tv:nixon71"
+],
+"view": "tv"
+},
+"84": {
+"flags": [],
+"cast": [
+{
+"who": "wife71",
+"spot": "chairL",
+"face": "calm"
+},
+{
+"who": "husband71",
+"spot": "chairC",
+"face": "stone"
+}
+],
+"items": [
+"tv:nixon71"
+],
+"view": "table"
+},
+"85": {
+"flags": [],
+"cast": [
+{
+"who": "wife71",
+"spot": "chairL",
+"face": "calm"
+},
+{
+"who": "husband71",
+"spot": "chairC",
+"face": "calm",
+"props": [
+"newspaper"
+],
+"act": "shrug",
+"ap": 0
+}
+],
+"items": [],
+"view": "two"
+},
+"86": {
+"flags": [],
+"cast": [
+{
+"who": "wife71",
+"spot": "chairL",
+"face": "question",
+"look": "R",
+"act": "point",
+"ap": 0
+},
+{
+"who": "husband71",
+"spot": "chairC",
+"face": "stone"
+}
+],
+"items": [],
+"view": [
+840.0,
+520.0,
+1.5
+]
+},
+"87": {
+"flags": [],
+"cast": [
+{
+"who": "wife71",
+"spot": "chairL",
+"face": "annoyed",
+"look": "R",
+"act": "give"
+},
+{
+"who": "husband71",
+"spot": "chairC",
+"face": "stone",
+"look": "L"
+}
+],
+"items": [],
+"view": [
+900.0,
+570.0,
+1.6
+]
+},
+"88": {
+"flags": [
+"night"
+],
+"cast": [
+{
+"who": "bunker",
+"spot": "desk",
+"face": "annoyed",
+"act": "stand",
+"ap": 0
+},
+{
+"who": "herbert",
+"spot": "frontR",
+"face": "worried"
+}
+],
+"items": [],
+"view": "wide"
+},
+"89": {
+"flags": [
+"night"
+],
+"cast": [
+{
+"who": "herbert",
+"spot": "desk",
+"face": "worried"
+}
+],
+"items": [],
+"view": "desk",
+"insets": [
+{
+"tpl": "T-doc",
+"at": [
+1160.0,
+600.0,
+280.0
+],
+"frame": "paper",
+"front": true
+}
+]
+},
+"91": {
+"flags": [],
+"cast": [
+{
+"who": "gaddafi69",
+"spot": "rig",
+"face": "stone"
+}
+],
+"items": [],
+"travel": [
+"panR",
+[
+1270.0,
+560.0,
+1.8
+]
+]
+},
+"92": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": "tv",
+"insets": [
+{
+"tpl": "T-chart",
+"at": "tv",
+"frame": "mon"
+}
+]
+},
+"93": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "frontR",
+"face": "stone",
+"look": "L"
+},
+{
+"who": "herbert",
+"spot": "frontL",
+"face": "calm"
+}
+],
+"items": [],
+"view": "two"
+},
+"94": {
+"flags": [],
+"cast": [],
+"items": [
+"bars"
+],
+"view": "phones"
+},
+"96": {
+"flags": [],
+"cast": [
+{
+"who": "herbert",
+"spot": "frontL",
+"face": "stone",
+"look": "R"
+},
+{
+"who": "bunker",
+"spot": "desk",
+"face": "calm"
+}
+],
+"items": [],
+"view": [
+960.0,
+620.0,
+1.3
+],
+"insets": [
+{
+"tpl": "T-doc",
+"at": [
+700.0,
+620.0,
+280.0
+],
+"frame": "paper",
+"front": true
+}
+]
+},
+"97": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "desk",
+"face": "calm"
+}
+],
+"items": [],
+"view": "wide",
+"insets": [
+{
+"tpl": "T-year",
+"at": [
+700.0,
+570.0,
+140.0
+],
+"frame": "cal"
+}
+]
+},
+"98": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "frontL",
+"face": "calm",
+"look": "R"
+},
+{
+"who": "herbert",
+"spot": "frontR",
+"face": "smug",
+"props": [
+"calculator"
+],
+"look": "L",
+"act": "give",
+"ap": 1
+}
+],
+"items": [
+"bars"
+],
+"view": "two"
+},
+"100": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": "spoons"
+},
+"102": {
+"flags": [],
+"cast": [],
+"items": [
+"ring@.5,.5,.95"
+],
+"view": "winL"
+},
+"104": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": "machineL"
+},
+"106": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "desk",
+"face": "smug",
+"act": "raise",
+"ap": 0
+}
+],
+"items": [],
+"view": "desk"
+},
+"107": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": [
+1050.0,
+470.0,
+2.6
+],
+"insets": [
+{
+"tpl": "T-chart",
+"at": [
+1050.0,
+470.0,
+640.0
+],
+"frame": "mon"
+}
+]
+},
+"108": {
+"flags": [],
+"cast": [
+{
+"who": "crowd80",
+"spot": "pitC",
+"face": "smile",
+"i": 1
+},
+{
+"who": "crowd80",
+"spot": "pitR",
+"face": "calm",
+"i": 3
+},
+{
+"who": "broker80",
+"spot": "front",
+"face": "smile"
+}
+],
+"items": [],
+"travel": [
+"travelL",
+"travelR"
+]
+},
+"109": {
+"flags": [],
+"cast": [
+{
+"who": "broker80",
+"spot": "front",
+"face": "smile",
+"act": "give"
+}
+],
+"items": [],
+"view": [
+1000.0,
+580.0,
+1.6
+],
+"insets": [
+{
+"tpl": "T-doc",
+"at": [
+1240.0,
+560.0,
+320.0
+],
+"frame": "paper",
+"front": true
+}
+]
+},
+"110": {
+"flags": [],
+"cast": [
+{
+"who": "broker80",
+"spot": "front",
+"face": "smile",
+"act": "raise",
+"ap": 0
+},
+{
+"who": "clerk80",
+"spot": "aisle",
+"face": "calm"
+}
+],
+"items": [],
+"view": [
+1180.0,
+560.0,
+1.4
+]
+},
+"111": {
+"flags": [],
+"cast": [
+{
+"who": "trader80",
+"spot": "aisle",
+"face": "smile",
+"props": [
+"handset"
+]
+}
+],
+"items": [],
+"view": "aisle",
+"insets": [
+{
+"tpl": "T-year",
+"at": [
+600.0,
+330.0,
+170.0
+],
+"frame": "cal"
+}
+]
+},
+"112": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "desk",
+"face": "calm"
+},
+{
+"who": "herbert",
+"spot": "frontR",
+"face": "calm",
+"props": [
+"calculator"
+]
+}
+],
+"items": [],
+"view": "wide"
+},
+"113": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "desk",
+"face": "smug",
+"act": "slam",
+"ap": 0
+}
+],
+"items": [],
+"view": "desk"
+},
+"114": {
+"flags": [],
+"cast": [
+{
+"who": "broker80",
+"spot": "front",
+"face": "smile",
+"look": "R"
+},
+{
+"who": "herbert",
+"spot": "aisle",
+"face": "calm",
+"look": "L"
+}
+],
+"items": [],
+"view": [
+1080.0,
+600.0,
+1.5
+]
+},
+"115": {
+"flags": [],
+"cast": [
+{
+"who": "broker80",
+"spot": "front",
+"face": "jawDrop",
+"look": "R"
+},
+{
+"who": "herbert",
+"spot": "aisle",
+"face": "smug",
+"props": [
+"calculator"
+],
+"look": "L"
+}
+],
+"items": [],
+"view": [
+1170.0,
+540.0,
+1.9
+]
+},
+"116": {
+"flags": [],
+"cast": [
+{
+"who": "herbert",
+"spot": "rackR",
+"face": "calm",
+"props": [
+"calculator"
+]
+}
+],
+"items": [],
+"travel": [
+"aisle",
+[
+960.0,
+560.0,
+1.8
+]
+]
+},
+"118": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": "planes"
+},
+"119": {
+"flags": [],
+"cast": [],
+"items": [
+"bars"
+],
+"view": "cargoL"
+},
+"120": {
+"flags": [],
+"cast": [
+{
+"who": "cowboy",
+"spot": "frontL",
+"face": "stone",
+"i": 0,
+"props": [
+"rifle"
+]
+},
+{
+"who": "cowboy",
+"spot": "center",
+"face": "stone",
+"i": 1,
+"props": [
+"rifle"
+]
+},
+{
+"who": "cowboy",
+"spot": "frontR",
+"face": "stone",
+"i": 2,
+"props": [
+"rifle"
+]
+}
+],
+"items": [],
+"view": "wide"
+},
+"121": {
+"flags": [],
+"cast": [],
+"items": [
+"calc"
+],
+"view": "phones"
+},
+"123": {
+"flags": [],
+"cast": [
+{
+"who": "cowboy",
+"spot": "planeL",
+"face": "question",
+"i": 1,
+"props": [
+"rifle"
+]
+}
+],
+"items": [],
+"view": [
+620.0,
+650.0,
+3.0
+]
+},
+"124": {
+"flags": [],
+"cast": [
+{
+"who": "cowboy",
+"spot": "frontL",
+"face": "smug",
+"i": 0,
+"props": [
+"rifle"
+],
+"act": "nod",
+"ap": 0
+},
+{
+"who": "cowboy",
+"spot": "center",
+"face": "smug",
+"i": 1,
+"props": [
+"rifle"
+],
+"act": "nod",
+"ap": 0
+},
+{
+"who": "cowboy",
+"spot": "frontR",
+"face": "smug",
+"i": 2,
+"props": [
+"rifle"
+],
+"act": "nod",
+"ap": 0
+}
+],
+"items": [],
+"view": "wide"
+},
+"127": {
+"flags": [],
+"cast": [
+{
+"who": "herbert",
+"spot": "rackL",
+"face": "calm",
+"props": [
+"calculator"
+]
+}
+],
+"items": [],
+"view": "aisle",
+"insets": [
+{
+"tpl": "T-number",
+"at": [
+960.0,
+420.0,
+380.0
+],
+"frame": "mon"
+}
+]
+},
+"128": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": [
+1050.0,
+470.0,
+2.6
+],
+"insets": [
+{
+"tpl": "T-chart",
+"at": [
+1050.0,
+470.0,
+640.0
+],
+"frame": "mon"
+}
+]
+},
+"131": {
+"flags": [],
+"cast": [
+{
+"who": "mexOfficial",
+"spot": "desk",
+"face": "stone"
+}
+],
+"items": [
+"bars"
+],
+"view": "wide"
+},
+"132": {
+"flags": [],
+"cast": [
+{
+"who": "crowd80",
+"spot": "pitL",
+"face": "worried",
+"i": 0
+},
+{
+"who": "crowd80",
+"spot": "pitC",
+"face": "shock",
+"i": 1
+},
+{
+"who": "broker80",
+"spot": "front",
+"face": "worried"
+}
+],
+"items": [
+"board"
+],
+"view": "hall"
+},
+"133": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": [
+1050.0,
+470.0,
+2.6
+],
+"insets": [
+{
+"tpl": "T-chart",
+"at": [
+1050.0,
+470.0,
+640.0
+],
+"frame": "mon"
+}
+]
+},
+"134": {
+"flags": [],
+"cast": [
+{
+"who": "mexOfficial",
+"spot": "desk",
+"face": "annoyed",
+"props": [
+"heldFolder"
+]
+}
+],
+"items": [],
+"view": "desk"
+},
+"135": {
+"flags": [],
+"cast": [
+{
+"who": "herbert",
+"spot": "frontL",
+"face": "worried",
+"props": [
+"newspaper"
+],
+"look": "R"
+},
+{
+"who": "bunker",
+"spot": "desk",
+"face": "calm"
+}
+],
+"items": [],
+"view": [
+960.0,
+620.0,
+1.3
+]
+},
+"136": {
+"flags": [],
+"cast": [
+{
+"who": "crowd80",
+"spot": "pitL",
+"face": "smile",
+"i": 0,
+"view": "back"
+},
+{
+"who": "crowd80",
+"spot": "mid",
+"face": "smile",
+"i": 2,
+"view": "back"
+},
+{
+"who": "broker80",
+"spot": "aisle",
+"face": "smile",
+"view": "back"
+}
+],
+"items": [],
+"view": "hall"
+},
+"137": {
+"flags": [],
+"cast": [
+{
+"who": "broker80",
+"spot": "aisle",
+"face": "smile",
+"view": "back",
+"act": "exit",
+"ap": 0
+}
+],
+"items": [],
+"view": "travelR"
+},
+"138": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "desk",
+"face": "smug"
+}
+],
+"items": [],
+"view": "desk"
+},
+"139": {
+"flags": [],
+"cast": [],
+"items": [
+"bars~up@.45,.62,.9"
+],
+"view": "barsL"
+},
+"140": {
+"flags": [],
+"cast": [],
+"items": [
+"paperbag@.49,.58,.45"
+],
+"view": "wide"
+},
+"141": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "desk",
+"face": "smug",
+"props": [
+"handset"
+],
+"act": "phone",
+"ap": 0
+},
+{
+"who": "herbert",
+"spot": "frontR",
+"face": "calm",
+"props": [
+"handset"
+],
+"act": "phone",
+"ap": 0
+}
+],
+"items": [],
+"view": "wide"
+},
+"142": {
+"flags": [],
+"cast": [
+{
+"who": "sheikh2",
+"spot": "frontR",
+"face": "calm",
+"look": "L"
+}
+],
+"items": [],
+"view": [
+1400.0,
+480.0,
+1.4
+],
+"insets": [
+{
+"tpl": "T-year",
+"at": [
+1500.0,
+300.0,
+150.0
+],
+"frame": "cal"
+}
+]
+},
+"143": {
+"flags": [],
+"cast": [
+{
+"who": "sheikh",
+"spot": "sofaR",
+"face": "calm",
+"view": "threeQuarter",
+"look": "L"
+},
+{
+"who": "bunker",
+"spot": "sofaL",
+"face": "smile",
+"view": "threeQuarter",
+"look": "R"
+},
+{
+"who": "sheikh2",
+"spot": "frontR",
+"face": "calm",
+"look": "L"
+}
+],
+"items": [],
+"view": "wide"
+},
+"144": {
+"flags": [],
+"cast": [
+{
+"who": "sheikh",
+"spot": "sofaR",
+"face": "calm",
+"view": "threeQuarter",
+"look": "L"
+},
+{
+"who": "sheikh2",
+"spot": "frontR",
+"face": "calm",
+"look": "L"
+}
+],
+"items": [],
+"view": [
+1400.0,
+600.0,
+1.4
+]
+},
+"145": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": "table",
+"insets": [
+{
+"tpl": "T-doc",
+"at": [
+960.0,
+560.0,
+360.0
+],
+"frame": "paper",
+"front": true
+}
+]
+},
+"147": {
+"flags": [],
+"cast": [
+{
+"who": "sheikh",
+"spot": "sofaR",
+"face": "calm",
+"view": "threeQuarter",
+"look": "L",
+"act": "give",
+"ap": 0
+},
+{
+"who": "bunker",
+"spot": "armchair",
+"face": "smile",
+"look": "R"
+}
+],
+"items": [],
+"view": [
+1290.0,
+560.0,
+1.6
+]
+},
+"148": {
+"flags": [],
+"cast": [
+{
+"who": "sheikh",
+"spot": "sofaR",
+"face": "surprised",
+"view": "threeQuarter",
+"look": "L"
+},
+{
+"who": "bunker",
+"spot": "armchair",
+"face": "smug",
+"look": "R",
+"act": "nod",
+"ap": 0
+}
+],
+"items": [],
+"view": [
+1260.0,
+560.0,
+1.6
+]
+},
+"149": {
+"flags": [],
+"cast": [
+{
+"who": "bacheBoss",
+"spot": "phoneR",
+"face": "smile"
+},
+{
+"who": "trader80",
+"spot": "aisle",
+"face": "calm",
+"props": [
+"cigarette"
+]
+}
+],
+"items": [],
+"view": "aisle"
+},
+"150": {
+"flags": [],
+"cast": [
+{
+"who": "bacheBoss",
+"spot": "phoneR",
+"face": "smile",
+"act": "give"
+}
+],
+"items": [
+"loan~up@.6,.7,.8"
+],
+"view": "phone"
+},
+"152": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": "aisle",
+"insets": [
+{
+"tpl": "T-number",
+"at": [
+960.0,
+420.0,
+380.0
+],
+"frame": "mon"
+}
+]
+},
+"153": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": "barsL",
+"insets": [
+{
+"tpl": "T-year",
+"at": [
+420.0,
+430.0,
+260.0
+],
+"frame": "cal",
+"front": true
+}
+]
+},
+"154": {
+"flags": [],
+"cast": [
+{
+"who": "herbert",
+"spot": "rackL",
+"face": "surprised",
+"props": [
+"calculator"
+]
+}
+],
+"items": [],
+"view": "aisle",
+"insets": [
+{
+"tpl": "T-number",
+"at": [
+960.0,
+420.0,
+380.0
+],
+"frame": "mon"
+}
+]
+},
+"155": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": "barsR",
+"insets": [
+{
+"tpl": "T-year",
+"at": [
+1500.0,
+430.0,
+260.0
+],
+"frame": "cal",
+"front": true
+}
+]
+},
+"157": {
+"flags": [],
+"cast": [
+{
+"who": "herbert",
+"spot": "mid",
+"face": "surprised",
+"props": [
+"calculator"
+]
+}
+],
+"items": [],
+"travel": [
+"aisle",
+"wide"
+]
+},
+"159": {
+"flags": [],
+"cast": [],
+"items": [
+"cube@.78,.55,1.0"
+],
+"view": "wide"
+},
+"162": {
+"flags": [],
+"cast": [],
+"items": [
+"board"
+],
+"view": [
+1050.0,
+470.0,
+1.7
+]
+},
+"164": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": [
+1050.0,
+470.0,
+2.6
+],
+"insets": [
+{
+"tpl": "T-chart",
+"at": [
+1050.0,
+470.0,
+640.0
+],
+"frame": "mon"
+}
+]
+},
+"165": {
+"flags": [],
+"cast": [
+{
+"who": "trader80",
+"spot": "aisle",
+"face": "smile",
+"props": [
+"handset"
+]
+}
+],
+"items": [],
+"view": "aisle",
+"insets": [
+{
+"tpl": "T-year",
+"at": [
+600.0,
+330.0,
+170.0
+],
+"frame": "cal"
+}
+]
+},
+"166": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": [
+1560.0,
+310.0,
+4.6
+],
+"insets": [
+{
+"tpl": "T-chart",
+"at": [
+1560.0,
+300.0,
+360.0
+],
+"frame": "mon"
+}
+]
+},
+"168": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": [
+1050.0,
+470.0,
+2.6
+],
+"insets": [
+{
+"tpl": "T-chart",
+"at": [
+1050.0,
+470.0,
+640.0
+],
+"frame": "mon"
+}
+]
+},
+"171": {
+"flags": [],
+"cast": [
+{
+"who": "crowd80",
+"spot": "pitL",
+"face": "delight",
+"i": 0
+},
+{
+"who": "crowd80",
+"spot": "pitC",
+"face": "jawDrop",
+"i": 1
+},
+{
+"who": "crowd80",
+"spot": "pitR",
+"face": "delight",
+"i": 3
+}
+],
+"items": [],
+"view": "hall",
+"insets": [
+{
+"tpl": "T-chart",
+"at": [
+1050.0,
+470.0,
+620.0
+],
+"frame": "mon"
+}
+]
+},
+"172": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "mid",
+"face": "delight",
+"act": "slam",
+"ap": 0
+}
+],
+"items": [],
+"travel": [
+"aisle",
+"door"
+]
+},
+"174": {
+"flags": [],
+"cast": [
+{
+"who": "queue80",
+"spot": "q1",
+"face": "calm",
+"i": 0,
+"view": "side",
+"look": "L"
+},
+{
+"who": "queue80",
+"spot": "q2",
+"face": "smile",
+"i": 1,
+"view": "side",
+"look": "L"
+},
+{
+"who": "queue80",
+"spot": "q3",
+"face": "calm",
+"i": 2,
+"view": "side",
+"look": "L"
+},
+{
+"who": "queue80",
+"spot": "q4",
+"face": "happy",
+"i": 3,
+"view": "side",
+"look": "L"
+},
+{
+"who": "queue80",
+"spot": "q5",
+"face": "calm",
+"i": 4,
+"view": "side",
+"look": "L"
+}
+],
+"items": [
+"sign"
+],
+"view": "queue"
+},
+"175": {
+"flags": [],
+"cast": [
+{
+"who": "grandma80",
+"spot": "nearL",
+"face": "annoyed",
+"props": [
+"teapot"
+],
+"look": "R",
+"act": "raise",
+"ap": 0
+},
+{
+"who": "grandson80",
+"spot": "near",
+"face": "smug",
+"look": "L"
+},
+{
+"who": "queue80",
+"spot": "q1",
+"face": "calm",
+"i": 0,
+"view": "side",
+"look": "L"
+}
+],
+"items": [],
+"view": [
+760.0,
+640.0,
+1.7
+]
+},
+"176": {
+"flags": [],
+"cast": [],
+"items": [
+"coins~melt@.5,.5,.55"
+],
+"view": "crucible"
+},
+"179": {
+"flags": [],
+"cast": [
+{
+"who": "grandma80",
+"spot": "nearL",
+"face": "annoyed",
+"props": [
+"teapot"
+],
+"look": "R"
+},
+{
+"who": "grandson80",
+"spot": "near",
+"face": "smug",
+"look": "L"
+}
+],
+"items": [],
+"view": [
+760.0,
+660.0,
+1.6
+]
+},
+"180": {
+"flags": [],
+"cast": [
+{
+"who": "grandma80",
+"spot": "nearL",
+"face": "shock",
+"props": [
+"teapot"
+],
+"look": "R"
+},
+{
+"who": "grandson80",
+"spot": "near",
+"face": "smug",
+"look": "L",
+"act": "raise",
+"ap": 0
+}
+],
+"items": [],
+"view": [
+800.0,
+700.0,
+1.8
+]
+},
+"181": {
+"flags": [],
+"cast": [
+{
+"who": "queue80",
+"spot": "q1",
+"face": "calm",
+"i": 0,
+"view": "side",
+"look": "L"
+},
+{
+"who": "queue80",
+"spot": "q3",
+"face": "calm",
+"i": 2,
+"view": "side",
+"look": "L"
+}
+],
+"items": [],
+"view": "wide"
+},
+"182": {
+"flags": [],
+"cast": [
+{
+"who": "grandson80",
+"spot": "near",
+"face": "smug"
+},
+{
+"who": "grandma80",
+"spot": "nearL",
+"face": "annoyed",
+"props": [
+"teapot"
+]
+}
+],
+"items": [],
+"view": [
+900.0,
+600.0,
+1.4
+],
+"insets": [
+{
+"tpl": "T-chart",
+"at": [
+1250.0,
+420.0,
+300.0
+],
+"frame": "mon"
+}
+]
+},
+"183": {
+"flags": [],
+"cast": [
+{
+"who": "worker5",
+"spot": "aisle",
+"face": "worried",
+"i": 0,
+"props": [
+"heldBox"
+]
+}
+],
+"items": [],
+"view": "aisle"
+},
+"184": {
+"flags": [],
+"cast": [
+{
+"who": "worker5",
+"spot": "aisle",
+"face": "sad",
+"i": 0,
+"props": [
+"heldBox"
+]
+}
+],
+"items": [],
+"view": "wide",
+"insets": [
+{
+"tpl": "T-chart",
+"at": [
+960.0,
+330.0,
+420.0
+],
+"frame": "mon"
+}
+]
+},
+"186": {
+"flags": [],
+"cast": [
+{
+"who": "worker5",
+"spot": "aisle",
+"face": "sad",
+"i": 0,
+"props": [
+"heldBox"
+],
+"view": "back",
+"act": "exit",
+"ap": 0
+},
+{
+"who": "worker5",
+"spot": "left",
+"face": "worried",
+"i": 1,
+"props": [
+"heldBox"
+],
+"view": "back",
+"act": "exit",
+"ap": 0
+}
+],
+"items": [],
+"view": "wide"
+},
+"187": {
+"flags": [],
+"cast": [
+{
+"who": "worker5",
+"spot": "aisle",
+"face": "sad",
+"i": 1,
+"props": [
+"heldBox"
+],
+"view": "front"
+}
+],
+"items": [],
+"view": "aisle"
+},
+"188": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "desk",
+"face": "happy",
+"props": [
+"handset"
+],
+"act": "nod",
+"ap": 0
+},
+{
+"who": "herbert",
+"spot": "frontR",
+"face": "smile",
+"props": [
+"handset"
+],
+"act": "nod",
+"ap": 0
+}
+],
+"items": [],
+"view": "wide"
+},
+"190": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "desk",
+"face": "calm",
+"act": "lookup",
+"ap": 0
+}
+],
+"items": [],
+"view": "desk"
+},
+"191": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "mid",
+"face": "smug"
+}
+],
+"items": [],
+"view": "aisle"
+},
+"192": {
+"flags": [],
+"cast": [
+{
+"who": "moneyman",
+"spot": "host",
+"face": "calm"
+}
+],
+"items": [],
+"view": "wide"
+},
+"193": {
+"flags": [],
+"cast": [
+{
+"who": "moneyman",
+"spot": "host",
+"face": "smile",
+"act": "nod",
+"ap": 0
+}
+],
+"items": [],
+"view": "mid"
+},
+"194": {
+"flags": [],
+"cast": [],
+"items": [
+"drawer@.5,.74,1.0"
+],
+"view": [
+1000.0,
+560.0,
+1.5
+]
+},
+"195": {
+"flags": [],
+"cast": [
+{
+"who": "moneyman",
+"spot": "host",
+"face": "smug"
+}
+],
+"items": [],
+"view": "cu"
+},
+"196": {
+"flags": [],
+"cast": [
+{
+"who": "moneyman",
+"spot": "host",
+"face": "smile",
+"act": "raise"
+}
+],
+"items": [
+"dollar~up@.64,.56,.75"
+],
+"view": "mid"
+},
+"197": {
+"flags": [],
+"cast": [
+{
+"who": "moneyman",
+"spot": "host",
+"face": "smile",
+"act": "raise"
+}
+],
+"items": [
+"dollar~up@.64,.5,.6"
+],
+"view": [
+900.0,
+500.0,
+1.25
+]
+},
+"199": {
+"flags": [],
+"cast": [
+{
+"who": "moneyman",
+"spot": "host",
+"face": "question"
+}
+],
+"items": [],
+"view": [
+970.0,
+330.0,
+1.6
+],
+"insets": [
+{
+"tpl": "T-chart",
+"at": [
+970.0,
+230.0,
+560.0
+],
+"frame": "mon"
+}
+]
+},
+"201": {
+"flags": [],
+"cast": [
+{
+"who": "moneyman",
+"spot": "host",
+"face": "question"
+}
+],
+"items": [],
+"view": "mid"
+},
+"202": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "mid",
+"face": "delight",
+"act": "raise",
+"ap": 0
+}
+],
+"items": [],
+"view": [
+960.0,
+620.0,
+1.8
+]
+},
+"204": {
+"flags": [],
+"cast": [
+{
+"who": "moneyman",
+"spot": "host",
+"face": "question"
+}
+],
+"items": [],
+"view": "cu"
+},
+"205": {
+"flags": [],
+"cast": [
+{
+"who": "moneyman",
+"spot": "host",
+"face": "smile"
+}
+],
+"items": [],
+"view": "mid"
+},
+"206": {
+"flags": [],
+"cast": [
+{
+"who": "moneyman",
+"spot": "host",
+"face": "smug"
+}
+],
+"items": [],
+"view": "cu"
+},
+"207": {
+"flags": [],
+"cast": [
+{
+"who": "moneyman",
+"spot": "host",
+"face": "calm",
+"act": "give"
+}
+],
+"items": [
+"spoon~drop@.45,.57,.3"
+],
+"view": "wide"
+},
+"208": {
+"flags": [],
+"cast": [
+{
+"who": "brimmer",
+"spot": "head",
+"face": "stone",
+"props": [
+"calculator"
+],
+"act": "raise",
+"ap": 1
+},
+{
+"who": "banker",
+"spot": "b3",
+"face": "stone"
+},
+{
+"who": "trader80",
+"spot": "b4",
+"face": "worried"
+}
+],
+"items": [],
+"view": "wide"
+},
+"210": {
+"flags": [],
+"cast": [
+{
+"who": "bacheBoss",
+"spot": "phoneR",
+"face": "smile",
+"props": [
+"handset"
+]
+},
+{
+"who": "trader80",
+"spot": "aisle",
+"face": "smile",
+"props": [
+"handset"
+]
+}
+],
+"items": [],
+"view": "aisle"
+},
+"211": {
+"flags": [],
+"cast": [
+{
+"who": "trader80",
+"spot": "front",
+"face": "smug",
+"props": [
+"cigarette"
+],
+"act": "give"
+}
+],
+"items": [],
+"view": [
+1000.0,
+580.0,
+1.6
+],
+"insets": [
+{
+"tpl": "T-doc",
+"at": [
+1240.0,
+560.0,
+320.0
+],
+"frame": "paper",
+"front": true
+}
+]
+},
+"212": {
+"flags": [],
+"cast": [],
+"items": [
+"tickets"
+],
+"view": "pit"
+},
+"213": {
+"flags": [],
+"cast": [
+{
+"who": "banker",
+"spot": "b3",
+"face": "stone"
+},
+{
+"who": "trader80",
+"spot": "b4",
+"face": "worried"
+}
+],
+"items": [],
+"view": "table",
+"insets": [
+{
+"tpl": "T-scale",
+"at": [
+960.0,
+470.0,
+780.0
+],
+"frame": "mon",
+"front": true
+}
+]
+},
+"215": {
+"flags": [],
+"cast": [
+{
+"who": "banker",
+"spot": "b3",
+"face": "shock"
+}
+],
+"items": [],
+"view": [
+960.0,
+500.0,
+1.8
+],
+"insets": [
+{
+"tpl": "T-scale",
+"at": [
+960.0,
+470.0,
+560.0
+],
+"frame": "mon",
+"front": true
+}
+]
+},
+"216": {
+"flags": [],
+"cast": [
+{
+"who": "clerk80",
+"spot": "aisle",
+"face": "calm"
+},
+{
+"who": "crowd80",
+"spot": "pitL",
+"face": "calm",
+"i": 0
+},
+{
+"who": "crowd80",
+"spot": "pitR",
+"face": "smile",
+"i": 3
+}
+],
+"items": [],
+"view": "hall"
+},
+"217": {
+"flags": [],
+"cast": [],
+"items": [],
+"travel": [
+"aisle",
+"door"
+]
+},
+"218": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "desk",
+"face": "smug",
+"props": [
+"handset"
+],
+"act": "phone",
+"ap": 0
+}
+],
+"items": [],
+"view": "desk"
+},
+"220": {
+"flags": [],
+"cast": [
+{
+"who": "brimmer",
+"spot": "head",
+"face": "stone"
+},
+{
+"who": "banker",
+"spot": "b3",
+"face": "stone"
+}
+],
+"items": [],
+"view": "wide",
+"insets": [
+{
+"tpl": "T-year",
+"at": [
+520.0,
+330.0,
+160.0
+],
+"frame": "cal"
+}
+]
+},
+"221": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": "aisle",
+"insets": [
+{
+"tpl": "T-chart",
+"at": [
+960.0,
+400.0,
+520.0
+],
+"frame": "mon"
+}
+]
+},
+"222": {
+"flags": [],
+"cast": [
+{
+"who": "trader80",
+"spot": "front",
+"face": "worried",
+"props": [
+"cigarette"
+],
+"look": "R"
+},
+{
+"who": "aide80",
+"spot": "aisle",
+"face": "question",
+"look": "L"
+}
+],
+"items": [],
+"view": [
+1080.0,
+600.0,
+1.5
+]
+},
+"223": {
+"flags": [],
+"cast": [
+{
+"who": "trader80",
+"spot": "front",
+"face": "worried",
+"look": "R"
+},
+{
+"who": "aide80",
+"spot": "aisle",
+"face": "question",
+"look": "L"
+}
+],
+"items": [],
+"view": [
+1170.0,
+540.0,
+1.9
+]
+},
+"224": {
+"flags": [],
+"cast": [
+{
+"who": "trader80",
+"spot": "front",
+"face": "worried",
+"props": [
+"newspaper"
+],
+"look": "R",
+"act": "point",
+"ap": 0
+},
+{
+"who": "aide80",
+"spot": "aisle",
+"face": "shock",
+"look": "L"
+}
+],
+"items": [],
+"view": [
+1000.0,
+560.0,
+1.9
+]
+},
+"225": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": [
+400.0,
+420.0,
+2.2
+],
+"insets": [
+{
+"tpl": "T-year",
+"at": [
+300.0,
+330.0,
+160.0
+],
+"frame": "cal"
+}
+]
+},
+"226": {
+"flags": [],
+"cast": [
+{
+"who": "brimmer",
+"spot": "head",
+"face": "stone"
+},
+{
+"who": "congress80",
+"spot": "b1",
+"face": "stone",
+"i": 0
+},
+{
+"who": "banker",
+"spot": "b3",
+"face": "smile"
+},
+{
+"who": "trader80",
+"spot": "b4",
+"face": "worried"
+}
+],
+"items": [],
+"view": "wide"
+},
+"227": {
+"flags": [],
+"cast": [
+{
+"who": "brimmer",
+"spot": "head",
+"face": "stone"
+},
+{
+"who": "banker",
+"spot": "b3",
+"face": "calm"
+},
+{
+"who": "trader80",
+"spot": "b4",
+"face": "stone"
+},
+{
+"who": "congress80",
+"spot": "b2",
+"face": "calm",
+"i": 0
+}
+],
+"items": [],
+"view": "table"
+},
+"228": {
+"flags": [],
+"cast": [
+{
+"who": "brimmer",
+"spot": "head",
+"face": "stone"
+}
+],
+"items": [],
+"view": "head"
+},
+"230": {
+"flags": [],
+"cast": [
+{
+"who": "brimmer",
+"spot": "head",
+"face": "annoyed"
+},
+{
+"who": "banker",
+"spot": "b3",
+"face": "worried"
+},
+{
+"who": "trader80",
+"spot": "b4",
+"face": "worried"
+},
+{
+"who": "congress80",
+"spot": "b2",
+"face": "stone",
+"i": 0
+}
+],
+"items": [],
+"view": "table"
+},
+"231": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": "lamp"
+},
+"233": {
+"flags": [],
+"cast": [
+{
+"who": "brimmer",
+"spot": "head",
+"face": "stone",
+"act": "raise",
+"ap": 0
+}
+],
+"items": [],
+"view": "head"
+},
+"234": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": "ring"
+},
+"237": {
+"flags": [],
+"cast": [
+{
+"who": "brimmer",
+"spot": "head",
+"face": "stone"
+},
+{
+"who": "trader80",
+"spot": "b4",
+"face": "worried"
+}
+],
+"items": [],
+"view": "wide",
+"insets": [
+{
+"tpl": "T-year",
+"at": [
+520.0,
+330.0,
+160.0
+],
+"frame": "cal"
+}
+]
+},
+"238": {
+"flags": [],
+"cast": [
+{
+"who": "brimmer",
+"spot": "head",
+"face": "stone"
+},
+{
+"who": "banker",
+"spot": "b3",
+"face": "stone"
+}
+],
+"items": [],
+"view": "table",
+"insets": [
+{
+"tpl": "T-doc",
+"at": [
+960.0,
+560.0,
+380.0
+],
+"frame": "paper",
+"front": true
+}
+]
+},
+"240": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": [
+1050.0,
+470.0,
+2.6
+],
+"insets": [
+{
+"tpl": "T-chart",
+"at": [
+1050.0,
+470.0,
+640.0
+],
+"frame": "mon"
+}
+]
+},
+"242": {
+"flags": [],
+"cast": [
+{
+"who": "brimmer",
+"spot": "frontR",
+"face": "stone",
+"look": "L",
+"act": "stand",
+"ap": 0
+},
+{
+"who": "banker",
+"spot": "b3",
+"face": "stone"
+},
+{
+"who": "trader80",
+"spot": "b4",
+"face": "shock"
+},
+{
+"who": "congress80",
+"spot": "b2",
+"face": "stone",
+"i": 0
+}
+],
+"items": [],
+"view": "wide"
+},
+"245": {
+"flags": [],
+"cast": [
+{
+"who": "broker80",
+"spot": "front",
+"face": "shock"
+},
+{
+"who": "clerk80",
+"spot": "aisle",
+"face": "smug"
+}
+],
+"items": [],
+"view": [
+1000.0,
+580.0,
+1.8
+]
+},
+"246": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "refL",
+"face": "smug",
+"look": "R"
+},
+{
+"who": "trader80",
+"spot": "refR",
+"face": "worried",
+"look": "L"
+}
+],
+"items": [],
+"view": "ring"
+},
+"247": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "refL",
+"face": "delight",
+"look": "R"
+},
+{
+"who": "trader80",
+"spot": "refR",
+"face": "worried",
+"look": "L",
+"act": "back",
+"ap": 0
+}
+],
+"items": [],
+"view": "two"
+},
+"248": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "refL",
+"face": "surprised",
+"look": "R"
+},
+{
+"who": "referee",
+"spot": "center",
+"face": "smug",
+"act": "enter",
+"ap": 0
+},
+{
+"who": "trader80",
+"spot": "refR",
+"face": "smile",
+"look": "L"
+}
+],
+"items": [],
+"view": [
+960.0,
+560.0,
+1.2
+]
+},
+"249": {
+"flags": [],
+"cast": [
+{
+"who": "referee",
+"spot": "center",
+"face": "smug",
+"act": "raise",
+"ap": 0
+},
+{
+"who": "trader80",
+"spot": "refR",
+"face": "smug",
+"look": "L"
+}
+],
+"items": [],
+"view": "refR"
+},
+"250": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "refL",
+"face": "shock",
+"look": "R"
+}
+],
+"items": [],
+"view": "refL"
+},
+"251": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "refL",
+"face": "worried",
+"look": "R"
+},
+{
+"who": "referee",
+"spot": "center",
+"face": "smug"
+},
+{
+"who": "trader80",
+"spot": "refR",
+"face": "smug",
+"look": "L"
+}
+],
+"items": [],
+"view": "two"
+},
+"252": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "refL",
+"face": "annoyed",
+"look": "R",
+"act": "shrug",
+"ap": 0
+},
+{
+"who": "referee",
+"spot": "center",
+"face": "smug",
+"look": "L"
+}
+],
+"items": [],
+"view": [
+880.0,
+470.0,
+2.3
+]
+},
+"253": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "refL",
+"face": "shock",
+"look": "R"
+},
+{
+"who": "referee",
+"spot": "center",
+"face": "smug",
+"look": "L",
+"act": "raise",
+"ap": 0
+}
+],
+"items": [],
+"view": [
+1040.0,
+470.0,
+2.3
+]
+},
+"255": {
+"flags": [],
+"cast": [
+{
+"who": "crowd80",
+"spot": "pitL",
+"face": "annoyed",
+"i": 0,
+"look": "R"
+},
+{
+"who": "crowd80",
+"spot": "pitC",
+"face": "shock",
+"i": 1,
+"look": "L"
+},
+{
+"who": "broker80",
+"spot": "front",
+"face": "annoyed"
+}
+],
+"items": [],
+"view": "pit"
+},
+"256": {
+"flags": [],
+"cast": [
+{
+"who": "banker",
+"spot": "b3",
+"face": "smug"
+},
+{
+"who": "trader80",
+"spot": "b4",
+"face": "worried"
+}
+],
+"items": [],
+"view": "table",
+"insets": [
+{
+"tpl": "T-doc",
+"at": [
+980.0,
+560.0,
+340.0
+],
+"frame": "paper",
+"front": true
+}
+]
+},
+"257": {
+"flags": [],
+"cast": [
+{
+"who": "banker",
+"spot": "b3",
+"face": "smug"
+},
+{
+"who": "trader80",
+"spot": "b4",
+"face": "worried"
+},
+{
+"who": "congress80",
+"spot": "b2",
+"face": "stone",
+"i": 0
+}
+],
+"items": [],
+"view": "wide"
+},
+"260": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": [
+1560.0,
+310.0,
+4.6
+],
+"insets": [
+{
+"tpl": "T-chart",
+"at": [
+1560.0,
+300.0,
+360.0
+],
+"frame": "mon"
+}
+]
+},
+"261": {
+"flags": [],
+"cast": [
+{
+"who": "herbert",
+"spot": "mid",
+"face": "worried",
+"props": [
+"calculator"
+]
+}
+],
+"items": [],
+"travel": [
+"aisle",
+"wide"
+]
+},
+"262": {
+"flags": [],
+"cast": [],
+"items": [
+"cash"
+],
+"view": "barsR"
+},
+"264": {
+"flags": [],
+"cast": [
+{
+"who": "bacheBoss",
+"spot": "phoneR",
+"face": "calm",
+"act": "point"
+}
+],
+"items": [],
+"view": "wide",
+"insets": [
+{
+"tpl": "T-scale",
+"at": [
+760.0,
+520.0,
+620.0
+],
+"frame": "mon",
+"front": true
+}
+]
+},
+"266": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": [
+1050.0,
+470.0,
+2.6
+],
+"insets": [
+{
+"tpl": "T-chart",
+"at": [
+1050.0,
+470.0,
+640.0
+],
+"frame": "mon"
+}
+]
+},
+"267": {
+"flags": [],
+"cast": [
+{
+"who": "bacheBoss",
+"spot": "phoneR",
+"face": "annoyed",
+"props": [
+"handset"
+],
+"act": "phone",
+"ap": 0
+}
+],
+"items": [],
+"view": [
+1300.0,
+640.0,
+1.6
+]
+},
+"268": {
+"flags": [],
+"cast": [
+{
+"who": "bacheBoss",
+"spot": "phoneR",
+"face": "annoyed"
+}
+],
+"items": [],
+"view": [
+1300.0,
+560.0,
+2.0
+],
+"insets": [
+{
+"tpl": "T-scale",
+"at": [
+1200.0,
+560.0,
+520.0
+],
+"frame": "mon",
+"front": true
+}
+]
+},
+"269": {
+"flags": [
+"night"
+],
+"cast": [],
+"items": [
+"phone"
+],
+"view": "phones"
+},
+"270": {
+"flags": [
+"night"
+],
+"cast": [
+{
+"who": "herbert",
+"spot": "desk",
+"face": "worried",
+"props": [
+"handset"
+]
+}
+],
+"items": [],
+"view": "desk"
+},
+"272": {
+"flags": [
+"night"
+],
+"cast": [
+{
+"who": "herbert",
+"spot": "desk",
+"face": "worried"
+}
+],
+"items": [],
+"view": "wide",
+"insets": [
+{
+"tpl": "T-year",
+"at": [
+700.0,
+570.0,
+140.0
+],
+"frame": "cal"
+}
+]
+},
+"273": {
+"flags": [
+"night"
+],
+"cast": [
+{
+"who": "herbert",
+"spot": "desk",
+"face": "sad",
+"props": [
+"handset"
+],
+"act": "give",
+"ap": 0
+},
+{
+"who": "bunker",
+"spot": "frontL",
+"face": "worried",
+"look": "R"
+}
+],
+"items": [],
+"view": "desk"
+},
+"274": {
+"flags": [
+"night"
+],
+"cast": [],
+"items": [
+"drawerEmpty"
+],
+"view": "phones"
+},
+"275": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "desk",
+"face": "calm",
+"props": [
+"newspaper"
+]
+}
+],
+"items": [],
+"view": "wide",
+"insets": [
+{
+"tpl": "T-year",
+"at": [
+700.0,
+570.0,
+140.0
+],
+"frame": "cal"
+}
+]
+},
+"276": {
+"flags": [],
+"cast": [
+{
+"who": "queue80",
+"spot": "winL",
+"face": "surprised",
+"i": 2,
+"look": "R"
+},
+{
+"who": "queue80",
+"spot": "front",
+"face": "calm",
+"i": 3,
+"view": "back"
+}
+],
+"items": [],
+"view": "facade"
+},
+"277": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "frontL",
+"face": "question",
+"look": "R"
+},
+{
+"who": "herbert",
+"spot": "frontR",
+"face": "calm",
+"look": "L"
+}
+],
+"items": [],
+"view": "two",
+"insets": [
+{
+"tpl": "T-doc",
+"at": [
+960.0,
+560.0,
+380.0
+],
+"frame": "paper",
+"front": true
+}
+]
+},
+"278": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "frontL",
+"face": "question",
+"look": "R"
+}
+],
+"items": [],
+"view": [
+900.0,
+560.0,
+1.7
+],
+"insets": [
+{
+"tpl": "T-doc",
+"at": [
+1000.0,
+560.0,
+340.0
+],
+"frame": "paper",
+"front": true
+}
+]
+},
+"280": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "frontL",
+"face": "question",
+"props": [
+"newspaper"
+],
+"look": "R"
+},
+{
+"who": "herbert",
+"spot": "frontR",
+"face": "stone",
+"look": "L"
+}
+],
+"items": [],
+"view": "two"
+},
+"281": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "frontL",
+"face": "worried",
+"props": [
+"newspaper"
+],
+"look": "R"
+},
+{
+"who": "herbert",
+"spot": "frontR",
+"face": "stone",
+"look": "L",
+"act": "raise",
+"ap": 0
+}
+],
+"items": [],
+"view": [
+980.0,
+640.0,
+1.45
+]
+},
+"282": {
+"flags": [],
+"cast": [
+{
+"who": "trader80",
+"spot": "aisle",
+"face": "worried",
+"props": [
+"cigarette"
+]
+}
+],
+"items": [],
+"view": "aisle",
+"insets": [
+{
+"tpl": "T-year",
+"at": [
+600.0,
+330.0,
+170.0
+],
+"frame": "cal"
+}
+]
+},
+"284": {
+"flags": [],
+"cast": [
+{
+"who": "bacheBoss",
+"spot": "phoneR",
+"face": "annoyed"
+},
+{
+"who": "trader80",
+"spot": "aisle",
+"face": "worried",
+"props": [
+"cigarette"
+]
+}
+],
+"items": [],
+"view": "wide"
+},
+"286": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": "teletype"
+},
+"287": {
+"flags": [],
+"cast": [
+{
+"who": "bacheBoss",
+"spot": "phoneR",
+"face": "shock"
+}
+],
+"items": [],
+"view": "phone"
+},
+"288": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": "teletype",
+"insets": [
+{
+"tpl": "T-doc",
+"at": [
+330.0,
+650.0,
+230.0
+],
+"frame": "paper",
+"front": true
+}
+]
+},
+"290": {
+"flags": [],
+"cast": [],
+"items": [],
+"split": [
+{
+"who": "bacheBoss",
+"act": "phone"
+},
+{
+"who": "volcker",
+"act": "phone"
+}
+]
+},
+"291": {
+"flags": [],
+"cast": [
+{
+"who": "bacheBoss",
+"spot": "phoneR",
+"face": "shock",
+"props": [
+"handset"
+],
+"act": "shout"
+}
+],
+"items": [],
+"view": [
+1300.0,
+640.0,
+1.6
+]
+},
+"292": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": [
+1050.0,
+470.0,
+2.6
+],
+"insets": [
+{
+"tpl": "T-chart",
+"at": [
+1050.0,
+470.0,
+640.0
+],
+"frame": "mon"
+}
+]
+},
+"294": {
+"flags": [],
+"cast": [],
+"items": [
+"board"
+],
+"view": [
+1050.0,
+470.0,
+1.7
+]
+},
+"295": {
+"flags": [],
+"cast": [
+{
+"who": "clerk80",
+"spot": "aisle",
+"face": "stone"
+},
+{
+"who": "crowd80",
+"spot": "pitC",
+"face": "shock",
+"i": 1
+},
+{
+"who": "crowd80",
+"spot": "pitR",
+"face": "worried",
+"i": 3
+},
+{
+"who": "broker80",
+"spot": "front",
+"face": "shock"
+}
+],
+"items": [],
+"travel": [
+"travelR",
+"travelL"
+]
+},
+"296": {
+"flags": [],
+"cast": [
+{
+"who": "broker80",
+"spot": "front",
+"face": "shock"
+},
+{
+"who": "crowd80",
+"spot": "pitL",
+"face": "shock",
+"i": 0
+},
+{
+"who": "crowd80",
+"spot": "pitC",
+"face": "shock",
+"i": 1
+},
+{
+"who": "crowd80",
+"spot": "pitR",
+"face": "shock",
+"i": 5
+},
+{
+"who": "clerk80",
+"spot": "aisle",
+"face": "stone"
+}
+],
+"items": [],
+"view": "hall"
+},
+"297": {
+"flags": [
+"night"
+],
+"cast": [],
+"items": [
+"tickets"
+],
+"view": "wide"
+},
+"299": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "desk",
+"face": "sad",
+"act": "slump",
+"ap": 0
+},
+{
+"who": "herbert",
+"spot": "frontR",
+"face": "worried"
+}
+],
+"items": [],
+"view": "wide"
+},
+"300": {
+"flags": [],
+"cast": [
+{
+"who": "bacheBoss",
+"spot": "phoneR",
+"face": "shock"
+},
+{
+"who": "trader80",
+"spot": "aisle",
+"face": "shock"
+}
+],
+"items": [],
+"view": "wide"
+},
+"301": {
+"flags": [],
+"cast": [
+{
+"who": "banker",
+"spot": "b3",
+"face": "smile"
+},
+{
+"who": "congress80",
+"spot": "b2",
+"face": "stone",
+"i": 1
+},
+{
+"who": "juror88",
+"spot": "b5",
+"face": "calm",
+"i": 1
+}
+],
+"items": [],
+"view": "wide"
+},
+"303": {
+"flags": [],
+"cast": [
+{
+"who": "banker",
+"spot": "b3",
+"face": "smile"
+},
+{
+"who": "bunker",
+"spot": "b4",
+"face": "calm"
+}
+],
+"items": [],
+"view": "two"
+},
+"305": {
+"flags": [],
+"cast": [
+{
+"who": "banker",
+"spot": "b3",
+"face": "smug",
+"act": "raise",
+"ap": 0
+},
+{
+"who": "bunker",
+"spot": "b4",
+"face": "worried"
+}
+],
+"items": [],
+"view": "two"
+},
+"306": {
+"flags": [],
+"cast": [
+{
+"who": "banker",
+"spot": "b3",
+"face": "smug",
+"act": "point"
+},
+{
+"who": "bunker",
+"spot": "b4",
+"face": "worried"
+}
+],
+"items": [],
+"view": [
+1000.0,
+600.0,
+1.25
+],
+"insets": [
+{
+"tpl": "T-doc",
+"at": [
+980.0,
+600.0,
+330.0
+],
+"frame": "paper",
+"front": true
+}
+]
+},
+"307": {
+"flags": [],
+"cast": [
+{
+"who": "banker",
+"spot": "b3",
+"face": "smile",
+"act": "give"
+},
+{
+"who": "bunker",
+"spot": "b4",
+"face": "stone",
+"act": "sign"
+}
+],
+"items": [
+"contract@.5,.7,.35"
+],
+"view": "table"
+},
+"308": {
+"flags": [],
+"cast": [],
+"items": [
+"contract"
+],
+"view": [
+960.0,
+620.0,
+1.5
+]
+},
+"309": {
+"flags": [],
+"cast": [
+{
+"who": "banker",
+"spot": "b3",
+"face": "smug",
+"act": "give",
+"ap": 0
+},
+{
+"who": "bunker",
+"spot": "b4",
+"face": "worried"
+}
+],
+"items": [],
+"view": [
+900.0,
+560.0,
+2.2
+]
+},
+"310": {
+"flags": [],
+"cast": [
+{
+"who": "banker",
+"spot": "b3",
+"face": "annoyed"
+},
+{
+"who": "bunker",
+"spot": "b4",
+"face": "question",
+"act": "raise"
+}
+],
+"items": [
+"spoon~up@.6,.6,.42"
+],
+"view": [
+980.0,
+560.0,
+2.2
+]
+},
+"311": {
+"flags": [],
+"cast": [
+{
+"who": "volckerPj",
+"spot": "frontR",
+"face": "stone",
+"look": "L"
+},
+{
+"who": "banker",
+"spot": "b3",
+"face": "smile"
+},
+{
+"who": "bunker",
+"spot": "b4",
+"face": "calm"
+}
+],
+"items": [],
+"view": [
+960.0,
+560.0,
+1.3
+]
+},
+"312": {
+"flags": [],
+"cast": [
+{
+"who": "volckerPj",
+"spot": "frontR",
+"face": "stone",
+"look": "L"
+},
+{
+"who": "banker",
+"spot": "b3",
+"face": "calm"
+},
+{
+"who": "bunker",
+"spot": "b4",
+"face": "calm"
+}
+],
+"items": [],
+"view": [
+1250.0,
+560.0,
+1.5
+]
+},
+"313": {
+"flags": [],
+"cast": [
+{
+"who": "volcker",
+"spot": "witness",
+"face": "calm",
+"view": "back"
+},
+{
+"who": "congress80",
+"spot": [
+1150,
+470
+],
+"face": "stone",
+"i": 1
+}
+],
+"items": [],
+"view": "wide"
+},
+"314": {
+"flags": [],
+"cast": [
+{
+"who": "volcker",
+"spot": "witness",
+"face": "calm",
+"view": "back"
+}
+],
+"items": [],
+"view": [
+960.0,
+560.0,
+1.3
+],
+"insets": [
+{
+"tpl": "T-doc",
+"at": [
+1180.0,
+620.0,
+320.0
+],
+"frame": "paper",
+"front": true
+}
+]
+},
+"315": {
+"flags": [],
+"cast": [
+{
+"who": "volckerPj",
+"spot": "frontR",
+"face": "stone",
+"view": "front",
+"act": "enter",
+"ap": 0
+},
+{
+"who": "banker",
+"spot": "b3",
+"face": "surprised"
+},
+{
+"who": "bunker",
+"spot": "b4",
+"face": "surprised"
+}
+],
+"items": [],
+"view": "wide"
+},
+"316": {
+"flags": [],
+"cast": [
+{
+"who": "volckerPj",
+"spot": "frontR",
+"face": "stone",
+"view": "front"
+}
+],
+"items": [],
+"view": [
+1420.0,
+560.0,
+1.55
+]
+},
+"317": {
+"flags": [],
+"cast": [
+{
+"who": "banker",
+"spot": "b3",
+"face": "smug",
+"act": "lookup",
+"ap": 0
+},
+{
+"who": "bunker",
+"spot": "b4",
+"face": "worried",
+"act": "lookup",
+"ap": 0
+},
+{
+"who": "congress80",
+"spot": "b2",
+"face": "smug",
+"i": 1,
+"act": "lookup",
+"ap": 0
+},
+{
+"who": "juror88",
+"spot": "b5",
+"face": "smug",
+"i": 1,
+"act": "lookup",
+"ap": 0
+}
+],
+"items": [],
+"view": "table"
+},
+"318": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "desk",
+"face": "calm",
+"act": "slump",
+"ap": 0
+},
+{
+"who": "herbert",
+"spot": "frontR",
+"face": "calm",
+"act": "slump",
+"ap": 0
+}
+],
+"items": [],
+"view": "wide"
+},
+"319": {
+"flags": [],
+"cast": [
+{
+"who": "banker",
+"spot": "b3",
+"face": "happy"
+},
+{
+"who": "congress80",
+"spot": "b2",
+"face": "happy",
+"i": 1
+},
+{
+"who": "juror88",
+"spot": "b5",
+"face": "smile",
+"i": 1
+}
+],
+"items": [],
+"view": "table"
+},
+"321": {
+"flags": [],
+"cast": [
+{
+"who": "herbert",
+"spot": "witness",
+"face": "stone",
+"view": "back"
+},
+{
+"who": "congress80",
+"spot": [
+1150,
+470
+],
+"face": "stone",
+"i": 1
+}
+],
+"items": [],
+"view": "wide"
+},
+"323": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "witness",
+"face": "calm",
+"view": "back"
+},
+{
+"who": "congress80",
+"spot": [
+1150,
+470
+],
+"face": "stone",
+"i": 1
+}
+],
+"items": [],
+"view": "wide"
+},
+"325": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "witness",
+"face": "smug",
+"view": "front"
+}
+],
+"items": [],
+"view": [
+960.0,
+540.0,
+1.6
+]
+},
+"327": {
+"flags": [],
+"cast": [
+{
+"who": "judge",
+"spot": "judge",
+"face": "stone"
+},
+{
+"who": "juror88",
+"spot": "plaintiff",
+"face": "stone",
+"i": 0
+},
+{
+"who": "lawyer5",
+"spot": "clerk",
+"face": "calm"
+}
+],
+"items": [],
+"view": "wide"
+},
+"328": {
+"flags": [],
+"cast": [
+{
+"who": "judge",
+"spot": "judge",
+"face": "stone"
+}
+],
+"items": [],
+"view": "judge",
+"insets": [
+{
+"tpl": "T-year",
+"at": [
+560.0,
+420.0,
+140.0
+],
+"frame": "cal"
+}
+]
+},
+"329": {
+"flags": [],
+"cast": [
+{
+"who": "lawyer5",
+"spot": "clerk",
+"face": "calm",
+"act": "give"
+},
+{
+"who": "juror88",
+"spot": "plaintiff",
+"face": "stone",
+"i": 0
+}
+],
+"items": [],
+"view": "aisle",
+"insets": [
+{
+"tpl": "T-doc",
+"at": [
+1350.0,
+640.0,
+240.0
+],
+"frame": "paper",
+"front": true
+}
+]
+},
+"330": {
+"flags": [],
+"cast": [
+{
+"who": "juror88",
+"spot": "plaintiff",
+"face": "stone",
+"i": 0,
+"act": "nod",
+"ap": 0
+},
+{
+"who": "juror88",
+"spot": "clerk",
+"face": "stone",
+"i": 2,
+"act": "nod",
+"ap": 0
+}
+],
+"items": [],
+"view": "wide"
+},
+"331": {
+"flags": [],
+"cast": [
+{
+"who": "judge",
+"spot": "judge",
+"face": "stone"
+}
+],
+"items": [],
+"view": "judge",
+"insets": [
+{
+"tpl": "T-doc",
+"at": [
+1290.0,
+560.0,
+200.0
+],
+"frame": "paper",
+"front": true
+}
+]
+},
+"334": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": "ledge"
+},
+"335": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "desk",
+"face": "sad"
+}
+],
+"items": [],
+"view": "desk",
+"insets": [
+{
+"tpl": "T-doc",
+"at": [
+1220.0,
+540.0,
+260.0
+],
+"frame": "paper",
+"front": true
+}
+]
+},
+"336": {
+"flags": [],
+"cast": [
+{
+"who": "auctioneer",
+"spot": "rostrum",
+"face": "smile",
+"props": [
+"heldGavel"
+]
+},
+{
+"who": "bunker",
+"spot": "frontL",
+"face": "sad",
+"look": "R"
+}
+],
+"items": [],
+"view": "ring"
+},
+"337": {
+"flags": [],
+"cast": [
+{
+"who": "auctioneer",
+"spot": "rostrum",
+"face": "delight",
+"props": [
+"heldGavel"
+],
+"act": "hammer"
+}
+],
+"items": [],
+"view": [
+960.0,
+500.0,
+2.6
+]
+},
+"340": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "frontL",
+"face": "sad",
+"look": "R"
+},
+{
+"who": "herbert",
+"spot": "frontR",
+"face": "sad",
+"look": "L"
+}
+],
+"items": [],
+"view": "two",
+"insets": [
+{
+"tpl": "T-doc",
+"at": [
+960.0,
+560.0,
+360.0
+],
+"frame": "paper",
+"front": true
+}
+]
+},
+"341": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "frontL",
+"face": "sad",
+"props": [
+"heldBox"
+]
+},
+{
+"who": "herbert",
+"spot": "frontR",
+"face": "sad",
+"props": [
+"heldBox"
+]
+}
+],
+"items": [],
+"view": "wide"
+},
+"344": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "desk",
+"face": "worried",
+"act": "shrug",
+"ap": 0
+}
+],
+"items": [],
+"view": "desk"
+},
+"345": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "frontL",
+"face": "smug",
+"look": "R"
+},
+{
+"who": "herbert",
+"spot": "frontR",
+"face": "annoyed",
+"look": "L"
+}
+],
+"items": [],
+"view": "two"
+},
+"347": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": "wide",
+"insets": [
+{
+"tpl": "T-chart",
+"at": [
+970.0,
+230.0,
+560.0
+],
+"frame": "mon"
+}
+]
+},
+"350": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": "mid",
+"insets": [
+{
+"tpl": "T-year",
+"at": [
+820.0,
+320.0,
+180.0
+],
+"frame": "cal"
+}
+]
+},
+"353": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": [
+970.0,
+330.0,
+1.6
+],
+"insets": [
+{
+"tpl": "T-chart",
+"at": [
+970.0,
+230.0,
+560.0
+],
+"frame": "mon"
+}
+]
+},
+"355": {
+"flags": [],
+"cast": [],
+"items": [
+"board"
+],
+"view": [
+1050.0,
+470.0,
+1.7
+]
+},
+"357": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": "wide",
+"insets": [
+{
+"tpl": "T-year",
+"at": [
+820.0,
+230.0,
+200.0
+],
+"frame": "cal"
+}
+]
+},
+"358": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": [
+970.0,
+330.0,
+1.6
+],
+"insets": [
+{
+"tpl": "T-chart",
+"at": [
+970.0,
+230.0,
+560.0
+],
+"frame": "mon"
+}
+]
+},
+"361": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": "mid",
+"insets": [
+{
+"tpl": "T-phone",
+"at": [
+1000.0,
+520.0,
+200.0
+],
+"frame": "mon",
+"front": true
+}
+]
+},
+"362": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": "wide",
+"insets": [
+{
+"tpl": "T-year",
+"at": [
+820.0,
+230.0,
+200.0
+],
+"frame": "cal"
+}
+]
+},
+"364": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": [
+970.0,
+330.0,
+1.6
+],
+"insets": [
+{
+"tpl": "T-chart",
+"at": [
+970.0,
+230.0,
+560.0
+],
+"frame": "mon"
+}
+]
+},
+"367": {
+"flags": [],
+"cast": [],
+"items": [],
+"view": "mid",
+"insets": [
+{
+"tpl": "T-scale",
+"at": [
+1000.0,
+520.0,
+500.0
+],
+"frame": "mon",
+"front": true
+}
+]
+},
+"371": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "desk",
+"face": "question"
+},
+{
+"who": "herbert",
+"spot": "frontR",
+"face": "calm",
+"props": [
+"calculator"
+]
+}
+],
+"items": [],
+"view": "wide"
+},
+"372": {
+"flags": [],
+"cast": [
+{
+"who": "crowd80",
+"spot": "pitL",
+"face": "smile",
+"i": 0
+},
+{
+"who": "crowd80",
+"spot": "pitC",
+"face": "smile",
+"i": 1
+},
+{
+"who": "crowd80",
+"spot": "pitR",
+"face": "smile",
+"i": 3
+},
+{
+"who": "broker80",
+"spot": "front",
+"face": "smile"
+}
+],
+"items": [
+"papers"
+],
+"view": "pit"
+},
+"374": {
+"flags": [],
+"cast": [],
+"items": [],
+"travel": [
+"door",
+"aisle"
+]
+},
+"377": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "refL",
+"face": "smug",
+"look": "R"
+},
+{
+"who": "trader80",
+"spot": "refR",
+"face": "shock",
+"look": "L"
+}
+],
+"items": [],
+"view": "two"
+},
+"378": {
+"flags": [],
+"cast": [
+{
+"who": "brimmer",
+"spot": "head",
+"face": "stone"
+},
+{
+"who": "banker",
+"spot": "b3",
+"face": "smug"
+},
+{
+"who": "trader80",
+"spot": "b4",
+"face": "stone"
+}
+],
+"items": [],
+"view": [
+960.0,
+560.0,
+1.6
+]
+},
+"379": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "refL",
+"face": "shock",
+"look": "R"
+},
+{
+"who": "referee",
+"spot": "center",
+"face": "smug",
+"act": "raise",
+"ap": 0
+},
+{
+"who": "trader80",
+"spot": "refR",
+"face": "smile",
+"look": "L"
+}
+],
+"items": [],
+"view": "two"
+},
+"380": {
+"flags": [],
+"cast": [
+{
+"who": "bunker",
+"spot": "witness",
+"face": "stone",
+"view": "front",
+"act": "lookup",
+"ap": 1
+}
+],
+"items": [],
+"view": [
+960.0,
+540.0,
+1.6
+]
+},
+"381": {
+"flags": [],
+"cast": [
+{
+"who": "herbert",
+"spot": "witness",
+"face": "calm",
+"view": "front",
+"act": "lookup",
+"ap": 0
+}
+],
+"items": [],
+"view": [
+960.0,
+560.0,
+1.35
+]
+}
+}

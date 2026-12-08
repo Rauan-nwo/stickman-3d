@@ -1,0 +1,578 @@
+[
+ {
+  "line": 128,
+  "sp": "NARRATOR",
+  "start": 324.61,
+  "en_dur": 2.98,
+  "slot": 3.45,
+  "budget": 58,
+  "en": "Photo film got pricier, and film makers took heavy losses."
+ },
+ {
+  "line": 129,
+  "sp": "NARRATOR",
+  "start": 328.06,
+  "en_dur": 3.48,
+  "slot": 4.03,
+  "budget": 68,
+  "en": "In England, the film maker Ilford reportedly had to cut jobs."
+ },
+ {
+  "line": 130,
+  "sp": "NARRATOR",
+  "start": 332.086,
+  "en_dur": 4.4,
+  "slot": 4.91,
+  "budget": 83,
+  "en": "Workers losing their jobs — because two Texans were buying metal on the other side of the ocean."
+ },
+ {
+  "line": 131,
+  "sp": "NARRATOR",
+  "start": 337.001,
+  "en_dur": 0.36,
+  "slot": 1.16,
+  "budget": 18,
+  "en": "And Bunker?"
+ },
+ {
+  "line": 132,
+  "sp": "NARRATOR",
+  "start": 338.157,
+  "en_dur": 0.94,
+  "slot": 2.63,
+  "budget": 43,
+  "en": "Bunker kept buying."
+ },
+ {
+  "line": 133,
+  "sp": "MONEYMAN",
+  "start": 340.787,
+  "en_dur": 2.48,
+  "slot": 3.35,
+  "budget": 56,
+  "en": "Okay. Let's take a breath."
+ },
+ {
+  "line": 134,
+  "sp": "MONEYMAN",
+  "start": 344.139,
+  "en_dur": 0.7,
+  "slot": 1.47,
+  "budget": 23,
+  "en": "Go to your kitchen."
+ },
+ {
+  "line": 135,
+  "sp": "MONEYMAN",
+  "start": 345.613,
+  "en_dur": 2.32,
+  "slot": 3.28,
+  "budget": 55,
+  "en": "Open the drawer with the \"good\" spoons."
+ },
+ {
+  "line": 136,
+  "sp": "MONEYMAN",
+  "start": 348.89,
+  "en_dur": 0.8,
+  "slot": 1.69,
+  "budget": 27,
+  "en": "You know the one."
+ },
+ {
+  "line": 137,
+  "sp": "MONEYMAN",
+  "start": 350.584,
+  "en_dur": 2.12,
+  "slot": 2.74,
+  "budget": 45,
+  "en": "Got an old silver dollar in there?"
+ },
+ {
+  "line": 138,
+  "sp": "MONEYMAN",
+  "start": 353.319,
+  "en_dur": 5.8,
+  "slot": 6.97,
+  "budget": 119,
+  "en": "In January 1980, the metal in it was worth about thirty-eight dollars."
+ },
+ {
+  "line": 139,
+  "sp": "MONEYMAN",
+  "start": 360.285,
+  "en_dur": 2.5,
+  "slot": 3.46,
+  "budget": 58,
+  "en": "And that peak — almost fifty an ounce?"
+ },
+ {
+  "line": 140,
+  "sp": "MONEYMAN",
+  "start": 363.749,
+  "en_dur": 2.52,
+  "slot": 3.94,
+  "budget": 66,
+  "en": "In today's money, that's over two hundred."
+ },
+ {
+  "line": 141,
+  "sp": "MONEYMAN",
+  "start": 367.688,
+  "en_dur": 1.26,
+  "slot": 2.19,
+  "budget": 36,
+  "en": "So here's my question."
+ },
+ {
+  "line": 142,
+  "sp": "MONEYMAN",
+  "start": 369.878,
+  "en_dur": 0.86,
+  "slot": 1.52,
+  "budget": 24,
+  "en": "You're Bunker Hunt."
+ },
+ {
+  "line": 143,
+  "sp": "MONEYMAN",
+  "start": 371.4,
+  "en_dur": 0.74,
+  "slot": 1.99,
+  "budget": 32,
+  "en": "You're up billions."
+ },
+ {
+  "line": 144,
+  "sp": "MONEYMAN",
+  "start": 373.385,
+  "en_dur": 0.7,
+  "slot": 1.85,
+  "budget": 30,
+  "en": "Do you sell?"
+ },
+ {
+  "line": 145,
+  "sp": "MONEYMAN",
+  "start": 375.231,
+  "en_dur": 0.98,
+  "slot": 1.76,
+  "budget": 28,
+  "en": "Tell me in the comments."
+ },
+ {
+  "line": 146,
+  "sp": "MONEYMAN",
+  "start": 376.991,
+  "en_dur": 0.32,
+  "slot": 1.58,
+  "budget": 25,
+  "en": "Honestly."
+ },
+ {
+  "line": 147,
+  "sp": "MONEYMAN",
+  "start": 378.568,
+  "en_dur": 1.36,
+  "slot": 2.14,
+  "budget": 35,
+  "en": "Because the Hunts didn't."
+ },
+ {
+  "line": 148,
+  "sp": "NARRATOR",
+  "start": 380.712,
+  "en_dur": 1.94,
+  "slot": 3.18,
+  "budget": 53,
+  "en": "But somebody else was doing the math, too."
+ },
+ {
+  "line": 149,
+  "sp": "NARRATOR",
+  "start": 383.895,
+  "en_dur": 1.58,
+  "slot": 1.95,
+  "budget": 32,
+  "en": "Here's what people outside didn't see."
+ },
+ {
+  "line": 150,
+  "sp": "NARRATOR",
+  "start": 385.849,
+  "en_dur": 4.68,
+  "slot": 5.05,
+  "budget": 86,
+  "en": "For years, banks and traders had sold silver they didn't have — promises to deliver later."
+ },
+ {
+  "line": 151,
+  "sp": "NARRATOR",
+  "start": 390.903,
+  "en_dur": 2.16,
+  "slot": 2.62,
+  "budget": 43,
+  "en": "On one side of the scale — real metal."
+ },
+ {
+  "line": 152,
+  "sp": "NARRATOR",
+  "start": 393.522,
+  "en_dur": 0.88,
+  "slot": 1.81,
+  "budget": 29,
+  "en": "On the other — promises."
+ },
+ {
+  "line": 153,
+  "sp": "NARRATOR",
+  "start": 395.331,
+  "en_dur": 1.1,
+  "slot": 1.67,
+  "budget": 27,
+  "en": "A lot more promises."
+ },
+ {
+  "line": 154,
+  "sp": "NARRATOR",
+  "start": 397.002,
+  "en_dur": 1.44,
+  "slot": 2.04,
+  "budget": 33,
+  "en": "Normally, that's fine."
+ },
+ {
+  "line": 155,
+  "sp": "NARRATOR",
+  "start": 399.039,
+  "en_dur": 1.14,
+  "slot": 1.52,
+  "budget": 24,
+  "en": "Nobody asks for the metal."
+ },
+ {
+  "line": 156,
+  "sp": "NARRATOR",
+  "start": 400.559,
+  "en_dur": 1.26,
+  "slot": 1.88,
+  "budget": 30,
+  "en": "But the Hunts asked."
+ },
+ {
+  "line": 157,
+  "sp": "NARRATOR",
+  "start": 402.438,
+  "en_dur": 6.46,
+  "slot": 7.16,
+  "budget": 123,
+  "en": "According to the regulators, by the end of 1979 the Hunts and their allies held over half the silver in the exchange's warehouses."
+ },
+ {
+  "line": 158,
+  "sp": "TRADER",
+  "start": 409.593,
+  "en_dur": 1.14,
+  "slot": 1.57,
+  "budget": 25,
+  "en": "We have to buy back silver."
+ },
+ {
+  "line": 159,
+  "sp": "AIDE",
+  "start": 411.159,
+  "en_dur": 0.48,
+  "slot": 1.35,
+  "budget": 21,
+  "en": "From who?"
+ },
+ {
+  "line": 160,
+  "sp": "TRADER",
+  "start": 412.512,
+  "en_dur": 0.4,
+  "slot": 0.79,
+  "budget": 11,
+  "en": "From them."
+ },
+ {
+  "line": 161,
+  "sp": "NARRATOR",
+  "start": 413.297,
+  "en_dur": 5.84,
+  "slot": 6.3,
+  "budget": 108,
+  "en": "So in October 1979, the New York exchange, COMEX, set up a special silver committee."
+ },
+ {
+  "line": 162,
+  "sp": "NARRATOR",
+  "start": 419.593,
+  "en_dur": 3.54,
+  "slot": 4.1,
+  "budget": 69,
+  "en": "Its chairman — Andrew Brimmer, a former governor of the Federal Reserve."
+ },
+ {
+  "line": 163,
+  "sp": "NARRATOR",
+  "start": 423.696,
+  "en_dur": 1.04,
+  "slot": 1.79,
+  "budget": 29,
+  "en": "Meeting after meeting."
+ },
+ {
+  "line": 164,
+  "sp": "NARRATOR",
+  "start": 425.484,
+  "en_dur": 1.04,
+  "slot": 1.51,
+  "budget": 24,
+  "en": "Behind closed doors."
+ },
+ {
+  "line": 165,
+  "sp": "NARRATOR",
+  "start": 426.993,
+  "en_dur": 1.54,
+  "slot": 2.08,
+  "budget": 34,
+  "en": "By some counts, more than twenty."
+ },
+ {
+  "line": 166,
+  "sp": "NARRATOR",
+  "start": 429.071,
+  "en_dur": 3.14,
+  "slot": 4.52,
+  "budget": 77,
+  "en": "And they came to one conclusion: the game had to change."
+ },
+ {
+  "line": 167,
+  "sp": "NARRATOR",
+  "start": 433.592,
+  "en_dur": 2.1,
+  "slot": 2.61,
+  "budget": 43,
+  "en": "First, they made betting on credit more expensive."
+ },
+ {
+  "line": 168,
+  "sp": "NARRATOR",
+  "start": 436.202,
+  "en_dur": 5.1,
+  "slot": 5.67,
+  "budget": 97,
+  "en": "January seventh, 1980: no one may hold more than ten million ounces in contracts."
+ },
+ {
+  "line": 169,
+  "sp": "NARRATOR",
+  "start": 441.875,
+  "en_dur": 1.54,
+  "slot": 2.03,
+  "budget": 33,
+  "en": "The Hunts held many times that."
+ },
+ {
+  "line": 170,
+  "sp": "NARRATOR",
+  "start": 443.906,
+  "en_dur": 1.86,
+  "slot": 2.46,
+  "budget": 40,
+  "en": "January twenty-first: the big one."
+ },
+ {
+  "line": 171,
+  "sp": "NARRATOR",
+  "start": 446.362,
+  "en_dur": 1.0,
+  "slot": 1.43,
+  "budget": 22,
+  "en": "\"Liquidation only.\""
+ },
+ {
+  "line": 172,
+  "sp": "NARRATOR",
+  "start": 447.79,
+  "en_dur": 0.5,
+  "slot": 1.18,
+  "budget": 18,
+  "en": "You can sell."
+ },
+ {
+  "line": 173,
+  "sp": "NARRATOR",
+  "start": 448.966,
+  "en_dur": 0.8,
+  "slot": 1.31,
+  "budget": 20,
+  "en": "You can't buy."
+ },
+ {
+  "line": 174,
+  "sp": "NARRATOR",
+  "start": 450.275,
+  "en_dur": 1.12,
+  "slot": 1.52,
+  "budget": 24,
+  "en": "Imagine a boxing match."
+ },
+ {
+  "line": 175,
+  "sp": "NARRATOR",
+  "start": 451.791,
+  "en_dur": 1.14,
+  "slot": 1.58,
+  "budget": 25,
+  "en": "One guy is winning."
+ },
+ {
+  "line": 176,
+  "sp": "NARRATOR",
+  "start": 453.371,
+  "en_dur": 3.92,
+  "slot": 4.35,
+  "budget": 73,
+  "en": "And the referee says: \"New rule. No more punching. Only blocking.\""
+ },
+ {
+  "line": 177,
+  "sp": "BUNKER",
+  "start": 457.718,
+  "en_dur": 0.64,
+  "slot": 1.19,
+  "budget": 18,
+  "en": "Since when?"
+ },
+ {
+  "line": 178,
+  "sp": "REFEREE",
+  "start": 458.912,
+  "en_dur": 0.94,
+  "slot": 1.45,
+  "budget": 23,
+  "en": "Since you started winning."
+ },
+ {
+  "line": 179,
+  "sp": "NARRATOR",
+  "start": 460.357,
+  "en_dur": 2.56,
+  "slot": 3.39,
+  "budget": 57,
+  "en": "Was that saving the market — or saving the players?"
+ },
+ {
+  "line": 180,
+  "sp": "NARRATOR",
+  "start": 463.746,
+  "en_dur": 0.86,
+  "slot": 1.34,
+  "budget": 21,
+  "en": "People still argue."
+ },
+ {
+  "line": 181,
+  "sp": "NARRATOR",
+  "start": 465.081,
+  "en_dur": 4.18,
+  "slot": 4.66,
+  "budget": 79,
+  "en": "Critics pointed out that some exchange directors came from firms on the other side of the Hunts' bets."
+ },
+ {
+  "line": 182,
+  "sp": "NARRATOR",
+  "start": 469.74,
+  "en_dur": 2.26,
+  "slot": 3.01,
+  "budget": 50,
+  "en": "And in March, Washington tightened credit for speculation."
+ },
+ {
+  "line": 183,
+  "sp": "NARRATOR",
+  "start": 472.747,
+  "en_dur": 1.04,
+  "slot": 1.79,
+  "budget": 29,
+  "en": "The price started sliding."
+ },
+ {
+  "line": 184,
+  "sp": "NARRATOR",
+  "start": 474.536,
+  "en_dur": 3.88,
+  "slot": 5.15,
+  "budget": 88,
+  "en": "And the Hunts' mountain had a weak spot: it was built on borrowed money."
+ },
+ {
+  "line": 185,
+  "sp": "NARRATOR",
+  "start": 479.688,
+  "en_dur": 1.5,
+  "slot": 1.95,
+  "budget": 32,
+  "en": "Here's how borrowing on silver works."
+ },
+ {
+  "line": 186,
+  "sp": "NARRATOR",
+  "start": 481.64,
+  "en_dur": 1.56,
+  "slot": 2.04,
+  "budget": 33,
+  "en": "You hand the bank silver as a pledge."
+ },
+ {
+  "line": 187,
+  "sp": "NARRATOR",
+  "start": 483.676,
+  "en_dur": 1.04,
+  "slot": 1.54,
+  "budget": 24,
+  "en": "The bank hands you cash."
+ },
+ {
+  "line": 188,
+  "sp": "NARRATOR",
+  "start": 485.213,
+  "en_dur": 4.04,
+  "slot": 4.49,
+  "budget": 76,
+  "en": "If silver falls, the bank calls: \"Your pledge is worth less. Send money.\""
+ },
+ {
+  "line": 189,
+  "sp": "NARRATOR",
+  "start": 489.704,
+  "en_dur": 2.12,
+  "slot": 2.55,
+  "budget": 42,
+  "en": "That call has a name: a margin call."
+ },
+ {
+  "line": 190,
+  "sp": "NARRATOR",
+  "start": 492.258,
+  "en_dur": 1.24,
+  "slot": 1.47,
+  "budget": 23,
+  "en": "March twenty-fifth."
+ },
+ {
+  "line": 191,
+  "sp": "NARRATOR",
+  "start": 493.725,
+  "en_dur": 2.4,
+  "slot": 2.86,
+  "budget": 47,
+  "en": "Herbert tells the lenders: there's no more money."
+ }
+]

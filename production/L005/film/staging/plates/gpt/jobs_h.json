@@ -1,0 +1,10 @@
+[
+ {
+  "out": "raw/host_l5.png",
+  "promptFile": "prompts/host_l5.txt",
+  "refs": [
+   "refs/host_office.png"
+  ],
+  "refMode": "match"
+ }
+]

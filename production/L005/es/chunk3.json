@@ -1,0 +1,578 @@
+[
+ {
+  "line": 192,
+  "sp": "NARRATOR",
+  "start": 496.587,
+  "en_dur": 1.48,
+  "slot": 1.71,
+  "budget": 27,
+  "en": "March twenty-sixth."
+ },
+ {
+  "line": 193,
+  "sp": "NARRATOR",
+  "start": 498.298,
+  "en_dur": 2.36,
+  "slot": 2.84,
+  "budget": 47,
+  "en": "Tiffany runs a full-page ad in the New York Times."
+ },
+ {
+  "line": 194,
+  "sp": "NARRATOR",
+  "start": 501.141,
+  "en_dur": 2.78,
+  "slot": 3.09,
+  "budget": 51,
+  "en": "One word in big letters: \"Unconscionable.\""
+ },
+ {
+  "line": 195,
+  "sp": "BUNKER",
+  "start": 504.231,
+  "en_dur": 1.3,
+  "slot": 1.91,
+  "budget": 31,
+  "en": "Is that… bad?"
+ },
+ {
+  "line": 196,
+  "sp": "HERBERT",
+  "start": 506.142,
+  "en_dur": 0.8,
+  "slot": 1.24,
+  "budget": 19,
+  "en": "It's not a compliment."
+ },
+ {
+  "line": 197,
+  "sp": "NARRATOR",
+  "start": 507.384,
+  "en_dur": 1.3,
+  "slot": 1.84,
+  "budget": 30,
+  "en": "March twenty-seventh."
+ },
+ {
+  "line": 198,
+  "sp": "NARRATOR",
+  "start": 509.223,
+  "en_dur": 1.04,
+  "slot": 1.62,
+  "budget": 26,
+  "en": "Silver Thursday."
+ },
+ {
+  "line": 199,
+  "sp": "NARRATOR",
+  "start": 510.838,
+  "en_dur": 4.28,
+  "slot": 4.68,
+  "budget": 79,
+  "en": "The Hunts owe Bache about one hundred twenty-two million dollars they can't cover."
+ },
+ {
+  "line": 200,
+  "sp": "NARRATOR",
+  "start": 515.513,
+  "en_dur": 1.52,
+  "slot": 1.98,
+  "budget": 32,
+  "en": "Now Bache itself is in danger."
+ },
+ {
+  "line": 201,
+  "sp": "NARRATOR",
+  "start": 517.492,
+  "en_dur": 1.52,
+  "slot": 1.99,
+  "budget": 32,
+  "en": "Trading in its own stock is halted."
+ },
+ {
+  "line": 202,
+  "sp": "NARRATOR",
+  "start": 519.483,
+  "en_dur": 5.26,
+  "slot": 5.66,
+  "budget": 97,
+  "en": "In Paul Volcker's telling, Bache's boss called the head of the Federal Reserve and shouted: \"Close the market!\""
+ },
+ {
+  "line": 203,
+  "sp": "NARRATOR",
+  "start": 525.147,
+  "en_dur": 2.58,
+  "slot": 3.54,
+  "budget": 59,
+  "en": "Silver falls from twenty-one dollars to ten-eighty."
+ },
+ {
+  "line": 204,
+  "sp": "NARRATOR",
+  "start": 528.684,
+  "en_dur": 0.58,
+  "slot": 1.05,
+  "budget": 16,
+  "en": "In one day."
+ },
+ {
+  "line": 205,
+  "sp": "NARRATOR",
+  "start": 529.734,
+  "en_dur": 1.9,
+  "slot": 2.69,
+  "budget": 44,
+  "en": "Remember that trading floor from the beginning?"
+ },
+ {
+  "line": 206,
+  "sp": "NARRATOR",
+  "start": 532.421,
+  "en_dur": 0.9,
+  "slot": 5.95,
+  "budget": 102,
+  "en": "This is that day."
+ },
+ {
+  "line": 207,
+  "sp": "NARRATOR",
+  "start": 538.375,
+  "en_dur": 2.06,
+  "slot": 2.29,
+  "budget": 38,
+  "en": "And now — the strangest part."
+ },
+ {
+  "line": 208,
+  "sp": "NARRATOR",
+  "start": 540.67,
+  "en_dur": 3.62,
+  "slot": 3.99,
+  "budget": 67,
+  "en": "If the Hunts went down, they could drag their brokers and banks down with them."
+ },
+ {
+  "line": 209,
+  "sp": "NARRATOR",
+  "start": 544.664,
+  "en_dur": 4.34,
+  "slot": 4.7,
+  "budget": 80,
+  "en": "So that weekend, at a bankers' convention in Florida, thirteen banks made a deal."
+ },
+ {
+  "line": 210,
+  "sp": "NARRATOR",
+  "start": 549.36,
+  "en_dur": 3.64,
+  "slot": 3.84,
+  "budget": 65,
+  "en": "They lent the family's oil company one point one billion dollars."
+ },
+ {
+  "line": 211,
+  "sp": "NARRATOR",
+  "start": 553.197,
+  "en_dur": 2.5,
+  "slot": 3.12,
+  "budget": 52,
+  "en": "On one condition: no more silver speculation."
+ },
+ {
+  "line": 212,
+  "sp": "BANKER",
+  "start": 556.32,
+  "en_dur": 3.26,
+  "slot": 3.63,
+  "budget": 61,
+  "en": "Sign here. And here. And promise — no silver."
+ },
+ {
+  "line": 213,
+  "sp": "BUNKER",
+  "start": 559.946,
+  "en_dur": 1.18,
+  "slot": 1.74,
+  "budget": 28,
+  "en": "Not even a spoon?"
+ },
+ {
+  "line": 214,
+  "sp": "NARRATOR",
+  "start": 561.683,
+  "en_dur": 3.54,
+  "slot": 3.9,
+  "budget": 66,
+  "en": "The head of the Fed, Paul Volcker, was there while the deal was talked over."
+ },
+ {
+  "line": 215,
+  "sp": "NARRATOR",
+  "start": 565.588,
+  "en_dur": 2.6,
+  "slot": 2.89,
+  "budget": 48,
+  "en": "He later testified that he didn't start it or guide it."
+ },
+ {
+  "line": 216,
+  "sp": "NARRATOR",
+  "start": 568.482,
+  "en_dur": 3.06,
+  "slot": 3.82,
+  "budget": 64,
+  "en": "The story goes he showed up with a shirt pulled over his pajamas."
+ },
+ {
+  "line": 217,
+  "sp": "NARRATOR",
+  "start": 572.305,
+  "en_dur": 3.38,
+  "slot": 3.97,
+  "budget": 67,
+  "en": "So the system the Hunts didn't trust… ended up rescuing them."
+ },
+ {
+  "line": 218,
+  "sp": "NARRATOR",
+  "start": 576.278,
+  "en_dur": 0.74,
+  "slot": 2.12,
+  "budget": 34,
+  "en": "To rescue itself."
+ },
+ {
+  "line": 219,
+  "sp": "NARRATOR",
+  "start": 578.396,
+  "en_dur": 6.18,
+  "slot": 6.61,
+  "budget": 113,
+  "en": "In Congress, Herbert said: \"At no time did I attempt to corner, squeeze or manipulate the silver market.\""
+ },
+ {
+  "line": 220,
+  "sp": "NARRATOR",
+  "start": 585.001,
+  "en_dur": 5.34,
+  "slot": 5.75,
+  "budget": 98,
+  "en": "Asked how much he was worth, Bunker said: \"People who know how much they're worth aren't usually worth that much.\""
+ },
+ {
+  "line": 221,
+  "sp": "NARRATOR",
+  "start": 590.755,
+  "en_dur": 3.44,
+  "slot": 3.71,
+  "budget": 62,
+  "en": "And he reportedly added: \"A billion dollars isn't what it used to be.\""
+ },
+ {
+  "line": 222,
+  "sp": "NARRATOR",
+  "start": 594.466,
+  "en_dur": 1.04,
+  "slot": 1.72,
+  "budget": 28,
+  "en": "Then came the lawsuits."
+ },
+ {
+  "line": 223,
+  "sp": "NARRATOR",
+  "start": 596.188,
+  "en_dur": 0.34,
+  "slot": 1.13,
+  "budget": 17,
+  "en": "1988."
+ },
+ {
+  "line": 224,
+  "sp": "NARRATOR",
+  "start": 597.323,
+  "en_dur": 2.0,
+  "slot": 2.44,
+  "budget": 40,
+  "en": "A Peruvian state metals company sued."
+ },
+ {
+  "line": 225,
+  "sp": "NARRATOR",
+  "start": 599.765,
+  "en_dur": 4.46,
+  "slot": 4.84,
+  "budget": 82,
+  "en": "A New York jury found the brothers liable for conspiring to manipulate the silver market."
+ },
+ {
+  "line": 226,
+  "sp": "NARRATOR",
+  "start": 604.607,
+  "en_dur": 3.02,
+  "slot": 3.45,
+  "budget": 58,
+  "en": "The bill — about one hundred thirty-four million dollars."
+ },
+ {
+  "line": 227,
+  "sp": "NARRATOR",
+  "start": 608.056,
+  "en_dur": 1.98,
+  "slot": 2.75,
+  "budget": 45,
+  "en": "To be clear: this was a civil case."
+ },
+ {
+  "line": 228,
+  "sp": "NARRATOR",
+  "start": 610.803,
+  "en_dur": 0.92,
+  "slot": 1.44,
+  "budget": 23,
+  "en": "Nobody went to prison."
+ },
+ {
+  "line": 229,
+  "sp": "NARRATOR",
+  "start": 612.247,
+  "en_dur": 2.62,
+  "slot": 3.36,
+  "budget": 56,
+  "en": "A month later, Bunker and Herbert filed for bankruptcy."
+ },
+ {
+  "line": 230,
+  "sp": "NARRATOR",
+  "start": 615.61,
+  "en_dur": 5.11,
+  "slot": 5.3,
+  "budget": 90,
+  "en": "Five hundred eighty racehorses went under the hammer — for almost forty-seven million dollars."
+ },
+ {
+  "line": 231,
+  "sp": "NARRATOR",
+  "start": 620.915,
+  "en_dur": 1.04,
+  "slot": 1.62,
+  "budget": 26,
+  "en": "Then the ancient coins."
+ },
+ {
+  "line": 232,
+  "sp": "NARRATOR",
+  "start": 622.54,
+  "en_dur": 4.58,
+  "slot": 5.24,
+  "budget": 89,
+  "en": "And in 1989, regulators fined them and banned them from trading commodities."
+ },
+ {
+  "line": 233,
+  "sp": "NARRATOR",
+  "start": 627.781,
+  "en_dur": 4.34,
+  "slot": 4.82,
+  "budget": 82,
+  "en": "From more than five billion dollars… to about a billion, or less."
+ },
+ {
+  "line": 234,
+  "sp": "NARRATOR",
+  "start": 632.603,
+  "en_dur": 2.96,
+  "slot": 4.25,
+  "budget": 72,
+  "en": "Which, to be fair, is still a billion."
+ },
+ {
+  "line": 235,
+  "sp": "NARRATOR",
+  "start": 636.855,
+  "en_dur": 2.46,
+  "slot": 2.9,
+  "budget": 48,
+  "en": "For forty-five years, the Hunts' record held."
+ },
+ {
+  "line": 236,
+  "sp": "NARRATOR",
+  "start": 639.753,
+  "en_dur": 4.88,
+  "slot": 5.3,
+  "budget": 90,
+  "en": "Then, on October ninth, 2025, silver finally broke fifty dollars again."
+ },
+ {
+  "line": 237,
+  "sp": "NARRATOR",
+  "start": 645.056,
+  "en_dur": 2.44,
+  "slot": 3.53,
+  "budget": 59,
+  "en": "In January 2026, it hit about one hundred twenty-one."
+ },
+ {
+  "line": 238,
+  "sp": "NARRATOR",
+  "start": 648.583,
+  "en_dur": 4.86,
+  "slot": 5.27,
+  "budget": 90,
+  "en": "The very next day, it crashed by about thirty percent, as traders were forced to sell."
+ },
+ {
+  "line": 239,
+  "sp": "NARRATOR",
+  "start": 653.856,
+  "en_dur": 0.44,
+  "slot": 0.96,
+  "budget": 14,
+  "en": "Sound familiar?"
+ },
+ {
+  "line": 240,
+  "sp": "NARRATOR",
+  "start": 654.817,
+  "en_dur": 1.1,
+  "slot": 1.56,
+  "budget": 25,
+  "en": "And it's not only silver."
+ },
+ {
+  "line": 241,
+  "sp": "NARRATOR",
+  "start": 656.381,
+  "en_dur": 4.84,
+  "slot": 5.58,
+  "budget": 95,
+  "en": "In 2021, during the GameStop craze, some trading apps suddenly blocked buying."
+ },
+ {
+  "line": 242,
+  "sp": "NARRATOR",
+  "start": 661.957,
+  "en_dur": 0.24,
+  "slot": 0.72,
+  "budget": 10,
+  "en": "Selling?"
+ },
+ {
+  "line": 243,
+  "sp": "NARRATOR",
+  "start": 662.678,
+  "en_dur": 0.6,
+  "slot": 0.95,
+  "budget": 14,
+  "en": "Go right ahead."
+ },
+ {
+  "line": 244,
+  "sp": "NARRATOR",
+  "start": 663.626,
+  "en_dur": 0.24,
+  "slot": 1.02,
+  "budget": 15,
+  "en": "Today?"
+ },
+ {
+  "line": 245,
+  "sp": "NARRATOR",
+  "start": 664.645,
+  "en_dur": 0.5,
+  "slot": 0.92,
+  "budget": 14,
+  "en": "About forty."
+ },
+ {
+  "line": 246,
+  "sp": "NARRATOR",
+  "start": 665.568,
+  "en_dur": 0.66,
+  "slot": 1.18,
+  "budget": 18,
+  "en": "And here's the twist."
+ },
+ {
+  "line": 247,
+  "sp": "NARRATOR",
+  "start": 666.75,
+  "en_dur": 3.14,
+  "slot": 3.61,
+  "budget": 61,
+  "en": "In today's money, the Hunts' peak was over two hundred dollars an ounce."
+ },
+ {
+  "line": 248,
+  "sp": "NARRATOR",
+  "start": 670.357,
+  "en_dur": 3.26,
+  "slot": 4.59,
+  "budget": 78,
+  "en": "So even that 2026 record… wasn't even close."
+ },
+ {
+  "line": 249,
+  "sp": "NARRATOR",
+  "start": 674.95,
+  "en_dur": 1.32,
+  "slot": 1.72,
+  "budget": 27,
+  "en": "So what did the Hunts really do?"
+ },
+ {
+  "line": 250,
+  "sp": "NARRATOR",
+  "start": 676.666,
+  "en_dur": 6.06,
+  "slot": 6.45,
+  "budget": 110,
+  "en": "They asked a simple question: if everyone is selling promises of silver… is there enough real silver behind them?"
+ },
+ {
+  "line": 251,
+  "sp": "NARRATOR",
+  "start": 683.119,
+  "en_dur": 0.84,
+  "slot": 1.32,
+  "budget": 21,
+  "en": "The answer was no."
+ },
+ {
+  "line": 252,
+  "sp": "NARRATOR",
+  "start": 684.443,
+  "en_dur": 3.78,
+  "slot": 4.44,
+  "budget": 75,
+  "en": "And when they got too close to proving it, the rules changed in the middle of the game."
+ },
+ {
+  "line": 253,
+  "sp": "NARRATOR",
+  "start": 688.878,
+  "en_dur": 1.84,
+  "slot": 2.56,
+  "budget": 42,
+  "en": "So — were they greedy manipulators?"
+ },
+ {
+  "line": 254,
+  "sp": "NARRATOR",
+  "start": 691.439,
+  "en_dur": 1.58,
+  "slot": 2.16,
+  "budget": 35,
+  "en": "Or the guys who found the crack in the system?"
+ },
+ {
+  "line": 255,
+  "sp": "NARRATOR",
+  "start": 693.598,
+  "en_dur": 0.7,
+  "slot": 3.42,
+  "budget": 57,
+  "en": "Tell me in the comments."
+ }
+]

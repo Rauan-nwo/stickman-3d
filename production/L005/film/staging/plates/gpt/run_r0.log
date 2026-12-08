@@ -1,0 +1,9 @@
+[hunt_office.png] генерирую...
+[hunt_office.png] готово -> C:\dev\projects\youtube-video\production\L005\film\staging\plates\gpt\raw\hunt_office.png
+[airfield.png] генерирую...
+[airfield.png] ОШИБКА: в выводе Codex нет пути к изображению (похоже на лимит квоты); лог: C:\dev\projects\youtube-video\production\L005\film\staging\plates\gpt\raw\airfield.png.codex-fail.log
+
+итого: готово 1, пропущено 0, с ошибкой 1
+не получилось: airfield.png
+перезапусти ту же команду — уже готовые кадры пропустятся, догенерится только остаток
+[airfield.png] готово (путь Codex со слешами — скопировано вручную)

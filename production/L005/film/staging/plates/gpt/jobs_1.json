@@ -1,0 +1,20 @@
+[
+ {
+  "out": "raw/libya61.png",
+  "promptFile": "prompts/libya61.txt",
+  "refs": [
+   "refs/bg_intel71.png",
+   "refs/l5_texas30.png"
+  ],
+  "refMode": "material"
+ },
+ {
+  "out": "raw/hotel79.png",
+  "promptFile": "prompts/hotel79.txt",
+  "refs": [
+   "refs/l5_comex_floor.png",
+   "refs/l5_vault.png"
+  ],
+  "refMode": "material"
+ }
+]

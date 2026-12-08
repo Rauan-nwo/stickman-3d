@@ -1,0 +1,578 @@
+[
+ {
+  "line": 64,
+  "sp": "NARRATOR",
+  "start": 158.827,
+  "en_dur": 0.88,
+  "slot": 1.29,
+  "budget": 20,
+  "en": "The Hunts didn't shrug."
+ },
+ {
+  "line": 65,
+  "sp": "NARRATOR",
+  "start": 160.119,
+  "en_dur": 3.14,
+  "slot": 3.76,
+  "budget": 63,
+  "en": "In their eyes, the dollar was now backed by… trust."
+ },
+ {
+  "line": 66,
+  "sp": "NARRATOR",
+  "start": 163.877,
+  "en_dur": 1.54,
+  "slot": 1.98,
+  "budget": 32,
+  "en": "One government had taken their oil."
+ },
+ {
+  "line": 67,
+  "sp": "NARRATOR",
+  "start": 165.856,
+  "en_dur": 1.66,
+  "slot": 2.12,
+  "budget": 35,
+  "en": "The other could print money whenever it wanted."
+ },
+ {
+  "line": 68,
+  "sp": "NARRATOR",
+  "start": 167.981,
+  "en_dur": 1.84,
+  "slot": 2.53,
+  "budget": 42,
+  "en": "So they needed something nobody could take away."
+ },
+ {
+  "line": 69,
+  "sp": "NARRATOR",
+  "start": 170.508,
+  "en_dur": 1.06,
+  "slot": 2.45,
+  "budget": 40,
+  "en": "Something you could hold."
+ },
+ {
+  "line": 70,
+  "sp": "NARRATOR",
+  "start": 172.96,
+  "en_dur": 1.12,
+  "slot": 1.89,
+  "budget": 30,
+  "en": "Gold was the obvious choice."
+ },
+ {
+  "line": 71,
+  "sp": "NARRATOR",
+  "start": 174.848,
+  "en_dur": 1.96,
+  "slot": 2.47,
+  "budget": 41,
+  "en": "Except Americans weren't allowed to own gold bars."
+ },
+ {
+  "line": 72,
+  "sp": "NARRATOR",
+  "start": 177.323,
+  "en_dur": 1.66,
+  "slot": 2.41,
+  "budget": 39,
+  "en": "Not until the end of 1974."
+ },
+ {
+  "line": 73,
+  "sp": "NARRATOR",
+  "start": 179.728,
+  "en_dur": 1.6,
+  "slot": 2.33,
+  "budget": 38,
+  "en": "So the brothers looked at gold's little brother."
+ },
+ {
+  "line": 74,
+  "sp": "NARRATOR",
+  "start": 182.055,
+  "en_dur": 0.34,
+  "slot": 0.93,
+  "budget": 14,
+  "en": "Silver."
+ },
+ {
+  "line": 75,
+  "sp": "NARRATOR",
+  "start": 182.985,
+  "en_dur": 0.82,
+  "slot": 1.36,
+  "budget": 21,
+  "en": "Silver was everywhere."
+ },
+ {
+  "line": 76,
+  "sp": "NARRATOR",
+  "start": 184.344,
+  "en_dur": 2.22,
+  "slot": 2.71,
+  "budget": 45,
+  "en": "Coins, rings, grandma's forks."
+ },
+ {
+  "line": 77,
+  "sp": "NARRATOR",
+  "start": 187.053,
+  "en_dur": 1.94,
+  "slot": 2.33,
+  "budget": 38,
+  "en": "Even photo film needed silver to work."
+ },
+ {
+  "line": 78,
+  "sp": "NARRATOR",
+  "start": 189.387,
+  "en_dur": 3.54,
+  "slot": 3.99,
+  "budget": 67,
+  "en": "But here's the key: the silver market was tiny next to gold."
+ },
+ {
+  "line": 79,
+  "sp": "NARRATOR",
+  "start": 193.381,
+  "en_dur": 2.84,
+  "slot": 3.4,
+  "budget": 57,
+  "en": "One rich enough buyer could push the price all by himself."
+ },
+ {
+  "line": 80,
+  "sp": "NARRATOR",
+  "start": 196.783,
+  "en_dur": 3.14,
+  "slot": 3.67,
+  "budget": 62,
+  "en": "And the Hunts didn't buy silver like Wall Street does — on paper."
+ },
+ {
+  "line": 81,
+  "sp": "NARRATOR",
+  "start": 200.448,
+  "en_dur": 4.1,
+  "slot": 4.5,
+  "budget": 76,
+  "en": "Most traders buy a contract — a promise of silver later — and sell it before the date."
+ },
+ {
+  "line": 82,
+  "sp": "NARRATOR",
+  "start": 204.948,
+  "en_dur": 3.12,
+  "slot": 3.5,
+  "budget": 59,
+  "en": "The Hunts waited for the date and said: \"Give us the metal.\""
+ },
+ {
+  "line": 83,
+  "sp": "BROKER",
+  "start": 208.452,
+  "en_dur": 0.98,
+  "slot": 1.49,
+  "budget": 23,
+  "en": "Nobody takes delivery."
+ },
+ {
+  "line": 84,
+  "sp": "HERBERT",
+  "start": 209.938,
+  "en_dur": 0.36,
+  "slot": 0.79,
+  "budget": 11,
+  "en": "We do."
+ },
+ {
+  "line": 85,
+  "sp": "NARRATOR",
+  "start": 210.727,
+  "en_dur": 0.8,
+  "slot": 1.28,
+  "budget": 20,
+  "en": "Trucks full of bars."
+ },
+ {
+  "line": 86,
+  "sp": "NARRATOR",
+  "start": 212.006,
+  "en_dur": 0.82,
+  "slot": 1.43,
+  "budget": 22,
+  "en": "Vaults in Switzerland."
+ },
+ {
+  "line": 87,
+  "sp": "NARRATOR",
+  "start": 213.44,
+  "en_dur": 5.9,
+  "slot": 6.47,
+  "budget": 111,
+  "en": "Biographers even tell a story: three cargo jets, forty million ounces, and a dozen cowboys with rifles."
+ },
+ {
+  "line": 88,
+  "sp": "NARRATOR",
+  "start": 219.915,
+  "en_dur": 0.56,
+  "slot": 1.3,
+  "budget": 20,
+  "en": "We did the math."
+ },
+ {
+  "line": 89,
+  "sp": "NARRATOR",
+  "start": 221.212,
+  "en_dur": 2.24,
+  "slot": 2.61,
+  "budget": 43,
+  "en": "That's about thirty flights, not three."
+ },
+ {
+  "line": 90,
+  "sp": "NARRATOR",
+  "start": 223.818,
+  "en_dur": 0.38,
+  "slot": 1.24,
+  "budget": 19,
+  "en": "The cowboys?"
+ },
+ {
+  "line": 91,
+  "sp": "NARRATOR",
+  "start": 225.056,
+  "en_dur": 0.7,
+  "slot": 1.8,
+  "budget": 29,
+  "en": "We'll allow it."
+ },
+ {
+  "line": 92,
+  "sp": "NARRATOR",
+  "start": 226.855,
+  "en_dur": 3.7,
+  "slot": 4.41,
+  "budget": 75,
+  "en": "They started around 1973, when an ounce cost about two dollars."
+ },
+ {
+  "line": 93,
+  "sp": "NARRATOR",
+  "start": 231.265,
+  "en_dur": 2.32,
+  "slot": 2.87,
+  "budget": 48,
+  "en": "By the end of that year — about twenty million ounces."
+ },
+ {
+  "line": 94,
+  "sp": "NARRATOR",
+  "start": 234.13,
+  "en_dur": 3.92,
+  "slot": 4.7,
+  "budget": 80,
+  "en": "As the story goes, the price soon more than doubled — to about seven dollars."
+ },
+ {
+  "line": 95,
+  "sp": "NARRATOR",
+  "start": 238.834,
+  "en_dur": 4.94,
+  "slot": 5.53,
+  "budget": 94,
+  "en": "And then Mexico, one of the world's biggest silver producers, dumped its reserves on the market."
+ },
+ {
+  "line": 96,
+  "sp": "NARRATOR",
+  "start": 244.362,
+  "en_dur": 1.52,
+  "slot": 1.9,
+  "budget": 31,
+  "en": "The price fell back to about four."
+ },
+ {
+  "line": 97,
+  "sp": "MEXICO OFFICIAL",
+  "start": 246.259,
+  "en_dur": 0.36,
+  "slot": 0.83,
+  "budget": 12,
+  "en": "Enough."
+ },
+ {
+  "line": 98,
+  "sp": "NARRATOR",
+  "start": 247.085,
+  "en_dur": 0.74,
+  "slot": 1.47,
+  "budget": 23,
+  "en": "A clear signal."
+ },
+ {
+  "line": 99,
+  "sp": "NARRATOR",
+  "start": 248.554,
+  "en_dur": 2.22,
+  "slot": 2.66,
+  "budget": 44,
+  "en": "Most people would have taken the profit and walked away."
+ },
+ {
+  "line": 100,
+  "sp": "NARRATOR",
+  "start": 251.216,
+  "en_dur": 1.06,
+  "slot": 1.88,
+  "budget": 30,
+  "en": "The Hunts saw a discount."
+ },
+ {
+  "line": 101,
+  "sp": "NARRATOR",
+  "start": 253.099,
+  "en_dur": 0.7,
+  "slot": 1.08,
+  "budget": 16,
+  "en": "And doubled down."
+ },
+ {
+  "line": 102,
+  "sp": "NARRATOR",
+  "start": 254.181,
+  "en_dur": 1.96,
+  "slot": 2.96,
+  "budget": 49,
+  "en": "Their father died in 1974."
+ },
+ {
+  "line": 103,
+  "sp": "NARRATOR",
+  "start": 257.137,
+  "en_dur": 1.06,
+  "slot": 1.55,
+  "budget": 25,
+  "en": "The brothers kept buying."
+ },
+ {
+  "line": 104,
+  "sp": "NARRATOR",
+  "start": 258.688,
+  "en_dur": 7.36,
+  "slot": 7.85,
+  "budget": 135,
+  "en": "Then, in the summer of 1979, they found partners: two Saudi sheikhs, and a new company, reportedly registered in Bermuda."
+ },
+ {
+  "line": 105,
+  "sp": "SHEIKH",
+  "start": 266.537,
+  "en_dur": 1.1,
+  "slot": 1.43,
+  "budget": 22,
+  "en": "How much silver do you want?"
+ },
+ {
+  "line": 106,
+  "sp": "BUNKER",
+  "start": 267.969,
+  "en_dur": 0.28,
+  "slot": 0.71,
+  "budget": 10,
+  "en": "Yes."
+ },
+ {
+  "line": 107,
+  "sp": "NARRATOR",
+  "start": 268.676,
+  "en_dur": 4.46,
+  "slot": 4.66,
+  "budget": 79,
+  "en": "Their main broker, Bache, lent them more than two hundred thirty million dollars."
+ },
+ {
+  "line": 108,
+  "sp": "NARRATOR",
+  "start": 273.34,
+  "en_dur": 0.84,
+  "slot": 1.26,
+  "budget": 19,
+  "en": "Now watch the counter."
+ },
+ {
+  "line": 109,
+  "sp": "NARRATOR",
+  "start": 274.601,
+  "en_dur": 3.62,
+  "slot": 4.13,
+  "budget": 70,
+  "en": "July 1979: about one hundred twenty-three million ounces."
+ },
+ {
+  "line": 110,
+  "sp": "NARRATOR",
+  "start": 278.729,
+  "en_dur": 3.54,
+  "slot": 3.98,
+  "budget": 67,
+  "en": "New Year's Day, 1980: about one hundred ninety-five million."
+ },
+ {
+  "line": 111,
+  "sp": "NARRATOR",
+  "start": 282.708,
+  "en_dur": 1.14,
+  "slot": 1.94,
+  "budget": 31,
+  "en": "That's six thousand tons."
+ },
+ {
+  "line": 112,
+  "sp": "NARRATOR",
+  "start": 284.647,
+  "en_dur": 2.72,
+  "slot": 3.13,
+  "budget": 52,
+  "en": "A cube of solid silver as tall as a three-story building."
+ },
+ {
+  "line": 113,
+  "sp": "NARRATOR",
+  "start": 287.777,
+  "en_dur": 2.86,
+  "slot": 4.02,
+  "budget": 68,
+  "en": "By some estimates, up to a third of the silver on the market."
+ },
+ {
+  "line": 114,
+  "sp": "NARRATOR",
+  "start": 291.797,
+  "en_dur": 0.3,
+  "slot": 1.05,
+  "budget": 16,
+  "en": "And the price?"
+ },
+ {
+  "line": 115,
+  "sp": "NARRATOR",
+  "start": 292.851,
+  "en_dur": 0.2,
+  "slot": 0.66,
+  "budget": 9,
+  "en": "Watch."
+ },
+ {
+  "line": 116,
+  "sp": "NARRATOR",
+  "start": 293.515,
+  "en_dur": 2.22,
+  "slot": 2.88,
+  "budget": 48,
+  "en": "January 1979: six dollars."
+ },
+ {
+  "line": 117,
+  "sp": "NARRATOR",
+  "start": 296.393,
+  "en_dur": 0.98,
+  "slot": 1.41,
+  "budget": 22,
+  "en": "September: eleven."
+ },
+ {
+  "line": 118,
+  "sp": "NARRATOR",
+  "start": 297.802,
+  "en_dur": 1.22,
+  "slot": 1.68,
+  "budget": 27,
+  "en": "New Year's Eve: thirty-four."
+ },
+ {
+  "line": 119,
+  "sp": "NARRATOR",
+  "start": 299.479,
+  "en_dur": 3.02,
+  "slot": 3.51,
+  "budget": 59,
+  "en": "January eighteenth, 1980: almost fifty."
+ },
+ {
+  "line": 120,
+  "sp": "NARRATOR",
+  "start": 302.988,
+  "en_dur": 1.48,
+  "slot": 1.88,
+  "budget": 30,
+  "en": "Eight times more in one year."
+ },
+ {
+  "line": 121,
+  "sp": "NARRATOR",
+  "start": 304.868,
+  "en_dur": 3.38,
+  "slot": 3.58,
+  "budget": 60,
+  "en": "On paper, the Hunts' pile was worth almost ten billion dollars."
+ },
+ {
+  "line": 122,
+  "sp": "NARRATOR",
+  "start": 308.445,
+  "en_dur": 1.36,
+  "slot": 1.91,
+  "budget": 31,
+  "en": "And America went silver crazy."
+ },
+ {
+  "line": 123,
+  "sp": "NARRATOR",
+  "start": 310.354,
+  "en_dur": 1.68,
+  "slot": 2.07,
+  "budget": 34,
+  "en": "Families lined up with grandma's teapots."
+ },
+ {
+  "line": 124,
+  "sp": "NARRATOR",
+  "start": 312.429,
+  "en_dur": 4.94,
+  "slot": 5.26,
+  "budget": 89,
+  "en": "People melted old coins: a silver quarter from the sixties now held almost nine dollars of metal."
+ },
+ {
+  "line": 125,
+  "sp": "GRANDMA",
+  "start": 317.688,
+  "en_dur": 1.4,
+  "slot": 1.9,
+  "budget": 31,
+  "en": "That's my wedding silver!"
+ },
+ {
+  "line": 126,
+  "sp": "GRANDSON",
+  "start": 319.592,
+  "en_dur": 1.34,
+  "slot": 1.69,
+  "budget": 27,
+  "en": "That's my new car, Grandma."
+ },
+ {
+  "line": 127,
+  "sp": "NARRATOR",
+  "start": 321.286,
+  "en_dur": 3.0,
+  "slot": 3.32,
+  "budget": 56,
+  "en": "In one New York suburb, home break-ins for silver shot up."
+ }
+]

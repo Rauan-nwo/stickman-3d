@@ -1,0 +1,34 @@
+[
+ {
+  "out": "raw/hunt_office_clean.png",
+  "promptFile": "prompts/hunt_office_clean.txt",
+  "refs": [
+   "raw/hunt_office.png"
+  ],
+  "refMode": "match"
+ },
+ {
+  "out": "raw/comex_board_clean.png",
+  "promptFile": "prompts/comex_board_clean.txt",
+  "refs": [
+   "raw/comex_board.png"
+  ],
+  "refMode": "match"
+ },
+ {
+  "out": "raw/smelter_clean.png",
+  "promptFile": "prompts/smelter_clean.txt",
+  "refs": [
+   "raw/smelter.png"
+  ],
+  "refMode": "match"
+ },
+ {
+  "out": "raw/congress_clean_dais.png",
+  "promptFile": "prompts/congress_clean_dais.txt",
+  "refs": [
+   "refs/l3_congress.png"
+  ],
+  "refMode": "match"
+ }
+]

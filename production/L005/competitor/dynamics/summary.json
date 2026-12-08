@@ -1,0 +1,76 @@
+{
+ "name": "comp",
+ "dur": 902.3,
+ "shots": 387,
+ "cuts_per_min": 25.7,
+ "asl": 2.33,
+ "asl_median": 2.2,
+ "share_cam_move": 0.852,
+ "base_mix": {
+  "pan": 0.268,
+  "push": 0.221,
+  "static": 0.202,
+  "tilt": 0.186,
+  "pull": 0.123
+ },
+ "zoom_med": 2.03,
+ "pan_med": 3.27,
+ "ease": {
+  "constant": 90,
+  "eased": 129,
+  "variable": 56
+ },
+ "cam_move_share_time": 0.799,
+ "shots_with_hold1s": 0.178,
+ "snaps_per_min": 10.91,
+ "snap_kinds": {
+  "zoom": 82,
+  "whip": 82
+ },
+ "shots_with_snap": 0.309,
+ "share_anim_shots": 0.866,
+ "anim_share_med": 0.758,
+ "still_max": 5.44,
+ "still_med": 0.2,
+ "shots_still_over_1s": 0.167,
+ "regions_med": 3.0,
+ "pops_per_min": 16.56,
+ "flashes_per_min": 0.8,
+ "shake_per_min": 4.52,
+ "flicker_per_min": 4.65,
+ "trans": {
+  "hard": 291,
+  "flash": 19,
+  "whip": 62,
+  "zoom": 14
+ },
+ "story": {
+  "end_sec": 902.32,
+  "shots": 387,
+  "cuts_per_min": 25.67,
+  "asl": 2.33,
+  "asl_median": 2.2,
+  "shot_max": 9.96,
+  "shots_over5": 21,
+  "shots_over6": 11,
+  "shots_over8": 1,
+  "shots_under1": 74,
+  "shots_under05": 30,
+  "events_per_min": 28.26,
+  "snaps_per_min": 10.91,
+  "pops_per_min": 16.56,
+  "flashes_per_min": 0.8
+ },
+ "rolling30": {
+  "p10": 0.683,
+  "min": 0.492,
+  "median": 0.966
+ },
+ "norm": {
+  "cut": 25.64784053156146,
+  "ev": 28.239202657807308,
+  "cam": 8.922584111352863
+ },
+ "fps": 25,
+ "ads": "нет; конечной заставки нет (последние 8 с, 14:54.4–15:02.3, — кнопки лайк/подписка поверх кадра, в норме)"
+}

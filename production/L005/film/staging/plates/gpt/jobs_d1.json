@@ -1,0 +1,26 @@
+[
+ {
+  "out": "raw/hl_office_chairs_clean.png",
+  "promptFile": "prompts/hl_office_chairs_clean.txt",
+  "refs": [
+   "raw/hl_office.png"
+  ],
+  "refMode": "match"
+ },
+ {
+  "out": "raw/living71_chairs_clean.png",
+  "promptFile": "prompts/living71_chairs_clean.txt",
+  "refs": [
+   "raw/living71.png"
+  ],
+  "refMode": "match"
+ },
+ {
+  "out": "raw/congress_chairs_clean.png",
+  "promptFile": "prompts/congress_chairs_clean.txt",
+  "refs": [
+   "refs/l3_congress.png"
+  ],
+  "refMode": "match"
+ }
+]

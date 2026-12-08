@@ -1,0 +1,10 @@
+[
+ {
+  "out": "raw/mex_office_v2.png",
+  "promptFile": "prompts/mex_office_v2.txt",
+  "refs": [
+   "raw/mex_office.png"
+  ],
+  "refMode": "match"
+ }
+]

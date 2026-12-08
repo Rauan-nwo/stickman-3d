@@ -1,0 +1,26 @@
+[
+ {
+  "out": "raw/hunt_office_chairs_clean.png",
+  "promptFile": "prompts/hunt_office_chairs_clean.txt",
+  "refs": [
+   "raw/hunt_office.png"
+  ],
+  "refMode": "match"
+ },
+ {
+  "out": "raw/joiner_shack_chairs_clean.png",
+  "promptFile": "prompts/joiner_shack_chairs_clean.txt",
+  "refs": [
+   "raw/joiner_shack.png"
+  ],
+  "refMode": "match"
+ },
+ {
+  "out": "raw/boca_chairs_clean.png",
+  "promptFile": "prompts/boca_chairs_clean.txt",
+  "refs": [
+   "raw/boca.png"
+  ],
+  "refMode": "match"
+ }
+]

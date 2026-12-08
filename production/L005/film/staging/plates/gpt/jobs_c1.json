@@ -1,0 +1,26 @@
+[
+ {
+  "out": "raw/hunt_office_night_clean.png",
+  "promptFile": "prompts/hunt_office_night_clean.txt",
+  "refs": [
+   "raw/hunt_office_night.png"
+  ],
+  "refMode": "match"
+ },
+ {
+  "out": "raw/boca_clean.png",
+  "promptFile": "prompts/boca_clean.txt",
+  "refs": [
+   "raw/boca.png"
+  ],
+  "refMode": "match"
+ },
+ {
+  "out": "raw/living71_clean.png",
+  "promptFile": "prompts/living71_clean.txt",
+  "refs": [
+   "raw/living71.png"
+  ],
+  "refMode": "match"
+ }
+]

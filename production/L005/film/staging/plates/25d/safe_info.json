@@ -1,0 +1,402 @@
+{
+ "hunt_office": {
+  "pushIn": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.386,
+   "smear": 95656
+  },
+  "pullOut": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.386,
+   "smear": 95656
+  },
+  "travelR": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.33,
+   "smear": 45685
+  },
+  "travelL": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.33,
+   "smear": 45685
+  },
+  "craneDown": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.15,
+   "smear": 62041
+  },
+  "craneUp": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.15,
+   "smear": 62041
+  },
+  "orbitR": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.424,
+   "smear": 52476
+  },
+  "orbitL": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.424,
+   "smear": 52476
+  }
+ },
+ "bache": {
+  "pushIn": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.368,
+   "smear": 36322
+  },
+  "pullOut": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.368,
+   "smear": 36322
+  },
+  "travelR": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.18,
+   "smear": 14468
+  },
+  "travelL": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.18,
+   "smear": 14468
+  },
+  "craneDown": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.24,
+   "smear": 5110
+  },
+  "craneUp": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.24,
+   "smear": 5110
+  },
+  "orbitR": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.36,
+   "smear": 36460
+  },
+  "orbitL": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.36,
+   "smear": 36460
+  }
+ },
+ "comex_board": {
+  "pushIn": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.392,
+   "smear": 636
+  },
+  "pullOut": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.392,
+   "smear": 636
+  },
+  "travelR": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.36,
+   "smear": 895
+  },
+  "travelL": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.36,
+   "smear": 895
+  },
+  "craneDown": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.15,
+   "smear": 4153
+  },
+  "craneUp": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.15,
+   "smear": 4153
+  },
+  "orbitR": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.431,
+   "smear": 2000
+  },
+  "orbitL": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.431,
+   "smear": 2000
+  }
+ },
+ "boca": {
+  "pushIn": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.475,
+   "smear": 116940
+  },
+  "pullOut": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.475,
+   "smear": 116940
+  },
+  "travelR": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.3,
+   "smear": 100842
+  },
+  "travelL": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.3,
+   "smear": 100842
+  },
+  "craneDown": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.15,
+   "smear": 49242
+  },
+  "craneUp": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.15,
+   "smear": 49242
+  },
+  "orbitR": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.347,
+   "smear": 126260
+  },
+  "orbitL": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.347,
+   "smear": 126260
+  }
+ },
+ "town80": {
+  "pushIn": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.236,
+   "smear": 3172
+  },
+  "pullOut": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.236,
+   "smear": 3172
+  },
+  "travelR": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.18,
+   "smear": 5085
+  },
+  "travelL": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.18,
+   "smear": 5085
+  },
+  "craneDown": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.21,
+   "smear": 19085
+  },
+  "craneUp": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.21,
+   "smear": 19085
+  },
+  "orbitR": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.228,
+   "smear": 10408
+  },
+  "orbitL": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.228,
+   "smear": 10408
+  }
+ },
+ "smelter": {
+  "pushIn": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.431,
+   "smear": 52059
+  },
+  "pullOut": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.431,
+   "smear": 52059
+  },
+  "travelR": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.3,
+   "smear": 46362
+  },
+  "travelL": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.3,
+   "smear": 46362
+  },
+  "craneDown": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.12,
+   "smear": 22785
+  },
+  "craneUp": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.12,
+   "smear": 22785
+  },
+  "orbitR": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.251,
+   "smear": 44257
+  },
+  "orbitL": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.251,
+   "smear": 44257
+  }
+ },
+ "living71": {
+  "pushIn": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.397,
+   "smear": 31389
+  },
+  "pullOut": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.397,
+   "smear": 31389
+  },
+  "travelR": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.33,
+   "smear": 30873
+  },
+  "travelL": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.33,
+   "smear": 30873
+  },
+  "craneDown": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.21,
+   "smear": 29225
+  },
+  "craneUp": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.21,
+   "smear": 29225
+  },
+  "orbitR": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.409,
+   "smear": 50079
+  },
+  "orbitL": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.409,
+   "smear": 50079
+  }
+ },
+ "congress": {
+  "pushIn": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.436,
+   "smear": 236
+  },
+  "pullOut": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.436,
+   "smear": 236
+  },
+  "travelR": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.27,
+   "smear": 7597
+  },
+  "travelL": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.27,
+   "smear": 7597
+  },
+  "craneDown": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.18,
+   "smear": 11614
+  },
+  "craneUp": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.18,
+   "smear": 11614
+  },
+  "orbitR": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.217,
+   "smear": 7648
+  },
+  "orbitL": {
+   "safe": 1,
+   "limitedBy": "",
+   "scale": 1.217,
+   "smear": 7648
+  }
+ }
+}

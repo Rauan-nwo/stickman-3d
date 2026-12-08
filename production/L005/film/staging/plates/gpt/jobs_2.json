@@ -1,0 +1,20 @@
+[
+ {
+  "out": "raw/hl_office.png",
+  "promptFile": "prompts/hl_office.txt",
+  "refs": [
+   "refs/bg_intel71.png",
+   "refs/l5_texas30.png"
+  ],
+  "refMode": "material"
+ },
+ {
+  "out": "raw/comex_board.png",
+  "promptFile": "prompts/comex_board.txt",
+  "refs": [
+   "refs/l5_comex_floor.png",
+   "refs/l5_vault.png"
+  ],
+  "refMode": "material"
+ }
+]

@@ -1,0 +1,166 @@
+{
+ "NARRATOR": {
+  "id": "cae6bd9461f74fdb8aa965ad74faa391",
+  "name": "Engaging Storyteller",
+  "speed": 1.0,
+  "temperature": 0.75,
+  "top_p": 0.75,
+  "note": "как в L004: мужской, средних лет, выразительный. Темп строки — множитель tempo в narration_directed.txt",
+  "f0_hz": 132,
+  "f0_track_hz": 142
+ },
+ "MONEYMAN": {
+  "id": "5a6774c58559475dac02eb2c91b26437",
+  "name": "Leviticus Cornwall",
+  "speed": 1.0,
+  "temperature": 0.5,
+  "top_p": 0.55,
+  "scene_tag": "[warm]",
+  "note": "ведущий канала (HOST L001/L002; клон персонажа RDR2 — риск принят Рауаном 2026-11-17). Передышка гл. 6 — одним дублем на сцену (scene_tag [warm], t 0.5 / top_p 0.55); speed 1.0 × tempo 0.9 первой строки = 0.9 (в L001/L002 было 1.08 — для тёплой медленной передышки снижено: при 0.97 сцена шла 176 сл/мин)",
+  "f0_track_hz": 184
+ },
+ "AIDE": {
+  "id": "05aff7ff557d45d2ace9a639452451ea",
+  "name": "News reporter",
+  "speed": 1.0,
+  "note": "как в L003/L004: мужской, чёткий, деловой",
+  "f0_hz": 127,
+  "f0_track_hz": 114
+ },
+ "HUNT": {
+  "id": "d6cc48df129d45b18d5fe1afb76c1a92",
+  "name": "Valentino",
+  "speed": 1.0,
+  "f0_hz": 99,
+  "note": "м, 41, техасский игрок, хитрый (Х. Л. Хант 1930): низкий, «дорогой», с ленцой; от JOINER (132) −33 Гц; в L001 — INVESTOR",
+  "f0_track_hz": 88
+ },
+ "JOINER": {
+  "id": "f4011527d52045bebe004aa874695276",
+  "name": "old man (calm friendly)",
+  "speed": 1.0,
+  "f0_hz": 132,
+  "note": "м, ~70, старый бурильщик: пожилой мужской; от HUNT (99) +33 Гц. Tom Pearl (хрипотца) отпал: whisper 0.82 («with oil»), BOOK RECORD REGULAR 101 — вплотную к HUNT",
+  "f0_track_hz": 138
+ },
+ "BROKER": {
+  "id": "802e3bc2b27e49c2995d23ef70e6ac89",
+  "name": "Energetic Male",
+  "speed": 1.0,
+  "f0_hz": 258,
+  "note": "м, 35, суматошный брокер 1980 (и брокер гл. 3): молодой, бодрый, высокий; от CLERK (90) и HERBERT (138) — далеко",
+  "f0_track_hz": 176
+ },
+ "CLERK": {
+  "id": "2a2d3ad1c9904c7e908a31c3ba9c47e4",
+  "name": "steavo",
+  "speed": 1.0,
+  "f0_hz": 90,
+  "note": "м, 25, невозмутимый клерк: молодой, сухой; от BROKER (258) −168 Гц",
+  "f0_track_hz": 107
+ },
+ "RADIO": {
+  "id": "eebc395fe36b45a8b313fca358c34a92",
+  "name": "Nex Watch TV",
+  "speed": 1.0,
+  "f0_hz": 193,
+  "note": "м, 35, ливийский радиодиктор, официально ([serious]): молодой мужской, без акцента; в L001/L002 — STAFFER. Заменил Adam: на дорожке 113 Гц — +24 к BUNKER (89) и вплотную к LAWYER (119). Stoic/Mp40/ton (87–95) — вплотную к BUNKER",
+  "f0_track_hz": 171
+ },
+ "BUNKER": {
+  "id": "8bed0e9b444046e2bf72da4b251d9a1d",
+  "name": "Marcus the worm",
+  "speed": 1.0,
+  "f0_hz": 82,
+  "note": "м, 47–54, крупный, упрямый, медленный: низкий, гладкий, неторопливый (107 сл/мин в пробе); не двойник реального Ханта; в L001 — RENTER, в L002 — INMATE. Deep на деле 130 Гц — не низкий",
+  "f0_track_hz": 89
+ },
+ "HERBERT": {
+  "id": "5242b14421644f79967a481e5debed0b",
+  "name": "Christopher",
+  "speed": 1.0,
+  "f0_hz": 138,
+  "note": "м, 44–51, тихий, точный: мягкий, тихий, с придыханием (soft-spoken); от BUNKER (82) +56 Гц, от BROKER (258) −120; в L002 — ALTMAN. Adrian 101 / CALM- NORMAL 106 — вплотную к BUNKER",
+  "f0_track_hz": 148
+ },
+ "LAWYER": {
+  "id": "4746f1b456494387993af9041d0516c4",
+  "name": "w2w",
+  "speed": 1.0,
+  "f0_hz": 148,
+  "note": "м, 50, сухой юрист: спокойный, ровный; от BUNKER (82) +66, от RADIO (123) +25; в L001/L002 — ACCOUNTANT",
+  "f0_track_hz": 119
+ },
+ "WIFE": {
+  "id": "57d4a7fa3d944ca5b2407f916ce5f4d5",
+  "name": "Woman (conversational warm)",
+  "speed": 1.0,
+  "f0_hz": 198,
+  "note": "ж, 40, домохозяйка 1971: тёплый разговорный женский; в L001 — ANALYST 2",
+  "f0_track_hz": 235
+ },
+ "HUSBAND": {
+  "id": "1936333080804be19655c6749b2ae7b2",
+  "name": "Voice DL",
+  "speed": 1.0,
+  "f0_hz": 63,
+  "note": "м, 45, скучающий муж: зрелый, низкий, скучающий (в L001 — CUSTOMS)",
+  "f0_track_hz": 61
+ },
+ "SHEIKH": {
+  "id": "fbac16744ffa49a9a51c29b1bf19242a",
+  "name": "History Voice",
+  "speed": 1.0,
+  "f0_hz": 162,
+  "note": "м, 50, спокойный, вежливый: тёплый, размеренный, без акцента; от BUNKER (82) +80; в L002 — DARIO. old man (measured) 108 — +26 к BUNKER, на грани",
+  "f0_track_hz": 139
+ },
+ "MEXICO OFFICIAL": {
+  "id": "c8c398f58ea74012969c3d9e51dd086c",
+  "name": "Psychological",
+  "speed": 1.0,
+  "f0_hz": 80,
+  "note": "м, 55, отрывисто: низкий, серьёзный; одно слово «Enough.», пары нет; в L004 — TAN",
+  "f0_track_hz": 84
+ },
+ "GRANDMA": {
+  "id": "22abe36238b34095bae8985ab6133bd0",
+  "name": "Hello. My name is Mrs. Doris. How are you?",
+  "speed": 1.0,
+  "f0_hz": 189,
+  "note": "ж, 75, возмущённая бабушка: женский, пожилой (единственный пожилой женский голос в пуле); в L002 — NEIGHBOR",
+  "f0_track_hz": 296
+ },
+ "GRANDSON": {
+  "id": "078eaa5208ca42a1909d2e6fac9c93f7",
+  "name": "Alex American Young male",
+  "speed": 1.0,
+  "f0_hz": 119,
+  "note": "м, 20, дерзкий внук: молодой, быстрый; от GRANDMA (189, ж) −70 Гц; в L004 — INVESTOR",
+  "f0_track_hz": 204
+ },
+ "TRADER": {
+  "id": "9259a7392c454a1eb6436141abb5a558",
+  "name": "adam adam",
+  "speed": 1.0,
+  "f0_hz": 165,
+  "note": "м, 40, нервный трейдер: молодой мужской, выше; от AIDE (127) +38 Гц; в L004 — TSMC ENGINEER",
+  "f0_track_hz": 168
+ },
+ "REFEREE": {
+  "id": "f4923bed889f48c79ebb455e6c45e9f5",
+  "name": "Tom Pearl",
+  "speed": 1.0,
+  "f0_hz": 130,
+  "note": "м, 45, ворчливый рефери: низкий с хрипотцой; от BUNKER (82) +48 Гц. В пробе whisper 0.88 («he started») — проверить дубль; BOOK RECORD REGULAR 72 / horror 75 — вплотную к BUNKER",
+  "f0_track_hz": 129
+ },
+ "BANKER": {
+  "id": "3863442a6d7b46d0adc17c62829d9150",
+  "name": "James FE",
+  "speed": 1.0,
+  "f0_hz": 118,
+  "note": "м, 60, гладкий банкир: деловой, ровный; в L001 — REP. Заменил Documentary: на дорожке 90 Гц — вплотную к BUNKER (89). SK1/Calm(Male) — whisper 0.95/0.88",
+  "f0_track_hz": 119
+ }
+}

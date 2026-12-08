@@ -1,0 +1,498 @@
+{
+ "map": {
+  "0": [
+   "1"
+  ],
+  "1": [
+   "2"
+  ],
+  "2": [
+   "3"
+  ],
+  "3": [
+   "4"
+  ],
+  "7": [
+   "8"
+  ],
+  "8": [
+   "9"
+  ],
+  "9": [
+   "10"
+  ],
+  "10": [],
+  "11": [
+   "11a"
+  ],
+  "12": [
+   "11b"
+  ],
+  "13": [
+   "12a"
+  ],
+  "14": [
+   "12b"
+  ]
+ },
+ "split": {
+  "4": [
+   [
+    null,
+    [
+     "5"
+    ]
+   ],
+   [
+    258.688,
+    [
+     "6a"
+    ]
+   ]
+  ],
+  "5": [
+   [
+    null,
+    [
+     "6b"
+    ]
+   ],
+   [
+    324.61,
+    [
+     "7"
+    ]
+   ]
+  ],
+  "6": [
+   [
+    null,
+    []
+   ],
+   [
+    380.0,
+    [
+     "8"
+    ]
+   ]
+  ]
+ },
+ "exempt": [
+  [
+   340.8,
+   380.0,
+   "передышка moneyman (5:40.8–6:20.0)"
+  ],
+  [
+   533.575,
+   538.375,
+   "пауза 4,8 с после краха"
+  ]
+ ],
+ "rolling30_p10": 0.683,
+ "norm": {
+  "cut": 25.64784053156146,
+  "ev": 28.239202657807308,
+  "cam": 8.922584111352863
+ },
+ "ours": [
+  {
+   "ch": 0,
+   "title": "Hook (0:00–1:05)",
+   "a": 0.0,
+   "b": 54.147,
+   "dur": 54.1,
+   "his": [
+    "1"
+   ],
+   "his_energy": 0.94,
+   "his_cuts_min": 24.3,
+   "his_events_min": 28.1,
+   "his_asl": 2.38,
+   "his_shot_max": 5.8,
+   "t_energy": 1.03,
+   "t_cuts_min": 26.7,
+   "t_events_min": 30.9,
+   "t_asl": 2.16,
+   "t_shot_max": 5.3,
+   "t_shots_min": 26
+  },
+  {
+   "ch": 1,
+   "title": "The Father (1:05–2:00)",
+   "a": 54.147,
+   "b": 118.231,
+   "dur": 64.1,
+   "his": [
+    "2"
+   ],
+   "his_energy": 0.75,
+   "his_cuts_min": 27.5,
+   "his_events_min": 18.7,
+   "his_asl": 2.18,
+   "his_shot_max": 5.96,
+   "t_energy": 0.83,
+   "t_cuts_min": 30.3,
+   "t_events_min": 20.6,
+   "t_asl": 1.98,
+   "t_shot_max": 5.4,
+   "t_shots_min": 33
+  },
+  {
+   "ch": 2,
+   "title": "Two Blows (2:00–2:55)",
+   "a": 118.231,
+   "b": 172.96,
+   "dur": 54.7,
+   "his": [
+    "3"
+   ],
+   "his_energy": 1.21,
+   "his_cuts_min": 31.8,
+   "his_events_min": 17.8,
+   "his_asl": 1.88,
+   "his_shot_max": 7.2,
+   "t_energy": 1.33,
+   "t_cuts_min": 35.0,
+   "t_events_min": 19.6,
+   "t_asl": 1.71,
+   "t_shot_max": 6.5,
+   "t_shots_min": 32
+  },
+  {
+   "ch": 3,
+   "title": "Why Silver (2:55–3:45)",
+   "a": 172.96,
+   "b": 226.855,
+   "dur": 53.9,
+   "his": [
+    "4"
+   ],
+   "his_energy": 0.98,
+   "his_cuts_min": 23.2,
+   "his_events_min": 21.8,
+   "his_asl": 2.58,
+   "his_shot_max": 5.56,
+   "t_energy": 1.08,
+   "t_cuts_min": 25.5,
+   "t_events_min": 24.0,
+   "t_asl": 2.35,
+   "t_shot_max": 5.1,
+   "t_shots_min": 23
+  },
+  {
+   "ch": "4a",
+   "title": "The Pile (3:45–4:35)",
+   "a": 226.855,
+   "b": 258.688,
+   "dur": 31.8,
+   "his": [
+    "5"
+   ],
+   "his_energy": 1.1,
+   "his_cuts_min": 25.4,
+   "his_events_min": 35.6,
+   "his_asl": 2.38,
+   "his_shot_max": 6.08,
+   "t_energy": 1.21,
+   "t_cuts_min": 27.9,
+   "t_events_min": 39.2,
+   "t_asl": 2.16,
+   "t_shot_max": 5.5,
+   "t_shots_min": 15
+  },
+  {
+   "ch": "4b",
+   "title": "The Pile (3:45–4:35)",
+   "a": 258.688,
+   "b": 291.797,
+   "dur": 33.1,
+   "his": [
+    "6a"
+   ],
+   "his_energy": 1.68,
+   "his_cuts_min": 28.0,
+   "his_events_min": 70.0,
+   "his_asl": 2.14,
+   "his_shot_max": 6.6,
+   "t_energy": 1.85,
+   "t_cuts_min": 30.8,
+   "t_events_min": 77.0,
+   "t_asl": 1.95,
+   "t_shot_max": 6.0,
+   "t_shots_min": 17
+  },
+  {
+   "ch": "5a",
+   "title": "The Fever (4:35–5:30)",
+   "a": 291.797,
+   "b": 324.61,
+   "dur": 32.8,
+   "his": [
+    "6b"
+   ],
+   "his_energy": 1.17,
+   "his_cuts_min": 30.6,
+   "his_events_min": 57.4,
+   "his_asl": 1.95,
+   "his_shot_max": 5.64,
+   "t_energy": 1.29,
+   "t_cuts_min": 33.7,
+   "t_events_min": 63.1,
+   "t_asl": 1.77,
+   "t_shot_max": 5.1,
+   "t_shots_min": 19
+  },
+  {
+   "ch": "5b",
+   "title": "The Fever (4:35–5:30)",
+   "a": 324.61,
+   "b": 340.787,
+   "dur": 16.2,
+   "his": [
+    "7"
+   ],
+   "his_energy": 0.97,
+   "his_cuts_min": 25.7,
+   "his_events_min": 26.8,
+   "his_asl": 2.36,
+   "his_shot_max": 5.08,
+   "t_energy": 1.07,
+   "t_cuts_min": 28.3,
+   "t_events_min": 29.5,
+   "t_asl": 2.15,
+   "t_shot_max": 4.6,
+   "t_shots_min": 8
+  },
+  {
+   "ch": "6a",
+   "title": "ПЕРЕДЫШКА — moneyman (5:30–6:00)",
+   "a": 340.8,
+   "b": 380.0,
+   "dur": 39.2,
+   "his": [],
+   "exempt": true,
+   "a_chapter": 340.787
+  },
+  {
+   "ch": "6b",
+   "title": "ПЕРЕДЫШКА — moneyman (5:30–6:00)",
+   "a": 380.0,
+   "b": 383.895,
+   "dur": 3.9,
+   "his": [
+    "8"
+   ],
+   "his_energy": 0.91,
+   "his_cuts_min": 27.3,
+   "his_events_min": 28.4,
+   "his_asl": 2.18,
+   "his_shot_max": 6.12,
+   "t_energy": 1.0,
+   "t_cuts_min": 30.0,
+   "t_events_min": 31.2,
+   "t_asl": 1.98,
+   "t_shot_max": 5.6,
+   "t_shots_min": 2
+  },
+  {
+   "ch": 7,
+   "title": "Wall Street in the Corner (6:00–6:55)",
+   "a": 383.895,
+   "b": 433.592,
+   "dur": 49.7,
+   "his": [
+    "8"
+   ],
+   "his_energy": 0.91,
+   "his_cuts_min": 27.3,
+   "his_events_min": 28.4,
+   "his_asl": 2.18,
+   "his_shot_max": 6.12,
+   "t_energy": 1.0,
+   "t_cuts_min": 30.0,
+   "t_events_min": 31.2,
+   "t_asl": 1.98,
+   "t_shot_max": 5.6,
+   "t_shots_min": 26
+  },
+  {
+   "ch": 8,
+   "title": "Changing the Rules (6:55–7:45)",
+   "a": 433.592,
+   "b": 479.688,
+   "dur": 46.1,
+   "his": [
+    "9"
+   ],
+   "his_energy": 0.95,
+   "his_cuts_min": 24.8,
+   "his_events_min": 18.4,
+   "his_asl": 2.42,
+   "his_shot_max": 6.2,
+   "t_energy": 1.04,
+   "t_cuts_min": 27.3,
+   "t_events_min": 20.2,
+   "t_asl": 2.2,
+   "t_shot_max": 5.6,
+   "t_shots_min": 21
+  },
+  {
+   "ch": 9,
+   "title": "Silver Thursday (7:45–8:45)",
+   "a": 479.688,
+   "b": 533.575,
+   "dur": 53.9,
+   "his": [
+    "10"
+   ],
+   "his_energy": 1.04,
+   "his_cuts_min": 22.5,
+   "his_events_min": 36.8,
+   "his_asl": 2.69,
+   "his_shot_max": 7.68,
+   "t_energy": 1.14,
+   "t_cuts_min": 24.8,
+   "t_events_min": 40.5,
+   "t_asl": 2.45,
+   "t_shot_max": 7.0,
+   "t_shots_min": 22
+  },
+  {
+   "ch": 10,
+   "title": "ПАУЗА (8:45–8:50)",
+   "a": 533.575,
+   "b": 538.375,
+   "dur": 4.8,
+   "his": [],
+   "exempt": true
+  },
+  {
+   "ch": 11,
+   "title": "The Rescue (8:50–9:35)",
+   "a": 538.375,
+   "b": 578.396,
+   "dur": 40.0,
+   "his": [
+    "11a"
+   ],
+   "his_energy": 0.76,
+   "his_cuts_min": 15.9,
+   "his_events_min": 22.9,
+   "his_asl": 3.79,
+   "his_shot_max": 7.0,
+   "t_energy": 0.84,
+   "t_cuts_min": 17.5,
+   "t_events_min": 25.2,
+   "t_asl": 3.45,
+   "t_shot_max": 6.4,
+   "t_shots_min": 12
+  },
+  {
+   "ch": 12,
+   "title": "The Fall (9:35–10:20)",
+   "a": 578.396,
+   "b": 636.855,
+   "dur": 58.5,
+   "his": [
+    "11b"
+   ],
+   "his_energy": 0.6,
+   "his_cuts_min": 16.7,
+   "his_events_min": 23.7,
+   "his_asl": 3.56,
+   "his_shot_max": 6.24,
+   "t_energy": 0.66,
+   "t_cuts_min": 18.4,
+   "t_events_min": 26.1,
+   "t_asl": 3.24,
+   "t_shot_max": 5.7,
+   "t_shots_min": 19
+  },
+  {
+   "ch": 13,
+   "title": "Today (10:20–10:55)",
+   "a": 636.855,
+   "b": 674.95,
+   "dur": 38.1,
+   "his": [
+    "12a"
+   ],
+   "his_energy": 0.83,
+   "his_cuts_min": 21.2,
+   "his_events_min": 22.5,
+   "his_asl": 2.84,
+   "his_shot_max": 9.96,
+   "t_energy": 0.91,
+   "t_cuts_min": 23.3,
+   "t_events_min": 24.8,
+   "t_asl": 2.58,
+   "t_shot_max": 9.1,
+   "t_shots_min": 15
+  },
+  {
+   "ch": 14,
+   "title": "Ending (10:55–11:20)",
+   "a": 674.95,
+   "b": 694.62,
+   "dur": 19.7,
+   "his": [
+    "12b"
+   ],
+   "his_energy": 1.45,
+   "his_cuts_min": 39.2,
+   "his_events_min": 25.4,
+   "his_asl": 1.51,
+   "his_shot_max": 4.44,
+   "t_energy": 1.59,
+   "t_cuts_min": 43.1,
+   "t_events_min": 27.9,
+   "t_asl": 1.37,
+   "t_shot_max": 4.0,
+   "t_shots_min": 15
+  }
+ ],
+ "whole": {
+  "t_energy": 1.1,
+  "t_cuts_min": 28.2,
+  "t_events_min": 31.1,
+  "t_asl": 2.12,
+  "t_shot_max": 9.1
+ },
+ "hook": {
+  "his": {
+   "seg": "Хук 0:00–0:30",
+   "a": 0,
+   "b": 30,
+   "dur": 30,
+   "energy": 1.04,
+   "cuts_min": 26.0,
+   "events_min": 32.0,
+   "cam": 8.76,
+   "anim": 0.73,
+   "shots": 14,
+   "asl": 2.22,
+   "over6": 0,
+   "over8": 0
+  },
+  "t_energy": 1.14,
+  "t_cuts_min": 28.6,
+  "t_events_min": 35.2
+ },
+ "finale": {
+  "his": {
+   "ch": "12b",
+   "a": 876.72,
+   "b": 902.32,
+   "energy": 1.45,
+   "cuts_min": 39.2,
+   "events_min": 25.4,
+   "cam": 17.13,
+   "asl": 1.51,
+   "shot_max": 4.44,
+   "shots": 17
+  },
+  "t_energy": 1.59
+ },
+ "our_end": 694.62
+}

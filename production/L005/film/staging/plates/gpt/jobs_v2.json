@@ -1,0 +1,10 @@
+[
+ {
+  "out": "raw/hunt_office_night.png",
+  "promptFile": "prompts/hunt_office_night.txt",
+  "refs": [
+   "raw/hunt_office.png"
+  ],
+  "refMode": "match"
+ }
+]

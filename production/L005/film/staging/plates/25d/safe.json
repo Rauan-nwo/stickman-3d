@@ -1,0 +1,82 @@
+{
+ "hunt_office": {
+  "pushIn": 1,
+  "pullOut": 1,
+  "travelR": 1,
+  "travelL": 1,
+  "craneDown": 1,
+  "craneUp": 1,
+  "orbitR": 1,
+  "orbitL": 1
+ },
+ "bache": {
+  "pushIn": 1,
+  "pullOut": 1,
+  "travelR": 1,
+  "travelL": 1,
+  "craneDown": 1,
+  "craneUp": 1,
+  "orbitR": 1,
+  "orbitL": 1
+ },
+ "comex_board": {
+  "pushIn": 1,
+  "pullOut": 1,
+  "travelR": 1,
+  "travelL": 1,
+  "craneDown": 1,
+  "craneUp": 1,
+  "orbitR": 1,
+  "orbitL": 1
+ },
+ "boca": {
+  "pushIn": 1,
+  "pullOut": 1,
+  "travelR": 1,
+  "travelL": 1,
+  "craneDown": 1,
+  "craneUp": 1,
+  "orbitR": 1,
+  "orbitL": 1
+ },
+ "town80": {
+  "pushIn": 1,
+  "pullOut": 1,
+  "travelR": 1,
+  "travelL": 1,
+  "craneDown": 1,
+  "craneUp": 1,
+  "orbitR": 1,
+  "orbitL": 1
+ },
+ "smelter": {
+  "pushIn": 1,
+  "pullOut": 1,
+  "travelR": 1,
+  "travelL": 1,
+  "craneDown": 1,
+  "craneUp": 1,
+  "orbitR": 1,
+  "orbitL": 1
+ },
+ "living71": {
+  "pushIn": 1,
+  "pullOut": 1,
+  "travelR": 1,
+  "travelL": 1,
+  "craneDown": 1,
+  "craneUp": 1,
+  "orbitR": 1,
+  "orbitL": 1
+ },
+ "congress": {
+  "pushIn": 1,
+  "pullOut": 1,
+  "travelR": 1,
+  "travelL": 1,
+  "craneDown": 1,
+  "craneUp": 1,
+  "orbitR": 1,
+  "orbitL": 1
+ }
+}

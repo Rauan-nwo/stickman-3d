@@ -1,0 +1,10 @@
+[
+ {
+  "out": "raw/airfield_v2.png",
+  "promptFile": "prompts/airfield_v2.txt",
+  "refs": [
+   "raw/airfield.png"
+  ],
+  "refMode": "match"
+ }
+]

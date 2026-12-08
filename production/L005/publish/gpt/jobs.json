@@ -1,0 +1,26 @@
+[
+ {
+  "out": "gpt/A_all_the_silver.png",
+  "promptFile": "gpt/prompts/A_all_the_silver.txt",
+  "refs": [
+   "frames/f_8.jpg"
+  ],
+  "refMode": "match"
+ },
+ {
+  "out": "gpt/B_minus_50.png",
+  "promptFile": "gpt/prompts/B_minus_50.txt",
+  "refs": [
+   "frames/f_8.jpg"
+  ],
+  "refMode": "match"
+ },
+ {
+  "out": "gpt/C_margin_call.png",
+  "promptFile": "gpt/prompts/C_margin_call.txt",
+  "refs": [
+   "frames/f_8.jpg"
+  ],
+  "refMode": "match"
+ }
+]

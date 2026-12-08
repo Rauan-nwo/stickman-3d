@@ -1,0 +1,102 @@
+{
+ "NARRATOR": {
+  "voice": "Manuel",
+  "id": "948196a7-fe02-417b-9b6d-c45ee0803565",
+  "speed": 114
+ },
+ "BROKER": {
+  "voice": "Santiago",
+  "id": "bef24f4f-adc9-4cef-acbf-cc1ceb98224b",
+  "speed": 100
+ },
+ "CLERK": {
+  "voice": "Eduardo",
+  "id": "3efb11f3-4c0e-43c2-bad5-85ab99e993e2",
+  "speed": 100
+ },
+ "JOINER": {
+  "voice": "Octavio",
+  "id": "9aea78cb-ba89-4a82-aa15-31b55a89b75d",
+  "speed": 100
+ },
+ "HUNT": {
+  "voice": "Alonso",
+  "id": "4853bafa-52cc-48c8-86a1-1edf8c76e429",
+  "speed": 100
+ },
+ "RADIO": {
+  "voice": "Rodrigo",
+  "id": "079e3a17-5545-4bc5-93e3-e11df6fe37b8",
+  "speed": 100
+ },
+ "BUNKER": {
+  "voice": "Javier",
+  "id": "e9f0368b-3662-4a01-b037-e13ca5203c74",
+  "speed": 100
+ },
+ "LAWYER": {
+  "voice": "Alejandro",
+  "id": "3a35daa1-ba81-451c-9b21-59332e9db2f3",
+  "speed": 100
+ },
+ "WIFE": {
+  "voice": "Carmen",
+  "id": "727f663b-0e90-4031-90f2-558b7334425b",
+  "speed": 100
+ },
+ "HUSBAND": {
+  "voice": "Sebastian",
+  "id": "c767755c-d992-4357-8c11-bb1c0ef20c2d",
+  "speed": 100
+ },
+ "HERBERT": {
+  "voice": "Miguel",
+  "id": "d813d699-27f0-4231-83b4-6bd1bce106ba",
+  "speed": 100
+ },
+ "MEXICO OFFICIAL": {
+  "voice": "Andres",
+  "id": "d46e87a1-7c6d-4b18-9359-926f4a35ffdf",
+  "speed": 100
+ },
+ "SHEIKH": {
+  "voice": "Diego",
+  "id": "399002e9-7f7d-42d4-a6a8-9b91bd809b9d",
+  "speed": 100
+ },
+ "GRANDMA": {
+  "voice": "Guadalupe",
+  "id": "dbaa1a0d-e004-442d-866f-5431b18d8d54",
+  "speed": 100
+ },
+ "GRANDSON": {
+  "voice": "Santiago",
+  "id": "bef24f4f-adc9-4cef-acbf-cc1ceb98224b",
+  "speed": 100
+ },
+ "MONEYMAN": {
+  "voice": "Jorge",
+  "id": "7b001dff-b8b2-4da7-92e4-5c794798effa",
+  "speed": 108
+ },
+ "TRADER": {
+  "voice": "Eduardo",
+  "id": "3efb11f3-4c0e-43c2-bad5-85ab99e993e2",
+  "speed": 100
+ },
+ "AIDE": {
+  "voice": "Octavio",
+  "id": "9aea78cb-ba89-4a82-aa15-31b55a89b75d",
+  "speed": 100
+ },
+ "REFEREE": {
+  "voice": "Alonso",
+  "id": "4853bafa-52cc-48c8-86a1-1edf8c76e429",
+  "speed": 100
+ },
+ "BANKER": {
+  "voice": "Rodrigo",
+  "id": "079e3a17-5545-4bc5-93e3-e11df6fe37b8",
+  "speed": 100
+ }
+}
