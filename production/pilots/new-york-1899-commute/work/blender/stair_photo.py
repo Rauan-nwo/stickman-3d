@@ -8,6 +8,7 @@ from mathutils import Vector, Matrix, Euler
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ny_kit as K
+import ny_dress as D
 from ny_kit import MB, tex_mat, flat_mat, beam_obj, xform, weather
 
 ENV = os.environ.get
@@ -72,7 +73,7 @@ SASH_L = flat_mat('sash_light', (0.55, 0.50, 0.40), rough=0.5)
 SHOPWOOD = flat_mat('shop_wood', (0.05, 0.065, 0.055), rough=0.4)
 ROOFCAR = flat_mat('car_roof', (0.10, 0.10, 0.105), rough=0.75)
 DARK = flat_mat('dark', (0.012, 0.012, 0.012), rough=0.9)
-LAMP_GLOW = flat_mat('lamp_glow', (1, 0.8, 0.5), rough=0.3, emit=(1.0, 0.72, 0.38), strength=1.6)
+LAMP_GLOW = flat_mat('lamp_glow', (1, 0.8, 0.5), rough=0.3, emit=(1.0, 0.60, 0.26), strength=0.55)
 
 
 def awning_mat(name, c1, c2, axis='Y'):
@@ -113,7 +114,7 @@ weather(CURB, var=0.3, dirt=0.6, wet=0.5)
 weather(STONE, var=0.2, dirt=0.7, streak=0.45, bevel=0.006)
 for _b in BRICKS:
     weather(_b, var=0.22, dirt=0.55, streak=0.3, ao_dist=0.4)
-weather(CARWOOD, var=0.2, dirt=0.4, streak=0.2, wet=0.3)
+weather(CARWOOD, var=0.2, dirt=0.4, streak=0.2)
 weather(BLACKIRON, var=0.2, dirt=0.5, wet=0.3, bevel=0.004)
 weather(ROOFCAR, var=0.3, dirt=0.4, wet=0.6)
 weather(SHOPWOOD, var=0.3, dirt=0.6, streak=0.3)
@@ -240,7 +241,7 @@ def wall(mb, u0, u1, z0, z1, y0, th, openings):
                 run = None
 
 
-def building(idx, base, W, floors, wall_mat, shop_h=4.3, floor_h=3.45, awn=None, sash=SASH, depth=11.0, lit=()):
+def building(idx, base, W, floors, wall_mat, shop_h=4.3, floor_h=3.45, awn=None, sash=SASH, depth=11.0, lit=(), fe=None):
     """Фасад в локальных координатах: u вдоль X, лицевая плоскость y=0 смотрит в -Y."""
     mw, mt, mg, ms, mshop, mgl = MB(base), MB(base), MB(base), MB(base), MB(base), MB(base)
     H = shop_h + floors * floor_h
@@ -299,6 +300,7 @@ def building(idx, base, W, floors, wall_mat, shop_h=4.3, floor_h=3.45, awn=None,
     mgl.done(f'bld{idx}_glass_lit', GLASS_WARM, C_BL)
     ms.done(f'bld{idx}_sash', sash, C_BL)
     mshop.done(f'bld{idx}_shop', SHOPWOOD, C_BL)
+    D.facade_extra(globals(), base, idx, W, floors, shop_h, floor_h, bw, nb, fe)
 
 
 # ==================== ЛЕСТНИЦА ====================
@@ -479,7 +481,7 @@ ZF = ZP + 0.02
 body, trim, cgl, croof, under = MB(), MB(), MB(), MB(), MB()
 NW = 15
 wsp = (CY1 - CY0 - 1.2) / NW
-for side, xf, nx in ((0, CX0, 1), (1, CX1, -1)):
+for side, xf, nx in ((0, CX0, -1), (1, CX1, 1)):
     base = Matrix.Translation((xf, CY0 if nx == 1 else CY1, 0)) @ Matrix.Rotation(math.pi / 2 * nx, 4, 'Z')
     b2, t2, g2 = MB(base), MB(base), MB(base)
     L = CY1 - CY0
@@ -586,14 +588,15 @@ LEFT = [(7.5, 4, 0, (0, [0, 2])), (6.0, 5, 4, None), (8.4, 4, 1, (1, [0, 1, 2]))
 y = -16.0
 for i, (W, fl, bi, aw) in enumerate(LEFT):
     base = Matrix.Translation((-3.6, y, 0)) @ Matrix.Rotation(math.pi / 2, 4, 'Z')
-    building(i, base, W, fl, BRICKS[bi], awn=aw, sash=SASH if i % 3 else SASH_L, lit=(3,) if i % 2 else ())
+    building(i, base, W, fl, BRICKS[bi], awn=aw, sash=SASH if i % 3 else SASH_L, lit=(3,) if i % 2 else (),
+             fe={3: 0, 5: 1, 7: 0}.get(i))
     y += W
 RIGHT = [(8.0, 4, 2, None), (7.0, 3, 0, (2, [0, 1])), (9.0, 4, 5, None), (6.5, 3, 1, (0, [1])), (8.5, 4, 3, None),
          (7.5, 3, 4, (1, [0, 2])), (8.0, 4, 0, None), (7.0, 4, 2, None), (9.0, 3, 1, None)]
 y = -16.0
 for i, (W, fl, bi, aw) in enumerate(RIGHT):
     base = Matrix.Translation((17.5, y + W, 0)) @ Matrix.Rotation(-math.pi / 2, 4, 'Z')
-    building(100 + i, base, W, fl, BRICKS[bi], awn=aw, sash=SASH)
+    building(100 + i, base, W, fl, BRICKS[bi], awn=aw, sash=SASH, fe={2: 1, 3: 0, 4: 1, 5: 0, 6: 1}.get(i))
     y += W
 # торцевые дома в глубине улицы (закрывают горизонт)
 for i, (x0, W, fl, bi) in enumerate(((-3.6, 9.0, 5, 1), (5.5, 8.0, 4, 0), (13.5, 9.0, 5, 5))):
@@ -619,6 +622,11 @@ try:
 except Exception as e:
     print('[stair] street lamp import failed:', e)
 
+# ==================== НАПОЛНЕНИЕ ====================
+if ENV('NY_DRESS', '1') == '1':
+    D.car(globals())
+    D.platform(globals())
+
 # ==================== СВЕТ, НЕБО, ДЫМКА ====================
 world = bpy.data.worlds.new('sky')
 scene.world = world
@@ -627,14 +635,14 @@ wn, wl = world.node_tree.nodes, world.node_tree.links
 bg = next(n for n in wn if n.type == 'BACKGROUND')
 out = next(n for n in wn if n.type == 'OUTPUT_WORLD')
 env = wn.new('ShaderNodeTexEnvironment')
-HDRI = ENV('NY_HDRI', 'qwantani_morning_puresky')
+HDRI = ENV('NY_HDRI', 'kloofendal_48d_partly_cloudy_puresky')
 env.image = bpy.data.images.load(os.path.join(ROOT, K.MAN[HDRI]['files']['hdr']))
 tcw = wn.new('ShaderNodeTexCoord')
 mpw = wn.new('ShaderNodeMapping')
 wl.new(tcw.outputs['Generated'], mpw.inputs['Vector'])
 wl.new(mpw.outputs['Vector'], env.inputs['Vector'])
 wl.new(env.outputs['Color'], bg.inputs['Color'])
-bg.inputs['Strength'].default_value = float(ENV('NY_SKY', '1.6'))
+bg.inputs['Strength'].default_value = float(ENV('NY_SKY', '2.0'))
 
 # где солнце в HDRI
 import numpy as np
@@ -667,7 +675,7 @@ for attr, v in (('use_sun_shadow', SUN_E <= 0), ('sun_threshold', 10.0 if SUN_E 
     except Exception as e:
         print('[stair] world attr skip', attr, e)
 
-HAZE = float(ENV('NY_HAZE', '0.0035'))
+HAZE = float(ENV('NY_HAZE', '0.005'))
 if HAZE > 0:
     # дымка — в ограниченном объёме над улицей (объём на весь мир гасит небо и солнце)
     hm = bpy.data.materials.new('haze')
@@ -722,7 +730,8 @@ if float(ENV('NY_STEAM', '1.4')) > 0:
     SM, SNZ = steam_mat()
     for i, (off, sc) in enumerate((((0, -0.4, 1.3), (1.5, 2.0, 1.5)), ((-0.5, -3.2, 2.6), (2.4, 3.4, 2.0)),
                                    ((-1.2, -7.5, 3.6), (3.2, 4.6, 2.4)), ((-2.6, -15.0, 3.8), (3.6, 5.5, 2.3)),
-                                   ((-4.0, -21.5, 3.4), (3.4, 5.0, 2.0)))):
+                                   ((-4.0, -21.5, 3.4), (3.4, 5.0, 2.0)),
+                                   ((-5.7, -10.6, 0.2), (3.0, 6.0, 2.5)), ((-4.7, -1.6, 0.7), (3.5, 6.0, 3.0)))):
         sb = MB()
         sb.sphere(1.0, (0, 0, 0), seg=16, rings=8)
         so_ = sb.done(f'steam{i}', SM, C_FX)
@@ -740,6 +749,10 @@ cam.clip_start, cam.clip_end = 0.05, 400
 co = bpy.data.objects.new('cam', cam)
 scene.collection.objects.link(co)
 scene.camera = co
+if float(ENV('NY_FSTOP', '2.8')) > 0:
+    cam.dof.use_dof = True
+    cam.dof.focus_distance = float(ENV('NY_FOCUS', '6.5'))
+    cam.dof.aperture_fstop = float(ENV('NY_FSTOP', '2.8'))
 co.rotation_mode = 'QUATERNION'
 F0, F1 = 1, 120
 scene.frame_start, scene.frame_end = F0, F1
@@ -802,34 +815,15 @@ for _ in range(45):                                   # площадка и пл
 for mb_, mt_ in zip(lmb, LEAF):
     mb_.done('leaves_' + mt_.name, mt_, C_GR)
 
-MAN_GLB = os.path.join(ROOT, 'assets', 'tex', 'models', 'hunyuan', 'gentleman.glb')
-if os.path.exists(MAN_GLB):
-    before = set(bpy.data.objects)
-    bpy.ops.import_scene.gltf(filepath=MAN_GLB)
-    new = [o for o in bpy.data.objects if o not in before]
-    bpy.context.view_layer.update()
-    pts = [o.matrix_world @ Vector(c) for o in new if o.type == 'MESH' for c in o.bound_box]
-    lo = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
-    hi = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
-    k = 1.74 / (hi.z - lo.z)
-    root = bpy.data.objects.new('gentleman', None)
-    C_GR.objects.link(root)
-    for o in new:
-        for c in list(o.users_collection):
-            c.objects.unlink(o)
-        C_GR.objects.link(o)
-        if o.parent is None:
-            o.parent = root
-    cx, cy = (lo.x + hi.x) / 2, (lo.y + hi.y) / 2
-    root.scale = (k, k, k)
-    yaw = math.radians(float(ENV('NY_MAN_YAW', '55')))
-    root.rotation_euler = (0, 0, yaw)
-    off = Matrix.Rotation(yaw, 4, 'Z') @ Vector((cx * k, cy * k, lo.z * k))
-    root.location = Vector((float(ENV('NY_MAN_X', '2.75')), float(ENV('NY_MAN_Y', '12.6')), ZP)) - off
-    print('[stair] gentleman imported: height was', round(hi.z - lo.z, 3), 'tris',
-          sum(len(o.data.polygons) for o in new if o.type == 'MESH'))
-else:
-    print('[stair] no gentleman model yet:', MAN_GLB)
+HUN = os.path.join(ROOT, 'assets', 'tex', 'models', 'hunyuan')
+P_MAN = D.person(globals(), os.path.join(HUN, 'gentleman.glb'), 'gentleman', float(ENV('NY_MAN_X', '2.75')), float(ENV('NY_MAN_Y', '12.6')),
+         ZP, float(ENV('NY_MAN_YAW', '55')), 1.74, C_GR)
+P_WOM = D.person(globals(), os.path.join(HUN, 'woman.glb'), 'woman', float(ENV('NY_WOM_X', '0.45')), float(ENV('NY_WOM_Y', '11.0')),
+         ZP, float(ENV('NY_WOM_YAW', '118')), 1.63, C_GR)
+# люди вдали — те же модели экземплярами
+for n_, src_, x_, y_, yaw_, sc_ in (('man_far1', P_MAN, 2.15, 21.6, 190, 0.97), ('man_far2', P_MAN, 3.05, 25.8, -70, 1.02),
+                                    ('wom_far1', P_WOM, 2.6, 24.4, 60, 1.0), ('man_far3', P_MAN, 1.9, 31.0, 20, 1.0)):
+    D.clone(src_, n_, x_, y_, ZP, yaw_, C_GR, sc_)
 
 # ==================== РЕНДЕР (Cycles) ====================
 scene.render.engine = 'CYCLES'
@@ -863,7 +857,7 @@ try:
     vs.look = ENV('NY_LOOK', 'AgX - Medium High Contrast')
 except Exception as e:
     print('[stair] look', e)
-vs.exposure = float(ENV('NY_EXPOSURE', '1.0'))
+vs.exposure = float(ENV('NY_EXPOSURE', '1.3'))
 scene.render.resolution_x, scene.render.resolution_y = 1280, 720
 scene.render.resolution_percentage = int(ENV('NY_PCT', '100'))
 scene.render.image_settings.file_format = 'PNG'

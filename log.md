@@ -578,3 +578,6 @@ touched: production/pilots/new-york-1899-commute/work/blender/ny_kit.py, stair_t
 
 ## [2026-12-08 00:30] video | Пилот NY 1899: курс на фотореализм — сцена лестницы с износом, лужами, листьями и прохожим из Hunyuan; сравнение EEVEE/Cycles, обработка после рендера, апскейл до 4K
 touched: production/pilots/new-york-1899-commute/work/blender/stair_photo.py, ny_kit.py (weather), work/tools/post.sh, cycles_still.py; renders/stair-photo/ и stair-photo.blend (не в git, собираются скриптом)
+
+## [2026-12-08 10:10] video | Пилот NY 1899: кадр-эталон платформы в Cycles 1080p — детали вагона, вывеска 14TH STREET, афиша The World, фонари, багаж, пожарные лестницы, две фигуры Hunyuan и экземпляры вдали, глубина резкости
+touched: production/pilots/new-york-1899-commute/work/blender/ny_dress.py, stair_photo.py; renders/stair-photo/hero_platform_1080.png, hero_before_after.jpg (не в git)
